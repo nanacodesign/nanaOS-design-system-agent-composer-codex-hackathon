@@ -1,0 +1,357 @@
+{
+  "name": "Gallery Pattern",
+  "description": "Responsive collections of images and native videos composed with Media.",
+  "enforcement": false,
+  "scope": "media collections",
+  "intent": "Arrange reusable Media with equal-width columns, equal-height rows that keep a fixed height or fill their content lane, or one row shared out by a share per item.",
+  "references": [
+    "src/components/media/media.recipe.ts"
+  ],
+  "guidelines": {
+    "classification": {
+      "layer": "Pattern composed from Media.",
+      "boundary": "Gallery owns arrangement and collection copy; Media owns frames, fit, radius, and individual captions. Content Layout owns page placement."
+    },
+    "layout": {
+      "equal-width": "columns is a maximum; auto-fill preserves incomplete rows.",
+      "equal-height": "Media visual heights match within each row. rowSizing=fixed wraps ratio-derived widths at itemHeight; rowSizing=fill derives a shared row height from the available lane and preserves each item's proportions, including the final row.",
+      "shared-row": "One row; each item takes its share of it. shares lists one positive number per item in source order (2 1 1); only the proportions matter and a missing share is 1. gap and alignItems apply as in equal-width. The collection measures its own width: at 600px and narrower the items stack in source order, each at full width. Measuring makes it an inline-size container, so its parent must give it a width, as a Content Layout block does; inside a box that shrinks to its content it has none."
+    },
+    "shares": {
+      "element": "n-gallery writes each item's share from shares as --gallery-item-share and removes it when the layout or the list changes.",
+      "static": "Markup with no script sets the number on each item: <div class=\"gallery__item\" role=\"listitem\" style=\"--gallery-item-share: 2\">. Use Media class markup inside (figure.media with a .media__frame that carries the image's aspect-ratio), so nothing waits for a script.",
+      "data": "renderGallery and renderGalleryElement take shares as the same list, or as an array of numbers."
+    },
+    "row-sizing": {
+      "fixed": "Keep itemHeight as the visual height and center incomplete rows by default. Oversize items scale proportionally within the container.",
+      "fill": "Use itemHeight as the target for grouping source-ordered items. Every row, including a single-item or final row, fills the container by sharing a calculated visual height. Captions remain outside that height. Content Layout selects the lane; Gallery measures the available width."
+    },
+    "accessibility": {
+      "order": "Preserve source and focus order. Videos keep native controls and timed tracks.",
+      "playback": "Hover previews are decorative: muted, without controls, aria-hidden when the caption or the item's action names the subject. They never start under prefers-reduced-motion."
+    },
+    "alignment": {
+      "start": "Keep intrinsic item size at the row start.",
+      "center": "Keep intrinsic item size centered in the row.",
+      "end": "Keep intrinsic item size at the row end.",
+      "stretch": "Fill each allocated item box. equal-width and shared-row use public Media stretch sizing, with cover fitting unless overridden. Captions reserve their own space; equal-height visual height follows rowSizing and itemHeight."
+    },
+    "media-tone": {
+      "color": "Keep every item's Media as authored.",
+      "grayscale": "Rest each item's Media frame grey (--interaction-media-rest-grayscale) so the collection reads as one set; an item regains its colour while hovered, focused within, or playing its preview. The colour fades with Motion intents."
+    },
+    "media-playback": {
+      "none": "Leave every video to its own controls or to the consumer.",
+      "hover": "Play an item's muted video preview while a hover-capable pointer is over it or focus is inside it, then pause and rewind it. Where nothing can hover the previews stay still, and the item's own action, such as a Lightbox trigger, plays the video. Videos with native controls are left alone."
+    }
+  },
+  "components-used": [
+    "media"
+  ],
+  "capabilities-used": [],
+  "props": [
+    {
+      "name": "layout",
+      "type": [
+        "equal-width",
+        "equal-height",
+        "shared-row"
+      ],
+      "default": "equal-width",
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "data-layout",
+      "description": "equal-width uses equal-width tracks; equal-height shares media visual heights within each row, with fixed or fill rowSizing; shared-row keeps one row and gives each item the share of it that shares names.",
+      "valueLabels": {
+        "equal-width": "equal-width",
+        "equal-height": "equal-height",
+        "shared-row": "shared-row"
+      },
+      "binding": "attribute"
+    },
+    {
+      "name": "columns",
+      "type": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "default": "2",
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "data-columns",
+      "description": "Maximum equal-width tracks in equal-width mode. Narrow containers reduce tracks; content count never changes.",
+      "valueLabels": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5"
+      },
+      "binding": "attribute"
+    },
+    {
+      "name": "shares",
+      "type": "string",
+      "default": "",
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "shares",
+      "description": "shared-row only. Each item's share of the row, in item order: positive numbers separated by spaces (2 1 1, or 50 25 25). Only the proportions matter; an item without a share takes 1. Static markup sets --gallery-item-share on each .gallery__item instead.",
+      "binding": "attribute"
+    },
+    {
+      "name": "rowSizing",
+      "type": [
+        "fixed",
+        "fill"
+      ],
+      "default": "fixed",
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "data-row-sizing",
+      "description": "equal-height only. fixed retains itemHeight and wraps intrinsic widths; fill uses itemHeight as a grouping target and calculates a shared height so every row, including the final row, fills the available lane without changing media proportions.",
+      "valueLabels": {
+        "fixed": "fixed",
+        "fill": "fill"
+      },
+      "binding": "attribute"
+    },
+    {
+      "name": "itemHeight",
+      "type": [
+        "240",
+        "320",
+        "480"
+      ],
+      "default": "320",
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "data-item-height",
+      "description": "Semantic layout-token height in equal-height mode: the visual height for rowSizing=fixed, or the target guiding row grouping for rowSizing=fill. Actual fill row heights follow the container and media proportions. Captions do not contribute.",
+      "valueLabels": {
+        "240": "240",
+        "320": "320",
+        "480": "480"
+      },
+      "binding": "attribute"
+    },
+    {
+      "name": "gap",
+      "type": [
+        "8",
+        "12",
+        "16",
+        "24",
+        "32"
+      ],
+      "default": "16",
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "data-gap",
+      "description": "Spacing token value between items.",
+      "valueLabels": {
+        "8": "8",
+        "12": "12",
+        "16": "16",
+        "24": "24",
+        "32": "32"
+      },
+      "binding": "attribute"
+    },
+    {
+      "name": "alignItems",
+      "type": [
+        "start",
+        "center",
+        "end",
+        "stretch"
+      ],
+      "default": "stretch",
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "data-align-items",
+      "description": "start, center, and end align the whole item box within its row; stretch fills the row height. equal-width and shared-row stretch default to cover fitting; captions keep their own space. equal-height visual height follows rowSizing and itemHeight.",
+      "valueLabels": {
+        "start": "start",
+        "center": "center",
+        "end": "end",
+        "stretch": "stretch"
+      },
+      "binding": "attribute"
+    },
+    {
+      "name": "justifyContent",
+      "type": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "center",
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "data-justify-content",
+      "description": "Align an incomplete run of equal-height items in fixed rowSizing. fill consumes the available row width, so no horizontal remainder needs alignment.",
+      "valueLabels": {
+        "start": "start",
+        "center": "center",
+        "end": "end"
+      },
+      "binding": "attribute"
+    },
+    {
+      "name": "mediaTone",
+      "type": [
+        "color",
+        "grayscale"
+      ],
+      "default": "color",
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "data-media-tone",
+      "description": "Colour of each item's Media frame at rest. color keeps it as authored; grayscale grays it (--interaction-media-rest-grayscale) and restores colour while the item is hovered, focused within, or playing a preview, so the collection reads as one set.",
+      "valueLabels": {
+        "color": "color",
+        "grayscale": "grayscale"
+      },
+      "binding": "attribute"
+    },
+    {
+      "name": "mediaPlayback",
+      "type": [
+        "none",
+        "hover"
+      ],
+      "default": "none",
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "data-media-playback",
+      "description": "Video behavior for an item's video without native controls. none leaves playback to the consumer; hover plays it muted while the item is hovered or focused, then pauses and rewinds. Where nothing can hover the preview stays still and the item's own action plays the video. It never plays under reduced motion. Use preload=\"none\" with a poster so nothing downloads before the first play.",
+      "valueLabels": {
+        "none": "none",
+        "hover": "hover"
+      },
+      "binding": "attribute"
+    },
+    {
+      "name": "items",
+      "type": "GalleryItem[]",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "description": "Ordered native media payloads and captions. Layout owns sizing; individual presentation overrides shared Media options.",
+      "required": true
+    },
+    {
+      "name": "media",
+      "type": "MediaOptions",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "description": "Shared public Media presentation defaults. Source of allowed values is the Media component."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "owner": "pattern",
+      "binding": "attribute",
+      "systemIndex": true,
+      "description": "Accessible name for this collection.",
+      "default": "Media gallery",
+      "attribute": "label"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "owner": "pattern",
+      "binding": "attribute",
+      "systemIndex": true,
+      "description": "Optional visible description of the entire collection.",
+      "default": "",
+      "attribute": "description"
+    }
+  ],
+  "variants": [],
+  "adoption": {
+    "intents": [
+      "media-gallery",
+      "image-gallery",
+      "video-gallery",
+      "mixed-media"
+    ],
+    "composition": {
+      "root": ".gallery",
+      "requiredAnatomy": [
+        {
+          "selector": ".gallery__items",
+          "description": "Ordered collection containing public Media instances."
+        }
+      ],
+      "conditions": []
+    },
+    "runtime": {
+      "import": "nanaos/patterns/gallery",
+      "export": "renderGallery",
+      "setup": "Compose n-gallery with existing n-media children, or supply items to renderGallery. Load nanaOS CSS and selectively register n-gallery and n-media through the Web Component loader. renderGallery with equal-height and rowSizing=fill emits n-gallery so its mounted runtime can measure and fill rows. A page with no script writes section.gallery with Media class markup; equal-width and shared-row need no runtime there.",
+      "cleanup": "Fixed pure section rendering requires no mounted controller. The n-gallery element owns row measurement and its observer lifecycle.",
+      "ownership": "Consumer owns assets, native media attributes, persistence, and optional viewer behavior.",
+      "requiredWhen": [
+        "Rendering a Gallery from item data."
+      ]
+    },
+    "reconciliation": {
+      "capabilities": {
+        "supported": [
+          "media-grid",
+          "media-row"
+        ],
+        "excluded": [
+          {
+            "capability": "image-inspection",
+            "reason": "Gallery arranges Media only; mount Lightbox separately for focused image inspection."
+          }
+        ]
+      },
+      "overlap": [
+        {
+          "description": "A local image or media grid with its own column, height, or gap rules.",
+          "signals": [
+            "gallery",
+            "image-grid",
+            "imagegrid",
+            "photo-grid",
+            "media-grid",
+            "masonry"
+          ],
+          "requires": [
+            "img"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "check": "equal-width layout keeps equal-width columns up to the column count; equal-height layout keeps equal visual heights within each row. fill rows, including the final row, span the available container width without changing media proportions.",
+          "when": null
+        },
+        {
+          "check": "shared-row keeps one row whose item widths follow shares at every gap, and stacks the items in source order in a container 600px or narrower.",
+          "when": null
+        },
+        {
+          "check": "Captions do not change the visual height and every image has alternative text.",
+          "when": null
+        }
+      ],
+      "recommendations": [
+        {
+          "pattern": "lightbox",
+          "intent": "image-inspection",
+          "when": "Gallery images or videos need focused inspection. Mount Lightbox with explicit image and video items; a video opens in its player."
+        }
+      ]
+    }
+  },
+  "note": "Image-only, video-only, and mixed collections share one contract. Gallery never autoplays: mediaPlayback=hover plays a muted preview only while an item is hovered or focused. It does not scroll slides or mount a viewer."
+}

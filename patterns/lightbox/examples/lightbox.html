@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lightbox example</title>
+  </head>
+  <body>
+    <main>
+      <!-- Replace these media URLs, alternative text, and captions with your product's own media. -->
+      <div class="image-gallery" data-lightbox-gallery>
+        <button class="lightbox__trigger" type="button" aria-label="Open image: First example" data-lightbox-index="0" data-lightbox-src="/your-image-1.jpg" data-lightbox-alt="Describe the first image" data-lightbox-caption="First example">
+          <img src="/your-image-1.jpg" alt="" loading="lazy">
+        </button>
+        <button class="lightbox__trigger" type="button" aria-label="Open video: Product demo" data-lightbox-index="1" data-lightbox-type="video" data-lightbox-src="/your-video.mp4" data-lightbox-poster="/your-video-poster.jpg" data-lightbox-alt="Product demo" data-lightbox-caption="Product demo video">
+          <img src="/your-video-poster.jpg" alt="" loading="lazy">
+          <span>Play video</span>
+        </button>
+      </div>
+      <n-dialog heading="Media viewer" show-heading="false" close-label="Close media" initial-focus="close" size="fullscreen" surface="transparent" backdrop-blur="8" backdrop-scrim="80">
+        <div class="lightbox" data-lightbox-root></div>
+      </n-dialog>
+    </main>
+    <!-- Use this as an HTML entry in a package-aware bundler such as Vite. -->
+    <script type="module">
+      import "nanaos/css";
+      import { defineCustomElement as defineDialog } from "nanaos/web-components/n-dialog";
+      import { mountLightbox } from "nanaos/patterns/lightbox";
+
+      // Register the Dialog you authored. mountLightbox registers the
+      // Pagination host it creates, so no global elements.js import is needed.
+      defineDialog();
+      await customElements.whenDefined("n-dialog");
+      const gallery = document.querySelector("[data-lightbox-gallery]");
+      const buttons = [...gallery.querySelectorAll("[data-lightbox-index]")];
+      const controller = mountLightbox(document.querySelector("[data-lightbox-root]"), {
+        dialog: document.querySelector("n-dialog"),
+        items: buttons.map(button => ({
+          type: button.dataset.lightboxType,
+          src: button.dataset.lightboxSrc,
+          poster: button.dataset.lightboxPoster,
+          alt: button.dataset.lightboxAlt,
+          caption: button.dataset.lightboxCaption,
+        })),
+        triggers: buttons.map(element => ({ element, itemIndex: Number(element.dataset.lightboxIndex) })),
+      });
+      // A client router must call destroy before replacing this gallery.
+      if (import.meta.hot) import.meta.hot.dispose(() => controller.destroy());
+    </script>
+  </body>
+</html>

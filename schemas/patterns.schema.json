@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nanacodesign/nanaOS-agentic-design-system/schemas/patterns.schema.json",
+  "description": "Composition pattern discovery, derived from authored guides. An optional webComponent declares a pattern-owned interface and its generated adapters. Empty adoption metadata is undeclared, not an exemption from behavior or accessibility.",
+  "type": "object",
+  "required": ["version", "patterns"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "$description": { "type": "string" },
+    "_note": { "type": "string" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+].+)?$" },
+    "patterns": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/slug" },
+      "additionalProperties": { "$ref": "#/$defs/pattern" }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "slugs": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } },
+    "texts": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+    "pattern": {
+      "type": "object",
+      "required": ["id", "kind", "name", "description", "scope", "intent", "intents", "composition", "dependencies", "options", "runtime", "productOwnedSlots", "examples", "reconciliation", "guide"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "kind": { "const": "pattern" },
+        "name": { "$ref": "#/$defs/text" },
+        "description": { "$ref": "#/$defs/text" },
+        "scope": { "$ref": "#/$defs/text" },
+        "intent": { "$ref": "#/$defs/text" },
+        "intents": { "$ref": "#/$defs/slugs", "minItems": 1 },
+        "composition": {
+          "type": "object",
+          "required": ["root", "requiredAnatomy", "conditions", "trees", "anatomy"],
+          "additionalProperties": false,
+          "properties": {
+            "root": { "type": ["string", "null"], "minLength": 1 },
+            "requiredAnatomy": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["selector", "description"],
+                "additionalProperties": false,
+                "properties": {
+                  "selector": { "$ref": "#/$defs/text" },
+                  "description": { "$ref": "#/$defs/text" }
+                }
+              }
+            },
+            "conditions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["when", "required"],
+                "additionalProperties": false,
+                "properties": {
+                  "when": { "$ref": "#/$defs/text" },
+                  "required": { "$ref": "#/$defs/texts", "minItems": 1 }
+                }
+              }
+            },
+            "trees": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["name", "description", "lines"],
+                "additionalProperties": false,
+                "properties": {
+                  "name": { "$ref": "#/$defs/text" },
+                  "description": { "$ref": "#/$defs/text" },
+                  "lines": { "type": "array", "items": { "$ref": "#/$defs/text" } }
+                }
+              }
+            },
+            "anatomy": { "type": "object" }
+          }
+        },
+        "dependencies": {
+          "type": "object",
+          "required": ["components", "capabilities", "patterns"],
+          "additionalProperties": false,
+          "properties": {
+            "components": { "$ref": "#/$defs/slugs" },
+            "capabilities": { "$ref": "#/$defs/texts" },
+            "patterns": { "$ref": "#/$defs/slugs" }
+          }
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": { "name": { "$ref": "#/$defs/text" } }
+          }
+        },
+        "webComponent": {
+          "description": "Generated interface contract whose implementation remains owned by the pattern.",
+          "type": "object",
+          "required": ["owner", "source", "name", "tag", "props", "slots", "defaults"],
+          "properties": {
+            "owner": { "const": "pattern" },
+            "source": { "type": "string", "pattern": "^src/patterns/[a-z0-9-]+/[a-z0-9-]+\\.recipe\\.ts$" },
+            "name": { "$ref": "#/$defs/text" },
+            "tag": { "type": "string", "pattern": "^n-[a-z0-9-]+$" },
+            "props": { "type": "array", "items": { "type": "object", "required": ["name", "attribute", "type"], "properties": { "attribute": { "type": ["string", "null"] }, "binding": { "enum": ["attribute", "runtime"] } } } },
+            "slots": { "type": "object", "additionalProperties": { "type": "string" } },
+            "defaults": { "type": "object" }
+          }
+        },
+        "runtime": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["import", "export", "setup", "cleanup", "ownership", "requiredWhen"],
+              "additionalProperties": false,
+              "properties": {
+                "import": { "$ref": "#/$defs/text" },
+                "export": { "type": "string", "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$" },
+                "setup": { "$ref": "#/$defs/text" },
+                "cleanup": { "$ref": "#/$defs/text" },
+                "ownership": { "$ref": "#/$defs/text" },
+                "requiredWhen": { "$ref": "#/$defs/texts" }
+              }
+            }
+          ]
+        },
+        "productOwnedSlots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "selector", "required", "description"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "$ref": "#/$defs/text" },
+              "selector": { "$ref": "#/$defs/text" },
+              "required": { "type": "boolean" },
+              "description": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "format", "path"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "$ref": "#/$defs/text" },
+              "format": { "enum": ["html", "tsx", "jsx", "js"] },
+              "path": { "type": "string", "pattern": "^patterns/[a-z0-9-]+/examples/[^.][^\\\\]*$" }
+            }
+          }
+        },
+        "reconciliation": {
+          "description": "Consumer reconciliation metadata. Empty arrays mean the guide has not declared that metadata, not that the behavior is absent.",
+          "type": "object",
+          "required": ["capabilities", "registration", "bindings", "recommendations", "overlap", "verification", "styleRoots"],
+          "additionalProperties": false,
+          "properties": {
+            "capabilities": {
+              "description": "Supported capabilities and explicit exclusions, such as image-inspection versus video-inspection.",
+              "type": "object",
+              "required": ["supported", "excluded"],
+              "additionalProperties": false,
+              "properties": {
+                "supported": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } },
+                "excluded": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["capability", "reason"],
+                    "additionalProperties": false,
+                    "properties": { "capability": { "$ref": "#/$defs/slug" }, "reason": { "$ref": "#/$defs/text" } }
+                  }
+                }
+              }
+            },
+            "registration": {
+              "description": "Custom-element registration ownership: the consumer registers hosts it authors; the pattern registers hosts it creates.",
+              "type": "object",
+              "required": ["consumer", "pattern"],
+              "additionalProperties": false,
+              "properties": {
+                "consumer": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^n-[a-z0-9-]+$" } },
+                "pattern": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^n-[a-z0-9-]+$" } }
+              }
+            },
+            "bindings": {
+              "description": "How each option appears in consumer markup, for defaults-drift detection. renders names anatomy that must exist when a boolean option is true.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["option", "selector", "attribute", "renders"],
+                "additionalProperties": false,
+                "properties": {
+                  "option": { "$ref": "#/$defs/text" },
+                  "selector": { "$ref": "#/$defs/text" },
+                  "attribute": { "$ref": "#/$defs/text" },
+                  "renders": { "type": ["string", "null"] }
+                }
+              }
+            },
+            "recommendations": {
+              "description": "Optional compositions offered for a specific intent; never unconditional dependencies.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["pattern", "intent", "when"],
+                "additionalProperties": false,
+                "properties": { "pattern": { "$ref": "#/$defs/slug" }, "intent": { "$ref": "#/$defs/text" }, "when": { "$ref": "#/$defs/text" } }
+              }
+            },
+            "overlap": {
+              "description": "Signals that a consumer file may reimplement this pattern locally. A match is a recommendation with confidence, never proof.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["description", "signals", "requires"],
+                "additionalProperties": false,
+                "properties": {
+                  "description": { "$ref": "#/$defs/text" },
+                  "signals": { "$ref": "#/$defs/texts", "minItems": 1 },
+                  "requires": { "$ref": "#/$defs/texts" }
+                }
+              }
+            },
+            "verification": {
+              "description": "Observable default behavior a consumer must verify in a rendered page.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["check", "when"],
+                "additionalProperties": false,
+                "properties": { "check": { "$ref": "#/$defs/text" }, "when": { "type": ["string", "null"] } }
+              }
+            },
+            "styleRoots": {
+              "description": "Public class-name prefixes owned by the pattern; local CSS targeting them can block inherited styles.",
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+            }
+          }
+        },
+        "guide": {
+          "type": "object",
+          "required": ["name", "description", "intent"],
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/icon/icon.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Icon - nanaOS</title>
+  <meta name="description" content="Passive local Material Symbols font glyph for UI affordances and labels.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <script type="module" src="../assets/js/icon-browser.js"></script>
+    <style data-component-preview-style="icon-fonts">
+      /*
+       * The catalog previews the full Material Symbols Outlined font: the pinned
+       * upstream bytes (icons.registry.json source), drawn at its default grade 0
+       * and optical size 24, where every subset pins them. Production
+       * loads a subset: nanaOS's from nanaos.css, or a product's own from
+       * nanaos-icons build.
+       */
+      @font-face {
+        font-family: "Material Symbols Outlined";
+        font-style: normal;
+        font-weight: 100 700;
+        src: url("../../src/components/icon/fonts/material-symbols-outlined.full.woff2") format("woff2");
+        font-display: block;
+      }
+    </style>
+
+    <style>
+
+      .material-browser {
+        display: grid;
+        gap: var(--spacing-24);
+        margin-block-start: var(--spacing-20);
+      }
+
+      .material-browser__top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--spacing-0);
+        align-items: stretch;
+        overflow: hidden;
+        border: var(--dimension-1) solid var(--border-a20);
+        border-radius: var(--border-radius-8);
+        background: var(--background-dim1);
+        scroll-margin-block-start: var(--spacing-32);
+      }
+
+      .material-browser__search {
+        display: grid;
+        gap: var(--spacing-8);
+      }
+
+      .material-browser__search-control {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) max-content;
+        gap: var(--spacing-12);
+        align-items: center;
+        min-block-size: var(--dimension-48);
+        padding-inline-start: var(--spacing-14);
+        padding-inline-end: var(--spacing-14);
+        border: var(--dimension-1) solid var(--border-a20);
+        border-radius: var(--border-radius-8);
+        background: var(--background-dim1);
+        color: var(--foreground-default);
+      }
+
+      .material-browser__search-control .icon {
+        font-size: var(--dimension-18);
+        color: var(--foreground-dim4);
+      }
+
+      .material-browser__search-control input {
+        min-inline-size: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+      }
+
+      .material-browser__count {
+        font-family: var(--font-family-geist-mono);
+        font-size: var(--font-size-12);
+        color: var(--foreground-dim4);
+        white-space: nowrap;
+      }
+
+      .material-axis-panel {
+        display: grid;
+        gap: var(--spacing-16);
+        min-block-size: 0;
+        padding: var(--spacing-20);
+        border: 0;
+        border-block-start: var(--dimension-1) solid var(--border-a20);
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .material-axis {
+        display: grid;
+        gap: var(--spacing-8);
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+
+      .material-axis__label {
+        font-size: var(--font-size-12);
+        font-weight: var(--font-weight-600);
+        color: var(--foreground-dim4);
+      }
+
+      .material-axis__option {
+        min-inline-size: var(--dimension-56);
+      }
+
+      .material-browser__source {
+        margin-block-end: var(--spacing-8);
+      }
+
+      .material-browser__source a {
+        display: inline-flex;
+        gap: var(--spacing-6);
+        align-items: center;
+      }
+
+      .material-browser__source .icon {
+        font-size: var(--dimension-18);
+      }
+
+      .material-preview {
+        display: grid;
+        gap: var(--spacing-16);
+        padding: var(--spacing-20);
+        border: 0;
+        border-radius: 0;
+        background: var(--background-default);
+        color: var(--foreground-default);
+      }
+
+      .material-preview__glyph {
+        display: grid;
+        place-items: center;
+        min-block-size: var(--container-160);
+        border: var(--dimension-1) solid var(--border-a20);
+        border-radius: var(--border-radius-8);
+        background: var(--background-default);
+      }
+
+      .material-icon-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(var(--track-120), 1fr));
+        gap: var(--spacing-10);
+      }
+
+      .material-icon-card,
+      .icon-swatch {
+        display: grid;
+        gap: var(--spacing-8);
+        align-content: center;
+        justify-items: center;
+        min-block-size: var(--container-120);
+        padding: var(--spacing-14) var(--spacing-10);
+        border: var(--dimension-1) solid var(--border-a20);
+        border-radius: var(--border-radius-8);
+        background: var(--background-dim1);
+        color: var(--foreground-default);
+        text-align: center;
+      }
+
+      .material-icon-card {
+        appearance: none;
+        grid-template-rows: auto minmax(0, auto);
+        cursor: pointer;
+      }
+
+      .material-icon-card:hover,
+      .icon-swatch--pick:hover {
+        border-color: var(--border-a40);
+        background: var(--background-dim2);
+      }
+
+      .material-icon-card.is-selected {
+        border-color: var(--border-a80);
+        box-shadow: inset 0 0 0 var(--dimension-1) var(--border-a60);
+      }
+
+      .material-icon-card__name,
+      .icon-swatch code {
+        max-inline-size: var(--container-full);
+        font-family: var(--font-family-geist-mono);
+        font-size: var(--font-size-12);
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+
+      .material-icon-empty {
+        display: grid;
+        gap: var(--spacing-4);
+        padding: var(--spacing-20);
+        border: var(--dimension-1) solid var(--border-a20);
+        border-radius: var(--border-radius-8);
+        background: var(--background-dim1);
+        color: var(--foreground-dim3);
+      }
+
+      .icon-sample-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(var(--track-120), 1fr));
+        gap: var(--spacing-12);
+        margin: var(--spacing-20) 0 0;
+      }
+
+      .bundled-icon-groups {
+        display: grid;
+        gap: var(--spacing-24);
+        margin-block-start: var(--spacing-20);
+      }
+
+      .bundled-icon-group {
+        display: grid;
+        gap: var(--spacing-12);
+      }
+
+      .bundled-icon-group__label {
+        margin: 0;
+        font-size: var(--font-size-12);
+        font-weight: var(--font-weight-600);
+        color: var(--foreground-dim4);
+        text-transform: capitalize;
+      }
+
+      .icon-swatch--pick {
+        appearance: none;
+        cursor: pointer;
+      }
+
+      .icon-swatch--pick:focus-visible {
+        outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+        outline-offset: var(--focus-ring-offset);
+      }
+
+      @media (max-width: 720px) {
+        .material-browser__search-control {
+          grid-template-columns: auto minmax(0, 1fr);
+        }
+
+        .material-browser__count {
+          grid-column: 2;
+        }
+      }
+    </style>
+</head>
+<body data-page="components-icon" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Icon</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Icon</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Local Material Symbols glyph for UI labels.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="icon" data-pattern-live-preview-label="Icon">
+          <h2>Material Symbols browser</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Icon preview.</span>
+          </div>
+          <p class="content-layout__intent material-browser__source">
+            <a href="https://m3.material.io/styles/icons/overview" target="_blank" rel="noopener"><span class="icon icon--symbol" aria-hidden="true">link</span>Material Design Icons</a>
+          </p>
+
+          <div class="material-browser" data-icon-browser data-initial-icon="search">
+            <div class="material-browser__top">
+              <aside class="material-preview" aria-label="Selected Material Symbol">
+                <div class="material-preview__glyph" data-icon-preview data-component-live-preview-stage></div>
+              </aside>
+
+              <form class="material-axis-panel" data-icon-config autocomplete="off">
+                <fieldset class="field-set material-axis" data-layout="inline">
+                  <legend class="field-legend material-axis__label" data-variant="caption">Fill</legend>
+                  <label class="material-axis__option"><input data-icon-axis="fill" name="icon-fill" type="radio" value="0" checked>false</label>
+                  <label class="material-axis__option"><input data-icon-axis="fill" name="icon-fill" type="radio" value="1">true</label>
+                </fieldset>
+
+                <fieldset class="field-set material-axis" data-layout="inline">
+                  <legend class="field-legend material-axis__label" data-variant="caption">Weight</legend>
+                  <label class="material-axis__option"><input data-icon-axis="weight" name="icon-weight" type="radio" value="100">100</label>
+                  <label class="material-axis__option"><input data-icon-axis="weight" name="icon-weight" type="radio" value="200">200</label>
+                  <label class="material-axis__option"><input data-icon-axis="weight" name="icon-weight" type="radio" value="300" checked>300</label>
+                  <label class="material-axis__option"><input data-icon-axis="weight" name="icon-weight" type="radio" value="400">400</label>
+                  <label class="material-axis__option"><input data-icon-axis="weight" name="icon-weight" type="radio" value="500">500</label>
+                  <label class="material-axis__option"><input data-icon-axis="weight" name="icon-weight" type="radio" value="600">600</label>
+                  <label class="material-axis__option"><input data-icon-axis="weight" name="icon-weight" type="radio" value="700">700</label>
+                </fieldset>
+
+                <fieldset class="field-set material-axis" data-layout="inline">
+                  <legend class="field-legend material-axis__label" data-variant="caption">Size</legend>
+                  <label class="material-axis__option"><input data-icon-axis="size" name="icon-size" type="radio" value="16">16px</label>
+                  <label class="material-axis__option"><input data-icon-axis="size" name="icon-size" type="radio" value="20">20px</label>
+                  <label class="material-axis__option"><input data-icon-axis="size" name="icon-size" type="radio" value="24" checked>24px</label>
+                  <label class="material-axis__option"><input data-icon-axis="size" name="icon-size" type="radio" value="32">32px</label>
+                  <label class="material-axis__option"><input data-icon-axis="size" name="icon-size" type="radio" value="48">48px</label>
+                </fieldset>
+              </form>
+            </div>
+
+            <div class="material-browser__search">
+              <label class="sr-only" for="material-icon-search">Material symbol</label>
+              <div class="material-browser__search-control">
+                <span class="icon" aria-hidden="true">search</span>
+                <input id="material-icon-search" data-icon-search type="search" autocomplete="off" spellcheck="false" placeholder="Search Material Symbols">
+                <span class="material-browser__count" data-icon-count></span>
+              </div>
+            </div>
+
+            <div class="material-icon-grid" data-icon-grid aria-label="Material Symbols search results"></div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="usage">
+          <h2>Usage</h2>
+          <p class="content-layout__intent">Start from the smallest canonical markup, then add axes or slots only when needed.</p>
+          <div class="doc-code">
+            <div class="doc-code__toolbar">
+              <div class="doc-code__tabs tab-group" role="tablist" aria-label="Code format">
+                <n-button class="doc-code__tab" surface="transparent" size="14" shape="round" data-tab="html"><span class="button__label">HTML</span></n-button>
+              </div>
+              <n-button class="doc-code__copy" surface="outlined" size="14" shape="round" data-copy><span class="button__label">Copy</span></n-button>
+            </div>
+            <div class="doc-code__panels">
+              <pre class="doc-code__panel" data-panel-format="html" role="tabpanel"><code>&lt;span class=&quot;icon icon--24&quot; aria-hidden=&quot;true&quot;&gt;check&lt;/span&gt;&#10;&#10;&lt;n-icon icon=&quot;check&quot; size=&quot;24&quot;&gt;&lt;/n-icon&gt;</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="product-glyphs">
+          <h2>Product glyphs</h2>
+          <p class="content-layout__intent">nanaOS's subset draws the glyphs nanaOS's own components and catalog use. A product that draws more lists them in its own <code>icons.json</code> and cuts its own subset; no nanaOS release is needed.</p>
+          <n-code mode="read" actions="copy" language="JSON" label="icons.json" copy-label="Copy icons.json">{&#10;  &quot;$schema&quot;: &quot;./node_modules/nanaos/schemas/icons.schema.json&quot;,&#10;  &quot;icons&quot;: [&#10;    &quot;article&quot;,&#10;    &quot;chat_bubble&quot;,&#10;    &quot;sports_esports&quot;&#10;  ],&#10;  &quot;out&quot;: &quot;app/fonts/material-symbols&quot;&#10;}</n-code>
+          <n-code mode="read" actions="copy" language="Shell" label="nanaos-icons commands" copy-label="Copy nanaos-icons commands">npx nanaos-icons build&#10;npx nanaos-icons check&#10;npx nanaos-icons build --source &lt;dir&gt;</n-code>
+          <n-code mode="read" actions="copy" language="JavaScript" label="product font faces" copy-label="Copy product font faces">import &quot;nanaos/css&quot;;&#10;import &quot;./app/fonts/material-symbols/material-symbols.css&quot;;</n-code>
+          <ul>
+            <li><code>nanaos-icons build</code> checks every name against the pinned Material Symbols codepoints, unions the list with nanaOS's registry, and cuts the Outlined face from the pinned upstream font with fill and weight variable and grade and optical size pinned.</li>
+            <li>It writes <code>material-symbols-outlined.subset.woff2</code>, <code>material-symbols.css</code> and <code>material-symbols.subset.json</code> into <code>out</code>. Commit them, and build again after editing <code>icons.json</code> or updating nanaOS.</li>
+            <li>Load <code>material-symbols.css</code> after nanaOS's stylesheet. Its <code>@font-face</code> rule sits in <code>nanaos.product</code>, so it replaces nanaOS's face. Preload the product subset, not the package one.</li>
+            <li><code>nanaos-icons check</code> fails on a glyph the product names in source that its subset lacks, because a missing glyph renders as its literal word, such as <code>sports_esports</code>. Run it in CI. A line holding <code>nanaos-allow-icon</code> is skipped.</li>
+            <li><code>nanaos-icons build</code> fetches each pinned full font once into <code>node_modules/.cache/nanaos-icons/</code> and checks its SHA-256; <code>--source &lt;dir&gt;</code> builds offline from a directory holding the same files.</li>
+          </ul>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build an <code>Icon</code>:</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Icon composition tree" copy-label="Copy Icon composition tree">Icon&#10;└─ default slot (span.icon)</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Icon preview examples">
+            <section class="preview-table" aria-labelledby="icon-default-style-title">
+              <h4 id="icon-default-style-title" class="typography-title-16 preview-table__heading">Default style</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Icon default style preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-icon icon="check" size="24"></n-icon>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Icon default style properties">
+                    <div><dt>icon=</dt><dd>check</dd></div>
+                    <div><dt>size=</dt><dd>24</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="glyphs" aria-labelledby="icon-glyphs-preview-title">
+              <h4 id="icon-glyphs-preview-title" class="typography-title-16 preview-table__heading">Glyphs</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Icon glyphs preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Default</th>
+                    <td><div class="data-table__preview-items">
+                      <n-icon icon="check" size="24"></n-icon>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Filled</th>
+                    <td><div class="data-table__preview-items">
+                      <n-icon icon="bookmark" size="32" fill></n-icon>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="accessibility" aria-labelledby="icon-accessibility-preview-title">
+              <h4 id="icon-accessibility-preview-title" class="typography-title-16 preview-table__heading">Accessibility</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Icon accessibility preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Labeled</th>
+                    <td><div class="data-table__preview-items">
+                      <n-icon icon="warning" label="Warning" decorative="false"></n-icon>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="bundled-icons" aria-labelledby="preview-table-bundled-icons">
+              <h4 id="preview-table-bundled-icons" class="typography-title-16 preview-table__heading">Bundled icons</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Bundled icons">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">Icons shipped with nanaOS. Click any icon to open it in the Material Symbols browser above.</div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Details</th>
+                    <td><div class="data-table__preview-items"><div data-bundled-icons></div></div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Icon relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Icon used in references">
+                      <a href="../patterns/header.html"><n-tag>Header</n-tag></a>
+                      <n-tag>Playground</n-tag>
+                      <a href="../patterns/search-dialog.html"><n-tag>Search Dialog</n-tag></a>
+                      <a href="../patterns/worksheet.html"><n-tag>Worksheet</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="icon-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="icon-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Icon</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Recipe-backed icon glyph. Web Component renders an internal .icon span backed by local Material Symbols fonts; static .icon class markup remains supported.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Icon API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>icon</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>16</code></span> <span class="recipe-api__value"><code>20</code></span> <span class="recipe-api__value" data-default><code>24</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>32</code></span> <span class="recipe-api__value"><code>48</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>decorative</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>fill</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Material browser</span></a>
+                <a class="table-of-contents__link list__item" href="#usage"><span class="list__item-label">Usage</span></a>
+                <a class="table-of-contents__link list__item" href="#product-glyphs"><span class="list__item-label">Product glyphs</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

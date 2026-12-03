@@ -1,0 +1,160 @@
+{
+  "_generated": "Generated from src/patterns/content-layout/content-layout.recipe.ts. Do not edit by hand.",
+  "name": "Content Layout",
+  "slug": "content-layout",
+  "owner": "pattern",
+  "guideSource": "src/patterns/content-layout/content-layout.guide.json",
+  "omitProps": [
+    "slot",
+    "kind",
+    "headingSize"
+  ],
+  "tag": "n-content-layout",
+  "description": "The official Web Component interface for the Content Layout pattern.",
+  "version": "1.0.0",
+  "source": "src/patterns/content-layout/content-layout.recipe.ts",
+  "summary": "Compose existing public components through the Content Layout pattern.",
+  "reconciliation": {
+    "signals": [
+      "content-layout"
+    ],
+    "supported": [
+      "content-layout"
+    ]
+  },
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "binding": "attribute",
+      "default": "neutral",
+      "description": "Selects System neutral or Brand colors. Forward the same appearance to composed public components; an explicitly authored child appearance remains independent."
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "binding": "attribute",
+      "default": "16",
+      "description": "size anchors body font size and forwards the Content Blocks reading scale for H1–H4 and body, and coordinates document-shell row gaps, typed article margins, header/section margins, the size context of the Page Header placed as the header, text-composition leaf addresses, and participating child component size APIs through Size Relations. Caption text remains Body 14 with foreground-dim3 at every size; media figure captions use Body 14 and foreground-dim3. Other native text and the Page Header placed as the header use foreground-dim1, and the root carries foreground-dim1 as the lane's reading colour, so a child that paints no colour of its own (an inline figure, an illustration, a demo) inherits it; child internals remain owned by their components."
+    },
+    {
+      "name": "lane",
+      "attribute": "lane",
+      "type": [
+        "600",
+        "720",
+        "800",
+        "1000",
+        "1200",
+        "1600",
+        "2000",
+        "full"
+      ],
+      "binding": "attribute",
+      "default": "720",
+      "description": "lane selects the inherited block default through data-lane; a direct block can override its lane with lane."
+    },
+    {
+      "name": "borderRadius",
+      "attribute": "border-radius",
+      "type": [
+        "0",
+        "4",
+        "8",
+        "12",
+        "16",
+        "24",
+        "32"
+      ],
+      "binding": "attribute",
+      "description": "Sets the composition's one corner radius; there is no default. Numeric values map directly to --border-radius-* tokens. When written, Media, Card, Callout, Table, and Diagram inside paint this value in place of their own border-radius (the layout wins); when omitted, each keeps its own. Figure and gallery containers stay unclipped."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "type": "object",
+      "binding": "attribute",
+      "description": "Structured pattern content and runtime options. Scalar host properties take precedence when supplied."
+    }
+  ],
+  "variants": {
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "lane": [
+      "600",
+      "720",
+      "800",
+      "1000",
+      "1200",
+      "1600",
+      "2000",
+      "full"
+    ],
+    "borderRadius": [
+      "0",
+      "4",
+      "8",
+      "12",
+      "16",
+      "24",
+      "32"
+    ]
+  },
+  "defaults": {
+    "appearance": "neutral",
+    "size": "16",
+    "lane": "720"
+  },
+  "slots": [
+    {
+      "className": "content-layout__content",
+      "name": "default",
+      "description": "Existing public components and authored pattern regions.",
+      "element": "slot"
+    }
+  ],
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "capabilities": {},
+  "accessibility": {
+    "ariaRequirements": [
+      "Preserve the accessible names and semantics of composed content."
+    ]
+  },
+  "semantics": {
+    "root": {
+      "element": "n-content-layout",
+      "class": "content-layout"
+    }
+  },
+  "constraints": [
+    "The pattern owns composition; child components retain their public APIs and interaction ownership."
+  ],
+  "examples": [
+    {
+      "id": "composition",
+      "title": "Content Layout",
+      "group": "Content Layout",
+      "html": "<n-content-layout><p class=\"content-block\" data-kind=\"body\" data-content-size=\"16\">Document content.</p></n-content-layout>",
+      "webComponentHtml": "<n-content-layout><p class=\"content-block\" data-kind=\"body\" data-content-size=\"16\">Document content.</p></n-content-layout>"
+    }
+  ]
+}

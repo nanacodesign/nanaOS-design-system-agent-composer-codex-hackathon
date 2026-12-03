@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/progress/progress.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Progress - nanaOS</title>
+  <meta name="description" content="Progress bar or ring for determinate and indeterminate task status.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <style data-component-preview-style="progress">
+      [data-playground-id="progress-playground"] .playground__preview.recipe-playground-preview {
+        inline-size: var(--container-320);
+        max-inline-size: var(--container-full);
+      }
+
+      /* width=full fills the stage, so the bar shows how far it stretches. */
+      [data-playground-id="progress-playground"] .playground__preview.recipe-playground-preview:has(n-progress[width="full"]:not([circular])) {
+        inline-size: var(--container-full);
+      }
+    </style>
+</head>
+<body data-page="components-progress" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Progress</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Progress</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Progress bar or ring for determinate and indeterminate task status.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="progress" data-pattern-live-preview-label="Progress">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Progress preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="progress-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="recipe-playground-stage" data-playground-source="src/components/progress/progress.recipe.ts#playgroundStage" aria-label="Progress playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-progress label="Upload progress" value="56"></n-progress></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <div class="playground__mode-control" role="group" aria-label="mode"><n-radio-group label="mode" name="mode" value="single" orientation="horizontal"><n-radio size="14" name="mode" value="single" label="Single" checked><span>Single</span></n-radio>
+                  <n-radio size="14" name="mode" value="group" label="Group"><span>Group</span></n-radio></n-radio-group></div>
+
+                  <n-field class="configuration__field" label="appearance">
+                    <span slot="label" class="configuration__label">appearance</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="appearance"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="value" data-playground-info="Choose a percentage from 0 to 100.">
+                    <span slot="label" class="configuration__label">value</span>
+                  <n-input size="14" type="number" label="" show-label="false" data-prop="value" value="56" min="0" max="100" step="1"></n-input>
+                  </n-field>
+
+                  <input type="hidden" data-prop="label" value="Upload progress">
+
+                  <n-field class="configuration__field" label="show-value" orientation="horizontal">
+                    <span slot="label" class="configuration__label">show-value</span>
+                  <n-switch size="14" data-prop="showValue" label="" checked></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="circular" orientation="horizontal">
+                    <span slot="label" class="configuration__label">circular</span>
+                  <n-switch size="14" data-prop="circular" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="width" data-playground-visible-when="circular:false">
+                    <span slot="label" class="configuration__label">width</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="bounded:bounded|full:full" value="bounded" default-value="bounded" data-prop="width"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="ring-size" data-playground-visible-when="circular:true" hidden  data-playground-info="16 sits in a toolbar row with the value beside it; 40 stands over a picture being uploaded, with the value inside the ring.">
+                    <span slot="label" class="configuration__label">ring-size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="16:16|40:40" value="16" default-value="16" data-prop="ringSize"></n-toggle-group>
+                  </n-field>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Progress AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Progress with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Progress","tag":"n-progress","hasSlot":false,"props":[{"name":"appearance","attribute":"appearance","description":"neutral keeps the System indicator and track; brand uses Brand primary on the recessed surface.","default":"neutral","boolean":false},{"name":"value","attribute":"value","description":"Current numeric value.","default":"56","boolean":false},{"name":"min","attribute":"min","description":"Minimum value.","default":"0","boolean":false},{"name":"max","attribute":"max","description":"Maximum value.","default":"100","boolean":false},{"name":"label","attribute":"label","description":"Progress label.","default":"Upload progress","boolean":false},{"name":"showValue","attribute":"show-value","description":"Show the formatted percentage value: above the bar, or beside the ring with circular.","default":"true","boolean":true},{"name":"circular","attribute":"circular","description":"Draws a compact ring at the Spinner 16 geometry instead of the bar, for toolbars and other tight rows.","default":"false","boolean":true},{"name":"ringSize","attribute":"ring-size","description":"Diameter of the circular ring in pixels.","default":"16","boolean":false},{"name":"width","attribute":"width","description":"bounded keeps the bar within its 320 toolbar width; full stretches it across the available space, for a result list or a reading lane.","default":"bounded","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Progress playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="progress-playground">&lt;n-progress label=&quot;Upload progress&quot; value=&quot;56&quot;&gt;&lt;/n-progress&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html"><n-progress appearance="{{appearance}}" label="{{label}}" value="{{value}}" min="0" max="100" show-value="{{showValue}}"{{#circular}} circular ring-size="{{ringSize}}"{{/circular}}{{#width}} width="{{width}}"{{/width}}></n-progress></script>
+            <script type="text/plain" data-format="scss">@use "src/components/progress/progress";
+
+[data-playground-id="progress-playground"] .playground__preview.recipe-playground-preview {
+  inline-size: var(--container-320);
+  max-inline-size: var(--container-full);
+}
+
+/* width=full fills the stage, so the bar shows how far it stretches. */
+[data-playground-id="progress-playground"] .playground__preview.recipe-playground-preview:has(n-progress[width="full"]:not([circular])) {
+  inline-size: var(--container-full);
+}
+  </script>
+            <script type="text/plain" data-format="json">{ "component": "Progress", "example": "{{mode}}", "properties": { "appearance": "{{appearance}}", "value": "{{value}}", "label": "{{label}}", "show-value": "{{showValue}}", "circular": "{{circular}}"{{#circular}}, "ring-size": "{{ringSize}}"{{/circular}}{{#width}}, "width": "{{width}}"{{/width}} } }</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Progress preview examples">
+            <section class="preview-table" aria-labelledby="progress-default-style-title">
+              <h4 id="progress-default-style-title" class="typography-title-16 preview-table__heading">Label</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Progress label preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-progress label="Upload progress" value="56"></n-progress>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Progress label properties">
+                    <div><dt>value=</dt><dd>56</dd></div>
+                    <div><dt>label=</dt><dd>Upload progress</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="examples" aria-labelledby="progress-examples-preview-title">
+              <h4 id="progress-examples-preview-title" class="typography-title-16 preview-table__heading">Examples</h4>
+              <p class="preview-table__note">Label displays the task and percentage.</p>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Progress examples preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Label</th>
+                    <td><div class="data-table__preview-items">
+                      <n-progress label="Upload progress" value="56"></n-progress>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="appearance" aria-labelledby="progress-appearance-preview-title">
+              <h4 id="progress-appearance-preview-title" class="typography-title-16 preview-table__heading">Appearance</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Progress appearance preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">brand</th>
+                    <td><div class="data-table__preview-items">
+                      <n-progress appearance="brand" label="Upload progress" value="56"></n-progress>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="width" aria-labelledby="progress-width-preview-title">
+              <h4 id="progress-width-preview-title" class="typography-title-16 preview-table__heading">Width</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Progress width preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">width=bounded</th>
+                    <td><div class="data-table__preview-items">
+                      <n-progress width="bounded" label="Use the colour the machine recommends" value="68"></n-progress>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">width=full</th>
+                    <td><div class="data-table__preview-items">
+                      <n-progress width="full" label="Use the colour the machine recommends" value="68"></n-progress>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="circular" aria-labelledby="progress-circular-preview-title">
+              <h4 id="progress-circular-preview-title" class="typography-title-16 preview-table__heading">Circular</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Progress circular preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">circular</th>
+                    <td><div class="data-table__preview-items">
+                      <n-progress circular label="Context usage" value="24"></n-progress>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">ring-size 40</th>
+                    <td><div class="data-table__preview-items">
+                      <n-progress circular ring-size="40" label="Uploading" value="56"></n-progress>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Progress relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Related</th>
+                  <td><span class="content-layout__note">No catalog relationships declared yet.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="progress-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="progress-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Progress</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">The consumer controls the value; Progress exposes determinate and indeterminate status as a bar or, with circular, as a compact ring.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Progress API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>appearance</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>neutral</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>brand</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>value</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>0</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>min</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>0</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>max</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>100</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Progress</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>show-value</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>circular</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>ring-size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>40</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>width</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>bounded</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>full</code></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

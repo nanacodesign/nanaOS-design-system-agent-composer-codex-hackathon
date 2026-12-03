@@ -1,0 +1,198 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/nanacodesign/nanaOS-agentic-design-system/schemas/brand.config.schema.json",
+  "title": "nanaOS Brand Machine input",
+  "description": "Authored Seed, options, and role/theme color edits. The shared Brand Machine derives final Primitive values, semantic references, CSS, and diagnostics from this input.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "seed"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "seed": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Seed input in #RGB, #RGBA, #RRGGBB, #RRGGBBAA, or CSS oklch() form. Effective values round L/H half-up to integers, truncate C to four decimals, and truncate alpha to an integer percentage before generation, naming, display, and export. Generated Brand roles preserve Seed hue and adjust chroma with lightness; Seed chroma is not fixed across the palette. Original input text may be retained separately as metadata."
+    },
+    "themes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "light",
+          "dark"
+        ]
+      },
+      "description": "Website themes included in diagnostics. Omission supports both themes. Both palettes and all saved edits remain available internally when support changes."
+    },
+    "gamuts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true,
+      "contains": {
+        "const": "srgb"
+      },
+      "items": {
+        "enum": [
+          "srgb",
+          "p3"
+        ]
+      },
+      "default": [
+        "srgb",
+        "p3"
+      ],
+      "description": "Display gamuts the Brand ships. srgb is every Brand's base. With p3 (the default) every generated Primitive gets a Display P3 value at the same L and H (the Seed's sRGB gamut fraction applied to the P3 maximum), every pair is measured in both gamuts, and the differing Primitives are exported under @media (color-gamut: p3). [\"srgb\"] opts out; sRGB output is byte identical either way."
+    },
+    "seedTheme": {
+      "enum": [
+        "light",
+        "dark"
+      ],
+      "description": "The theme whose resting primary paints the Seed as entered; the other theme's rest is fitted to its contrast pairs. Defaults to light, or to the only theme when themes lists one. Must be one of themes."
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable brand name used by the catalog and generated comments."
+    },
+    "brandCode": {
+      "type": "string",
+      "pattern": "^(?!a[0-9]+$)[a-z][a-z0-9]*$",
+      "description": "Final Primitive suffix: Banana uses ba, Apple uses ap, nana uses na. Local to each download, not globally registered. Choose distinct codes and regenerate when combining brands. Omission derives the first two ASCII letters of name, or brand."
+    },
+    "exportPolicy": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "acknowledge",
+        "strict",
+        null
+      ],
+      "default": null,
+      "description": "Undecided unless set. acknowledge requires warning acknowledgement before export; strict blocks export when warnings remain. Preview and draft editing remain available."
+    },
+    "contrastStandard": {
+      "enum": [
+        "apca",
+        "wcag"
+      ],
+      "default": "apca",
+      "description": "Diagnostic standard that decides pass/fail for this Brand. apca (default) uses nanaOS's APCA Lc tiers; wcag uses WCAG 2.2 ratios (1.4.3 4.5:1, 1.4.11 3:1). The other standard is always reported as reference. Generated colors always use the APCA derivation rule; switching this setting preserves colors and saved customizations. Recommendations and export eligibility follow the selected diagnostic standard. System colors are always audited with APCA."
+    },
+    "customizations": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "targets",
+          "color"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "targets": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "role",
+                "theme"
+              ],
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "primary",
+                    "primary-hover",
+                    "primary-pressed",
+                    "ink",
+                    "tone-dim1",
+                    "tone-dim2",
+                    "tone-dim4",
+                    "hover-background",
+                    "active-background",
+                    "selected-background"
+                  ]
+                },
+                "theme": {
+                  "enum": [
+                    "light",
+                    "dark"
+                  ]
+                }
+              }
+            }
+          },
+          "color": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Explicit user color in a supported hex or oklch() form. L/H round half-up to integers, C truncates to four decimals, and alpha truncates to an integer percentage. Saved L/C/alpha remain authoritative while hue follows the Seed. Contrast concerns are reported without silently replacing valid edits."
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "seedTheme"
+        ],
+        "properties": {
+          "seedTheme": {
+            "const": "light"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "themes": {
+            "contains": {
+              "const": "light"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "seedTheme"
+        ],
+        "properties": {
+          "seedTheme": {
+            "const": "dark"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "themes": {
+            "contains": {
+              "const": "dark"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

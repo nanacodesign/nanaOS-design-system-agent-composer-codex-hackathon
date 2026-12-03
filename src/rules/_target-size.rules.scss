@@ -1,0 +1,37 @@
+// =============================================================================
+// Rule: Minimum Target Size — WCAG 2.5.8 (AA)
+//
+// All interactive elements MUST meet the nanaOS 32×32px minimum target.
+// This stays above WCAG 2.5.8's 24×24px AA floor. Use the enhanced 44×44px
+// target for controls that benefit from a larger activation area.
+// This rule ENFORCES what semantics/target-size/_target-size.scss DEFINES.
+//
+// AI agents: This is a constraint. Never generate interactive elements smaller
+// than var(--target-size-32).
+// =============================================================================
+
+// Enforcement mixin — apply to all interactive components
+@mixin enforce-target-size($size: var(--target-size-32)) {
+  min-width: #{$size};
+  min-height: #{$size};
+}
+
+// Outset target — the activation area reaches past the visible mark instead of
+// padding it, so a parent's gap is the visible gap. Apply to an absolutely
+// positioned hit surface (a native input over its option row): it spans the
+// row, which keeps at least $size inline, and grows to at least $size in the
+// block axis, centered on the row. Stack outset rows at least $size apart
+// (pitch) so their targets never overlap.
+@mixin enforce-target-size-outset($size: var(--target-size-32)) {
+  inset-inline: 0;
+  inset-block: 50% auto;
+  block-size: var(--container-full);
+  min-block-size: #{$size};
+  translate: 0 -50%;
+}
+
+// Enhanced target — opt in for controls that need a larger activation area.
+@mixin enforce-target-size-enhanced {
+  min-width: var(--target-size-44);
+  min-height: var(--target-size-44);
+}

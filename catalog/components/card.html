@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/card/card.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Card - nanaOS</title>
+  <meta name="description" content="Composable surface for content and actions about a single subject.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <style data-component-preview-style="card">
+      .card-preview-cell {
+        /*
+          Preview-only width frame for the reference layout.
+
+          Do not copy this wrapper as part of the Card API. The Card component stays
+          fluid with inline-size: 100% and intentionally does not set width, height,
+          max-width, or max-height. Product code owns those values at the layout
+          boundary: a grid cell, a sidebar slot, a dialog body, or a consumer class
+          such as .profile-card { inline-size: var(--container-360); }.
+
+          This frame exists only so the catalog can show documented reference widths
+          without clipping content or teaching consumers that Card should carry
+          intrinsic page sizing.
+        */
+        inline-size: min(var(--container-full), var(--dimension-360));
+        display: grid;
+        gap: var(--spacing-12);
+      }
+
+      .card-preview-cell--wide {
+        inline-size: min(var(--container-full), var(--container-520));
+      }
+
+      .card-preview-cell > :is(.card, n-card),
+      .card-preview-cell > n-card > .card {
+        inline-size: var(--container-full);
+      }
+
+      .preview-table[data-preview="media-placement"] .data-table--preview > tbody > tr:has(.card[data-media-placement^="inline"]) .data-table__preview-items {
+        padding-block-start: var(--spacing-16);
+        padding-block-end: var(--spacing-16);
+      }
+
+      .card-drag-demo {
+        position: relative;
+        display: grid;
+        gap: var(--spacing-8);
+        inline-size: min(var(--container-full), var(--container-520));
+      }
+
+      .card-drag-demo__items {
+        display: grid;
+        gap: var(--spacing-8);
+      }
+
+      .card-drag-demo__item.card {
+        grid-template-columns:
+          var(--spacing-8)
+          var(--dimension-24)
+          var(--spacing-8)
+          minmax(var(--dimension-0), 1fr)
+          var(--spacing-16);
+        grid-template-areas: ". drag . text .";
+        /* Size rule: sortable demo cards carry no data-size attribute, so their
+           padding must match the Card default size (16). Do not drop this to 12 —
+           12 is the opt-in [data-size="12"] modifier, not the default. */
+        padding-block: var(--spacing-16);
+        transition:
+          border-color var(--enter-200),
+          background-color var(--enter-200),
+          box-shadow var(--enter-200),
+          transform var(--enter-200);
+      }
+
+      .card-drag-demo__item.card > .card__drag-handle {
+        position: relative;
+        grid-area: drag;
+        grid-column: 2;
+        grid-row: 1;
+        align-self: start;
+        justify-self: start;
+        inset-block-start: var(--spacing-negative-4);
+        inline-size: var(--dimension-24);
+        block-size: var(--dimension-24);
+        min-inline-size: var(--dimension-24);
+        min-block-size: var(--dimension-24);
+      }
+
+      .card-drag-demo__item.card > .typography-composition {
+        grid-area: text;
+        grid-column: 4;
+        grid-row: 1;
+        min-inline-size: var(--dimension-0);
+        align-self: start;
+      }
+
+      .card-drag-demo__item[draggable="true"] {
+        cursor: grab;
+      }
+
+      .card-drag-demo__item[draggable="true"]:active {
+        cursor: grabbing;
+      }
+
+      .card-drag-demo__item[data-drop-target] {
+        border-color: var(--border-a80);
+        background: var(--state-active-background);
+      }
+
+      .card-drag-demo__item[data-dragged] {
+        transform: translateY(var(--spacing-negative-1));
+      }
+
+      .card-drag-demo__status {
+        position: absolute;
+        inline-size: var(--dimension-1);
+        block-size: var(--dimension-1);
+        margin: var(--spacing-0);
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .card-supported-token-list {
+        grid-template-columns: minmax(var(--track-160), max-content) minmax(0, 1fr);
+      }
+
+      .card-surface-nesting-demo {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(var(--track-140), 1fr));
+        gap: var(--spacing-16);
+        box-sizing: border-box;
+        inline-size: min(var(--container-full), var(--container-720));
+        padding: var(--spacing-16);
+        /* No background here by design: the wrapper carries data-surface, so the
+           surface-elevation rule paints it — the group at depth 1 and the
+           six sibling cards one rung apart at depth 2 (dark: 20 -> 22; light: dim1
+           wrapper under white cards). The keyline keeps the group edge readable in
+           dark, where depth 1 lands on the page plane. */
+        border: var(--border-width-1) solid var(--border-a20);
+        border-radius: var(--border-radius-12);
+      }
+
+      .card-surface-nesting-demo > :is(.card, n-card),
+      .card-surface-nesting-demo > n-card > .card {
+        inline-size: var(--container-full);
+      }
+
+
+      /* Parent movement composition owns keyboard focus on its movable list items. */
+      :where(html:not([data-focus-source="pointer"])) .card-drag-demo__item:focus-visible {
+        outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+        outline-offset: var(--focus-ring-offset-2);
+      }
+
+      [data-playground-id="card-playground"] [data-playground-stage] {
+        inline-size: min(var(--container-full), var(--dimension-360));
+      }
+
+      [data-playground-id="card-playground"] [data-playground-stage] > n-card,
+      [data-playground-id="card-playground"] [data-playground-stage] > n-card > .card {
+        inline-size: var(--container-full);
+      }
+    </style>
+</head>
+<body data-page="components-card" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Card</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Card</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Neutral surface for summaries and navigation.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="card" data-pattern-live-preview-label="Card">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Card preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="card-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="legacy-build-template" data-playground-source="scripts/catalog/recipe-pages/collections.mjs#cardPlaygroundHtmlTemplate" aria-label="Card playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-card surface="filled-hairline" size="16"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Header title</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Start with only the content the card needs. Compose nested UI directly.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Subhead</span></span></div></n-card></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <div class="configuration__field-set-group" data-field-gap="24">
+                  <n-field-set class="configuration__field-set" kind="section" data-playground-section="card-props">
+                    <span slot="legend" class="configuration__legend">Card Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field-set class="configuration__field-set" kind="question" data-content-slot-rules="{&quot;values&quot;:[&quot;leading&quot;,&quot;media&quot;,&quot;select&quot;,&quot;media-tag&quot;,&quot;content&quot;,&quot;top-action&quot;,&quot;footer&quot;],&quot;defaults&quot;:[&quot;media&quot;,&quot;content&quot;],&quot;allowEmpty&quot;:true}" data-content-slot-owner="card" data-content-slot-trailing="trailing">
+                    <span slot="legend" class="configuration__legend">slots</span>
+                    <div class="field-set configuration__options" data-layout="inline">
+                    <n-checkbox size="14" data-prop="slots" data-value="leading" data-separator=" " value="leading" label="leading"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="media" data-separator=" " value="media" label="media" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="select" data-separator=" " value="select" label="select"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="media-tag" data-separator=" " value="media-tag" label="media-tag"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="content" data-separator=" " value="content" label="content" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="top-action" data-separator=" " value="top-action" label="top-action"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="footer" data-separator=" " value="footer" label="footer"></n-checkbox>
+                    </div>
+                  </n-field-set>
+
+                  <n-field class="configuration__field" label="interactive" orientation="horizontal"  data-playground-info="Enables Card feedback for action compositions. Supply a native Button for keyboard activation; the Card itself remains an article.">
+                    <span slot="label" class="configuration__label">interactive</span>
+                  <n-switch size="14" data-prop="interactive" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="selected" orientation="horizontal"  data-playground-info="Draws the card selected: a primary border on a framed card, or round the picture of a separate placement. With the select slot on, it checks the slot's Checkbox, which draws the same state.">
+                    <span slot="label" class="configuration__label">selected</span>
+                  <n-switch size="14" data-prop="selected" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="surface">
+                    <span slot="label" class="configuration__label">surface</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="outlined:outlined|elevated:elevated|filled:filled|filled-hairline:filled-hairline" value="filled-hairline" default-value="filled-hairline" data-prop="surface"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="border-radius">
+                    <span slot="label" class="configuration__label">border-radius</span>
+                  <n-select label items="0:0|4:4|8:8|12:12|16:16|24:24|32:32" value="16" default-value="16" data-prop="borderRadius"></n-select>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="size"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="truncate" data-playground-info="none wraps every line of the copy. ellipsis keeps the title, the body and the tag row to one line each and ends what does not fit in an ellipsis.">
+                    <span slot="label" class="configuration__label">truncate</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="none:none|ellipsis:ellipsis" value="none" default-value="none" data-prop="truncate"></n-toggle-group>
+                  </n-field>
+
+                  <n-field-set class="configuration__field-set" kind="question" data-playground-info="Applies to a Card with click-area card or an interactive action Card. The preview's title is the card's link while the footer slot is off; nested actions keep their own feedback. Select any combination; clear all to disable effects without removing the link.">
+                    <span slot="legend" class="configuration__legend">hoverEffects</span>
+                    <div class="field-set configuration__options" data-layout="inline">
+                    <n-checkbox size="14" data-prop="hoverEffects" data-value="border" data-separator=" " value="border" label="border"></n-checkbox>
+                    <n-checkbox size="14" data-prop="hoverEffects" data-value="shadow" data-separator=" " value="shadow" label="shadow" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="hoverEffects" data-value="media-zoom" data-separator=" " value="media-zoom" label="media-zoom" checked></n-checkbox>
+                    </div>
+                  </n-field-set>
+
+                  <n-field class="configuration__field" label="click-area" data-playground-info="card makes the whole card the target of its primary action: the title link, or the footer Open button when the footer slot is on. That action stays the one keyboard stop, its keyboard ring is drawn on the card's edge, and a click anywhere else on the card follows it. The preview's Open shows the video in a Dialog.">
+                    <span slot="label" class="configuration__label">click-area</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="action:action|card:card" value="card" default-value="action" data-prop="clickArea"></n-toggle-group>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-playground-section="card-media">
+                    <span slot="legend" class="configuration__legend">Media</span>
+                    <div class="field-group configuration__options">
+                  <n-field class="configuration__field" label="media-placement">
+                    <span slot="label" class="configuration__label">media-placement</span>
+                  <n-select label items="top:top|top-inner:top-inner|top-separate:top-separate|bottom:bottom|bottom-inner:bottom-inner|bottom-separate:bottom-separate|inline-start:inline-start|inline-start-inner:inline-start-inner|inline-start-separate:inline-start-separate|inline-end:inline-end|inline-end-inner:inline-end-inner|inline-end-separate:inline-end-separate" value="top" default-value="top" data-prop="mediaPlacement"></n-select>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="media-ratio">
+                    <span slot="label" class="configuration__label">media-ratio</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="16-9:16-9|3-2:3-2|1-1:1-1" value="16-9" default-value="16-9" data-prop="mediaRatio"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="media-border">
+                    <span slot="label" class="configuration__label">media-border</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="none:none|auto:auto" value="none" default-value="none" data-prop="mediaBorder"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="media-size">
+                    <span slot="label" class="configuration__label">media-size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="auto:auto|match-content:match-content" value="auto" default-value="auto" data-prop="mediaSize"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="media-tone">
+                    <span slot="label" class="configuration__label">media-tone</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="color:color|grayscale:grayscale" value="color" default-value="color" data-prop="mediaTone"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="media-playback" data-playground-info="hover swaps the preview image for a muted video loop. It plays while the pointer is over the card or focus is inside it.">
+                    <span slot="label" class="configuration__label">media-playback</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="none:none|hover:hover" value="none" default-value="none" data-prop="mediaPlayback"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="media-loading" orientation="horizontal"  data-playground-info="The picture's file is still uploading: the picture rests grey and still, and a Spinner turns at its centre. The card's words say how far it is.">
+                    <span slot="label" class="configuration__label">media-loading</span>
+                  <n-switch size="14" data-prop="mediaLoading" label=""></n-switch>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-playground-enabled-when="slots:select" description="Check select in slots, under Card Props, to put a Checkbox in the card. These options then apply to it." data-playground-section="card-select">
+                    <span slot="legend" class="configuration__legend">Select slot</span>
+                    <div class="field-group configuration__options">
+                  <n-field class="configuration__field" label="shape" data-playground-info="The shape of the Checkbox in the select slot, its own shape prop: rectangle is a box, round a circle.">
+                    <span slot="label" class="configuration__label">shape</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="rectangle:rectangle|round:round" value="rectangle" default-value="rectangle" data-prop="selectShape"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="select-placement" data-playground-info="The corner of the picture the select slot stands in: top-start, as a file grid shows it, or bottom-end, as a photo grid shows it.">
+                    <span slot="label" class="configuration__label">select-placement</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="top-start:top-start|bottom-end:bottom-end" value="top-start" default-value="top-start" data-prop="selectPlacement"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="select-visibility" data-playground-info="auto-hide shows the slot on hover, on keyboard focus and while it is checked. On a touch screen it stays hidden and a held touch presses it.">
+                    <span slot="label" class="configuration__label">select-visibility</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="visible:visible|auto-hide:auto-hide" value="visible" default-value="visible" data-prop="selectVisibility"></n-toggle-group>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  </div>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Card AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Card with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Card","tag":"n-card","hasSlot":true,"props":[{"name":"hoverEffects","attribute":"hover-effects","description":"Space-separated visual effects for a Card with clickArea=\"card\" or marked interactive: border, shadow, media-zoom.","default":"shadow media-zoom","boolean":false},{"name":"surface","attribute":"surface","description":"Card surface, Container style's filled set.","default":"filled-hairline","boolean":false},{"name":"borderRadius","attribute":"border-radius","description":"Outer card corner radius in pixels.","default":"16","boolean":false},{"name":"size","attribute":"size","description":"Base text size in pixels.","default":"16","boolean":false},{"name":"mediaPlacement","attribute":"media-placement","description":"Placement contract for .card__media.","default":"top","boolean":false},{"name":"mediaRatio","attribute":"media-ratio","description":"Media ratio for .card__media.","default":"16-9","boolean":false},{"name":"mediaBorder","attribute":"media-border","description":"Optional media boundary.","default":"none","boolean":false},{"name":"mediaSize","attribute":"media-size","description":"Inline media sizing strategy.","default":"auto","boolean":false},{"name":"mediaTone","attribute":"media-tone","description":"Colour of .card__media at rest.","default":"color","boolean":false},{"name":"mediaPlayback","attribute":"media-playback","description":"Video behavior for a video in .card__media.","default":"none","boolean":false},{"name":"clickArea","attribute":"click-area","description":"Pointer target of the card's primary action.","default":"action","boolean":false},{"name":"actionPlacement","attribute":"action-placement","description":"Where nested action components are placed: top action, footer action row, both, or none.","default":"none","boolean":false},{"name":"actionPreset","attribute":"action-preset","description":"Action content preset used by documentation and preview tooling.","default":"icon","boolean":false},{"name":"interactive","attribute":"interactive","description":"Enables hover and press feedback for a consumer-owned action Card that has no single primary action for clickArea=\"card\".","default":"false","boolean":true},{"name":"dragged","attribute":"dragged","description":"Dragged visual state.","default":"false","boolean":true},{"name":"selected","attribute":"selected","description":"Draws the card selected: a persistent primary border on a framed card, or round the picture of a separate placement, which has no frame.","default":"false","boolean":true},{"name":"selectPlacement","attribute":"select-placement","description":"The corner of the picture the select slot stands in: top-start, as a file grid shows it, or bottom-end, as a photo grid shows it.","default":"top-start","boolean":false},{"name":"selectVisibility","attribute":"select-visibility","description":"When the select slot shows.","default":"visible","boolean":false},{"name":"truncate","attribute":"truncate","description":"How the copy's lines end when they are longer than the card.","default":"none","boolean":false},{"name":"mediaLoading","attribute":"media-loading","description":"The picture's file is still uploading.","default":"false","boolean":true},{"name":"mediaLoadingLabel","attribute":"media-loading-label","description":"Accessible name of the Spinner over a picture still uploading, such as Uploading launch-film.mp4; the Spinner's status says it.","default":"Loading","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Card playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="card-playground">&lt;n-card surface=&quot;filled-hairline&quot; size=&quot;16&quot;&gt;&lt;div class=&quot;typography-composition&quot; data-gap=&quot;16&quot; data-composition-id=&quot;g16/title:16/body:14/tag:14&quot;&gt;&lt;strong class=&quot;typography-title-16&quot; data-composition-role=&quot;title&quot; data-composition-slot=&quot;title&quot;&gt;Header title&lt;/strong&gt;&lt;span class=&quot;typography-body-14&quot; data-composition-role=&quot;body&quot; data-composition-slot=&quot;body&quot;&gt;Start with only the content the card needs. Compose nested UI directly.&lt;/span&gt;&lt;span class=&quot;typography-composition__tag-row&quot; data-composition-role=&quot;tag&quot; data-composition-slot=&quot;tag-row&quot;&gt;&lt;span class=&quot;tag&quot;&gt;Subhead&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/n-card&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html"><n-card{{#interactive}} interactive{{/interactive}}{{^slotsSelect}}{{#selected}} selected{{/selected}}{{/slotsSelect}}{{#slotsSelect}} select-placement="{{selectPlacement}}" select-visibility="{{selectVisibility}}"{{/slotsSelect}} hover-effects="{{hoverEffects}}" surface="{{surface}}" border-radius="{{borderRadius}}" size="{{size}}"{{#slotsMedia}} media-placement="{{mediaPlacement}}" media-ratio="{{mediaRatio}}" media-border="{{mediaBorder}}" media-size="{{mediaSize}}"{{#mediaToneGrayscale}} media-tone="grayscale"{{/mediaToneGrayscale}}{{#mediaPlaybackHover}} media-playback="hover"{{/mediaPlaybackHover}}{{#mediaLoading}} media-loading{{/mediaLoading}}{{/slotsMedia}}{{#clickAreaCard}} click-area="card"{{/clickAreaCard}}{{#truncateEllipsis}} truncate="ellipsis"{{/truncateEllipsis}} action-placement="{{#slotsTopAction}}{{#slotsFooter}}both{{/slotsFooter}}{{^slotsFooter}}top{{/slotsFooter}}{{/slotsTopAction}}{{^slotsTopAction}}{{#slotsFooter}}footer{{/slotsFooter}}{{^slotsFooter}}none{{/slotsFooter}}{{/slotsTopAction}}">{{#slotsMedia}}{{#mediaPlacementTop}}{{#mediaPlaybackHover}}<video class="card__media" src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>{{/mediaPlaybackHover}}{{^mediaPlaybackHover}}<img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt="">{{/mediaPlaybackHover}}{{/mediaPlacementTop}}{{#mediaPlacementTopInner}}{{#mediaPlaybackHover}}<video class="card__media" src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>{{/mediaPlaybackHover}}{{^mediaPlaybackHover}}<img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt="">{{/mediaPlaybackHover}}{{/mediaPlacementTopInner}}{{#mediaPlacementTopSeparate}}{{#mediaPlaybackHover}}<video class="card__media" src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>{{/mediaPlaybackHover}}{{^mediaPlaybackHover}}<img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt="">{{/mediaPlaybackHover}}{{/mediaPlacementTopSeparate}}{{#mediaPlacementInlineStart}}{{#mediaPlaybackHover}}<video class="card__media" src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>{{/mediaPlaybackHover}}{{^mediaPlaybackHover}}<img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt="">{{/mediaPlaybackHover}}{{/mediaPlacementInlineStart}}{{#mediaPlacementInlineStartInner}}{{#mediaPlaybackHover}}<video class="card__media" src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>{{/mediaPlaybackHover}}{{^mediaPlaybackHover}}<img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt="">{{/mediaPlaybackHover}}{{/mediaPlacementInlineStartInner}}{{#mediaPlacementInlineStartSeparate}}{{#mediaPlaybackHover}}<video class="card__media" src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>{{/mediaPlaybackHover}}{{^mediaPlaybackHover}}<img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt="">{{/mediaPlaybackHover}}{{/mediaPlacementInlineStartSeparate}}{{/slotsMedia}}{{#slotsSelect}}<n-checkbox slot="select" floating{{#selectShapeRound}} shape="round"{{/selectShapeRound}}{{#selected}} checked{{/selected}} label="Select Card preview" show-label="false" click-area="control"></n-checkbox>{{/slotsSelect}}{{#slotsMediaTag}}<n-tag slot="media-tag" size="14">0:08</n-tag>{{/slotsMediaTag}}{{#slotsLeading}}<n-avatar class="card__leading" size="32" fallback="NA" alt="Nana"></n-avatar>{{/slotsLeading}}{{#slotsContent}}{{#size14}}<div class="typography-composition" data-gap="16" data-composition-id="g16/title:14/body:12">
+  <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+    <strong class="typography-title-14" data-composition-role="title" data-composition-slot="title" data-composition-foreground="default">{{^interactive}}{{^slotsFooter}}<a href="#card-playground" data-card-primary-action>{{/slotsFooter}}{{/interactive}}Card preview{{^interactive}}{{^slotsFooter}}</a>{{/slotsFooter}}{{/interactive}}</strong>
+  </div>
+  <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+    <span class="typography-body-12" data-composition-role="body" data-composition-slot="body" data-composition-foreground="default">nanaOS {{surface}} card surface.</span>
+  </div>
+</div>{{/size14}}{{#size16}}<div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14">
+  <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+    <strong class="typography-title-16" data-composition-role="title" data-composition-slot="title" data-composition-foreground="default">{{^interactive}}{{^slotsFooter}}<a href="#card-playground" data-card-primary-action>{{/slotsFooter}}{{/interactive}}Card preview{{^interactive}}{{^slotsFooter}}</a>{{/slotsFooter}}{{/interactive}}</strong>
+  </div>
+  <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+    <span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="default">nanaOS {{surface}} card surface.</span>
+  </div>
+</div>{{/size16}}{{#size18}}<div class="typography-composition" data-gap="16" data-composition-id="g16/title:18/body:16">
+  <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+    <strong class="typography-title-18" data-composition-role="title" data-composition-slot="title" data-composition-foreground="default">{{^interactive}}{{^slotsFooter}}<a href="#card-playground" data-card-primary-action>{{/slotsFooter}}{{/interactive}}Card preview{{^interactive}}{{^slotsFooter}}</a>{{/slotsFooter}}{{/interactive}}</strong>
+  </div>
+  <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+    <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="default">nanaOS {{surface}} card surface.</span>
+  </div>
+</div>{{/size18}}{{/slotsContent}}{{#slotsTopAction}}<n-button class="card__action" size="14" surface="transparent" shape="round" slots="icon-only" icon="more_vert" label="Open menu"></n-button>{{/slotsTopAction}}{{#slotsFooter}}<div class="card__footer"><n-button size="14" surface="filled" slots="label" label="Open"{{#clickAreaCard}} data-card-primary-action aria-haspopup="dialog" data-live-preview-action="open" data-live-preview-target="card-playground-dialog" onclick="document.getElementById('card-playground-dialog').open=true"{{/clickAreaCard}}></n-button></div>{{/slotsFooter}}{{#slotsMedia}}{{#mediaPlacementBottom}}{{#mediaPlaybackHover}}<video class="card__media" src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>{{/mediaPlaybackHover}}{{^mediaPlaybackHover}}<img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt="">{{/mediaPlaybackHover}}{{/mediaPlacementBottom}}{{#mediaPlacementBottomInner}}{{#mediaPlaybackHover}}<video class="card__media" src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>{{/mediaPlaybackHover}}{{^mediaPlaybackHover}}<img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt="">{{/mediaPlaybackHover}}{{/mediaPlacementBottomInner}}{{#mediaPlacementBottomSeparate}}{{#mediaPlaybackHover}}<video class="card__media" src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>{{/mediaPlaybackHover}}{{^mediaPlaybackHover}}<img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt="">{{/mediaPlaybackHover}}{{/mediaPlacementBottomSeparate}}{{#mediaPlacementInlineEnd}}{{#mediaPlaybackHover}}<video class="card__media" src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>{{/mediaPlaybackHover}}{{^mediaPlaybackHover}}<img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt="">{{/mediaPlaybackHover}}{{/mediaPlacementInlineEnd}}{{#mediaPlacementInlineEndInner}}{{#mediaPlaybackHover}}<video class="card__media" src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>{{/mediaPlaybackHover}}{{^mediaPlaybackHover}}<img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt="">{{/mediaPlaybackHover}}{{/mediaPlacementInlineEndInner}}{{#mediaPlacementInlineEndSeparate}}{{#mediaPlaybackHover}}<video class="card__media" src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>{{/mediaPlaybackHover}}{{^mediaPlaybackHover}}<img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt="">{{/mediaPlaybackHover}}{{/mediaPlacementInlineEndSeparate}}{{/slotsMedia}}</n-card>{{#clickAreaCard}}<n-dialog id="card-playground-dialog" heading="Card preview" size="600"><n-media><video src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" controls playsinline preload="metadata"></video></n-media></n-dialog>{{/clickAreaCard}}</script>
+            <script type="text/plain" data-format="scss">@use "src/components/card/card.tokens";
+@use "src/components/card/card";
+
+.card-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{
+  "component": "Card",
+  "interactive": {{interactive}},
+  "surface": "{{surface}}",
+  "borderRadius": "{{borderRadius}}",
+  "hoverEffects": "{{hoverEffects}}",
+  "size": "{{size}}",
+  "mediaPlacement": "{{mediaPlacement}}",
+  "mediaRatio": "{{mediaRatio}}",
+  "mediaBorder": "{{mediaBorder}}",
+  "mediaSize": "{{mediaSize}}",
+  "mediaTone": "{{mediaTone}}",
+  "mediaPlayback": "{{mediaPlayback}}",
+  "clickArea": "{{clickArea}}",
+  "selected": {{selected}},
+  "selectPlacement": "{{selectPlacement}}",
+  "selectVisibility": "{{selectVisibility}}",
+  "truncate": "{{truncate}}",
+  "mediaLoading": {{mediaLoading}},
+  "composition": { "slots": "{{slots}}" }
+}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Card</code>:</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Card composition tree" copy-label="Copy Card composition tree">Card&#10;├─ default slot&#10;├─ select&#10;└─ media-tag</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Card preview examples">
+            <section class="preview-table" aria-labelledby="card-default-style-title">
+              <h4 id="card-default-style-title" class="typography-title-16 preview-table__heading">Default style</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card default style preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="filled-hairline" size="16"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Header title</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Start with only the content the card needs. Compose nested UI directly.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Subhead</span></span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Card default style properties">
+                    <div><dt>surface=</dt><dd>filled-hairline</dd></div>
+                    <div><dt>size=</dt><dd>16</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="surfaces" aria-labelledby="card-surfaces-preview-title">
+              <h4 id="card-surfaces-preview-title" class="typography-title-16 preview-table__heading">Surfaces</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card surfaces preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*filled-hairline</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="filled-hairline" size="16"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Header title</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Start with only the content the card needs. Compose nested UI directly.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Subhead</span></span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">filled</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="filled"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Filled card</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Use filled cards for grouped content that should stay quieter than elevated or outlined surfaces.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Low emphasis</span></span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">outlined</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Outlined card</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Draw the stronger a20 edge when the card needs a clear outline without a shadow.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Clear edge</span></span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">elevated</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="elevated"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Elevated card</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">The shared floating shadow provides more separation than filled cards while remaining lower emphasis than a modal surface.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Raised surface</span></span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">data-surface 3×2</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <div class="card-surface-nesting-demo" data-surface><n-card surface="outlined"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14:dim3"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Card 1</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">One rung above the group.</span></div></n-card><n-card surface="outlined"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14:dim3"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Card 2</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">One rung above the group.</span></div></n-card><n-card surface="outlined"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14:dim3"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Card 3</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">One rung above the group.</span></div></n-card><n-card surface="outlined"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14:dim3"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Card 4</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">One rung above the group.</span></div></n-card><n-card surface="outlined"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14:dim3"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Card 5</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">One rung above the group.</span></div></n-card><n-card surface="outlined"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14:dim3"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Card 6</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">One rung above the group.</span></div></n-card></div>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="border-radius" aria-labelledby="card-border-radius-preview-title">
+              <h4 id="card-border-radius-preview-title" class="typography-title-16 preview-table__heading">Border radius</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card border radius preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">border-radius=0</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card border-radius="0"><div class="card__content"><h3 class="card__title">A framed card</h3><p class="card__description">The outer corner follows border-radius.</p></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">border-radius=4</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card border-radius="4"><div class="card__content"><h3 class="card__title">A framed card</h3><p class="card__description">The outer corner follows border-radius.</p></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">border-radius=8</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card border-radius="8"><div class="card__content"><h3 class="card__title">A framed card</h3><p class="card__description">The outer corner follows border-radius.</p></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">border-radius=12</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card border-radius="12"><div class="card__content"><h3 class="card__title">A framed card</h3><p class="card__description">The outer corner follows border-radius.</p></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">border-radius=16</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card border-radius="16"><div class="card__content"><h3 class="card__title">A framed card</h3><p class="card__description">The outer corner follows border-radius.</p></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">border-radius=24</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card border-radius="24"><div class="card__content"><h3 class="card__title">A framed card</h3><p class="card__description">The outer corner follows border-radius.</p></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">border-radius=32</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card border-radius="32"><div class="card__content"><h3 class="card__title">A framed card</h3><p class="card__description">The outer corner follows border-radius.</p></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="hover-effects" aria-labelledby="card-hover-effects-preview-title">
+              <h4 id="card-hover-effects-preview-title" class="typography-title-16 preview-table__heading">Hover effects</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card hover effects preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">empty</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card hover-effects="" click-area="card"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="card__content"><h3 class="card__title"><a href="#card-playground" data-card-primary-action>No effects</a></h3><p class="card__description">Hover, hold to press, or focus its title link.</p></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">border</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card hover-effects="border" click-area="card"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="card__content"><h3 class="card__title"><a href="#card-playground" data-card-primary-action>border</a></h3><p class="card__description">Hover, hold to press, or focus its title link.</p></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">shadow</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card hover-effects="shadow" click-area="card"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="card__content"><h3 class="card__title"><a href="#card-playground" data-card-primary-action>shadow</a></h3><p class="card__description">Hover, hold to press, or focus its title link.</p></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">media-zoom</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card hover-effects="media-zoom" click-area="card"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="card__content"><h3 class="card__title"><a href="#card-playground" data-card-primary-action>media-zoom</a></h3><p class="card__description">Hover, hold to press, or focus its title link.</p></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">border shadow media-zoom</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card hover-effects="border shadow media-zoom" click-area="card"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="card__content"><h3 class="card__title"><a href="#card-playground" data-card-primary-action>border shadow media-zoom</a></h3><p class="card__description">Hover, hold to press, or focus its title link.</p></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="state" aria-labelledby="card-state-preview-title">
+              <h4 id="card-state-preview-title" class="typography-title-16 preview-table__heading">State</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card state preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">dragged</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="filled" dragged><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Dragged card</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Pair this visual state with accessible move actions in the application.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">App-owned behavior</span></span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="media-placement" aria-labelledby="card-media-placement-preview-title">
+              <h4 id="card-media-placement-preview-title" class="typography-title-16 preview-table__heading">Media placement</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card media placement preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">top</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="top" media-ratio="16-9" media-border="auto"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Top media</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Media appears before content in document order.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">16:9 ratio</span></span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">top-inner</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="top-inner" media-ratio="16-9" media-border="auto"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Top inner media</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Rounded media sits inside the card gutter, above the content.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">16:9 ratio</span></span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">top-separate</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card media-placement="top-separate" media-ratio="1-1"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14:dim3"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Top separate media</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">The picture and the copy stand apart, with no frame round them.</span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">bottom</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="bottom" media-ratio="16-9" media-border="auto"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Bottom media</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Keep DOM order aligned with the visual order.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">16:9 ratio</span></span></div><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">bottom-inner</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="bottom-inner" media-ratio="16-9" media-border="auto"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Bottom inner media</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Rounded media sits inside the card gutter, below the content.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">16:9 ratio</span></span></div><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">bottom-separate</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card media-placement="bottom-separate" media-ratio="16-9"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14:dim3"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Bottom separate media</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">The copy stands above the picture, with no frame round them.</span></div><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">inline-start</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="inline-start" media-ratio="1-1" media-border="auto"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Inline start media</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Use for compact object previews.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">1:1 ratio</span></span></div></n-card><n-card surface="outlined" media-placement="inline-start" media-ratio="1-1" media-border="auto" media-size="match-content"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="card__content"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Inline start actions</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Compact decisions.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Button pair</span></span></div><div class="card__footer"><n-button size="14" surface="outlined"><span class="button__label">Details</span></n-button><n-button size="14" surface="filled"><span class="button__label">Select</span></n-button></div></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">inline-start-inner</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="inline-start-inner" media-ratio="1-1" media-border="auto"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Inline start inner media</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Use when media should stay inside the card gutter.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">1:1 ratio</span></span></div></n-card><n-card surface="outlined" media-placement="inline-start-inner" media-ratio="1-1" media-border="auto" media-size="match-content"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="card__content"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Inline start inner actions</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Inset choices.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Button pair</span></span></div><div class="card__footer"><n-button size="14" surface="outlined"><span class="button__label">Details</span></n-button><n-button size="14" surface="filled"><span class="button__label">Select</span></n-button></div></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">inline-start-separate</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card media-placement="inline-start-separate" media-ratio="1-1"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14:dim3"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Inline start separate media</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">The picture leads the copy, with no frame round them.</span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">inline-end</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="inline-end" media-ratio="1-1" media-border="auto"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Inline end media</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Use when the text lead should remain first.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">1:1 ratio</span></span></div><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""></n-card><n-card surface="outlined" media-placement="inline-end" media-ratio="1-1" media-border="auto" media-size="match-content"><div class="card__content"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Inline end actions</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Decisions lead media.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Button pair</span></span></div><div class="card__footer"><n-button size="14" surface="outlined"><span class="button__label">Details</span></n-button><n-button size="14" surface="filled"><span class="button__label">Select</span></n-button></div></div><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">inline-end-inner</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="inline-end-inner" media-ratio="1-1" media-border="auto"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Inline end inner media</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Use when inset media should follow the copy.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">1:1 ratio</span></span></div><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""></n-card><n-card surface="outlined" media-placement="inline-end-inner" media-ratio="1-1" media-border="auto" media-size="match-content"><div class="card__content"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Inline end inner actions</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Inset trailing choices.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Button pair</span></span></div><div class="card__footer"><n-button size="14" surface="outlined"><span class="button__label">Details</span></n-button><n-button size="14" surface="filled"><span class="button__label">Select</span></n-button></div></div><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">inline-end-separate</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card media-placement="inline-end-separate" media-ratio="1-1"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14:dim3"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Inline end separate media</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">The copy leads and the picture follows, with no frame.</span></div><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="media-ratio" aria-labelledby="card-media-ratio-preview-title">
+              <h4 id="card-media-ratio-preview-title" class="typography-title-16 preview-table__heading">Media ratio</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card media ratio preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">16:9</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="top" media-ratio="16-9" media-border="auto"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">16:9 media</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Landscape frame for visual-led cards.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">16-9</span></span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">3:2</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="top" media-ratio="3-2" media-border="auto"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">3:2 media</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Moderate frame when media and copy need similar weight.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">3-2</span></span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">1:1</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="top" media-ratio="1-1" media-border="auto"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">1:1 media</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Equal-sided frame for object and product cards.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">1-1</span></span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="media-tone" aria-labelledby="card-media-tone-preview-title">
+              <h4 id="card-media-tone-preview-title" class="typography-title-16 preview-table__heading">Media tone</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card media tone preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">color</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="top" media-ratio="16-9" media-border="auto"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Colour</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Media keeps its own colours.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">color</span></span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">grayscale</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="top" media-ratio="16-9" media-border="auto" media-tone="grayscale"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Grayscale</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Grey at rest; hover or focus brings the colour back.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">grayscale</span></span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="media-playback" aria-labelledby="card-media-playback-preview-title">
+              <h4 id="card-media-playback-preview-title" class="typography-title-16 preview-table__heading">Media playback</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card media playback preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">hover</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="top" media-ratio="16-9" media-border="auto" media-playback="hover"><video class="card__media" src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Hover to play</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">The muted loop plays while hovered or focused and rewinds when you leave.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">hover</span></span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="click-area" aria-labelledby="card-click-area-preview-title">
+              <h4 id="card-click-area-preview-title" class="typography-title-16 preview-table__heading">Click area</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card click area preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">card</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="top" media-ratio="16-9" media-border="auto" click-area="card" action-placement="footer" action-preset="button"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Click anywhere</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">The card forwards the click to its Open button.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">card</span></span></div><div class="card__footer"><n-button data-card-primary-action aria-haspopup="dialog" size="14" surface="filled" onclick="document.getElementById('card-click-area-dialog--card-click-area-click-area-card-0').open=true"><span class="button__label">Open</span></n-button></div></n-card><n-dialog id="card-click-area-dialog--card-click-area-click-area-card-0" heading="Click anywhere" size="600"><n-media><img src="/assets/placeholders/media/object-blue-orb.webp" alt="Blue glass orb"></n-media></n-dialog>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="select-slot" aria-labelledby="card-select-slot-preview-title">
+              <h4 id="card-select-slot-preview-title" class="typography-title-16 preview-table__heading">Select slot</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card select slot preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">auto-hide</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card media-placement="top-separate" media-ratio="3-2" hover-effects="" select-visibility="auto-hide"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><n-checkbox slot="select" floating label="Select blue-orb.webp" show-label="false" click-area="control"></n-checkbox><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14:dim3"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">blue-orb.webp</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">WEBP · 84 KB</span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">top-start, checked</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card media-placement="top-separate" media-ratio="3-2" hover-effects=""><img class="card__media" src="/assets/placeholders/media/object-coffee-cup.webp" alt=""><n-checkbox slot="select" floating checked label="Select coffee-cup.webp" show-label="false" click-area="control"></n-checkbox><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14:dim3"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">coffee-cup.webp</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">WEBP · 61 KB</span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">bottom-end, round, checked</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card media-placement="top-separate" media-ratio="3-2" hover-effects="" select-placement="bottom-end"><img class="card__media" src="/assets/placeholders/media/object-pink-tulip.webp" alt=""><n-checkbox slot="select" floating shape="round" checked label="Select pink-tulip.webp" show-label="false" click-area="control"></n-checkbox><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14:dim3"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">pink-tulip.webp</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">WEBP · 66 KB</span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="upload" aria-labelledby="card-upload-preview-title">
+              <h4 id="card-upload-preview-title" class="typography-title-16 preview-table__heading">Upload</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card upload preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">media-loading</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card media-placement="top-separate" media-ratio="3-2" hover-effects="" action-placement="top" media-loading media-loading-label="Uploading mango.webp"><img class="card__media" src="/assets/placeholders/media/object-mango.webp" alt=""><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14:dim3"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">mango.webp</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">Uploading · 56%</span></div><n-button class="card__action" surface="transparent" slots="icon-only" icon="close" label="Cancel upload of mango.webp"></n-button></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">media-loading, no preview</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card media-placement="top-separate" media-ratio="3-2" hover-effects="" action-placement="top" media-loading media-loading-label="Uploading IMG_0412.heic"><n-skeleton class="card__media" shape="inherit" animated="false"></n-skeleton><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14:dim3"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">IMG_0412.heic</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">Uploading · 56%</span></div><n-button class="card__action" surface="transparent" slots="icon-only" icon="close" label="Cancel upload of IMG_0412.heic"></n-button></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="action-placement" aria-labelledby="card-action-placement-preview-title">
+              <h4 id="card-action-placement-preview-title" class="typography-title-16 preview-table__heading">Action placement</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card action placement preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">top</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" action-placement="top" action-preset="icon"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Top action</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Use for compact overflow or one quiet utility.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Icon preset</span></span></div><n-button class="card__action" size="14" surface="transparent" shape="round" aria-label="Open menu" slots="icon-only" icon="more_vert"></n-button></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">footer</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" action-placement="footer" action-preset="button-pair"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Footer actions</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Footer actions are best for explicit decisions.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Button pair preset</span></span></div><div class="card__footer"><n-button size="14" surface="outlined"><span class="button__label">Cancel</span></n-button><n-button size="14" surface="filled"><span class="button__label">Save</span></n-button></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">both</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" action-placement="both" action-preset="menu"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Top and footer</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Use both only when the top affordance is utility-level.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Menu plus decision</span></span></div><n-button class="card__action" size="14" surface="transparent" shape="round" aria-label="Open menu" slots="icon-only" icon="more_vert"></n-button><div class="card__footer"><n-button size="14" surface="filled"><span class="button__label">Continue</span></n-button></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">With actions</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" action-placement="both" action-preset="button-pair"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Team review</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Three files are ready for design review.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Design handoff</span></span></div><n-button class="card__action" size="14" surface="transparent" shape="round" aria-label="Open menu" slots="icon-only" icon="more_vert"></n-button><div class="card__footer"><n-button size="14" surface="outlined"><span class="button__label">Dismiss</span></n-button><n-button size="14" surface="filled"><span class="button__label">Review</span></n-button></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="action-preset" aria-labelledby="card-action-preset-preview-title">
+              <h4 id="card-action-preset-preview-title" class="typography-title-16 preview-table__heading">Action preset</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card action preset preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">icon</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" action-placement="top" action-preset="icon"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Icon action</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Use for one compact utility affordance.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Icon preset</span></span></div><n-button class="card__action" size="14" surface="transparent" shape="round" aria-label="Open menu" slots="icon-only" icon="more_vert"></n-button></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">button</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" action-placement="footer" action-preset="button"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Button action</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Use for one explicit call to action.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Button preset</span></span></div><div class="card__footer"><n-button size="14" surface="filled"><span class="button__label">Open</span></n-button></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">button-pair</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" action-placement="footer" action-preset="button-pair"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Button pair actions</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Use for secondary and primary decisions.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Button pair preset</span></span></div><div class="card__footer"><n-button size="14" surface="outlined"><span class="button__label">Cancel</span></n-button><n-button size="14" surface="filled"><span class="button__label">Save</span></n-button></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">menu</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" action-placement="top" action-preset="menu"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Menu action</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Use for overflow utilities.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Menu preset</span></span></div><n-button class="card__action" size="14" surface="transparent" shape="round" aria-label="Open menu" slots="icon-only" icon="more_vert"></n-button></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="parent-owned-movement" aria-labelledby="card-parent-owned-movement-preview-title">
+              <h4 id="card-parent-owned-movement-preview-title" class="typography-title-16 preview-table__heading">Parent-owned movement</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card parent-owned movement preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">sortable-list</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell card-preview-cell--wide" data-preview-only="true">
+                        <div class="card-drag-demo" data-card-sortable-list>
+                          <div class="card-drag-demo__items" role="list" aria-label="Sortable cards">
+                            <article data-surface class="card card-drag-demo__item" data-container-surface="outlined" role="listitem" tabindex="0" draggable="true" data-card-sortable-item data-card-id="research" aria-posinset="1" aria-setsize="7">
+                              <n-icon class="card__drag-handle" size="24" icon="drag_indicator"></n-icon>
+                              <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">1. Research brief</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Drag with the pointer.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Discovery</span></span></div>
+                            </article>
+                            <article data-surface class="card card-drag-demo__item" data-container-surface="outlined" role="listitem" tabindex="0" draggable="true" data-card-sortable-item data-card-id="prototype" aria-posinset="2" aria-setsize="7">
+                              <n-icon class="card__drag-handle" size="24" icon="drag_indicator"></n-icon>
+                              <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">2. Prototype pass</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">The parent list owns order, drop targets, and announcements.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Interaction</span></span></div>
+                            </article>
+                            <article data-surface class="card card-drag-demo__item" data-container-surface="outlined" role="listitem" tabindex="0" draggable="true" data-card-sortable-item data-card-id="handoff" aria-posinset="3" aria-setsize="7">
+                              <n-icon class="card__drag-handle" size="24" icon="drag_indicator"></n-icon>
+                              <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">3. Handoff notes</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Dragged visual state is temporary and applied by the list.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Delivery</span></span></div>
+                            </article>
+                            <article data-surface class="card card-drag-demo__item" data-container-surface="outlined" role="listitem" tabindex="0" draggable="true" data-card-sortable-item data-card-id="review" aria-posinset="4" aria-setsize="7">
+                              <n-icon class="card__drag-handle" size="24" icon="drag_indicator"></n-icon>
+                              <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">4. Design review</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Reorder to set review priority.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Review</span></span></div>
+                            </article>
+                            <article data-surface class="card card-drag-demo__item" data-container-surface="outlined" role="listitem" tabindex="0" draggable="true" data-card-sortable-item data-card-id="qa" aria-posinset="5" aria-setsize="7">
+                              <n-icon class="card__drag-handle" size="24" icon="drag_indicator"></n-icon>
+                              <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">5. QA pass</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Keyboard moves announce the new position.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Quality</span></span></div>
+                            </article>
+                            <article data-surface class="card card-drag-demo__item" data-container-surface="outlined" role="listitem" tabindex="0" draggable="true" data-card-sortable-item data-card-id="release" aria-posinset="6" aria-setsize="7">
+                              <n-icon class="card__drag-handle" size="24" icon="drag_indicator"></n-icon>
+                              <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">6. Release prep</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Drop targets highlight as you drag.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Release</span></span></div>
+                            </article>
+                            <article data-surface class="card card-drag-demo__item" data-container-surface="outlined" role="listitem" tabindex="0" draggable="true" data-card-sortable-item data-card-id="retro" aria-posinset="7" aria-setsize="7">
+                              <n-icon class="card__drag-handle" size="24" icon="drag_indicator"></n-icon>
+                              <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">7. Retrospective</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Order persists in the list, not the card.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Retro</span></span></div>
+                            </article>
+                          </div>
+                          <p class="card-drag-demo__status" aria-live="polite" data-card-sortable-status></p>
+                        </div>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="content-patterns" aria-labelledby="card-content-patterns-preview-title">
+              <h4 id="card-content-patterns-preview-title" class="typography-title-16 preview-table__heading">Content patterns</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card content patterns preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">list-card</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Release checklist</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Contracts regenerated, visual QA, and docs handoff.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">List card</span></span></div><div class="card__list"><div class="card__row"><span>Contracts regenerated</span><span class="tag">Done</span></div><div class="card__row"><span>Visual QA</span><span class="tag">Ready</span></div><div class="card__row"><span>Docs handoff</span><span class="tag">Next</span></div></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">media-card</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="top" media-ratio="16-9" media-border="auto" action-placement="footer" action-preset="button"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Media card</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Use when the image is the primary way to recognize the subject.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Visual lead with one action</span></span></div><div class="card__footer"><n-button size="14" surface="filled"><span class="button__label">Open</span></n-button></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">video-card</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" hover-effects="shadow" media-placement="top" media-ratio="16-9" media-border="auto" media-tone="grayscale" media-playback="hover" click-area="card" action-placement="footer" action-preset="button"><video class="card__media" src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Objects in motion</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Grey at rest. Hover to play in colour, click to open.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">Video</span></span></div><div class="card__footer"><n-button data-card-primary-action aria-haspopup="dialog" size="14" surface="filled" onclick="document.getElementById('card-video-card-dialog--card-content-patterns-video-card-2').open=true"><span class="button__label">Open</span></n-button></div></n-card><n-dialog id="card-video-card-dialog--card-content-patterns-video-card-2" heading="Objects in motion" size="600"><n-media><video src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" controls playsinline preload="metadata"></video></n-media></n-dialog>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">event-card</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell card-preview-cell--wide" data-preview-only="true">
+                        <n-card surface="filled" size="16" media-placement="inline-end" media-ratio="1-1" media-border="auto"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Media placement review</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Design System, CSS Layers and Accessibility</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><span class="tag">6:00 PM</span><span class="tag">Component Catalog</span></span></div><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt=""></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">product-card</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card surface="outlined" media-placement="top" media-ratio="1-1" media-border="auto" action-placement="footer" action-preset="button"><img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt="Luminous cobalt-blue orb against a pale blue background." width="1774" height="887"><div class="card__content"><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14"><h3 class="typography-title-16" data-composition-role="title" data-composition-slot="title">Blue orb</h3><p class="typography-body-14" data-composition-role="body" data-composition-slot="body">A glass paperweight, blown by hand in small batches.</p></div><n-price display amount="148" currency="USD" locale="en-US"></n-price></div><div class="card__footer"><form method="post" action="#buy"><input type="hidden" name="product" value="blue-orb"><n-button type="submit" size="14" label="Buy now"></n-button></form></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="sizes" aria-labelledby="card-sizes-preview-title">
+              <h4 id="card-sizes-preview-title" class="typography-title-16 preview-table__heading">Sizes</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card sizes preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">size=14</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card size="14"><div class="card__content"><h3 class="card__title">A balanced card</h3><p class="card__description">Text and spacing grow together.</p></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">size=16</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card size="16"><div class="card__content"><h3 class="card__title">A balanced card</h3><p class="card__description">Text and spacing grow together.</p></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">size=18</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card size="18"><div class="card__content"><h3 class="card__title">A balanced card</h3><p class="card__description">Text and spacing grow together.</p></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="media-tag" aria-labelledby="card-media-tag-preview-title">
+              <h4 id="card-media-tag-preview-title" class="typography-title-16 preview-table__heading">Media tag</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card media tag preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">media-tag, a video's length</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card media-placement="top-separate" media-ratio="3-2" hover-effects="" media-playback="hover"><video class="card__media" src="/assets/placeholders/media/objects-loop.mp4" poster="/assets/placeholders/media/objects-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><n-tag slot="media-tag" size="14">0:08</n-tag><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14:dim3"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">objects-loop.mp4</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">MP4 · 153 KB</span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="truncate" aria-labelledby="card-truncate-preview-title">
+              <h4 id="card-truncate-preview-title" class="typography-title-16 preview-table__heading">Truncate</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Card truncate preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">truncate=none</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card media-placement="top-separate" media-ratio="3-2" hover-effects=""><img class="card__media" src="/assets/placeholders/media/object-purple-whale.webp" alt=""><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">A purple toy whale photographed for the spring catalogue</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Shot on a lilac sweep with one soft light from the left and a bounce card on the right.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><n-tag size="14">Product photography</n-tag><n-tag size="14">Spring catalogue</n-tag><n-tag size="14">Studio</n-tag></span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">truncate=ellipsis</th>
+                    <td><div class="data-table__preview-items">
+                      <!--
+                        Preview-only sizing frame.
+                        Card intentionally owns no width, height, max-width, or max-height.
+                        Consumers size a card from outside: a grid cell, layout region, host class,
+                        or inline style on their own wrapper. This catalog frame only fixes the
+                        documented reference width and lets height follow content naturally.
+                      -->
+                      <div class="card-preview-cell" data-preview-only="true">
+                        <n-card media-placement="top-separate" media-ratio="3-2" hover-effects="" truncate="ellipsis"><img class="card__media" src="/assets/placeholders/media/object-purple-whale.webp" alt=""><div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14/tag:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">A purple toy whale photographed for the spring catalogue</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Shot on a lilac sweep with one soft light from the left and a bounce card on the right.</span><span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><n-tag size="14">Product photography</n-tag><n-tag size="14">Spring catalogue</n-tag><n-tag size="14">Studio</n-tag></span></div></n-card>
+                      </div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Card relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Card used in references">
+                      <n-tag>Content Layout</n-tag>
+                      <a href="../patterns/search-dialog.html"><n-tag>Search Dialog</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section" id="product-card">
+          <h2>Product card</h2>
+          <p class="content-layout__intent">A product card is a Card composition, not a component of its own: the product's picture as <code>.card__media</code>, its name and one sentence as a Text Composition (<code>g16/title:16/body:14</code>) followed by a Price inside <code>.card__content</code>, and the product's own buy form in <code>.card__footer</code>.</p>
+          <p>The card itself is not a link, because a form cannot sit inside a link. Link the name to the product's page when it has one. The footer belongs to the product: a <code>&lt;form method="post"&gt;</code> whose <code>action</code> is its own checkout, with one submit Button, so the card buys with no script. The name is a heading at the rank the page needs (<code>h3</code> here), and the picture keeps its <code>width</code>, <code>height</code> and alternative text. An omitted Price takes the Card's size: 16 by default, 14 or 18 when the Card sets <code>size</code>.</p>
+          <p>The live example is in Preview, under Content patterns: <code>product-card</code>.</p>
+          <h3>Static markup, without script</h3>
+          <p>A page a server renders writes Card, the Text Composition, Price and Button as class markup. The frames below hold only <code>nanaos.css</code> and this markup.</p>
+          <div data-no-script-frames data-title="Card, a product card" data-block-size="600">
+            <template id="card-product-static">
+          <article data-surface class="card" data-container-surface="outlined" data-media-placement="top" data-media-ratio="1-1" data-media-border="auto" data-action-placement="footer" data-action-preset="button">
+            <img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt="Luminous cobalt-blue orb against a pale blue background." width="1774" height="887">
+            <div class="card__content">
+              <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14">
+                <h3 class="typography-title-16" data-composition-role="title" data-composition-slot="title">Blue orb</h3>
+                <p class="typography-body-14" data-composition-role="body" data-composition-slot="body">A glass paperweight, blown by hand in small batches.</p>
+              </div>
+              <div class="price"><data class="price__amount" value="148.00">$148.00</data><span class="price__note">Test mode</span></div>
+            </div>
+            <div class="card__footer">
+              <form method="post" action="#buy"><input type="hidden" name="product" value="blue-orb"><button class="button button--filled button--14 button--round" type="submit"><span class="button__label">Buy now</span></button></form>
+            </div>
+          </article>
+            </template>
+            <pre><code data-no-script-code></code></pre>
+          </div>
+          <h3>Long content</h3>
+          <p>A long name, a long sentence and a large amount with a period and a note: everything wraps inside the card and the button stays at its foot.</p>
+          <div data-no-script-frames data-title="Card, a product card with long content" data-block-size="720">
+            <template id="card-product-static-long">
+          <article data-surface class="card" data-container-surface="outlined" data-media-placement="top" data-media-ratio="1-1" data-media-border="auto" data-action-placement="footer" data-action-preset="button">
+            <img class="card__media" src="/assets/placeholders/media/object-pink-macaron.webp" alt="Pink macaron on a split pink and pale blue background." width="1448" height="1086">
+            <div class="card__content">
+              <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14">
+                <h3 class="typography-title-16" data-composition-role="title" data-composition-slot="title">A very long product name that runs over more than one line of the card</h3>
+                <p class="typography-body-14" data-composition-role="body" data-composition-slot="body">A longer sentence about the product shows how the card grows: the words wrap, the price stays under them, and the buy button keeps its place at the foot of the card.</p>
+              </div>
+              <div class="price"><data class="price__amount" value="1234567.00">$1,234,567.00</data> <span class="price__period">per year</span><span class="price__note">Billed once a year, in advance</span></div>
+            </div>
+            <div class="card__footer">
+              <form method="post" action="#buy"><input type="hidden" name="product" value="macaron-club"><button class="button button--filled button--14 button--round" type="submit"><span class="button__label">Subscribe</span></button></form>
+            </div>
+          </article>
+            </template>
+          </div>
+          <script type="module" src="../../src/catalog/pages/no-script-frames.mjs"></script>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="card-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="card-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Card</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Presentational Card surface with Container style&#39;s filled set (outlined, elevated, filled, filled-hairline), numeric size, media placement/ratio/size, and nested action layout. Only the root .card surface is required; every child content region is optional. Text stacks use nanaOS Text Compositions, and nested buttons, links, and form controls retain their own semantics and behavior. Card always renders an article and owns no navigation, selection, or availability policy. Parent patterns and consumer compositions own those interactions. hoverEffects combines border, shadow, and media-zoom feedback for a card a person acts on: clickArea=&quot;card&quot; with its primary action marked, or an interactive action composition; a link never wraps the Card. mediaTone grays media at rest and restores colour while the card is hovered, focused, or playing; mediaPlayback plays a muted video preview on hover; clickArea=&quot;card&quot; forwards a pointer click anywhere on the card to its marked primary action, which stays the keyboard stop. The dragged prop only paints movement feedback supplied by a parent collection.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Card API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>hover-effects</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>shadow media-zoom</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>surface</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>outlined</code></span> <span class="recipe-api__value"><code>elevated</code></span> <span class="recipe-api__value"><code>filled</code></span> <span class="recipe-api__value" data-default><code>filled-hairline</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>border-radius</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>0</code></span> <span class="recipe-api__value"><code>4</code></span> <span class="recipe-api__value"><code>8</code></span> <span class="recipe-api__value"><code>12</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>24</code></span> <span class="recipe-api__value"><code>32</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>media-placement</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>top</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>top-inner</code></span> <span class="recipe-api__value"><code>top-separate</code></span> <span class="recipe-api__value"><code>bottom</code></span> <span class="recipe-api__value"><code>bottom-inner</code></span> <span class="recipe-api__value"><code>bottom-separate</code></span> <span class="recipe-api__value"><code>inline-start</code></span> <span class="recipe-api__value"><code>inline-start-inner</code></span> <span class="recipe-api__value"><code>inline-start-separate</code></span> <span class="recipe-api__value"><code>inline-end</code></span> <span class="recipe-api__value"><code>inline-end-inner</code></span> <span class="recipe-api__value"><code>inline-end-separate</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>media-ratio</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>16-9</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>3-2</code></span> <span class="recipe-api__value"><code>1-1</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>media-border</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>none</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>auto</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>media-size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>auto</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>match-content</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>media-tone</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>color</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>grayscale</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>media-playback</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>none</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>hover</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>click-area</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>action</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>card</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>action-placement</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>none</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>top</code></span> <span class="recipe-api__value"><code>footer</code></span> <span class="recipe-api__value"><code>both</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>action-preset</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>icon</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>button</code></span> <span class="recipe-api__value"><code>button-pair</code></span> <span class="recipe-api__value"><code>menu</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>interactive</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>dragged</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>selected</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>select-placement</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>top-start</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>bottom-end</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>select-visibility</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>visible</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>auto-hide</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>truncate</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>none</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>ellipsis</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>media-loading</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>media-loading-label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Loading</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#product-card"><span class="list__item-label">Product card</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+  <script type="module">
+      /**
+   * Capture author-owned light DOM before the first render, before slot
+   * projection moves the authored nodes into the rendered tree.
+   */
+  function snapshotAuthoredChildNodes(host) {
+      const NodeType = host.ownerDocument?.defaultView?.Node;
+      const getter = NodeType && host instanceof NodeType
+          ? Object.getOwnPropertyDescriptor(NodeType.prototype, "childNodes")?.get
+          : undefined;
+      return Array.from(getter ? getter.call(host) : host.childNodes);
+  }
+  /** Returns null for a blank or missing selection; each component decides what null shows. */
+  function resolveContentSlots(value, rules) {
+      if (value == null || !value.trim())
+          return null;
+      if (value.trim() === "none" && rules.allowEmpty)
+          return [];
+      const incoming = value.trim().split(/[\s,]+/);
+      const unsupported = incoming.filter((slot) => !rules.values.includes(slot));
+      if (unsupported.length) {
+          throw new RangeError(`Unsupported content slots: ${unsupported.join(", ")}. Expected ${rules.values.join(", ")}.`);
+      }
+      const selected = new Set(incoming);
+      for (const slot of rules.standalone ?? []) {
+          if (selected.has(slot) && selected.size > 1) {
+              throw new RangeError(`Content slot "${slot}" must be used alone.`);
+          }
+      }
+      for (const group of rules.exclusive ?? []) {
+          const winner = incoming.filter((slot) => group.includes(slot)).pop();
+          if (winner)
+              for (const slot of group)
+                  if (slot !== winner)
+                      selected.delete(slot);
+      }
+      for (const slot of rules.required ?? [])
+          selected.add(slot);
+      if (rules.singleWhenLabelHidden && !selected.has("label") && selected.size > 1) {
+          const winner = incoming.filter((slot) => selected.has(slot)).pop();
+          selected.clear();
+          if (winner)
+              selected.add(winner);
+      }
+      return rules.values.filter((slot) => selected.has(slot));
+  }
+
+      const contentSlotsRoot = document.querySelector('[data-playground-id="card-playground"]');
+      const savedContentSelections = new WeakMap();
+      function syncContentSlotControls(event) {
+        if (!contentSlotsRoot || (event && !contentSlotsRoot.contains(event.target))) return;
+        contentSlotsRoot.querySelectorAll('[data-content-slot-rules]').forEach((fieldset) => {
+          const rules = JSON.parse(fieldset.dataset.contentSlotRules);
+          const owner = fieldset.dataset.contentSlotOwner;
+          const inputs = Array.from(fieldset.querySelectorAll('n-checkbox[data-value]'));
+          const changed = event?.composedPath?.().find((node) => node?.matches?.('n-checkbox[data-value]'))
+            || event?.target?.closest?.('n-checkbox[data-value]');
+          const target = inputs.includes(changed) ? changed : null;
+          let selected = inputs.filter((input) => input.checked === undefined ? input.hasAttribute("checked") : Boolean(input.checked)).map((input) => input.dataset.value);
+          if (target?.checked) selected = [...selected.filter((value) => value !== target.dataset.value), target.dataset.value];
+          const standalone = rules.standalone || [];
+          if (target && standalone.includes(target.dataset.value) && !target.checked) {
+            selected = savedContentSelections.get(fieldset) || selected;
+            savedContentSelections.delete(fieldset);
+          }
+          const trailingControl = contentSlotsRoot.querySelector('[data-playground-controls] [data-prop="' + fieldset.dataset.contentSlotTrailing + '"]');
+          const trailing = String(trailingControl?.value ?? trailingControl?.getAttribute("value") ?? "") || "none";
+          if (owner === "chip" && trailing !== "none") selected = selected.filter((value) => value !== "end-icon");
+          const solo = selected.find((value) => standalone.includes(value));
+          if (solo) {
+            const previous = selected.filter((value) => !standalone.includes(value));
+            if (previous.length) savedContentSelections.set(fieldset, previous);
+            selected = [solo];
+          } else if (owner === "button" && !selected.includes("label")) {
+            selected.unshift("label");
+          }
+          const normalized = !selected.length && rules.allowEmpty
+            ? []
+            : resolveContentSlots((selected.length ? selected : rules.defaults).join(" "), rules) || rules.defaults;
+          inputs.forEach((input) => {
+            const checked = normalized.includes(input.dataset.value);
+            const disabled = (rules.required || []).includes(input.dataset.value) || (solo && input.dataset.value !== solo) || (owner === "button" && !solo && input.dataset.value === "label") || (owner === "chip" && trailing !== "none" && input.dataset.value === "end-icon");
+            input.checked = checked;
+            input.toggleAttribute("checked", checked);
+            input.disabled = disabled;
+            input.toggleAttribute("disabled", disabled);
+          });
+        });
+      }
+      document.addEventListener("input", syncContentSlotControls, { capture: true });
+      document.addEventListener("change", syncContentSlotControls, { capture: true });
+      document.addEventListener("checkbox-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("toggle-group-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("select-change", syncContentSlotControls, { capture: true });
+      syncContentSlotControls();
+    </script>
+  <script type="module">
+      const INLINE_MEDIA_PLACEMENTS = new Set([
+        "inline-start",
+        "inline-start-inner",
+        "inline-start-separate",
+        "inline-end",
+        "inline-end-inner",
+        "inline-end-separate",
+      ]);
+      const INLINE_END_MEDIA_PLACEMENTS = new Set([
+        "inline-end",
+        "inline-end-inner",
+        "inline-end-separate",
+      ]);
+      const eventTarget = (event) => event.target instanceof Element ? event.target : null;
+      const sortableCardItems = (list) => Array.from(list.querySelectorAll("[data-card-sortable-item]"));
+      const sortableCardLabel = (item) =>
+        item.querySelector('[data-composition-role="title"], [data-composition-role="headline"], [data-composition-role="display"]')?.textContent?.trim() || "Card";
+      const sortableVisualCard = (item) => item.matches(".card") ? item : item.querySelector(".card");
+      const setSortableDragged = (item, dragged) => {
+        item.toggleAttribute("dragged", dragged);
+        item.toggleAttribute("data-dragged", dragged);
+        if ("dragged" in item) item.dragged = dragged;
+        sortableVisualCard(item)?.toggleAttribute("data-dragged", dragged);
+      };
+      const setOnlySortableDragged = (list, item) => {
+        sortableCardItems(list).forEach((other) => setSortableDragged(other, other === item));
+      };
+      const clearSortableDropTargets = (list) => {
+        list.querySelectorAll("[data-drop-target]").forEach((item) => item.removeAttribute("data-drop-target"));
+      };
+      const clearSortableDragged = (list) => {
+        sortableCardItems(list).forEach((item) => setSortableDragged(item, false));
+      };
+      const syncSortableCardList = (list) => {
+        const items = sortableCardItems(list);
+        const size = String(items.length);
+        items.forEach((item, index) => {
+          if (!item.hasAttribute("tabindex")) item.tabIndex = 0;
+          item.setAttribute("aria-posinset", String(index + 1));
+          item.setAttribute("aria-setsize", size);
+        });
+      };
+      const announceSortableMove = (list, item) => {
+        const status = list.querySelector("[data-card-sortable-status]");
+        const items = sortableCardItems(list);
+        const index = items.indexOf(item);
+        if (status && index >= 0) status.textContent = sortableCardLabel(item) + " moved to position " + (index + 1) + " of " + items.length + ".";
+      };
+      const moveSortableCard = (list, item, direction) => {
+        const sibling = direction === "up" ? item.previousElementSibling : item.nextElementSibling;
+        if (!sibling?.matches("[data-card-sortable-item]")) return;
+        if (direction === "up") sibling.before(item);
+        else sibling.after(item);
+        setOnlySortableDragged(list, item);
+        syncSortableCardList(list);
+        announceSortableMove(list, item);
+        item.focus();
+      };
+      const initSortableCardList = (list) => {
+        if (list.dataset.cardSortableReady === "true") return;
+        list.dataset.cardSortableReady = "true";
+        syncSortableCardList(list);
+        list.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+          const item = eventTarget(event)?.closest("[data-card-sortable-item]");
+          if (!item || !list.contains(item)) return;
+          event.preventDefault();
+          moveSortableCard(list, item, event.key === "ArrowUp" ? "up" : "down");
+        });
+        list.addEventListener("dragstart", (event) => {
+          const item = eventTarget(event)?.closest("[data-card-sortable-item]");
+          if (!item || !list.contains(item)) return;
+          const dragCard = sortableVisualCard(item) || item;
+          const dragRect = dragCard.getBoundingClientRect();
+          setOnlySortableDragged(list, item);
+          list.dataset.draggingId = item.dataset.cardId || sortableCardLabel(item);
+          if (event.dataTransfer) {
+            event.dataTransfer.effectAllowed = "move";
+            event.dataTransfer.setData("text/plain", list.dataset.draggingId);
+            event.dataTransfer.setDragImage(dragCard, event.clientX - dragRect.left, event.clientY - dragRect.top);
+          }
+        });
+        list.addEventListener("dragover", (event) => {
+          const dragging = list.querySelector("[data-card-sortable-item][data-dragged]");
+          const over = eventTarget(event)?.closest("[data-card-sortable-item]");
+          if (!dragging || !over || dragging === over || !list.contains(over)) return;
+          event.preventDefault();
+          clearSortableDropTargets(list);
+          over.setAttribute("data-drop-target", "");
+          if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+        });
+        list.addEventListener("drop", (event) => {
+          const dragging = list.querySelector("[data-card-sortable-item][data-dragged]");
+          const over = eventTarget(event)?.closest("[data-card-sortable-item]");
+          if (!dragging || !over || dragging === over || !list.contains(over)) return;
+          event.preventDefault();
+          const items = sortableCardItems(list);
+          if (items.indexOf(over) < items.indexOf(dragging)) over.before(dragging);
+          else over.after(dragging);
+          clearSortableDropTargets(list);
+          setOnlySortableDragged(list, dragging);
+          syncSortableCardList(list);
+          announceSortableMove(list, dragging);
+        });
+        list.addEventListener("dragend", () => {
+          clearSortableDropTargets(list);
+          clearSortableDragged(list);
+          delete list.dataset.draggingId;
+        });
+      };
+      // Configuration choices are Toggle Groups or Selects, and slots are
+      // Checkbox hosts: read and write them through their own value contracts.
+      const cardConfiguration = (playground) => playground.querySelector("[data-playground-controls]") || playground;
+      const cardChoice = (playground, name) => cardConfiguration(playground).querySelector('[data-prop="' + name + '"]');
+      const cardSlot = (playground, value) => cardConfiguration(playground).querySelector('n-checkbox[data-prop="slots"][data-value="' + value + '"]');
+      const choiceValue = (control) => String(control?.value ?? control?.getAttribute("value") ?? "");
+      const setChoiceValue = (control, value) => {
+        if (!control || choiceValue(control) === value) return false;
+        control.value = value;
+        control.setAttribute("value", value);
+        return true;
+      };
+      const isChecked = (checkbox) => Boolean(checkbox && (checkbox.checked === undefined ? checkbox.hasAttribute("checked") : checkbox.checked));
+      const choiceItems = (control) => String(control.getAttribute("items") || "")
+        .split("|")
+        .filter(Boolean)
+        .map((entry) => {
+          const [label, value = label] = entry.split(":");
+          return { label, value };
+        });
+      // A constrained value stays visible but cannot be chosen.
+      const setDisabledChoices = (control, disabledValues) => {
+        if (!control) return;
+        if (!control.dataset.cardChoiceItems) control.dataset.cardChoiceItems = JSON.stringify(choiceItems(control));
+        const options = JSON.stringify(JSON.parse(control.dataset.cardChoiceItems).map((option) => (
+          disabledValues.includes(option.value) ? { ...option, disabled: true } : option
+        )));
+        if (control.dataset.cardChoiceOptions === options) return;
+        control.dataset.cardChoiceOptions = options;
+        control.options = options;
+      };
+      const setSlotDisabled = (checkbox, disabled) => {
+        if (!checkbox) return;
+        checkbox.disabled = disabled;
+        checkbox.toggleAttribute("disabled", disabled);
+      };
+
+      function syncCardPlaygroundConstraints() {
+        const playground = document.querySelector('[data-playground-id="card-playground"]');
+        if (!playground) return false;
+
+        const placement = choiceValue(cardChoice(playground, "mediaPlacement"));
+        const media = cardSlot(playground, "media");
+        let changed = false;
+        const ratio = cardChoice(playground, "mediaRatio");
+        const mediaSize = cardChoice(playground, "mediaSize");
+        const actionTop = cardSlot(playground, "top-action");
+        const actionFooter = cardSlot(playground, "footer");
+        const leading = cardSlot(playground, "leading");
+        const isInline = isChecked(media) && INLINE_MEDIA_PLACEMENTS.has(placement);
+        const isInlineEnd = isChecked(media) && INLINE_END_MEDIA_PLACEMENTS.has(placement);
+        // A card-wide click area forwards to the card's primary action: the
+        // title link, or the footer's Open while the footer is on, so the
+        // footer stays the reader's choice.
+
+        // Inline media is always 1-1. Keep the reader's ratio while it is, and
+        // give it back when the media leaves the inline placements.
+        if (isInline) {
+          if (ratio && !ratio.dataset.cardRatioBeforeInline && choiceValue(ratio) !== "1-1") {
+            ratio.dataset.cardRatioBeforeInline = choiceValue(ratio);
+          }
+          if (setChoiceValue(ratio, "1-1")) changed = true;
+        } else if (ratio?.dataset.cardRatioBeforeInline) {
+          if (setChoiceValue(ratio, ratio.dataset.cardRatioBeforeInline)) changed = true;
+          delete ratio.dataset.cardRatioBeforeInline;
+        }
+
+        if (isInlineEnd && isChecked(actionTop)) {
+          actionTop.checked = false;
+          actionTop.removeAttribute("checked");
+          changed = true;
+        }
+
+        // An inline media takes no leading.
+        if (isInline && isChecked(leading)) {
+          leading.checked = false;
+          leading.removeAttribute("checked");
+          changed = true;
+        }
+
+        const hasAction = isChecked(actionTop) || isChecked(actionFooter);
+        if (isInline && hasAction) {
+          if (setChoiceValue(mediaSize, "match-content")) changed = true;
+        } else if (!isInline && setChoiceValue(mediaSize, "auto")) {
+          changed = true;
+        }
+
+        setDisabledChoices(ratio, isInline ? ["16-9", "3-2"] : []);
+        setSlotDisabled(actionTop, isInlineEnd);
+        setSlotDisabled(leading, isInline);
+
+        // A separate placement draws no frame, so the surface and the border and
+        // shadow hover effects have nothing to paint.
+        const isSeparate = isChecked(media) && placement.endsWith("-separate");
+        const surface = cardChoice(playground, "surface");
+        setDisabledChoices(surface, isSeparate && surface ? choiceItems(surface).map((option) => option.value) : []);
+        cardConfiguration(playground).querySelectorAll('n-checkbox[data-prop="hoverEffects"]:is([data-value="border"], [data-value="shadow"])')
+          .forEach((checkbox) => setSlotDisabled(checkbox, isSeparate));
+        setDisabledChoices(mediaSize, !isInline ? ["match-content"] : hasAction ? ["auto"] : []);
+
+        return changed;
+      }
+
+      function syncFromEvent(event) {
+        if (!event.target.closest?.('[data-playground-id="card-playground"]')) return;
+        syncCardPlaygroundConstraints();
+      }
+
+      async function initCardPlaygroundConstraints() {
+        const playground = document.querySelector('[data-playground-id="card-playground"]');
+        if (!playground) return;
+        // Choices take their item options only once they have rendered.
+        await customElements.whenDefined("n-toggle-group");
+        await Promise.all(Array.from(playground.querySelectorAll("[data-playground-controls] n-toggle-group"))
+          .map((host) => host.updateComplete));
+        const changed = syncCardPlaygroundConstraints();
+        if (changed) playground.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+
+      function initCardCatalogPage() {
+        initCardPlaygroundConstraints();
+        document.querySelectorAll("[data-card-sortable-list]").forEach(initSortableCardList);
+      }
+
+      document.addEventListener("input", syncFromEvent, { capture: true });
+      document.addEventListener("change", syncFromEvent, { capture: true });
+      document.addEventListener("checkbox-change", syncFromEvent, { capture: true });
+      document.addEventListener("toggle-group-change", syncFromEvent, { capture: true });
+      document.addEventListener("select-change", syncFromEvent, { capture: true });
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(initCardCatalogPage), { once: true });
+      } else {
+        requestAnimationFrame(initCardCatalogPage);
+      }
+    </script>
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+{
+  "_generated": "Generated from src/components/prompt-input/prompt-input.recipe.ts. Do not edit by hand.",
+  "name": "Prompt Input",
+  "tag": "n-prompt-input",
+  "description": "Multiline prompt entry with real inline references and plain-text editing.",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Base body text size and field spacing."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "Message",
+      "description": "Accessible and optionally visible label."
+    },
+    {
+      "name": "showLabel",
+      "attribute": "show-label",
+      "type": "boolean",
+      "default": true,
+      "description": "False keeps the label visually hidden and accessible."
+    },
+    {
+      "name": "placeholder",
+      "attribute": "placeholder",
+      "type": "string",
+      "default": "",
+      "description": "Hint shown only while the document is empty."
+    },
+    {
+      "name": "value",
+      "attribute": "value",
+      "type": "string",
+      "default": "",
+      "description": "Plain-text representation of the document. Selected references display and serialize as their label only; @ and / are consumed on selection and remain only in reference metadata. A different value replaces the document with ordinary text; assigning the current value preserves reference identity."
+    },
+    {
+      "name": "parts",
+      "attribute": "parts",
+      "type": "ReadonlyArray<{ type: \"text\"; text: string } | { type: \"reference\"; id: string; kind: \"skill\" | \"app\" | \"plugin\" | \"command\"; label: string; trigger: \"@\" | \"/\"; icon?: string; value?: string }> | string",
+      "default": [],
+      "description": "Ordered prompt document, supplied as an array property or JSON attribute. Reference identity and position survive document restoration; ordinary text is never parsed into a reference."
+    },
+    {
+      "name": "bare",
+      "attribute": "bare",
+      "type": "boolean",
+      "default": false,
+      "description": "Composition mode: the parent owns padding, boundary, focus ring, and minimum target."
+    },
+    {
+      "name": "readOnly",
+      "attribute": "read-only",
+      "type": "boolean",
+      "default": false,
+      "description": "Keeps the document readable, selectable, and copyable while preventing edits."
+    },
+    {
+      "name": "disabled",
+      "attribute": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Prevents editing and removes the editor from sequential focus."
+    },
+    {
+      "name": "pending",
+      "attribute": "pending",
+      "type": "string",
+      "default": "",
+      "description": "Uncommitted words after the document. Pending text is read-only; clearing it restores the document, and commitPending() appends it while retaining references."
+    }
+  ],
+  "slots": {},
+  "tokens": {},
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "disabled",
+    "read-only",
+    "pending"
+  ],
+  "variants": {
+    "size": [
+      "14",
+      "16",
+      "18"
+    ]
+  },
+  "defaults": {
+    "size": "16",
+    "label": "Message",
+    "showLabel": "true",
+    "placeholder": "Type a message",
+    "value": "",
+    "bare": "false",
+    "readOnly": "false",
+    "disabled": "false",
+    "pending": ""
+  },
+  "capabilities": {
+    "interaction": {
+      "nativeControl": "contenteditable",
+      "focus": [
+        "focus",
+        "focus-visible"
+      ],
+      "roles": [
+        "textbox"
+      ],
+      "stateSync": [
+        "aria-multiline",
+        "aria-readonly",
+        "aria-disabled",
+        "data-empty"
+      ],
+      "runtime": "src/components/prompt-input/prompt-input-editor.ts"
+    }
+  },
+  "examples": {
+    "default": {
+      "title": "Prompt",
+      "html": "<div class=\"prompt-input-field\" data-size=\"16\"><span class=\"prompt-input-label\" id=\"prompt-label\">Message</span><div class=\"prompt-input\" role=\"textbox\" aria-multiline=\"true\" aria-labelledby=\"prompt-label\" contenteditable=\"true\" data-empty data-placeholder=\"Type a message\"></div></div>",
+      "webComponentHtml": "<n-prompt-input label=\"Message\" placeholder=\"Type a message\"></n-prompt-input>"
+    },
+    "size-14": {
+      "title": "size=\"14\"",
+      "html": "<div class=\"prompt-input-field\" data-size=\"14\"><span class=\"prompt-input-label\">Message</span><div class=\"prompt-input\" role=\"textbox\" aria-label=\"Message\" aria-multiline=\"true\" contenteditable=\"true\">A compact prompt.</div></div>",
+      "webComponentHtml": "<n-prompt-input size=\"14\" value=\"A compact prompt.\"></n-prompt-input>"
+    },
+    "size-18": {
+      "title": "size=\"18\"",
+      "html": "<div class=\"prompt-input-field\" data-size=\"18\"><span class=\"prompt-input-label\">Message</span><div class=\"prompt-input\" role=\"textbox\" aria-label=\"Message\" aria-multiline=\"true\" contenteditable=\"true\">A comfortable prompt.</div></div>",
+      "webComponentHtml": "<n-prompt-input size=\"18\" value=\"A comfortable prompt.\"></n-prompt-input>"
+    },
+    "references": {
+      "title": "Inline references",
+      "html": "<div class=\"prompt-input-field\" data-size=\"16\"><span class=\"prompt-input-label\">Message</span><div class=\"prompt-input\" data-prompt-parts=\"[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;Review &quot;},{&quot;type&quot;:&quot;reference&quot;,&quot;id&quot;:&quot;audit&quot;,&quot;kind&quot;:&quot;skill&quot;,&quot;label&quot;:&quot;Audit&quot;,&quot;trigger&quot;:&quot;/&quot;},{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot; using &quot;},{&quot;type&quot;:&quot;reference&quot;,&quot;id&quot;:&quot;notion&quot;,&quot;kind&quot;:&quot;app&quot;,&quot;label&quot;:&quot;Notion&quot;,&quot;trigger&quot;:&quot;@&quot;}]\" role=\"textbox\" aria-label=\"Message\" aria-multiline=\"true\" contenteditable=\"true\">Review <span class=\"prompt-input__reference\" contenteditable=\"false\"><span class=\"prompt-input__reference-icon icon icon--symbol\" aria-hidden=\"true\">shape_line</span><span>Audit</span></span> using <span class=\"prompt-input__reference\" contenteditable=\"false\"><span class=\"prompt-input__reference-icon icon icon--symbol\" aria-hidden=\"true\">apps</span><span>Notion</span></span></div></div>",
+      "webComponentHtml": "<n-prompt-input parts='[{\"type\":\"text\",\"text\":\"Review \"},{\"type\":\"reference\",\"id\":\"audit\",\"kind\":\"skill\",\"label\":\"Audit\",\"trigger\":\"/\"},{\"type\":\"text\",\"text\":\" using \"},{\"type\":\"reference\",\"id\":\"notion\",\"kind\":\"app\",\"label\":\"Notion\",\"trigger\":\"@\"}]'></n-prompt-input>"
+    },
+    "bare": {
+      "title": "bare",
+      "html": "<div class=\"prompt-input-field\" data-size=\"16\"><span class=\"prompt-input-label\">Message</span><div class=\"prompt-input\" data-bare role=\"textbox\" aria-label=\"Message\" aria-multiline=\"true\" contenteditable=\"true\">The Composer owns this boundary.</div></div>",
+      "webComponentHtml": "<n-prompt-input bare value=\"The Composer owns this boundary.\"></n-prompt-input>"
+    },
+    "read-only": {
+      "title": "readOnly",
+      "html": "<div class=\"prompt-input-field\" data-size=\"16\"><span class=\"prompt-input-label\">Message</span><div class=\"prompt-input\" role=\"textbox\" aria-label=\"Message\" aria-multiline=\"true\" aria-readonly=\"true\" tabindex=\"0\">A preserved draft.</div></div>",
+      "webComponentHtml": "<n-prompt-input read-only value=\"A preserved draft.\"></n-prompt-input>"
+    },
+    "disabled": {
+      "title": "disabled",
+      "html": "<div class=\"prompt-input-field\" data-size=\"16\"><span class=\"prompt-input-label\">Message</span><div class=\"prompt-input\" data-disabled role=\"textbox\" aria-label=\"Message\" aria-multiline=\"true\" aria-disabled=\"true\">Editing is unavailable.</div></div>",
+      "webComponentHtml": "<n-prompt-input disabled value=\"Editing is unavailable.\"></n-prompt-input>"
+    },
+    "pending": {
+      "title": "pending",
+      "html": "<div class=\"prompt-input-field\" data-size=\"16\"><span class=\"prompt-input-label\">Message</span><div class=\"prompt-input\" role=\"textbox\" aria-label=\"Message\" aria-multiline=\"true\" aria-readonly=\"true\" tabindex=\"0\">Review this<span class=\"prompt-input__pending\"> with the design team</span></div></div>",
+      "webComponentHtml": "<n-prompt-input value=\"Review this\" pending=\" with the design team\"></n-prompt-input>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "The stable contenteditable node has role=textbox, aria-multiline=true, and a visible or visually hidden label.",
+      "References are atomic non-editable text spans. Their Material Symbols icons are decorative; their accessible names include kind and label.",
+      "The document remains selectable and copyable while readOnly or pending. Disabled removes it from sequential focus.",
+      "Bare composition requires the parent to provide the visible keyboard focus ring and minimum target.",
+      "Paste accepts plain text only. Copy emits readable label-only text, never hidden application identifiers or executable markup."
+    ],
+    "min-target-size": "{target-size.semantic.32}",
+    "requires-focus-visible": true
+  },
+  "constraints": [
+    "Prompt Input is the tokenized entry surface; Textarea remains native multiline plain text.",
+    "The component never connects apps, grants permissions, runs commands, or resolves skill identifiers. The host owns discovery and execution.",
+    "Each reference is stored at its document position. Text which happens to match a reference label remains ordinary text.",
+    "Backspace and Delete remove references atomically. Undo and redo restore the document and reference identities together.",
+    "The component owns its editable DOM. Consumers use value, parts, getInput(), insertReference(), and getParts(); never rewrite its innerHTML.",
+    "Reference icons use the shared Material Symbols registry and semantic action-primary ink; no per-provider colors or new tokens are introduced.",
+    "Use --prompt-input-min-block-size and --prompt-input-max-block-size for a composing layout height floor and ceiling."
+  ],
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "textTypography",
+    "relations": {
+      "cornerRadius": {
+        "kind": "semantic-token",
+        "family": "border-radius",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--border-radius-6",
+          "16": "--border-radius-8",
+          "18": "--border-radius-8"
+        },
+        "note": "The default rectangular editor follows size 14/16/18 with radii 6/8/8. Bare composition stays at zero."
+      },
+      "textTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        }
+      },
+      "contentGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-6",
+          "16": "--spacing-8",
+          "18": "--spacing-10"
+        }
+      }
+    },
+    "invariants": {
+      "activationTarget": "--target-size-32"
+    }
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "prompt-input"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-prompt-input"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "size",
+        "selector": "n-prompt-input",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-prompt-input",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "showLabel",
+        "selector": "n-prompt-input",
+        "attribute": "show-label",
+        "renders": null
+      },
+      {
+        "option": "placeholder",
+        "selector": "n-prompt-input",
+        "attribute": "placeholder",
+        "renders": null
+      },
+      {
+        "option": "value",
+        "selector": "n-prompt-input",
+        "attribute": "value",
+        "renders": null
+      },
+      {
+        "option": "parts",
+        "selector": "n-prompt-input",
+        "attribute": "parts",
+        "renders": null
+      },
+      {
+        "option": "bare",
+        "selector": "n-prompt-input",
+        "attribute": "bare",
+        "renders": null
+      },
+      {
+        "option": "readOnly",
+        "selector": "n-prompt-input",
+        "attribute": "read-only",
+        "renders": null
+      },
+      {
+        "option": "disabled",
+        "selector": "n-prompt-input",
+        "attribute": "disabled",
+        "renders": null
+      },
+      {
+        "option": "pending",
+        "selector": "n-prompt-input",
+        "attribute": "pending",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Prompt Input: A prompt document mixes editable text with atomic skill, app, plugin, and command references.",
+        "signals": [
+          "prompt-input",
+          "prompt-editor",
+          "inline-reference",
+          "tokenized-input"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "The stable contenteditable node has role=textbox, aria-multiline=true, and a visible or visually hidden label.",
+        "when": null
+      },
+      {
+        "check": "References are atomic non-editable text spans. Their Material Symbols icons are decorative; their accessible names include kind and label.",
+        "when": null
+      },
+      {
+        "check": "The document remains selectable and copyable while readOnly or pending. Disabled removes it from sequential focus.",
+        "when": null
+      },
+      {
+        "check": "Interactive targets meet {target-size.semantic.32}.",
+        "when": null
+      },
+      {
+        "check": "n-prompt-input matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "prompt-input-field"
+    ]
+  }
+}

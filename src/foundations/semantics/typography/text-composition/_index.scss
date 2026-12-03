@@ -1,0 +1,234 @@
+// Address-backed Text Composition runtime.
+//
+// The root owns stack rhythm only. Each text slot carries an existing semantic
+// typography utility; components and parent layouts own inline geometry.
+@use "../default" as typography;
+
+@mixin text-composition {
+  .typography-composition {
+    display: grid;
+    align-content: center;
+    gap: var(--spacing-24);
+  }
+
+  .typography-composition__line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-self: start;
+    gap: inherit;
+    min-inline-size: var(--dimension-0);
+  }
+
+  .typography-composition__tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-self: start;
+    gap: var(--spacing-6);
+  }
+
+  .typography-composition__avatar,
+  .typography-composition__icon,
+  .typography-composition__button,
+  .typography-composition__checkbox {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: var(--spacing-6);
+  }
+
+  .typography-composition__icon > n-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .typography-composition[data-gap="4"] {
+    gap: var(--spacing-4);
+  }
+
+  .typography-composition[data-gap="8"] {
+    gap: var(--spacing-8);
+  }
+
+  .typography-composition[data-gap="6"] {
+    gap: var(--spacing-6);
+  }
+
+  .typography-composition[data-gap="10"] {
+    gap: var(--spacing-10);
+  }
+
+  .typography-composition[data-gap="12"] {
+    gap: var(--spacing-12);
+  }
+
+  .typography-composition[data-gap="14"] {
+    gap: var(--spacing-14);
+  }
+
+  .typography-composition[data-gap="16"] {
+    gap: var(--spacing-16);
+  }
+
+  .typography-composition[data-gap="20"] {
+    gap: var(--spacing-20);
+  }
+
+  .typography-composition[data-gap="24"] {
+    gap: var(--spacing-24);
+  }
+
+  .typography-composition[data-gap="28"] {
+    gap: var(--spacing-28);
+  }
+
+  .typography-composition[data-gap="32"] {
+    gap: var(--spacing-32);
+  }
+
+  .typography-composition[data-gap="40"] {
+    gap: var(--spacing-40);
+  }
+
+  // Fluid spacing shares the width-owning Display container. Without one,
+  // retain the minimum instead of resolving cqi against the viewport.
+  .typography-composition[data-gap="fluid-24-40"] {
+    gap: var(--spacing-24);
+  }
+
+  @supports (container-type: inline-size) and (gap: 1cqi) {
+    @container nanaos-type (inline-size >= 0) {
+      .typography-composition[data-gap="fluid-24-40"] {
+        gap: var(--spacing-fluid-24-40);
+      }
+    }
+  }
+
+  .typography-composition [data-composition-foreground="default"] {
+    color: var(--foreground-default);
+  }
+
+  .typography-composition [data-composition-foreground="dim1"] {
+    color: var(--foreground-dim1);
+  }
+
+  .typography-composition [data-composition-foreground="dim2"] {
+    // Reading rung, APCA Body tier (Lc 75) on background-default and dim1:
+    // article body, one step under its dim1 headings.
+    color: var(--foreground-dim2);
+  }
+
+  .typography-composition [data-composition-foreground="dim3"] {
+    // Fourth text rung, APCA Content tier (Lc 60): secondary text, never body
+    // copy.
+    color: var(--foreground-dim3);
+  }
+
+  .typography-composition [data-composition-foreground="dim4"] {
+    // a11y-contrast: reference/specimen value only. dim4 is APCA Spot tier
+    // (disabled text); runtime copy uses default, dim1, dim2, or dim3.
+    color: var(--foreground-dim4);
+  }
+
+  .typography-composition [data-composition-foreground="dim5"] {
+    // a11y-contrast: reference/specimen value only. dim5 is below every APCA
+    // text tier; runtime copy uses default, dim1, dim2, or dim3.
+    color: var(--foreground-dim5);
+  }
+
+  .typography-composition [data-composition-foreground="inverse"] {
+    color: var(--foreground-inverse);
+  }
+
+  .typography-composition :where(
+    [data-composition-role="display"],
+    [data-composition-role="headline"],
+    [data-composition-role="title"],
+    [data-composition-role="body"],
+    [data-composition-role="label"],
+    [data-composition-role="mono"],
+    .typography-composition__tag-row > *
+  ) {
+    @include typography.text-box-trim;
+  }
+
+  // Every stack emits each visual row once. Zero root gap prevents additive
+  // spacing; the renderer resets the first visible line after optional rows
+  // are removed.
+  .typography-composition:has(> .typography-composition__line) {
+    align-content: start;
+    gap: var(--spacing-0);
+    min-inline-size: var(--dimension-0);
+  }
+
+  .typography-composition > .typography-composition__line {
+    justify-self: stretch;
+    align-items: baseline;
+  }
+
+  // Component metadata can mix different visual heights (for example,
+  // avatar-32 and icon-24). Center the groups on their shared row so their
+  // adjacent typography keeps one visual line while the component row remains
+  // baseline-aligned for text-only lines.
+  .typography-composition > .typography-composition__line:has(
+    > .typography-composition__avatar,
+    > .typography-composition__icon,
+    > .typography-composition__button,
+    > .typography-composition__checkbox
+  ) {
+    align-items: center;
+  }
+
+  .typography-composition [data-composition-role] {
+    min-inline-size: var(--dimension-0);
+    margin: var(--spacing-0);
+    overflow-wrap: anywhere;
+  }
+
+  @each $gap in (0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 40) {
+    .typography-composition > [data-composition-gap-before="#{$gap}"] {
+      margin-block-start: var(--spacing-#{$gap});
+    }
+    .typography-composition > [data-composition-inline-gap="#{$gap}"] {
+      column-gap: var(--spacing-#{$gap});
+    }
+    .typography-composition > [data-composition-wrap-gap="#{$gap}"] {
+      row-gap: var(--spacing-#{$gap});
+    }
+    .typography-composition [data-composition-group-gap="#{$gap}"] {
+      gap: var(--spacing-#{$gap});
+    }
+  }
+
+  // Inherited root spacing is serialized on each row by the renderer.
+  .typography-composition > [data-composition-gap-before="fluid-24-40"] {
+    margin-block-start: var(--spacing-24);
+  }
+
+  .typography-composition > [data-composition-inline-gap="fluid-24-40"] {
+    column-gap: var(--spacing-24);
+  }
+
+  .typography-composition > [data-composition-wrap-gap="fluid-24-40"] {
+    row-gap: var(--spacing-24);
+  }
+
+  @supports (container-type: inline-size) and (gap: 1cqi) {
+    @container nanaos-type (inline-size >= 0) {
+      .typography-composition > [data-composition-gap-before="fluid-24-40"] {
+        margin-block-start: var(--spacing-fluid-24-40);
+      }
+
+      .typography-composition > [data-composition-inline-gap="fluid-24-40"] {
+        column-gap: var(--spacing-fluid-24-40);
+      }
+
+      .typography-composition > [data-composition-wrap-gap="fluid-24-40"] {
+        row-gap: var(--spacing-fluid-24-40);
+      }
+    }
+  }
+}

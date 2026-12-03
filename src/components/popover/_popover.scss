@@ -1,0 +1,183 @@
+// =============================================================================
+// Popover Component
+// Button-triggered non-modal floating surface translated from shadcn Popover.
+// =============================================================================
+
+@use "../../capabilities/surface/container-style" as container-style;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/overlay/anchored-surface" as anchored;
+@use "../../capabilities/overlay/content";
+@use "../../capabilities/interaction/scroll-axis" as scroll-axis;
+
+// align is reflected for placement, and Chromium reads an align attribute on
+// any element as a legacy text-align hint; the host passes its parent's on.
+n-popover {
+  display: inline-block;
+  text-align: inherit;
+}
+
+.popover {
+  position: relative;
+  display: inline-block;
+}
+
+// A Navigation List row used as the trigger (the account row at the foot of a
+// Pane) keeps its own row box: it fills its item and shrinks to its avatar in
+// the icon rail. The host and the root step out of the layout; the positioner
+// is fixed in the top layer and needs no box around it. Every other authored
+// trigger keeps the inline-block host. The first selector holds the same
+// layout before the host renders.
+n-popover:has(> .navigation-list__row[slot="trigger"]),
+n-popover:has(> .popover > .navigation-list__row[slot="trigger"]),
+.popover:has(> .navigation-list__row[slot="trigger"]) {
+  display: contents;
+}
+
+// anchorRect: the popup anchors to a rectangle and the host has no trigger, so
+// it takes no box where it stands (beside an editor, inside a toolbar row).
+n-popover:has(> .popover[data-anchor="rect"]),
+.popover[data-anchor="rect"] {
+  display: contents;
+}
+
+.popover__trigger {
+  max-inline-size: var(--container-full);
+}
+
+.popover__trigger-label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popover__positioner {
+  position: absolute;
+  z-index: var(--z-overlay);
+  // Width knob — consumer sizes the popup via the host custom property, never
+  // by overriding this selector. Default keeps the 320px filter-panel width.
+  inline-size: var(--popover-inline-size, var(--container-320));
+  // Never past the viewport less the 16px collision inset on each side (the
+  // Hover Card cap), so a narrow phone narrows the popup instead of clipping it.
+  max-inline-size: calc(var(--container-100vw) - var(--spacing-32));
+  display: none;
+}
+
+// width=content: the positioner hugs the popup, which the runtime ends at its
+// content's longest line; --popover-inline-size is then the most it takes.
+// max-content, not fit-content: a fixed box's fit-content stops at the space
+// after its anchor point, so it would wrap the content narrower than the cap.
+.popover__positioner[data-width="content"] {
+  inline-size: max-content;
+  max-inline-size: min(var(--popover-inline-size, var(--container-320)), calc(var(--container-100vw) - var(--spacing-32)));
+}
+
+.popover__positioner[data-open] {
+  display: block;
+}
+
+.popover__positioner,
+.popover__positioner[data-side="bottom"] {
+  top: 100%;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  padding-top: var(--spacing-8);
+}
+
+.popover__positioner[data-side="top"] {
+  top: auto;
+  bottom: 100%;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  padding-top: 0;
+  padding-bottom: var(--spacing-8);
+}
+
+.popover__positioner[data-side="right"] {
+  top: 50%;
+  inset-inline-start: 100%;
+  translate: 0 -50%;
+  padding-top: 0;
+  padding-inline-start: var(--spacing-8);
+}
+
+.popover__positioner[data-side="left"] {
+  top: 50%;
+  inset-inline: auto 100%;
+  translate: 0 -50%;
+  padding-top: 0;
+  padding-inline-end: var(--spacing-8);
+}
+
+n-popover .popover__positioner {
+  @include anchored.fixed-positioner;
+}
+
+// --popover-offset: documented runtime gap between anchor and popup.
+n-popover .popover__positioner:is(:not([data-side]), [data-side="bottom"]) {
+  padding-top: var(--popover-offset, var(--spacing-8));
+}
+
+n-popover .popover__positioner[data-side="top"] {
+  padding-bottom: var(--popover-offset, var(--spacing-8));
+}
+
+n-popover .popover__positioner[data-side="right"] {
+  padding-inline-start: var(--popover-offset, var(--spacing-8));
+}
+
+n-popover .popover__positioner[data-side="left"] {
+  padding-inline-end: var(--popover-offset, var(--spacing-8));
+}
+
+// Right to left, the gap still faces the anchor.
+n-popover .popover__positioner[data-side="right"]:dir(rtl) {
+  padding-inline-start: 0;
+  padding-inline-end: var(--popover-offset, var(--spacing-8));
+}
+
+n-popover .popover__positioner[data-side="left"]:dir(rtl) {
+  padding-inline-start: var(--popover-offset, var(--spacing-8));
+  padding-inline-end: 0;
+}
+
+.popover__popup {
+  @include anchored.popup-frame;
+  @include anchored.popup-presence;
+  @include content.regions;
+
+  // Documented runtime tokens let consumers size neutral content without
+  // overriding component internals.
+  max-block-size: var(--popover-max-block-size, var(--container-320));
+  // A fitted inline size never outgrows a positioner the viewport narrowed.
+  max-inline-size: var(--container-full);
+  padding-top: var(--popover-padding, var(--spacing-16));
+  padding-bottom: var(--popover-padding, var(--spacing-16));
+  padding-inline-start: var(--popover-padding, var(--spacing-16));
+  padding-inline-end: var(--popover-padding, var(--spacing-16));
+  // Resting surface background owned by the data-surface rule.
+  @include scroll-axis.block;
+
+  @include container-style.container("transparent");
+}
+
+@each $radius in (8, 10, 12, 14, 16, 20, 24) {
+  .popover__popup[data-radius="#{$radius}"] {
+    border-radius: var(--border-radius-#{$radius});
+  }
+}
+
+// Title and description are the compact overlay head Text Composition; its
+// typography utilities and foreground marks own their type and color.
+.popover__head {
+  @include content.head(compact);
+}
+
+.popover__body {
+  @include typography.body-14-style;
+  @include content.body;
+}
+
+.popover__actions {
+  @include content.actions(compact);
+}

@@ -1,0 +1,257 @@
+// =============================================================================
+// Lightbox pattern
+// Public Dialog owns modal behavior, dismissal chrome, and presence motion.
+// Lightbox owns media presentation and its shared image transition between a
+// gallery trigger and the viewer.
+// =============================================================================
+
+@use "../../rules/focus-visible.rules" as focus-visible;
+@use "../../capabilities/motion/view-transition" as view-transition;
+@use "../../capabilities/interaction/scroll-axis" as scroll-axis;
+
+.lightbox {
+  display: block;
+  min-inline-size: var(--dimension-0);
+  min-block-size: var(--dimension-0);
+}
+
+// The viewer spans the viewport inside Dialog's transparent fullscreen popup.
+// Empty areas pass pointer input through, so Dialog's close button stays
+// reachable at the top inline end and empty-space presses reach Lightbox.
+// The caption and Pagination stay in flow as one group at the viewport bottom.
+.lightbox__viewer {
+  position: fixed;
+  inset: var(--spacing-0);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  padding-block-end: var(--spacing-5dvh);
+  padding-inline-start: var(--spacing-24);
+  padding-inline-end: var(--spacing-24);
+  pointer-events: none;
+}
+
+.lightbox__figure {
+  margin: var(--spacing-0);
+}
+
+// The stage leaves the flow and spans the viewport with equal block insets on
+// both ends: the bottom offset plus the caption and Pagination group, mirrored
+// at the top. The image therefore centers on the viewport itself, and the
+// group never shifts it. The runtime measures the group into
+// --_lightbox-meta-block-size.
+.lightbox__stage {
+  position: absolute;
+  inset-block: var(--spacing-5dvh);
+  inset-inline: var(--spacing-0);
+  display: grid;
+  grid-template-rows: minmax(var(--dimension-0), var(--track-1fr));
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  place-items: center;
+  box-sizing: border-box;
+  padding-block-start: var(--_lightbox-meta-block-size, var(--spacing-96));
+  padding-block-end: var(--_lightbox-meta-block-size, var(--spacing-96));
+  padding-inline-start: var(--spacing-24);
+  padding-inline-end: var(--spacing-24);
+  container-type: size;
+}
+
+.lightbox__image,
+.lightbox__video {
+  display: block;
+  box-sizing: border-box;
+  inline-size: min(var(--container-full), calc(var(--container-100cqb) * var(--_lightbox-image-ratio, 1)));
+  block-size: auto;
+  max-inline-size: var(--container-full);
+  max-block-size: var(--container-full);
+  object-fit: contain;
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-16);
+  pointer-events: auto;
+  transition: opacity var(--enter-200);
+}
+
+.lightbox__image[data-changing] {
+  opacity: 0;
+}
+
+// A poster can have a different shape from the movie. Once metadata arrives,
+// keep the player and its controls at the video's own ratio before Play too.
+.lightbox__video {
+  aspect-ratio: var(--_lightbox-image-ratio, auto);
+}
+
+// An element item is live HTML at a fixed logical size. Its frame fits the
+// stage like an image; a Lightbox-owned canvas holds the element at its
+// logical size and scales as one rectangle. The element keeps its own layout
+// and frame, so Lightbox adds no border or radius around it.
+.lightbox__content {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  inline-size: min(var(--container-full), calc(var(--container-100cqb) * var(--_lightbox-image-ratio, 1)));
+  aspect-ratio: var(--_lightbox-image-ratio, auto);
+  max-inline-size: var(--container-full);
+  max-block-size: var(--container-full);
+  overflow: clip;
+  color: var(--foreground-default);
+  pointer-events: auto;
+  transition: opacity var(--enter-200);
+}
+
+.lightbox__content[data-changing] {
+  opacity: 0;
+}
+
+.lightbox__canvas {
+  position: absolute;
+  inset-block-start: var(--spacing-0);
+  inset-inline-start: var(--spacing-0);
+  inline-size: var(--_lightbox-content-width);
+  block-size: var(--_lightbox-content-height);
+  margin: var(--spacing-0);
+  transform-origin: top left;
+  scale: var(--_lightbox-content-scale, 1);
+}
+
+.lightbox__content:dir(rtl) > .lightbox__canvas {
+  transform-origin: top right;
+}
+
+// While the shared transition hands the media between thumbnail and viewer,
+// only the transition snapshot may paint it.
+.lightbox__viewer:is([data-lightbox-phase="entering"], [data-lightbox-phase="leaving"]) :is(.lightbox__image, .lightbox__video, .lightbox__content) {
+  visibility: hidden;
+}
+
+.lightbox__caption {
+  max-block-size: var(--container-120);
+  margin: var(--spacing-0);
+  padding-block-start: var(--spacing-16);
+  @include scroll-axis.block;
+  // a11y-contrast: figure caption uses Body 14 dim3 per pattern specification.
+  color: var(--foreground-dim3);
+  text-align: center;
+  pointer-events: auto;
+}
+
+.lightbox__navigation {
+  display: flex;
+  justify-content: center;
+  padding-block-start: var(--spacing-8);
+  pointer-events: auto;
+}
+
+.lightbox__navigation[hidden] {
+  display: none;
+}
+
+@media (width < 40rem) {
+  .lightbox__viewer,
+  .lightbox__stage {
+    padding-inline-start: var(--spacing-16);
+    padding-inline-end: var(--spacing-16);
+  }
+}
+
+.lightbox__trigger {
+  display: block;
+  // Hug the image even when a grid or flex row stretches the item, so the
+  // trigger box never extends beyond the picture.
+  align-self: start;
+  padding: var(--spacing-0);
+  border: 0;
+  border-radius: var(--border-radius-0);
+  background: transparent;
+  color: inherit;
+  cursor: zoom-in;
+  appearance: none;
+
+  @include focus-visible.enforce-focus-visible;
+}
+
+// Media owns the frame radius, including when the Pattern layer follows it.
+.media__frame > .lightbox__trigger {
+  border-radius: inherit;
+}
+
+// The image is the trigger's whole surface. Pressing it starts the shared
+// transition, so the global pressed fill must not paint behind the picture
+// (its :not([disabled]) guard ties this selector's specificity and loads later).
+.lightbox__trigger:is(:active, .is-active) {
+  background: transparent;
+}
+
+.lightbox__trigger > img {
+  display: block;
+  max-inline-size: var(--container-full);
+}
+
+// Dialog's live presence motion supplies the scrim fade, so the full-page
+// snapshots switch immediately beneath the single named image pair.
+:root[data-lightbox-view-transition]::view-transition-old(root) {
+  display: none;
+}
+
+:root[data-lightbox-view-transition]::view-transition-new(root) {
+  animation: none;
+}
+
+// Both snapshots fill the morphing box: the cropped thumbnail uncrops into the
+// full image instead of stretching between aspect ratios.
+::view-transition-old(*.lightbox-media),
+::view-transition-new(*.lightbox-media) {
+  block-size: var(--container-full);
+  object-fit: cover;
+}
+
+// The morph is a shared transform, the gesture a card makes becoming its page
+// (Feature Card): open and close run on the `--shared-transform-300` intent,
+// and the runtime writes each run's travel-ramped duration (floor to the
+// `--shared-transform-750` ceiling) to --_lightbox-transition-duration, read
+// ahead of the intent's own duration. The root attribute on every rule keeps
+// this timing ahead of the generic view-transition timing in an unlayered
+// build as well as in the layered package.
+@include view-transition.timing("*.lightbox-media", $root: ":root[data-lightbox-view-transition]", $intent: "shared-transform-300", $duration: "--_lightbox-transition-duration");
+
+// Opening shows the viewer's picture alone: the thumbnail may be a crop of it
+// (a face in a round Avatar) or another picture of the same subject (a
+// portrait opening a video), and a cross-fade of the two reads as a double
+// exposure while the box grows. The new image covers the box from the first
+// frame, the choice the Feature Card morph makes forward. Closing keeps the
+// cross-fade: the paused frame settles back into the thumbnail.
+:root[data-lightbox-view-transition="opening"]::view-transition-old(*.lightbox-media) {
+  animation: none;
+  opacity: 0;
+}
+
+:root[data-lightbox-view-transition="opening"]::view-transition-new(*.lightbox-media) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+// Cover-fitted snapshots crop their own corners, so the pair clips to a radius
+// that travels between the trigger's radius (read by the runtime) and the
+// viewer image's radius on the same tempo.
+:root[data-lightbox-view-transition="opening"]::view-transition-image-pair(*.lightbox-media) {
+  overflow: clip;
+  // a11y-motion: the runtime skips the transition under reduced motion, and the fallback duration is zeroed there
+  animation: lightbox-media-radius-open var(--_lightbox-transition-duration, var(--_motion-shared-transform-300-duration)) var(--_motion-shared-transform-300-easing) both;
+}
+
+:root[data-lightbox-view-transition="closing"]::view-transition-image-pair(*.lightbox-media) {
+  overflow: clip;
+  // a11y-motion: the runtime skips the transition under reduced motion, and the fallback duration is zeroed there
+  animation: lightbox-media-radius-close var(--_lightbox-transition-duration, var(--_motion-shared-transform-300-duration)) var(--_motion-shared-transform-300-easing) both;
+}
+
+@keyframes lightbox-media-radius-open {
+  from { border-radius: var(--_lightbox-trigger-radius, var(--border-radius-0)); }
+  to { border-radius: var(--border-radius-16); }
+}
+
+@keyframes lightbox-media-radius-close {
+  from { border-radius: var(--border-radius-16); }
+  to { border-radius: var(--_lightbox-trigger-radius, var(--border-radius-0)); }
+}

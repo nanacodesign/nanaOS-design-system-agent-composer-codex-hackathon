@@ -1,0 +1,20 @@
+// =============================================================================
+// Opacity Primitives — Raw alpha scale (percentage form)
+// NEVER use directly in components. Use semantic tokens (scrim levels, etc.).
+//
+// Stored as <percentage> so a single token works both as an `opacity:` value
+// and as the alpha share inside `color-mix()` without a calc() conversion.
+// Number mirrors the value: `--opacity-32` = 32%.
+// =============================================================================
+
+:root {
+  --opacity-8: 8%;
+  --opacity-10: 10%;
+  --opacity-12: 12%;
+  --opacity-20: 20%;
+  --opacity-32: 32%;
+  --opacity-40: 40%;
+  --opacity-50: 50%;
+  --opacity-64: 64%;
+  --opacity-80: 80%;
+}

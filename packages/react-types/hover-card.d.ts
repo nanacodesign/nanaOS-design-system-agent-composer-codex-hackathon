@@ -1,0 +1,58 @@
+import * as React from "react";
+export type HoverCardAppearance = "neutral" | "brand";
+export type HoverCardSurface = "outlined" | "elevated" | "transparent";
+export type HoverCardTriggerSurface = "link" | "outlined";
+export type HoverCardSide = "top" | "right" | "bottom" | "left";
+export type HoverCardAlign = "start" | "center" | "end";
+export type HoverCardBorderRadius = "8" | "12" | "16" | "20" | "24";
+export type HoverCardTruncate = "none" | "ellipsis" | "fade";
+export type HoverCardProps = React.HTMLAttributes<HTMLElement> & {
+    appearance?: HoverCardAppearance;
+    surface?: HoverCardSurface;
+    label?: string;
+    triggerSurface?: HoverCardTriggerSurface;
+    href?: string;
+    slots?: string;
+    heading?: string;
+    description?: string;
+    image?: string;
+    imageAlt?: string;
+    tag?: string;
+    side?: HoverCardSide;
+    align?: HoverCardAlign;
+    open?: boolean;
+    borderRadius?: HoverCardBorderRadius;
+    inline?: boolean;
+    interactive?: boolean;
+    delay?: string;
+    closeDelay?: string;
+    truncate?: HoverCardTruncate;
+    onHoverCardChange?: (event: CustomEvent<{
+        open: boolean;
+    }>) => void;
+};
+export declare const HoverCard: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLElement> & {
+    appearance?: HoverCardAppearance;
+    surface?: HoverCardSurface;
+    label?: string;
+    triggerSurface?: HoverCardTriggerSurface;
+    href?: string;
+    slots?: string;
+    heading?: string;
+    description?: string;
+    image?: string;
+    imageAlt?: string;
+    tag?: string;
+    side?: HoverCardSide;
+    align?: HoverCardAlign;
+    open?: boolean;
+    borderRadius?: HoverCardBorderRadius;
+    inline?: boolean;
+    interactive?: boolean;
+    delay?: string;
+    closeDelay?: string;
+    truncate?: HoverCardTruncate;
+    onHoverCardChange?: (event: CustomEvent<{
+        open: boolean;
+    }>) => void;
+} & React.RefAttributes<HTMLElement>>;

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nanacodesign/nanaOS-agentic-design-system/schemas/recommendations.schema.json",
+  "$description": "Consumer intent maps and graduated decision rule. recommendations lists component rows; patternRecommendations points to contracts/patterns.json. Agents must check both before composing UI.",
+  "type": "object",
+  "required": ["version", "decisionRule", "recommendations"],
+  "additionalProperties": true,
+  "properties": {
+    "$description": { "type": "string" },
+    "_note": { "type": "string" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "decisionRule": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["step", "title", "detail"],
+        "additionalProperties": false,
+        "properties": {
+          "step": { "type": "integer", "minimum": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "detail": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "patternRecommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["intent", "pattern", "use", "avoid", "a11y"],
+        "additionalProperties": false,
+        "properties": {
+          "intent": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "pattern": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "use": { "type": "string", "minLength": 1 },
+          "avoid": { "type": "string", "minLength": 1 },
+          "a11y": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["intent", "component", "use", "avoid", "a11y"],
+        "additionalProperties": false,
+        "properties": {
+          "intent": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "component": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "use": { "type": "string", "minLength": 1 },
+          "avoid": { "type": "string", "minLength": 1 },
+          "a11y": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

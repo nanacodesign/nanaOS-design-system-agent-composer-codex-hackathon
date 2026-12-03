@@ -1,0 +1,26 @@
+// Loading pulse dims what stands in for content still on its way, and brings
+// it back, on the loop-pulse-1500 intent: Skeleton's placeholder, wherever
+// it stands (a Media's picture place included), and the indeterminate
+// Progress ring. One pulse, so every loading placeholder in a
+// product breathes at the same pace. Reduced motion stops it at full opacity;
+// a consumer that must still read as loading when it stands still (the
+// indeterminate Progress bar) rests at $loading-pulse-dim instead.
+
+// The loading-dim waypoint, the pulse's midpoint. Keyframe opacity waypoint:
+// blessed literal, see canon css.md "No hardcoded design values".
+$loading-pulse-dim: 0.46;
+
+@keyframes loading-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: $loading-pulse-dim;
+  }
+}
+
+@mixin loading-pulse {
+  animation: loading-pulse var(--loop-pulse-1500) infinite;
+}

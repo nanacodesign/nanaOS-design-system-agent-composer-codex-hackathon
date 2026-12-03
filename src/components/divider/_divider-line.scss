@@ -1,0 +1,13 @@
+// =============================================================================
+// Divider line
+// What draws a horizontal Divider: a box one border width tall whose start
+// edge is the hairline. .divider draws it on its own element; the Rich Text
+// Editor draws it on the hr an engine writes, so the writing screen reads like
+// the published page. Emits no CSS.
+// =============================================================================
+
+@mixin horizontal {
+  inline-size: var(--container-full);
+  block-size: var(--border-width-1);
+  border-block-start: var(--border-width-1) solid var(--border-a20);
+}

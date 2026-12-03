@@ -1,0 +1,17 @@
+@use "../temporal-input";
+
+n-date-input {
+  display: block;
+  min-inline-size: 0;
+}
+
+.date-input {
+  min-inline-size: 0;
+}
+
+// Before the host renders (no script, a script still loading, a React host
+// waiting to hydrate) an authored native date input inside it is the control:
+// it submits, resets and validates by itself. The shared Input anatomy styles
+// it (the waiting rules in ../input/_input.scss): the field's frame at the
+// host's size, the host's label attribute above it as text, where the
+// rendered label will stand, so nothing moves when the host takes it over.

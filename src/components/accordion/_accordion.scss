@@ -1,0 +1,266 @@
+// =============================================================================
+// Accordion Component
+// Vertically stacked disclosure. Each item is a button-triggered region.
+// State exposed via Base UI–style presence attributes: [data-open] on item /
+// panel, [data-panel-open] on trigger, [data-disabled] on disabled controls.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/size-context" as size-context;
+@use "../../foundations/base/mixins" as mixins;
+@use "../../rules/focus-visible.rules" as *;
+@use "../../capabilities/surface/row-surface" as row-surface;
+@use "../../capabilities/surface/state" as surface-state;
+
+n-accordion {
+  display: block;
+  width: var(--container-400);
+  max-width: var(--container-full);
+  min-width: min(var(--container-full), var(--container-320));
+}
+
+n-accordion[card] {
+  width: var(--container-520);
+}
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  width: var(--container-400);
+  max-width: var(--container-full);
+  min-width: min(var(--container-full), var(--container-320));
+  box-sizing: border-box;
+  // A block surface, like Code, Media, and Callout: one 16 radius at every
+  // size, so a framed Accordion matches the blocks around it.
+  border-radius: var(--border-radius-16);
+  // Resting surface background owned by the data-surface rule.
+  color: var(--foreground-default);
+}
+
+.accordion[data-border],
+.accordion[data-card] {
+  border: var(--border-width-1) solid var(--border-a20);
+}
+
+.accordion[data-card] {
+  width: var(--container-520);
+  max-width: var(--container-full);
+  min-width: min(var(--container-full), var(--container-320));
+  // Resting surface background owned by the data-surface rule;
+  // the card-variant accordion keeps its elevation shadow.
+  box-shadow: var(--shadow-floating);
+}
+
+// Explicit radius attributes override the block default.
+.accordion[data-border-radius="0"] {
+  border-radius: var(--border-radius-0);
+}
+
+.accordion[data-border-radius="4"] {
+  border-radius: var(--border-radius-4);
+}
+
+.accordion[data-border-radius="8"] {
+  border-radius: var(--border-radius-8);
+}
+
+.accordion[data-border-radius="16"] {
+  border-radius: var(--border-radius-16);
+}
+
+.accordion[data-border-radius="32"] {
+  border-radius: var(--border-radius-32);
+}
+
+.accordion__item {
+  display: flex;
+  flex-direction: column;
+  border-bottom: var(--border-width-1) solid var(--border-a20);
+  background: transparent;
+}
+
+.accordion__item:first-child {
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+.accordion__item:last-child {
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  border-bottom: 0;
+}
+
+.accordion .accordion__header {
+  margin-block: var(--spacing-0);
+  margin-inline: var(--spacing-0);
+  font-size: inherit;
+  font-weight: inherit;
+  border-radius: inherit;
+}
+
+// An open panel follows the header, so only a closed last header owns the
+// accordion's bottom corners. Carry outer corners without clipping focus.
+.accordion__item[data-open] > .accordion__header {
+  border-bottom-left-radius: var(--border-radius-0);
+  border-bottom-right-radius: var(--border-radius-0);
+}
+
+.accordion__card-header {
+  display: grid;
+  border-bottom: var(--border-width-1) solid var(--border-a20);
+  padding-inline-start: var(--spacing-16);
+  padding-inline-end: var(--spacing-16);
+  padding-top: var(--spacing-20);
+  padding-bottom: var(--spacing-12);
+}
+
+.accordion__card-header:not(.typography-composition) {
+  gap: var(--spacing-4);
+}
+
+.accordion__card-header:not(.typography-composition) .accordion__card-title {
+  display: block;
+  color: var(--foreground-default);
+}
+
+.accordion__card-header:not(.typography-composition) .accordion__card-description {
+  display: block;
+  color: var(--foreground-dim1);
+}
+
+.accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--container-full);
+  min-height: var(--target-size-32);
+  appearance: none;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--foreground-default);
+  text-align: start;
+  text-decoration-line: none;
+  cursor: pointer;
+  transition:
+    background var(--enter-200),
+    color var(--enter-200);
+  @include enforce-focus-visible;
+}
+
+.accordion__trigger:focus-visible {
+  outline-offset: var(--spacing-0);
+}
+
+@media (hover: hover) {
+  .accordion__trigger:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    @include surface-state.hover;
+  }
+}
+
+.accordion__trigger:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  @include surface-state.pressing;
+}
+
+.accordion__trigger[data-disabled] {
+  @include surface-state.disabled-foreground;
+
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.accordion__indicator {
+  flex: 0 0 auto;
+  transform: rotate(90deg);
+  transition: transform var(--enter-200);
+}
+
+.accordion__trigger[data-panel-open] .accordion__indicator {
+  transform: rotate(-90deg);
+}
+
+.accordion__panel {
+  overflow: hidden;
+  height: 0;
+  background: transparent;
+  transition: height var(--panel-collapse-500);
+}
+
+.accordion__panel[data-open] {
+  height: var(--accordion-panel-height, var(--panel-height, auto));
+  transition: height var(--panel-expand-500);
+}
+
+.accordion__panel-inner {
+  color: var(--foreground-dim1);
+}
+
+// ── Sizes ─────────────────────────────────────────────────────
+// One map, three branches: explicit `[data-size="N"]`, the omitted default 16
+// (also the base where style queries are missing), and
+// `@container style(--size-context: N)` for an omitted Accordion. The card
+// header Text Composition paints its per size roles here too, so the element
+// bakes no size utility class and an omitted header follows the context.
+$accordion-sizes: (
+  "14": (inset: var(--spacing-12), trigger-gap: var(--spacing-6), indicator: var(--dimension-16), card-title: "label-14", headline: "headline-16"),
+  "16": (inset: var(--spacing-16), trigger-gap: var(--spacing-8), indicator: var(--dimension-20), card-title: "label-16", headline: "headline-20"),
+  "18": (inset: var(--spacing-20), trigger-gap: var(--spacing-10), indicator: var(--dimension-24), card-title: "label-18", headline: "headline-24"),
+);
+
+.accordion {
+  @include size-context.branches($default: "16") using ($size) {
+    $values: map.get($accordion-sizes, $size);
+    $inset: map.get($values, inset);
+    $body: meta.get-mixin("body-#{$size}-style", "typography");
+
+    .accordion__trigger {
+      @include meta.apply(meta.get-mixin("title-#{$size}-style", "typography"));
+      @include mixins.size-inline-padding($size, ("start"));
+      @include mixins.mark-edge-inline-padding($size, ("end"));
+      @include row-surface.block-padding($size);
+
+      gap: map.get($values, trigger-gap);
+    }
+
+    .accordion__indicator { font-size: map.get($values, indicator); }
+
+    .accordion__panel-inner {
+      @include meta.apply($body);
+
+      padding-inline-start: $inset;
+      padding-inline-end: $inset;
+      padding-top: var(--spacing-0);
+      padding-bottom: $inset;
+    }
+
+    &[data-card] .accordion__card-header {
+      padding-inline-start: $inset;
+      padding-inline-end: $inset;
+    }
+
+    .accordion__card-header:not(.typography-composition) .accordion__card-title {
+      @include meta.apply(meta.get-mixin("#{map.get($values, card-title)}-style", "typography"));
+    }
+
+    .accordion__card-header .accordion__card-description { @include meta.apply($body); }
+
+    .accordion__card-header.typography-composition .accordion__card-title {
+      @include meta.apply(meta.get-mixin("#{map.get($values, headline)}-style", "typography"));
+    }
+  }
+}
+
+// The trigger owns Brand feedback; its expanded panel keeps System body paint.
+@media (hover: hover) {
+  .accordion[data-appearance="brand"] > .accordion__item > .accordion__header > .accordion__trigger:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    color: var(--brand-color-ink);
+    background: var(--state-hover-background);
+  }
+}
+
+.accordion[data-appearance="brand"] > .accordion__item > .accordion__header > .accordion__trigger:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  color: var(--brand-color-ink);
+  background: var(--state-active-background);
+}

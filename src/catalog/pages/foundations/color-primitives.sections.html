@@ -1,0 +1,32 @@
+<section class="content-layout__section" id="overview">
+          <h2>Overview</h2>
+          <p class="content-layout__intent">System primitive families keep fixed chroma and hue while token lightness changes.</p>
+        </section>
+
+        <section class="content-layout__section" id="ramps">
+          <h2>Token rules</h2>
+          <p>We use OKLCH because its lightness tracks perceived brightness, so tones stay predictable across hues.</p>
+          <ul class="compact-bulleted-list">
+            <li><span class="content-block__text">Token name = L value: <code>--blue-54</code> is <code>oklch(54% …)</code>.</span></li>
+            <li><span class="content-block__text">L (Lightness): integer percent.</span></li>
+            <li><span class="content-block__text">C (Chroma): up to four decimals, truncated.</span></li>
+            <li><span class="content-block__text">H (Hue): integer.</span></li>
+            <li><span class="content-block__text">System families keep their authored C/H anchors. Brand families keep Seed hue and adapt chroma with lightness.</span></li>
+          </ul>
+          <n-table width="content" class="content-layout__breakout" data-lane="1200">
+              <table class="data-table color-primitive-table" aria-label="System primitive color tokens">
+              <thead>
+                <tr>
+                  <th scope="col">Color</th>
+                  <th scope="col">Token</th>
+                  <th scope="col">Lightness</th>
+                  <th scope="col">Swatch</th>
+                  <th scope="col">*oklch</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- system-primitive-color-rows -->
+              </tbody>
+              </table>
+          </n-table>
+        </section>

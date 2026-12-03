@@ -1,0 +1,438 @@
+{
+  "_generated": "Generated from src/components/resize-frame/resize-frame.recipe.ts. Do not edit by hand.",
+  "name": "Resize Frame",
+  "tag": "n-resize-frame",
+  "description": "A frame around one subject whose edges or corner a person drags, or moves with the keys, to see how the subject answers a narrower, wider, shorter or taller room.",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "Resize frame",
+      "description": "The handle's accessible name: Resize preview. Name what the frame holds."
+    },
+    {
+      "name": "handle",
+      "attribute": "handle",
+      "type": [
+        "corner",
+        "edge"
+      ],
+      "default": "corner",
+      "description": "What a person drags. corner: the browser's own grip in the frame's end corner, the one Textarea shows, with no edge grip; the keys move the frame from the corner's focus stop. edge: a pill grip on each edge the frame resizes, the end edge for the width and the bottom edge for the height. The pill always shows, so a reader sees the edge moves before pointing at it, and the edge draws no line: the dashed edge marks it. Keyboard focus paints the pill and a line along the edge in the focus colour, and a double press on an edge returns its default. Choose edge where touch matters: most touch screens cannot drag the corner."
+    },
+    {
+      "name": "orientation",
+      "attribute": "orientation",
+      "type": [
+        "horizontal",
+        "vertical",
+        "both"
+      ],
+      "default": "horizontal",
+      "description": "What a person resizes, as Scroll Area names its axes: horizontal the width, vertical the height, both the width and the height."
+    },
+    {
+      "name": "width",
+      "attribute": "width",
+      "type": "number",
+      "default": "",
+      "description": "The frame's width now, in pixels, any number: never under min-width and never wider than its line. Blank stands at default-width. Resize Frame updates it as a person moves the width."
+    },
+    {
+      "name": "defaultWidth",
+      "attribute": "default-width",
+      "type": "number",
+      "default": "",
+      "description": "The width a double press on the end edge returns to, in pixels; the arrow keys stop on it on the way. Blank fills the line."
+    },
+    {
+      "name": "minWidth",
+      "attribute": "min-width",
+      "type": "number",
+      "default": 240,
+      "description": "The least the frame's width may measure, in pixels, any number. Home goes there. A line narrower than it gives the line."
+    },
+    {
+      "name": "height",
+      "attribute": "height",
+      "type": "number",
+      "default": "",
+      "description": "The frame's height now, in pixels, any number: never under min-height when a person resizes it, with no most. Blank stands at default-height. Resize Frame updates it as a person moves the height."
+    },
+    {
+      "name": "defaultHeight",
+      "attribute": "default-height",
+      "type": "number",
+      "default": "",
+      "description": "The height a double press on the bottom edge returns to, in pixels; the arrow keys stop on it on the way. Blank is the subject's own height."
+    },
+    {
+      "name": "minHeight",
+      "attribute": "min-height",
+      "type": "number",
+      "default": 120,
+      "description": "The least the frame's height may measure while it resizes vertically, in pixels, any number. Home goes there."
+    },
+    {
+      "name": "border",
+      "attribute": "border",
+      "type": "boolean",
+      "default": true,
+      "description": "Shows the dashed edge. False hides it, for a subject that draws its own edge or stands for a screen: a Table, a Top Bar. The handle still marks where the frame ends."
+    },
+    {
+      "name": "padding",
+      "attribute": "padding",
+      "type": [
+        "0",
+        "8",
+        "16",
+        "24"
+      ],
+      "default": "16",
+      "description": "The room inside the frame's edge, a spacing step. 0 suits a subject with its own edge and padding: a Table, a Top Bar."
+    }
+  ],
+  "slots": {
+    "default": "The subject: one host or one composition. It scrolls inside the frame when it is wider or taller than the frame, and its container queries answer the frame's width."
+  },
+  "tokens": {
+    "width": "var(--container-full)"
+  },
+  "states": [
+    "rest",
+    "hover",
+    "focus-visible",
+    "dragging"
+  ],
+  "variants": {
+    "handle": [
+      "corner",
+      "edge"
+    ],
+    "orientation": [
+      "horizontal",
+      "vertical",
+      "both"
+    ],
+    "padding": [
+      "0",
+      "8",
+      "16",
+      "24"
+    ]
+  },
+  "defaults": {
+    "label": "Resize frame",
+    "handle": "corner",
+    "orientation": "horizontal",
+    "width": "",
+    "defaultWidth": "",
+    "minWidth": "240",
+    "height": "",
+    "defaultHeight": "",
+    "minHeight": "120",
+    "padding": "16"
+  },
+  "capabilities": {
+    "motion": {
+      "reducedMotion": "instant"
+    },
+    "interaction": {
+      "focus": [
+        "focus-visible"
+      ],
+      "runtime": "An edge grip is the resize handle capability: it captures the pointer while held and moves its edge as the pointer moves. The corner is the browser's own resize grip on the body; n-resize-frame takes each size it asks for as the frame's own, within the bounds, and commits when the pointer is released. The arrow keys, Home and End move either from its focus stop. n-resize-frame measures its line and its body, so the values stay true as the line resizes."
+    }
+  },
+  "examples": {
+    "toggle-group": {
+      "title": "Seven days",
+      "html": "<div class=\"resize-frame\" data-padding=\"16\" style=\"--resize-frame-width: var(--container-280)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><n-toggle-group layout=\"grouped\" selection-mode=\"multiple\" overflow=\"joined\" value=\"mon,wed,fri\" items=\"Mon:mon|Tue:tue|Wed:wed|Thu:thu|Fri:fri|Sat:sat|Sun:sun\" label=\"Repeat on\"></n-toggle-group></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"x\" aria-orientation=\"vertical\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide\"></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" width=\"280\" min-width=\"120\" data-resize-frame-demo><n-toggle-group layout=\"grouped\" selection-mode=\"multiple\" overflow=\"joined\" value=\"mon,wed,fri\" items=\"Mon:mon|Tue:tue|Wed:wed|Thu:thu|Fri:fri|Sat:sat|Sun:sun\" label=\"Repeat on\"></n-toggle-group></n-resize-frame>"
+    },
+    "orientation-horizontal": {
+      "title": "horizontal",
+      "html": "<div class=\"resize-frame\" data-padding=\"16\" style=\"--resize-frame-width: var(--container-280)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"x\" aria-orientation=\"vertical\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide\"></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" width=\"280\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></n-resize-frame>"
+    },
+    "orientation-vertical": {
+      "title": "vertical",
+      "html": "<div class=\"resize-frame\" data-orientation=\"vertical\" data-padding=\"16\" style=\"--resize-frame-height: var(--container-160)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the edge or the corner, or focus it and press the arrow keys. A frame shorter than its subject scrolls it, and a frame taller than its subject leaves the room below empty.</p><p class=\"typography-body-14 resize-frame-demo__text\">Left and right change the width, up and down the height. Home goes to the minimum, and a double press on an edge returns its default.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"y\" aria-orientation=\"horizontal\" aria-valuemin=\"120\" aria-valuenow=\"160\" aria-valuetext=\"160 pixels tall\"></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" orientation=\"vertical\" height=\"160\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the edge or the corner, or focus it and press the arrow keys. A frame shorter than its subject scrolls it, and a frame taller than its subject leaves the room below empty.</p><p class=\"typography-body-14 resize-frame-demo__text\">Left and right change the width, up and down the height. Home goes to the minimum, and a double press on an edge returns its default.</p></n-resize-frame>"
+    },
+    "orientation-both": {
+      "title": "both",
+      "html": "<div class=\"resize-frame\" data-orientation=\"both\" data-padding=\"16\" style=\"--resize-frame-width: var(--container-280); --resize-frame-height: var(--container-160)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the edge or the corner, or focus it and press the arrow keys. A frame shorter than its subject scrolls it, and a frame taller than its subject leaves the room below empty.</p><p class=\"typography-body-14 resize-frame-demo__text\">Left and right change the width, up and down the height. Home goes to the minimum, and a double press on an edge returns its default.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"xy\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide, 160 pixels tall\"></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" orientation=\"both\" width=\"280\" height=\"160\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the edge or the corner, or focus it and press the arrow keys. A frame shorter than its subject scrolls it, and a frame taller than its subject leaves the room below empty.</p><p class=\"typography-body-14 resize-frame-demo__text\">Left and right change the width, up and down the height. Home goes to the minimum, and a double press on an edge returns its default.</p></n-resize-frame>"
+    },
+    "handle-corner": {
+      "title": "corner",
+      "html": "<div class=\"resize-frame\" data-padding=\"16\" style=\"--resize-frame-width: var(--container-280)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"x\" aria-orientation=\"vertical\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide\"></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" width=\"280\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></n-resize-frame>"
+    },
+    "handle-corner-both": {
+      "title": "corner, both",
+      "html": "<div class=\"resize-frame\" data-orientation=\"both\" data-padding=\"16\" style=\"--resize-frame-width: var(--container-280); --resize-frame-height: var(--container-160)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the edge or the corner, or focus it and press the arrow keys. A frame shorter than its subject scrolls it, and a frame taller than its subject leaves the room below empty.</p><p class=\"typography-body-14 resize-frame-demo__text\">Left and right change the width, up and down the height. Home goes to the minimum, and a double press on an edge returns its default.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"xy\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide, 160 pixels tall\"></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" orientation=\"both\" width=\"280\" height=\"160\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the edge or the corner, or focus it and press the arrow keys. A frame shorter than its subject scrolls it, and a frame taller than its subject leaves the room below empty.</p><p class=\"typography-body-14 resize-frame-demo__text\">Left and right change the width, up and down the height. Home goes to the minimum, and a double press on an edge returns its default.</p></n-resize-frame>"
+    },
+    "handle-edge": {
+      "title": "edge",
+      "html": "<div class=\"resize-frame\" data-handle=\"edge\" data-padding=\"16\" style=\"--resize-frame-width: var(--container-280)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the edge, or focus it and press the arrow keys, Home or End. Press it twice to return to the default width.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"x\" aria-orientation=\"vertical\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide\"><span class=\"resize-frame__grip\" aria-hidden=\"true\"></span></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" handle=\"edge\" width=\"280\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the edge, or focus it and press the arrow keys, Home or End. Press it twice to return to the default width.</p></n-resize-frame>"
+    },
+    "handle-edge-both": {
+      "title": "edge, both",
+      "html": "<div class=\"resize-frame\" data-orientation=\"both\" data-handle=\"edge\" data-padding=\"16\" style=\"--resize-frame-width: var(--container-280); --resize-frame-height: var(--container-160)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the edge or the corner, or focus it and press the arrow keys. A frame shorter than its subject scrolls it, and a frame taller than its subject leaves the room below empty.</p><p class=\"typography-body-14 resize-frame-demo__text\">Left and right change the width, up and down the height. Home goes to the minimum, and a double press on an edge returns its default.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"x\" aria-orientation=\"vertical\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide\"><span class=\"resize-frame__grip\" aria-hidden=\"true\"></span></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"y\" aria-orientation=\"horizontal\" aria-valuemin=\"120\" aria-valuenow=\"160\" aria-valuetext=\"160 pixels tall\"><span class=\"resize-frame__grip\" aria-hidden=\"true\"></span></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" orientation=\"both\" handle=\"edge\" width=\"280\" height=\"160\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the edge or the corner, or focus it and press the arrow keys. A frame shorter than its subject scrolls it, and a frame taller than its subject leaves the room below empty.</p><p class=\"typography-body-14 resize-frame-demo__text\">Left and right change the width, up and down the height. Home goes to the minimum, and a double press on an edge returns its default.</p></n-resize-frame>"
+    },
+    "width-280": {
+      "title": "280",
+      "html": "<div class=\"resize-frame\" data-padding=\"16\" style=\"--resize-frame-width: var(--container-280)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"x\" aria-orientation=\"vertical\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide\"></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" width=\"280\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></n-resize-frame>"
+    },
+    "width-blank": {
+      "title": "blank",
+      "html": "<div class=\"resize-frame\" data-padding=\"16\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"x\" aria-orientation=\"vertical\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"720\" aria-valuetext=\"720 pixels wide\"></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></n-resize-frame>"
+    },
+    "default-width-360": {
+      "title": "240, default 360",
+      "html": "<div class=\"resize-frame\" data-handle=\"edge\" data-padding=\"16\" style=\"--resize-frame-width: var(--container-280)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the edge, or focus it and press the arrow keys, Home or End. Press it twice to return to the default width.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"x\" aria-orientation=\"vertical\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide\"><span class=\"resize-frame__grip\" aria-hidden=\"true\"></span></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" handle=\"edge\" width=\"240\" default-width=\"360\" data-resize-frame-demo><p class=\"typography-body-14 resize-frame-demo__text\">Drag the edge, or focus it and press the arrow keys, Home or End. Press it twice to return to the default width.</p></n-resize-frame>"
+    },
+    "min-width-120": {
+      "title": "120",
+      "html": "<div class=\"resize-frame\" data-padding=\"16\" style=\"--resize-frame-width: var(--container-280)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"x\" aria-orientation=\"vertical\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide\"></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" width=\"280\" min-width=\"120\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></n-resize-frame>"
+    },
+    "min-width-240": {
+      "title": "240",
+      "html": "<div class=\"resize-frame\" data-padding=\"16\" style=\"--resize-frame-width: var(--container-280)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"x\" aria-orientation=\"vertical\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide\"></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" width=\"280\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></n-resize-frame>"
+    },
+    "border-true": {
+      "title": "true",
+      "html": "<div class=\"resize-frame\" data-padding=\"16\" style=\"--resize-frame-width: var(--container-280)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"x\" aria-orientation=\"vertical\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide\"></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" width=\"280\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></n-resize-frame>"
+    },
+    "border-false": {
+      "title": "false",
+      "html": "<div class=\"resize-frame\" data-padding=\"16\" data-border=\"false\" style=\"--resize-frame-width: var(--container-280)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"x\" aria-orientation=\"vertical\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide\"></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" width=\"280\" border=\"false\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></n-resize-frame>"
+    },
+    "padding-0": {
+      "title": "0",
+      "html": "<div class=\"resize-frame\" data-padding=\"0\" style=\"--resize-frame-width: var(--container-280)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"x\" aria-orientation=\"vertical\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide\"></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" width=\"280\" padding=\"0\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></n-resize-frame>"
+    },
+    "padding-8": {
+      "title": "8",
+      "html": "<div class=\"resize-frame\" data-padding=\"8\" style=\"--resize-frame-width: var(--container-280)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"x\" aria-orientation=\"vertical\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide\"></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" width=\"280\" padding=\"8\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></n-resize-frame>"
+    },
+    "padding-16": {
+      "title": "16",
+      "html": "<div class=\"resize-frame\" data-padding=\"16\" style=\"--resize-frame-width: var(--container-280)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"x\" aria-orientation=\"vertical\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide\"></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" width=\"280\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></n-resize-frame>"
+    },
+    "padding-24": {
+      "title": "24",
+      "html": "<div class=\"resize-frame\" data-padding=\"24\" style=\"--resize-frame-width: var(--container-280)\"><div class=\"resize-frame__body\" id=\"resize-frame-body\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></div><div class=\"resize-frame__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize frame\" aria-controls=\"resize-frame-body\" data-axis=\"x\" aria-orientation=\"vertical\" aria-valuemin=\"240\" aria-valuemax=\"720\" aria-valuenow=\"280\" aria-valuetext=\"280 pixels wide\"></div></div>",
+      "webComponentHtml": "<n-resize-frame label=\"Resize frame\" width=\"280\" padding=\"24\"><p class=\"typography-body-14 resize-frame-demo__text\">Drag the corner, or focus it and press the arrow keys, Home or End.</p></n-resize-frame>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Each handle is role=separator, focusable, named by label, with aria-controls naming the frame's body. The end edge has aria-orientation=vertical and the width as aria-valuenow, min-width as aria-valuemin and the line as aria-valuemax; the bottom edge has aria-orientation=horizontal, the height as aria-valuenow and min-height as aria-valuemin, with no aria-valuemax since the height has no most. aria-valuetext reads the size: 280 pixels wide, 160 pixels tall.",
+      "The corner moving both sizes is one separator with no aria-orientation: aria-valuenow is the width and aria-valuetext reads both sizes, so a change of either is announced.",
+      "Every pointer action has a keyboard one (WCAG 2.1.1): the arrow keys reach any size, Home reaches the minimum and End the line, and the arrow keys stop on a default a double press returns to.",
+      "An edge's grab strip is 12px for a fine pointer and the 32px target for a coarse one (WCAG 2.5.8). Keyboard focus paints its grip and a line along its edge in the focus colour (WCAG 2.4.7). The corner's grip is the browser's, sized by the browser (the user agent exception of 2.5.8); its focus stop draws the keyboard ring around the corner.",
+      "Resize Frame adds no role to its body: the subject keeps its own landmarks, names and tab order."
+    ],
+    "min-target-size": "{target-size.semantic.32}",
+    "requires-focus-visible": true,
+    "keyboard": {
+      "Tab": "Moves focus to each handle, after the subject's own controls: the corner, or the end edge, then the bottom edge.",
+      "ArrowLeft / ArrowRight": "Moves the width 8 pixels, and stops on the default width when a press would pass it. Follows the direction on screen in right-to-left text.",
+      "ArrowUp / ArrowDown": "Moves the height 8 pixels, and stops on the default height when a press would pass it.",
+      "Home": "The frame at its minimum width, its minimum height, or both.",
+      "End": "The frame as wide as its line. The height has no most, so End leaves it."
+    }
+  },
+  "constraints": [
+    "Use Resize Frame to let a person see how one subject answers a narrower, wider, shorter or taller room: a component that wraps or scrolls, a Table that stacks its rows, a header that folds its actions, an email or a page at a size they choose. Use Split View for regions a person balances against each other, and Sidebar for a panel beside a page.",
+    "orientation says what a person resizes: horizontal the width (the default), vertical the height, both the two. The width and the height are set either way: a horizontal frame given a height keeps it.",
+    "The sizes are in pixels: width and height are where the frame stands now, default-width and default-height where a double press returns, min-width and min-height the least they measure. A blank width stands at default-width, and a blank default-width fills the line; a blank height stands at default-height, and a blank default-height is the subject's own height. The most width is the frame's own line; the height has no most.",
+    "handle=corner, the default, uses the browser's own resize grip on the body's end corner, as the catalog frames did before Resize Frame and as Textarea does, and no edge grip. Resize Frame takes each size the grip asks for as its own, so the bounds, the events and the keys hold. The grip takes the browser's colour and size, always shows, takes no double press, and most touch screens cannot drag it: choose edge where touch matters.",
+    "handle=edge stands a pill grip on each edge the frame moves, half outside it, so the grip falls on the edge. The host keeps that half free inside its own line and below it (6px, 16px for a coarse pointer), so nothing overflows. The pill always shows, so a reader sees the edge moves before pointing at it; the edge draws no line at rest, under the pointer or while held, since the dashed edge already marks it. A double press on an edge returns its default.",
+    "Resize Frame reflects and reports: it updates width and height itself and fires resize-frame-change for each change and resize-frame-commit when one settles. A product stores the committed size and sets it again on load.",
+    "The body scrolls a subject larger than the frame, and is an inline-size container, so a subject's container queries answer the frame's width.",
+    "While an edge is held the subject takes no pointer events, so a preview frame cannot swallow the drag.",
+    "A handle does not animate: it follows the pointer, and a key or a double press moves it at once.",
+    "The edge grips are the resize handle capability (src/capabilities/interaction/resize-handle), which Split View's separator and Sidebar's resize bar share: the same grip, states and keys. Resize Frame takes no separator input: its pill always shows.",
+    "Components reference semantic tokens only — never primitives."
+  ],
+  "semantics": {
+    "root": {
+      "element": "div",
+      "class": "resize-frame",
+      "purpose": "The frame: as wide as --resize-frame-width, never wider than its line, and as tall as --resize-frame-height. Carries data-orientation, data-handle, data-padding, data-border and data-dragging (x or y)."
+    },
+    "body": {
+      "element": "div",
+      "class": "resize-frame__body",
+      "purpose": "The dashed edge around the subject: it scrolls what does not fit and is an inline-size container. With handle=corner it carries the browser's resize grip. The handles name it in aria-controls."
+    },
+    "handle": {
+      "element": "div",
+      "class": "resize-frame__handle",
+      "purpose": "A focusable separator with data-axis: x on the end edge, y on the bottom edge, or the corner's focus stop (x, y or xy). An edge is drawn and moved by the resize handle capability, always shows its pill, and carries data-dragging while held; the corner draws only the keyboard ring and lets the pointer through to the browser's grip."
+    },
+    "grip": {
+      "element": "span",
+      "class": "resize-frame__grip",
+      "purpose": "The pill in the middle of an edge, aria-hidden. The corner has none: the browser draws its grip."
+    }
+  },
+  "events": [
+    {
+      "name": "resize-frame-change",
+      "detail": "{ width?: number; height?: number }",
+      "description": "Fires each time a size changes while a person moves a handle: on every pointer move that changes it and on every key. width comes when the frame resizes horizontally and height when it resizes vertically, in pixels."
+    },
+    {
+      "name": "resize-frame-commit",
+      "detail": "{ width?: number; height?: number }",
+      "description": "Fires once when a change settles: the pointer is released after a move, a key was pressed, or a double press returned a default. Store this one."
+    }
+  ],
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "resize-frame"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-resize-frame"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "label",
+        "selector": "n-resize-frame",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "handle",
+        "selector": "n-resize-frame",
+        "attribute": "handle",
+        "renders": null
+      },
+      {
+        "option": "orientation",
+        "selector": "n-resize-frame",
+        "attribute": "orientation",
+        "renders": null
+      },
+      {
+        "option": "width",
+        "selector": "n-resize-frame",
+        "attribute": "width",
+        "renders": null
+      },
+      {
+        "option": "defaultWidth",
+        "selector": "n-resize-frame",
+        "attribute": "default-width",
+        "renders": null
+      },
+      {
+        "option": "minWidth",
+        "selector": "n-resize-frame",
+        "attribute": "min-width",
+        "renders": null
+      },
+      {
+        "option": "height",
+        "selector": "n-resize-frame",
+        "attribute": "height",
+        "renders": null
+      },
+      {
+        "option": "defaultHeight",
+        "selector": "n-resize-frame",
+        "attribute": "default-height",
+        "renders": null
+      },
+      {
+        "option": "minHeight",
+        "selector": "n-resize-frame",
+        "attribute": "min-height",
+        "renders": null
+      },
+      {
+        "option": "border",
+        "selector": "n-resize-frame",
+        "attribute": "border",
+        "renders": null
+      },
+      {
+        "option": "padding",
+        "selector": "n-resize-frame",
+        "attribute": "padding",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Resize Frame: The consumer places one subject in the frame: a component, a table, a header, a page.",
+        "signals": [
+          "resize-frame",
+          "resizable-frame",
+          "resizable-container",
+          "responsive-preview",
+          "width-preview",
+          "viewport-resizer"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Each handle is role=separator, focusable, named by label, with aria-controls naming the frame's body. The end edge has aria-orientation=vertical and the width as aria-valuenow, min-width as aria-valuemin and the line as aria-valuemax; the bottom edge has aria-orientation=horizontal, the height as aria-valuenow and min-height as aria-valuemin, with no aria-valuemax since the height has no most. aria-valuetext reads the size: 280 pixels wide, 160 pixels tall.",
+        "when": null
+      },
+      {
+        "check": "The corner moving both sizes is one separator with no aria-orientation: aria-valuenow is the width and aria-valuetext reads both sizes, so a change of either is announced.",
+        "when": null
+      },
+      {
+        "check": "Every pointer action has a keyboard one (WCAG 2.1.1): the arrow keys reach any size, Home reaches the minimum and End the line, and the arrow keys stop on a default a double press returns to.",
+        "when": null
+      },
+      {
+        "check": "Keyboard Tab, ArrowLeft / ArrowRight, ArrowUp / ArrowDown, Home, End behave as documented.",
+        "when": null
+      },
+      {
+        "check": "Interactive targets meet {target-size.semantic.32}.",
+        "when": null
+      },
+      {
+        "check": "n-resize-frame matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "resize-frame"
+    ]
+  }
+}

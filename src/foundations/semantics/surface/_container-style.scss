@@ -1,0 +1,24 @@
+// AUTO-GENERATED from src/foundations/semantics/surface/container-style.json. Do not edit.
+
+$values: "outlined", "elevated", "plain", "transparent", "filled", "filled-hairline";
+$default: "elevated";
+$sets: (
+  "transparent": ("outlined", "elevated", "transparent"),
+  "plain": ("outlined", "elevated", "plain"),
+  "filled": ("outlined", "elevated", "filled", "filled-hairline"),
+);
+
+:root {
+  --container-outlined-border: var(--border-width-1) solid var(--border-a20);
+  --container-outlined-shadow: none;
+  --container-elevated-border: var(--border-width-1) solid var(--border-a10);
+  --container-elevated-shadow: var(--shadow-floating);
+  --container-plain-border: var(--dimension-0) solid transparent;
+  --container-plain-shadow: none;
+  --container-transparent-border: var(--dimension-0) solid transparent;
+  --container-transparent-shadow: none;
+  --container-filled-border: var(--border-width-1) solid transparent;
+  --container-filled-shadow: none;
+  --container-filled-hairline-border: var(--border-width-1) solid var(--border-a10);
+  --container-filled-hairline-shadow: none;
+}

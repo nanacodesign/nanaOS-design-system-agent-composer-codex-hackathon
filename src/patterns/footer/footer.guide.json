@@ -1,0 +1,302 @@
+{
+  "name": "Footer Pattern",
+  "description": "The closing site landmark: an optional destination directory, an optional wordmark, and an optional baseline, in that order. Baseline aligns brand, icon, link, and plain-text slots with start, end, center, or space-between flex justification; each slot owns its outer rhythm and inner item collection. Directory is one ordered run of peer columns, and the first Brand item owns its linked lockup and slogan in one identity block while a Brand description remains an independent item and multi-item link-group columns remain lists that fill top-to-bottom before continuing at a selected height. Wordmark sets the product's own line as one oversized outline SVG whose stroke the Pointer light motion pattern lights around a mouse, a pen or a finger.",
+  "enforcement": false,
+  "scope": "app shell",
+  "intent": "Provide a consistent low-emphasis closing surface that carries secondary destinations and legal or utility links without competing with the page's primary paths. An optional wordmark sets the product's own line as an outline above the legal row and holds no destination.",
+  "compositionTrees": [
+    {
+      "name": "Baseline / Start",
+      "description": "The baseline flex row packs every content slot against its start edge.",
+      "lines": [
+        "footer.footer[data-regions=baseline][data-baseline-layout=start][data-background][data-leading-divider=true]",
+        "└─ .footer__baseline { justify-content: flex-start }",
+        "   ├─ .footer__baseline-slot[data-slot-type=brand]  linked brand lockup",
+        "   ├─ .footer__baseline-slot[data-slot-type=text]   copyright copy",
+        "   └─ .footer__baseline-slot[data-slot-type=icon]  three product-supplied identity items"
+      ]
+    },
+    {
+      "name": "Baseline / End",
+      "description": "The baseline flex row packs every content slot against its end edge.",
+      "lines": [
+        "footer.footer[data-regions=baseline][data-baseline-layout=end][data-background][data-leading-divider=true]",
+        "└─ .footer__baseline { justify-content: flex-end }",
+        "   ├─ .footer__baseline-slot[data-slot-type=brand]  linked brand lockup",
+        "   ├─ .footer__baseline-slot[data-slot-type=text]   copyright copy",
+        "   └─ .footer__baseline-slot[data-slot-type=icon]  three product-supplied identity items"
+      ]
+    },
+    {
+      "name": "Baseline / Center",
+      "description": "The baseline flex row centers every content slot as one content run.",
+      "lines": [
+        "footer.footer[data-regions=baseline][data-baseline-layout=center][data-background][data-leading-divider=true]",
+        "└─ .footer__baseline { justify-content: center }",
+        "   ├─ .footer__baseline-slot[data-slot-type=brand]  linked brand lockup",
+        "   ├─ .footer__baseline-slot[data-slot-type=text]   copyright copy",
+        "   └─ .footer__baseline-slot[data-slot-type=icon]  three product-supplied identity items"
+      ]
+    },
+    {
+      "name": "Baseline / Space between",
+      "description": "The baseline flex row keeps the first slot at the start and the last slot at the end, distributing remaining space between slots.",
+      "lines": [
+        "footer.footer[data-regions=baseline][data-baseline-layout=space-between][data-background][data-leading-divider=true]",
+        "└─ .footer__baseline { justify-content: space-between }",
+        "   ├─ .footer__baseline-slot[data-slot-type=brand]  linked brand lockup",
+        "   ├─ .footer__baseline-slot[data-slot-type=text]   copyright copy",
+        "   └─ .footer__baseline-slot[data-slot-type=icon]  three product-supplied identity items"
+      ]
+    },
+    {
+      "name": "Directory / Height-based list flow",
+      "description": "The Directory renders one ordered run of peer columns. Each column sizes to its content by default or selects an existing 160, 200, 240, or 320 layout-token width. Multiple link groups in one column stay one ordered list; its selected height fills top-to-bottom before CSS continues in the next visual column.",
+      "lines": [
+        "footer.footer[data-regions=directory][data-background][data-leading-divider=true]",
+        "└─ .footer__body",
+        "   └─ .footer__columns                    one wrapping, space-between content run",
+        "      └─ .footer__column[data-column-size] intrinsic content / 160 / 200 / 240 / 320",
+        "         ├─ typed Directory items          brand + slogan / description / social / subscribe",
+        "         ├─ .footer__brand               linked lockup + slogan",
+        "         └─ .footer__directory-list         ordered link groups, height-filled columns",
+        "            ├─ .footer__column-title       link-group heading",
+        "            └─ .footer__column-links       Button as=\"a\" links"
+      ]
+    },
+    {
+      "name": "Directory and Baseline",
+      "description": "The default regions list places the Directory before the centered Baseline closure.",
+      "lines": [
+        "footer.footer[data-regions=\"directory baseline\"][data-baseline-layout=center][data-background][data-leading-divider=true]",
+        "├─ .footer__body                       brand and destination directory",
+        "└─ .footer__baseline                   legal and utility closure"
+      ]
+    },
+    {
+      "name": "Wordmark and Baseline",
+      "description": "The Wordmark stands before the Baseline. The product's SVG spans the region and draws its overlap-free outlines as a stroke that the Pointer light motion pattern lights around a mouse, a pen or a finger.",
+      "lines": [
+        "footer.footer[data-regions=\"wordmark baseline\"][data-baseline-layout=center]",
+        "├─ .footer__wordmark[aria-hidden=true]   the product's line as one oversized outline",
+        "│  └─ svg[viewBox]                       overlap-free outline paths, product-supplied",
+        "└─ .footer__baseline                   legal and utility closure"
+      ]
+    }
+  ],
+  "guidelines": {
+    "emphasis": "Footer destinations are navigation, so use Button as=\"a\" with surface=\"link\". The Footer supplies a neutral resting foreground through Button's documented override inputs; Directory and baseline navigation links use --action-primary-hover on hover with no painted background, while identity marks keep their brand-led ink treatment.",
+    "headings": "`.footer__column-title` uses the explicit lower-rung --foreground-dim3 treatment requested for Directory list headings to separate each group label from its links; dim2 is the APCA Content-tier text rung, and the title claims no heading level. The product supplies the level its document outline requires.",
+    "landmark": "Author the root as a `<footer>` element so it is announced as the contentinfo landmark. The pattern styles placement only and does not inject semantics.",
+    "regions": "List the regions to show in the regions attribute: directory, wordmark, and baseline, in any combination, and author them in that order, so the wordmark stands between the destinations and the legal row. Directory columns remain optional within the selected region; omit empty anatomy rather than rendering placeholders.",
+    "baseline-menu": "A baseline with a menu is two slots: a text slot holding the copyright line as span.footer__baseline-item.typography-label-14, then a link slot authored as nav.footer__baseline-slot[data-slot-type=link] with its own aria-label, whose items are Button links (a.button.button--link.button--14.button--rectangle in static markup, n-button as=a surface=link size=14 with the element). The nav names the menu, so a page with a Header has two differently named navigation landmarks. It is plain markup with no script. Copy src/patterns/footer/examples/footer.html or footer.tsx (published as patterns/footer/examples/); the README there lists the boundaries.",
+    "baseline-layout": "Maps the baseline flex row to one of four justify-content alignments: start maps to flex-start, end maps to flex-end, center maps to center, and space-between distributes the remaining inline space between slots. The same slot and inner item-count contract applies in every layout.",
+    "baseline-slots": "A baseline slot is one content group, not one item. Author `.footer__baseline-slot[data-slot-type]` with a `.footer__baseline-items` collection; the slot owns the outer spacing and the collection owns the inner spacing. Use `data-slot-type=brand` for a linked brand lockup, `icon` for product-supplied identity items, `link` for navigation such as Terms or Security, and `text` for non-interactive copy such as copyright. Brand items use the product's brand renderer; link items use Button as=\"a\" surface=\"link\"; icon items use Button surface=\"transparent\" with an accessible name. The Playground's Items control changes the rendered collection count.",
+    "directory-slots": "The Directory is an ordered column tree. Author a numeric column count, select each column's content or token-backed inline size, then author the ordered content items inside it. The first Brand item combines its linked lockup and slogan with a 24-spacing-token gap; Brand description and social content stay separate items, while Subscribe and link-group items remain available for other columns. Multiple link groups in one column are wrapped by `.footer__directory-list`; CSS fills that list top-to-bottom at `data-directory-list-height` before continuing into the next visual column. Every outer column is a peer and its place is its order; no item carries a lead or placement value.",
+    "directory-subscribe": "A newsletter item consumes Subscribe at size 14. Forward size 14 to the Input, submit Button, and consent Checkbox; preserve the saved Text Composition with its dim2 body and consent copy, 20 spacing before consent on the shared 20 / 24 / 28 ladder derived in equal four-point semantic steps from the body 16 baseline, and component-owned control heights. Subscribe uses canonical default / loading / success states with independent status=ready|error. Input, Checkbox, and Button stay mounted in the same positions; Input and consent are read-only in loading and success with retained paint and values. The same Button owns its fixed-box progress and success feedback, and a compact polite thanks line appears below the controls without moving focus.",
+    "brand-assets": "Brand and social marks are identity assets, not Material Symbols. Use the product's brand renderer for Directory and Baseline brand slots and product-supplied SVG or equivalent assets for social links; keep marks outside the shared UI icon registry.",
+    "icon-interaction": "Social and baseline identity links use --brand-color-ink with a transparent hover surface. On fine pointers the icon rises by one spacing token through --enter-150; reduced-motion mode keeps the icon in place.",
+    "wordmark": "The wordmark is `.footer__wordmark` holding one product-supplied `<svg>` with a viewBox tight to its outlines and one or more `<path>`s. The outlines must not overlap, because the stroke traces every contour: outline the text from a static font instance, whose overlaps are removed, never from a variable font. The SVG spans the region (`min(--container-1600, --container-full)`) and scales by its viewBox. Every path draws as an outline only, a non-scaling `--border-width-1` stroke in `--border-a40`. n-footer lights it with the Pointer light motion pattern (createPointerLightMotion): around a mouse, a pen or a finger a `--border-width-2` halo in `--border-a20` lies under a `--border-width-1` core in `--foreground-default`, inside a radial mask of `--container-240`, fading in with `--enter-300` and out with `--exit-300`. A finger lights where it lands and draws with the light in any direction: the wordmark is `touch-action: pinch-zoom`, so a touch that starts on it never scrolls the page, and the page scrolls from anywhere else. Reduced motion keeps the light without the fade. The wordmark is decoration and holds no link, so mark it `aria-hidden=\"true\"`.",
+    "directory-list-height": "Select an track token from 240, 320, 400, 480, or 600. A multi-item link-group list uses that block size with CSS Multi-column Layout and `column-fill: auto`; items fill downward first, then continue at the next visual column. The DOM and assistive-technology reading order remain the authored order.",
+    "desktop": "At or above the 1200 system breakpoint, populated Directory columns keep their selected intrinsic or token-backed widths and distribute the remaining inline space between peers. A multi-item link-group column keeps its selected height while its list creates as many inner columns as its content requires.",
+    "tablet": "Below the 1200 system breakpoint, Directory columns wrap when their combined content and selected widths no longer fit; the height-based link-group list keeps its downward-then-across flow, and DOM order stays unchanged.",
+    "mobile": "Below the 600 system breakpoint, every Directory column becomes a full-width stack and the link-group list returns to one auto-height column so links remain visible without horizontal overflow. Baseline slots wrap in DOM order while the selected flex justification remains the source of horizontal alignment.",
+    "responsiveness": "The pattern responds to its own inline size through container queries, not the viewport, so the same composition works across a full page, split pane, and catalog frame.",
+    "defaults": "Omitted `data-baseline-layout` keeps the centered default, and omitted or invalid `data-directory-list-height` normalizes to 320.",
+    "content-selection": "The slots checkboxes choose directory, wordmark, and baseline presence, and saved state and public markup write the same list to regions. The catalog wordmark is nanaOS outlined from static Geist Bold; a product supplies its own outline SVG. Ordered columns, repeated items, and typed asset collections remain intact. Baseline identity and social Buttons use child slots=icon-only, label, or label start-icon; a product SVG fills the native icon-only insertion point, or the start insertion point beside a label, rather than becoming a Material Symbol. The preview state keeps per-item selections in copy output."
+  },
+  "components-used": [
+    "input",
+    "button",
+    "checkbox"
+  ],
+  "compositionRefs": [
+    {
+      "id": "g16/headline:20/body:14:dim2/b20;checkbox:14",
+      "slot": "directory-subscribe"
+    }
+  ],
+  "capabilities-used": [
+    "surface"
+  ],
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "data-appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "owner": "pattern",
+      "default": "neutral",
+      "systemIndex": true,
+      "description": "Selects System neutral or Brand colors. Forward the same appearance to composed public components; an explicitly authored child appearance remains independent.",
+      "binding": "attribute"
+    },
+    {
+      "name": "regions",
+      "type": "string",
+      "default": "directory baseline",
+      "description": "Lists the authored Footer regions, separated by spaces: directory renders the brand and destination structure, wordmark renders the product's outline SVG as one oversized lit outline, and baseline renders the one-line legal or utility closure. They render in that order.",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "regions"
+    },
+    {
+      "name": "baseline-layout",
+      "type": [
+        "start",
+        "end",
+        "center",
+        "space-between"
+      ],
+      "default": "center",
+      "description": "Selects the baseline flex row's justify-content alignment."
+    },
+    {
+      "name": "data-column-size",
+      "target": ".footer__column",
+      "type": [
+        "content",
+        "160",
+        "200",
+        "240",
+        "320"
+      ],
+      "default": "content",
+      "description": "Selects one Directory column's inline size. content follows intrinsic content up to --track-320; numeric values map to the matching --track-* semantic token."
+    },
+    {
+      "name": "data-directory-list-height",
+      "target": ".footer__directory-list",
+      "type": [
+        "240",
+        "320",
+        "400",
+        "480",
+        "600"
+      ],
+      "default": "320",
+      "description": "Selects the existing layout-token block size that a multi-item link-group list fills before continuing into the next visual column."
+    },
+    {
+      "name": "baselineLayout",
+      "type": [
+        "start",
+        "end",
+        "center",
+        "space-between"
+      ],
+      "default": "center",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "baseline-layout",
+      "systemIndex": true,
+      "description": "Aligns the authored baseline region."
+    },
+    {
+      "name": "options",
+      "type": "object",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "options",
+      "systemIndex": true,
+      "description": "Structured pattern content and runtime options. Scalar host properties take precedence when supplied."
+    }
+  ],
+  "defaults": {
+    "regions": "directory baseline",
+    "baseline-layout": "center",
+    "data-column-size": "content",
+    "data-directory-list-height": "320",
+    "appearance": "neutral"
+  },
+  "variants": [
+    {
+      "name": "baseline-layout",
+      "type": "enum",
+      "values": [
+        "start",
+        "end",
+        "center",
+        "space-between"
+      ],
+      "default": "center",
+      "description": "Selects the baseline flex row's justify-content alignment."
+    },
+    {
+      "name": "data-column-size",
+      "type": "enum",
+      "values": [
+        "content",
+        "160",
+        "200",
+        "240",
+        "320"
+      ],
+      "default": "content",
+      "description": "Selects one Directory column's intrinsic or token-backed inline size."
+    },
+    {
+      "name": "data-directory-list-height",
+      "type": "enum",
+      "values": [
+        "240",
+        "320",
+        "400",
+        "480",
+        "600"
+      ],
+      "default": "320",
+      "description": "Selects the existing layout-token block size for a multi-item link-group list."
+    },
+    {
+      "name": "data-background",
+      "type": "presence",
+      "description": "Opts into the default page surface. Absent, the page surface shows through."
+    },
+    {
+      "name": "data-leading-divider",
+      "type": "enum",
+      "values": [
+        "true"
+      ],
+      "description": "Shows the leading divider. Block size stays stable either way."
+    }
+  ],
+  "note": "The Footer mirrors the Header's surface contract and container-query basis. Regions controls composition, while the pattern owns placement and every link remains a public Button instance.",
+  "adoption": {
+    "reconciliation": {
+      "capabilities": {
+        "supported": [
+          "site-footer",
+          "footer-directory",
+          "footer-subscribe"
+        ],
+        "excluded": []
+      },
+      "overlap": [
+        {
+          "description": "A local site footer with its own directory, legal links, or subscription form.",
+          "signals": [
+            "footer",
+            "site-footer",
+            "sitefooter",
+            "page-footer"
+          ],
+          "requires": []
+        }
+      ],
+      "verification": [
+        {
+          "check": "The footer is a contentinfo landmark with labeled navigation regions.",
+          "when": null
+        },
+        {
+          "check": "Directory columns and the baseline row reflow at narrow widths without horizontal scroll.",
+          "when": null
+        }
+      ]
+    }
+  }
+}

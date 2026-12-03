@@ -1,0 +1,468 @@
+// =============================================================================
+// Tooltip Component
+// Non-interactive hover/focus hint translated from shadcn Tooltip.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/control-size" as control-size;
+@use "../../capabilities/size-context" as size-context;
+@use "../../rules/focus-visible.rules" as *;
+
+n-tooltip [data-content-slot-hidden] {
+  display: none !important;
+}
+
+n-tooltip {
+  display: inline-block;
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip__trigger {
+  @include typography.label-14-style;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--target-size-32);
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-12);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-8);
+  appearance: none;
+  background: var(--background-default);
+  color: var(--foreground-default);
+  cursor: default;
+
+  @include enforce-focus-visible;
+}
+
+// Showing a hint does not repaint its trigger's resting fill. Hover paint is
+// gated to hover-capable pointers so a tap never leaves it behind.
+@media (hover: hover) {
+  .tooltip__trigger:hover {
+    border-color: var(--border-a40);
+  }
+}
+
+.tooltip__trigger[data-popup-open] {
+  border-color: var(--border-a60);
+}
+
+.tooltip__positioner {
+  position: absolute;
+  z-index: var(--z-overlay);
+  inline-size: max-content;
+  max-inline-size: var(--container-240);
+  display: none;
+  transition:
+    opacity var(--overlay-enter-150),
+    transform var(--overlay-enter-150);
+}
+
+.tooltip__positioner[data-open] {
+  display: block;
+}
+
+// Each side rule is self-contained: a shared `bottom: 100%` base would
+// over-constrain the left/right boxes (top + bottom both set) and collapse
+// their height, dropping the popup below the trigger's centerline.
+.tooltip__positioner:not([data-side]),
+.tooltip__positioner[data-side="top"] {
+  bottom: 100%;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  padding-bottom: var(--spacing-8);
+}
+
+.tooltip__positioner[data-side="bottom"] {
+  top: 100%;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  padding-top: var(--spacing-8);
+}
+
+.tooltip__positioner[data-side="right"] {
+  top: 50%;
+  inset-inline-start: 100%;
+  translate: 0 -50%;
+  padding-inline-start: var(--spacing-8);
+}
+
+.tooltip__positioner[data-side="left"] {
+  top: 50%;
+  inset-inline-end: 100%;
+  translate: 0 -50%;
+  padding-inline-end: var(--spacing-8);
+}
+
+// Right to left, a top or bottom popup is centred from its right edge.
+.tooltip__positioner:is(:not([data-side]), [data-side="top"], [data-side="bottom"]):dir(rtl) {
+  translate: 50% 0;
+}
+
+.tooltip__popup {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  box-shadow: var(--shadow-floating);
+}
+
+.tooltip__content {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.tooltip__text {
+  white-space: pre-line;
+}
+
+.tooltip__start,
+.tooltip__end {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  color: currentColor;
+}
+
+.tooltip__list {
+  display: grid;
+  gap: var(--spacing-4);
+  min-inline-size: max-content;
+}
+
+.tooltip__row {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: var(--spacing-8);
+}
+
+.tooltip__label {
+  font-weight: var(--font-weight-500);
+}
+
+.tooltip__value {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.tooltip__tag {
+  justify-self: end;
+}
+
+// ── Sizes ─────────────────────────────────────────────────────
+// The popup's size: one map, three branches. The explicit
+// `.tooltip__popup--size-N` class, the omitted default 16 (also the paint
+// where style queries are missing), and `@container style(--size-context: N)`
+// for an omitted Tooltip in a context. `:where(.tooltip__popup)` keeps each
+// branch at the single class specificity the size classes had.
+$tooltip-sizes: (
+  "14": (inline: var(--spacing-12), block: var(--spacing-6), round: var(--border-radius-16)),
+  "16": (inline: var(--spacing-16), block: var(--spacing-8), round: var(--border-radius-20)),
+  "18": (inline: var(--spacing-20), block: var(--spacing-10), round: var(--border-radius-24)),
+);
+
+:where(.tooltip__popup) {
+  @include size-context.branches($default: "16", $explicit: ".tooltip__popup--size-{size}", $omitted: ":not(.tooltip__popup--size-14, .tooltip__popup--size-16, .tooltip__popup--size-18)") using ($size) {
+    $values: map.get($tooltip-sizes, $size);
+
+    @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography"));
+
+    padding-inline-start: map.get($values, inline);
+    padding-inline-end: map.get($values, inline);
+    padding-top: map.get($values, block);
+    padding-bottom: map.get($values, block);
+
+    &.tooltip__popup--shape-rectangle { @include control-size.rectangle-radius($size); }
+    &.tooltip__popup--shape-round { border-radius: map.get($values, round); }
+  }
+}
+
+.tooltip__popup--surface-inverse {
+  background: var(--background-inverse);
+  color: var(--foreground-inverse);
+}
+
+.tooltip__popup--surface-base {
+  // The inherited scheme switches select a20 in Light and no border in Dark.
+  color: var(--foreground-default);
+  border: var(--nanaos-internal-scheme-light, var(--border-width-1) solid var(--border-a20)) var(--nanaos-internal-scheme-dark, none);
+  box-shadow: none;
+}
+
+.tooltip__popup--surface-inverse > :is(.tooltip__content, .tooltip__start, .tooltip__end) {
+  color-scheme: var(--nanaos-internal-scheme-light, dark) var(--nanaos-internal-scheme-dark, light);
+  color: var(--foreground-default);
+}
+
+.tooltip__popup--surface-elevated {
+  // Resting surface background owned by the data-surface rule.
+  // The elevated hairline sits under the shadow.
+  color: var(--foreground-default);
+  border: var(--border-width-1) solid var(--border-a10);
+}
+
+.tooltip__popup--surface-outlined {
+  background: var(--background-default);
+  color: var(--foreground-default);
+  border: var(--border-width-1) solid var(--border-a40);
+  box-shadow: none;
+}
+
+// Presence motion rides the positioner, not the popup/arrow: the arrow element
+// is a clipping window, and its pseudo-element carries the rotated surface.
+.tooltip__positioner[data-starting-style],
+.tooltip__positioner[data-ending-style] {
+  opacity: var(--overlay-presence-fade);
+  transform: translateY(var(--overlay-presence-offset));
+}
+
+.tooltip__positioner[data-ending-style] {
+  transition:
+    opacity var(--overlay-exit-150),
+    transform var(--overlay-exit-150);
+}
+
+// The arrow sits ABOVE the popup (popup is z-index 1) so the rotated
+// pseudo-element fuses into the body instead of reading as a detached chip.
+// By default its base lands flush on the body edge; the window is a clip whose
+// inner edge crops the half of the square inside the body, while the outer and
+// cross axes stay roomy so the elevation shadow fades out instead of being
+// box-clipped. Bordered treatments dip one semantic pixel into the body
+// to join their edge; Base does this only in Light.
+.tooltip__arrow {
+  position: absolute;
+  z-index: 2;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.tooltip__arrow::after {
+  content: "";
+  position: absolute;
+  inline-size: var(--spacing-8);
+  block-size: var(--spacing-8);
+  box-sizing: border-box;
+  background: inherit;
+  rotate: 45deg;
+  visibility: visible;
+}
+
+.tooltip__arrow--surface-inverse {
+  background: var(--background-inverse);
+}
+
+.tooltip__arrow--surface-inverse::after {
+  box-shadow: var(--shadow-floating);
+}
+
+.tooltip__arrow--surface-base::after {
+  border: var(--nanaos-internal-scheme-light, var(--border-width-1) solid var(--border-a20)) var(--nanaos-internal-scheme-dark, none);
+  box-shadow: none;
+}
+
+.tooltip__arrow--surface-elevated::after {
+  border: var(--border-width-1) solid var(--border-a10);
+  box-shadow: var(--shadow-floating);
+}
+
+.tooltip__arrow--surface-outlined {
+  background: var(--background-default);
+}
+
+.tooltip__arrow--surface-outlined::after {
+  border: var(--border-width-1) solid var(--border-a40);
+}
+
+.tooltip__positioner[data-side="top"] .tooltip__arrow,
+.tooltip__positioner:not([data-side]) .tooltip__arrow {
+  bottom: var(--spacing-negative-4);
+  inset-inline-start: 50%;
+  inline-size: var(--spacing-32);
+  block-size: var(--spacing-12);
+  translate: -50% 0;
+
+  &::after {
+    inset-block-start: var(--spacing-0);
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+  }
+}
+
+.tooltip__positioner[data-side="bottom"] .tooltip__arrow {
+  top: var(--spacing-negative-4);
+  inset-inline-start: 50%;
+  inline-size: var(--spacing-32);
+  block-size: var(--spacing-12);
+  translate: -50% 0;
+
+  &::after {
+    inset-block-start: 100%;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+  }
+}
+
+.tooltip__positioner[data-side="right"] .tooltip__arrow {
+  inset-inline-start: var(--spacing-negative-4);
+  top: 50%;
+  inline-size: var(--spacing-12);
+  block-size: var(--spacing-32);
+  translate: 0 -50%;
+
+  &::after {
+    inset-block-start: 50%;
+    inset-inline-start: 100%;
+    translate: -50% -50%;
+  }
+}
+
+.tooltip__positioner[data-side="left"] .tooltip__arrow {
+  inset-inline-end: var(--spacing-negative-4);
+  top: 50%;
+  inline-size: var(--spacing-12);
+  block-size: var(--spacing-32);
+  translate: 0 -50%;
+
+  &::after {
+    inset-block-start: 50%;
+    inset-inline-start: var(--spacing-0);
+    translate: -50% -50%;
+  }
+}
+
+// Outlined and Elevated carry a keyline to hide, so only their arrows
+// dip 1px into the body: the popup border breaks at the join and the two
+// shoulder edges carry the keyline through the arrow. Same specificity as the
+// base side rules, so source order wins — keep this block after them.
+.tooltip__positioner[data-side="top"] :is(.tooltip__arrow--surface-outlined, .tooltip__arrow--surface-elevated),
+.tooltip__positioner:not([data-side]) :is(.tooltip__arrow--surface-outlined, .tooltip__arrow--surface-elevated) {
+  translate: -50% var(--spacing-negative-1);
+}
+
+.tooltip__positioner[data-side="bottom"] :is(.tooltip__arrow--surface-outlined, .tooltip__arrow--surface-elevated) {
+  translate: -50% var(--spacing-1);
+}
+
+.tooltip__positioner[data-side="right"] :is(.tooltip__arrow--surface-outlined, .tooltip__arrow--surface-elevated) {
+  translate: var(--spacing-1) -50%;
+}
+
+.tooltip__positioner[data-side="left"] :is(.tooltip__arrow--surface-outlined, .tooltip__arrow--surface-elevated) {
+  translate: var(--spacing-negative-1) -50%;
+}
+
+// Base's a20 edge needs the same join in Light; Dark keeps zero overlap.
+.tooltip__positioner[data-side="top"] .tooltip__arrow--surface-base,
+.tooltip__positioner:not([data-side]) .tooltip__arrow--surface-base {
+  translate: -50% var(--nanaos-internal-scheme-light, var(--spacing-negative-1)) var(--nanaos-internal-scheme-dark, var(--spacing-0));
+}
+
+.tooltip__positioner[data-side="bottom"] .tooltip__arrow--surface-base {
+  translate: -50% var(--nanaos-internal-scheme-light, var(--spacing-1)) var(--nanaos-internal-scheme-dark, var(--spacing-0));
+}
+
+.tooltip__positioner[data-side="right"] .tooltip__arrow--surface-base {
+  translate: var(--nanaos-internal-scheme-light, var(--spacing-1)) var(--nanaos-internal-scheme-dark, var(--spacing-0)) -50%;
+}
+
+.tooltip__positioner[data-side="left"] .tooltip__arrow--surface-base {
+  translate: var(--nanaos-internal-scheme-light, var(--spacing-negative-1)) var(--nanaos-internal-scheme-dark, var(--spacing-0)) -50%;
+}
+
+// Right to left. A part centred from its inline start moves +50%, so the arrow
+// of a top or bottom popup and the square of every arrow stay on the trigger's
+// centre; and a right or left popup, which stands at the trigger's other edge,
+// dips its arrow the other way into the body. Same specificity as the rules
+// above or more, so keep this block after them.
+.tooltip__positioner:is([data-side="top"], [data-side="bottom"], :not([data-side])):dir(rtl) .tooltip__arrow {
+  translate: 50% 0;
+}
+
+.tooltip__positioner:dir(rtl) .tooltip__arrow::after {
+  translate: 50% -50%;
+}
+
+.tooltip__positioner:is([data-side="top"], :not([data-side])):dir(rtl) :is(.tooltip__arrow--surface-outlined, .tooltip__arrow--surface-elevated) {
+  translate: 50% var(--spacing-negative-1);
+}
+
+.tooltip__positioner[data-side="bottom"]:dir(rtl) :is(.tooltip__arrow--surface-outlined, .tooltip__arrow--surface-elevated) {
+  translate: 50% var(--spacing-1);
+}
+
+.tooltip__positioner[data-side="right"]:dir(rtl) :is(.tooltip__arrow--surface-outlined, .tooltip__arrow--surface-elevated) {
+  translate: var(--spacing-negative-1) -50%;
+}
+
+.tooltip__positioner[data-side="left"]:dir(rtl) :is(.tooltip__arrow--surface-outlined, .tooltip__arrow--surface-elevated) {
+  translate: var(--spacing-1) -50%;
+}
+
+.tooltip__positioner:is([data-side="top"], :not([data-side])):dir(rtl) .tooltip__arrow--surface-base {
+  translate: 50% var(--nanaos-internal-scheme-light, var(--spacing-negative-1)) var(--nanaos-internal-scheme-dark, var(--spacing-0));
+}
+
+.tooltip__positioner[data-side="bottom"]:dir(rtl) .tooltip__arrow--surface-base {
+  translate: 50% var(--nanaos-internal-scheme-light, var(--spacing-1)) var(--nanaos-internal-scheme-dark, var(--spacing-0));
+}
+
+.tooltip__positioner[data-side="right"]:dir(rtl) .tooltip__arrow--surface-base {
+  translate: var(--nanaos-internal-scheme-light, var(--spacing-negative-1)) var(--nanaos-internal-scheme-dark, var(--spacing-0)) -50%;
+}
+
+.tooltip__positioner[data-side="left"]:dir(rtl) .tooltip__arrow--surface-base {
+  translate: var(--nanaos-internal-scheme-light, var(--spacing-1)) var(--nanaos-internal-scheme-dark, var(--spacing-0)) -50%;
+}
+
+// Forced colours drop every fill, so a popup shows only through its edge. The
+// Base popup in Dark and the Inverse popup have none: there they and their
+// arrows take a keyline in the forced text colour, and the arrows dip 1px into
+// the body as the Outlined arrow does, so the edge breaks at the join. Same
+// specificity as the rules above, so the order wins: keep these last.
+@media (forced-colors: active) {
+  :is(.tooltip__popup--surface-base, .tooltip__popup--surface-inverse),
+  :is(.tooltip__arrow--surface-base, .tooltip__arrow--surface-inverse)::after {
+    border: var(--border-width-1) solid CanvasText;
+  }
+
+  .tooltip__positioner:is([data-side="top"], :not([data-side])) :is(.tooltip__arrow--surface-base, .tooltip__arrow--surface-inverse) {
+    translate: -50% var(--spacing-negative-1);
+  }
+
+  .tooltip__positioner[data-side="bottom"] :is(.tooltip__arrow--surface-base, .tooltip__arrow--surface-inverse) {
+    translate: -50% var(--spacing-1);
+  }
+
+  .tooltip__positioner[data-side="right"] :is(.tooltip__arrow--surface-base, .tooltip__arrow--surface-inverse) {
+    translate: var(--spacing-1) -50%;
+  }
+
+  .tooltip__positioner[data-side="left"] :is(.tooltip__arrow--surface-base, .tooltip__arrow--surface-inverse) {
+    translate: var(--spacing-negative-1) -50%;
+  }
+
+  .tooltip__positioner:is([data-side="top"], :not([data-side])):dir(rtl) :is(.tooltip__arrow--surface-base, .tooltip__arrow--surface-inverse) {
+    translate: 50% var(--spacing-negative-1);
+  }
+
+  .tooltip__positioner[data-side="bottom"]:dir(rtl) :is(.tooltip__arrow--surface-base, .tooltip__arrow--surface-inverse) {
+    translate: 50% var(--spacing-1);
+  }
+
+  .tooltip__positioner[data-side="right"]:dir(rtl) :is(.tooltip__arrow--surface-base, .tooltip__arrow--surface-inverse) {
+    translate: var(--spacing-negative-1) -50%;
+  }
+
+  .tooltip__positioner[data-side="left"]:dir(rtl) :is(.tooltip__arrow--surface-base, .tooltip__arrow--surface-inverse) {
+    translate: var(--spacing-1) -50%;
+  }
+}

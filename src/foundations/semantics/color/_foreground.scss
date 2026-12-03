@@ -1,0 +1,47 @@
+// =============================================================================
+// Foreground Semantic Tokens — Intent-based text/icon colors
+//
+// Foreground tokens describe text/icon ink.
+// If a foreground value is translucent, validate contrast against the final
+// composed surface where it is used.
+//
+// Each rung meets an APCA use-case tier on background-default..dim3
+// in both themes, and `audit:contrast` gates it:
+// - `default`, `dim1`: Body (Lc 75) — any text, including body copy.
+// - `dim2`: Body (Lc 75) on background-default and dim1 — the reading rung an
+//   article body takes in a Content Layout lane, one step under its `dim1`
+//   headings; Content (Lc 60) on background-dim2 and dim3.
+// - `dim3`: Content (Lc 60) — secondary text, captions, placeholders; never
+//   body copy. Runtime copy must not reach past `dim3`.
+// - `dim4`: Spot (Lc 30) — disabled text only (`--state-disabled-foreground`).
+// - `dim5`: Discernible (Lc 15) — non-text only. `dim6`..`dim8`: decoration.
+// WCAG 2.2 ratios are reported as reference only.
+//
+// Three UI text rungs (default, dim1, dim3) and one reading rung (dim2): on
+// background-dim3 the dark theme has only ~18 points of OKLCH lightness
+// between the Content floor (Lc 60, L82) and white now that the Dark ladder
+// steps 4 L per rung, so UI hierarchy keeps every step at 7+ points and goes
+// to size and weight past that. The reading rung sits 3 L under dim1 (Dark
+// 85, the deepest integer lightness that clears Lc 75 on background-default)
+// and is for prose only: there the eye reads a paragraph against its heading,
+// not one label against its neighbour.
+//
+// light-dark() pairs: (light, dark) — resolved via color-scheme.
+// =============================================================================
+
+:root {
+  --foreground-default: light-dark(var(--black),      var(--neutral-98));
+  // Filled controls use the System canvas tone as their contrasting ink.
+  --foreground-inverse: light-dark(var(--white),      var(--neutral-20));
+  --foreground-dim1:    light-dark(var(--neutral-30), var(--neutral-88));
+  // Reading rung: article body in a Content Layout lane. Light 40 clears
+  // APCA's preferred Lc 90 on white; Dark 85 is the deepest integer lightness
+  // that clears Lc 75 on background-default (Lc 75.7) and dim1 (Lc 74.6).
+  --foreground-dim2:    light-dark(var(--neutral-40), var(--neutral-85));
+  --foreground-dim3:    light-dark(var(--neutral-52), var(--neutral-82));
+  --foreground-dim4:    light-dark(var(--neutral-70), var(--neutral-70));
+  --foreground-dim5:    light-dark(var(--neutral-85), var(--neutral-50));
+  --foreground-dim6:    light-dark(var(--neutral-88), var(--neutral-40));
+  --foreground-dim7:    light-dark(var(--neutral-92), var(--neutral-30));
+  --foreground-dim8:    light-dark(var(--neutral-95), var(--neutral-25));
+}

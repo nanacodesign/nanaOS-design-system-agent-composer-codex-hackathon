@@ -1,0 +1,17 @@
+// Loading spin turns an indicator of work still under way, at one uniform
+// speed, on the loop-spin-750 intent: Spinner's ring, wherever a host shows
+// it (Button, Live Status, Toast, Combobox, Card, File Upload). One spin, so
+// every loading indicator in a product turns at the same pace. It holds the
+// turning only; the ring's size, stroke and ink stay the Spinner's. Reduced
+// motion stops it through the motion policy, and the still ring keeps its
+// status.
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@mixin loading-spin {
+  animation: loading-spin var(--loop-spin-750) infinite;
+}

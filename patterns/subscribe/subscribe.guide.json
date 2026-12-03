@@ -1,0 +1,658 @@
+{
+  "name": "Subscribe Pattern",
+  "description": "Newsletter conversion composition with stacked, inline text action and inline icon action layouts, optional consent and supporting information, a width axis, and canonical default, loading, and success states with independent error feedback.",
+  "enforcement": false,
+  "scope": "marketing + editorial",
+  "intent": "Invite readers to subscribe through one shared Text Composition, coordinated controls, optional consent and supporting information, and the same mounted Input and Button through default, loading, and success.",
+  "guidelines": {
+    "layout-axis": {
+      "name": "Use layout for structural arrangement, not visual treatment.",
+      "values": [
+        "stacked",
+        "inline",
+        "inline-icon"
+      ],
+      "default": "stacked"
+    },
+    "consent-property": {
+      "name": "Use consent as a Boolean to declare whether this instance renders an explicit newsletter permission checkbox.",
+      "type": "boolean",
+      "default": true
+    },
+    "size-axis": {
+      "name": "Use the numeric size to coordinate the address-backed copy scale, pattern rhythm, and public child component sizes.",
+      "values": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16"
+    },
+    "composition": {
+      "text": "Render g16/headline:20/body:14:dim2/b20;checkbox:14 at size=14, g20/headline:24/body:16:dim2/b24;checkbox:16 at size=16, and g24/headline:28/body:18:dim2/b28;checkbox:18 at size=18. Headline, supporting body, and the optional consent Checkbox share one Text Composition. The sizeRelations.compositions.newsletterCopy binding resolves all three sizes through the shared Size capability; Subscribe and Footer render that result, and saved Registry examples retain the same canonical addresses. Body size 16 is the baseline: headline-to-body gap is 20 and consent gap-before is 24. Across sizes 14 / 16 / 18, these follow equal four-point semantic steps of 16 / 20 / 24 and 20 / 24 / 28 respectively. The consent record stores textForeground=dim2 so its copy matches the body size and ink in consumers and the Registry; invalid and disabled Checkbox states retain their feedback. The required, unchecked consent slot stays inside the composition before the email controls. Omit consent only when consent=false. During loading and success the consent Checkbox remains visible and read-only, preserving its selected value and the headline/body composition. Input and Button stay mounted in the same positions in every state. Button owns its fixed-box loading and success feedback; a compact thanks line appears below the controls on success. Email validation and save errors use the Input’s own invalid boundary and supporting message directly below the field.",
+      "rhythm": "Scale the Pattern-owned outer and stacked control gaps with size: 12 at 14, 16 at 16, and 20 at 18. Inline text actions keep a zero width connected seam and use the same row gap. Inline icon actions use a 4, 8, or 12 gap ladder.",
+      "components": "The form's size is the size context of Input, Button, and Checkbox: no size is forwarded, so they read the form's explicit size or the nearest context, and an explicit size on a composed control stays authoritative. The email field and submit action share a measured control height in both inline layouts."
+    },
+    "accessibility": {
+      "field": "The visually hidden Input label remains the accessible name in every layout.",
+      "action": "The arrow only action requires an aria-label that communicates Subscribe.",
+      "consent": "The consent Checkbox is unchecked by default, required when present, and states the specific newsletter purpose. Use supporting-slot content for the applicable privacy notice and withdrawal information; the product owns the destinations.",
+      "order": "DOM order remains headline, description, optional consent Checkbox inside one Text Composition, Input, Button, a single polite status paragraph and optional supporting content. Input, Button, and consent stay mounted through default, loading, and success. Loading and success make Input and Checkbox read-only without changing their values or normal paint. Button uses its public state and retains its box and focus; loading and success prevent duplicate activation. Success reveals the compact thanks paragraph without moving focus. Product-authored supporting links remain keyboard reachable; nanaOS’s underlined Privacy Policy example text is noninteractive.",
+      "status": "One polite status paragraph announces consentError while the consent check fails and thanks on success. It is visually hidden for the consent message and visible as a compact line below the controls on success. The Input’s own alert reads emailError for address validation or errorText for a failed save. Address validation takes precedence; errors are visible only in state=default. Loading marks the form busy while preserving normal consent ink."
+    },
+    "content-selection": "Text action Buttons use slots=label and inline arrow actions use slots=icon-only with icon=arrow_forward. Email Inputs use slots=none to hide the label and adornments while retaining their accessible label, and show emailError as their validation message while invalid. The layout, width, consent and state contracts remain separate. With consent on, a copy-only Text Composition address gets the pattern's own consent row; a consent composition adds checkbox:14, checkbox:16, or checkbox:18 as its last slot.",
+    "width-axis": {
+      "name": "Use width to say whether the form caps itself or fills its container.",
+      "values": [
+        "480",
+        "full"
+      ],
+      "default": "480",
+      "text": "480 caps the form at Layout 480 and centres it, for a wide container. full fills the container, for a reading lane whose width is the form's width."
+    },
+    "surface-axis": {
+      "name": "Use surface to say whether the form paints its own panel.",
+      "values": [
+        "transparent",
+        "filled"
+      ],
+      "default": "transparent",
+      "text": "transparent leaves the form on its container: use it where a section, Card or Footer already frames it. filled is Container style's filled, Card and Callout's filled paint: the panel carries data-surface and paints its Surface rung, with a transparent 1px border, no shadow, the 16 block radius and an inset of 24, 32 or 40 at size 14, 16 or 18, for a form that stands alone on the page. On the panel the email Input keeps its outlined frame, the a20 hairline, and the rung's field fill, white in Light and one rung over the panel in Dark. The empty consent box takes the same fill beside the same a20 edge, so the two controls read as one set; a checked, invalid or disabled box keeps Checkbox's own paint. The width axis measures the panel, so switching surface does not move the content around it."
+    },
+    "state-axes": {
+      "name": "The product sets one state around its asynchronous save: default, loading, success or error. Subscribe retains the controls and forwards public Button state.",
+      "text": "state=default takes a submit, and so does state=error. state=loading marks the form busy, keeps Input and Checkbox read-only with their values and normal paint, and sets Button state=loading with loadingLabel, default “Subscribing…”. state=success keeps Input and Checkbox visible and read-only and sets Button state=success with successLabel, default “Request sent”. The Button owns its green check and stable box, keeps focus, and blocks repeated activation. A compact polite thanks paragraph appears below the controls, default “Check your inbox to confirm your subscription.”; it does not take focus. state=error marks the Input invalid and renders errorText directly below the email field through its public supporting API; the form takes a retry as at rest, and the Button stays at rest. Supporting-slot content follows success/error feedback and is omitted entirely when absent."
+    },
+    "validation": {
+      "name": "The form carries novalidate and checks itself on submit.",
+      "text": "On submit the pattern checks the consent Checkbox and the email Input itself. A failing control marks itself invalid, the first failing one in DOM order takes focus, the Input shows emailError as its validation message, the Checkbox shows consentError as its description, and the status line reads consentError. No browser bubble appears. The checks clear as the reader ticks the box and completes the address. validation=error is the product's own verdict on the address and shows the same message. A passing form leaves as subscribe-submit with the address, whether consent was given, and the form data."
+    },
+    "components": "The form's size is the size context of Input, Button, and Checkbox: no size is forwarded, so they read the form's explicit size or the nearest context, and an explicit size on a composed control stays authoritative. The email field and submit action share a measured control height in both inline layouts. The Input's label is visually hidden and placeholder is the hint in the field.",
+    "supporting-slot": {
+      "name": "Use the supporting named slot for optional withdrawal information, privacy links, or other product-owned information below the action.",
+      "text": "Place running text in a p element with slot=supporting. Subscribe owns the region, typography, dim2 foreground, and spacing. At sizes 14 / 16 / 18 its supporting text uses Body 14 / 14 / 16, keeping a readable secondary rung. Unclassed product-authored inline links use the shared inline-text-roles semantics and remain underlined at rest; the product supplies the destination and copy. The region follows the mounted controls and any compact thanks paragraph. Omit the slot to render no supporting region or extra gap. Do not place consent controls or duplicate errors in this slot. nanaOS catalog examples render “Privacy Policy” as noninteractive underlined u text, with no href; consumers may supply their own actual policy link."
+    }
+  },
+  "components-used": [
+    "input",
+    "checkbox",
+    "button"
+  ],
+  "compositionRefs": [
+    {
+      "id": "g20/headline:24/body:16:dim2/b24;checkbox:16",
+      "slot": "newsletter-copy"
+    },
+    {
+      "id": "g16/headline:20/body:14:dim2/b20;checkbox:14",
+      "slot": "newsletter-copy-compact"
+    },
+    {
+      "id": "g24/headline:28/body:18:dim2/b28;checkbox:18",
+      "slot": "newsletter-copy-spacious"
+    }
+  ],
+  "compositionTrees": [
+    {
+      "name": "Subscribe",
+      "description": "One Text Composition preserves the newsletter headline, body, and optional consent Checkbox through default, loading, and success. Input and Button remain mounted in the same positions. Button owns loading and success feedback; a single compact polite thanks paragraph and optional supporting content follow the controls. Save errors appear directly below the email field through Input.",
+      "lines": [
+        "form.subscribe-pattern[data-layout][data-size][data-width][data-container-surface=transparent | filled][data-surface (filled)][data-consent][data-state=default | loading | success | error][novalidate]",
+        "├─ .typography-composition[data-composition-id=g16/headline:20/body:14:dim2/b20;checkbox:14 | g20/headline:24/body:16:dim2/b24;checkbox:16 | g24/headline:28/body:18:dim2/b28;checkbox:18][data-gap=16 | 20 | 24]",
+        "│  ├─ .typography-headline-20 | .typography-headline-24 | .typography-headline-28",
+        "│  ├─ .typography-body-14 | .typography-body-16 | .typography-body-18 (dim2)",
+        "│  └─ [data-composition-slot=consent] [data-consent=true] (visible; read-only in loading and success)",
+        "│     └─ Checkbox, reads the form size (required, initially unchecked; copy matches Body size and dim2; consentError while invalid)",
+        "├─ .subscribe-pattern__controls (same mounted controls and positions in every state)",
+        "│  ├─ Input, reads the form size (show-label=false; invalid + supporting=errorText on save error, emailError on validation error; read-only in loading and success)",
+        "│  └─ Button, reads the form size; state=default | loading | success (fixed box; submitLabel / loadingLabel / successLabel; focus retained)",
+        "├─ p.subscribe-pattern__done[role=status] [data-state=success] (compact thanks; same paragraph is visually hidden for consentError otherwise)",
+        "└─ .subscribe-pattern__supporting.inline-text-roles (optional supporting named slot; Body 14 / 14 / 16, dim2)"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "Stacked",
+      "description": "layout=stacked. Input and a full width Subscribe button are arranged vertically with the selected size rhythm."
+    },
+    {
+      "name": "Inline Button",
+      "description": "layout=inline. Input and a deliberately long Subscribe text button share one horizontal row."
+    },
+    {
+      "name": "Inline Arrow",
+      "description": "layout=inline-icon. Input and a compact arrow only Subscribe button share one horizontal row."
+    },
+    {
+      "name": "Full width",
+      "description": "width=full. The form fills its container instead of capping itself at Layout 480, for a reading lane."
+    },
+    {
+      "name": "Transparent",
+      "description": "surface=transparent. The form paints no panel and sits on its container, with the outlined email Input."
+    },
+    {
+      "name": "Filled",
+      "description": "surface=filled. The form paints Container style's filled panel, its Surface rung with a transparent 1px border, with the 16 block radius and the size's inset. The email Input keeps its a20 hairline and takes the rung's field fill: white in Light, one rung over the panel in Dark. The empty consent box takes the same fill."
+    },
+    {
+      "name": "With Consent",
+      "description": "consent=true. An unchecked, required consent Checkbox follows the selected Subscribe size, labelled by consentLabel. The label states what the reader would like to receive and by which channel; supporting-slot content can explain withdrawal and privacy."
+    },
+    {
+      "name": "Without Consent",
+      "description": "consent=false. Omits the consent Checkbox for contexts where permission is collected elsewhere."
+    },
+    {
+      "name": "With supporting content",
+      "description": "An authored supporting named slot adds product-owned running text below controls and feedback. nanaOS examples use underlined noninteractive “Privacy Policy” text with no href; consumers may provide actual inline links."
+    },
+    {
+      "name": "Without supporting content",
+      "description": "Omitting the supporting named slot renders no supporting wrapper or additional layout gap."
+    },
+    {
+      "name": "Failed check",
+      "description": "The reader pressed Subscribe with the box unticked or the address incomplete. The failing controls mark themselves, the first takes focus, the Input shows emailError, and the status line reads the messages, with no browser bubble."
+    },
+    {
+      "name": "Loading",
+      "description": "state=loading. Input and Checkbox remain mounted, visible and read-only with normal paint and retained values. The same Button uses public state=loading and loadingLabel in its fixed box and blocks repeated activation."
+    },
+    {
+      "name": "Success",
+      "description": "state=success. The same Input, Checkbox, and Button remain mounted in their original positions. Input and consent are read-only; Button shows its public success check and successLabel in the same box, retains focus, and blocks activation. A compact polite thanks line appears below the controls without taking focus."
+    },
+    {
+      "name": "Error",
+      "description": "state=error. The email Input shows its invalid boundary and errorText directly underneath, with aria-describedby and its own alert. Address validation takes precedence through emailError. Controls stay mounted, focus stays with the reader and the form takes a retry."
+    }
+  ],
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "data-appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "owner": "pattern",
+      "default": "neutral",
+      "systemIndex": true,
+      "description": "Selects System neutral or Brand colors. Forward the same appearance to composed public components, an explicitly authored child appearance remains independent.",
+      "binding": "attribute"
+    },
+    {
+      "name": "layout",
+      "type": [
+        "stacked",
+        "inline",
+        "inline-icon"
+      ],
+      "owner": "pattern",
+      "default": "stacked",
+      "description": "Controls whether the email field and action stack, share a row with a text action, or share a row with an icon-only action.",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "layout"
+    },
+    {
+      "name": "width",
+      "type": [
+        "480",
+        "full"
+      ],
+      "owner": "pattern",
+      "default": "480",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "width",
+      "description": "480 caps the form at Layout 480 and centres it. full fills the container."
+    },
+    {
+      "name": "surface",
+      "type": [
+        "transparent",
+        "filled"
+      ],
+      "owner": "pattern",
+      "default": "transparent",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "surface",
+      "description": "transparent paints nothing, so the form sits on its container. filled paints Container style's filled panel, the Surface rung with a transparent 1px border and no shadow, with the 16 block radius and the size's inset (24, 32 or 40), and the empty consent box takes the email Input's fill, beside the same a20 hairline. The width still measures the panel."
+    },
+    {
+      "name": "validation",
+      "type": [
+        "ready",
+        "error"
+      ],
+      "owner": "pattern",
+      "default": "ready",
+      "description": "The product's own verdict on the address: error marks the Input invalid with emailError as its message, without changing the selected layout. The pattern's own check on submit marks the same state on its own.",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "validation"
+    },
+    {
+      "name": "consent",
+      "type": "boolean",
+      "owner": "pattern",
+      "default": true,
+      "description": "Controls whether this Subscribe instance renders the explicit, unchecked newsletter consent Checkbox.",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "consent"
+    },
+    {
+      "name": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "owner": "pattern",
+      "default": "16",
+      "systemIndex": true,
+      "attribute": "data-size",
+      "valueLabels": {
+        "14": "Compact",
+        "16": "Base",
+        "18": "Spacious"
+      },
+      "description": "Size 14, 16, or 18 anchors the base text and coordinates padding, internal spacing, and related anatomy. An omitted size follows the nearest size context, else 16, and is the context of the omitted Input, Button and Checkbox.",
+      "binding": "attribute"
+    },
+    {
+      "name": "state",
+      "type": [
+        "default",
+        "loading",
+        "success",
+        "error"
+      ],
+      "owner": "pattern",
+      "default": "default",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "state",
+      "description": "default takes a submit; loading and success keep Input and Checkbox read-only while the same mounted Button displays its public state in a fixed box. Success adds a compact polite thanks line below the controls without moving focus. error marks the Input invalid with errorText below it and takes a retry, with the Button at rest."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Subscribe to updates",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "label",
+      "systemIndex": true,
+      "description": "The form's accessible name."
+    },
+    {
+      "name": "emailLabel",
+      "type": "string",
+      "default": "Email address",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "email-label",
+      "systemIndex": true,
+      "description": "The email Input's accessible name, the label is visually hidden."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "placeholder",
+      "systemIndex": true,
+      "description": "The hint inside the email field, such as an example address. Empty shows none."
+    },
+    {
+      "name": "consentLabel",
+      "type": "string",
+      "default": "I’d like to receive updates by email.",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "consent-label",
+      "systemIndex": true,
+      "description": "The consent Checkbox’s label: what the reader would like to receive and by which channel. Put withdrawal information and privacy links in the optional supporting named slot."
+    },
+    {
+      "name": "submitLabel",
+      "type": "string",
+      "default": "Subscribe",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "submit-label",
+      "systemIndex": true,
+      "description": "The submit Button's label, and its accessible name in the arrow only layout."
+    },
+    {
+      "name": "loadingLabel",
+      "type": "string",
+      "default": "Subscribing…",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "loading-label",
+      "systemIndex": true,
+      "description": "The same submit Button’s loading label while state=loading; Button retains its fixed box and focus."
+    },
+    {
+      "name": "successLabel",
+      "type": "string",
+      "default": "Request sent",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "success-label",
+      "systemIndex": true,
+      "description": "The same submit Button’s success label while state=success; Button owns its success check and stable box."
+    },
+    {
+      "name": "thanks",
+      "type": "string",
+      "default": "Check your inbox to confirm your subscription.",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "thanks",
+      "systemIndex": true,
+      "description": "The compact confirmation line below the controls while state=success. The single polite status paragraph announces it without taking focus."
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "default": "Your address did not save. Try again in a moment.",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "error-text",
+      "systemIndex": true,
+      "description": "The Input’s validation message directly below the email field while state=error. emailError takes precedence when the address itself is invalid."
+    },
+    {
+      "name": "emailError",
+      "type": "string",
+      "default": "Enter a complete email address.",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "email-error",
+      "systemIndex": true,
+      "description": "The Input's validation message while the address fails the check, and the status line's words for it."
+    },
+    {
+      "name": "consentError",
+      "type": "string",
+      "default": "Tick the box to agree.",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "consent-error",
+      "systemIndex": true,
+      "description": "The status line's words while the consent Checkbox is unticked on submit."
+    }
+  ],
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "bodyTypography",
+    "compositions": {
+      "newsletterCopy": {
+        "address": "g20/headline:24/body:16:dim2/b24;checkbox:16",
+        "baseSize": "16",
+        "anchor": "body",
+        "slots": {
+          "checkbox": {
+            "values": {
+              "14": "14",
+              "16": "16",
+              "18": "18"
+            }
+          }
+        },
+        "gap": {
+          "14": "16",
+          "16": "20",
+          "18": "24"
+        },
+        "lines": [
+          {},
+          {},
+          {
+            "gapBefore": {
+              "14": "20",
+              "16": "24",
+              "18": "28"
+            }
+          }
+        ]
+      }
+    },
+    "relations": {
+      "bodyTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        }
+      },
+      "headlineTypography": {
+        "kind": "typography-style",
+        "family": "headline",
+        "progression": "strict",
+        "values": {
+          "14": "headline-20-style",
+          "16": "headline-24-style",
+          "18": "headline-28-style"
+        }
+      },
+      "compositionGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-16",
+          "16": "--spacing-20",
+          "18": "--spacing-24"
+        }
+      },
+      "consentGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-20",
+          "16": "--spacing-24",
+          "18": "--spacing-28"
+        }
+      },
+      "outerGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-12",
+          "16": "--spacing-16",
+          "18": "--spacing-20"
+        }
+      },
+      "controlsGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-12",
+          "16": "--spacing-16",
+          "18": "--spacing-20"
+        }
+      },
+      "inlineIconGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-4",
+          "16": "--spacing-8",
+          "18": "--spacing-12"
+        }
+      },
+      "buttonForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "button.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        }
+      },
+      "checkboxForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "checkbox.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        }
+      },
+      "inputForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "input.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        }
+      },
+      "consentTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        }
+      },
+      "supportingTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-14-style",
+          "18": "body-16-style"
+        },
+        "note": "Supporting copy uses the secondary Body rung: size 14 keeps a readable 14 floor; sizes 16 and 18 use Body 14 and 16."
+      },
+      "thanksTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-14-style",
+          "18": "body-16-style"
+        },
+        "note": "The compact thanks line uses the secondary Body rung: size 14 keeps the readable 14 floor, then sizes 16 and 18 use Body 14 and 16."
+      }
+    },
+    "invariants": {
+      "activationTarget": "--target-size-32",
+      "inlineSeam": "--spacing-0"
+    },
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the form: outer and control gaps, supporting and thanks text, consent label, and the omitted Input, Button and Checkbox inside",
+      "markers": [
+        ".subscribe-pattern[data-size=\"{size}\"]"
+      ]
+    }
+  },
+  "controlSeam": {
+    "axis": "size",
+    "parity": "block-size",
+    "scope": ".subscribe-pattern__controls",
+    "layouts": [
+      "inline",
+      "inline-icon"
+    ],
+    "members": [
+      {
+        "component": "input",
+        "axis": "size",
+        "element": ".input",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        },
+        "relation": "inputForward"
+      },
+      {
+        "component": "button",
+        "axis": "size",
+        "element": ".button",
+        "relation": "buttonForward",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        }
+      }
+    ],
+    "note": "Input and Button consume the same public text size. Their rendered control heights must match in both inline layouts."
+  },
+  "adoption": {
+    "reconciliation": {
+      "capabilities": {
+        "supported": [
+          "email-subscription"
+        ],
+        "excluded": []
+      },
+      "overlap": [
+        {
+          "description": "A local newsletter or email signup form.",
+          "signals": [
+            "subscribe",
+            "newsletter",
+            "signup",
+            "sign-up",
+            "mailing-list",
+            "email-capture"
+          ],
+          "requires": [
+            "email"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "check": "The email Input has a label, validation states announce errors, and consent is explicit.",
+          "when": null
+        }
+      ]
+    },
+    "verification": [
+      {
+        "check": "The email Input has a label, validation states announce errors, and consent is explicit.",
+        "when": null
+      },
+      {
+        "check": "The product sets state=loading before storing the address and state=success or state=error after. Input, Checkbox, and Button remain mounted with retained values and positions; Button owns its fixed-box progress/success feedback and one compact polite thanks line announces success without moving focus.",
+        "when": null
+      }
+    ]
+  },
+  "defaults": {
+    "appearance": "neutral"
+  }
+}

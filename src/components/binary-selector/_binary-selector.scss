@@ -1,0 +1,170 @@
+// =============================================================================
+// Binary Selector Component
+// A single named-value action that switches between exactly two options.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../foundations/base/mixins" as mixins;
+@use "../../rules/focus-visible.rules" as *;
+@use "../../capabilities/surface/state" as surface-state;
+@use "../../capabilities/control-size" as control-size;
+@use "../../capabilities/size-context" as size-context;
+
+// One map per size. The explicit branch keys on the copy the element
+// writes on .binary-selector; an omitted one paints the default 16 and follows
+// the nearest --size-context. Frame, radius and glyph come from control-size.
+$-sizes: (
+  "14": (padding-block: var(--spacing-4), padding-inline: var(--spacing-12)),
+  "16": (padding-block: var(--spacing-8), padding-inline: var(--spacing-16)),
+  "18": (padding-block: var(--spacing-8), padding-inline: var(--spacing-20)),
+);
+
+// Like other inline-flex control hosts (Spinner, circular Progress), center
+// on the line so an inline wrapper such as Tooltip keeps the control height.
+n-binary-selector {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.binary-selector {
+  @include typography.label-16-style;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  @include control-size.frame("16");
+
+  padding-block: var(--spacing-8);
+  padding-inline-start: var(--spacing-16);
+  padding-inline-end: var(--spacing-16);
+  border: var(--border-width-1) solid transparent;
+  @include control-size.rectangle-radius("16");
+
+  background: transparent;
+  color: var(--foreground-default);
+  cursor: pointer;
+  appearance: none;
+  box-sizing: border-box;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--enter-150),
+    border-color     var(--enter-150),
+    color            var(--enter-150);
+
+  @include enforce-focus-visible;
+}
+
+.binary-selector::before {
+  content: "";
+  position: absolute;
+  inset: var(--spacing-0);
+  border-radius: inherit;
+}
+
+.binary-selector {
+  @include size-context.branches using ($size) {
+    @include meta.apply(meta.get-mixin("label-#{$size}-style", "typography"));
+    @include control-size.frame($size);
+    @include control-size.rectangle-radius($size);
+
+    padding-block: map.get($-sizes, $size, padding-block);
+    padding-inline-start: map.get($-sizes, $size, padding-inline);
+    padding-inline-end: map.get($-sizes, $size, padding-inline);
+  }
+}
+
+// Explicit content composition tightens only the edge containing an icon.
+.binary-selector[data-slots~="label"][data-slots~="start-icon"] {
+  @include size-context.branches using ($size) { @include mixins.mark-edge-inline-padding($size, ("start")); }
+}
+
+.binary-selector--outlined {
+  border-color: var(--border-a20);
+  background: none;
+}
+
+.binary-selector--filled {
+  background: var(--background-dim1);
+}
+
+.binary-selector--transparent {
+  border-color: transparent;
+  background: transparent;
+}
+
+// slots stays independent from surface. `slots=label` shows the label only,
+// `slots="label start-icon"` puts the icon before the label, and
+// `slots=start-icon` squares the selector (.binary-selector--icon-only); surface
+// still decides whether a border is painted.
+// An icon-only selector has no visible label to follow, so its glyph takes
+// --foreground-dim1 at every state.
+.binary-selector.binary-selector--icon-only {
+  gap: var(--spacing-0);
+  color: var(--foreground-dim1);
+
+  @include size-context.branches using ($size) { @include control-size.icon-only($size); }
+}
+
+.binary-selector--icon-only {
+  @include size-context.branches using ($size) {
+    .binary-selector__icon { @include control-size.icon-only-glyph($size); }
+  }
+}
+
+.binary-selector.binary-selector--round {
+  border-radius: var(--border-radius-800);
+}
+
+.binary-selector:where(.is-hover),
+n-binary-selector.is-hover > .binary-selector {
+  @include surface-state.hover;
+}
+
+@media (hover: hover) {
+  .binary-selector:where(:hover) { @include surface-state.hover; }
+}
+
+.binary-selector:where(:active, .is-active),
+n-binary-selector.is-active > .binary-selector {
+  @include surface-state.pressing;
+}
+
+.binary-selector.is-focus,
+n-binary-selector.is-focus > .binary-selector {
+  outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset-2);
+}
+
+.binary-selector__option,
+.binary-selector__icon,
+.binary-selector__label {
+  flex: 0 0 auto;
+}
+
+.binary-selector__option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  min-inline-size: 0;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.binary-selector__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.binary-selector__label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

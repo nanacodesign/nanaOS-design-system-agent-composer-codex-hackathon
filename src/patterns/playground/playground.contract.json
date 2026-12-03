@@ -1,0 +1,212 @@
+{
+  "_generated": "Generated from src/patterns/playground/playground.recipe.ts. Do not edit by hand.",
+  "owner": "pattern",
+  "source": "src/patterns/playground/playground.recipe.ts",
+  "name": "Playground",
+  "tag": "n-playground",
+  "description": "The official Web Component interface for the Playground pattern.",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "side",
+      "attribute": "side",
+      "binding": "attribute",
+      "type": [
+        "left",
+        "right",
+        "bottom"
+      ],
+      "default": "bottom",
+      "description": "Places Configuration and Outputs on the left, right, or below the Viewport while preserving DOM order."
+    },
+    {
+      "name": "borderRadius",
+      "attribute": "border-radius",
+      "binding": "attribute",
+      "type": [
+        "0",
+        "8",
+        "16",
+        "24"
+      ],
+      "default": "16",
+      "description": "Sets the outer Playground surface radius using the corresponding semantic border-radius token."
+    },
+    {
+      "name": "configurationKind",
+      "attribute": "configuration-kind",
+      "binding": "attribute",
+      "type": [
+        "controls",
+        "radio-group",
+        "input-button",
+        "select",
+        "checkbox",
+        "control-list",
+        "composition-builder"
+      ],
+      "default": "controls",
+      "description": "Selects a consumer-defined controls collection, a focused public-component panel, a Control List, or reorderable Composition Builder anatomy."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "binding": "attribute",
+      "type": "string",
+      "default": "Playground",
+      "description": "Accessible name for the whole authoring surface."
+    },
+    {
+      "name": "panelTitle",
+      "attribute": "panel-title",
+      "binding": "attribute",
+      "type": "string",
+      "description": "Optional heading above Configuration. An empty value omits the heading."
+    },
+    {
+      "name": "panelDescription",
+      "attribute": "panel-description",
+      "binding": "attribute",
+      "type": "string",
+      "description": "Optional short introduction below the panel title. An empty value omits it."
+    },
+    {
+      "name": "panelCollapsible",
+      "attribute": "panel-collapsible",
+      "binding": "attribute",
+      "type": "boolean",
+      "description": "Makes a left or right panel an n-sidebar Configuration panel whose one header toggle collapses it to a toggle strip. Defaults to true when a panel is present; false keeps ordinary panel regions that stay open."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "binding": "attribute",
+      "type": "object",
+      "description": "Structured pattern content and runtime options. Scalar host properties take precedence when supplied."
+    }
+  ],
+  "slots": {
+    "default": "Live subject content inside the Viewport.",
+    "configuration": "Public Field and Field Set controls inside the Configuration Pattern region.",
+    "outputs": "Prompt, code, or other consumer-owned output regions.",
+    "stage-before": "Mode controls inside the border before the subject.",
+    "panel-actions": "Public actions beside the optional panel title and before its collapse trigger."
+  },
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "variants": {
+    "side": [
+      "left",
+      "right",
+      "bottom"
+    ],
+    "borderRadius": [
+      "0",
+      "8",
+      "16",
+      "24"
+    ],
+    "configurationKind": [
+      "controls",
+      "radio-group",
+      "input-button",
+      "select",
+      "checkbox",
+      "control-list",
+      "composition-builder"
+    ]
+  },
+  "defaults": {
+    "side": "bottom",
+    "borderRadius": "16",
+    "configurationKind": "controls",
+    "label": "Playground"
+  },
+  "capabilities": {},
+  "examples": {
+    "composition": {
+      "title": "Playground",
+      "html": "<n-playground><n-button>Preview</n-button><n-field slot=\"configuration\" label=\"Value\" size=\"14\"><n-input size=\"14\"></n-input></n-field></n-playground>",
+      "webComponentHtml": "<n-playground><n-button>Preview</n-button><n-field slot=\"configuration\" label=\"Value\" size=\"14\"><n-input size=\"14\"></n-input></n-field></n-playground>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Preserve the accessible names and semantics of composed content."
+    ]
+  },
+  "constraints": [
+    "The pattern owns composition; child components retain their public APIs and interaction ownership."
+  ],
+  "semantics": {
+    "root": {
+      "element": "n-playground",
+      "class": "playground"
+    }
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "playground"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-playground"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "side",
+        "selector": "n-playground",
+        "attribute": "side",
+        "renders": null
+      },
+      {
+        "option": "borderRadius",
+        "selector": "n-playground",
+        "attribute": "border-radius",
+        "renders": null
+      },
+      {
+        "option": "configurationKind",
+        "selector": "n-playground",
+        "attribute": "configuration-kind",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-playground",
+        "attribute": "label",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Playground: Compose existing public components through the Playground pattern.",
+        "signals": [
+          "playground"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Preserve the accessible names and semantics of composed content.",
+        "when": null
+      },
+      {
+        "check": "n-playground matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "playground"
+    ]
+  }
+}

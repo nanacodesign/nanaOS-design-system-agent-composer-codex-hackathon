@@ -1,0 +1,235 @@
+// =============================================================================
+// OKLCH Color Palette — Primitive tokens (Layer 1)
+//
+// ⚠️ NEVER use these directly in components.
+//    Always reference through semantics/ tokens.
+//
+// OKLCH (Oklab Lightness, Chroma, Hue):
+//   L: Perceptual lightness (0%–100%)
+//   C: Chroma / saturation (0–0.4+)
+//   H: Hue angle (0–359°)
+// Round L/H half-up to integers; truncate C to four decimals.
+//   The same rule applies to System and Brand colors; alpha truncates to whole %.
+// families.json fixes one C/H per System family. Only L varies;
+//   gamut constraints must never change a stored family coordinate.
+//
+// Density-variable neutral scale:
+//   Dark zone  (L20–L34): dense surface steps + foreground anchors
+//   Middle zone (L40–L80): 10% step + foreground ladder anchors (43, 52)
+//   Light zone (L81–L98): dense surface steps + foreground anchors
+//
+// Token naming: Number = OKLCH perceptual lightness (0–100)
+// Browser support: Chrome 111+, Firefox 113+, Safari 15.4+
+// Fallback: _hsl.scss provides HSL values for older browsers
+//
+// Synergy with APCA: OKLCH ΔL predicts APCA Lc values
+//
+// Relationship to _hsl.scss:
+//   Each declaration here overrides the matching token in _hsl.scss
+//   via @supports. Inline /* hsl(...) */ comments mirror the source
+//   value from the HSL fallback layer for side-by-side reference.
+// =============================================================================
+
+@supports (color: oklch(0% 0 0)) {
+  :root {
+    // -------------------------------------------------------------------------
+    // Black & White
+    // -------------------------------------------------------------------------
+    --white: oklch(100% 0 0);
+    --white-a80: oklch(100% 0 0 / 80%);
+    --white-a60: oklch(100% 0 0 / 60%);
+    --white-a40: oklch(100% 0 0 / 40%);
+    --white-a20: oklch(100% 0 0 / 20%);
+    --white-a10: oklch(100% 0 0 / 10%);
+    --white-a08: oklch(100% 0 0 / 8%);
+    --white-a04: oklch(100% 0 0 / 4%);
+    --black: oklch(0% 0 0);
+    --black-a80: oklch(0% 0 0 / 80%);
+    --black-a60: oklch(0% 0 0 / 60%);
+    --black-a40: oklch(0% 0 0 / 40%);
+    --black-a20: oklch(0% 0 0 / 20%);
+    --black-a10: oklch(0% 0 0 / 10%);
+    --black-a08: oklch(0% 0 0 / 8%);
+    --black-a04: oklch(0% 0 0 / 4%);
+
+    // -------------------------------------------------------------------------
+    // Neutral Scale — Dark Zone (dense depth + foreground anchors)
+    // -------------------------------------------------------------------------
+    --neutral-20: oklch(20% 0 0); /* hsl(0 0%  9%) */
+    --neutral-22: oklch(22% 0 0); /* hsl(0 0% 10%) */
+    --neutral-24: oklch(24% 0 0); /* hsl(0 0% 12%) */
+    --neutral-25: oklch(25% 0 0); /* hsl(0 0% 13%) */
+    --neutral-26: oklch(26% 0 0); /* hsl(0 0% 14%) */
+    --neutral-28: oklch(28% 0 0); /* hsl(0 0% 16%) */
+    --neutral-30: oklch(30% 0 0); /* hsl(0 0% 18%) */
+    --neutral-32: oklch(32% 0 0); /* hsl(0 0% 20%) */
+    --neutral-34: oklch(34% 0 0); /* hsl(0 0% 22%) */
+    --neutral-36: oklch(36% 0 0); /* hsl(0 0% 24%) */
+    --neutral-38: oklch(38% 0 0); /* hsl(0 0% 26%) */
+
+    // -------------------------------------------------------------------------
+    // Neutral Scale — Middle Zone (10% step + foreground ladder, text/border/icon)
+    // -------------------------------------------------------------------------
+    --neutral-40: oklch(40% 0 0); /* hsl(0 0% 28%) */
+    --neutral-44: oklch(44% 0 0); /* hsl(0 0% 32%) */
+    --neutral-48: oklch(48% 0 0); /* hsl(0 0% 37%) */
+    --neutral-50: oklch(50% 0 0); /* hsl(0 0% 39%) */
+    --neutral-52: oklch(52% 0 0); /* hsl(0 0% 41%) */
+    --neutral-52-a20: oklch(52% 0 0 / 20%);
+    --neutral-56: oklch(56% 0 0); /* hsl(0 0% 46%) */
+    --neutral-60: oklch(60% 0 0); /* hsl(0 0% 50%) */
+    --neutral-70: oklch(70% 0 0); /* hsl(0 0% 62%) */
+    --neutral-78: oklch(78% 0 0); /* hsl(0 0% 72%) */
+    --neutral-78-a24: oklch(78% 0 0 / 24%);
+    --neutral-80: oklch(80% 0 0); /* hsl(0 0% 74%) */
+
+    // -------------------------------------------------------------------------
+    // Neutral Scale — Light Zone (dense depth + foreground anchors)
+    // -------------------------------------------------------------------------
+    --neutral-82: oklch(82% 0 0); /* hsl(0 0% 77%) */
+    --neutral-84: oklch(84% 0 0); /* hsl(0 0% 79%) */
+    --neutral-85: oklch(85% 0 0); /* hsl(0 0% 81%) */
+    --neutral-86: oklch(86% 0 0); /* hsl(0 0% 82%) */
+    --neutral-88: oklch(88% 0 0); /* hsl(0 0% 84%) */
+    --neutral-90: oklch(90% 0 0); /* hsl(0 0% 87%) */
+    --neutral-92: oklch(92% 0 0); /* hsl(0 0% 90%) */
+    --neutral-94: oklch(94% 0 0); /* hsl(0 0% 92%) */
+    --neutral-95: oklch(95% 0 0); /* hsl(0 0% 94%) */
+    --neutral-96: oklch(96% 0 0); /* hsl(0 0% 95%) */
+    --neutral-98: oklch(98% 0 0); /* hsl(0 0% 97%) */
+
+    // -------------------------------------------------------------------------
+    // Blue
+    // -------------------------------------------------------------------------
+    --blue-32: oklch(32% 0.17 254);
+    --blue-44: oklch(44% 0.17 254);
+    --blue-45: oklch(45% 0.17 254);
+    --blue-45-a20: oklch(45% 0.17 254 / 20%);
+    --blue-54: oklch(54% 0.17 254);
+    --blue-63: oklch(63% 0.17 254);
+    --blue-63-a10: oklch(63% 0.17 254 / 10%);
+    --blue-66: oklch(66% 0.17 254);
+    --blue-69: oklch(69% 0.17 254);
+    --blue-79: oklch(79% 0.17 254);
+    --blue-79-a10: oklch(79% 0.17 254 / 10%);
+    --blue-81: oklch(81% 0.17 254);
+    --blue-81-a24: oklch(81% 0.17 254 / 24%);
+    --blue-86: oklch(86% 0.17 254);
+    --blue-88: oklch(88% 0.17 254);
+
+    // -------------------------------------------------------------------------
+    // Orange
+    // -------------------------------------------------------------------------
+    --orange-47: oklch(47% 0.14 43);
+    --orange-47-a20: oklch(47% 0.14 43 / 20%);
+    --orange-80: oklch(80% 0.14 43);
+    --orange-80-a24: oklch(80% 0.14 43 / 24%);
+
+    // -------------------------------------------------------------------------
+    // Purple
+    // -------------------------------------------------------------------------
+    --purple-52: oklch(52% 0.21 295);
+    --purple-52-a20: oklch(52% 0.21 295 / 20%);
+    --purple-56: oklch(56% 0.21 295);
+    --purple-56-a14: oklch(56% 0.21 295 / 14%);
+    --purple-81: oklch(81% 0.21 295);
+    --purple-81-a20: oklch(81% 0.21 295 / 20%);
+    --purple-84: oklch(84% 0.21 295);
+    --purple-84-a24: oklch(84% 0.21 295 / 24%);
+
+    // -------------------------------------------------------------------------
+    // Red
+    // -------------------------------------------------------------------------
+    --red-43: oklch(43% 0.22 29);
+    --red-53: oklch(53% 0.22 29);
+    --red-53-a03: oklch(53% 0.22 29 / 3%);
+    --red-53-a08: oklch(53% 0.22 29 / 8%);
+    --red-53-a12: oklch(53% 0.22 29 / 12%);
+    --red-53-a14: oklch(53% 0.22 29 / 14%);
+    --red-53-a20: oklch(53% 0.22 29 / 20%);
+    --red-55: oklch(55% 0.22 29);
+    --red-80: oklch(80% 0.22 29);
+    --red-80-a12: oklch(80% 0.22 29 / 12%);
+    --red-80-a20: oklch(80% 0.22 29 / 20%);
+    --red-80-a30: oklch(80% 0.22 29 / 30%);
+    --red-87: oklch(87% 0.22 29);
+    --red-90: oklch(90% 0.22 29);
+    --red-94: oklch(94% 0.22 29);
+    --red-94-a06: oklch(94% 0.22 29 / 6%);
+
+    // -------------------------------------------------------------------------
+    // Green
+    // -------------------------------------------------------------------------
+    --green-44: oklch(44% 0.16 142);
+    --green-44-a20: oklch(44% 0.16 142 / 20%);
+    --green-52: oklch(52% 0.16 142);
+    --green-52-a03: oklch(52% 0.16 142 / 3%);
+    --green-52-a14: oklch(52% 0.16 142 / 14%);
+    --green-80: oklch(80% 0.16 142);
+    --green-80-a06: oklch(80% 0.16 142 / 6%);
+    --green-80-a12: oklch(80% 0.16 142 / 12%);
+    --green-80-a24: oklch(80% 0.16 142 / 24%);
+    --green-84: oklch(84% 0.16 142);
+
+    // -------------------------------------------------------------------------
+    // Yellow
+    // -------------------------------------------------------------------------
+    --yellow-58: oklch(58% 0.15 73);
+    --yellow-74: oklch(74% 0.15 73);
+    --yellow-74-a03: oklch(74% 0.15 73 / 3%);
+    --yellow-74-a28: oklch(74% 0.15 73 / 28%);
+    --yellow-74-a48: oklch(74% 0.15 73 / 48%);
+    --yellow-80: oklch(80% 0.15 73);
+    --yellow-80-a06: oklch(80% 0.15 73 / 6%);
+    --yellow-80-a16: oklch(80% 0.15 73 / 16%);
+    --yellow-80-a36: oklch(80% 0.15 73 / 36%);
+
+    // -------------------------------------------------------------------------
+    // Spectrum hues — the pastel of each family is the Spectrum tone
+    // (semantics/color/_spectrum.scss), the Dark chart colour and the inside of
+    // a bar; sky also carries the sequential ramp. Each <hue>-vivid family is
+    // the same hue at the chroma its lightness allows: the Light chart mark
+    // (semantics/color/_chart.scss).
+    // -------------------------------------------------------------------------
+    --rose-83: oklch(83% 0.1027 350);
+    --rose-83-a24: oklch(83% 0.1027 350 / 24%);
+    --rose-vivid-54: oklch(54% 0.14 350);
+    --rose-vivid-54-a20: oklch(54% 0.14 350 / 20%);
+    --rose-vivid-62: oklch(62% 0.14 350);
+    --butter-90: oklch(90% 0.0978 94);
+    --butter-vivid-52: oklch(52% 0.1189 94);
+    --butter-vivid-52-a20: oklch(52% 0.1189 94 / 20%);
+    --butter-vivid-63: oklch(63% 0.1189 94);
+    --butter-vivid-80: oklch(80% 0.1189 94);
+    --butter-vivid-80-a24: oklch(80% 0.1189 94 / 24%);
+    --mint-88: oklch(88% 0.0879 164);
+    --mint-vivid-54: oklch(54% 0.1059 164);
+    --sky-40: oklch(40% 0.0799 231);
+    --sky-48: oklch(48% 0.0799 231);
+    --sky-56: oklch(56% 0.0799 231);
+    --sky-65: oklch(65% 0.0799 231);
+    --sky-74: oklch(74% 0.0799 231);
+    --sky-86: oklch(86% 0.0799 231);
+    --sky-vivid-62: oklch(62% 0.115 231);
+    --lilac-82: oklch(82% 0.0777 299);
+    --lilac-vivid-54: oklch(54% 0.14 299);
+    --peach-50: oklch(50% 0.0651 50);
+    --peach-50-a20: oklch(50% 0.0651 50 / 20%);
+    --peach-80: oklch(80% 0.0651 50);
+    --peach-80-a24: oklch(80% 0.0651 50 / 24%);
+    --peach-85: oklch(85% 0.0651 50);
+    --peach-vivid-54: oklch(54% 0.1315 50);
+
+    // -------------------------------------------------------------------------
+    // Coral — a red soft enough to stay in the sRGB gamut at the lightness
+    // Dark text needs (the red family clips there and drifts toward orange):
+    // the Dark ink of the writing colour red (semantics/color/_writing.scss).
+    // -------------------------------------------------------------------------
+    --coral-80: oklch(80% 0.11 18);
+    --coral-80-a24: oklch(80% 0.11 18 / 24%);
+
+    // -------------------------------------------------------------------------
+    // Alpha — OKLCH overrides for system alpha tokens
+    // -------------------------------------------------------------------------
+  }
+}

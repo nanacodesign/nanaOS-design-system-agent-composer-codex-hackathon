@@ -1,0 +1,33 @@
+{
+  "id": "g24/display:fluid-28-64/body:16:dim1",
+  "name": "Content Header - title and description",
+  "description": "A title and supporting description using the established container-fluid Display scale and Body 16. The consumer supplies semantic elements and article copy.",
+  "category": "display",
+  "purpose": ["content header", "editorial", "article"],
+  "gap": "24",
+  "slots": [
+    {
+      "id": "display",
+      "kind": "typography",
+      "role": "display",
+      "scale": "fluid-28-64",
+      "foreground": "default",
+      "element": "strong",
+      "contentKey": "headline"
+    },
+    {
+      "id": "body",
+      "kind": "typography",
+      "role": "body",
+      "size": "16",
+      "foreground": "dim1",
+      "element": "span",
+      "contentKey": "description"
+    }
+  ],
+  "copy": {
+    "headline": "Design systems that agents can read.",
+    "description": "A code-first system connects tokens and components through agent-readable contracts. It helps teams build interfaces that stay consistent as products grow."
+  },
+  "keywords": ["content header", "title", "description", "editorial", "fluid Display", "fluid-28-64"]
+}

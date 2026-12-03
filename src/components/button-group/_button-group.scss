@@ -1,0 +1,338 @@
+// =============================================================================
+// Button Group Component
+// Pure structural grouping for Button children.
+//
+// The group declares only orientation, connection, gap, and label. Standard
+// groups leave child Button props alone; connected groups own the end-cap
+// geometry. Both connections honor the declared gap.
+// =============================================================================
+
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/control-size" as control-size;
+
+n-button-group {
+  display: inline-flex;
+  max-width: var(--container-full);
+}
+
+.button-group {
+  display: inline-flex;
+  align-items: center;
+  max-width: var(--container-full);
+  gap: var(--spacing-8);
+  isolation: isolate;
+}
+
+.button-group[data-orientation="vertical"] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+// Before the host renders (no script, a script still loading) the host is
+// the row: its Buttons stand in it at the declared gap, so a form's actions
+// do not touch each other before the script.
+n-button-group:is(:not(:defined), [defer-hydration]) {
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+n-button-group:is(:not(:defined), [defer-hydration])[gap="0"] { gap: var(--spacing-0); }
+n-button-group:is(:not(:defined), [defer-hydration])[gap="4"] { gap: var(--spacing-4); }
+n-button-group:is(:not(:defined), [defer-hydration])[gap="16"] { gap: var(--spacing-16); }
+n-button-group:is(:not(:defined), [defer-hydration])[gap="32"] { gap: var(--spacing-32); }
+
+n-button-group:is(:not(:defined), [defer-hydration])[orientation="vertical"] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+n-button-group:is(:not(:defined), [defer-hydration])[wrap]:not([wrap="false"], [orientation="vertical"]) {
+  flex-wrap: wrap;
+}
+
+// wrap: a standard horizontal group continues on the next line when its
+// Buttons do not fit. The lines keep the group's gap and start at the same
+// edge. A connected group is one joined rail and a vertical group already
+// stacks, so neither wraps.
+.button-group[data-wrap]:not([data-connection="connected"], [data-orientation="vertical"]) {
+  flex-wrap: wrap;
+}
+
+// A rendered Button hands its box to the group, so the button inside it is
+// the group's item. A Button that still waits for its script (not defined
+// yet, or defer-hydration) keeps its own box: the host carries its paint.
+.button-group > n-button:defined:not([defer-hydration]) {
+  display: contents;
+}
+
+.button-group > .button,
+.button-group > n-button .button {
+  position: relative;
+  transform-origin: center;
+  transition-property: background-color, border-color, color, border-radius, transform;
+  z-index: 0;
+}
+
+.button-group > .button:where(:hover, :focus-visible, .is-hover, .is-focus),
+.button-group > n-button .button:where(:hover, :focus-visible, .is-hover, .is-focus) {
+  z-index: 1;
+}
+
+// -----------------------------------------------------------------------------
+// gap — 1:1 with --spacing-{N} semantic tokens in both connection modes.
+// -----------------------------------------------------------------------------
+
+.button-group[data-gap="0"] {
+  gap: var(--spacing-0);
+}
+
+.button-group[data-gap="4"] {
+  gap: var(--spacing-4);
+}
+
+.button-group[data-gap="8"] {
+  gap: var(--spacing-8);
+}
+
+.button-group[data-gap="16"] {
+  gap: var(--spacing-16);
+}
+
+.button-group[data-gap="32"] {
+  gap: var(--spacing-32);
+}
+
+// Connected: rectangular interiors and rounded exposed ends. Oversized pill
+// radii trigger CSS overlap reduction on ALL corners, shrinking the inner 6px
+// corners of end buttons. Derive the end radius from Button's single-line
+// height (line box + block padding, with the target floor) to avoid reduction.
+.button-group[data-connection="connected"] > .button,
+.button-group[data-connection="connected"] > n-button .button {
+  --button-group-end-radius: #{control-size.connected-end-radius("16")};
+
+  border-radius: var(--border-radius-6);
+}
+
+// Share Button's minimum frame and label padding. The line-box branch also
+// follows enlarged text.
+@each $size in ("14", "16", "18") {
+  .button-group[data-connection="connected"] > .button--#{$size},
+  .button-group[data-connection="connected"] > n-button .button--#{$size} {
+    --button-group-end-radius: #{control-size.connected-end-radius($size)};
+  }
+}
+
+// Icon-only controls stay square as their glyph grows. A relative end radius
+// follows that actual square, including authored icon content and text zoom.
+.button-group[data-connection="connected"] > .button--icon-only,
+.button-group[data-connection="connected"] > n-button .button--icon-only {
+  --button-group-end-radius: 50%;
+}
+
+// A zero-gap connected group is flush, so every interior corner is square.
+.button-group[data-connection="connected"][data-gap="0"] > .button,
+.button-group[data-connection="connected"][data-gap="0"] > n-button .button {
+  border-radius: var(--border-radius-0);
+}
+
+// A flush seam is one edge wide and belongs to both Buttons it joins. Every
+// Button keeps its whole frame, and each later Button stands one edge width
+// over the Button before it, so the two edges of a seam lie on the same
+// pixels. Only one of them is drawn at a time, because two translucent edges
+// would add up to a darker line:
+//
+// - A Button at rest leaves its leading edge undrawn. The seam is then the
+//   trailing edge of the Button before it.
+// - A painted Button (under the pointer, pressed, or disabled) draws its whole
+//   frame, the seam included, and the child before it leaves the seam to it.
+//   So the darker edge of a hovered or pressed Button closes on all four
+//   sides, and a disabled Button's edge lies on its own fill all the way round.
+//
+// Only an outlined Button draws an edge. Any other Button's edge width is 0,
+// so it stands over nothing and takes no seam from the child before it.
+$flush: '.button-group[data-connection="connected"][data-gap="0"]';
+$flush-row: '#{$flush}:not([data-orientation="vertical"])';
+$flush-column: '#{$flush}[data-orientation="vertical"]';
+$painted: ':is(:hover, :active):not(:disabled, [aria-disabled="true"]), .is-hover, .is-active, :disabled, [data-disabled], [aria-disabled="true"]';
+$takes-seam: '+ .button--outlined:where(#{$painted}), + n-button .button--outlined:where(#{$painted})';
+
+#{$flush-row} > .button:not(:first-child),
+#{$flush-row} > n-button:not(:first-child) .button {
+  margin-inline-start: calc(-1 * var(--button-border-width));
+}
+
+#{$flush-column} > .button:not(:first-child),
+#{$flush-column} > n-button:not(:first-child) .button {
+  margin-block-start: calc(-1 * var(--button-border-width));
+}
+
+#{$flush-row} > .button:not(:first-child, :where(#{$painted}))::before,
+#{$flush-row} > n-button:not(:first-child) .button:not(:where(#{$painted}))::before {
+  border-inline-start-color: transparent;
+}
+
+#{$flush-column} > .button:not(:first-child, :where(#{$painted}))::before,
+#{$flush-column} > n-button:not(:first-child) .button:not(:where(#{$painted}))::before {
+  border-block-start-color: transparent;
+}
+
+#{$flush-row} > .button:has(#{$takes-seam})::before,
+#{$flush-row} > .button-group__text:has(#{$takes-seam}) {
+  border-inline-end-color: transparent;
+}
+
+#{$flush-column} > .button:has(#{$takes-seam})::before,
+#{$flush-column} > .button-group__text:has(#{$takes-seam}) {
+  border-block-end-color: transparent;
+}
+
+// A rendered Button's frame is inside its host, and a :has() is written on the
+// element its rule styles (npm run audit:has). The host says whether it keeps
+// its seam, as a private value on itself, and its frame reads that.
+#{$flush} > n-button {
+  --_button-group-seam: kept;
+}
+
+#{$flush} > n-button:has(#{$takes-seam}) {
+  --_button-group-seam: given;
+}
+
+@container style(--_button-group-seam: given) {
+  #{$flush-row} > n-button .button::before {
+    border-inline-end-color: transparent;
+  }
+
+  #{$flush-column} > n-button .button::before {
+    border-block-end-color: transparent;
+  }
+}
+
+.button-group[data-connection="connected"]:not([data-orientation="vertical"]) > .button:first-child,
+.button-group[data-connection="connected"]:not([data-orientation="vertical"]) > n-button:first-child .button {
+  border-start-start-radius: var(--button-group-end-radius);
+  border-end-start-radius: var(--button-group-end-radius);
+}
+
+.button-group[data-connection="connected"]:not([data-orientation="vertical"]) > .button:last-child,
+.button-group[data-connection="connected"]:not([data-orientation="vertical"]) > n-button:last-child .button {
+  border-start-end-radius: var(--button-group-end-radius);
+  border-end-end-radius: var(--button-group-end-radius);
+}
+
+.button-group[data-connection="connected"][data-orientation="vertical"] > .button:first-child,
+.button-group[data-connection="connected"][data-orientation="vertical"] > n-button:first-child .button {
+  border-start-start-radius: var(--button-group-end-radius);
+  border-start-end-radius: var(--button-group-end-radius);
+}
+
+.button-group[data-connection="connected"][data-orientation="vertical"] > .button:last-child,
+.button-group[data-connection="connected"][data-orientation="vertical"] > n-button:last-child .button {
+  border-end-start-radius: var(--button-group-end-radius);
+  border-end-end-radius: var(--button-group-end-radius);
+}
+
+// -----------------------------------------------------------------------------
+// Active-state polish: scale dampening for grouped buttons. A flush group is
+// one rail, so a pressed Button there keeps its size and stays joined to its
+// neighbours; its fill and its edge show the press.
+// -----------------------------------------------------------------------------
+
+.button-group:not([data-connection="connected"][data-gap="0"]) > .button:where(:active, .is-active),
+.button-group:not([data-connection="connected"][data-gap="0"]) > n-button .button:where(:active, .is-active) {
+  transform: scale(0.98);
+}
+
+// -----------------------------------------------------------------------------
+// Disabled — neutral background, no transform. Button Group draws no selection;
+// chip-group owns selected appearance for selectable groups.
+// -----------------------------------------------------------------------------
+
+.button-group > .button:where(:disabled, [aria-disabled="true"]),
+.button-group > n-button .button:where(:disabled, [aria-disabled="true"]) {
+  background: var(--state-disabled-background);
+  border-color: transparent;
+  color: var(--state-disabled-foreground);
+  transform: none;
+}
+
+// -----------------------------------------------------------------------------
+// Vertical orientation — children stretch.
+// -----------------------------------------------------------------------------
+
+.button-group[data-orientation="vertical"] > .button,
+.button-group[data-orientation="vertical"] > n-button .button,
+.button-group[data-orientation="vertical"] > .input,
+.button-group[data-orientation="vertical"] > .button-group__text {
+  width: var(--container-full);
+}
+
+// -----------------------------------------------------------------------------
+// Non-button slot citizens: Input and text labels keep a stable small radius.
+// -----------------------------------------------------------------------------
+
+.button-group > .input,
+.button-group > .button-group__text {
+  border-radius: var(--border-radius-0);
+}
+
+.button-group[data-orientation="horizontal"] > .input:first-child,
+.button-group[data-orientation="horizontal"] > .button-group__text:first-child {
+  border-start-start-radius: var(--border-radius-8);
+  border-end-start-radius: var(--border-radius-8);
+}
+
+.button-group[data-orientation="horizontal"] > .input:last-child,
+.button-group[data-orientation="horizontal"] > .button-group__text:last-child {
+  border-start-end-radius: var(--border-radius-8);
+  border-end-end-radius: var(--border-radius-8);
+}
+
+.button-group[data-orientation="vertical"] > .input:first-child,
+.button-group[data-orientation="vertical"] > .button-group__text:first-child {
+  border-start-start-radius: var(--border-radius-8);
+  border-start-end-radius: var(--border-radius-8);
+}
+
+.button-group[data-orientation="vertical"] > .input:last-child,
+.button-group[data-orientation="vertical"] > .button-group__text:last-child {
+  border-end-start-radius: var(--border-radius-8);
+  border-end-end-radius: var(--border-radius-8);
+}
+
+.button-group__separator {
+  align-self: stretch;
+  width: var(--border-width-1);
+  border: 0;
+  border-inline-start: var(--border-width-1) solid var(--border-a20);
+  margin-top: var(--spacing-8);
+  margin-bottom: var(--spacing-8);
+  flex: 0 0 auto;
+}
+
+.button-group[data-orientation="vertical"] > .button-group__separator {
+  width: auto;
+  height: var(--border-width-1);
+  border-inline-start: 0;
+  border-block-start: var(--border-width-1) solid var(--border-a20);
+  margin-inline: var(--spacing-8);
+  margin-top: var(--spacing-0);
+  margin-bottom: var(--spacing-0);
+}
+
+.button-group__text {
+  @include typography.label-14-style;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-size-32);
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-12);
+  padding-top: var(--spacing-8);
+  padding-bottom: var(--spacing-8);
+  border: var(--border-width-1) solid var(--border-a20);
+  background: var(--background-dim1);
+  color: var(--foreground-dim1);
+  white-space: nowrap;
+  box-sizing: border-box;
+}

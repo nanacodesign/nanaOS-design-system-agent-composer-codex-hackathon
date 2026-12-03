@@ -1,0 +1,246 @@
+{
+  "_generated": "Generated from src/patterns/content-blocks/content-blocks.recipe.ts. Do not edit by hand.",
+  "owner": "pattern",
+  "source": "src/patterns/content-blocks/content-blocks.recipe.ts",
+  "name": "Content Blocks",
+  "tag": "n-content-blocks",
+  "description": "The official Web Component interface for the Content Blocks pattern.",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "kind",
+      "attribute": "kind",
+      "binding": "attribute",
+      "type": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "body",
+        "caption",
+        "bulleted-list",
+        "numbered-list",
+        "to-do-list",
+        "collapsible-list",
+        "illustrated-list",
+        "code",
+        "quote",
+        "callout",
+        "table",
+        "divider",
+        "image",
+        "video",
+        "gallery",
+        "carousel",
+        "card-grid",
+        "diagram",
+        "button-group",
+        "subscribe"
+      ],
+      "default": "body",
+      "description": "Names a shared document block. Text kinds render escaped native text; markup kinds preserve trusted public component or native markup."
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "binding": "attribute",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Shared body and heading reading scale."
+    },
+    {
+      "name": "text",
+      "attribute": "text",
+      "binding": "attribute",
+      "type": "string",
+      "description": "Plain text for a text kind. renderContentBlock escapes the value before placing it in the native element."
+    },
+    {
+      "name": "markup",
+      "attribute": "markup",
+      "binding": "attribute",
+      "type": "string",
+      "description": "Trusted public component, pattern, or native markup for a markup kind. Returned unchanged; validate untrusted content in the consumer adapter."
+    },
+    {
+      "name": "headingSize",
+      "attribute": "heading-size",
+      "binding": "attribute",
+      "type": [
+        "large",
+        "medium",
+        "small"
+      ],
+      "description": "Optional large, medium, or small heading size. Typography and outer spacing use the selected size; kind and all semantic DOM markers continue to match the native h1-h4 element."
+    },
+    {
+      "name": "split",
+      "attribute": "split",
+      "binding": "attribute",
+      "type": [
+        "1-2",
+        "1-1"
+      ],
+      "default": "1-2",
+      "description": "Illustrated List columns as picture : words. 1-2 gives the words twice the picture's width; 1-1 gives both the same width. Other kinds ignore it."
+    },
+    {
+      "name": "dimSiblings",
+      "attribute": "dim-siblings",
+      "binding": "attribute",
+      "type": [
+        "50",
+        "30"
+      ],
+      "description": "Remaining sibling opacity for Bulleted and Numbered Lists: 50 retains 50% and 30 retains 30%. Omit the attribute to disable dimming. The hovered interactive item and keyboard-focused item remain fully visible. Use dim-siblings on n-content-blocks or data-dim-siblings on its native list. Other kinds ignore it."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "binding": "attribute",
+      "type": "object",
+      "description": "Structured pattern content and runtime options. Scalar host properties take precedence when supplied."
+    }
+  ],
+  "slots": {
+    "default": "Existing public components and authored pattern regions."
+  },
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "variants": {
+    "kind": [
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "body",
+      "caption",
+      "bulleted-list",
+      "numbered-list",
+      "to-do-list",
+      "collapsible-list",
+      "illustrated-list",
+      "code",
+      "quote",
+      "callout",
+      "table",
+      "divider",
+      "image",
+      "video",
+      "gallery",
+      "carousel",
+      "card-grid",
+      "diagram",
+      "button-group",
+      "subscribe"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "headingSize": [
+      "large",
+      "medium",
+      "small"
+    ],
+    "split": [
+      "1-2",
+      "1-1"
+    ],
+    "dimSiblings": [
+      "50",
+      "30"
+    ]
+  },
+  "defaults": {
+    "kind": "body",
+    "size": "16",
+    "split": "1-2"
+  },
+  "capabilities": {},
+  "examples": {
+    "composition": {
+      "title": "Content Blocks",
+      "html": "<n-content-blocks kind=\"body\" text=\"Document content.\"></n-content-blocks>",
+      "webComponentHtml": "<n-content-blocks kind=\"body\" text=\"Document content.\"></n-content-blocks>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Preserve the accessible names and semantics of composed content."
+    ]
+  },
+  "constraints": [
+    "The pattern owns composition; child components retain their public APIs and interaction ownership."
+  ],
+  "semantics": {
+    "root": {
+      "element": "n-content-blocks",
+      "class": "content-blocks"
+    }
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "content-blocks"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-content-blocks"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "kind",
+        "selector": "n-content-blocks",
+        "attribute": "kind",
+        "renders": null
+      },
+      {
+        "option": "size",
+        "selector": "n-content-blocks",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "split",
+        "selector": "n-content-blocks",
+        "attribute": "split",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Content Blocks: Compose existing public components through the Content Blocks pattern.",
+        "signals": [
+          "content-blocks"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Preserve the accessible names and semantics of composed content.",
+        "when": null
+      },
+      {
+        "check": "n-content-blocks matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "content-blocks"
+    ]
+  }
+}

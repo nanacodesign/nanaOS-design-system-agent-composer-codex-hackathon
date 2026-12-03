@@ -1,0 +1,137 @@
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/media/progress";
+
+// align places the media with margins. Chromium also reads an align attribute
+// on any element as a legacy text-align hint, so the host passes its
+// parent's on; the caption sets its own alignment.
+n-media {
+  display: block;
+  min-inline-size: var(--dimension-0);
+  max-inline-size: var(--container-full);
+  margin-inline: auto;
+  text-align: inherit;
+}
+
+n-media[sizing="stretch"] {
+  display: grid;
+  min-block-size: var(--dimension-0);
+}
+
+.media {
+  display: grid;
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  gap: var(--spacing-8);
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-full);
+  margin: var(--spacing-0);
+  margin-inline: auto;
+  align-content: start;
+}
+
+.media[data-align="start"] {
+  margin-inline-start: var(--spacing-0);
+  margin-inline-end: auto;
+}
+
+.media[data-align="end"] {
+  margin-inline-start: auto;
+  margin-inline-end: var(--spacing-0);
+}
+@each $width in (240, 320, 480, 720) {
+  .media[data-sizing="width"][data-width="#{$width}"],
+  .media[data-sizing="stretch"][data-width="#{$width}"] { inline-size: min(var(--container-full), var(--container-#{$width})); }
+}
+
+.media[data-sizing="stretch"] {
+  display: flex;
+  flex-direction: column;
+  min-block-size: var(--dimension-0);
+}
+
+.media[data-sizing="stretch"] > .media__frame {
+  flex: 1 1 auto;
+  min-block-size: var(--dimension-0);
+}
+
+.media[data-sizing="stretch"] > .media__caption {
+  flex: 0 0 auto;
+}
+
+// Inside a Content Layout that sets a border-radius, the frame paints the
+// layout's value (--border-radius-context), its own radius otherwise. The
+// visual and the hairline inherit the frame's corners.
+.media__frame {
+  min-inline-size: var(--dimension-0);
+  inline-size: var(--container-full);
+  border-radius: var(--border-radius-context, var(--border-radius-16));
+  background: var(--background-dim2);
+}
+
+// A Skeleton stands in the visual's place while the visual is not there yet
+// (shape inherit), so it fills the frame and takes its corners the same way.
+.media__frame > :is(img, video, picture, button, n-skeleton),
+.media__frame > picture > img,
+.media__frame > button > :is(img, picture, video),
+.media__frame > button > picture > img {
+  display: block;
+  inline-size: var(--container-full);
+  block-size: var(--container-full);
+  max-inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  border-radius: inherit;
+  object-fit: contain;
+  object-position: center;
+}
+@each $radius in (0, 4, 8, 12, 16, 24, 32, 64) {
+  .media[data-radius="#{$radius}"] > .media__frame { border-radius: var(--border-radius-context, var(--border-radius-#{$radius})); }
+}
+
+// Hairline: the floating-surface keyline drawn above the visual, inside the
+// frame, so the frame box and any collection sizing never change.
+.media[data-hairline] > .media__frame { position: relative; }
+
+// progress: a file still arriving. The visual rests grey under the shared
+// media progress layer, which the frame holds.
+.media[data-progress] > .media__frame { position: relative; }
+.media[data-progress] > .media__frame > :is(img, video, picture) {
+  filter: grayscale(var(--interaction-media-rest-grayscale));
+  transition: filter var(--exit-200);
+}
+.media[data-hairline] > .media__frame::after {
+  content: "";
+  position: absolute;
+  inset: var(--dimension-0);
+  border: var(--border-width-1) solid var(--border-a10);
+  border-radius: inherit;
+  pointer-events: none;
+}
+@each $fit in (contain, cover) {
+  .media[data-fit="#{$fit}"] > .media__frame :is(img, video) { object-fit: $fit; }
+}
+@each $position in (center, top, bottom, left, right) {
+  .media[data-object-position="#{$position}"] > .media__frame :is(img, video) { object-position: $position; }
+}
+
+.media__caption {
+  @include typography.body-14-style;
+
+  color: var(--foreground-dim3);
+  margin: var(--spacing-0);
+  min-inline-size: var(--dimension-0);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.media__caption[hidden] { display: none; }
+@each $align in (start, center, end) {
+  .media[data-caption-align="#{$align}"] > .media__caption { text-align: $align; }
+}
+
+n-media[align="start"] {
+  margin-inline-start: var(--spacing-0);
+  margin-inline-end: auto;
+}
+
+n-media[align="end"] {
+  margin-inline-start: auto;
+  margin-inline-end: var(--spacing-0);
+}

@@ -1,0 +1,149 @@
+{
+  "_generated": "Generated from src/patterns/configuration/configuration.recipe.ts. Do not edit by hand.",
+  "owner": "pattern",
+  "source": "src/patterns/configuration/configuration.recipe.ts",
+  "name": "Configuration",
+  "tag": "n-configuration",
+  "description": "The official Web Component interface for the Configuration pattern.",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "size",
+      "attribute": "size",
+      "binding": "attribute",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "14",
+      "description": "Size context of every Field, Field Set, and control in the region, which carry no size of their own. The row gap follows it: 14 uses spacing-20, 16 uses spacing-24, and 18 uses spacing-32. An omitted size follows the nearest size context, else 14."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "binding": "attribute",
+      "type": "string",
+      "default": "Configuration",
+      "description": "Name of the configuration region: its accessible name, and its title when showLabel is on."
+    },
+    {
+      "name": "showLabel",
+      "attribute": "show-label",
+      "binding": "attribute",
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the label as the region's title, in a section legend's type, and names the group by it. Off by default: the label stays the accessible name only."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "binding": "attribute",
+      "type": "object",
+      "description": "Structured pattern content and runtime options. Scalar host properties take precedence when supplied."
+    }
+  ],
+  "slots": {
+    "default": "Existing public components and authored pattern regions."
+  },
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "variants": {
+    "size": [
+      "14",
+      "16",
+      "18"
+    ]
+  },
+  "defaults": {
+    "size": "14",
+    "label": "Configuration",
+    "showLabel": false
+  },
+  "capabilities": {},
+  "examples": {
+    "composition": {
+      "title": "Configuration",
+      "html": "<n-configuration><n-field label=\"Name\"><n-input aria-label=\"Name\"></n-input></n-field><n-field class=\"configuration__field\" label=\"Show labels\" orientation=\"horizontal\"><n-switch label=\"\" checked></n-switch></n-field></n-configuration>",
+      "webComponentHtml": "<n-configuration><n-field label=\"Name\"><n-input aria-label=\"Name\"></n-input></n-field><n-field class=\"configuration__field\" label=\"Show labels\" orientation=\"horizontal\"><n-switch label=\"\" checked></n-switch></n-field></n-configuration>"
+    },
+    "shown-label": {
+      "title": "Shown label",
+      "html": "<n-configuration show-label><n-field class=\"configuration__field\" label=\"size\"><n-toggle-group label=\"size\" layout=\"grouped\" surface=\"filled\" selection-mode=\"single\" value=\"16\" items=\"14:14|16:16|18:18\"></n-toggle-group></n-field><n-field class=\"configuration__field\" label=\"Show labels\" orientation=\"horizontal\"><n-switch label=\"\" checked></n-switch></n-field></n-configuration>",
+      "webComponentHtml": "<n-configuration show-label><n-field class=\"configuration__field\" label=\"size\"><n-toggle-group label=\"size\" layout=\"grouped\" surface=\"filled\" selection-mode=\"single\" value=\"16\" items=\"14:14|16:16|18:18\"></n-toggle-group></n-field><n-field class=\"configuration__field\" label=\"Show labels\" orientation=\"horizontal\"><n-switch label=\"\" checked></n-switch></n-field></n-configuration>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Preserve the accessible names and semantics of composed content."
+    ]
+  },
+  "constraints": [
+    "The pattern owns composition; child components retain their public APIs and interaction ownership."
+  ],
+  "semantics": {
+    "root": {
+      "element": "n-configuration",
+      "class": "configuration"
+    }
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "configuration"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-configuration"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "size",
+        "selector": "n-configuration",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-configuration",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "showLabel",
+        "selector": "n-configuration",
+        "attribute": "show-label",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Configuration: Compose existing public components through the Configuration pattern.",
+        "signals": [
+          "configuration"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Preserve the accessible names and semantics of composed content.",
+        "when": null
+      },
+      {
+        "check": "n-configuration matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "configuration"
+    ]
+  }
+}

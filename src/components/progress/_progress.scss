@@ -1,0 +1,159 @@
+// =============================================================================
+// Progress Component
+// Progress component anatomy.
+// =============================================================================
+
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/motion/transitions/loading-pulse";
+
+n-progress {
+  display: block;
+  inline-size: var(--container-full);
+}
+
+.progress {
+  display: grid;
+  grid-template-columns: var(--track-1fr) auto;
+  gap: var(--spacing-8) var(--spacing-16);
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-320);
+  color: var(--foreground-default);
+}
+
+// width=full lets the bar fill its container: a list of results, a reading lane.
+.progress[data-width="full"] {
+  max-inline-size: var(--container-full);
+}
+
+.progress__label,
+.progress__value {
+  @include typography.label-14-style;
+}
+
+.progress__value {
+  color: var(--foreground-dim1);
+  text-align: end;
+}
+
+.progress__track {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  block-size: var(--dimension-8);
+  border-radius: var(--border-radius-circular);
+  background: var(--background-dim3);
+}
+
+.progress__indicator {
+  block-size: var(--container-full);
+  inline-size: var(--container-0-percent);
+  border-radius: inherit;
+  background: var(--foreground-dim3);
+  transition: inline-size var(--enter-200);
+}
+
+.progress[data-indeterminate] .progress__indicator {
+  inline-size: var(--container-40-percent);
+  animation: progress-indeterminate var(--loop-pulse-1500) infinite;
+}
+
+.progress[data-appearance="brand"] .progress__indicator {
+  background: var(--brand-color-primary);
+}
+
+.progress[data-appearance="brand"] .progress__track {
+  background: var(--background-dim2);
+}
+
+// Circular shares the Spinner 16 geometry and track ink, so a ring of known
+// progress and a loading Spinner read as one family. Wrappers may write
+// circular="false", which the host keeps while rendering the bar.
+n-progress[circular]:not([circular="false"]) {
+  display: inline-flex;
+  inline-size: auto;
+  vertical-align: middle;
+}
+
+.progress[data-circular] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  inline-size: auto;
+}
+
+.progress__ring {
+  flex: none;
+  inline-size: var(--dimension-16);
+  block-size: var(--dimension-16);
+}
+
+.progress__ring-track,
+.progress__ring-indicator {
+  fill: none;
+  stroke-width: var(--border-width-2);
+}
+
+.progress__ring-track {
+  stroke: var(--border-a20);
+}
+
+.progress__ring-indicator {
+  stroke: var(--foreground-default);
+  transition: stroke-dashoffset var(--enter-200);
+}
+
+// ring-size 40: the ring a picture being uploaded carries, with its value
+// inside. The value and the ring share one cell.
+.progress[data-circular][data-ring-size="40"] {
+  display: inline-grid;
+  place-items: center;
+  gap: var(--spacing-0);
+}
+
+.progress[data-ring-size="40"] > :is(.progress__ring, .progress__value) {
+  grid-area: 1 / 1;
+}
+
+.progress[data-ring-size="40"] .progress__ring {
+  inline-size: var(--dimension-40);
+  block-size: var(--dimension-40);
+}
+
+.progress[data-ring-size="40"] :is(.progress__ring-track, .progress__ring-indicator) {
+  stroke-width: var(--border-width-3);
+}
+
+.progress[data-ring-size="40"] .progress__value {
+  @include typography.label-12-style;
+  color: var(--foreground-default);
+  text-align: center;
+}
+
+.progress[data-appearance="brand"] .progress__ring-indicator {
+  stroke: var(--brand-color-primary);
+}
+
+// An indeterminate ring pulses with the shared Loading pulse, as Skeleton does.
+.progress[data-circular][data-indeterminate] .progress__ring-indicator {
+  @include loading-pulse.loading-pulse;
+}
+
+@keyframes progress-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(260%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress[data-indeterminate] .progress__indicator,
+  .progress[data-circular][data-indeterminate] .progress__ring-indicator {
+    animation: none;
+    inline-size: var(--container-full);
+    // Still, it rests at the Loading pulse's dim waypoint, so a full bar
+    // never reads as finished.
+    opacity: loading-pulse.$loading-pulse-dim;
+  }
+}

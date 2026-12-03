@@ -1,0 +1,28 @@
+// =============================================================================
+// Button — Component-level tokens
+//
+// Only tokens that cannot be expressed as a direct semantic reference live
+// here:
+// - --button-*: consumer color-override inputs. They are
+//     registered as `initial` so defaults stay in the surface-specific var()
+//     fallbacks inside _button.scss instead of self-shadowing host overrides.
+//
+// Everything else (colors, spacing, radius-4/6/8/12, transition durations)
+// is referenced through the semantic layer directly from _button.scss
+//.
+// =============================================================================
+
+:root {
+  --button-foreground: initial;
+  --button-hover-foreground: initial;
+  --button-active-foreground: initial;
+  --button-disabled-foreground: initial;
+  --button-background: initial;
+  --button-hover-background: initial;
+  --button-active-background: initial;
+  --button-disabled-background: initial;
+  --button-border-color: initial;
+  --button-hover-border-color: initial;
+  --button-active-border-color: initial;
+  --button-disabled-border-color: initial;
+}

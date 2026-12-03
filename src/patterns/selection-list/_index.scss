@@ -1,0 +1,278 @@
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/surface/container-style" as container-style;
+@use "../../capabilities/surface/row-surface" as row-surface;
+@use "../../capabilities/interaction/scroll-edge" as scroll-edge;
+@use "../../capabilities/size-context" as size-context;
+
+// Size is a context: the panel carries a requested size, else reads
+// the nearest size context, else 16, and its Search, rows and title Tags carry
+// none. Pattern-owned paint per size comes from these maps: the title band's
+// body type and stuck-band clearance on the panel, and each row copy's label,
+// description and gaps (inline gap 6/8/10, stacked gap 10/12/14).
+$selection-list-sizes: (
+  "14": (title: "body-14", sticky-clearance: var(--spacing-44)),
+  "16": (title: "body-16", sticky-clearance: var(--spacing-44)),
+  "18": (title: "body-18", sticky-clearance: var(--spacing-48)),
+);
+
+$selection-list-copy-sizes: (
+  "14": (label: "body-14", description: "body-12", inline-gap: var(--spacing-6), stacked-gap: var(--spacing-10)),
+  "16": (label: "body-16", description: "body-14", inline-gap: var(--spacing-8), stacked-gap: var(--spacing-12)),
+  "18": (label: "body-18", description: "body-16", inline-gap: var(--spacing-10), stacked-gap: var(--spacing-14)),
+);
+
+.selection-list {
+  @include size-context.branches($default: "16") using ($size) {
+    .selection-list__heading {
+      @include meta.apply(meta.get-mixin("#{map.get($selection-list-sizes, $size, title)}-style", "typography"));
+    }
+
+    // Focus clearance under a stuck band: band height plus the focus ring,
+    // through the documented Scroll Area seam so it also applies without edge fade.
+    &[data-sticky-titles] > n-scroll-area:has(.selection-list__heading) {
+      --scroll-area-scroll-padding-block-start: #{map.get($selection-list-sizes, $size, sticky-clearance)};
+    }
+  }
+}
+
+// A copy marked with a requested size paints it; an unsized copy follows the
+// nearest size context, else 16. The rendered 16 address keeps the roles.
+.selection-list__copy {
+  @include size-context.branches($default: "16") using ($size) {
+    $values: map.get($selection-list-copy-sizes, $size);
+
+    [data-selection-list-label] { @include meta.apply(meta.get-mixin("#{map.get($values, label)}-style", "typography")); }
+    [data-selection-list-description] { @include meta.apply(meta.get-mixin("#{map.get($values, description)}-style", "typography")); }
+
+    > .selection-list__copy-line {
+      column-gap: map.get($values, inline-gap);
+      row-gap: map.get($values, inline-gap);
+
+      > [data-selection-list-description] { margin-inline-start: map.get($values, inline-gap); }
+    }
+
+    > .typography-composition__line:not(.selection-list__copy-line) {
+      column-gap: map.get($values, stacked-gap);
+      row-gap: map.get($values, stacked-gap);
+    }
+
+    > .typography-composition__line + .typography-composition__line { margin-block-start: map.get($values, stacked-gap); }
+  }
+}
+
+.selection-list {
+  @include container-style.treatment("outlined");
+  @include row-surface.radius("16");
+
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--spacing-0);
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  max-inline-size: var(--container-full);
+  padding: var(--spacing-8);
+}
+
+@each $surface in ("outlined", "elevated", "transparent") {
+  .selection-list[data-selection-list-surface="#{$surface}"] {
+    @include container-style.treatment($surface);
+  }
+}
+
+@each $radius in ("0", "8", "16", "24", "32") {
+  .selection-list[data-border-radius="#{$radius}"] {
+    @include row-surface.radius($radius);
+  }
+}
+
+// Width applies to the frame only; rows always fill it. The base
+// max-inline-size clamps every fixed width to a narrower parent.
+.selection-list[data-selection-list-width="content"] {
+  inline-size: fit-content;
+  // A token floor rather than a percentage, so shrink-to-fit hosts cannot collapse it to zero.
+  min-inline-size: var(--container-240);
+  max-inline-size: min(var(--container-480), var(--container-full));
+}
+
+@each $width in ("240", "320", "400", "480") {
+  .selection-list[data-selection-list-width="#{$width}"] {
+    inline-size: var(--container-#{$width});
+  }
+}
+
+.selection-list > [hidden],
+.selection-list__section[hidden],
+.selection-list__boundary[hidden] {
+  display: none;
+}
+
+// A flex column keeps the section box as the sticky title's containing block
+// (a grid item's containing block is its grid area, CSSWG #11196). The
+// spacing-4 gap equals the focus ring width plus offset, so the title band
+// never covers the first row's ring at rest.
+.selection-list__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-inline-size: var(--dimension-0);
+  padding-block: var(--spacing-0);
+}
+
+.selection-list__body,
+.selection-list__single-body {
+  display: grid;
+  gap: var(--spacing-16);
+  min-inline-size: var(--dimension-0);
+}
+
+.selection-list__actions {
+  display: grid;
+  gap: var(--spacing-0);
+  min-inline-size: var(--dimension-0);
+}
+
+// Radio List owns the option's content rails through data-radio-list-content.
+// Keep its component layout in both layered package CSS and the catalog.
+
+.selection-list__scroll-content {
+  display: grid;
+  gap: var(--spacing-0);
+  min-inline-size: var(--dimension-0);
+}
+
+// Frame-level region boundaries (Search, fixed commands).
+.selection-list__boundary {
+  block-size: var(--spacing-16);
+}
+
+.selection-list__boundary--divider {
+  block-size: auto;
+  padding-block: var(--spacing-8);
+}
+
+// Group-to-group boundaries inside one scroll segment: with the title band
+// they give 20 from title text to first row text and 40 between groups
+// (G = 2F). They sit outside the sections, so an outgoing sticky
+// title leaves with its last row.
+.selection-list__scroll-content > .selection-list__boundary {
+  block-size: var(--spacing-20);
+}
+
+.selection-list__scroll-content > .selection-list__boundary--divider {
+  block-size: auto;
+  padding-block: var(--spacing-10);
+}
+
+// The title band takes one non-interactive row slot: band plus section gap
+// equals the row height at every size. Inline padding aligns with row content.
+.selection-list__heading {
+  margin: var(--spacing-0);
+  padding-block: var(--spacing-10) var(--spacing-6);
+  padding-inline: var(--spacing-12);
+  color: var(--foreground-dim1);
+}
+
+// Tag titles (titleKind tag): the public Tag replaces the title's text line box.
+// The band keeps its text box, spacing-10 + one body line box + spacing-6,
+// so band plus gap stays one row slot and the stuck-band clearance holds. The
+// Tag sits on the line box's bottom edge, keeping spacing-6 under it, and a
+// Tag taller than the line rises into the top padding. Tags stay on one line,
+// so the band clips a title wider than the frame instead of scrolling the
+// Scroll Area sideways. Keyed on structure, so a stray frame hook cannot
+// squeeze a wrapping text title.
+.selection-list .selection-list__heading:has(> n-tag) {
+  box-sizing: content-box;
+  display: flex;
+  align-items: flex-end;
+  block-size: 1lh;
+  overflow: clip;
+}
+
+// Sticky titles: only titles inside a scroll segment stick; fixed footer
+// titles never do. The next section's title pushes the previous one away
+// because a sticky box cannot leave its section. Rows are positioned, so the
+// band needs a stacking order, kept local by the isolated scroll content.
+.selection-list[data-sticky-titles] .selection-list__scroll-content {
+  isolation: isolate;
+}
+
+.selection-list[data-sticky-titles] .selection-list__scroll-content > .selection-list__section > .selection-list__heading {
+  position: sticky;
+  inset-block-start: var(--dimension-0);
+  z-index: var(--z-sticky);
+  // Opaque band in the resolved paint of the surrounding surface.
+  background: var(--nanaos-internal-surface-paint, var(--background-default));
+}
+
+
+.selection-list__search > [data-search-pattern] {
+  contain: inline-size;
+}
+
+.selection-list > n-scroll-area {
+  overscroll-behavior: contain;
+}
+
+.selection-list__empty {
+  margin: var(--spacing-0);
+  padding: var(--spacing-8) var(--spacing-12);
+  color: var(--foreground-dim1);
+}
+
+.selection-list__single-selection:has(> [data-selection-list-single-body]:empty),
+.selection-list__single-selection:has(> [data-selection-list-single-body] > [hidden]):not(:has(> [data-selection-list-single-body] > :not([hidden]))) {
+  display: none;
+}
+
+[data-selection-list-accessory-hidden] {
+  display: none;
+}
+
+// A transparent Selection List that is a Popover's whole body already owns its
+// spacing-8 gutter, so the Popover adds none around it: the gutter applies once.
+.popover__popup:has(> .popover__body > n-selection-list:only-child > [data-selection-list-surface="transparent"]) {
+  --popover-padding: var(--spacing-0);
+}
+
+// Row accessories read quieter than the row's words, so the label leads.
+// dim2 clears the Large tier (Lc 45) that outline glyphs need on
+// every background rung. The rows paint every content slot with the row ink
+// at rest, on hover and when pressed, so the selectors name the row the way
+// Radio and Button do and stay ahead of those state rules. A disabled or
+// destructive row keeps its own ink. A Radio row says whether its radio is
+// disabled, and its accessories read that through a style query, as Radio's
+// rules do.
+@container not style(--_radio-field-radio: disabled) {
+  .selection-list .radio-field[data-kind="list"] .selection-list__option-icon[data-selection-list-accessory] {
+    color: var(--foreground-dim2);
+  }
+}
+
+.selection-list .button[data-kind="list"].button--transparent:not(:disabled, [aria-disabled="true"], .button--destructive) .selection-list__option-icon[data-selection-list-accessory] {
+  color: var(--foreground-dim2);
+}
+
+.selection-list__copy {
+  min-inline-size: var(--dimension-0);
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-full);
+}
+
+.selection-list__copy > .selection-list__copy-line {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+// truncate: a row's copy line keeps to one line and ends in an ellipsis, or
+// fades its end where n-selection-list marks it as running past the row
+// (Scroll Edge text edge).
+[data-selection-list-row][data-truncate="ellipsis"] .selection-list__copy > .selection-list__copy-line {
+  @include scroll-edge.text-ellipsis;
+}
+
+[data-selection-list-row][data-truncate="fade"] .selection-list__copy > .selection-list__copy-line {
+  @include scroll-edge.text-fade;
+}

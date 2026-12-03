@@ -1,0 +1,255 @@
+// =============================================================================
+// Row surface capability
+//
+// Shared visual contract for List, Table, and Worksheet rows. Consumers own
+// their semantic structure and interaction behavior; this capability owns the
+// repeated text rhythm, deterministic row geometry, embedded-control
+// alignment, frame radius, and divider presentation.
+// =============================================================================
+
+@use "../../../foundations/semantics/typography/default" as typography;
+@use "../../../rules/focus-visible.rules" as focus;
+@use "../state" as surface-state;
+
+@mixin text {
+  @include typography.body-16-style;
+
+  // Rows want no leading, not tight leading. text-box trims the block edges
+  // of the first and last line, so a single-line row still lands exactly on
+  // its track while wrapped rows keep the body reading rhythm.
+  text-box: trim-both cap alphabetic;
+}
+
+// Component owners supply their anatomy; row paint is shared across semantics.
+@mixin foreground($selector, $foreground, $content, $presentational: null, $include-composition: false) {
+  #{$selector} {
+    color: $foreground;
+
+    #{$content} {
+      color: $foreground;
+    }
+
+    @if $presentational {
+      #{$presentational} :where(.icon, .tag, .avatar, .avatar__fallback, .spinner) {
+        color: $foreground;
+      }
+    }
+
+    @if $include-composition {
+      :where(.typography-composition, .typography-composition [data-composition-role]) {
+        color: $foreground;
+      }
+
+      .typography-composition :where([data-composition-role="tag"], [data-composition-role="avatar"], [data-composition-role="icon"]) :where(.icon, .tag, n-icon, .avatar, n-avatar, .avatar__fallback) {
+        color: $foreground;
+      }
+    }
+  }
+}
+
+// Shared row ink states. Consumers supply their current/interactive semantics
+// and paint their own anatomy through the content block; typography stays put.
+// .is-active is the forced pressing state that catalog state matrices use: it
+// lifts any row, as the current states do, and never means current.
+@mixin interaction-foreground(
+  $selector,
+  $interactive: ":where(a[href], button)",
+  $current: "[data-highlighted], [aria-current]:not([aria-current='false'])",
+  $feedback: ":hover, .is-hover, :active"
+) {
+  $disabled: ":disabled, [disabled], [data-disabled], [aria-disabled='true']";
+  $lifted: ".is-active";
+  @if $current { $lifted: "#{$current}, .is-active"; }
+
+  @content("#{$selector}#{$interactive}:not(:where(#{$disabled})):where(#{$feedback})", var(--state-hover-foreground));
+  @content("#{$selector}:where(#{$lifted}):not(:where(#{$disabled}))", var(--state-hover-foreground));
+  @content("#{$selector}:is(#{$disabled})", var(--state-disabled-foreground));
+}
+
+@mixin single-line-ellipsis {
+  // trim-both paints ascenders and descenders outside the element's trimmed
+  // box. Preserve that ink while clipping only distant inline overflow.
+  min-inline-size: var(--dimension-0);
+  overflow: clip;
+  overflow-clip-margin: var(--spacing-4);
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin control-text {
+  @include text;
+
+  // Native controls paint their first line from the content-box start, so the
+  // untrimmed 24px first line box is centred with symmetrical padding inside
+  // the shared 32px control target (4 + 24 + 4). Engines that do apply
+  // text-box trimming to a textarea would pull typed text to the top of that
+  // box, so the control opts back out of the row trim explicitly.
+  text-box: normal;
+  min-block-size: var(--target-size-32);
+  padding-block: var(--spacing-4);
+}
+
+@mixin block-padding($size) {
+  @if $size == "14" { padding-block: var(--spacing-8); } @else if $size == "18" { padding-block: var(--spacing-16); } @else { padding-block: var(--spacing-12); }
+}
+
+@mixin inset { padding-inline: var(--spacing-16); }
+
+@mixin min-size($size) {
+  @if $size == "14" { min-block-size: var(--container-40); } @else if $size == "18" { min-block-size: var(--container-56); } @else { min-block-size: var(--container-48); }
+}
+
+@mixin track-size($size) {
+  @if $size == "14" { block-size: var(--container-40); } @else if $size == "18" { block-size: var(--container-56); } @else { block-size: var(--container-48); }
+}
+
+@mixin geometry($size: "16") {
+  @include min-size($size);
+  @if $size == "14" { padding: var(--spacing-12); } @else if $size == "18" { padding: var(--spacing-20); } @else { padding: var(--spacing-16); }
+}
+
+// Choice rows share Radio List's established reading inset. The consumer
+// owns whether the row selects a value or invokes a command.
+@mixin choice-geometry {
+  min-block-size: var(--target-size-32);
+  padding-block: var(--spacing-10);
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-12);
+}
+
+@mixin choice-group {
+  gap: var(--spacing-0);
+}
+
+// Canonical Radio List row surface. Components retain native semantics and
+// their own content/check anatomy; commands can share this exact treatment.
+@mixin choice-row {
+  @include choice-geometry;
+
+  box-sizing: border-box;
+  align-items: center;
+  inline-size: var(--container-full);
+  border-radius: var(--border-radius-8);
+  background: transparent;
+}
+
+@mixin choice-feedback(
+  $disabled: ":disabled, [aria-disabled='true']",
+  $readonly: null,
+  $focus: ":focus-visible",
+  $disabled-content: null,
+  $disabled-fill: false
+) {
+  $unavailable: $disabled;
+  @if $readonly { $unavailable: "#{$disabled}, #{$readonly}"; }
+
+  @media (hover: hover) {
+    &:hover:not(#{$unavailable}) {
+      @include surface-state.hover;
+    }
+  }
+
+  &:active:not(#{$unavailable}) {
+    @include surface-state.pressing;
+  }
+
+  &#{$focus} {
+    @include focus.focus-ring-when-keyboard {
+      @include surface-state.focus-ring;
+    }
+  }
+
+  &:is(#{$disabled}) {
+    cursor: not-allowed;
+
+    @if $disabled-fill { @include surface-state.disabled-fill; }
+    @if $disabled-content {
+      :where(#{$disabled-content}) {
+        @include surface-state.disabled-foreground;
+      }
+    }
+  }
+}
+
+// A choice row's ink under a hover and a press. A reader with colour inputs
+// of its own passes its inks (the Button's list row); unset, a row
+// lifts to the hover ink and a brand row to the Brand ink, under a hover and
+// a press alike. The press comes after the hover, so a pressing ink of its
+// own wins while the pointer still hovers.
+@mixin choice-interaction-ink(
+  $selector,
+  $enabled,
+  $disabled,
+  $content,
+  $accessories,
+  $hover-ink: var(--state-hover-foreground),
+  $pressing-ink: var(--state-hover-foreground),
+  $brand-hover-ink: var(--brand-color-ink),
+  $brand-pressing-ink: var(--brand-color-ink)
+) {
+  @media (hover: hover) {
+    @include foreground('#{$selector}#{$enabled}:hover', $hover-ink, $content, $accessories, true);
+    @include foreground('#{$selector}#{$enabled}[data-appearance="brand"]:hover', $brand-hover-ink, $content, $accessories, true);
+  }
+
+  @include foreground('#{$selector}#{$enabled}:active', $pressing-ink, $content, $accessories, true);
+  @include foreground('#{$selector}#{$enabled}[data-appearance="brand"]:active', $brand-pressing-ink, $content, $accessories, true);
+
+  // Supporting copy lifts one rung on feedback surfaces.
+  #{$selector}#{$enabled}:is(:hover, :active) .typography-composition [data-composition-foreground="dim3"] {
+    color: var(--foreground-dim1);
+  }
+
+  @include foreground('#{$selector}#{$disabled}', var(--state-disabled-foreground), $content, $accessories, true);
+}
+
+@mixin control-geometry($size: "16") {
+  @include geometry($size);
+
+  padding-block: var(--spacing-0);
+}
+
+// Block inset for a cell whose embedded control can grow (a wrapping bare
+// textarea). Paired with control-geometry: the inset plus the 32px control
+// target fills the size-owned row track exactly (4 + 32 + 4 = 40, 8 + 32 + 8
+// = 48, 12 + 32 + 12 = 56), so single-line rows keep their height while
+// wrapped text keeps symmetric breathing room instead of hugging the dividers.
+@mixin control-inset($size: "16") {
+  @if $size == "14" { padding-block: var(--spacing-4); } @else if $size == "18" { padding-block: var(--spacing-12); } @else { padding-block: var(--spacing-8); }
+}
+
+@mixin radius($value) {
+  @if $value == "0" {
+    border-radius: var(--border-radius-0);
+  } @else if $value == "4" {
+    border-radius: var(--border-radius-4);
+  } @else if $value == "8" {
+    border-radius: var(--border-radius-8);
+  } @else if $value == "12" {
+    border-radius: var(--border-radius-12);
+  } @else if $value == "16" {
+    border-radius: var(--border-radius-16);
+  } @else if $value == "24" {
+    border-radius: var(--border-radius-24);
+  } @else if $value == "32" {
+    border-radius: var(--border-radius-32);
+  } @else if $value == "800" {
+    border-radius: var(--border-radius-800);
+  }
+}
+
+@mixin frame($radius: "16") {
+  border: var(--border-width-1) solid var(--border-a20);
+  @include radius($radius);
+
+  background: var(--background-default);
+}
+
+@mixin divider($edge, $style) {
+  @if $style == none {
+    border-#{$edge}: 0;
+  } @else {
+    border-#{$edge}: var(--border-width-1) $style var(--border-a20);
+  }
+}

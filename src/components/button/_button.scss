@@ -1,0 +1,1186 @@
+// =============================================================================
+// Button Component — V2
+// Semantic values are written directly at the property sites.
+// Component variables are reserved for load-bearing runtime APIs.
+// Axes: size × surface × shape × icon.
+// size names mirror the anchored --font-size-{N} primitive:
+//   .button--14, .button--16, .button--18; an omitted size follows the
+//   nearest size context, else 16.
+// `surface=link` is a navigation-only treatment with no painted container or
+// in-flow padding, and the only one that underlines. Low-emphasis actions use
+// `surface=transparent`: the frame and padding of filled and outlined, no fill
+// or edge at rest, the state box on hover and press.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/base/mixins" as mixins;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../rules/focus-visible.rules" as *;
+@use "../../capabilities/control-size" as control-size;
+@use "../../capabilities/surface/row-surface" as row-surface;
+@use "../../capabilities/surface/state" as surface-state;
+@use "../../capabilities/size-context" as size-context;
+
+// ── Sizes ─────────────────────────────────────────────────────
+// One map, three branches: the explicit `.button--N` class, the omitted
+// default 16 (also the paint where style queries are missing), and
+// `@container style(--size-context: N)` for an omitted Button in a context.
+// The loading spinner and success check follow the size here, not in JS.
+// A null gap keeps the base --spacing-8.
+$button-sizes: (
+  "14": (gap: var(--spacing-4), spinner: var(--dimension-14), success-icon: var(--dimension-16)),
+  "16": (gap: null, spinner: var(--dimension-16), success-icon: var(--dimension-16)),
+  "18": (gap: null, spinner: var(--dimension-18), success-icon: var(--dimension-20)),
+);
+$button-explicit: ".button--{size}";
+$button-omitted: ":not(.button--14, .button--16, .button--18)";
+
+// ── compact (nana, 2026-11-20) ──────────────────────────────────────────
+// For a dense screen. The type size stays and the frame goes one rung down:
+// 28/32/40 in place of 32/40/44, no block padding, and 8/12/16 inside its
+// ends in place of 12/16/20 (the List's compact ladder, and the edge an icon
+// already takes). Icons, gap and corner stay the size's. A 28 frame keeps
+// the 32 target (rules/target-size): `outset` is how far it reaches past
+// the frame; null where the frame is already 32 or more.
+$button-compact: (
+  "14": (frame: var(--dimension-28), outset: var(--spacing-negative-2)),
+  "16": (frame: var(--dimension-32), outset: null),
+  "18": (frame: var(--dimension-40), outset: null),
+);
+// compact changes a frame: filled, outlined, transparent and an icon-only
+// square here, a list row below. Link has no frame and no padding, so it
+// keeps its 32 line. `:where()` keeps the guard at no specificity.
+$button-compact-framed: ":where(:not(.button--link))";
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  color: var(--button-foreground, var(--foreground-inverse));
+  // Consumer-override contract inputs. The color defaults for EVERY
+  // surface live in the var() fallbacks at the consumption sites below
+  // (`color`, `::before { background, border-color }`), never declared on
+  // .button or the surface modifiers. Declaring them here would self-shadow a
+  // host `n-button { --button-foreground: … }` override: the host value only
+  // inherits into this inner element, and an inherited value always loses to a
+  // direct declaration. Reading them through a fallback instead lets a host
+  // override paint on filled, outlined, transparent, and link alike. Only destructive
+  // (a system semantic, below) sets them directly — there it intentionally wins
+  // over a stray host color. border-width stays a direct structural default; it
+  // is not a color-override input. The n-button:is(:not(:defined), [defer-hydration]) block keeps the
+  // documented semantic defaults for the pre-upgrade fallback render.
+  --button-border-width: 0px;
+
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  appearance: none;
+  // A control, not content: no double-tap zoom delay, no text selection or
+  // copy callout on a long press.
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  box-sizing: border-box;
+  // Control hover and press paint resolves at the quick rung like the other
+  // triggers; surfaces keep --enter-200.
+  transition:
+    background-color var(--enter-150),
+    border-color     var(--enter-150),
+    color            var(--enter-150);
+
+  @include enforce-focus-visible;
+
+  &:hover:not(:disabled, [aria-disabled="true"]) {
+    color: var(--button-hover-foreground, var(--button-foreground, var(--foreground-inverse)));
+    --button-background: var(--button-hover-background, var(--action-primary-hover));
+    --button-border-color: var(--button-hover-border-color, transparent);
+  }
+
+  &:active:not(:disabled, [aria-disabled="true"]), &.is-active {
+    color: var(--button-active-foreground, var(--button-foreground, var(--foreground-inverse)));
+    --button-background: var(--button-active-background, var(--action-primary-active));
+    --button-border-color: var(--button-active-border-color, transparent);
+  }
+
+  &:disabled,
+  &[data-disabled],
+  &[aria-disabled="true"]:not([data-loading], [data-success]) {
+    color: var(--button-disabled-foreground, var(--state-disabled-foreground));
+    --button-background: var(--button-disabled-background, var(--state-disabled-background));
+    --button-border-color: var(--button-disabled-border-color, transparent);
+
+    cursor: not-allowed;
+  }
+
+  &[data-disabled],
+  &[aria-disabled="true"]:not([data-loading], [data-success]) {
+    pointer-events: none;
+  }
+}
+
+// The host is the control's box: inline-flex around the rendered control, so
+// a row or a grid lays out the frame itself. As an inline host, laid out as a
+// block in a flex row, it held a line box of its own text around the
+// control, so a size 14 icon-only Button stood 33.59 tall around its 32 frame
+// (nana, 2026-11-24, the nanaOS size context review). The control keeps
+// its own size at the host's start, where the line box put it, when a layout
+// makes the host larger. It takes the inline-size input too, so a percentage
+// resolves against the host's container and not against a host shrunk to its
+// content. A list row stays a block (below).
+n-button {
+  display: inline-flex;
+  align-items: flex-start;
+  inline-size: var(--button-inline-size, auto);
+}
+
+// Link is transparent at the custom-element host boundary as well as on the
+// rendered control below.
+n-button[surface="link"] {
+  background: transparent;
+}
+
+// Fallback until the host renders: before its tag is defined (common in
+// file:// preview), and while it defers hydration until its React adapter
+// claims it. It keeps readable defaults for the
+// same host markup used in catalog demos.
+n-button:is(:not(:defined), [defer-hydration]) {
+  --button-foreground: var(--foreground-inverse);
+  --button-hover-foreground: var(--button-foreground);
+  --button-active-foreground: var(--button-foreground);
+  --button-disabled-foreground: var(--state-disabled-foreground);
+  --button-background: var(--action-primary);
+  --button-hover-background: var(--action-primary-hover);
+  --button-active-background: var(--action-primary-active);
+  --button-disabled-background: var(--state-disabled-background);
+  --button-border-width: 0px;
+  --button-border-color: transparent;
+  --button-hover-border-color: var(--button-border-color);
+  --button-active-border-color: var(--button-border-color);
+  --button-disabled-border-color: var(--button-border-color);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  position: relative;
+  box-sizing: border-box;
+  background: var(--button-background);
+  color: var(--button-foreground);
+  text-decoration: none;
+  white-space: nowrap;
+  border: var(--button-border-width) solid var(--button-border-color);
+  cursor: pointer;
+
+  .button__label,
+  .button__icon {
+    color: currentColor;
+  }
+}
+
+// Pre-upgrade sizes key on the host attribute: `[size="N"]`, else the
+// omitted default or the nearest context.
+n-button:is(:not(:defined), [defer-hydration]) {
+  @include size-context.branches($default: "16", $explicit: '[size="{size}"]', $omitted: ":not([size])") using ($size) {
+    $values: map.get($button-sizes, $size);
+    $inline: control-size.value($size, text-inset);
+
+    @include meta.apply(meta.get-mixin("label-#{$size}-style", "typography"));
+    @include control-size.frame($size);
+    @include control-size.rectangle-radius($size);
+
+    gap: map.get($values, gap);
+    padding-inline-start: $inline;
+    padding-inline-end: $inline;
+    @include control-size.label-block-padding($size);
+
+    &[slots="icon-only"] {
+      @include control-size.icon-only($size);
+
+      inline-size: var(--button-inline-size, max-content);
+      min-inline-size: var(--button-inline-size, #{control-size.value($size, frame)});
+      block-size: var(--button-block-size, auto);
+      min-block-size: var(--button-block-size, #{control-size.value($size, frame)});
+    }
+
+    &[slots="icon-only"] .button__icon { font-size: var(--button-icon-only-size, #{control-size.value($size, icon-only)}); }
+
+    // compact before the host renders, so nothing moves when it does: the
+    // frames that have one (not link; a list row is below).
+    $compact-frame: map.get($button-compact, $size, frame);
+
+    &[compact]:not([slots="icon-only"], [surface="link"], [kind="list"]) {
+      min-inline-size: $compact-frame;
+      min-block-size: $compact-frame;
+      padding-block: var(--spacing-0);
+
+      @include mixins.mark-edge-inline-padding($size);
+    }
+
+    &[compact][slots="icon-only"]:not([surface="link"]) {
+      min-inline-size: var(--button-inline-size, #{$compact-frame});
+      min-block-size: var(--button-block-size, #{$compact-frame});
+    }
+  }
+}
+
+// After the size branches, which carry the same specificity.
+n-button:is(:not(:defined), [defer-hydration]):not([shape="rectangle"]) {
+  border-radius: var(--border-radius-800);
+}
+
+n-button:is(:not(:defined), [defer-hydration])[surface="outlined"] {
+  --button-foreground: var(--foreground-default);
+  --button-background: transparent;
+  --button-hover-background: var(--state-hover-background);
+  --button-active-background: var(--state-active-background);
+  --button-disabled-background: transparent;
+  --button-border-color: var(--border-a20);
+  --button-hover-border-color: var(--border-a40);
+  --button-active-border-color: var(--border-a40);
+  --button-disabled-border-color: var(--border-a20);
+
+  // The rendered outlined Button draws its edge inside its box (::before), so
+  // the edge takes no width here either and nothing moves when the host renders.
+  box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--button-border-color);
+}
+
+n-button:is(:not(:defined), [defer-hydration])[surface="transparent"] {
+  --button-foreground: var(--foreground-default);
+  --button-background: transparent;
+  --button-hover-background: var(--state-hover-background);
+  --button-active-background: var(--state-active-background);
+  --button-disabled-background: transparent;
+  --button-border-width: 0px;
+  --button-border-color: transparent;
+
+  background: var(--button-background);
+}
+
+n-button:is(:not(:defined), [defer-hydration])[surface="link"],
+n-button:is(:not(:defined), [defer-hydration])[surface="link"][size],
+n-button:is(:not(:defined), [defer-hydration])[surface="link"][slots="icon-only"],
+n-button:is(:not(:defined), [defer-hydration])[surface="link"][slots="icon-only"][size] {
+  --button-foreground: var(--action-primary);
+  --button-hover-foreground: var(--action-primary-hover);
+  --button-active-foreground: var(--action-primary-hover);
+  --button-disabled-foreground: var(--state-disabled-foreground);
+  --button-background: transparent;
+  --button-hover-background: transparent;
+  --button-active-background: transparent;
+  --button-disabled-background: transparent;
+  --button-border-width: 0px;
+  --button-border-color: transparent;
+
+  background: transparent;
+  border-color: transparent;
+  min-inline-size: var(--target-size-32);
+  min-block-size: var(--target-size-32);
+  padding-inline: var(--spacing-0);
+  padding-block: var(--spacing-0);
+  justify-content: flex-start;
+}
+
+n-button:is(:not(:defined), [defer-hydration])[surface="link"] .button__label,
+n-button:is(:not(:defined), [defer-hydration])[surface="link"]:not(:has(.button__label)) {
+  text-decoration: underline;
+}
+
+n-button:is(:not(:defined), [defer-hydration])[surface="link"][slots="icon-only"] {
+  justify-content: center;
+}
+
+n-button:is(:not(:defined), [defer-hydration])[destructive]:not([surface="outlined"], [surface="transparent"], [surface="link"]) {
+  --button-background: var(--action-danger-bg);
+  --button-hover-background: var(--action-danger-bg-hover);
+  --button-active-background: var(--action-danger-bg-active);
+}
+
+n-button:is(:not(:defined), [defer-hydration])[destructive][surface="outlined"],
+n-button:is(:not(:defined), [defer-hydration])[destructive][surface="transparent"],
+n-button:is(:not(:defined), [defer-hydration])[destructive][kind="list"] {
+  --button-foreground: var(--status-error);
+  --button-hover-foreground: var(--status-error);
+  --button-active-foreground: var(--status-error);
+  --button-hover-background: var(--action-danger-container-hover);
+  --button-active-background: var(--action-danger-container-active);
+}
+
+n-button:is(:not(:defined), [defer-hydration])[destructive][surface="outlined"] {
+  --button-border-color: var(--status-error);
+  --button-hover-border-color: var(--status-error);
+  --button-active-border-color: var(--status-error);
+}
+
+n-button:is(:not(:defined), [defer-hydration]):hover:not([disabled], [aria-disabled="true"]), n-button:is(:not(:defined), [defer-hydration]).is-hover {
+  color: var(--button-hover-foreground);
+  --button-background: var(--button-hover-background);
+  --button-border-color: var(--button-hover-border-color);
+}
+
+n-button:is(:not(:defined), [defer-hydration]):active:not([disabled], [aria-disabled="true"]), n-button:is(:not(:defined), [defer-hydration]).is-active {
+  color: var(--button-active-foreground);
+  --button-background: var(--button-active-background);
+  --button-border-color: var(--button-active-border-color);
+}
+
+n-button:is(:not(:defined), [defer-hydration])[disabled],
+n-button:is(:not(:defined), [defer-hydration])[aria-disabled="true"],
+n-button:is(:not(:defined), [defer-hydration]):has(> button:disabled) {
+  color: var(--button-disabled-foreground);
+  --button-background: var(--button-disabled-background);
+  --button-border-color: var(--button-disabled-border-color);
+
+  cursor: not-allowed;
+}
+
+// An authored native button inside the waiting host is the control: before
+// the script runs, and without it, it takes the keyboard and submits or
+// resets its form by itself. The host keeps the Button's paint and size; the
+// native button carries none of its own and covers the host's whole box, so
+// a press anywhere on the painted Button reaches it, and the keyboard ring
+// is drawn around the host. Once the host renders, that same button takes
+// the Button's classes and this block no longer applies.
+n-button:is(:not(:defined), [defer-hydration]) > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  margin: var(--spacing-0);
+  padding: var(--spacing-0);
+  border: none;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: inherit;
+  cursor: inherit;
+  // a11y-focus: the keyboard ring is drawn around the host, the painted Button.
+  outline: none;
+
+  &::after {
+    position: absolute;
+    inset: var(--spacing-0);
+    content: "";
+  }
+}
+
+n-button:is(:not(:defined), [defer-hydration]):has(> button:focus-visible) {
+  @include focus-ring-when-keyboard {
+    outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset-2);
+  }
+}
+
+.button.is-hover {
+  color: var(--button-hover-foreground, var(--button-foreground, var(--foreground-inverse)));
+  --button-background: var(--button-hover-background, var(--action-primary-hover));
+  --button-border-color: var(--button-hover-border-color, transparent);
+}
+
+// The painted surfaces draw their indicator on ::before through
+// --button-visual-outline so the ring follows the painted shape. That seam sits
+// outside the global pointer suppressor (rules/_focus-modality.rules.scss),
+// which only clears `outline` on the focused element itself, so the ring must
+// pass through the same keyboard gate as every other ring. Chromium
+// flips :focus-visible back on for a mouse-focused control as soon as any key
+// goes down, including a modifier alone, and the gate keeps that pointer visit
+// ringless. The `is-focus` preview state stays ungated: it simulates keyboard
+// focus for the catalog.
+.button:focus-visible:not(.button--link) {
+  // a11y-focus: ::before renders the keyboard ring via --button-visual-outline.
+  outline: none;
+
+  @include focus-ring-when-keyboard {
+    --button-visual-outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+  }
+}
+
+.button.is-focus:not(.button--link) {
+  --button-visual-outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+}
+
+.button:focus-visible.button--link {
+  @include focus-ring-when-keyboard {
+    outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset-2);
+  }
+}
+
+.button.is-focus.button--link {
+  outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset-2);
+}
+
+.button--link {
+  // Navigation-only link surface: no ::before, so foreground is the only
+  // painted color. Read it through the host seam with link defaults as the
+  // fallback; a pattern may supply the documented state-complete overrides.
+  --button-border-width: 0px;
+
+  // Keep the navigation treatment transparent even when the shared Button
+  // state variables change for hover or active styling.
+  background: transparent;
+  color: var(--button-foreground, var(--action-primary));
+  border-radius: var(--border-radius-4);
+
+  &:hover:not(:disabled, [aria-disabled="true"]), &.is-hover {
+    color: var(--button-hover-foreground, var(--button-foreground, var(--action-primary-hover)));
+  }
+
+  &:active:not(:disabled, [aria-disabled="true"]), &.is-active {
+    color: var(--button-active-foreground, var(--button-foreground, var(--action-primary-hover)));
+  }
+
+  &:disabled,
+  &[data-disabled],
+  &[aria-disabled="true"]:not([data-loading], [data-success]) {
+    color: var(--button-disabled-foreground, var(--state-disabled-foreground));
+  }
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: var(--spacing-0);
+  inset-inline-end: var(--spacing-0);
+  inset-block-start: var(--spacing-0);
+  inset-block-end: var(--spacing-0);
+  border-radius: inherit;
+  background: var(--button-background, var(--action-primary));
+  border: var(--button-border-width) solid var(--button-border-color, transparent);
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: -1;
+  transition:
+    background-color var(--enter-150),
+    border-color     var(--enter-150),
+    color            var(--enter-150);
+  outline: var(--button-visual-outline, none);
+  outline-offset: var(--focus-ring-offset-2);
+}
+
+.button--link::before {
+  content: none;
+}
+
+// Async labels reserve all three lanes before the request starts.
+// Visibility keeps each lane in the same intrinsic grid track without exposing
+// the hidden label to assistive technology or moving the focused control.
+.button__content {
+  display: inline-grid;
+  min-inline-size: var(--dimension-0);
+  gap: inherit;
+}
+
+.button__rest,
+.button__loading,
+.button__success {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  min-inline-size: var(--dimension-0);
+}
+
+.button__loading,
+.button__success {
+  visibility: hidden;
+}
+
+.button:is([data-loading], [data-success]) .button__rest {
+  visibility: hidden;
+}
+
+.button[data-loading] .button__loading,
+.button[data-success] .button__success {
+  visibility: visible;
+}
+
+.button[data-loading]:not(:disabled, [data-disabled]) {
+  cursor: progress;
+}
+
+.button__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.button__icon > .icon {
+  font-size: 1em;
+}
+
+// A labelled Button's glyphs draw at its label's weight, wherever that weight
+// comes from: the label style (500), a list row's body style (400) or
+// --button-font-weight (the Bulk Actions bar, 400), so the icon and the label
+// read as one line. The glyph inherits the weight and leaves wght out of its
+// variations; the font's weight range (100 700) then draws wght from
+// font-weight. An icon-only Button has no label to follow: its glyph keeps
+// the icon default of 300, so a bar of icon Buttons stays light (the Top
+// Bar). The success check follows its Button, and an authored glyph before
+// the host renders follows its slots. A local exception to the icon default
+// for labelled Buttons only.
+.button:not(.button--icon-only) :is(.button__icon, .button__success) .icon,
+n-button:is(:not(:defined), [defer-hydration]):not([slots="icon-only"]) .icon {
+  font-weight: inherit;
+  font-variation-settings: "FILL" var(--icon-fill);
+}
+
+.button__label,
+.button__icon {
+  position: relative;
+  z-index: 1;
+  color: currentColor;
+}
+
+.button__icon[hidden] {
+  display: none;
+}
+
+// The shortcut hint is the same passive Tag as the Input shortcut. On
+// outlined, transparent and link the Tag keeps its own contextual fill, so
+// its text pair never depends on the Button's color. On filled it is the
+// outlined Tag (below).
+.button__shortcut {
+  display: inline-flex;
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.button__shortcut > .button-shortcut-tag {
+  color: var(--foreground-dim1);
+}
+
+.button:is(:disabled, [data-disabled], [aria-disabled="true"]:not([data-loading], [data-success])) .button__shortcut > .button-shortcut-tag {
+  color: var(--state-disabled-foreground);
+}
+
+// On a filled Button the hint is the outlined Tag: no fill, and its keyline
+// and text take the label's ink in every appearance and state, disabled
+// included. The five classes match the disabled rule above, so
+// this later rule wins.
+.button.button--filled .button__shortcut > .button-shortcut-tag.tag--outlined {
+  border-color: currentColor;
+  color: inherit;
+}
+
+.button__label--visually-hidden {
+  @include mixins.visually-hidden;
+}
+
+.button--link .button__label {
+  text-decoration: underline;
+}
+
+// A plain text label has no .button__label to carry the underline, so the
+// link itself does: every link surface is underlined.
+.button--link:not(:has(.button__label)) {
+  text-decoration: underline;
+}
+
+// `:where(.button)` keeps every branch at the single class specificity the
+// size classes had, so the link, shape and surface rules below still win by
+// order.
+:where(.button) {
+  @include size-context.branches($default: "16", $explicit: $button-explicit, $omitted: $button-omitted) using ($size) {
+    $values: map.get($button-sizes, $size);
+    $inline: control-size.value($size, text-inset);
+    $spinner: map.get($values, spinner);
+
+    @include meta.apply(meta.get-mixin("label-#{$size}-style", "typography"));
+
+    // Typography input a composition sets on the host: a labelled Button that
+    // stands in a line of body text takes that text's weight (the Bulk Actions
+    // bar, 400). Unset, the label style's own weight stands: its
+    // Light and Dark pair (500 and 400), from the typography module.
+    font-weight: var(--button-font-weight, #{typography.label-weight()});
+
+    @include control-size.frame($size);
+    @include control-size.rectangle-radius($size);
+
+    gap: map.get($values, gap);
+    padding-inline-start: $inline;
+    padding-inline-end: $inline;
+    @include control-size.label-block-padding($size);
+
+    // A composition may set a labelled Button's width and height through
+    // --button-inline-size and --button-block-size (the Image Block's
+    // Upload file and Embed image Buttons, Notion's measured 508 x 32 and
+    // 300 x 28); unset, it keeps its content's width and its frame.
+    inline-size: var(--button-inline-size, auto);
+    block-size: var(--button-block-size, auto);
+    min-block-size: var(--button-block-size, #{control-size.value($size, frame)});
+
+    &.button--icon-start,
+    &:has(.button__icon):not(.button--icon-end, .button--icon-only, [data-slots]) {
+      @include mixins.mark-edge-inline-padding($size, ("start"));
+
+      padding-inline-end: $inline;
+    }
+
+    &.button--icon-end {
+      padding-inline-start: $inline;
+
+      @include mixins.mark-edge-inline-padding($size, ("end"));
+    }
+
+    &.button--icon-both { @include mixins.mark-edge-inline-padding($size); }
+    // A composition may set an icon-only frame's height through
+    // --button-block-size (a notes app's selection menu: 32 wide, 28 tall);
+    // unset, the square frame stays.
+    &.button--icon-only {
+      @include control-size.icon-only($size);
+
+      inline-size: var(--button-inline-size, max-content);
+      min-inline-size: var(--button-inline-size, #{control-size.value($size, frame)});
+      block-size: var(--button-block-size, auto);
+      min-block-size: var(--button-block-size, #{control-size.value($size, frame)});
+    }
+
+    // A composition may set a rectangle's corner (the Rich Text Editor's add
+    // Button, Notion's 4); a round Button keeps its round end.
+    &.button--rectangle {
+      border-radius: var(--button-border-radius, #{control-size.value($size, radius)});
+    }
+
+    // A composition may set an icon-only glyph through --button-icon-only-size
+    // (the Image Block's toolbar, Notion's 16 glyph in a 24 frame).
+    &.button--icon-only .button__icon { font-size: var(--button-icon-only-size, #{control-size.value($size, icon-only)}); }
+
+    .button__loading .spinner__icon {
+      inline-size: $spinner;
+      block-size: $spinner;
+    }
+
+    .button__success .icon { font-size: map.get($values, success-icon); }
+
+    // compact. These follow the label and icon edge rules above and carry
+    // their specificity, so they win by order. A composition's
+    // --button-block-size and --button-inline-size still stand.
+    $compact: map.get($button-compact, $size);
+    $compact-frame: map.get($compact, frame);
+    $compact-outset: map.get($compact, outset);
+
+    &.button--compact#{$button-compact-framed}:not(.button--icon-only) {
+      min-inline-size: $compact-frame;
+      min-block-size: var(--button-block-size, #{$compact-frame});
+      padding-block: var(--spacing-0);
+
+      @include mixins.mark-edge-inline-padding($size);
+    }
+
+    &.button--compact#{$button-compact-framed}.button--icon-only {
+      min-inline-size: var(--button-inline-size, #{$compact-frame});
+      min-block-size: var(--button-block-size, #{$compact-frame});
+    }
+
+    // The 32 target of a 28 frame: an empty ::after reaches past the frame,
+    // above and below, and past each side of an icon-only square. It draws
+    // nothing and takes no space, and a press on it reaches the control.
+    // Stand compact Buttons at least 4 apart so their targets never overlap.
+    // The pulse ring's ::after (below) out-ranks this one while it plays.
+    @if $compact-outset {
+      &.button--compact#{$button-compact-framed}::after {
+        content: "";
+        position: absolute;
+        inset-inline-start: var(--spacing-0);
+        inset-inline-end: var(--spacing-0);
+        inset-block-start: $compact-outset;
+        inset-block-end: $compact-outset;
+      }
+
+      &.button--compact#{$button-compact-framed}:where(.button--icon-only)::after {
+        inset-inline-start: $compact-outset;
+        inset-inline-end: $compact-outset;
+      }
+    }
+  }
+}
+
+// Link treatment is flush with surrounding navigation copy. The Button target
+// floor still supplies a minimum 32px activation area; removing in-flow padding
+// does not remove native anchor semantics, keyboard focus, or target size.
+// Repeat :has() so this later rule also wins over the icon-edge padding rules
+// while keeping the link surface unpainted.
+.button.button--link,
+.button.button--link:has(.button__icon) {
+  justify-content: flex-start;
+  // Keep the navigation surface unpainted if a broad catalog or product
+  // interaction selector targets all links later in the cascade.
+  background: transparent;
+  min-inline-size: var(--target-size-32);
+  min-block-size: var(--target-size-32);
+  padding-inline: var(--spacing-0);
+  padding-block: var(--spacing-0);
+}
+
+// A link with only an icon still owns a square focus target; center the glyph
+// inside that target instead of inheriting the text-link start alignment.
+.button.button--link.button--icon-only {
+  justify-content: center;
+}
+
+// Labeled icons inherit their typography anchor. Icon-only controls own the
+// separate 20/20/24 glyph relation above.
+
+.button--round {
+  border-radius: var(--border-radius-800);
+}
+
+.button--round.button--icon-only {
+  aspect-ratio: 1;
+}
+
+.button--transparent {
+  // Defaults read through the host seam (fallback = the transparent surface tokens),
+  // so a host `--button-foreground` / `--button-background` override paints.
+  --button-border-width: 0px;
+
+  color: var(--button-foreground, var(--foreground-default));
+  border: 0;
+
+  &:hover:not(:disabled, [aria-disabled="true"]), &.is-hover {
+    --button-background: var(--button-hover-background, var(--state-hover-background));
+
+    color: var(--button-hover-foreground, var(--button-foreground, var(--foreground-default)));
+  }
+
+  &:active:not(:disabled, [aria-disabled="true"]), &.is-active {
+    --button-background: var(--button-active-background, var(--state-active-background));
+
+    color: var(--button-active-foreground, var(--button-foreground, var(--foreground-default)));
+  }
+
+  &:disabled,
+  &[data-disabled],
+  &[aria-disabled="true"]:not([data-loading], [data-success]) {
+    --button-background: var(--button-disabled-background, transparent);
+
+    color: var(--button-disabled-foreground, var(--state-disabled-foreground));
+  }
+}
+
+.button--transparent::before {
+  background: var(--button-background, transparent);
+}
+
+// A labeled transparent action keeps the frame and padding of filled and
+// outlined, with no fill or edge at rest, and shows the state box on hover
+// and press as its icon-only form does. It never underlines: the underline is
+// the link surface's.
+
+.button--outlined {
+  // Defaults read through the host seam (fallback = the outlined surface
+  // tokens), so a host `--button-foreground` / `--button-border-color` /
+  // `--button-background` override paints. border-width stays a direct
+  // structural default.
+  --button-border-width: var(--border-width-1);
+
+  color: var(--button-foreground, var(--foreground-default));
+
+  &:hover:not(:disabled, [aria-disabled="true"]), &.is-hover {
+    --button-background: var(--button-hover-background, var(--state-hover-background));
+
+    color: var(--button-hover-foreground, var(--button-foreground, var(--foreground-default)));
+    --button-border-color: var(--button-hover-border-color, var(--border-a40));
+  }
+
+  &:active:not(:disabled, [aria-disabled="true"]), &.is-active {
+    --button-background: var(--button-active-background, var(--state-active-background));
+
+    color: var(--button-active-foreground, var(--button-foreground, var(--foreground-default)));
+    --button-border-color: var(--button-active-border-color, var(--border-a40));
+  }
+
+  &:disabled,
+  &[data-disabled],
+  &[aria-disabled="true"]:not([data-loading], [data-success]) {
+    --button-background: var(--button-disabled-background, transparent);
+    --button-border-color: var(--button-disabled-border-color, var(--border-a20));
+
+    color: var(--button-disabled-foreground, var(--state-disabled-foreground));
+  }
+}
+
+.button--outlined::before {
+  background: var(--button-background, transparent);
+  border-color: var(--button-border-color, var(--border-a20));
+}
+
+// An icon-only quiet Button has no label to follow, so its neutral glyph rests,
+// hovers and presses at --foreground-dim1 and the state box shows the state.
+// Filled, Brand, destructive and success keep their own ink, and
+// the host --button-*-foreground seam still wins. Loading sets aria-disabled
+// while it blocks activation, but it is a state, not disabled: the ink stays.
+.button.button--icon-only:is(.button--outlined, .button--transparent):not([data-appearance="brand"], .button--destructive, [data-success], :disabled, [data-disabled], [aria-disabled="true"]:not([data-loading])) {
+  color: var(--button-foreground, var(--foreground-dim1));
+
+  &:hover, &.is-hover {
+    color: var(--button-hover-foreground, var(--button-foreground, var(--foreground-dim1)));
+  }
+
+  &:active, &.is-active {
+    color: var(--button-active-foreground, var(--button-foreground, var(--foreground-dim1)));
+  }
+}
+
+// Appearance selects semantic defaults without shadowing the public override
+// inputs. Unfilled Brand actions keep the resting text/keyline color while the
+// shared background supplies feedback. Destructive and disabled treatments
+// retain their own paint contract.
+.button[data-appearance="brand"]:is(.button--outlined, .button--transparent):not(.button--destructive, [data-success], :disabled, [data-disabled], [aria-disabled="true"]:not([data-loading], [data-success])) {
+  color: var(--button-foreground, var(--brand-color-primary));
+
+  &:hover:not([data-loading], [data-success]), &.is-hover:not([data-loading], [data-success]) {
+    color: var(--button-hover-foreground, var(--button-foreground, var(--brand-color-primary)));
+    --button-background: var(--button-hover-background, var(--state-hover-background));
+    --button-border-color: var(--button-hover-border-color, var(--brand-color-primary));
+  }
+
+  &:active:not([data-loading], [data-success]), &.is-active:not([data-loading], [data-success]) {
+    color: var(--button-active-foreground, var(--button-foreground, var(--brand-color-primary)));
+    --button-background: var(--button-active-background, var(--state-active-background));
+    --button-border-color: var(--button-active-border-color, var(--brand-color-primary));
+  }
+}
+
+.button[data-appearance="brand"].button--outlined:not(.button--destructive, [data-success], :disabled, [data-disabled], [aria-disabled="true"]:not([data-loading], [data-success]))::before {
+  border-color: var(--button-border-color, var(--brand-color-primary));
+}
+
+.button:is([data-appearance="brand"], [data-brand-color~="brand"]).button--link:not(:disabled, [aria-disabled="true"]),
+:where([data-appearance="brand"], [data-brand-color~="brand"]) .button.button--link:not(:disabled, [aria-disabled="true"]) {
+  &:hover:not([data-loading], [data-success]), &.is-hover:not([data-loading], [data-success]) {
+    color: var(--button-hover-foreground, var(--button-foreground, var(--brand-color-primary)));
+  }
+
+  &:active:not([data-loading], [data-success]), &.is-active:not([data-loading], [data-success]) {
+    color: var(--button-active-foreground, var(--button-foreground, var(--brand-color-primary)));
+  }
+}
+
+// Destructive presence attribute — marks a destructive action (delete,
+// remove). filled maps to the action-danger surface; outlined/transparent
+// tint foreground/border with status-error (same vocabulary as
+// dropdown-menu destructive items) and show a hover and a press on the
+// action-danger container planes, the same red as a tint, fainter on hover
+// than on press: on the shared pressed plane the error ink measured Lc 49.5
+// in Light and 47.4 in Dark. Disabled keeps the shared state
+// tokens.
+.button--filled.button--destructive {
+  --button-background: var(--action-danger-bg);
+  --button-hover-background: var(--action-danger-bg-hover);
+  --button-active-background: var(--action-danger-bg-active);
+}
+
+.button--outlined.button--destructive,
+.button--transparent.button--destructive {
+  --button-foreground: var(--status-error);
+  --button-hover-foreground: var(--status-error);
+  --button-active-foreground: var(--status-error);
+  --button-hover-background: var(--action-danger-container-hover);
+  --button-active-background: var(--action-danger-container-active);
+}
+
+.button--outlined.button--destructive {
+  --button-border-color: var(--status-error);
+  --button-hover-border-color: var(--status-error);
+  --button-active-border-color: var(--status-error);
+}
+
+// Those planes are translucent, so the control's own box stays unpainted: the
+// shared interaction default paints a pressed button the pressed grey, which
+// an opaque state plane covers and a tint would composite over. A list row
+// paints its own box and is left out.
+.button.button--destructive:is(.button--outlined, .button--transparent):not([data-kind="list"]) {
+  background-color: transparent;
+}
+
+// List commands share the canonical Radio List surface while Button retains
+// native action/navigation semantics and its public slots.
+n-button[kind="list"] {
+  display: block;
+  inline-size: var(--container-full);
+}
+
+.button[data-kind="list"].button--transparent,
+n-button:is(:not(:defined), [defer-hydration])[kind="list"] {
+  @include row-surface.choice-row;
+
+  display: flex;
+  justify-content: flex-start;
+  min-inline-size: var(--dimension-0);
+  gap: var(--button-gap, var(--spacing-8));
+  aspect-ratio: auto;
+  border: none;
+  color: var(--button-list-foreground, var(--button-foreground, var(--foreground-default)));
+  white-space: normal;
+  text-align: start;
+  transition: none;
+
+  @include row-surface.choice-feedback;
+
+  // A row takes the Button's colour inputs as a transparent Button does: its
+  // ink at rest, under a hover and under a press (below), and its hover and
+  // pressing planes here. So a destructive row draws as a destructive
+  // transparent Button, and --button-list-foreground stays the resting ink of
+  // a row alone, which a hover still lifts (nana, 2026-11-25, on Ryan's
+  // proposal). At rest a row stays transparent, and disabled keeps
+  // the shared state tokens.
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled="true"]) {
+      background: var(--button-hover-background, var(--state-hover-background));
+    }
+  }
+
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    background: var(--button-active-background, var(--state-active-background));
+  }
+
+  // A row in progress shows the Button's own cursors, progress while it
+  // loads and the default once it is done: the row surface reads
+  // aria-disabled as unavailable, which a Button in progress carries (nana,
+  // 2026-11-25, the row surface review).
+  &[data-loading]:not(:disabled, [data-disabled]) {
+    cursor: progress;
+  }
+
+  &[data-success]:not(:disabled, [data-disabled]) {
+    cursor: default;
+  }
+
+  &::before {
+    content: none;
+  }
+
+  .button__label {
+    @include typography.text-box-trim;
+
+    flex: 1;
+    min-inline-size: var(--dimension-0);
+    overflow-wrap: anywhere;
+  }
+
+  // In the async lanes a label keeps its own width, so each lane centres its
+  // words in the room the widest lane reserves, as an ordinary Button's do: a
+  // resting Save stands in the middle of the box Saving… holds, not at its
+  // start with the room after it (nana, 2026-11-24, the row surface review).
+  :is(.button__rest, .button__loading, .button__success) > .button__label {
+    flex: 0 1 auto;
+  }
+
+  .button__icon {
+    align-self: center;
+    font-size: inherit;
+  }
+}
+
+// A waiting list row whose words are bare text (no element inside) trims
+// them on the host, a block that centres its line, as the .button__label it
+// renders them into does, so nothing moves when it renders: 32 at every size
+// (32.78 at 18), 28 compact (nana, 2026-11-24, the row surface review).
+// Words in a .button__label are trimmed by the rule above.
+n-button:is(:not(:defined), [defer-hydration])[kind="list"]:not(:has(*)) {
+  @include typography.text-box-trim;
+
+  display: block;
+  align-content: center;
+  overflow-wrap: anywhere;
+}
+
+// A composition may set a list row's geometry through --button-block-size
+// (its least height), --button-padding-block, --button-padding-inline-start,
+// --button-padding-inline-end, --button-start-icon-size and
+// --button-end-icon-size (the Rich Text Editor's block type row, Notion's
+// measured 176 x 28 with a 20 icon and a 16 chevron), --button-gap
+// (between its icon and its label), --button-line-height (its label's line)
+// and --button-list-foreground (its resting ink: the Rich Text Editor's page
+// controls, Notion's 6 gap, 14 / 16.8 label and dim ink); unset, the
+// choice row's geometry, type and ink stay. A row's hover, pressed and
+// disabled ink stay the row surface's. A row whose menu is open keeps the
+// hover plane while the menu is open, as a menu's row does.
+.button[data-kind="list"].button--transparent {
+  min-block-size: var(--button-block-size, var(--target-size-32));
+  padding-block: var(--button-padding-block, var(--spacing-10));
+  padding-inline-start: var(--button-padding-inline-start, var(--spacing-12));
+  padding-inline-end: var(--button-padding-inline-end, var(--spacing-12));
+
+  .button__label {
+    line-height: var(--button-line-height, inherit);
+  }
+
+  .button__icon:where(:first-child) {
+    font-size: var(--button-start-icon-size, inherit);
+  }
+
+  .button__icon:where(:not(:first-child)) {
+    font-size: var(--button-end-icon-size, inherit);
+  }
+}
+
+// A compact list row: 28 at its least, no block padding and 8 inside its
+// ends, at every size, as the row's own 32, 10 and 12 are. One line stands
+// centred in the 28, a 20 icon's line box included; a row whose label wraps
+// sets --button-padding-block. The composition inputs above still stand. Its 32 target reaches 2 past the row, above and below
+// (`:where()` keeps it under the pulse ring's ::after). The waiting host
+// takes the same row, so nothing moves when it renders.
+.button[data-kind="list"].button--transparent.button--compact,
+n-button:is(:not(:defined), [defer-hydration])[kind="list"][compact] {
+  min-block-size: var(--button-block-size, var(--dimension-28));
+  padding-block: var(--button-padding-block, var(--spacing-0));
+  padding-inline-start: var(--button-padding-inline-start, var(--spacing-8));
+  padding-inline-end: var(--button-padding-inline-end, var(--spacing-8));
+}
+
+:where(.button[data-kind="list"]).button--compact::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: var(--spacing-0);
+  inset-inline-end: var(--spacing-0);
+  inset-block-start: var(--spacing-negative-2);
+  inset-block-end: var(--spacing-negative-2);
+}
+
+.button[data-kind="list"].button--transparent[aria-haspopup]:not([aria-haspopup="false"])[aria-expanded="true"]:not(:disabled, [aria-disabled="true"]) {
+  background: var(--button-hover-background, var(--state-hover-background));
+}
+
+// A composition may set a list row's corner through --button-border-radius,
+// as a rectangle's (the Image Block's bar, Notion's 10).
+@mixin button-list-size($size) {
+  border-radius: var(--button-border-radius, #{control-size.value($size, radius)});
+  @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography"));
+}
+
+.button[data-kind="list"] {
+  @include size-context.branches($default: "16", $explicit: $button-explicit, $omitted: $button-omitted) using ($size) {
+    @include button-list-size($size);
+  }
+}
+
+n-button:is(:not(:defined), [defer-hydration])[kind="list"] {
+  @include size-context.branches($default: "16", $explicit: '[size="{size}"]', $omitted: ":not([size])") using ($size) {
+    @include button-list-size($size);
+  }
+}
+
+$button-list-row: '.button[data-kind="list"].button--transparent[data-appearance], n-button:is(:not(:defined), [defer-hydration])[kind="list"]';
+// A row's inks read the Button's colour inputs, with the row surface's own as
+// their defaults. A destructive row sets them on its control, as
+// every destructive outlined or transparent Button does, and its resting ink
+// stands over a composition's --button-list-foreground.
+$button-list-ink: var(--button-list-foreground, var(--button-foreground, var(--foreground-default)));
+$button-list-hover-ink: var(--button-hover-foreground, var(--button-foreground, var(--state-hover-foreground)));
+$button-list-pressing-ink: var(--button-active-foreground, var(--button-foreground, var(--state-hover-foreground)));
+$button-list-brand-hover-ink: var(--button-hover-foreground, var(--button-foreground, var(--brand-color-ink)));
+$button-list-brand-pressing-ink: var(--button-active-foreground, var(--button-foreground, var(--brand-color-ink)));
+
+.button[data-kind="list"].button--transparent.button--destructive,
+n-button:is(:not(:defined), [defer-hydration])[destructive][kind="list"] {
+  --button-list-foreground: var(--status-error);
+}
+
+@include row-surface.foreground($button-list-row, $button-list-ink, ".button__label, .button__icon", ".button__icon");
+@include row-surface.choice-interaction-ink(
+  '.button[data-kind="list"].button--transparent',
+  ':not(:disabled, [aria-disabled="true"])',
+  ':is(:disabled, [data-disabled], [aria-disabled="true"]:not([data-loading], [data-success]))',
+  '.button__label, .button__icon',
+  '.button__icon',
+  $button-list-hover-ink,
+  $button-list-pressing-ink,
+  $button-list-brand-hover-ink,
+  $button-list-brand-pressing-ink
+);
+@include row-surface.choice-interaction-ink(
+  'n-button:is(:not(:defined), [defer-hydration])[kind="list"]',
+  ':not([disabled], [aria-disabled="true"])',
+  ':is([disabled], [aria-disabled="true"])',
+  '.button__label, .button__icon',
+  '.button__icon',
+  $button-list-hover-ink,
+  $button-list-pressing-ink,
+  $button-list-brand-hover-ink,
+  $button-list-brand-pressing-ink
+);
+
+// A row that is done takes the success fill's inverse ink, as every Button
+// does: the row's resting ink stood on that fill at 4.1:1 in Light and 1.7:1
+// in Dark (nana, 2026-11-25, the row surface review). A disabled row
+// keeps the disabled ink.
+@include row-surface.foreground(
+  '.button[data-kind="list"].button--transparent[data-appearance][data-success]:not(:disabled, [data-disabled])',
+  var(--foreground-inverse),
+  ".button__label, .button__icon",
+  ".button__icon"
+);
+
+@media (forced-colors: none) {
+  .button[data-global-focus-ring-target]:focus-visible {
+    // a11y-focus: the shared capability marks a target only after its painted
+    // ring arrives. Without the runtime or in forced colors the local ring stays.
+    --button-visual-outline: none;
+  }
+}
+
+[data-focus="pulse"] .button {
+  position: relative;
+}
+
+// The halo stands --focus-ring-pulse-offset outside the Button, one ring that
+// spreads. The offset is negated rather than taken from --spacing-0, whose zero
+// has no unit: a calc() that takes a length from it is invalid, and the halo
+// would collapse to a dot in the Button's middle.
+[data-focus="pulse"] .button:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(-1 * var(--focus-ring-pulse-offset));
+  inset-inline-end: calc(-1 * var(--focus-ring-pulse-offset));
+  inset-block-start: calc(-1 * var(--focus-ring-pulse-offset));
+  inset-block-end: calc(-1 * var(--focus-ring-pulse-offset));
+  border: var(--focus-ring-pulse-width) solid var(--focus-ring-pulse-color);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  animation: button-focus-pulse var(--focus-ring-pulse-650);
+}
+
+[data-focus="motion-reduce"] .button {
+  transition: none;
+}
+
+@keyframes button-focus-pulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+// Completion is fixed System feedback across neutral and Brand actions. It is
+// not another activatable action surface; explicit disabled still owns paint.
+.button[data-success]:not(:disabled, [data-disabled]) {
+  --button-background: var(--status-success);
+  --button-border-color: var(--status-success);
+
+  background: var(--status-success);
+  color: var(--foreground-inverse);
+  cursor: default;
+
+  .button__label,
+  .button__icon {
+    color: var(--foreground-inverse);
+  }
+}

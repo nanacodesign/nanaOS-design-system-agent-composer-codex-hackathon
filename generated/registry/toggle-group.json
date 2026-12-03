@@ -1,0 +1,609 @@
+{
+  "_generated": "Generated from src/components/toggle-group/toggle-group.recipe.ts. Do not edit by hand.",
+  "name": "Toggle Group",
+  "slug": "toggle-group",
+  "reconciliation": {
+    "signals": [
+      "toggle-group",
+      "segmented-control",
+      "segmented",
+      "button-toggle-group"
+    ]
+  },
+  "tag": "n-toggle-group",
+  "description": "Grouped toggle buttons for single or multiple pressed values.",
+  "version": "2.0.0",
+  "source": "src/components/toggle-group/toggle-group.recipe.ts",
+  "summary": "Coordinates single or multiple pressed states across Toggle items.",
+  "catalog": {
+    "page": "companion",
+    "targetSlug": "toggle",
+    "mode": "group",
+    "anchor": "toggle-group"
+  },
+  "props": [
+    {
+      "name": "slots",
+      "type": "string",
+      "default": "",
+      "description": "Space-separated visible content for every Toggle item. Uses Toggle's label, start-icon, end-icon, start-number, end-number, start-tag, and end-tag vocabulary. Omitted or blank shows labels only. The group label remains its accessible name."
+    },
+    {
+      "name": "selectionMode",
+      "type": [
+        "single",
+        "multiple"
+      ],
+      "default": "single",
+      "description": "Selection mode."
+    },
+    {
+      "name": "selectionIndicator",
+      "type": [
+        "block",
+        "line"
+      ],
+      "default": "block",
+      "description": "Persistent selection indicator. block paints the selected surface; line paints a text-width keyline. A single marker moves only when selection changes; hover and focus never move it off the selected item."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "bold",
+      "description": "Current value or comma-separated values."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "",
+      "description": "Canonical value or label, or comma-separated values. Matching items carry data-default; a blank value starts here."
+    },
+    {
+      "name": "items",
+      "type": "string",
+      "default": "Bold:bold|Italic:italic|Underline:underline",
+      "description": "Pipe-separated label:value, label:value:icon, or label:value:icon:fill items. An item icon shows when slots includes start-icon. Simple HTML fallback; breaks on labels/values containing ':' or '|' — use options for those."
+    },
+    {
+      "name": "options",
+      "type": "Array<{ label: string; value?: string; icon?: string; iconFill?: boolean; tooltip?: string; disabled?: boolean }>",
+      "default": [],
+      "description": "Structured items for framework consumers — React passes an array, HTML can pass a JSON string. When non-empty it takes precedence over items. value defaults to label; icon/iconFill set the per-item leading icon, shown when slots includes start-icon; disabled disables that single button."
+    },
+    {
+      "name": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Item size. Mirrors the Toggle size axis: an explicit size is copied onto each item, an omitted one leaves the items to read the nearest size context, else 16."
+    },
+    {
+      "name": "shape",
+      "type": [
+        "rectangle",
+        "round"
+      ],
+      "default": "rectangle",
+      "description": "Shape of each grouped Toggle item."
+    },
+    {
+      "name": "layout",
+      "type": [
+        "standalone",
+        "grouped"
+      ],
+      "default": "standalone",
+      "description": "Peer layout. standalone keeps items visually separated; grouped joins them inside one shared rail."
+    },
+    {
+      "name": "orientation",
+      "type": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal",
+      "description": "Group orientation."
+    },
+    {
+      "name": "overflow",
+      "type": [
+        "separate",
+        "joined",
+        "scroll"
+      ],
+      "default": "separate",
+      "description": "What a horizontal group does while its one line is wider than the line it stands on. separate wraps it onto equal columns with the standalone gap across and down: a grouped rail's cells each take their own outline and corners. joined wraps it onto equal columns whose rows touch: a grouped rail draws every line once and rounds only the outer corners. scroll keeps the one line and scrolls it sideways, with a fade at the edge that has more. A group that fits keeps its one line in every mode, and a vertical group never overflows. The group never becomes a Select: a Pattern or product that wants one on a narrow line keeps the rail on one line (scroll) and swaps it there, as Filter does."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disables all items."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Toggle group",
+      "description": "Accessible label, rendered as aria-label. Leave it blank inside a Field: the Field label then names the group through aria-labelledby."
+    },
+    {
+      "name": "surface",
+      "type": [
+        "outlined",
+        "filled"
+      ],
+      "default": "outlined",
+      "description": "Surface treatment for all items."
+    },
+    {
+      "name": "startIcon",
+      "type": "string",
+      "default": "",
+      "description": "Leading Material Symbols ligature for items without their own icon, shown when slots includes start-icon."
+    },
+    {
+      "name": "startNumber",
+      "type": "string",
+      "default": "",
+      "description": "Leading compact count for all items, shown when slots includes start-number."
+    },
+    {
+      "name": "startTag",
+      "type": "string",
+      "default": "",
+      "description": "Leading passive tag text for all items, shown when slots includes start-tag."
+    },
+    {
+      "name": "endIcon",
+      "type": "string",
+      "default": "",
+      "description": "Trailing Material Symbols ligature for all items, shown when slots includes end-icon."
+    },
+    {
+      "name": "endNumber",
+      "type": "string",
+      "default": "",
+      "description": "Trailing compact count for all items, shown when slots includes end-number."
+    },
+    {
+      "name": "endTag",
+      "type": "string",
+      "default": "",
+      "description": "Trailing passive tag text for all items, shown when slots includes end-tag."
+    }
+  ],
+  "contentSlots": {
+    "values": [
+      "label",
+      "start-icon",
+      "end-icon",
+      "start-number",
+      "end-number",
+      "start-tag",
+      "end-tag"
+    ],
+    "defaults": [
+      "label"
+    ],
+    "exclusive": [
+      [
+        "start-icon",
+        "start-number",
+        "start-tag"
+      ],
+      [
+        "end-icon",
+        "end-number",
+        "end-tag"
+      ]
+    ],
+    "singleWhenLabelHidden": true
+  },
+  "variants": {
+    "selectionMode": [
+      "single",
+      "multiple"
+    ],
+    "selectionIndicator": [
+      "block",
+      "line"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "shape": [
+      "rectangle",
+      "round"
+    ],
+    "layout": [
+      "standalone",
+      "grouped"
+    ],
+    "orientation": [
+      "horizontal",
+      "vertical"
+    ],
+    "overflow": [
+      "separate",
+      "joined",
+      "scroll"
+    ],
+    "surface": [
+      "outlined",
+      "filled"
+    ]
+  },
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "toggleForward",
+    "relations": {
+      "rectangleRadius": {
+        "kind": "semantic-token",
+        "family": "border-radius",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--border-radius-6",
+          "16": "--border-radius-8",
+          "18": "--border-radius-8"
+        },
+        "note": "Default rectangular corners follow size; explicit radius, round shapes, and joined interior corners retain their own geometry."
+      },
+      "toggleForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "toggle.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        },
+        "note": "The items are the group's own .toggle buttons: an explicit group size is copied onto each item, an omitted one writes none and each item reads the group's context."
+      }
+    },
+    "invariants": {
+      "standaloneGap": "--spacing-4",
+      "groupedGap": "--spacing-0",
+      "childOwnership": "Toggle owns item typography, frame, padding, border, and focus geometry."
+    },
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the toggle group: rail and marker radius and every item's Toggle size",
+      "markers": [
+        ".toggle-group[data-size=\"{size}\"]"
+      ]
+    }
+  },
+  "defaults": {
+    "slots": "",
+    "selectionMode": "single",
+    "selectionIndicator": "block",
+    "value": "bold",
+    "defaultValue": "",
+    "items": "Bold:bold|Italic:italic|Underline:underline",
+    "size": "16",
+    "shape": "rectangle",
+    "layout": "standalone",
+    "orientation": "horizontal",
+    "overflow": "separate",
+    "disabled": "false",
+    "label": "Toggle group",
+    "surface": "outlined",
+    "startIcon": "",
+    "startNumber": "",
+    "startTag": "",
+    "endIcon": "",
+    "endNumber": "",
+    "endTag": ""
+  },
+  "slots": [],
+  "tokens": {},
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "pressed",
+    "disabled"
+  ],
+  "capabilities": {
+    "surface": {
+      "surfaceState": {
+        "source": "src/capabilities/surface/state/_index.scss",
+        "states": [
+          "pressed",
+          "hover",
+          "active",
+          "disabled"
+        ],
+        "selection": "aria-pressed=true or data-pressed owns a persistent block or line marker; hover and focus do not move the selection marker."
+      }
+    },
+    "interaction": {
+      "nativeControl": "button",
+      "roles": [
+        "group"
+      ],
+      "keyboard": [
+        "Enter",
+        "Space",
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown"
+      ],
+      "event": "toggle-group-change",
+      "scrollEdge": {
+        "runtime": "interaction/scroll-edge",
+        "enabledBy": "overflow=scroll while the one line is wider than its line: the rail scrolls and fades the edge that has more"
+      },
+      "stateSync": [
+        "aria-pressed",
+        "data-pressed",
+        "data-size",
+        "data-shape",
+        "data-layout",
+        "data-selection-mode",
+        "data-selection-indicator",
+        "data-orientation",
+        "data-overflow",
+        "data-overflowing",
+        "data-scroll-edge-left",
+        "data-scroll-edge-right",
+        "data-row-start",
+        "data-row-end",
+        "data-first-row",
+        "data-last-row",
+        "data-notch"
+      ]
+    }
+  },
+  "packageTypes": [
+    "ToggleGroupOrientation",
+    "ToggleGroupShape",
+    "ToggleGroupLayout",
+    "ToggleGroupSelectionIndicator",
+    "ToggleGroupOverflow",
+    "ToggleGroupChangeDetail",
+    "ToggleGroupOption"
+  ],
+  "accessibility": {
+    "ariaRequirements": [
+      "Root uses role='group' with an accessible label: its own aria-label, or the Field label through aria-labelledby when label is blank.",
+      "Each item is a native button with aria-pressed.",
+      "Icon-only items keep their option label as aria-label.",
+      "Disabled groups disable every native button.",
+      "Arrow keys move focus between items without changing pressed state."
+    ],
+    "minTargetSize": "{target-size.semantic.32}",
+    "requiresFocusVisible": true,
+    "keyboard": {
+      "item.Enter": "Toggle pressed state.",
+      "item.Space": "Toggle pressed state.",
+      "item.ArrowRight": "Move focus to next item.",
+      "item.ArrowLeft": "Move focus to previous item."
+    }
+  },
+  "semantics": {
+    "root": {
+      "element": "div",
+      "class": "toggle-group",
+      "requiredAttributes": [
+        "role='group'",
+        "data-selection-mode",
+        "data-selection-indicator",
+        "data-size",
+        "data-shape",
+        "data-layout",
+        "data-orientation",
+        "data-overflow"
+      ]
+    },
+    "item": {
+      "element": "button",
+      "class": "toggle toggle--outlined toggle-group__item",
+      "requiredAttributes": [
+        "type='button'",
+        "aria-pressed",
+        "data-size"
+      ]
+    }
+  },
+  "constraints": [
+    "Options can provide tooltip text for a hint on hover or keyboard focus. Every icon-only Toggle still has an accessible name from its label.",
+    "slots selects each item's visible composition while preserving options, values, pressed state, and the group accessible label; blank or omitted slots shows labels only. Per-item icons supply start-icon before the shared startIcon payload. Each edge accepts one mark; hiding label permits one mark and retains the option label as the button's accessible name. A missing selected payload restores that item's visible label.",
+    "Use Toggle Group for compact formatting/tool mode choices. Use Checkbox Group when the choices are form data.",
+    "Pressed state uses aria-pressed plus data-pressed presence attributes.",
+    "Shape applies to every grouped Toggle item.",
+    "layout=standalone keeps the existing separated peer treatment; layout=grouped places the same Toggle items inside one shared semantic-token rail without changing their selection behavior. The grouped items draw the rail's outer edge and dividers once, so the rail keeps the standalone Toggle height and each block fill stops at its cell's lines; a disabled pressed block item adds an inner keyline.",
+    "Block selection uses Surface State selected fill: background-dim2 in both themes. Standalone single selection moves one borderless marker only when the value changes; grouped and multiple selection retain per-item fills. Tabs shares this presentation while retaining its own navigation semantics.",
+    "selectionIndicator=line keeps a text-width keyline on each selected item. Single selection moves the marker only on value changes; browsers without CSS anchors retain a per-item line. Hover, active and keyboard focus stay independent of selection.",
+    "Disabled items preserve their pressed value. A block retains a selected keyline and a line retains its muted marker, while disabled Surface State paint suppresses interaction feedback.",
+    "overflow answers a horizontal line narrower than the group, and only the element can: it measures the group on its one line after every render and whenever the host, its parent or the rail resizes, then stamps data-overflowing on the rail while the line is too narrow. The host stops at 100% of its line and may be narrower than its choices in a grid track; in a flex row it keeps its width (flex-shrink 0) until the row itself is narrower, so a Pattern that answers its own line (Filter's fold, Toolbar's More) still measures the whole group. separate (the default) and joined fill the line with equal columns as wide as the widest cell: separate puts the standalone gap across and down, joined meets the rows with no gap (a short last row leaves a notch, and the cell above it closes that corner). scroll keeps the one line, scrolls it with Scroll Edge fades, and draws a focused cell's ring inside its edge so the scrollport does not clip it. Class markup without n-toggle-group keeps one line.",
+    "A Toggle Group never turns into a Select itself, and Configuration keeps every choice of two to six values a Toggle Group at any width, wrapped onto joined rows (overflow=joined) where its Field is narrow. A Pattern or product that prefers a Select on a narrow line sets overflow=scroll, so the rail keeps one line, measures that line from the rail's scrollWidth and swaps the host there, as Filter does past its line. joined suits a single choice; in a multiple choice, selected cells in touching rows merge into one fill. scroll suits a strip a person browses.",
+    "Components reference semantic tokens only — never primitives."
+  ],
+  "events": [
+    {
+      "name": "toggle-group-change",
+      "detail": "{ value: string; values: string[] }",
+      "description": "Fires when the toggle-group selection changes."
+    }
+  ],
+  "examples": [
+    {
+      "id": "single",
+      "title": "Single",
+      "group": "Toggle Group",
+      "props": {
+        "selectionMode": "single",
+        "value": "bold"
+      },
+      "html": "<div class=\"toggle-group\" role=\"group\" aria-label=\"Toggle group\" data-selection-mode=\"single\" data-selection-indicator=\"block\" data-size=\"16\" data-layout=\"standalone\" data-orientation=\"horizontal\"><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"true\" data-pressed data-size=\"16\"><span class=\"toggle__label toggle-group__item-label\">Bold</span></button><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"false\" data-size=\"16\"><span class=\"toggle__label toggle-group__item-label\">Italic</span></button><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"false\" data-size=\"16\"><span class=\"toggle__label toggle-group__item-label\">Underline</span></button></div>",
+      "webComponentHtml": "<n-toggle-group selection-mode=\"single\" value=\"bold\"></n-toggle-group>"
+    },
+    {
+      "id": "grouped-layout",
+      "title": "Grouped rail",
+      "previewLabel": "layout=grouped",
+      "group": "Layout",
+      "props": {
+        "layout": "grouped",
+        "surface": "filled",
+        "size": "14",
+        "value": "16",
+        "items": "14:14|16:16|18:18",
+        "label": "Size"
+      },
+      "html": "<div class=\"toggle-group\" role=\"group\" aria-label=\"Size\" data-selection-mode=\"single\" data-selection-indicator=\"block\" data-size=\"14\" data-layout=\"grouped\" data-orientation=\"horizontal\"><button class=\"toggle toggle--filled toggle-group__item\" type=\"button\" aria-pressed=\"false\" data-size=\"14\"><span class=\"toggle__label toggle-group__item-label\">14</span></button><button class=\"toggle toggle--filled toggle-group__item\" type=\"button\" aria-pressed=\"true\" data-pressed data-size=\"14\"><span class=\"toggle__label toggle-group__item-label\">16</span></button><button class=\"toggle toggle--filled toggle-group__item\" type=\"button\" aria-pressed=\"false\" data-size=\"14\"><span class=\"toggle__label toggle-group__item-label\">18</span></button></div>",
+      "webComponentHtml": "<n-toggle-group layout=\"grouped\" surface=\"filled\" size=\"14\" value=\"16\" items=\"14:14|16:16|18:18\" label=\"Size\"></n-toggle-group>"
+    },
+    {
+      "id": "indicator-line",
+      "title": "Line",
+      "previewLabel": "selectionIndicator=line",
+      "group": "Indicator",
+      "props": {
+        "selectionMode": "single",
+        "selectionIndicator": "line",
+        "value": "bold"
+      },
+      "html": "<div class=\"toggle-group\" role=\"group\" aria-label=\"Toggle group\" data-selection-mode=\"single\" data-selection-indicator=\"line\" data-size=\"16\" data-layout=\"standalone\" data-orientation=\"horizontal\"><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"true\" data-pressed data-size=\"16\"><span class=\"toggle__label toggle-group__item-label\">Bold</span></button><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"false\" data-size=\"16\"><span class=\"toggle__label toggle-group__item-label\">Italic</span></button><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"false\" data-size=\"16\"><span class=\"toggle__label toggle-group__item-label\">Underline</span></button></div>",
+      "webComponentHtml": "<n-toggle-group selection-indicator=\"line\" value=\"bold\"></n-toggle-group>"
+    },
+    {
+      "id": "multiple",
+      "title": "Multiple",
+      "previewLabel": "selectionMode=multiple",
+      "group": "Toggle Group",
+      "props": {
+        "selectionMode": "multiple",
+        "value": "bold,underline"
+      },
+      "html": "<div class=\"toggle-group\" role=\"group\" aria-label=\"Toggle group\" data-selection-mode=\"multiple\" data-selection-indicator=\"block\" data-size=\"16\" data-layout=\"standalone\" data-orientation=\"horizontal\"><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"true\" data-pressed data-size=\"16\"><span class=\"toggle__label toggle-group__item-label\">Bold</span></button><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"false\" data-size=\"16\"><span class=\"toggle__label toggle-group__item-label\">Italic</span></button><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"true\" data-pressed data-size=\"16\"><span class=\"toggle__label toggle-group__item-label\">Underline</span></button></div>",
+      "webComponentHtml": "<n-toggle-group selection-mode=\"multiple\" value=\"bold,underline\"></n-toggle-group>"
+    },
+    {
+      "id": "size-14",
+      "title": "Size 14",
+      "previewLabel": "size=14",
+      "group": "Size",
+      "props": {
+        "size": "14",
+        "value": "center",
+        "items": "Left:left|Center:center|Right:right"
+      },
+      "html": "<div class=\"toggle-group\" role=\"group\" aria-label=\"Text alignment\" data-selection-mode=\"single\" data-selection-indicator=\"block\" data-size=\"14\" data-layout=\"standalone\" data-orientation=\"horizontal\"><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"false\" data-size=\"14\"><span class=\"toggle__label toggle-group__item-label\">Left</span></button><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"true\" data-pressed data-size=\"14\"><span class=\"toggle__label toggle-group__item-label\">Center</span></button><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"false\" data-size=\"14\"><span class=\"toggle__label toggle-group__item-label\">Right</span></button></div>",
+      "webComponentHtml": "<n-toggle-group size=\"14\" value=\"center\" items=\"Left:left|Center:center|Right:right\" label=\"Text alignment\"></n-toggle-group>"
+    },
+    {
+      "id": "horizontal",
+      "title": "Horizontal",
+      "previewLabel": "*orientation=horizontal",
+      "group": "Orientation",
+      "props": {
+        "orientation": "horizontal",
+        "value": "preview",
+        "items": "Preview:preview|Code:code|Docs:docs"
+      },
+      "html": "<div class=\"toggle-group\" role=\"group\" aria-label=\"View mode\" data-selection-mode=\"single\" data-selection-indicator=\"block\" data-size=\"16\" data-layout=\"standalone\" data-orientation=\"horizontal\"><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"true\" data-pressed data-size=\"16\"><span class=\"toggle__label toggle-group__item-label\">Preview</span></button><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"false\" data-size=\"16\"><span class=\"toggle__label toggle-group__item-label\">Code</span></button><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"false\" data-size=\"16\"><span class=\"toggle__label toggle-group__item-label\">Docs</span></button></div>",
+      "webComponentHtml": "<n-toggle-group orientation=\"horizontal\" value=\"preview\" items=\"Preview:preview|Code:code|Docs:docs\" label=\"View mode\"></n-toggle-group>"
+    },
+    {
+      "id": "vertical",
+      "title": "Vertical",
+      "previewLabel": "orientation=vertical",
+      "group": "Orientation",
+      "props": {
+        "orientation": "vertical",
+        "value": "preview",
+        "items": "Preview:preview|Code:code|Docs:docs"
+      },
+      "html": "<div class=\"toggle-group\" role=\"group\" aria-label=\"View mode\" data-selection-mode=\"single\" data-selection-indicator=\"block\" data-size=\"16\" data-layout=\"standalone\" data-orientation=\"vertical\"><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"true\" data-pressed data-size=\"16\"><span class=\"toggle__label toggle-group__item-label\">Preview</span></button><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"false\" data-size=\"16\"><span class=\"toggle__label toggle-group__item-label\">Code</span></button><button class=\"toggle toggle--outlined toggle-group__item\" type=\"button\" aria-pressed=\"false\" data-size=\"16\"><span class=\"toggle__label toggle-group__item-label\">Docs</span></button></div>",
+      "webComponentHtml": "<n-toggle-group orientation=\"vertical\" value=\"preview\" items=\"Preview:preview|Code:code|Docs:docs\" label=\"View mode\"></n-toggle-group>"
+    },
+    {
+      "id": "round-icon-only",
+      "title": "Round / Icon only",
+      "previewLabel": "shape=round slots=start-icon",
+      "group": "Composition",
+      "props": {
+        "shape": "round",
+        "slots": "start-icon",
+        "value": "dark",
+        "items": "Dark:dark:dark_mode|Light:light:light_mode",
+        "label": "Theme"
+      },
+      "html": "<div class=\"toggle-group\" role=\"group\" aria-label=\"Theme\" data-selection-mode=\"single\" data-selection-indicator=\"block\" data-size=\"16\" data-shape=\"round\" data-layout=\"standalone\" data-orientation=\"horizontal\" data-slots=\"start-icon\"><button class=\"toggle toggle--outlined toggle--round toggle--icon-only toggle-group__item\" type=\"button\" aria-pressed=\"true\" aria-label=\"Dark\" data-pressed data-size=\"16\" data-start-mark=\"icon\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon icon--symbol\" aria-hidden=\"true\">dark_mode</span></button><button class=\"toggle toggle--outlined toggle--round toggle--icon-only toggle-group__item\" type=\"button\" aria-pressed=\"false\" aria-label=\"Light\" data-size=\"16\" data-start-mark=\"icon\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon icon--symbol\" aria-hidden=\"true\">light_mode</span></button></div>",
+      "webComponentHtml": "<n-toggle-group shape=\"round\" slots=\"start-icon\" value=\"dark\" items=\"Dark:dark:dark_mode|Light:light:light_mode\" label=\"Theme\"></n-toggle-group>"
+    },
+    {
+      "id": "slots-icon-number",
+      "title": "Item icons and counts",
+      "previewLabel": "label start-icon end-number",
+      "previewCustomElement": true,
+      "group": "Slots",
+      "props": {
+        "slots": "label start-icon end-number"
+      },
+      "html": "<n-toggle-group slots=\"label start-icon end-number\" label=\"View\" value=\"grid\" items=\"Grid:grid:grid_view|List:list:view_list\" end-number=\"3\"></n-toggle-group>",
+      "webComponentHtml": "<n-toggle-group slots=\"label start-icon end-number\" label=\"View\" value=\"grid\" items=\"Grid:grid:grid_view|List:list:view_list\" end-number=\"3\"></n-toggle-group>"
+    },
+    {
+      "id": "overflow-separate",
+      "title": "Separate",
+      "previewLabel": "*overflow=separate",
+      "previewCustomElement": true,
+      "group": "Overflow",
+      "props": {
+        "layout": "grouped",
+        "selectionMode": "multiple",
+        "value": "mon,wed,fri",
+        "items": "Mon:mon|Tue:tue|Wed:wed|Thu:thu|Fri:fri|Sat:sat|Sun:sun",
+        "label": "Repeat on"
+      },
+      "html": "<n-resize-frame width=\"280\" min-width=\"120\" padding=\"8\"><n-toggle-group layout=\"grouped\" selection-mode=\"multiple\" value=\"mon,wed,fri\" items=\"Mon:mon|Tue:tue|Wed:wed|Thu:thu|Fri:fri|Sat:sat|Sun:sun\" label=\"Repeat on\"></n-toggle-group></n-resize-frame>",
+      "webComponentHtml": "<n-resize-frame width=\"280\" min-width=\"120\" padding=\"8\"><n-toggle-group layout=\"grouped\" selection-mode=\"multiple\" value=\"mon,wed,fri\" items=\"Mon:mon|Tue:tue|Wed:wed|Thu:thu|Fri:fri|Sat:sat|Sun:sun\" label=\"Repeat on\"></n-toggle-group></n-resize-frame>"
+    },
+    {
+      "id": "overflow-joined",
+      "title": "Joined",
+      "previewLabel": "overflow=joined",
+      "previewCustomElement": true,
+      "group": "Overflow",
+      "props": {
+        "layout": "grouped",
+        "selectionMode": "multiple",
+        "overflow": "joined",
+        "value": "mon,wed,fri",
+        "items": "Mon:mon|Tue:tue|Wed:wed|Thu:thu|Fri:fri|Sat:sat|Sun:sun",
+        "label": "Repeat on"
+      },
+      "html": "<n-resize-frame width=\"280\" min-width=\"120\" padding=\"8\"><n-toggle-group layout=\"grouped\" selection-mode=\"multiple\" overflow=\"joined\" value=\"mon,wed,fri\" items=\"Mon:mon|Tue:tue|Wed:wed|Thu:thu|Fri:fri|Sat:sat|Sun:sun\" label=\"Repeat on\"></n-toggle-group></n-resize-frame>",
+      "webComponentHtml": "<n-resize-frame width=\"280\" min-width=\"120\" padding=\"8\"><n-toggle-group layout=\"grouped\" selection-mode=\"multiple\" overflow=\"joined\" value=\"mon,wed,fri\" items=\"Mon:mon|Tue:tue|Wed:wed|Thu:thu|Fri:fri|Sat:sat|Sun:sun\" label=\"Repeat on\"></n-toggle-group></n-resize-frame>"
+    },
+    {
+      "id": "overflow-scroll",
+      "title": "Scroll",
+      "previewLabel": "overflow=scroll",
+      "previewCustomElement": true,
+      "group": "Overflow",
+      "props": {
+        "layout": "grouped",
+        "selectionMode": "multiple",
+        "overflow": "scroll",
+        "value": "mon,wed,fri",
+        "items": "Mon:mon|Tue:tue|Wed:wed|Thu:thu|Fri:fri|Sat:sat|Sun:sun",
+        "label": "Repeat on"
+      },
+      "html": "<n-resize-frame width=\"280\" min-width=\"120\" padding=\"8\"><n-toggle-group layout=\"grouped\" selection-mode=\"multiple\" overflow=\"scroll\" value=\"mon,wed,fri\" items=\"Mon:mon|Tue:tue|Wed:wed|Thu:thu|Fri:fri|Sat:sat|Sun:sun\" label=\"Repeat on\"></n-toggle-group></n-resize-frame>",
+      "webComponentHtml": "<n-resize-frame width=\"280\" min-width=\"120\" padding=\"8\"><n-toggle-group layout=\"grouped\" selection-mode=\"multiple\" overflow=\"scroll\" value=\"mon,wed,fri\" items=\"Mon:mon|Tue:tue|Wed:wed|Thu:thu|Fri:fri|Sat:sat|Sun:sun\" label=\"Repeat on\"></n-toggle-group></n-resize-frame>"
+    }
+  ]
+}

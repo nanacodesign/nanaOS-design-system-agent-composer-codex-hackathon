@@ -1,0 +1,25 @@
+<section class="content-layout__section" id="composition">
+  <h2>Composition</h2>
+  <p>Image and video slides reuse the Media component for frame sizing and captions. Carousel also accepts Cards or other consumer content. Use Gallery to show a collection without slide navigation.</p>
+  <p>The pattern owns slide movement and synchronizes the selected slide with public Pagination or Tabs. Consumers own slide content and order. Content Layout can place the Carousel as an opaque content block.</p>
+  <p>Set <code>data-navigation="pagination"</code> to choose numbered or counter <code>n-pagination</code>, or set <code>data-navigation="tabs"</code> to select slides by label. Omit the attribute to use Pagination.</p>
+  <p>Set <code>data-slide-view="single"</code> to show only the active slide. Set <code>data-slide-view="peek"</code> to show part of the previous and next slides beside it. This setting works with both Pagination and Tabs; the default is <code>peek</code>.</p>
+  <p>In Pagination mode, place one <code>n-pagination</code> inside <code>[data-carousel-pagination]</code>. The runtime derives <code>page-count</code> from the direct slide children, keeps <code>page</code> in sync with viewport scrolling, and supplies matching slide-anchor links while mounted. In peek view, the selected slide is centered in the scroll track.</p>
+  <p>In Tabs mode, place one <code>n-tabs</code> inside <code>[data-carousel-navigation]</code> and put the slide viewport in its active panel slot. Set one tab item and a unique stable <code>value</code> per slide in the same order; the runtime synchronizes the selected tab, panel, and slide positions. Use <code>layout="standalone"</code> for independent tabs or <code>layout="grouped" shape="round"</code> for one connected rounded rail. The Carousel Playground exposes both layouts. In peek view, the active slide stays centered and its previous and next previews use 20% opacity and brighten to 35% on hover. Movement uses the shared <code>--move-300</code> intent.</p>
+  <p>Trackpad horizontal scrolling and touch swipe keep native navigation in Pagination mode. Click a visible inactive slide to select and center that slide directly. Optional arrows move exactly one slide backward or forward. The active slide has no invisible previous or next click zones; links, buttons, and video controls inside slides keep their own interactions.</p>
+</section>
+<section class="content-layout__section" id="api">
+  <h2>Runtime API</h2>
+  <n-table><table class="data-table" aria-label="Carousel runtime API">
+    <thead><tr><th scope="col">API</th><th scope="col">Description</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>navigation</code></th><td><code>pagination</code> composes public Pagination with its <code>numbered</code> or <code>counter</code> kind; <code>tabs</code> uses labeled Tabs. The default is <code>pagination</code>.</td></tr>
+      <tr><th scope="row"><code>arrows</code></th><td>Pass <code>mountCarousel(root, { arrows: true })</code> to show previous and next buttons, or <code>arrows: false</code> to hide them. An explicit option overrides <code>data-arrows</code>; when omitted, its presence enables arrows and absence disables them (default). Public <code>n-button</code> components with <code>surface="outlined"</code>, <code>slots="icon-only"</code>, and <code>icon="chevron_left"</code> or <code>icon="chevron_right"</code> stay at the container's left and right edges, vertically centered in the slide viewport, independent of the active media's dimensions. The first slide hides the previous button; the last slide hides the next button. The remaining button stays at its fixed edge, and a single slide hides both buttons. Each button moves exactly one slide and provides a 44 by 44 pixel target with <code>aria-label="Previous slide"</code> or <code>aria-label="Next slide"</code>. Remount to change this option.</td></tr>
+      <tr><th scope="row"><code>slideView</code></th><td><code>data-slide-view="single"</code> shows the active slide alone. <code>data-slide-view="peek"</code> shows partial previews of the previous and next slides. The default is <code>peek</code>.</td></tr>
+      <tr><th scope="row"><code>mountCarousel(root, options?)</code></th><td>Connect a carousel root to its slides and the public navigation component selected by <code>data-navigation</code>. The optional <code>CarouselOptions</code> object accepts <code>arrows?: boolean</code>.</td></tr>
+      <tr><th scope="row"><code>goTo(page)</code></th><td>Move to a one-based slide page.</td></tr>
+      <tr><th scope="row"><code>previous() / next()</code></th><td>Move one slide backward or forward.</td></tr>
+      <tr><th scope="row"><code>destroy()</code></th><td>Remove runtime listeners before removing or replacing the root.</td></tr>
+    </tbody>
+  </table></n-table>
+</section>

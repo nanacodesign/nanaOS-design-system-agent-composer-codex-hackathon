@@ -1,0 +1,668 @@
+// =============================================================================
+// Combobox Component
+// Anatomy mirrors shadcn/base: combobox -> label + control
+// (input + clear/trigger, or chips + chips-input) + positioner -> popup ->
+// empty/listbox -> option-group/option-group-body/option/option-indicator/separator.
+// Visual rhythm uses existing nanaOS tokens.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../capabilities/surface/container-style" as container-style;
+@use "../../capabilities/surface/state" as surface-state;
+@use "../../capabilities/control-size" as control-size;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../foundations/base/mixins" as mixins;
+@use "../../rules/focus-visible.rules" as *;
+@use "../../rules/text-entry-size.rules" as text-entry;
+@use "../../capabilities/interaction/scroll-axis" as scroll-axis;
+@use "../../capabilities/interaction/scroll-edge" as scroll-edge;
+@use "../../capabilities/size-context" as size-context;
+
+.combobox-label--visually-hidden {
+  @include mixins.visually-hidden;
+}
+
+n-combobox {
+  display: block;
+  inline-size: var(--container-320);
+  max-inline-size: var(--container-full);
+}
+
+.combobox {
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  gap: var(--spacing-8);
+  inline-size: var(--container-320);
+  max-inline-size: var(--container-full);
+  color: var(--foreground-default);
+}
+
+n-combobox .combobox {
+  inline-size: var(--container-full);
+}
+
+.combobox[data-disabled] {
+  color: var(--state-disabled-foreground);
+}
+
+.combobox-label {
+  // Control labels share Input and Field's Body-S / weight-400 contract.
+  @include typography.body-16-style;
+  @include typography.text-box-trim;
+
+  // Control-owned labels stay --foreground-default; focus is shown on the
+  // control boundary and the keyboard ring.
+  color: var(--foreground-default);
+}
+
+// Add to the size-16 row gap so the visible label sits 14px above the control.
+.combobox-label:not(.combobox-label--visually-hidden, [hidden], :empty) + .combobox__control {
+  margin-block-start: var(--spacing-6);
+}
+
+// Unavailable comboboxes keep the shared unavailable ink and never take focus ink.
+// The Combobox says it once; its label reads it, so no rule on the label
+// carries a :has().
+.combobox:is([data-disabled], [aria-disabled="true"], :has(> .combobox__control > .combobox__input:is(:disabled, [data-disabled], [aria-disabled="true"]))) {
+  --_combobox-disabled: present;
+}
+
+@container style(--_combobox-disabled: present) {
+  .combobox > .combobox-label {
+    color: var(--state-disabled-foreground);
+  }
+}
+
+// Help shares the label's body size in dim3. The label-to-description
+// gap stays 10/12/14; the complete label block sits 14px above the control.
+.combobox-label:not(.combobox-label--visually-hidden, [hidden]) + .combobox__description {
+  margin-block-start: var(--spacing-4);
+}
+
+.combobox__description {
+  @include typography.body-16-style;
+  @include typography.text-box-trim;
+
+  margin-block-end: var(--spacing-6);
+  color: var(--foreground-dim3);
+}
+
+.combobox__status {
+  @include mixins.visually-hidden;
+}
+
+.combobox__control {
+  @include control-size.frame("16");
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  inline-size: var(--container-full);
+  padding-inline-start: var(--spacing-16);
+  padding-inline-end: var(--spacing-0);
+  border: 0 solid var(--border-a20);
+  border-radius: var(--border-radius-8);
+  outline: var(--border-width-1) solid transparent;
+  outline-offset: 0;
+  // Surface field candidate; the inner query input stays unfilled.
+  background: var(--nanaos-internal-field-background, transparent);
+  color: var(--foreground-default);
+  transition:
+    background-color var(--enter-150),
+    border-color var(--enter-150),
+    color var(--enter-150);
+}
+
+.combobox__control::before {
+  content: "";
+  position: absolute;
+  inset: var(--spacing-0);
+  z-index: 1;
+  border: var(--border-width-1) solid;
+  border-color: inherit;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.combobox__control:hover:not([data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"], :has(> .combobox__input:is(:disabled, [data-disabled], [aria-disabled="true"], [aria-invalid="true"]))) {
+  border-color: var(--border-a40);
+}
+
+// The composite owns a single 1px boundary throughout pointer focus while
+// keyboard focus and each action button keep their independent indicators.
+.combobox__control:focus-within:not([data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"], :has(> .combobox__input:is(:disabled, [data-disabled], [aria-disabled="true"], [aria-invalid="true"]))) {
+  border-color: var(--border-a60);
+}
+
+.combobox__control:has(:focus):where(:not([data-keyboard-focus], [data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"], :has(> .combobox__input:is(:disabled, [data-disabled], [aria-disabled="true"], [aria-invalid="true"])))) {
+  // a11y-focus: pointer ring stays distinct from the keyboard-only ring below.
+  // Zero-specificity exclusions let the no-runtime :focus-visible rule win.
+  @include surface-state.pointer-focus-border;
+}
+
+:where(html:not([data-focus-source="pointer"])) .combobox__control:has(:focus-visible):not([data-pointer-focus], [data-disabled]),
+:where(html:not([data-focus-source="pointer"])) .combobox__control[data-keyboard-focus]:not([data-disabled]) {
+  @include surface-state.focus-ring;
+}
+
+.combobox__control:is([data-invalid], [aria-invalid="true"], :has(> .combobox__input[aria-invalid="true"])):not([data-disabled], [aria-disabled="true"], :has(> .combobox__input:is(:disabled, [data-disabled], [aria-disabled="true"]))) {
+  // Validation owns the boundary; focus modality only changes the outer ring.
+  @include surface-state.invalid;
+}
+
+.combobox__control[data-disabled] {
+  background: var(--state-disabled-background);
+  color: var(--state-disabled-foreground);
+  cursor: not-allowed;
+}
+
+// Chips sit the same distance from every edge of the control: the size
+// branches below give the start inset only to a control without chips.
+.combobox__control[data-chips] {
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4);
+}
+
+.combobox__control-addon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: var(--spacing-8);
+  color: var(--foreground-dim1);
+}
+
+.combobox__control-addon .icon {
+  font-size: var(--dimension-20);
+}
+
+.combobox__input {
+  @include typography.label-14-style-400;
+  @include text-entry.enforce-text-entry-size;
+
+  flex: 1 1 auto;
+  min-width: 0;
+  min-block-size: var(--target-size-32);
+  padding-inline-start: var(--spacing-0);
+  padding-inline-end: var(--spacing-0);
+  padding-top: var(--spacing-10);
+  padding-bottom: var(--spacing-10);
+  border: 0;
+  appearance: none;
+  background: transparent;
+  caret-color: var(--foreground-default);
+  color: var(--foreground-default);
+  // a11y-focus: delegated to the visible combobox control wrapper.
+  outline: 0;
+}
+
+.combobox__input:focus-visible {
+  // a11y-focus: delegated to .combobox__control:has(:focus-visible) above.
+  outline: none;
+  outline-offset: 0;
+}
+
+.combobox__input:where(:hover, .is-hover, :active, .is-active):not(:disabled, [disabled], [aria-disabled="true"], [data-disabled]) {
+  background-color: transparent;
+}
+
+.combobox__chips-input {
+  flex: 1 1 var(--track-64);
+  min-inline-size: var(--container-64);
+  padding-inline-start: var(--spacing-4);
+  padding-inline-end: var(--spacing-4);
+}
+
+.combobox__input::placeholder {
+  // a11y-contrast: placeholder is APCA Spot text (Lc 30);
+  // The composing surface owns the backdrop; verify placeholder contrast there.
+  color: var(--foreground-dim3);
+}
+
+.combobox__input:disabled {
+  color: var(--state-disabled-foreground);
+  cursor: not-allowed;
+}
+
+.combobox__actions {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+.combobox__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--target-size-32);
+  block-size: var(--target-size-32);
+  border: 0;
+  border-radius: var(--border-radius-6);
+  appearance: none;
+  background: transparent;
+  color: var(--foreground-dim1);
+  cursor: pointer;
+
+  @include enforce-focus-visible;
+}
+
+.combobox__button:hover:not(:disabled) {
+  background: transparent;
+  color: var(--foreground-default);
+}
+
+.combobox__button:active:not(:disabled) {
+  background: transparent;
+}
+
+.combobox__button:disabled {
+  color: var(--state-disabled-foreground);
+  cursor: not-allowed;
+}
+
+.combobox__button .icon {
+  font-size: var(--dimension-16);
+}
+
+.combobox__trigger .icon {
+  transform: rotate(90deg);
+  transition: transform var(--enter-150);
+}
+
+.combobox__trigger[data-popup-open] .icon {
+  transform: rotate(270deg);
+}
+
+.combobox__positioner {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  z-index: var(--z-overlay);
+  min-inline-size: var(--container-full);
+  padding-top: var(--spacing-6);
+  display: none;
+}
+
+n-combobox .combobox__positioner {
+  position: fixed;
+  inset-block-start: auto;
+  inset-inline: auto;
+  min-inline-size: var(--spacing-0);
+}
+
+.combobox__positioner[data-open] {
+  display: block;
+}
+
+.combobox__popup {
+  box-sizing: border-box;
+  display: grid;
+  inline-size: var(--container-full);
+  max-block-size: var(--container-320);
+  border-radius: var(--border-radius-8);
+  // Resting surface background owned by the data-surface rule.
+  color: var(--foreground-default);
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity var(--enter-150);
+
+  @include container-style.container("transparent");
+}
+
+.combobox__listbox {
+  display: grid;
+  gap: var(--spacing-2);
+  max-block-size: var(--container-240);
+  padding: var(--spacing-6);
+  @include scroll-axis.block;
+}
+
+.combobox__listbox,
+.combobox__results,
+.combobox__option-group,
+.combobox__option-group-body {
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  grid-auto-rows: max-content;
+}
+
+.combobox__popup[data-empty] .combobox__listbox {
+  padding: 0;
+}
+
+// The results scroll above the final create option.
+.combobox__listbox[data-creatable] {
+  grid-template-rows: minmax(var(--dimension-0), auto) auto;
+  overflow: hidden;
+}
+
+.combobox__results {
+  display: grid;
+  gap: var(--spacing-2);
+  @include scroll-axis.block;
+}
+
+.combobox__listbox:not([data-creatable]),
+.combobox__results {
+  @include scroll-edge.mask;
+}
+
+// A grouped list says so once; its bodies and options read it, so no rule on
+// them carries a :has().
+.combobox__listbox:has(.combobox__option-group) {
+  --_combobox-listbox-groups: present;
+
+  gap: var(--spacing-0);
+  padding: var(--spacing-0);
+}
+
+.combobox__option-group,
+.combobox__option-group-body {
+  display: grid;
+  gap: var(--spacing-2);
+}
+
+// A group inside the list is itself the proof that the list is grouped.
+.combobox__listbox .combobox__option-group {
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
+}
+
+@container style(--_combobox-listbox-groups: present) {
+  .combobox__listbox .combobox__option-group-body {
+    gap: var(--spacing-4);
+  }
+}
+
+.combobox__option-group-label {
+  @include typography.body-12-style;
+
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-12);
+  padding-top: var(--spacing-8);
+  padding-bottom: var(--spacing-4);
+  color: var(--foreground-dim1);
+  font-weight: var(--font-weight-500);
+}
+
+.combobox__option {
+  @include typography.body-14-style;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-block-size: var(--target-size-32);
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-40);
+  padding-top: var(--spacing-8);
+  padding-bottom: var(--spacing-8);
+  border: 0;
+  border-radius: var(--border-radius-6);
+  background: transparent;
+  color: var(--foreground-default);
+  cursor: pointer;
+  text-align: start;
+  user-select: none;
+}
+
+.combobox__option[hidden],
+.combobox__option-group[hidden],
+.combobox__separator[hidden] {
+  display: none;
+}
+
+.combobox__option .icon {
+  font-size: var(--dimension-16);
+}
+
+@container style(--_combobox-listbox-groups: present) {
+  .combobox__listbox .combobox__option {
+    padding-inline-start: var(--spacing-24);
+  }
+}
+
+.combobox__option:where([data-selected]) {
+  @include surface-state.selected-fill;
+}
+
+@media (hover: hover) {
+  .combobox:where(:not([data-keyboard-highlight])) .combobox__option:where(:hover):not(:where([data-disabled], [aria-disabled="true"])) {
+    @include surface-state.hover;
+  }
+}
+
+.combobox:where(:not([data-keyboard-highlight])) .combobox__option:where([data-highlighted]):not(:where([data-disabled], [aria-disabled="true"])) {
+  @include surface-state.hover;
+}
+
+.combobox .combobox__option:where(:active):not(:where([data-disabled], [aria-disabled="true"])) {
+  @include surface-state.pressing;
+}
+
+.combobox__option[data-highlighted] {
+  box-shadow: none;
+}
+
+.combobox[data-keyboard-highlight] .combobox__option[data-highlighted]:not([data-disabled], [aria-disabled="true"]) {
+  // Navigation feedback layers over a persistent committed selection fill.
+  box-shadow: inset 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
+}
+
+.combobox__option[data-disabled],
+.combobox__option[aria-disabled="true"] {
+  @include surface-state.disabled-fill;
+  @include surface-state.disabled-foreground;
+
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.combobox__option-text {
+  position: relative;
+  flex: 1 1 auto;
+  min-inline-size: var(--dimension-0);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.combobox__option-full {
+  display: inline-block;
+  white-space: pre;
+}
+
+.combobox__option-short {
+  display: none;
+}
+
+.combobox__option-text[data-truncated] > .combobox__option-full {
+  position: absolute;
+  inline-size: max-content;
+  visibility: hidden;
+}
+
+.combobox__option-text[data-truncated] > .combobox__option-short {
+  display: inline-grid;
+  grid-template-columns: minmax(var(--dimension-0), max-content) max-content minmax(var(--dimension-0), max-content);
+  max-inline-size: var(--container-full);
+  white-space: pre;
+  vertical-align: top;
+}
+
+.combobox__option-start {
+  overflow: hidden;
+}
+
+.combobox__option-end {
+  display: grid;
+  justify-content: end;
+  overflow: hidden;
+}
+
+.combobox__option-indicator {
+  position: absolute;
+  inset-inline-end: var(--spacing-12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--dimension-16);
+}
+
+.combobox__empty {
+  @include typography.body-14-style;
+
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-12);
+  padding-top: var(--spacing-12);
+  padding-bottom: var(--spacing-12);
+  color: var(--foreground-dim1);
+  text-align: center;
+}
+
+// Loading row: one Spinner and the loading text, in the empty text's frame
+// and ink. The Spinner inherits the row's color.
+.combobox__loading {
+  @include typography.body-14-style;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-12);
+  padding-top: var(--spacing-12);
+  padding-bottom: var(--spacing-12);
+  color: var(--foreground-dim1);
+}
+
+// Under results that are still on screen, a hairline sets the row apart.
+.combobox__popup:not([data-empty]) > .combobox__loading {
+  border-block-start: var(--border-width-1) solid var(--border-a20);
+}
+
+.combobox__separator {
+  height: var(--border-width-1);
+  margin-inline: var(--spacing-0);
+  margin-top: var(--spacing-0);
+  margin-bottom: var(--spacing-0);
+  border: 0;
+  border-block-start: var(--border-width-1) solid var(--border-a20);
+}
+
+.combobox__value {
+  display: contents;
+}
+
+.combobox__chip {
+  @include typography.label-14-style;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding-inline-start: var(--spacing-8);
+  padding-inline-end: var(--spacing-8);
+  border-radius: var(--border-radius-6);
+  // One rung over the field it sits in: dim2 on the white Light field, field
+  // + 1 in Dark. A fixed dim2 equalled a lifted Dark field.
+  background: var(--nanaos-internal-field-chip-background, var(--background-dim2));
+  color: var(--foreground-default);
+  white-space: nowrap;
+}
+
+.combobox__chip-remove {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--dimension-20);
+  block-size: var(--dimension-20);
+  border: 0;
+  border-radius: var(--border-radius-4);
+  appearance: none;
+  background: transparent;
+  color: var(--foreground-dim1);
+  cursor: pointer;
+
+  @include enforce-focus-visible;
+}
+
+.combobox__chip-remove:hover:not(:disabled) {
+  background: var(--state-hover-background);
+  color: var(--foreground-default);
+}
+
+.combobox__chip-remove:disabled {
+  color: var(--state-disabled-foreground);
+  cursor: not-allowed;
+}
+
+.combobox__chip-remove .icon {
+  font-size: var(--dimension-16);
+}
+
+// ── Sizes ─────────────────────────────────────────────────────
+// One map, three branches on .combobox: the explicit `[data-size="N"]` copy,
+// the omitted default 16 (the base that also paints where style queries are
+// missing), and `@container style(--size-context: N)` for an omitted combobox
+// inside a context. Popup geometry follows the owning control's size. A
+// missing key leaves that size to the unsized base rule above.
+$combobox-sizes: (
+  "14": (body: "body-14", gap: var(--spacing-6), label-inset: var(--spacing-8), description-end: var(--spacing-8), input-padding-block: var(--spacing-4)),
+  "16": (body: "body-16", gap: var(--spacing-8), description-end: var(--spacing-6), input-padding-block: var(--spacing-6)),
+  "18": (body: "body-18", gap: var(--spacing-10), label-inset: var(--spacing-4), description-end: var(--spacing-4), input-padding-block: var(--spacing-8)),
+);
+
+.combobox {
+  @include size-context.branches($default: "16") using ($size) {
+    $values: map.get($combobox-sizes, $size);
+    $body: meta.get-mixin("#{map.get($values, body)}-style", "typography");
+
+    gap: map.get($values, gap);
+    .combobox-label { @include meta.apply($body); }
+    .combobox-label:not(.combobox-label--visually-hidden, [hidden], :empty) + .combobox__control { margin-block-start: map.get($values, label-inset); }
+
+    .combobox__description {
+      @include meta.apply($body);
+
+      margin-block-end: map.get($values, description-end);
+    }
+
+    .combobox__control {
+      @include control-size.frame($size);
+      @include control-size.rectangle-radius($size);
+    }
+
+    // The text inset belongs to typed text. A control holding chips keeps
+    // the even inset of [data-chips] on every side, so the first chip stands
+    // as far from the start edge as from the top and bottom.
+    .combobox__control:not(:has(.combobox__chip)) {
+      padding-inline-start: control-size.value($size, text-inset);
+    }
+
+    .combobox__input, .combobox__option { @include meta.apply($body); }
+
+    .combobox__input {
+      padding-block: map.get($values, input-padding-block);
+      @if $size == "14" { @include text-entry.enforce-text-entry-size; }
+    }
+
+    // A chip, and the place to type beside the chips, are as tall as the
+    // control's frame less the even inset of [data-chips] above and below, so
+    // a control holding chips is as tall as one holding text at every size.
+    // Chips that wrap add lines of the same height.
+    $chip-block-size: calc(#{control-size.value($size, frame)} - var(--spacing-4) - var(--spacing-4));
+
+    .combobox__chip { min-block-size: $chip-block-size; }
+
+    .combobox__chips-input {
+      min-block-size: $chip-block-size;
+      block-size: $chip-block-size;
+      padding-block: var(--spacing-0);
+    }
+
+    :is(.combobox__popup, .combobox__option) { @include control-size.rectangle-radius($size); }
+  }
+}

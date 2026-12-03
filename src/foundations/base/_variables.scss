@@ -1,0 +1,33 @@
+// =============================================================================
+// Variables — SCSS variables for build-time configuration
+// These are NOT design tokens. Design tokens live in primitives/ and semantics/.
+// These are internal build/config variables only.
+// =============================================================================
+
+// Font file paths
+// Resolved by the browser relative to the compiled CSS at generated/dist/nanaos.*.css
+// → go up 2 levels to repo root, then into assets/fonts/
+$font-path: "../../assets/fonts" !default;
+
+// Breakpoint values (used in mixins, emitted as CSS custom properties in semantics)
+$breakpoints: (
+  "600": 600px,
+  "1200": 1200px,
+  "1600": 1600px,
+) !default;
+
+// Z-index scale (used in layers primitive)
+$z-index-scale: (
+  "base": 0,
+  "dropdown": 100,
+  "sticky": 200,
+  "overlay": 300,
+  "modal": 400,
+  "popover": 500,
+  "toast": 600,
+  "tooltip": 700,
+) !default;
+
+// Target sizes (used in rules)
+$min-target-size: 32px;
+$min-target-size-enhanced: 44px;

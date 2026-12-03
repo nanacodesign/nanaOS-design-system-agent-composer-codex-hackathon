@@ -1,0 +1,591 @@
+// =============================================================================
+// Footer pattern
+//
+// The closing site landmark: brand block, one or more columns of secondary
+// destinations, and a baseline row carrying legal text and small print. Like
+// the Header, the pattern owns region placement only — every control inside it
+// stays a public component instance with its own API, so a link is a Button
+// `as="a"`, a list is a List, and a mark is whatever the product supplies.
+//
+// A footer is closure, not navigation of record. Its links are low-emphasis by
+// intent: a reader who reaches the footer has already declined the primary
+// paths above it.
+// =============================================================================
+
+@use "../../foundations/base/functions" as foundation;
+@use "../../foundations/semantics/typography/default" as typography;
+
+$footer-small-breakpoint: foundation.breakpoint("600");
+$footer-large-breakpoint: foundation.breakpoint("1200");
+
+.footer {
+  // The footer responds to the width it actually has, matching the Header. That
+  // keeps the composition correct as a page landmark and inside a narrower
+  // column such as the catalog playground stage.
+  container-type: inline-size;
+  container-name: footer;
+  display: grid;
+  gap: var(--spacing-40);
+  padding-block: var(--spacing-48);
+  padding-inline: var(--spacing-24);
+  border-block-start: var(--border-width-1) solid transparent;
+  background-color: transparent;
+  color: var(--foreground-dim1);
+}
+
+// The page owns the surface behind the footer. The presence attribute opts into
+// the default surface; its absence lets the page surface show through. Mirrors
+// `.header[data-background]` so a page can set both landmarks the same way.
+.footer[data-background] {
+  background-color: var(--background-default);
+}
+
+// Keep the footer's block size stable regardless of leading-divider visibility.
+.footer[data-leading-divider="true"] {
+  border-block-start-color: var(--border-a20);
+}
+
+// Regions are the public composition axis: a list of directory, wordmark and
+// baseline, authored in that order. The default directory baseline
+// composition uses the base rhythm above. Baseline alone is intentionally a
+// thinner closing strip;
+// directory keeps the full destination rhythm without adding an empty closing
+// row. The authored DOM should match the selected list, while these guards
+// keep a mismatched composition from exposing a region it leaves out.
+.footer[data-regions="baseline"] {
+  padding-block: var(--spacing-24);
+}
+
+.footer[data-regions]:not([data-regions~="directory"]) > .footer__body,
+.footer[data-regions]:not([data-regions~="baseline"]) > .footer__baseline,
+.footer[data-regions]:not([data-regions~="wordmark"]) > .footer__wordmark {
+  display: none;
+}
+
+.footer[data-regions]:not([data-regions~="directory"], [data-regions~="wordmark"]) .footer__baseline {
+  padding-block-start: var(--spacing-0);
+}
+
+// -----------------------------------------------------------------------------
+// Body — one content-sized directory run
+//
+// Every authored column is a peer. Columns size to their content by default and
+// may opt into one track token through `data-column-size`.
+// `space-between` preserves the reference composition's edge-to-edge rhythm
+// without inventing a special first column or equal-width phantom tracks.
+// -----------------------------------------------------------------------------
+
+.footer__body {
+  display: block;
+  min-inline-size: var(--dimension-0);
+  inline-size: min(var(--lane-1600), var(--lane-full));
+  max-inline-size: var(--container-full);
+  margin-inline: auto;
+}
+
+.footer__columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-48) var(--spacing-64);
+  min-inline-size: var(--dimension-0);
+  inline-size: var(--container-full);
+}
+
+.footer__column {
+  display: grid;
+  flex: 0 1 auto;
+  gap: var(--spacing-48);
+  align-content: start;
+  justify-items: start;
+  min-inline-size: var(--dimension-0);
+  inline-size: fit-content;
+  max-inline-size: min(var(--container-full), var(--container-320));
+}
+
+.footer__column[data-column-size="160"] {
+  inline-size: min(var(--track-full), var(--track-160));
+}
+
+.footer__column[data-column-size="200"] {
+  inline-size: min(var(--track-full), var(--track-200));
+}
+
+.footer__column[data-column-size="240"] {
+  inline-size: min(var(--track-full), var(--track-240));
+}
+
+.footer__column[data-column-size="320"] {
+  inline-size: min(var(--track-full), var(--track-320));
+}
+
+// A column containing multiple link groups stays one authored Directory item.
+// The list itself owns a fixed block size and CSS Multi-column Layout fills it
+// top-to-bottom before creating the next visual column. `content` gets a wider
+// reading surface so the automatic inner columns have room to form.
+.footer__column[data-directory-list-column][data-column-size="content"] {
+  inline-size: min(var(--track-full), var(--track-480));
+  max-inline-size: min(var(--track-full), var(--track-480));
+}
+
+.footer__directory-list {
+  display: block;
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-full);
+  block-size: var(--container-320);
+  column-width: var(--track-120);
+  column-count: auto;
+  column-fill: auto;
+  column-gap: var(--spacing-48);
+}
+
+.footer[data-directory-list-height="240"] .footer__directory-list {
+  block-size: var(--container-240);
+}
+
+.footer[data-directory-list-height="400"] .footer__directory-list {
+  block-size: var(--container-400);
+}
+
+.footer[data-directory-list-height="480"] .footer__directory-list {
+  block-size: var(--container-480);
+}
+
+.footer[data-directory-list-height="600"] .footer__directory-list {
+  block-size: var(--container-600);
+}
+
+.footer__directory-list > .footer__directory-slot--link-group {
+  break-inside: avoid;
+  margin-block-end: var(--spacing-48);
+}
+
+.footer__column .footer__directory-slot--link-group {
+  gap: var(--spacing-16);
+}
+
+.footer__directory-slot {
+  display: grid;
+  gap: var(--spacing-12);
+  align-content: start;
+  justify-items: start;
+  min-inline-size: var(--dimension-0);
+  max-inline-size: var(--container-full);
+}
+
+.footer__directory-slot.footer__brand {
+  gap: var(--spacing-24);
+}
+
+.footer__brand-slogan,
+.footer__brand-description {
+  max-inline-size: var(--container-360);
+  color: var(--foreground-dim1);
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+.footer__directory-brand,
+.footer__baseline-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-inline-size: var(--dimension-0);
+  padding-inline: var(--spacing-0);
+  background-color: transparent;
+  white-space: nowrap;
+}
+
+.footer__directory-brand {
+  color: var(--foreground-default);
+}
+
+.footer__baseline-brand-link {
+  color: var(--foreground-dim1);
+}
+
+.footer__directory-brand:is(:hover, .is-hover, :active),
+.footer__baseline-brand-link:is(:hover, .is-hover, :active) {
+  background-color: transparent;
+}
+
+.footer__directory-brand .catalog-brand__mark,
+.footer__baseline-brand-link .catalog-brand__mark {
+  flex: 0 0 auto;
+  display: block;
+  overflow: visible;
+  inline-size: var(--dimension-24);
+  block-size: var(--dimension-24);
+}
+
+.footer__directory-brand .catalog-brand__lockup,
+.footer__baseline-brand-link .catalog-brand__lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-inline-size: var(--dimension-0);
+}
+
+.footer__baseline-brand-link .catalog-brand__name {
+  @include typography.label-14-style;
+}
+
+.footer__baseline-brand-link .catalog-brand__mark {
+  inline-size: var(--dimension-18);
+  block-size: var(--dimension-18);
+  color: var(--foreground-dim1);
+}
+
+.footer__directory-brand .catalog-brand__ver,
+.footer__baseline-brand-link .catalog-brand__ver {
+  padding-block: var(--spacing-2);
+  padding-inline: var(--spacing-8);
+  border-radius: var(--border-radius-48);
+  color: var(--foreground-dim1);
+  background: var(--background-dim2);
+}
+
+.footer__baseline-brand-link .catalog-brand__ver {
+  color: var(--foreground-dim1);
+}
+
+.footer__directory-social {
+  gap: var(--spacing-8);
+}
+
+.footer__social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.footer__directory-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--target-size-32);
+  min-block-size: var(--target-size-32);
+  color: var(--foreground-dim1);
+  --button-foreground: var(--foreground-dim1);
+  --button-hover-foreground: var(--brand-color-ink);
+  --button-hover-background: transparent;
+  --button-active-foreground: var(--brand-color-ink);
+}
+
+.footer__directory-social-link svg {
+  inline-size: var(--dimension-20);
+  block-size: var(--dimension-20);
+}
+
+.footer__subscription {
+  inline-size: min(var(--container-full), var(--container-360));
+}
+
+.footer__subscription :is(n-input, n-button) {
+  max-inline-size: var(--container-full);
+}
+
+.footer__subscription n-button {
+  justify-self: start;
+}
+
+.footer__subscription .subscribe-pattern__consent .checkbox-label {
+  // a11y-contrast: explicit lower-rung consent copy requested for the Footer
+  // treatment (APCA Content tier); the shared Subscribe pattern keeps dim1.
+  color: var(--foreground-dim3);
+}
+
+// The destination run. A plain nav rather than a List: List equalises its rows
+// to the widest one, which reintroduces the same centring at the row level.
+.footer__column-links {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-4);
+}
+
+// Directory and baseline navigation links are user-initiated affordances, so
+// their text-only hover uses the action link semantic. Identity marks keep a
+// separate brand-led treatment in their own slot rule below. Keep this rule on
+// both the n-button host and the hydrated .button so the visual contract is
+// stable before and after hydration.
+:is(
+  .footer__column-links,
+  .footer__baseline-slot[data-slot-type="link"]
+) :is(n-button[surface="link"], .button--link) {
+  --button-hover-foreground: var(--action-primary-hover);
+  --button-hover-background: transparent;
+}
+
+:is(
+  .footer__column-links,
+  .footer__baseline-slot[data-slot-type="link"]
+) :is(n-button[surface="link"], .button--link):is(:hover, .is-hover):not(:disabled, [aria-disabled="true"]) {
+  background: transparent;
+  --button-background: transparent;
+}
+
+// The column heading names the group. It is a heading in the document sense —
+// the product supplies the correct level for its outline — so the pattern
+// styles it without claiming a level of its own.
+.footer__column-title {
+  margin: var(--spacing-0);
+  // a11y-contrast: explicit lower-rung treatment requested for Directory list
+  // headings; the grouped links remain the actionable, higher-emphasis content.
+  color: var(--foreground-dim3);
+}
+
+// -----------------------------------------------------------------------------
+// Baseline — flex justification of brand, icon, link, and plain-text slots
+//
+// The layout axis belongs to the Footer, while each authored slot remains an
+// independent flex item. The pattern does not need to know which product owns
+// the identity marks, navigation links, or plain copy.
+// -----------------------------------------------------------------------------
+
+.footer__baseline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-12) var(--spacing-40);
+  padding-block-start: var(--spacing-24);
+  min-inline-size: var(--dimension-0);
+  color: var(--foreground-dim1);
+}
+
+.footer[data-baseline-layout="start"] .footer__baseline {
+  justify-content: flex-start;
+}
+
+.footer[data-baseline-layout="end"] .footer__baseline {
+  justify-content: flex-end;
+}
+
+.footer[data-baseline-layout="center"] .footer__baseline {
+  justify-content: center;
+}
+
+.footer[data-baseline-layout="space-between"] .footer__baseline {
+  justify-content: space-between;
+}
+
+.footer__baseline-slot {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  min-inline-size: var(--dimension-0);
+  max-inline-size: var(--container-full);
+  color: var(--foreground-dim1);
+}
+
+// A slot groups one content type. The runtime may expose one or several items
+// in the collection, but the item rhythm stays owned by the content type.
+.footer__baseline-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-16);
+  min-inline-size: var(--dimension-0);
+  max-inline-size: var(--container-full);
+}
+
+.footer__baseline-slot[data-slot-type="icon"] .footer__baseline-items {
+  gap: var(--spacing-8);
+}
+
+.footer__baseline-slot[data-slot-type="link"] .footer__baseline-items,
+.footer__baseline-slot[data-slot-type="text"] .footer__baseline-items {
+  gap: var(--spacing-16);
+}
+
+// Link and icon slots keep the 32px minimum target (WCAG 2.5.8).
+.footer__baseline-slot[data-slot-type="link"],
+.footer__baseline-slot[data-slot-type="icon"] {
+  min-inline-size: var(--target-size-32);
+  min-block-size: var(--target-size-32);
+}
+
+.footer__baseline-slot[data-slot-type="brand"] .footer__baseline-brand {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: var(--dimension-0);
+  max-inline-size: var(--container-full);
+}
+
+// Link and icon slots can be native Button markup or an n-button host. Put the
+// documented Button override inputs on both surfaces so the same slot contract
+// works before and after Web Component hydration.
+.footer__column-links :where(n-button[surface="link"], .button--link),
+.footer__baseline-slot[data-slot-type="link"] {
+  --button-foreground: var(--foreground-default);
+  --button-hover-foreground: var(--action-primary-hover);
+  --button-active-foreground: var(--action-primary-hover);
+  --button-disabled-foreground: var(--state-disabled-foreground);
+}
+
+// In a Brand scope a link's hover keeps the resting primary, which passes
+// APCA Lc 60 on every seed. The scope can be the Footer or an
+// ancestor, where --action-primary-hover is the Brand's hover fill.
+.footer:is([data-appearance="brand"], [data-brand-color~="brand"]),
+:is([data-appearance="brand"], [data-brand-color~="brand"]) .footer {
+  // The baseline slot's Buttons are named too: the link rule above sets the
+  // hover input on each Button, which an inherited value cannot replace.
+  .footer__column-links :is(n-button[surface="link"], .button--link),
+  .footer__baseline-slot[data-slot-type="link"],
+  .footer__baseline-slot[data-slot-type="link"] :is(n-button[surface="link"], .button--link) {
+    --button-hover-foreground: var(--brand-color-primary);
+    --button-active-foreground: var(--brand-color-primary);
+  }
+}
+
+// Baseline copy and navigation labels are one semantic text run. The link's
+// Button target remains 32px for accessibility, but its resting ink matches
+// the adjacent plain text; hover and active states keep their link feedback.
+.footer__baseline-slot[data-slot-type="link"] {
+  --button-foreground: var(--foreground-dim1);
+}
+
+.footer__baseline-slot[data-slot-type="icon"] {
+  --button-foreground: var(--foreground-dim1);
+  --button-hover-foreground: var(--brand-color-ink);
+  --button-hover-background: transparent;
+  --button-active-foreground: var(--brand-color-ink);
+}
+
+.footer__baseline-slot[data-slot-type="icon"] img,
+.footer__baseline-slot[data-slot-type="icon"] svg {
+  inline-size: var(--dimension-20);
+  block-size: var(--dimension-20);
+}
+
+.footer__baseline-slot[data-slot-type="icon"] img {
+  display: block;
+  object-fit: contain;
+}
+
+// Identity icons use the brand color as their hover signal. On a fine pointer
+// the mark also rises by one token step; the movement is intentionally scoped
+// to pointer hover so touch layouts keep a stable icon position.
+:is(
+  .footer__directory-social-link,
+  .footer__baseline-slot[data-slot-type="icon"] .footer__baseline-item
+) .button__icon {
+  translate: var(--spacing-0) var(--spacing-0);
+  transition: translate var(--enter-150);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(
+    .footer__directory-social-link,
+    .footer__baseline-slot[data-slot-type="icon"] .footer__baseline-item
+  ):is(:hover, .is-hover, :focus-visible) .button__icon {
+    translate: var(--spacing-0) var(--spacing-negative-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .footer__directory-social-link,
+    .footer__baseline-slot[data-slot-type="icon"] .footer__baseline-item
+  ):is(:hover, .is-hover, :focus-visible) .button__icon {
+    translate: var(--spacing-0) var(--spacing-0);
+  }
+}
+
+// A footer with nothing above the baseline renders it alone, so it carries no
+// leading rule and no inherited top inset.
+.footer__body + .footer__baseline {
+  margin-block-start: var(--spacing-0);
+}
+
+// The footer says once that its baseline stands alone, as a value on itself,
+// and the baseline reads it through a style query.
+.footer:not(:has(.footer__body, .footer__wordmark)) {
+  --_footer-baseline: alone;
+}
+
+@container style(--_footer-baseline: alone) {
+  .footer .footer__baseline {
+    padding-block-start: var(--spacing-0);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Wordmark — the product's line as one oversized outline, before the baseline
+//
+// The product supplies one SVG of overlap-free outlines with a viewBox tight to
+// them: a stroke traces every contour, so outlines from a variable font show
+// their overlaps, and a static instance has them removed. The SVG spans the
+// region and scales by its viewBox. Every path draws as an outline only, and
+// the Pointer light motion pattern lights it around a mouse, a pen or a finger.
+// The wordmark is decoration: it holds no destination, and the product marks
+// it aria-hidden.
+// -----------------------------------------------------------------------------
+
+// The wordmark holds a finger: a touch that starts on it draws with the light
+// in any direction and never scrolls the page, which would carry the word away
+// from under the finger. Pinch zoom stays. The page still scrolls
+// from anywhere else, the baseline below included.
+.footer__wordmark {
+  inline-size: min(var(--lane-1600), var(--lane-full));
+  max-inline-size: var(--container-full);
+  margin-inline: auto;
+  user-select: none;
+}
+
+.footer__wordmark[data-pointer-light-scope] {
+  touch-action: pinch-zoom;
+}
+
+.footer__wordmark > svg {
+  display: block;
+  inline-size: var(--container-full);
+  block-size: auto;
+  overflow: visible;
+}
+
+.footer__wordmark > svg > path {
+  fill: none;
+  stroke: var(--border-a40);
+  stroke-width: var(--border-width-1);
+  vector-effect: non-scaling-stroke;
+}
+
+// Tablet — intrinsic columns wrap when their combined content or selected
+// token widths no longer fit the available Footer container.
+@container footer (inline-size < #{$footer-large-breakpoint}) {
+  .footer__columns {
+    justify-content: flex-start;
+    gap: var(--spacing-40) var(--spacing-32);
+  }
+}
+
+// Mobile — every selected column becomes a full-width stack so explicit desktop
+// widths never create horizontal overflow. The Footer still reacts to its own
+// available inline size, so the same behavior works in a page, pane, or catalog
+// frame.
+@container footer (inline-size < #{$footer-small-breakpoint}) {
+  .footer__columns {
+    gap: var(--spacing-24);
+  }
+
+  .footer__column,
+  .footer__column[data-column-size] {
+    flex-basis: var(--track-full);
+    inline-size: var(--track-full);
+    max-inline-size: var(--track-full);
+  }
+
+  .footer__directory-list {
+    block-size: auto;
+    column-width: auto;
+    column-count: 1;
+    column-fill: balance;
+  }
+
+  .footer__baseline {
+    gap: var(--spacing-12);
+  }
+}

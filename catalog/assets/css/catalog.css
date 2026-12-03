@@ -1,0 +1,1579 @@
+@charset "UTF-8";
+/* =============================================================================
+   nanaOS — Catalog Shell
+   Documentation-site chrome: offcanvas sidebar panel + article.
+   Consumer of nanaOS tokens and reusable components.
+   ============================================================================= */
+:root {
+  --typography-display-fluid-min: var(--font-size-28);
+  --typography-display-fluid-max: var(--font-size-64);
+  --typography-display-fluid-container-min: var(--font-fluid-container-320);
+  --typography-display-fluid-container-max: var(--font-fluid-container-960);
+  --typography-display-fluid-preferred: calc(var(--font-fluid-intercept-10) + var(--font-fluid-slope-5625));
+  --typography-display-fluid-line-height-min: calc(var(--typography-display-fluid-min) * var(--line-height-13));
+  --typography-display-fluid-line-height-max: calc(var(--typography-display-fluid-max) * var(--line-height-11));
+  --typography-display-fluid-line-height-preferred: calc(var(--font-fluid-line-height-intercept-194) + var(--font-fluid-line-height-slope-53125));
+}
+
+.catalog-link-card {
+  display: grid;
+  min-inline-size: var(--dimension-0);
+}
+
+.catalog-link-card > .card {
+  block-size: var(--container-full);
+}
+
+.content-layout > .catalog-family__panel {
+  max-inline-size: var(--container-full);
+}
+
+.catalog-family__panel[hidden],
+.catalog-family__toc-link[hidden] {
+  display: none;
+}
+
+.catalog-family__panel .recipe-playground-preview,
+.catalog-family__playground-panel .recipe-playground-preview {
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-720);
+  justify-items: stretch;
+}
+
+.field-compositions-library,
+.field-compositions-library .field-compositions-catalog,
+.field-compositions-library .field-composition-library {
+  display: grid;
+  gap: var(--spacing-24);
+  min-inline-size: var(--dimension-0);
+  inline-size: var(--container-full);
+}
+
+.field-compositions-library .field-composition-editor__configuration,
+.field-compositions-library .field-composition-editor__fields {
+  display: contents;
+}
+
+.field-compositions-library [data-fc-stage] {
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-600);
+  min-inline-size: var(--dimension-0);
+}
+
+.field-compositions-library .field-composition-editor__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--track-200), var(--track-full)), var(--track-1fr)));
+  gap: var(--spacing-20);
+  align-items: start;
+}
+
+.field-compositions-library .field-composition-editor__grid > *,
+.field-compositions-library .field-composition-library n-table {
+  min-inline-size: var(--dimension-0);
+}
+
+.field-compositions-library .field-composition-editor__field {
+  display: block;
+  min-inline-size: var(--dimension-0);
+}
+
+.field-compositions-library .field-composition-editor__heading,
+.field-compositions-library .field-composition-editor__actions,
+.field-compositions-library .field-composition-editor__load {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.field-compositions-library .field-composition-editor__heading {
+  justify-content: space-between;
+}
+
+.field-compositions-library .field-composition-editor__load {
+  align-items: end;
+}
+
+.field-compositions-library .field-composition-editor__load n-input {
+  flex: 1;
+  min-inline-size: min(var(--container-320), var(--container-full));
+}
+
+.field-compositions-library .field-composition-editor__options,
+.field-compositions-library .field-composition-library__identity,
+.field-compositions-library .field-composition-library__actions {
+  display: grid;
+  gap: var(--spacing-8);
+  justify-items: start;
+}
+
+.field-compositions-library .field-composition-editor__options {
+  margin-block-start: var(--spacing-32);
+  justify-items: stretch;
+}
+
+.field-compositions-library .field-composition-editor__status {
+  color: var(--foreground-dim1);
+}
+
+.field-compositions-library .field-composition-editor__status:empty {
+  display: none;
+}
+
+.field-compositions-library .field-composition-library__table {
+  inline-size: var(--container-full);
+}
+
+.field-compositions-library .field-composition-library__table :is(th, td) {
+  vertical-align: top;
+}
+
+.field-compositions-library .field-composition-library__table tr[hidden],
+.field-compositions-library .field-composition-library [data-fc-empty][hidden] {
+  display: none;
+}
+
+.field-compositions-library .field-composition-library__identity code {
+  overflow-wrap: anywhere;
+}
+
+.field-compositions-library .field-composition-library__preview {
+  min-inline-size: var(--container-320);
+  padding: var(--spacing-16);
+}
+
+.catalog-family__playground-frame {
+  display: grid;
+  gap: var(--spacing-12);
+  min-inline-size: var(--dimension-0);
+}
+
+.catalog-family__playground-tabs {
+  display: block;
+  justify-self: start;
+  align-self: flex-start;
+}
+
+.catalog-family__playground-tabs > n-tabs,
+.catalog-family__playground-tabs > n-tabs > .tabs,
+.catalog-family__playground-tabs > n-tabs > .tabs > .tab-group {
+  background: transparent;
+}
+
+.catalog-family__playground-panels,
+.catalog-family__playground-panel {
+  min-inline-size: var(--dimension-0);
+}
+
+.catalog-family__playground-panel[hidden] {
+  display: none;
+}
+
+.surface-state-example {
+  border: var(--border-width-1) solid var(--border-a08);
+  background: var(--background-default);
+  color: var(--foreground-default);
+}
+.surface-state-example:where([aria-pressed=true]) {
+  border-color: var(--border-a20);
+  background: var(--state-selected-background);
+}
+@media (hover: hover) {
+  .surface-state-example:where(:hover):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled=true], [data-readonly], [aria-readonly=true])) {
+    background: var(--state-hover-background);
+  }
+}
+.surface-state-example:where(:active):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled=true], [data-readonly], [aria-readonly=true])) {
+  background: var(--state-active-background);
+}
+.surface-state-example:where([data-invalid], [aria-invalid=true]):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled=true])) {
+  border-color: var(--status-error);
+}
+.surface-state-example:where(:disabled, [disabled], [data-disabled], [aria-disabled=true]) {
+  border-color: transparent;
+  background: var(--state-disabled-background);
+  color: var(--state-disabled-foreground);
+  cursor: not-allowed;
+}
+:where(html:not([data-focus-source=pointer])) .surface-state-example:where(:focus-visible) {
+  outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset-2);
+}
+@media (forced-colors: active) {
+  .surface-state-example:where([aria-pressed=true]) {
+    border-color: Highlight;
+  }
+  .surface-state-example:where(:disabled, [disabled], [data-disabled], [aria-disabled=true]) {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+.surface-state-example {
+  box-sizing: border-box;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  inline-size: var(--container-full);
+  min-block-size: var(--target-size-44);
+  padding: var(--spacing-20);
+  border-radius: var(--border-radius-8);
+  text-align: start;
+  appearance: none;
+  transition: background-color var(--enter-150), border-color var(--enter-150), color var(--enter-150);
+}
+
+button.surface-state-example:enabled {
+  cursor: pointer;
+}
+
+.surface-state-example__copy {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.surface-state-example__description {
+  color: var(--foreground-dim1);
+}
+
+.surface-state-example__marker {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  inline-size: var(--dimension-24);
+  block-size: var(--dimension-24);
+  visibility: hidden;
+  color: currentColor;
+}
+
+.surface-state-example[aria-pressed=true] .surface-state-example__marker,
+[data-preview-state~=checked] .surface-state-example__marker {
+  visibility: visible;
+}
+
+[data-preview-state~=checked] .surface-state-example {
+  border-color: var(--border-a20);
+  background: var(--state-selected-background);
+}
+
+[data-preview-state~=hover] .surface-state-example {
+  background: var(--state-hover-background);
+}
+
+[data-preview-state~=active] .surface-state-example {
+  background: var(--state-active-background);
+}
+
+[data-preview-state~=invalid] .surface-state-example {
+  border-color: var(--status-error);
+}
+
+[data-preview-state~=disabled] .surface-state-example {
+  border-color: transparent;
+  background: var(--state-disabled-background);
+  color: var(--state-disabled-foreground);
+  cursor: not-allowed;
+}
+
+[data-preview-state~=focus] .surface-state-example {
+  outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset-2);
+}
+
+.surface-state-example:disabled .surface-state-example__description,
+[data-preview-state~=disabled] .surface-state-example__description {
+  color: inherit;
+}
+
+@media (forced-colors: active) {
+  [data-preview-state~=checked] .surface-state-example {
+    border-color: Highlight;
+  }
+  [data-preview-state~=disabled] .surface-state-example {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+.drop-place-specimens__row[data-drop-edge=dashed] {
+  --drop-place-edge: dashed;
+}
+
+.drop-place-specimens__row[data-drop-edge=solid] {
+  --drop-place-edge: solid;
+}
+
+.drop-place-specimen:is([data-drop-dot=start], [drop-dot=start]) {
+  --drop-place-dot-start: "";
+  --drop-place-dot-end: none;
+}
+
+.drop-place-specimen:is([data-drop-dot=both], [drop-dot=both]) {
+  --drop-place-dot-start: "";
+  --drop-place-dot-end: "";
+}
+
+.drop-place-specimen:is([data-drop-dot=none], [drop-dot=none]) {
+  --drop-place-dot-start: none;
+  --drop-place-dot-end: none;
+}
+
+.drop-place-specimens {
+  display: grid;
+  gap: var(--spacing-24);
+  margin-block: var(--spacing-16);
+}
+
+.drop-place-specimens__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--track-200), var(--track-full)), 1fr));
+  gap: var(--spacing-24);
+}
+
+.drop-place-specimen {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-12);
+  min-inline-size: var(--dimension-0);
+  margin: var(--spacing-0);
+}
+
+.drop-place-specimen__stage {
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  min-block-size: var(--dimension-96);
+  padding: var(--spacing-24);
+  border: var(--border-width-1) solid var(--border-a10);
+  border-radius: var(--border-radius-16);
+}
+
+.drop-place-specimen__caption {
+  color: var(--foreground-dim1);
+}
+
+.drop-place-specimen__caption strong {
+  color: var(--foreground-default);
+}
+
+.drop-place-specimen__box {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-block-size: var(--dimension-64);
+  padding: var(--spacing-16);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-12);
+  color: var(--foreground-dim1);
+  text-align: center;
+}
+
+.drop-place-specimen__box[data-look=around] {
+  outline: var(--focus-ring-width) var(--drop-place-edge, dashed) var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset-2);
+}
+
+.drop-place-specimen__box[data-look=over] {
+  border-style: dashed;
+  border-color: transparent;
+  border-radius: var(--border-radius-8);
+  outline: var(--focus-ring-width) var(--drop-place-edge, dashed) var(--focus-ring-color);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.drop-place-specimen__box[data-look=into] {
+  position: relative;
+  border: 0;
+  border-radius: var(--border-radius-10);
+  background: var(--background-dim1);
+}
+
+.drop-place-specimen__box[data-look=into]::after {
+  content: "";
+  position: absolute;
+  inset: var(--spacing-0);
+  border-radius: inherit;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: var(--focus-ring-width) var(--drop-place-edge, dashed) var(--focus-ring-color);
+  background: var(--state-focus-background);
+}
+@media (forced-colors: active) {
+  .drop-place-specimen__box[data-look=into]::after {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: transparent;
+  }
+}
+
+.drop-place-specimen__rows {
+  display: grid;
+  gap: var(--spacing-6);
+}
+
+.drop-place-specimen__tiles {
+  display: flex;
+  gap: var(--spacing-6);
+  min-block-size: var(--dimension-72);
+}
+
+.drop-place-specimen__item {
+  box-sizing: border-box;
+  padding: var(--spacing-8) var(--spacing-12);
+  border: var(--border-width-1) solid var(--border-a10);
+  border-radius: var(--border-radius-8);
+  background: var(--background-dim1);
+  color: var(--foreground-dim1);
+}
+
+.drop-place-specimen__tiles > .drop-place-specimen__item {
+  flex: 1 1 var(--dimension-0);
+}
+
+.drop-place-specimen__line {
+  position: relative;
+}
+
+.drop-place-specimen__rows > .drop-place-specimen__line {
+  margin-inline-start: var(--spacing-24);
+}
+
+.drop-place-specimen__rows > .drop-place-specimen__line {
+  background: var(--focus-ring-color);
+  block-size: var(--focus-ring-width);
+  translate: 0 -50%;
+}
+
+.drop-place-specimen__rows > .drop-place-specimen__line::before,
+.drop-place-specimen__rows > .drop-place-specimen__line::after {
+  position: absolute;
+  box-sizing: border-box;
+  inline-size: var(--dimension-10);
+  block-size: var(--dimension-10);
+  border: var(--focus-ring-width) solid var(--focus-ring-color);
+  border-radius: var(--border-radius-circular);
+  background: var(--background-default);
+}
+
+.drop-place-specimen__rows > .drop-place-specimen__line::before {
+  content: var(--drop-place-dot-start, "");
+}
+
+.drop-place-specimen__rows > .drop-place-specimen__line::after {
+  content: var(--drop-place-dot-end, none);
+}
+
+.drop-place-specimen__rows > .drop-place-specimen__line::before {
+  inset-block-start: 50%;
+  inset-inline-start: var(--spacing-0);
+  translate: -50% -50%;
+}
+
+.drop-place-specimen__rows > .drop-place-specimen__line::after {
+  inset-block-start: 50%;
+  inset-inline-end: var(--spacing-0);
+  translate: 50% -50%;
+}
+
+.drop-place-specimen__rows > .drop-place-specimen__line:dir(rtl)::before {
+  translate: 50% -50%;
+}
+
+.drop-place-specimen__rows > .drop-place-specimen__line:dir(rtl)::after {
+  translate: -50% -50%;
+}
+
+@media (forced-colors: active) {
+  .drop-place-specimen__rows > .drop-place-specimen__line {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .drop-place-specimen__rows > .drop-place-specimen__line::before,
+  .drop-place-specimen__rows > .drop-place-specimen__line::after {
+    border-color: Highlight;
+    background: Canvas;
+  }
+}
+.drop-place-specimen__tiles > .drop-place-specimen__line {
+  background: var(--focus-ring-color);
+  inline-size: var(--focus-ring-width);
+  translate: -50% 0;
+}
+
+.drop-place-specimen__tiles > .drop-place-specimen__line::before,
+.drop-place-specimen__tiles > .drop-place-specimen__line::after {
+  position: absolute;
+  box-sizing: border-box;
+  inline-size: var(--dimension-10);
+  block-size: var(--dimension-10);
+  border: var(--focus-ring-width) solid var(--focus-ring-color);
+  border-radius: var(--border-radius-circular);
+  background: var(--background-default);
+}
+
+.drop-place-specimen__tiles > .drop-place-specimen__line::before {
+  content: var(--drop-place-dot-start, "");
+}
+
+.drop-place-specimen__tiles > .drop-place-specimen__line::after {
+  content: var(--drop-place-dot-end, none);
+}
+
+.drop-place-specimen__tiles > .drop-place-specimen__line::before {
+  inset-block-start: var(--spacing-0);
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+}
+
+.drop-place-specimen__tiles > .drop-place-specimen__line::after {
+  inset-block-end: var(--spacing-0);
+  inset-inline-start: 50%;
+  translate: -50% 50%;
+}
+
+.drop-place-specimen__tiles > .drop-place-specimen__line:dir(rtl)::before {
+  translate: 50% -50%;
+}
+
+.drop-place-specimen__tiles > .drop-place-specimen__line:dir(rtl)::after {
+  translate: 50% 50%;
+}
+
+@media (forced-colors: active) {
+  .drop-place-specimen__tiles > .drop-place-specimen__line {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .drop-place-specimen__tiles > .drop-place-specimen__line::before,
+  .drop-place-specimen__tiles > .drop-place-specimen__line::after {
+    border-color: Highlight;
+    background: Canvas;
+  }
+}
+/* ── Code format switch ──────────────────────────────────────────────────────
+   Each code block shows one format at a time. Its n-button tabs carry the
+   selected state on aria-selected (shell.js), painted as Tabs paints a
+   selected tab. .is-active stays the forced pressing state. */
+.doc-code__tab :is(button, a)[aria-selected=true] {
+  border-color: var(--border-a20);
+  background: var(--state-selected-background);
+  color: var(--foreground-default);
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+@property --catalog-topbar-h {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0;
+}
+:root {
+  color-scheme: light dark;
+  /* container tokens */
+  --catalog-topbar-h: var(--spacing-0);
+  --catalog-sidebar-w: var(--container-320);
+  --catalog-content-max: var(--lane-1200);
+  --catalog-radius: var(--border-radius-12);
+  --catalog-radius-sm: var(--border-radius-6);
+  --catalog-radius-pill: var(--border-radius-48);
+}
+
+:root[data-theme=light] {
+  color-scheme: light;
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+}
+
+html {
+  min-height: var(--container-full);
+  background: var(--background-default);
+  color: var(--foreground-default);
+}
+
+html,
+body {
+  height: var(--container-full);
+}
+
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: catalog-main-out var(--view-transition-300) both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: catalog-main-in var(--view-transition-300) both;
+  mix-blend-mode: normal;
+}
+
+@keyframes catalog-main-out {
+  0% {
+    opacity: 1;
+  }
+  30%, 100% {
+    opacity: 0;
+  }
+}
+@keyframes catalog-main-in {
+  0%, 30% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.catalog-sidebar > .sidebar-shell > .sidebar > .sidebar__panel {
+  view-transition-name: catalog-sidebar;
+}
+
+::view-transition-group(catalog-sidebar) {
+  animation: none;
+}
+
+::view-transition-old(catalog-sidebar) {
+  display: none;
+}
+
+::view-transition-new(catalog-sidebar) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+body {
+  background: var(--background-default);
+  color: var(--foreground-dim1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01", "cv01", "cv11";
+}
+
+html[data-theme] body:not(.catalog-ready) {
+  opacity: 0;
+}
+
+body.catalog-ready {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  body.catalog-ready {
+    transition: opacity var(--enter-200);
+  }
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Typography semantics ─────────────────────────────────────────────────
+   Catalog typography consumes semantic roles from
+   src/foundations/semantics/typography/_default.scss. */
+body,
+.catalog-stub__desc {
+  font-family: var(--font-family-geist);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-400);
+  line-height: var(--line-height-15);
+  letter-spacing: var(--nanaos-internal-scheme-light, var(--letter-spacing-0)) var(--nanaos-internal-scheme-dark, var(--letter-spacing-012));
+}
+
+.catalog-brand__name {
+  font-family: var(--font-family-geist);
+  font-size: var(--font-size-18);
+  font-weight: var(--nanaos-internal-scheme-light, var(--font-weight-500)) var(--nanaos-internal-scheme-dark, var(--font-weight-400));
+  line-height: var(--line-height-10);
+  letter-spacing: var(--nanaos-internal-scheme-light, var(--letter-spacing-0)) var(--nanaos-internal-scheme-dark, var(--letter-spacing-012));
+  white-space: nowrap;
+  font-weight: var(--nanaos-internal-scheme-light, var(--font-weight-600)) var(--nanaos-internal-scheme-dark, var(--font-weight-500));
+}
+
+.catalog-brand {
+  font-family: var(--font-family-geist);
+  font-size: var(--font-size-14);
+  font-weight: var(--nanaos-internal-scheme-light, var(--font-weight-500)) var(--nanaos-internal-scheme-dark, var(--font-weight-400));
+  line-height: var(--line-height-10);
+  letter-spacing: var(--nanaos-internal-scheme-light, var(--letter-spacing-0)) var(--nanaos-internal-scheme-dark, var(--letter-spacing-012));
+}
+
+.catalog-stub__meta {
+  font-family: var(--font-family-geist-mono);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-400);
+  line-height: var(--line-height-16);
+  letter-spacing: var(--nanaos-internal-scheme-light, var(--letter-spacing-0)) var(--nanaos-internal-scheme-dark, var(--letter-spacing-012));
+}
+
+.catalog-table__value {
+  font-family: var(--font-family-geist-mono);
+  font-size: var(--font-size-12);
+  font-weight: var(--nanaos-internal-scheme-light, var(--font-weight-600)) var(--nanaos-internal-scheme-dark, var(--font-weight-500));
+  line-height: var(--line-height-12);
+  letter-spacing: var(--nanaos-internal-scheme-light, var(--letter-spacing-0)) var(--nanaos-internal-scheme-dark, var(--letter-spacing-012));
+}
+
+/* ── Shell ───────────────────────────────────────────────────────────────── */
+.catalog-shell {
+  display: block;
+  min-height: var(--container-100dvh);
+}
+
+/* ── Catalog Sidebar Shell ───────────────────────────────────────────────── */
+.catalog-sidebar {
+  display: block;
+  --sidebar-width: var(--catalog-sidebar-w);
+  --sidebar-mobile-width: min(var(--container-full), var(--sidebar-width));
+}
+
+.catalog-sidebar > .sidebar-shell > .sidebar__inset > .sidebar__inset-body {
+  --sidebar-width: min(var(--container-full), var(--container-240));
+  min-block-size: var(--container-full);
+  padding: var(--spacing-0);
+}
+
+.catalog-sidebar > .sidebar-shell[data-mobile] > .sidebar__inset > .sidebar__inset-chrome {
+  position: sticky;
+  top: var(--spacing-0);
+  z-index: var(--z-sticky);
+  background: var(--background-default);
+}
+
+.catalog-sidebar > :where(.sidebar-shell) > :where(.sidebar) n-pane .pane__header-row {
+  gap: var(--spacing-8);
+}
+
+.catalog-sidebar > :where(.sidebar-shell) > :where(.sidebar) n-pane .pane__header-row > .pane__header-lead > .pane__heading {
+  flex: 0 0 auto;
+}
+
+.catalog-sidebar > :where(.sidebar-shell) > :where(.sidebar) n-pane .pane__heading,
+.catalog-sidebar > :where(.sidebar-shell) > :where(.sidebar) n-pane .pane__heading > .catalog-brand {
+  overflow: visible;
+}
+
+.catalog-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-width: 0;
+  padding-inline-start: var(--spacing-16);
+  padding-inline-end: var(--spacing-16);
+  white-space: nowrap;
+  color: var(--foreground-dim1);
+  background-color: transparent;
+}
+
+.catalog-brand:is(:hover, .is-hover, :active) {
+  background-color: transparent;
+}
+
+.catalog-brand__mark {
+  flex: 0 0 auto;
+  display: block;
+  overflow: visible;
+  inline-size: var(--dimension-20);
+  block-size: var(--dimension-20);
+  color: var(--foreground-dim1);
+  transition: color var(--enter-200);
+}
+
+.catalog-brand__lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-inline-size: 0;
+}
+
+.catalog-brand:focus-visible .catalog-brand__mark {
+  color: var(--foreground-default);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .catalog-brand:hover .catalog-brand__mark {
+    color: var(--foreground-default);
+  }
+}
+.catalog-sidebar__brand {
+  flex: 0 0 auto;
+  padding-inline: var(--spacing-0);
+}
+
+.catalog-brand__ver {
+  font-family: var(--font-family-geist-mono);
+  font-size: var(--font-size-12);
+  font-weight: var(--nanaos-internal-scheme-light, var(--font-weight-500)) var(--nanaos-internal-scheme-dark, var(--font-weight-400));
+  line-height: var(--line-height-12);
+  letter-spacing: var(--nanaos-internal-scheme-light, var(--letter-spacing-0)) var(--nanaos-internal-scheme-dark, var(--letter-spacing-012));
+  color: var(--foreground-dim1);
+  padding-top: var(--spacing-2);
+  padding-bottom: var(--spacing-2);
+  padding-inline-start: var(--spacing-8);
+  padding-inline-end: var(--spacing-8);
+  border-radius: var(--catalog-radius-pill);
+  background: var(--background-dim2);
+}
+
+.sr-only {
+  position: absolute;
+  width: var(--dimension-1);
+  height: var(--dimension-1);
+  padding: 0;
+  margin: var(--spacing-negative-1);
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.catalog-search-panel__empty {
+  padding: var(--spacing-16);
+  border-radius: var(--border-radius-8);
+  text-align: center;
+  color: var(--foreground-dim1);
+  background: var(--background-dim1);
+}
+
+.catalog-github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-size-44);
+  height: var(--target-size-44);
+  color: var(--foreground-dim1);
+  text-decoration: none;
+  transition: color var(--exit-200);
+}
+
+.catalog-github:is(:hover, :focus-visible) {
+  color: var(--foreground-dim1);
+}
+
+.catalog-github__icon {
+  display: block;
+  width: var(--dimension-32);
+  height: var(--dimension-32);
+  background: currentColor;
+  -webkit-mask: url("../icons/github-mark.svg") center/contain no-repeat;
+  mask: url("../icons/github-mark.svg") center/contain no-repeat;
+}
+
+/* ── Sidebar Navigation ─────────────────────────────────────────────────── */
+.catalog-sidebar > :where(.sidebar-shell) > :where(.sidebar) .catalog-sidebar__group > :is(.icon, .navigation-list__chevron),
+.catalog-sidebar > :where(.sidebar-shell) > :where(.sidebar) [data-catalog-branch] > .icon:not(.navigation-list__status-icon, .navigation-list__chevron) {
+  display: none;
+}
+
+.catalog-sidebar > :where(.sidebar-shell) > :where(.sidebar) [data-catalog-branch] > .navigation-list__chevron {
+  opacity: 1;
+  font-size: var(--dimension-20);
+  line-height: 1;
+}
+
+.catalog-sidebar__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--spacing-16);
+  margin: var(--spacing-8);
+  min-inline-size: 0;
+  padding-inline: var(--spacing-8);
+}
+
+.catalog-sidebar__theme-tooltip,
+.catalog-sidebar__github-tooltip {
+  flex: 0 0 auto;
+}
+
+.catalog-sidebar__theme-tooltip .tooltip__positioner[data-side=top] {
+  inset-inline-start: var(--spacing-0);
+  translate: var(--spacing-0) var(--spacing-0);
+}
+
+.catalog-sidebar__theme-tooltip .tooltip__positioner[data-side=top] .tooltip__arrow {
+  inset-inline-start: var(--spacing-16);
+}
+
+/* The theme control is a Binary Selector. It carries the footer's foreground
+   seam directly so it stays aligned with .catalog-github. */
+.catalog-sidebar__theme-tooltip n-binary-selector .binary-selector {
+  color: var(--foreground-dim1);
+}
+
+/* ── Main ────────────────────────────────────────────────────────────────── */
+.catalog-main {
+  min-width: 0;
+}
+
+/* Search navigation focuses the destination heading as a reading landmark.
+   The heading is not an interactive target, so keep that programmatic focus
+   quiet while preserving focus for assistive technology. a11y-focus:
+   programmatic heading focus is pointer-only and delegated to the page chrome. */
+.catalog-main [data-catalog-focus-ring-hidden]:focus {
+  outline: none;
+}
+
+.catalog-page {
+  --content-layout-anchor-offset: calc(
+    var(--catalog-topbar-h) + var(--spacing-24)
+  );
+  display: grid;
+  grid-template-columns: minmax(0, var(--track-1fr));
+  gap: var(--spacing-48);
+  padding: var(--spacing-40) var(--spacing-48) var(--spacing-80);
+  max-width: calc(var(--catalog-content-max) + var(--container-96));
+  margin: var(--spacing-0) auto;
+}
+
+.catalog-page:is(:has(> [data-catalog-toc]), [data-catalog-has-toc]) {
+  grid-template-columns: minmax(0, var(--track-1fr)) max-content;
+  max-width: calc(var(--catalog-content-max) + var(--container-240) + var(--container-48) + var(--container-96));
+}
+
+.catalog-page:is(:has(> [data-catalog-toc]), [data-catalog-has-toc])::after {
+  content: "";
+  grid-column: 2;
+  inline-size: var(--container-240);
+}
+
+.catalog-article {
+  grid-column: 1;
+  min-width: 0;
+  max-width: var(--catalog-content-max);
+}
+
+.catalog-page > [data-catalog-toc],
+body > [data-catalog-toc-portal] {
+  position: static;
+}
+
+.catalog-hero__title-icon {
+  flex: 0 0 auto;
+  font-size: 1em;
+  line-height: 1;
+}
+
+.catalog-hero__composition {
+  display: grid;
+  align-content: center;
+  gap: var(--spacing-24);
+}
+
+.catalog-hero__composition .catalog-hero__title {
+  margin: var(--spacing-0);
+  display: block;
+  color: var(--foreground-default);
+  overflow-wrap: anywhere;
+}
+
+.catalog-hero__composition .catalog-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-self: start;
+  gap: var(--spacing-6);
+}
+
+.catalog-hero__composition .catalog-hero__lede {
+  display: block;
+  color: var(--foreground-dim1);
+  width: var(--container-full);
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+.catalog-hero__meta > .tag {
+  align-self: center;
+}
+
+.catalog-hero__meta > n-tag {
+  align-self: center;
+}
+
+.catalog-section--deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto var(--container-720);
+}
+
+/* Stub / coming-soon block */
+.catalog-stub {
+  margin: var(--spacing-28) var(--spacing-0);
+  padding: var(--spacing-40) var(--spacing-28);
+  text-align: center;
+  border-radius: var(--catalog-radius);
+  background: var(--background-dim1);
+}
+
+.catalog-stub__icon {
+  width: var(--dimension-40);
+  height: var(--dimension-40);
+  border-radius: var(--border-radius-12);
+  background: var(--background-dim1);
+  color: var(--brand-color-primary);
+  display: inline-grid;
+  place-items: center;
+  margin-bottom: var(--spacing-14);
+}
+
+.catalog-stub__icon .icon {
+  font-size: var(--dimension-24);
+}
+
+.catalog-stub__title {
+  font-family: var(--font-family-geist);
+  font-size: var(--font-size-18);
+  font-weight: var(--nanaos-internal-scheme-light, var(--font-weight-500)) var(--nanaos-internal-scheme-dark, var(--font-weight-400));
+  line-height: var(--line-height-10);
+  letter-spacing: var(--nanaos-internal-scheme-light, var(--letter-spacing-0)) var(--nanaos-internal-scheme-dark, var(--letter-spacing-012));
+  margin-bottom: var(--spacing-6);
+}
+
+.catalog-stub__desc {
+  color: var(--foreground-dim1);
+  max-width: var(--container-480);
+  margin: var(--spacing-0) auto var(--spacing-16);
+}
+
+.catalog-stub__meta {
+  color: var(--foreground-dim1);
+}
+
+/* Responsive */
+/* Uses the canonical breakpoint values mirrored by
+   --breakpoint-1600 / --breakpoint-1200 / --breakpoint-600. */
+@media (width <= 1600px) {
+  .catalog-page:is(:has(> [data-catalog-toc]), [data-catalog-has-toc]) {
+    grid-template-columns: minmax(0, var(--track-1fr));
+    max-width: calc(var(--catalog-content-max) + var(--container-96));
+  }
+  .catalog-page:is(:has(> [data-catalog-toc]), [data-catalog-has-toc])::after {
+    display: none;
+  }
+}
+@media (width <= 1200px) {
+  .catalog-page {
+    padding: var(--spacing-32) var(--spacing-28) var(--spacing-64);
+  }
+}
+@media (width <= 600px) {
+  .catalog-brand__name {
+    font-family: var(--font-family-geist);
+    font-size: var(--font-size-18);
+    font-weight: var(--nanaos-internal-scheme-light, var(--font-weight-500)) var(--nanaos-internal-scheme-dark, var(--font-weight-400));
+    line-height: var(--line-height-10);
+    letter-spacing: var(--nanaos-internal-scheme-light, var(--letter-spacing-0)) var(--nanaos-internal-scheme-dark, var(--letter-spacing-012));
+    font-weight: var(--nanaos-internal-scheme-light, var(--font-weight-600)) var(--nanaos-internal-scheme-dark, var(--font-weight-500));
+  }
+  .catalog-brand__ver {
+    display: none;
+  }
+  .catalog-page {
+    padding: var(--spacing-24) var(--spacing-16) var(--spacing-48);
+  }
+}
+/* Catalog-only launcher for an opt-in synchronized Pattern preview window. */
+.pattern-live-preview-launcher {
+  display: flex;
+  align-items: center;
+  justify-self: stretch;
+  gap: var(--spacing-12);
+  min-inline-size: var(--dimension-0);
+}
+
+.pattern-live-preview-launcher__status {
+  color: var(--foreground-dim1);
+}
+
+@media (width <= 600px) {
+  .pattern-live-preview-launcher {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+/* =============================================================================
+   Doc blocks — unified page template (playground + code + tokens + a11y)
+   Used by pages that document a component, token group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+  margin: var(--spacing-0);
+  padding: var(--spacing-0);
+  list-style: none;
+}
+
+/* Pattern size relations: the table may shrink inside the page column. */
+.size-relations--pattern {
+  min-width: var(--spacing-0);
+}
+
+.size-relations--pattern > n-table {
+  width: var(--container-full);
+  min-width: var(--spacing-0);
+  max-width: var(--container-full);
+}
+
+/* Token and motion tables keep a token name on one line. */
+.catalog-article .data-table--tokens :is(th, td) code,
+.catalog-article .motion-reference-table :is(th, td) code {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+[data-motion-preference=none],
+[data-motion-preference=none] * {
+  scroll-behavior: auto;
+}
+
+[data-preview-motion=off] .breadcrumb::before {
+  opacity: 0;
+}
+
+[data-preview-motion=off] .breadcrumb[data-indicator-active] > a:hover,
+[data-preview-motion=off] .breadcrumb[data-indicator-active] > a:focus-visible,
+[data-preview-motion=off] .breadcrumb[data-indicator-active] .breadcrumb__overflow-trigger:hover,
+[data-preview-motion=off] .breadcrumb[data-indicator-active] .breadcrumb__overflow-trigger:focus-visible {
+  background: light-dark(var(--background-dim3), var(--state-hover-background));
+  box-shadow: none;
+  color: inherit;
+}
+
+.catalog-table__value {
+  color: var(--foreground-dim1);
+}
+
+/* =============================================================================
+   Get started page
+   ============================================================================= */
+body[data-page=philosophy] .catalog-hero {
+  position: relative;
+  display: grid;
+  gap: var(--spacing-16);
+  overflow: clip;
+  padding: var(--spacing-48);
+  border-radius: var(--border-radius-24);
+  background: var(--background-dim1);
+}
+
+body[data-page=philosophy] .catalog-page:is(:has(> [data-catalog-toc]), [data-catalog-has-toc]) {
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  max-width: var(--container-1200);
+}
+
+body[data-page=philosophy] .catalog-page:is(:has(> [data-catalog-toc]), [data-catalog-has-toc])::after,
+body[data-page=philosophy] .catalog-page > [data-catalog-toc],
+body[data-page=philosophy] > [data-catalog-toc-portal] {
+  display: none;
+}
+
+body[data-page=philosophy] .catalog-hero::before {
+  position: absolute;
+  inset-block-start: var(--spacing-0);
+  inset-inline-start: var(--spacing-0);
+  inline-size: var(--container-full);
+  block-size: var(--dimension-6);
+  background: var(--brand-color-primary);
+  content: "";
+}
+
+body[data-page=philosophy] .catalog-hero__title {
+  font-family: var(--font-family-geist);
+  font-size: var(--font-size-56);
+  font-weight: var(--nanaos-internal-scheme-light, var(--font-weight-800)) var(--nanaos-internal-scheme-dark, var(--font-weight-700));
+  line-height: var(--line-height-11);
+  letter-spacing: var(--letter-spacing-negative-04);
+  max-inline-size: var(--container-800);
+  margin-block-end: var(--spacing-0);
+}
+
+body[data-page=philosophy] .catalog-hero__lede {
+  font-family: var(--font-family-geist);
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-400);
+  line-height: var(--line-height-15);
+  letter-spacing: var(--nanaos-internal-scheme-light, var(--letter-spacing-0)) var(--nanaos-internal-scheme-dark, var(--letter-spacing-012));
+  max-inline-size: var(--container-720);
+  color: var(--foreground-dim1);
+}
+
+body[data-page=philosophy] .catalog-hero__meta {
+  margin-block-start: var(--spacing-0);
+}
+
+@media (width <= 600px) {
+  body[data-page=philosophy] .catalog-hero {
+    padding: var(--spacing-32) var(--spacing-20);
+  }
+  body[data-page=philosophy] .catalog-hero__title {
+    font-family: var(--font-family-geist);
+    font-size: var(--font-size-48);
+    font-weight: var(--nanaos-internal-scheme-light, var(--font-weight-800)) var(--nanaos-internal-scheme-dark, var(--font-weight-700));
+    line-height: var(--line-height-11);
+    letter-spacing: var(--letter-spacing-negative-04);
+  }
+}
+/* ── Live Preview page ───────────────────────────────────────────────────── */
+/* A catalog page opened with ?live= shows only its Playground owner, laid out
+   like the Transitions Configure lightbox. The owner is an n-sidebar around a
+   configuration Pane: the Pane renders the head row (heading, actions, the
+   Sidebar's one trigger) and the lede on the 24px content line at the 480px
+   default width, a collapse leaves that trigger in a toggle strip, and the
+   inset hosts the linked preview document in a frame. No close control: the
+   window is the page. */
+body[data-catalog-live-preview] {
+  block-size: var(--container-100dvh);
+  overflow: hidden;
+  color: var(--foreground-default);
+  background: var(--background-default);
+}
+
+/* Ancestors of the owner stop boxing; everything beside the path collapses.
+   Content Layout's section rules name the same elements, so the live page
+   scope carries the specificity. */
+body[data-catalog-live-preview] .catalog-live-preview-ancestor {
+  display: contents;
+}
+
+body[data-catalog-live-preview] .catalog-live-preview-ancestor > .catalog-live-preview-hidden,
+body[data-catalog-live-preview] [data-catalog-live-preview-owner] > .catalog-live-preview-hidden {
+  display: none;
+}
+
+body[data-catalog-live-preview] [data-catalog-live-preview-owner] {
+  display: block;
+  inline-size: var(--container-full);
+  max-inline-size: none;
+  block-size: var(--container-100dvh);
+  min-block-size: var(--dimension-0);
+  margin: var(--spacing-0);
+  padding: var(--spacing-0);
+  overflow: hidden;
+  background: var(--background-default);
+}
+
+/* The Sidebar fills the window. Content Layout places every section child in
+   its reading column, so the live scope releases that measure. */
+body[data-catalog-live-preview] [data-catalog-live-preview-owner] > .catalog-live-preview__sidebar {
+  --catalog-live-preview-stage-surface: var(--background-default);
+  inline-size: var(--container-full);
+  max-inline-size: none;
+  block-size: var(--container-full);
+  min-block-size: var(--dimension-0);
+  margin: var(--spacing-0);
+}
+
+/* The stage is full-bleed: the frame is the real preview document. The inset
+   paints that document's canvas, so the collapsed toggle strip and the stage
+   beside it read as one surface, as in any Sidebar. */
+.catalog-live-preview__sidebar > .sidebar-shell > .sidebar__inset {
+  display: flex;
+  flex-direction: column;
+  block-size: var(--container-full);
+  min-block-size: var(--dimension-0);
+  background: var(--catalog-live-preview-stage-surface);
+}
+
+.catalog-live-preview__sidebar > .sidebar-shell > .sidebar__inset > .sidebar__inset-body {
+  flex: 1 1 auto;
+  min-block-size: var(--dimension-0);
+  padding: var(--spacing-0);
+}
+
+/* The configuration scrolls inside the Sidebar menu. */
+.catalog-live-preview__panel {
+  display: grid;
+  align-content: start;
+  min-inline-size: var(--dimension-0);
+}
+
+/* Authored Playground guidance keeps the panel's 24px inset. */
+body[data-catalog-live-preview] .catalog-live-preview__panel > .content-layout__intent {
+  font-family: var(--font-family-geist);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-400);
+  line-height: var(--line-height-15);
+  letter-spacing: var(--nanaos-internal-scheme-light, var(--letter-spacing-0)) var(--nanaos-internal-scheme-dark, var(--letter-spacing-012));
+  margin: var(--spacing-0);
+  padding: var(--spacing-16) var(--spacing-24) var(--spacing-0);
+  color: var(--foreground-dim1);
+}
+
+/* The Playground stacks inside the panel: its Viewport keeps only the mode
+   tabs, Configuration and Outputs follow; the subject renders in the frame. */
+body[data-catalog-live-preview] .catalog-live-preview__panel .playground {
+  grid-template-areas: "viewport" "configuration" "outputs";
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  inline-size: var(--container-full);
+  max-inline-size: none;
+  margin: var(--spacing-0);
+  overflow: visible;
+  background: transparent;
+  border: none;
+  border-radius: var(--border-radius-0);
+}
+
+/* The Viewport keeps only its mode tabs (the component tablist or the
+   family's tab row); the stage and handoff beneath them stay hidden because
+   the frame renders the subject. Playground's private slots stay unnamed. */
+body[data-catalog-live-preview] .catalog-live-preview__panel .playground > .playground__viewport {
+  display: block;
+  background: transparent;
+  border: none;
+  border-block-end: var(--border-width-1) solid var(--border-a20);
+}
+
+/* Only the Playground's own mode row counts: a subject that renders its own
+   tablist (Tabs, Carousel navigation) inside the hidden stage does not. */
+body[data-catalog-live-preview] .catalog-live-preview__panel .playground > .playground__viewport:not(:has(> * > :is([role=tablist][aria-label="Playground mode"], .catalog-family__playground-tabs))) {
+  display: none;
+}
+
+body[data-catalog-live-preview] .catalog-live-preview__panel .playground > .playground__viewport > * {
+  display: block;
+  min-block-size: var(--dimension-0);
+  padding: var(--spacing-16) var(--spacing-24);
+}
+
+body[data-catalog-live-preview] .catalog-live-preview__panel .playground > .playground__viewport > * > :not([role=tablist][aria-label="Playground mode"], .catalog-family__playground-tabs) {
+  display: none;
+}
+
+/* The stage: the frame is the real preview document. */
+.catalog-live-preview__viewport {
+  position: relative;
+  display: grid;
+  min-inline-size: var(--dimension-0);
+  block-size: var(--container-full);
+  min-block-size: var(--dimension-0);
+  overflow: hidden;
+  background: var(--catalog-live-preview-stage-surface);
+}
+
+.catalog-live-preview__frame {
+  display: block;
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  block-size: var(--container-full);
+  border: none;
+  background: var(--catalog-live-preview-stage-surface);
+}
+
+/* The live region stays in the accessibility tree so a failure is announced.
+   Connection chatter writes no text (the live page's status copy is empty for
+   it), so the region is invisible until a failure fills it. */
+.catalog-live-preview__status {
+  position: absolute;
+  inset-block-start: var(--spacing-16);
+  inset-inline: var(--spacing-72);
+  z-index: 1;
+  margin: var(--spacing-0);
+  color: var(--foreground-dim1);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* The Live Preview window is the viewport itself, so the inline viewport
+   choice is not offered there. A Template with one state then has nothing
+   left to configure, and its empty Configuration region leaves too. */
+body[data-catalog-live-preview] .catalog-live-preview__panel [data-template-inline-only],
+body[data-catalog-live-preview] .catalog-live-preview__panel .playground[data-template-single-state] > .configuration {
+  display: none;
+}
+
+/* ── Sidebar pattern demos ──────────────────────────────────────────────── */
+/* The Sidebar page frames every example and the Playground in a fixed demo
+   shell: a web shell, or an app shell whose OS titlebar holds a Pane Trigger
+   that names the Sidebar through controls. */
+/* Demo frames of recipe examples whose pages do not load previewCss: a native
+   form around Select, Date Input, Time Input, Input and Button, and the text a Popover
+   anchors to. The same rules stand in each recipe's previewCss. */
+/* A Select example drawn open keeps room for its listbox, so the list does
+   not lie over the example under it. */
+.data-table__preview-items:has(.select[data-open]) {
+  align-items: flex-start;
+  min-block-size: var(--container-320);
+}
+
+.select-demo-form,
+.date-input-demo-form,
+.time-input-demo-form,
+.input-demo-form,
+.button-demo-form {
+  display: grid;
+  gap: var(--spacing-24);
+  inline-size: var(--container-320);
+  max-inline-size: var(--container-full);
+}
+
+.popover-demo-editor {
+  inline-size: var(--container-400);
+  max-inline-size: var(--container-full);
+}
+
+.popover-demo-editor n-prompt-input {
+  display: block;
+}
+
+.sidebar-demo-frame {
+  display: block;
+  inline-size: min(var(--container-full), var(--container-1200));
+  block-size: var(--container-600);
+  margin-inline: auto;
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-16);
+  overflow: hidden;
+  box-shadow: var(--shadow-floating);
+  background: var(--background-default);
+}
+
+.sidebar-demo-frame n-sidebar {
+  display: block;
+}
+
+.sidebar-demo-frame n-sidebar,
+.sidebar-demo-frame .sidebar-shell {
+  block-size: var(--container-full);
+  min-block-size: 0;
+}
+
+/* The panel keeps the pattern's own widths, which glide on the same clock as
+   the grid track; a 100% width would lag the moving track. */
+.sidebar-demo-frame .sidebar-shell:not([data-collapsible=peek]) .sidebar__panel {
+  position: sticky;
+  inset: 0;
+  block-size: var(--container-full);
+}
+
+.sidebar-demo-frame .sidebar-demo-canvas {
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-480);
+}
+
+.sidebar-demo-frame--app {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-demo-frame--app n-sidebar {
+  flex: 1 1 auto;
+  block-size: auto;
+  min-block-size: 0;
+}
+
+.sidebar-appchrome {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding-block: var(--spacing-8);
+  padding-inline: var(--spacing-12);
+  border-block-end: var(--border-width-1) solid var(--border-a20);
+  background: var(--background-dim2);
+}
+
+.sidebar-appchrome__lights {
+  display: inline-flex;
+  gap: var(--spacing-8);
+}
+
+.sidebar-appchrome__light {
+  inline-size: var(--dimension-12);
+  block-size: var(--dimension-12);
+  border-radius: var(--border-radius-800);
+  background: var(--background-dim4);
+}
+
+.sidebar-appchrome__title {
+  margin-inline-start: auto;
+  margin-inline-end: auto;
+  color: var(--foreground-dim1);
+  font-weight: var(--font-weight-500);
+}
+
+.sidebar-appchrome n-pane-trigger {
+  flex: 0 0 auto;
+}
+
+/* App peek: the toggle is in the titlebar above the shell, so the hover card
+   pins to the shell's top start corner, directly under the titlebar. */
+.sidebar-demo-frame--app .sidebar-shell[data-collapsible=peek]:not([data-open]) .sidebar__panel {
+  inset-block-start: var(--spacing-8);
+  inset-inline-start: var(--spacing-8);
+}
+
+.sidebar-demo-frame--app .sidebar-shell[data-side=right][data-collapsible=peek]:not([data-open]) .sidebar__panel {
+  inset-inline-start: auto;
+  inset-inline-end: var(--spacing-8);
+}
+
+/* No-script proof. A frame whose document holds only nanaos.css and the
+   static markup, so a part shown there works before and without the Design
+   System's scripts. Examples set the theme on each frame's html and show
+   Light and Dark side by side. */
+.no-script-frames {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--track-full), var(--track-280)), var(--track-1fr)));
+  gap: var(--spacing-12);
+  inline-size: var(--container-full);
+}
+
+.no-script-frame {
+  display: block;
+  inline-size: var(--container-full);
+  block-size: var(--container-240);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-12);
+  background: var(--background-default);
+}
+
+.no-script-frame[data-block-size="320"] {
+  block-size: var(--container-320);
+}
+
+.no-script-frame[data-block-size="400"] {
+  block-size: var(--container-400);
+}
+
+.no-script-frame[data-block-size="480"] {
+  block-size: var(--container-480);
+}
+
+.no-script-frame[data-block-size="600"] {
+  block-size: var(--container-600);
+}
+
+.no-script-frame[data-block-size="720"] {
+  block-size: var(--container-720);
+}
+
+/* One frame per line, for markup that needs the section's whole width. */
+.no-script-frames[data-columns="1"] {
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+}
+
+/* A narrow container: the frame's own width is what its document measures. */
+.no-script-frame[data-inline-size="360"] {
+  inline-size: min(var(--container-full), var(--container-360));
+}
+
+.no-script-frame[data-inline-size="480"] {
+  inline-size: min(var(--container-full), var(--container-480));
+}
+
+/* The static markup of a no-script example, to copy. */
+[data-no-script-frames] > pre {
+  margin-block-start: var(--spacing-12);
+}

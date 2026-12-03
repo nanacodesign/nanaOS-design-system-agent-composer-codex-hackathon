@@ -1,0 +1,123 @@
+// =============================================================================
+// Range Mark Component
+// A highlighted range inside text that may be editable: a range a suggestion
+// wants to replace, a sentence its author locked, a suggestion that overlaps
+// locked text. The host is the mark itself and renders nothing into it, so an
+// editor library keeps full ownership of the text and the caret never meets a
+// node it does not know.
+//
+//   n-range-mark[kind][surface][current]                        (the element)
+//   mark.range-mark[data-kind][data-current].range-mark--<surface>  (class markup, for an editor's own nodes)
+//   ::highlight(range-mark-<kind>)                              (the CSS Custom Highlight API: paint only)
+//
+// The plane is a highlight step; the line says the kind without colour: a
+// dashed underline for a suggestion, a box round locked text, a wavy
+// underline for a conflict. surface chooses which of the two cues show.
+// =============================================================================
+
+@use "sass:map";
+@use "../../foundations/base/mixins" as base;
+@use "../../foundations/semantics/typography/default" as typography;
+
+// plane: the highlight step under the text. line: the underline style. An
+// element boxes locked text instead (below); a highlight cannot draw a box,
+// so it underlines locked text with the solid line.
+$range-mark-kinds: (
+  "suggestion": (plane: var(--background-highlight), line: dashed),
+  "locked": (plane: var(--background-highlight-locked), line: solid),
+  "conflict": (plane: var(--background-highlight-conflict), line: wavy),
+);
+
+// The base is the suggestion: a host or a class with no kind reads as one.
+:is(n-range-mark, .range-mark) {
+  @include typography.inline-range-mark-style;
+}
+
+@each $kind, $values in $range-mark-kinds {
+  :is(n-range-mark[kind="#{$kind}"], .range-mark[data-kind="#{$kind}"]) {
+    background: map.get($values, plane);
+    text-decoration-style: map.get($values, line);
+  }
+}
+
+// Locked text is boxed, not underlined.
+:is(n-range-mark[kind="locked"], .range-mark[data-kind="locked"]) {
+  @include typography.inline-range-mark-box-style;
+}
+
+// The mark the reader is on, whatever its kind: the line keeps the kind.
+:is(n-range-mark[current]:not([current="false"]), .range-mark[data-current]) {
+  @include typography.inline-range-mark-current-style;
+}
+
+:is(n-range-mark[kind="locked"][current]:not([current="false"]), .range-mark[data-kind="locked"][data-current]) {
+  @include typography.inline-range-mark-box-current-style;
+}
+
+// A mark inside an underlined mark: the outer line still runs under the inner
+// words, so the inner line is drawn below it and both kinds read. A box does
+// not reach into the words inside it, so a mark inside locked text stays put.
+:is(n-range-mark:not([kind="locked"]), .range-mark:not([data-kind="locked"])) :is(n-range-mark, .range-mark) {
+  @include typography.inline-range-mark-nested-style;
+}
+
+// surface chooses the cues: filled-outlined (the default) shows the plane and
+// the line, filled the plane alone, outlined the line alone. Class markup
+// takes a modifier, as Tag does: data-surface marks a painted Surface. Each
+// rule weighs as much as the kind rules and follows them, so the surface wins.
+// Forced colours show both on every surface: the planes all become Mark there,
+// so the line is the only cue left that tells the kinds apart.
+@media (forced-colors: none) {
+  :is(n-range-mark[surface="filled"], .range-mark.range-mark--filled) {
+    margin-inline-start: var(--spacing-0);
+    margin-inline-end: var(--spacing-0);
+    padding-inline-start: var(--spacing-0);
+    padding-inline-end: var(--spacing-0);
+    text-decoration-line: none;
+    // a11y-focus: this outline is the locked box, not a focus ring; a mark never takes focus.
+    outline: none;
+  }
+
+  :is(n-range-mark[surface="outlined"], .range-mark.range-mark--outlined),
+  :is(n-range-mark[surface="outlined"][current]:not([current="false"]), .range-mark.range-mark--outlined[data-current]) {
+    background: transparent;
+  }
+}
+
+// What the mark is, in words, for assistive technology: generated text before
+// and after the range, out of view. Generated content is not in the document,
+// so the caret and a selection never land in it.
+:is(n-range-mark, .range-mark)[data-label]::before,
+:is(n-range-mark, .range-mark)[data-label-end]::after {
+  @include base.visually-hidden;
+}
+
+:is(n-range-mark, .range-mark)[data-label]::before {
+  content: attr(data-label) ": ";
+}
+
+:is(n-range-mark, .range-mark)[data-label-end]::after {
+  content: " (" attr(data-label-end) ")";
+}
+
+// ── CSS Custom Highlight API ────────────────────────────────────────────────
+// The same planes and lines for a range an editor cannot wrap in an element:
+// register a Highlight under one of these names. A highlight is paint only: it
+// has no role and no words, so the product says what the range is elsewhere.
+// It cannot draw a box, so locked text takes the solid underline.
+@each $kind, $values in $range-mark-kinds {
+  ::highlight(range-mark-#{$kind}) {
+    background-color: map.get($values, plane);
+    text-decoration-line: underline;
+    text-decoration-style: map.get($values, line);
+    text-decoration-color: var(--foreground-dim1);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+}
+
+// Register it with a higher priority than the kind it lies over.
+::highlight(range-mark-current) {
+  background-color: var(--background-highlight-current);
+  text-decoration-thickness: 0.16em;
+}

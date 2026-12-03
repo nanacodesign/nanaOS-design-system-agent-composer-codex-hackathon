@@ -1,0 +1,141 @@
+{
+  "_generated": "Generated from src/patterns/carousel/carousel.recipe.ts. Do not edit by hand.",
+  "name": "Carousel",
+  "slug": "carousel",
+  "owner": "pattern",
+  "guideSource": "src/patterns/carousel/carousel.guide.json",
+  "omitProps": [
+    "root"
+  ],
+  "tag": "n-carousel",
+  "description": "The official Web Component interface for the Carousel pattern.",
+  "version": "1.0.0",
+  "source": "src/patterns/carousel/carousel.recipe.ts",
+  "summary": "Compose public components through the shared Carousel runtime.",
+  "reconciliation": {
+    "signals": [
+      "carousel"
+    ],
+    "supported": [
+      "carousel"
+    ]
+  },
+  "props": [
+    {
+      "name": "navigation",
+      "attribute": "navigation",
+      "type": [
+        "pagination",
+        "tabs"
+      ],
+      "binding": "attribute",
+      "default": "pagination",
+      "description": "Selects numbered Pagination links or labeled Tabs as the navigation for the slides."
+    },
+    {
+      "name": "slideView",
+      "attribute": "slide-view",
+      "type": [
+        "single",
+        "peek"
+      ],
+      "binding": "attribute",
+      "default": "peek",
+      "description": "Selects whether the active slide appears alone or with partial previews of its previous and next slides."
+    },
+    {
+      "name": "slideSize",
+      "attribute": "slide-size",
+      "type": [
+        "fixed",
+        "fill"
+      ],
+      "binding": "attribute",
+      "default": "fixed",
+      "description": "fixed keeps the 480px Tabs lane; fill gives each slide the container's full inline size in single view with Tabs."
+    },
+    {
+      "name": "arrows",
+      "attribute": "arrows",
+      "type": "boolean",
+      "binding": "attribute",
+      "default": false,
+      "description": "Adds previous and next buttons that each move one slide. Pass arrows: true or false in mountCarousel options to override data-arrows; when omitted, its presence enables arrows and absence disables them. Remount to change this option."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "type": "Record<string, unknown> | string",
+      "binding": "attribute",
+      "default": "",
+      "description": "Runtime options as an object property or a JSON object attribute. Explicit scalar properties take precedence."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "binding": "attribute",
+      "default": "Carousel",
+      "description": "Accessible name for the slide collection."
+    }
+  ],
+  "variants": {
+    "navigation": [
+      "pagination",
+      "tabs"
+    ],
+    "slideView": [
+      "single",
+      "peek"
+    ],
+    "slideSize": [
+      "fixed",
+      "fill"
+    ]
+  },
+  "defaults": {
+    "navigation": "pagination",
+    "slideView": "peek",
+    "slideSize": "fixed",
+    "arrows": false,
+    "options": "",
+    "label": "Carousel"
+  },
+  "slots": [
+    {
+      "name": "default",
+      "description": "Product-owned content or existing pattern anatomy. Authored nodes retain their identity.",
+      "className": "carousel",
+      "element": "div"
+    }
+  ],
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "capabilities": {},
+  "accessibility": {
+    "ariaRequirements": [
+      "Composed public controls retain their accessible names and keyboard behavior."
+    ]
+  },
+  "semantics": {
+    "root": {
+      "element": "n-carousel",
+      "class": "carousel"
+    }
+  },
+  "constraints": [
+    "The host remains a pattern and delegates behavior to its existing runtime.",
+    "Object properties carry product data and callbacks; no product data is invented."
+  ],
+  "examples": [
+    {
+      "id": "host",
+      "title": "Carousel",
+      "group": "Carousel",
+      "html": "<div class=\"carousel\"></div>",
+      "webComponentHtml": "<n-carousel></n-carousel>"
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "_generated": "Generated from src/components/toast/toast.recipe.ts. Do not edit by hand.",
+  "name": "Toast",
+  "tag": "n-toast",
+  "description": "Stacked toast viewport with an imperative toast() API, hover-expand, timers, and swipe-to-dismiss.",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "position",
+      "attribute": "position",
+      "type": [
+        "top-left",
+        "top-center",
+        "top-right",
+        "bottom-left",
+        "bottom-center",
+        "bottom-right",
+        "center",
+        "right-center",
+        "left-center"
+      ],
+      "default": "bottom-right",
+      "description": "Viewport corner or edge that anchors the stack."
+    },
+    {
+      "name": "expand",
+      "attribute": "expand",
+      "type": "boolean",
+      "default": false,
+      "description": "Render the stack expanded by default."
+    },
+    {
+      "name": "visibleToasts",
+      "attribute": "visible-toasts",
+      "type": "string",
+      "default": "3",
+      "description": "Maximum number of visible toasts."
+    },
+    {
+      "name": "closeButton",
+      "attribute": "close-button",
+      "type": "boolean",
+      "default": false,
+      "description": "Show a close button on every toast."
+    },
+    {
+      "name": "richColors",
+      "attribute": "rich-colors",
+      "type": "boolean",
+      "default": false,
+      "description": "Tint toned toasts with status container surfaces."
+    },
+    {
+      "name": "duration",
+      "attribute": "duration",
+      "type": "string",
+      "default": "4000",
+      "description": "Default auto-dismiss delay in milliseconds."
+    },
+    {
+      "name": "name",
+      "attribute": "name",
+      "type": "string",
+      "default": "",
+      "description": "Routes toast(..., { target }) calls to this stack."
+    },
+    {
+      "name": "portal",
+      "attribute": "portal",
+      "type": "boolean",
+      "default": true,
+      "description": "Relocate the stack to document.body to escape ancestor stacking contexts."
+    },
+    {
+      "name": "containerLabel",
+      "attribute": "container-label",
+      "type": "string",
+      "default": "Notifications",
+      "description": "Accessible label for the live region."
+    },
+    {
+      "name": "hotkey",
+      "attribute": "hotkey",
+      "type": "string",
+      "default": "altKey+KeyT",
+      "description": "Keyboard chord that expands and focuses the stack."
+    },
+    {
+      "name": "closeLabel",
+      "attribute": "close-label",
+      "type": "string",
+      "default": "Close",
+      "description": "Accessible label for toast close buttons."
+    }
+  ],
+  "slots": {},
+  "tokens": {},
+  "states": [
+    "default",
+    "expanded",
+    "starting",
+    "ending",
+    "swiping",
+    "focus-visible"
+  ],
+  "variants": {
+    "position": [
+      "top-left",
+      "top-center",
+      "top-right",
+      "bottom-left",
+      "bottom-center",
+      "bottom-right",
+      "center",
+      "right-center",
+      "left-center"
+    ]
+  },
+  "defaults": {
+    "position": "bottom-right"
+  },
+  "capabilities": {
+    "interaction": {
+      "nativeControl": "button",
+      "roles": [
+        "region"
+      ],
+      "keyboard": [
+        "Alt+T",
+        "Escape",
+        "Tab",
+        "Enter",
+        "Space"
+      ],
+      "stateSync": [
+        "data-expanded",
+        "data-front",
+        "data-visible",
+        "data-position-y",
+        "data-position-x"
+      ]
+    },
+    "motion": {
+      "enter": {
+        "hook": "presence-attr",
+        "semantic": "enter-300"
+      },
+      "exit": {
+        "hook": "presence-attr",
+        "semantic": "exit-200"
+      },
+      "reducedMotion": "instant"
+    },
+    "overlay": {
+      "modal": false,
+      "portal": "body"
+    }
+  },
+  "examples": {
+    "default": {
+      "title": "Default",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"bottom\" data-position-x=\"right\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\"><div class=\"toast\" data-message-tone=\"note\"><div class=\"toast__content\"><p class=\"toast__title\">Event created</p><p class=\"toast__description\">Monday, June 15 at 9:00.</p></div><button class=\"toast__close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></div></li></ol>",
+      "webComponentHtml": "<n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-default').show({ heading: 'Event created', description: 'Monday, June 15 at 9:00.' })\">Show toast</n-button><n-toast id=\"demo-toast-default\"></n-toast>"
+    },
+    "tones": {
+      "title": "Message tones",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"bottom\" data-position-x=\"right\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\" data-message-tone=\"success\"><div class=\"toast\" data-message-tone=\"success\"><span class=\"toast__icon\"><span class=\"icon\" aria-hidden=\"true\">check_circle</span></span><div class=\"toast__content\"><p class=\"toast__title\">Saved</p><p class=\"toast__description\">The component is ready.</p></div><button class=\"toast__close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></div></li><li class=\"toast-viewport__item\" tabindex=\"0\" data-visible=\"\" data-message-tone=\"danger\"><div class=\"toast\" data-message-tone=\"danger\"><span class=\"toast__icon\"><span class=\"icon\" aria-hidden=\"true\">error</span></span><div class=\"toast__content\"><p class=\"toast__title\">Upload failed</p><p class=\"toast__description\">Try again after checking the file size.</p></div><button class=\"toast__close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></div></li></ol>",
+      "webComponentHtml": "<div style=\"display:flex;flex-wrap:wrap;gap:var(--spacing-8);\"><n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-tones').show({ heading: 'Saved', description: 'The component is ready.', messageTone: 'success' })\">Success</n-button><n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-tones').show({ heading: 'Check details', messageTone: 'warning' })\">Warning</n-button><n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-tones').show({ heading: 'Upload failed', messageTone: 'danger' })\">Danger</n-button><n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-tones').show({ heading: 'Heads up', messageTone: 'note' })\">Note</n-button></div><n-toast id=\"demo-toast-tones\"></n-toast>"
+    },
+    "action": {
+      "title": "Action and cancel",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"bottom\" data-position-x=\"right\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\"><div class=\"toast\" data-message-tone=\"note\"><div class=\"toast__content\"><p class=\"toast__title\">Moved</p><p class=\"toast__description\">The component was moved to Drafts.</p></div><button class=\"toast__close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button><div class=\"toast__buttons\"><button class=\"toast__cancel\" type=\"button\">Dismiss</button><button class=\"toast__action\" type=\"button\">Undo</button></div></div></li></ol>",
+      "webComponentHtml": "<n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-action').show({ heading: 'Moved', description: 'The component was moved to Drafts.', action: { label: 'Undo' }, cancel: { label: 'Dismiss' } })\">Show action toast</n-button><n-toast id=\"demo-toast-action\"></n-toast>"
+    },
+    "promise": {
+      "title": "Promise",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"bottom\" data-position-x=\"right\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\"><div class=\"toast\" data-type=\"loading\"><span class=\"toast__icon\"><span class=\"spinner\" data-size=\"16\" aria-hidden=\"true\"><span class=\"spinner__icon\"></span></span></span><div class=\"toast__content\"><p class=\"toast__title\">Saving changes…</p></div></div></li></ol>",
+      "webComponentHtml": "<n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-promise').promiseToast(new Promise(function (resolve) { setTimeout(resolve, 1600); }), { loading: 'Saving changes…', success: 'Changes saved', error: 'Could not save' })\">Save with promise</n-button><n-toast id=\"demo-toast-promise\"></n-toast>"
+    },
+    "close-button": {
+      "title": "Close button",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"bottom\" data-position-x=\"right\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\"><div class=\"toast\" data-message-tone=\"note\"><div class=\"toast__content\"><p class=\"toast__title\">Scheduled</p><p class=\"toast__description\">Your job will run in the background.</p></div><button class=\"toast__close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></div></li></ol>",
+      "webComponentHtml": "<n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-close').show({ heading: 'Scheduled', description: 'Your job will run in the background.' })\">Show toast</n-button><n-toast id=\"demo-toast-close\" close-button></n-toast>"
+    },
+    "rich-colors": {
+      "title": "Rich colors",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"bottom\" data-position-x=\"right\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\" data-message-tone=\"success\"><div class=\"toast\" data-message-tone=\"success\" data-rich-colors=\"\"><span class=\"toast__icon\"><span class=\"icon\" aria-hidden=\"true\">check_circle</span></span><div class=\"toast__content\"><p class=\"toast__title\">Saved</p><p class=\"toast__description\">The component is ready.</p></div><button class=\"toast__close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></div></li></ol>",
+      "webComponentHtml": "<n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-rich').show({ heading: 'Saved', description: 'The component is ready.', messageTone: 'success' })\">Show rich toast</n-button><n-toast id=\"demo-toast-rich\" rich-colors></n-toast>"
+    },
+    "duration": {
+      "title": "Custom duration",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"bottom\" data-position-x=\"right\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\"><div class=\"toast\" data-message-tone=\"note\"><div class=\"toast__content\"><p class=\"toast__title\">Stays for 8 seconds</p><p class=\"toast__description\">Per-toast duration overrides the stack default.</p></div></div></li></ol>",
+      "webComponentHtml": "<div style=\"display:flex;flex-wrap:wrap;gap:var(--spacing-8);\"><n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-duration').show({ heading: 'Gone in 1.5 seconds', duration: 1500 })\">1.5s toast</n-button><n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-duration').show({ heading: 'Stays for 8 seconds', duration: 8000 })\">8s toast</n-button></div><n-toast id=\"demo-toast-duration\"></n-toast>"
+    },
+    "persistent": {
+      "title": "Persistent",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"bottom\" data-position-x=\"right\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\"><div class=\"toast\" data-message-tone=\"note\"><div class=\"toast__content\"><p class=\"toast__title\">Build finished</p><p class=\"toast__description\">Stays until you dismiss it.</p></div><button class=\"toast__close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></div></li></ol>",
+      "webComponentHtml": "<n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-persistent').show({ heading: 'Build finished', description: 'Stays until you dismiss it.', duration: Infinity })\">Show persistent toast</n-button><n-toast id=\"demo-toast-persistent\" close-button></n-toast>"
+    },
+    "expand": {
+      "title": "Expanded stack",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"bottom\" data-position-x=\"right\" data-expanded=\"\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\"><div class=\"toast\" data-message-tone=\"note\"><div class=\"toast__content\"><p class=\"toast__title\">Second</p></div></div></li><li class=\"toast-viewport__item\" tabindex=\"0\" data-visible=\"\"><div class=\"toast\" data-message-tone=\"note\"><div class=\"toast__content\"><p class=\"toast__title\">First</p></div></div></li></ol>",
+      "webComponentHtml": "<n-button surface=\"outlined\" onclick=\"var el = document.getElementById('demo-toast-expand'); el.show({ heading: 'First' }); el.show({ heading: 'Second' });\">Show two toasts</n-button><n-toast id=\"demo-toast-expand\" expand></n-toast>"
+    },
+    "position-top-left": {
+      "title": "Top left",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"top\" data-position-x=\"left\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\"><div class=\"toast\" data-message-tone=\"note\"><div class=\"toast__content\"><p class=\"toast__title\">Top left</p></div></div></li></ol>",
+      "webComponentHtml": "<n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-tl').show({ heading: 'Top left' })\">Show toast</n-button><n-toast id=\"demo-toast-tl\" position=\"top-left\"></n-toast>"
+    },
+    "position-top-center": {
+      "title": "Top center",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"top\" data-position-x=\"center\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\"><div class=\"toast\" data-message-tone=\"note\"><div class=\"toast__content\"><p class=\"toast__title\">Top center</p></div></div></li></ol>",
+      "webComponentHtml": "<n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-tc').show({ heading: 'Top center' })\">Show toast</n-button><n-toast id=\"demo-toast-tc\" position=\"top-center\"></n-toast>"
+    },
+    "position-top-right": {
+      "title": "Top right",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"top\" data-position-x=\"right\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\"><div class=\"toast\" data-message-tone=\"note\"><div class=\"toast__content\"><p class=\"toast__title\">Top right</p></div></div></li></ol>",
+      "webComponentHtml": "<n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-tr').show({ heading: 'Top right' })\">Show toast</n-button><n-toast id=\"demo-toast-tr\" position=\"top-right\"></n-toast>"
+    },
+    "position-bottom-left": {
+      "title": "Bottom left",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"bottom\" data-position-x=\"left\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\"><div class=\"toast\" data-message-tone=\"note\"><div class=\"toast__content\"><p class=\"toast__title\">Bottom left</p></div></div></li></ol>",
+      "webComponentHtml": "<n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-bl').show({ heading: 'Bottom left' })\">Show toast</n-button><n-toast id=\"demo-toast-bl\" position=\"bottom-left\"></n-toast>"
+    },
+    "position-bottom-center": {
+      "title": "Bottom center",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"bottom\" data-position-x=\"center\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\"><div class=\"toast\" data-message-tone=\"note\"><div class=\"toast__content\"><p class=\"toast__title\">Bottom center</p></div></div></li></ol>",
+      "webComponentHtml": "<n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-bc').show({ heading: 'Bottom center' })\">Show toast</n-button><n-toast id=\"demo-toast-bc\" position=\"bottom-center\"></n-toast>"
+    },
+    "position-bottom-right": {
+      "title": "Bottom right",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"bottom\" data-position-x=\"right\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\"><div class=\"toast\" data-message-tone=\"note\"><div class=\"toast__content\"><p class=\"toast__title\">Bottom right</p></div></div></li></ol>",
+      "webComponentHtml": "<n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-br').show({ heading: 'Bottom right' })\">Show toast</n-button><n-toast id=\"demo-toast-br\" position=\"bottom-right\"></n-toast>"
+    },
+    "position-center": {
+      "title": "Center",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"center\" data-position-x=\"center\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\"><div class=\"toast\" data-message-tone=\"note\"><div class=\"toast__content\"><p class=\"toast__title\">Center</p></div></div></li></ol>",
+      "webComponentHtml": "<n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-c').show({ heading: 'Center' })\">Show toast</n-button><n-toast id=\"demo-toast-c\" position=\"center\"></n-toast>"
+    },
+    "position-right-center": {
+      "title": "Right center",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"center\" data-position-x=\"right\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\"><div class=\"toast\" data-message-tone=\"note\"><div class=\"toast__content\"><p class=\"toast__title\">Right center</p></div></div></li></ol>",
+      "webComponentHtml": "<n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-rc').show({ heading: 'Right center' })\">Show toast</n-button><n-toast id=\"demo-toast-rc\" position=\"right-center\"></n-toast>"
+    },
+    "position-left-center": {
+      "title": "Left center",
+      "html": "<ol class=\"toast-viewport\" data-position-y=\"center\" data-position-x=\"left\"><li class=\"toast-viewport__item\" tabindex=\"0\" data-front=\"\" data-visible=\"\"><div class=\"toast\" data-message-tone=\"note\"><div class=\"toast__content\"><p class=\"toast__title\">Left center</p></div></div></li></ol>",
+      "webComponentHtml": "<n-button surface=\"outlined\" onclick=\"document.getElementById('demo-toast-lc').show({ heading: 'Left center' })\">Show toast</n-button><n-toast id=\"demo-toast-lc\" position=\"left-center\"></n-toast>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "The viewport is one polite live region: aria-live='polite', aria-relevant='additions text', aria-atomic='false', labelled with the container label plus the hotkey hint.",
+      "Toast items are focusable (tabindex='0') and carry no per-item live role; announcements come from the region.",
+      "The hotkey (default alt+T) expands and focuses the stack; Escape collapses it without dismissing toasts.",
+      "Close, action, and cancel controls are native buttons with explicit accessible labels."
+    ],
+    "min-target-size": "{target-size.semantic.32}",
+    "requires-focus-visible": true
+  },
+  "constraints": [
+    "Inspired by Sonner by Emil Kowalski (MIT, Copyright (c) 2023 Emil Kowalski); reimplemented from scratch on nanaOS tokens.",
+    "The stack is data-driven: spawn toasts through the imperative toast() module API or the element's show()/promiseToast() methods; never author .toast-viewport markup by hand.",
+    "Auto-dismiss timers pause while the stack is hovered or focused-by-hotkey, while a toast is being swiped, and while the document is hidden.",
+    "Swipe-to-dismiss tracks the pointer along the axis allowed by the stack position; releases below 45px and 0.11px/ms snap back.",
+    "Toast items reuse the Toast component's class anatomy; per-item stacking offsets are JS-driven runtime custom properties.",
+    "Motion uses intent tokens only (--enter-300, --exit-300, --enter-150); components reference semantic tokens, never primitives.",
+    "Per-toast `duration` overrides the stack default (4000ms); `0` falls back to the stack default, as in Sonner, `Infinity` keeps the toast until explicitly dismissed — persistent toasts must keep a close affordance (closeButton, action, or swipe)."
+  ],
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "toast"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-toast"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "position",
+        "selector": "n-toast",
+        "attribute": "position",
+        "renders": null
+      },
+      {
+        "option": "expand",
+        "selector": "n-toast",
+        "attribute": "expand",
+        "renders": null
+      },
+      {
+        "option": "visibleToasts",
+        "selector": "n-toast",
+        "attribute": "visible-toasts",
+        "renders": null
+      },
+      {
+        "option": "closeButton",
+        "selector": "n-toast",
+        "attribute": "close-button",
+        "renders": null
+      },
+      {
+        "option": "richColors",
+        "selector": "n-toast",
+        "attribute": "rich-colors",
+        "renders": null
+      },
+      {
+        "option": "duration",
+        "selector": "n-toast",
+        "attribute": "duration",
+        "renders": null
+      },
+      {
+        "option": "name",
+        "selector": "n-toast",
+        "attribute": "name",
+        "renders": null
+      },
+      {
+        "option": "portal",
+        "selector": "n-toast",
+        "attribute": "portal",
+        "renders": null
+      },
+      {
+        "option": "containerLabel",
+        "selector": "n-toast",
+        "attribute": "container-label",
+        "renders": null
+      },
+      {
+        "option": "hotkey",
+        "selector": "n-toast",
+        "attribute": "hotkey",
+        "renders": null
+      },
+      {
+        "option": "closeLabel",
+        "selector": "n-toast",
+        "attribute": "close-label",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Toast: Stacked notifications with timed dismissal, gestures, promise states, and viewport positioning.",
+        "signals": [
+          "toast",
+          "snackbar",
+          "notification",
+          "flash-message"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "The viewport is one polite live region: aria-live='polite', aria-relevant='additions text', aria-atomic='false', labelled with the container label plus the hotkey hint.",
+        "when": null
+      },
+      {
+        "check": "Toast items are focusable (tabindex='0') and carry no per-item live role; announcements come from the region.",
+        "when": null
+      },
+      {
+        "check": "The hotkey (default alt+T) expands and focuses the stack; Escape collapses it without dismissing toasts.",
+        "when": null
+      },
+      {
+        "check": "Interactive targets meet {target-size.semantic.32}.",
+        "when": null
+      },
+      {
+        "check": "n-toast matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "toast-viewport"
+    ]
+  }
+}

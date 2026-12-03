@@ -1,0 +1,1027 @@
+{
+  "_generated": "Generated from src/components/slider/slider.recipe.ts. Do not edit by hand.",
+  "name": "Slider",
+  "tag": "n-slider",
+  "description": "Pick one value, or a start and an end value, from a continuous or stepped range by dragging a thumb along a track.",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "handle",
+      "attribute": "handle",
+      "type": [
+        "inset",
+        "bar",
+        "dot"
+      ],
+      "default": "bar",
+      "description": "The shape of what you drag. inset rides a round white knob inside one filled pill track; the knob fills the track height and stretches while pressed. bar stands a slim handle, taller than the track, in a gap between the active and inactive track pieces, after the Material 3 Expressive slider; the bar narrows while pressed, and with marks=steps a dot marks the inactive end. dot rides a round thumb over a thin track inside a state layer that shows on hover, focus, and press, after the Material 3 slider before Expressive (material-web md-slider)."
+    },
+    {
+      "name": "appearance",
+      "attribute": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "default": "neutral",
+      "description": "The filled track and, with the Material handles, the handle or thumb, its state layer, and the thumb value bubble read the --action-primary family. neutral sets that family to the System primary, brand to the Brand primary. The knob, marks, focus, and disabled paint remain System-owned."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "Volume",
+      "description": "Visible label at the start of the header, in foreground-dim1 beside the value. Leave it blank inside Field, which then names the control."
+    },
+    {
+      "name": "showLabel",
+      "attribute": "show-label",
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the label visibly at the start of the header. Off by default: the label stays visually hidden and still names the slider."
+    },
+    {
+      "name": "showValueIndicator",
+      "attribute": "show-value-indicator",
+      "type": [
+        "always",
+        "active",
+        "never"
+      ],
+      "default": "always",
+      "description": "When the value indicator shows the current value; with range it reads start–end. always, the default, keeps it in the header, where valuePosition places it; on a stepped range the whole changed value rises together. active shows it only while the thumb is pressed, dragged, or keyboard-focused (handle=dot also on hover), riding above the thumb and hidden on release, as the Material 3 value indicator does. never hides it. valueIndicatorSurface paints it. It repeats the accessible value, so screen readers skip it."
+    },
+    {
+      "name": "valueIndicatorSurface",
+      "attribute": "value-indicator-surface",
+      "type": [
+        "transparent",
+        "filled",
+        "outlined"
+      ],
+      "default": "transparent",
+      "description": "How the value indicator is painted, the same whether it is always shown or shown while the thumb is used. transparent is text in foreground-dim1, matching the start and end slots; filled is the Material value indicator, an inverse-surface pill for handle=inset and handle=bar and a bubble in the thumb color with a pointer for handle=dot; outlined is the same pill with a hairline border and default ink."
+    },
+    {
+      "name": "valuePosition",
+      "attribute": "value-position",
+      "type": [
+        "center",
+        "end",
+        "thumb"
+      ],
+      "default": "thumb",
+      "description": "Where the always-shown value indicator sits. center emphasizes it centered above the track in body text with medium emphasis; end puts it at the end of the label row in body text; thumb rides it above the thumb in its own row, kept inside the slider's edges."
+    },
+    {
+      "name": "valueText",
+      "attribute": "value-text",
+      "type": "string",
+      "default": "",
+      "description": "Readable text for the current value, such as Medium for a stepped effort level. It is shown as the value and announced as aria-valuetext. Blank shows and announces the number. It applies to the single value; a range shows and announces its numbers."
+    },
+    {
+      "name": "value",
+      "attribute": "value",
+      "type": "string",
+      "default": "50",
+      "description": "Current value. It is clamped to min and max and snapped to the nearest step. Ignored with range."
+    },
+    {
+      "name": "range",
+      "attribute": "range",
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a start and an end thumb that pick a range instead of one value, with every handle. The active track runs between the thumbs, each thumb wraps its own native range input, the start never passes the end, and slider-change and slider-commit also carry thumb, valueStart, and valueEnd."
+    },
+    {
+      "name": "valueStart",
+      "attribute": "value-start",
+      "type": "string",
+      "default": "25",
+      "description": "range only: the start thumb's value. It is clamped to min and max, snapped to the nearest step, and held at or below valueEnd."
+    },
+    {
+      "name": "valueEnd",
+      "attribute": "value-end",
+      "type": "string",
+      "default": "75",
+      "description": "range only: the end thumb's value. It is clamped to min and max and snapped to the nearest step."
+    },
+    {
+      "name": "labelStart",
+      "attribute": "label-start",
+      "type": "string",
+      "default": "Start",
+      "description": "range only: names the start thumb after the label for assistive technology (Price Start), such as Minimum. It is never shown."
+    },
+    {
+      "name": "labelEnd",
+      "attribute": "label-end",
+      "type": "string",
+      "default": "End",
+      "description": "range only: names the end thumb after the label for assistive technology (Price End), such as Maximum. It is never shown."
+    },
+    {
+      "name": "min",
+      "attribute": "min",
+      "type": "string",
+      "default": "0",
+      "description": "Lowest value."
+    },
+    {
+      "name": "max",
+      "attribute": "max",
+      "type": "string",
+      "default": "100",
+      "description": "Highest value."
+    },
+    {
+      "name": "step",
+      "attribute": "step",
+      "type": "string",
+      "default": "1",
+      "description": "Distance between selectable values."
+    },
+    {
+      "name": "marks",
+      "attribute": "marks",
+      "type": [
+        "none",
+        "steps"
+      ],
+      "default": "steps",
+      "description": "none shows the track alone; steps shows a dot at every selectable value, up to 25 dots."
+    },
+    {
+      "name": "icon",
+      "attribute": "icon",
+      "type": "string",
+      "default": "",
+      "description": "handle=bar from track size 40 with a single value only: a Material Symbols glyph inset at the start of the track that never moves; the handle passes over it (M3 inset icon: 24 at 40 and 56, 32 at 96). It is decorative and never names the slider. Track size 16 and 24, handle=inset, handle=dot, and range render no icon."
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Text size of the label, the value indicator, and the start and end content; trackSize auto follows it. An omitted size follows the nearest size context, else 16."
+    },
+    {
+      "name": "trackSize",
+      "attribute": "track-size",
+      "type": [
+        "auto",
+        "16",
+        "24",
+        "40",
+        "56",
+        "96"
+      ],
+      "default": "16",
+      "description": "Track height of the inset and bar handles, after the Material 3 Expressive sizes XS to XL; the handle height, the outer corner, and the inset icon follow it. auto follows the resolved size (an omitted size reads the nearest size context): 16 at size 14, 24 at 16, 40 at 18. handle=dot keeps its one Material geometry."
+    },
+    {
+      "name": "disabled",
+      "attribute": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable user interaction."
+    },
+    {
+      "name": "readOnly",
+      "attribute": "read-only",
+      "type": "boolean",
+      "default": false,
+      "description": "Prevent user changes while keeping the value focusable and readable."
+    },
+    {
+      "name": "name",
+      "attribute": "name",
+      "type": "string",
+      "default": "",
+      "description": "Native form field name for the range input; with range, the fallback for nameStart and nameEnd."
+    },
+    {
+      "name": "nameStart",
+      "attribute": "name-start",
+      "type": "string",
+      "default": "",
+      "description": "range only: form field name of the start thumb's range input. Blank falls back to name."
+    },
+    {
+      "name": "nameEnd",
+      "attribute": "name-end",
+      "type": "string",
+      "default": "",
+      "description": "range only: form field name of the end thumb's range input. Blank falls back to nameStart, then name."
+    },
+    {
+      "name": "form",
+      "attribute": "form",
+      "type": "string",
+      "default": "",
+      "description": "Optional owner form id for the range input."
+    }
+  ],
+  "slots": {
+    "start": "Content before the track that names the start of the range, such as the unit 0 or a volume_mute icon through the Icon component. It reads in the size's body text in foreground-dim1 and is decorative; the label and the native range still carry the values.",
+    "end": "Content after the track that names the end of the range, such as the unit 100 or a volume_up icon. It mirrors in RTL with the track."
+  },
+  "tokens": {},
+  "states": [
+    "rest",
+    "pressed",
+    "dragging",
+    "focus-visible",
+    "disabled",
+    "readonly"
+  ],
+  "variants": {
+    "handle": [
+      "inset",
+      "bar",
+      "dot"
+    ],
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "marks": [
+      "none",
+      "steps"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "trackSize": [
+      "auto",
+      "16",
+      "24",
+      "40",
+      "56",
+      "96"
+    ],
+    "valuePosition": [
+      "center",
+      "end",
+      "thumb"
+    ],
+    "valueIndicatorSurface": [
+      "transparent",
+      "filled",
+      "outlined"
+    ],
+    "showValueIndicator": [
+      "always",
+      "active",
+      "never"
+    ]
+  },
+  "defaults": {
+    "handle": "bar",
+    "appearance": "neutral",
+    "label": "Volume",
+    "showLabel": false,
+    "showValueIndicator": "always",
+    "valueIndicatorSurface": "transparent",
+    "valuePosition": "thumb",
+    "valueText": "",
+    "value": "50",
+    "range": false,
+    "valueStart": "25",
+    "valueEnd": "75",
+    "labelStart": "Start",
+    "labelEnd": "End",
+    "min": "0",
+    "max": "100",
+    "step": "1",
+    "marks": "steps",
+    "icon": "",
+    "size": "16",
+    "trackSize": "16",
+    "disabled": false,
+    "readOnly": false,
+    "name": "",
+    "nameStart": "",
+    "nameEnd": "",
+    "form": ""
+  },
+  "capabilities": {
+    "interaction": {
+      "nativeControl": "input[type=range]",
+      "roles": [
+        "slider"
+      ],
+      "keyboard": [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown",
+        "Home",
+        "End",
+        "PageUp",
+        "PageDown"
+      ],
+      "event": "slider-change",
+      "stateSync": [
+        "aria-valuenow",
+        "aria-valuetext",
+        "aria-valuemin",
+        "aria-valuemax",
+        "data-pressed",
+        "data-dragging",
+        "data-disabled",
+        "data-readonly",
+        "data-handle",
+        "data-size",
+        "data-track-size",
+        "data-marks",
+        "data-value-position",
+        "data-value-indicator",
+        "data-value-indicator-surface",
+        "data-icon",
+        "data-range",
+        "data-active",
+        "data-on-top"
+      ]
+    },
+    "motion": {
+      "enter": {
+        "hook": "presence-attr",
+        "semantic": "enter-150"
+      },
+      "exit": {
+        "hook": "presence-attr",
+        "semantic": "exit-150"
+      },
+      "reducedMotion": "instant"
+    }
+  },
+  "examples": {
+    "default": {
+      "title": "Default",
+      "html": "<n-slider handle=\"bar\" appearance=\"neutral\" size=\"16\" track-size=\"16\" marks=\"steps\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" value-text=\"Medium\" show-value-indicator=\"always\" value-indicator-surface=\"transparent\" value-position=\"thumb\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"><span slot=\"start\">Low</span><span slot=\"end\">Ultra</span></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"bar\" appearance=\"neutral\" size=\"16\" track-size=\"16\" marks=\"steps\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" value-text=\"Medium\" show-value-indicator=\"always\" value-indicator-surface=\"transparent\" value-position=\"thumb\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"><span slot=\"start\">Low</span><span slot=\"end\">Ultra</span></n-slider>"
+    },
+    "handle-inset": {
+      "title": "Inset",
+      "html": "<n-slider handle=\"inset\" label=\"Volume\" value=\"40\"></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"inset\" label=\"Volume\" value=\"40\"></n-slider>"
+    },
+    "handle-bar": {
+      "title": "Bar",
+      "html": "<n-slider handle=\"bar\" label=\"Volume\" value=\"40\"></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"bar\" label=\"Volume\" value=\"40\"></n-slider>"
+    },
+    "handle-bar-steps": {
+      "title": "Bar with marks",
+      "html": "<n-slider handle=\"bar\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" marks=\"steps\" value-text=\"High\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"bar\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" marks=\"steps\" value-text=\"High\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>"
+    },
+    "handle-dot": {
+      "title": "Dot",
+      "html": "<n-slider handle=\"dot\" label=\"Volume\" value=\"40\"></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"dot\" label=\"Volume\" value=\"40\"></n-slider>"
+    },
+    "handle-dot-steps": {
+      "title": "Dot with marks",
+      "html": "<n-slider handle=\"dot\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" marks=\"steps\" value-text=\"High\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"dot\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" marks=\"steps\" value-text=\"High\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>"
+    },
+    "range-inset": {
+      "title": "Range",
+      "html": "<n-slider range label=\"Price\" value-start=\"20\" value-end=\"60\" label-start=\"Minimum\" label-end=\"Maximum\" name-start=\"price-min\" name-end=\"price-max\"></n-slider>",
+      "webComponentHtml": "<n-slider range label=\"Price\" value-start=\"20\" value-end=\"60\" label-start=\"Minimum\" label-end=\"Maximum\" name-start=\"price-min\" name-end=\"price-max\"></n-slider>"
+    },
+    "range-bar": {
+      "title": "Range on a bar slider",
+      "html": "<n-slider range handle=\"bar\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value-start=\"1\" value-end=\"3\" marks=\"steps\"></n-slider>",
+      "webComponentHtml": "<n-slider range handle=\"bar\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value-start=\"1\" value-end=\"3\" marks=\"steps\"></n-slider>"
+    },
+    "range-dot": {
+      "title": "Range on a dot slider",
+      "html": "<n-slider range handle=\"dot\" label=\"Price\" value-start=\"20\" value-end=\"60\" show-value-indicator=\"active\" value-indicator-surface=\"filled\"></n-slider>",
+      "webComponentHtml": "<n-slider range handle=\"dot\" label=\"Price\" value-start=\"20\" value-end=\"60\" show-value-indicator=\"active\" value-indicator-surface=\"filled\"></n-slider>"
+    },
+    "range-dot-overlap": {
+      "title": "Range thumbs that meet",
+      "html": "<n-slider range handle=\"dot\" label=\"Price\" value-start=\"50\" value-end=\"50\"></n-slider>",
+      "webComponentHtml": "<n-slider range handle=\"dot\" label=\"Price\" value-start=\"50\" value-end=\"50\"></n-slider>"
+    },
+    "track-size-16": {
+      "title": "Extra small track",
+      "html": "<n-slider handle=\"bar\" track-size=\"16\" label=\"Volume\" value=\"40\"></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"bar\" track-size=\"16\" label=\"Volume\" value=\"40\"></n-slider>"
+    },
+    "track-size-auto": {
+      "title": "Track size that follows size",
+      "html": "<n-slider handle=\"bar\" track-size=\"auto\" label=\"Volume\" value=\"40\"></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"bar\" track-size=\"auto\" label=\"Volume\" value=\"40\"></n-slider>"
+    },
+    "track-size-40": {
+      "title": "Medium track with an inset icon",
+      "html": "<n-slider handle=\"bar\" track-size=\"40\" label=\"Volume\" value=\"60\" icon=\"volume_up\"></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"bar\" track-size=\"40\" label=\"Volume\" value=\"60\" icon=\"volume_up\"></n-slider>"
+    },
+    "track-size-56": {
+      "title": "Large track",
+      "html": "<n-slider handle=\"bar\" track-size=\"56\" label=\"Volume\" value=\"60\" icon=\"volume_up\"></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"bar\" track-size=\"56\" label=\"Volume\" value=\"60\" icon=\"volume_up\"></n-slider>"
+    },
+    "track-size-96": {
+      "title": "Extra large track for a hero moment",
+      "html": "<n-slider handle=\"bar\" track-size=\"96\" label=\"Volume\" value=\"60\" icon=\"volume_up\"></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"bar\" track-size=\"96\" label=\"Volume\" value=\"60\" icon=\"volume_up\"></n-slider>"
+    },
+    "track-size-inset-56": {
+      "title": "Large inset track",
+      "html": "<n-slider handle=\"inset\" track-size=\"56\" label=\"Volume\" value=\"40\"></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"inset\" track-size=\"56\" label=\"Volume\" value=\"40\"></n-slider>"
+    },
+    "value-indicator-transparent": {
+      "title": "Plain value indicator",
+      "html": "<n-slider show-label show-value-indicator=\"always\" label=\"Volume\" value=\"40\" value-indicator-surface=\"transparent\"></n-slider>",
+      "webComponentHtml": "<n-slider show-label show-value-indicator=\"always\" label=\"Volume\" value=\"40\" value-indicator-surface=\"transparent\"></n-slider>"
+    },
+    "value-indicator-filled": {
+      "title": "Filled value indicator",
+      "html": "<n-slider show-label show-value-indicator=\"always\" handle=\"bar\" label=\"Volume\" value=\"40\" value-indicator-surface=\"filled\"></n-slider>",
+      "webComponentHtml": "<n-slider show-label show-value-indicator=\"always\" handle=\"bar\" label=\"Volume\" value=\"40\" value-indicator-surface=\"filled\"></n-slider>"
+    },
+    "value-indicator-outlined": {
+      "title": "Outlined value indicator above the thumb",
+      "html": "<n-slider show-label show-value-indicator=\"always\" label=\"Volume\" value=\"40\" value-indicator-surface=\"outlined\" value-position=\"thumb\"></n-slider>",
+      "webComponentHtml": "<n-slider show-label show-value-indicator=\"always\" label=\"Volume\" value=\"40\" value-indicator-surface=\"outlined\" value-position=\"thumb\"></n-slider>"
+    },
+    "value-indicator-dot-bubble": {
+      "title": "Dot bubble above the thumb",
+      "html": "<n-slider show-label show-value-indicator=\"always\" handle=\"dot\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" marks=\"steps\" value-text=\"High\" value-indicator-surface=\"filled\" value-position=\"thumb\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>",
+      "webComponentHtml": "<n-slider show-label show-value-indicator=\"always\" handle=\"dot\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" marks=\"steps\" value-text=\"High\" value-indicator-surface=\"filled\" value-position=\"thumb\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>"
+    },
+    "value-indicator-while-used": {
+      "title": "Value indicator only while the thumb is used",
+      "html": "<n-slider handle=\"bar\" label=\"Volume\" value=\"40\" show-value-indicator=\"active\" value-indicator-surface=\"filled\"></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"bar\" label=\"Volume\" value=\"40\" show-value-indicator=\"active\" value-indicator-surface=\"filled\"></n-slider>"
+    },
+    "value-indicator-dot-while-used": {
+      "title": "Dot bubble only while the thumb is used",
+      "html": "<n-slider handle=\"dot\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" marks=\"steps\" value-text=\"High\" show-value-indicator=\"active\" value-indicator-surface=\"filled\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"dot\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" marks=\"steps\" value-text=\"High\" show-value-indicator=\"active\" value-indicator-surface=\"filled\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>"
+    },
+    "value-indicator-hidden": {
+      "title": "No value indicator",
+      "html": "<n-slider label=\"Volume\" value=\"40\" show-value-indicator=\"never\"></n-slider>",
+      "webComponentHtml": "<n-slider label=\"Volume\" value=\"40\" show-value-indicator=\"never\"></n-slider>"
+    },
+    "icon": {
+      "title": "Inset icon",
+      "html": "<n-slider handle=\"bar\" track-size=\"40\" label=\"Volume\" value=\"60\" icon=\"volume_up\"></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"bar\" track-size=\"40\" label=\"Volume\" value=\"60\" icon=\"volume_up\"></n-slider>"
+    },
+    "icon-inactive": {
+      "title": "Inset icon on the inactive track",
+      "html": "<n-slider handle=\"bar\" track-size=\"40\" label=\"Volume\" value=\"5\" icon=\"volume_up\"></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"bar\" track-size=\"40\" label=\"Volume\" value=\"5\" icon=\"volume_up\"></n-slider>"
+    },
+    "edges-units": {
+      "title": "Units at both ends",
+      "html": "<n-slider show-label show-value-indicator=\"always\" label=\"Text lightness, OKLCH L\" value=\"100\" value-position=\"end\"><span slot=\"start\">0</span><span slot=\"end\">100</span></n-slider>",
+      "webComponentHtml": "<n-slider show-label show-value-indicator=\"always\" label=\"Text lightness, OKLCH L\" value=\"100\" value-position=\"end\"><span slot=\"start\">0</span><span slot=\"end\">100</span></n-slider>"
+    },
+    "edges-icons": {
+      "title": "Icons at both ends",
+      "html": "<n-slider handle=\"bar\" label=\"Volume\" value=\"40\"><span slot=\"start\" class=\"icon\" aria-hidden=\"true\">volume_mute</span><span slot=\"end\" class=\"icon\" aria-hidden=\"true\">volume_up</span></n-slider>",
+      "webComponentHtml": "<n-slider handle=\"bar\" label=\"Volume\" value=\"40\"><span slot=\"start\" class=\"icon\" aria-hidden=\"true\">volume_mute</span><span slot=\"end\" class=\"icon\" aria-hidden=\"true\">volume_up</span></n-slider>"
+    },
+    "steps": {
+      "title": "Stepped with marks",
+      "html": "<n-slider label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" marks=\"steps\" value-text=\"Medium\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>",
+      "webComponentHtml": "<n-slider label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" marks=\"steps\" value-text=\"Medium\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>"
+    },
+    "marks-none": {
+      "title": "No marks",
+      "html": "<n-slider label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"3\" marks=\"none\" value-text=\"Extra high\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>",
+      "webComponentHtml": "<n-slider label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"3\" marks=\"none\" value-text=\"Extra high\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>"
+    },
+    "value-position-center": {
+      "title": "Centered value",
+      "html": "<n-slider show-label show-value-indicator=\"always\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" marks=\"steps\" value-text=\"High\" value-position=\"center\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>",
+      "webComponentHtml": "<n-slider show-label show-value-indicator=\"always\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" marks=\"steps\" value-text=\"High\" value-position=\"center\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>"
+    },
+    "value-position-end": {
+      "title": "Value at the end",
+      "html": "<n-slider show-label show-value-indicator=\"always\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" marks=\"steps\" value-text=\"High\" value-position=\"end\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>",
+      "webComponentHtml": "<n-slider show-label show-value-indicator=\"always\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" marks=\"steps\" value-text=\"High\" value-position=\"end\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>"
+    },
+    "value-position-thumb": {
+      "title": "Value above the thumb",
+      "html": "<n-slider show-label show-value-indicator=\"always\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" marks=\"steps\" value-text=\"High\" value-position=\"thumb\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>",
+      "webComponentHtml": "<n-slider show-label show-value-indicator=\"always\" label=\"Effort\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" marks=\"steps\" value-text=\"High\" value-position=\"thumb\" oninput=\"this.valueText=['Low','Medium','High','Extra high','Max','Ultra'][this.value]\"></n-slider>"
+    },
+    "size-14": {
+      "title": "Small",
+      "html": "<n-slider show-label show-value-indicator=\"always\" label=\"Small\" size=\"14\" value=\"30\"></n-slider>",
+      "webComponentHtml": "<n-slider show-label show-value-indicator=\"always\" label=\"Small\" size=\"14\" value=\"30\"></n-slider>"
+    },
+    "size-16": {
+      "title": "Medium",
+      "html": "<n-slider show-label show-value-indicator=\"always\" label=\"Medium\" size=\"16\" value=\"50\"></n-slider>",
+      "webComponentHtml": "<n-slider show-label show-value-indicator=\"always\" label=\"Medium\" size=\"16\" value=\"50\"></n-slider>"
+    },
+    "size-18": {
+      "title": "Large",
+      "html": "<n-slider show-label show-value-indicator=\"always\" label=\"Large\" size=\"18\" value=\"70\"></n-slider>",
+      "webComponentHtml": "<n-slider show-label show-value-indicator=\"always\" label=\"Large\" size=\"18\" value=\"70\"></n-slider>"
+    },
+    "brand-appearance": {
+      "title": "brand",
+      "html": "<n-slider appearance=\"brand\" label=\"Volume\" value=\"60\"></n-slider>",
+      "webComponentHtml": "<n-slider appearance=\"brand\" label=\"Volume\" value=\"60\"></n-slider>"
+    },
+    "field": {
+      "title": "Field",
+      "html": "<n-field label=\"Brightness\" description=\"Applies to every display.\"><n-slider label=\"\" value=\"70\"></n-slider></n-field>",
+      "webComponentHtml": "<n-field label=\"Brightness\" description=\"Applies to every display.\"><n-slider label=\"\" value=\"70\"></n-slider></n-field>"
+    },
+    "disabled": {
+      "title": "Disabled",
+      "html": "<n-slider label=\"Volume\" value=\"40\" disabled></n-slider>",
+      "webComponentHtml": "<n-slider label=\"Volume\" value=\"40\" disabled></n-slider>"
+    },
+    "readonly": {
+      "title": "Read only",
+      "html": "<n-slider label=\"Volume\" value=\"40\" read-only></n-slider>",
+      "webComponentHtml": "<n-slider label=\"Volume\" value=\"40\" read-only></n-slider>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "A native input type=range inside the thumb is the focusable control, so it exposes role='slider', aria-valuenow, aria-valuemin, and aria-valuemax natively.",
+      "The visible label names the range through aria-labelledby. A blank label lets an enclosing Field name the range through its native label.",
+      "valueText is announced through aria-valuetext; the visible value repeats it and is aria-hidden.",
+      "readOnly sets aria-readonly and ignores pointer and key changes; disabled uses the native disabled attribute.",
+      "Pressed, dragging, disabled, and readonly statuses use matching data-* presence attributes.",
+      "The value indicator and the inset icon are aria-hidden: the indicator repeats aria-valuetext, and the icon is decorative and never names the slider.",
+      "range renders two native range inputs, one per thumb, in tab order start then end. Each is named through aria-labelledby by the label plus its visually hidden labelStart or labelEnd (Price Start, Price End); the start input exposes aria-valuemax at the end value and the end input aria-valuemin at the start value, and the moving thumb stops at the other. Keep the slider's own label on a range, since Field's label reaches only the first input."
+    ],
+    "min-target-size": "{target-size.semantic.32}",
+    "requires-focus-visible": true,
+    "keyboard": {
+      "input.ArrowRight": "Increase by one step (ArrowUp also increases).",
+      "input.ArrowLeft": "Decrease by one step (ArrowDown also decreases).",
+      "input.Home": "Move to min.",
+      "input.End": "Move to max.",
+      "input.PageUp": "Increase by the browser's larger range step.",
+      "input.PageDown": "Decrease by the browser's larger range step."
+    }
+  },
+  "constraints": [
+    "trackSize defaults to 16; auto follows size with the Material 3 Expressive XS, S, and M tracks (16 at size 14, 24 at 16, 40 at 18). An explicit 16, 24, 40, 56, or 96 (M3 XS to XL) sets the knob and handle track height at any text size; size keeps the label, the value indicator, and the edges on body-14/16/18. The bar handle's geometry follows the track size: handle --dimension-44/44/52/68/108 tall, outer track corners --border-radius-8/8/12/16/28, inset icon --dimension-24/24/32 in a cell the track's height from 40. The inset handle rests its thumb at the track height and stretches it to --dimension-20/28/48/64/108 while pressed. handle=dot keeps its one Material geometry at every track size.",
+    "handle defaults to bar. handle=bar follows the Material 3 Expressive slider: the track splits into an active and an inactive piece around a slim handle that stands taller than the track, with a --spacing-6 gap on either side of it. The handle is --dimension-4 wide and paints the active track color; while pressed, dragged, or keyboard-focused it narrows to --dimension-2 and settles back with --enter-150. The corners facing the handle are --border-radius-2. Neither piece has a border. With marks=none the track draws no dot at all; with marks=steps a --dimension-4 --foreground-dim3 dot inside the inactive end (M3's stop indicator) closes the steps, the first mark is the matching --foreground-inverse dot inside the active start, inner --dimension-4 marks sit under the handle centers, and each mark layer is clipped with its track piece, so no mark shows in the gap or under the handle. The keyboard focus ring surrounds the handle, since a clipped track would clip its own ring.",
+    "handle=dot follows the Material 3 slider before Expressive (material-web md-slider), with one geometry at every size as M3 has one: a --dimension-4 track, a --dimension-20 round thumb in the active track color with --shadow-raised (M3 elevation level 1), inside a --dimension-40 state layer that sets the control's block size. The thumb center travels from 20px to the width minus 20px and the track layers span exactly that travel, so the fill stops at the thumb center under the opaque thumb. The state layer (.slider__halo) paints the thumb color at --state-hover-layer-opacity on hover, --state-focus-layer-opacity on keyboard focus, and --state-active-layer-opacity while pressed or dragged; the inactive track is --background-dim5 with no border. Ticks are --dimension-2 dots, --foreground-dim4 on the inactive track (M3 on-surface-variant at 38%) and --foreground-inverse on the active track. The keyboard focus ring surrounds the thumb.",
+    "Only handle=inset shifts the fill to the hover and pressed track colors. The Material handles keep their primary paint in every state, as M3 does: handle=bar narrows the handle, handle=dot shows the state layer.",
+    "range: a start and an end thumb each wrap their own native range input, after material-web's range slider. value is ignored; valueStart and valueEnd hold the values (default 25 and 75), clamped and snapped like value, and the start is held at or below the end: a press on the track moves the nearer thumb, two coincident thumbs wait for the drag direction to decide which one moves, the moving thumb stops at the other (they may meet but never cross), and a key that would cross hands the native range its value back. The thumb that moved or took focus last paints above the other. The header shows start–end and reveals the changed value as one phrase on a stepped range; valueText applies to the single value only. slider-change and slider-commit carry value and previousValue for the moved thumb plus thumb, valueStart, and valueEnd. Form submission uses nameStart and nameEnd (nameStart falls back to name, nameEnd to nameStart), so a form receives two entries.",
+    "range with every handle: the active track runs between the thumb centers and the active marks share its clip; the root carries --_slider-position-start and --_slider-position-end, each thumb reads its own as --_slider-position, and the root's --_slider-position is their midpoint, where valuePosition=thumb centers the start–end text. handle=inset clips the fill between the two knobs. handle=bar follows the M3 Expressive range slider: an inactive piece before the start handle and one after the end handle, each with the --spacing-6 gap beside its handle and, with marks=steps, a --dimension-4 --foreground-dim3 dot at its outer end (the start dot stays in the inactive start piece), and the active piece between the handles with --border-radius-2 corners at both ends; no inset icon. handle=dot clips the fill between the thumb centers over the full inactive track, and when the two thumbs meet the thumb on top draws a --border-width-1 ring in --background-default inside its edge (material-web's overlap outline), switched in CSS from the two positions. A value indicator rides each thumb and shows for the thumb being pressed, dragged, hovered (handle=dot), or keyboard-focused, so only one shows at a time; the keyboard focus ring surrounds the focused thumb with every handle (handle=inset rings the track only with a single value), and only the held thumb narrows (handle), stretches (knob), or shows its pressed state layer (thumb).",
+    "One value indicator shows the value: showValueIndicator says when (always, active, or never), valuePosition where, and valueIndicatorSurface how. always (default), it is the header's value in --foreground-dim1 with tabular numerals, placed by valuePosition and revealing the complete value together on stepped ranges. active, it rides inside each thumb and shows while that thumb is pressed, dragged, or keyboard-focused (handle=dot also on hover, as material-web does), so a range shows one at a time; it enters with --enter-150 and exits with --exit-150, rising from --overlay-presence-offset, reduced motion makes both instant, it centers on the thumb center (--_slider-thumb-center, set by each handle's geometry), is clamped inside the slider's inline edges, mirrors in RTL, sits --spacing-12 above the thumb (directly above the dot handle's state layer), and shows valueText or the number live while dragging. The surface paints both placements alike: transparent is text in foreground-dim1, matching the start and end slots; filled is the M3 Expressive value indicator for handle=inset and handle=bar, a --background-inverse-dim2 pill with --foreground-inverse text, --dimension-44 tall and at least --dimension-48 wide with --spacing-16 inline padding, and for handle=dot the M3 label bubble, a pill in the active track color at least --dimension-28 wide and tall with --spacing-4 inline padding and a --dimension-14 square turned 45° behind its bottom as the pointer wherever it stands over the thumb, in label-12 on --foreground-inverse; outlined is the same box with a --border-width-1 --border-a20 hairline and default ink. Disabled paints a filled or outlined box --background-dim6. The value repeats aria-valuetext and is aria-hidden.",
+    "handle=bar from track size 40, icon: a Material Symbols glyph (--dimension-24 at 40 and 56, --dimension-32 at 96) sits centered in a square cell the track's height at the start of the track and never moves (M3 inset icon, M to XL); the handle and its --spacing-6 gaps pass over it. Two copies share the cell, each clipped to its piece with the pieces' --_slider-position math: the part over the active piece paints --foreground-inverse, the part over the inactive piece --foreground-dim3, and the gaps and handle cut through the glyph, so no layout is read and no script runs per frame; the glyph is a payload prop rather than a slot because it paints twice. The start step mark yields to the icon. RTL mirrors it; disabled paints --state-disabled-foreground. The icon is decorative and aria-hidden, never the slider's name. Track size 16 and 24 (M3 XS and S), handle=inset, handle=dot, and range render no icon.",
+    "Slotted start and end content stands beside the track on the body row, --spacing-12 from the control, in the size's body text, --foreground-dim1, and tabular numerals, so a unit (0, 100) or an Icon (volume_mute, volume_up) names each end of the range (M3: icons or text outside the slider instead of stop indicators). The body shares the root's three columns, start edge, control, and end edge, as a subgrid; each edge owns its --spacing-12, so an absent edge leaves no gap, and a value at valuePosition=thumb rides a rail in the control's column, centered on the thumb past both edges; RTL mirrors the edges with the track; disabled paints them --state-disabled-foreground. The edges are decorative: the label and the native range's min and max carry the meaning.",
+    "appearance defaults to neutral. The filled track and, with the Material handles, the handle or thumb, its state layer, and the thumb value bubble read the --action-primary family. neutral sets that family to the System primary, brand to the Brand primary. The knob, marks, focus, and disabled paint remain System-owned.",
+    "Use Slider to pick one value from a range where nearby values are similar, such as volume or reasoning effort. Use Radio Group when each choice needs its own description, and Progress to show task status that the user does not change.",
+    "Value and position are separate. While dragging a stepped range (25 values or fewer), the thumb and fill follow the pointer with a magnetic pull toward the nearest step: they leave a step slowly and cross the midpoint quickly, where the value changes, so a slow drag reads as snapping from dot to dot. A continuous range follows the pointer 1:1. Neither transitions while dragging. On release, a track tap, a key, or a programmatic change, the thumb and fill settle on the value with the --enter-150 intent and retarget if another change arrives mid-glide. A press becomes a drag after 3 px of travel, so a tap still glides.",
+    "The header puts the label at the start in --foreground-dim1, and the always-shown value indicator where valuePosition places it. end keeps the value at the inline end of the label row in body text. center is a three-column grid that centers the value above the track in body-14, body-16, or body-18 for size 14, 16, or 18, with medium-weight emphasis (500). Every size and value position keeps --spacing-14 from the owned header block to the control's activation area. thumb (default) gives the value its own row under the label with --spacing-14 between rows, in body text, centered on the thumb and clamped inside the slider's inline edges; it mirrors in RTL like the thumb.",
+    "On a stepped range a changed value uses the shared Rise preset: animateTransition applies the existing --enter-300 intent to the complete phrase. Every word in Extra high enters together without a stagger. A new value cancels the previous entrance. The native range announces the new value immediately through aria-valuetext. Filled and outlined value surfaces measure their intrinsic text through panel-dimension and resize over --panel-expand-500 without scaling the words; transparent stays box-free. A continuous range updates in place, and reduced motion settles instantly.",
+    "Dragging reads the track geometry once at the press and writes one custom property, --_slider-position on the root, per pointer move; the thumb, fill, active marks, and a thumb-positioned value all derive from it, without reading track layout per frame. Value surface dimensions are measured only when the displayed text or its intrinsic size changes. The thumb-positioned value follows the thumb 1:1 while dragging and otherwise settles with --move-300 for plain text or --panel-expand-500 for a boxed value; the track and handle keep --enter-150.",
+    "handle=inset: the thumb is the theme-constant white knob and fills the track height. While pressed or dragged it stretches along the travel axis (16→20, 24→28, 40→48, 56→64, 96→108 by track size) and settles back with --enter-150, like the Switch press squish.",
+    "handle=inset: the filled track paints inside the track border and stops at the thumb center, beneath the opaque knob. Active marks share its moving edge. Keep fill paint inside the track and knob so it cannot escape around either rim, in either direction or while the thumb stretches.",
+    "Step marks are dots at every selectable value. Marks inside the fill use --foreground-inverse and are clipped by the same edge as the fill. marks=steps renders nothing above 25 values.",
+    "slider-change fires once per value change, live during a drag; slider-commit fires once per finished interaction (pointer release with a new value, or each key). The inner range input also fires native input and change events at the same moments for form libraries.",
+    "Reduced motion makes the settle glide, the thumb stretch, the value entrance, and the value surface resize instant; dragging still follows the pointer.",
+    "Components reference semantic tokens only - never primitives."
+  ],
+  "playgroundSlots": {
+    "values": [
+      "start",
+      "end"
+    ],
+    "defaults": [
+      "start",
+      "end"
+    ],
+    "allowEmpty": true
+  },
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "labelTypography",
+    "relations": {
+      "labelTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        }
+      },
+      "autoTrackSize": {
+        "kind": "semantic-token",
+        "family": "dimension",
+        "progression": "strict",
+        "values": {
+          "14": "--dimension-16",
+          "16": "--dimension-24",
+          "18": "--dimension-40"
+        },
+        "note": "trackSize=auto: the knob and handle track height follows size with the Material 3 Expressive XS, S, and M tracks. An explicit trackSize (16, 24, 40, 56, 96) replaces it at any size: handle=inset then rests its thumb at the track height and stretches it to --dimension-20/28/48/64/108 while pressed; handle=bar stands its handle --dimension-44/44/52/68/108 tall with outer corners --border-radius-8/8/12/16/28 and an inset icon of --dimension-24/24/32 from 40. handle=dot ignores it."
+      },
+      "thumbTrackSize": {
+        "kind": "semantic-token",
+        "family": "dimension",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--dimension-4",
+          "16": "--dimension-4",
+          "18": "--dimension-4"
+        },
+        "note": "handle=dot: track height, one geometry at every size and track size as the Material 3 slider before Expressive has one (material-web md-slider): a --dimension-20 thumb inside a --dimension-40 state layer that sets the control's block size, --dimension-2 ticks, and the --dimension-28 value indicator bubble."
+      },
+      "valueIndicatorSize": {
+        "kind": "semantic-token",
+        "family": "dimension",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--dimension-44",
+          "16": "--dimension-44",
+          "18": "--dimension-44"
+        },
+        "note": "handle=inset and handle=bar with valueIndicatorSurface filled or outlined: the value indicator pill (M3 Expressive label container 44 dp tall, at least --dimension-48 wide, --spacing-16 inline padding) in the size's body text; handle=dot uses the --dimension-28 bubble with --spacing-4 padding and a --dimension-14 pointer in label-12 instead. transparent is bare text."
+      },
+      "edgeTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        },
+        "note": "Slotted start and end content beside the track reads in the size's body text in --foreground-dim1 with tabular numerals, --spacing-12 from the track at every size."
+      },
+      "headerGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--spacing-14",
+          "16": "--spacing-14",
+          "18": "--spacing-14"
+        },
+        "note": "The component-owned header-to-control boundary stays spacing-14 at every size and value position. With valuePosition thumb it also separates the label row from the value row."
+      },
+      "centerValueTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        },
+        "note": "The value with valuePosition center matches the body-text label size and leading, with medium-weight emphasis (500), --foreground-dim1, and tabular numerals."
+      },
+      "centerValueGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--spacing-14",
+          "16": "--spacing-14",
+          "18": "--spacing-14"
+        },
+        "note": "A shown centered value keeps the same spacing-14 boundary as the label. Like headerGap it is measured to the control's minimum 32px activation target; the size-14 track sits inside that target."
+      }
+    },
+    "invariants": {
+      "activationTarget": "--target-size-32",
+      "markSize": "--dimension-6",
+      "handleMarkSize": "--dimension-4",
+      "thumbMarkSize": "--dimension-2"
+    },
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the slider: label, value indicator and edge text, and the auto track size",
+      "markers": [
+        ".slider[data-size=\"{size}\"]"
+      ]
+    }
+  },
+  "semantics": {
+    "root": {
+      "element": "div",
+      "class": "slider"
+    },
+    "label": {
+      "element": "span",
+      "class": "slider__label"
+    },
+    "value": {
+      "element": "span",
+      "class": "slider__value",
+      "requiredAttributes": [
+        "aria-hidden='true'"
+      ]
+    },
+    "control": {
+      "element": "div",
+      "class": "slider__control"
+    },
+    "track": {
+      "element": "span",
+      "class": "slider__track",
+      "requiredAttributes": [
+        "aria-hidden='true'"
+      ]
+    },
+    "indicator": {
+      "element": "span",
+      "class": "slider__indicator"
+    },
+    "thumb": {
+      "element": "span",
+      "class": "slider__thumb"
+    },
+    "thumbLabel": {
+      "element": "span",
+      "class": "slider__thumb-label"
+    },
+    "valueIndicator": {
+      "element": "span",
+      "class": "slider__value-indicator",
+      "requiredAttributes": [
+        "aria-hidden='true'"
+      ]
+    },
+    "icon": {
+      "element": "span",
+      "class": "slider__icon",
+      "requiredAttributes": [
+        "aria-hidden='true'"
+      ]
+    },
+    "edge": {
+      "element": "span",
+      "class": "slider__edge"
+    },
+    "input": {
+      "element": "input",
+      "class": "slider__input",
+      "requiredAttributes": [
+        "type='range'",
+        "min",
+        "max",
+        "step",
+        "value"
+      ]
+    }
+  },
+  "events": [
+    {
+      "name": "slider-change",
+      "detail": "{ value: number; previousValue: number; thumb?: \"start\" | \"end\"; valueStart?: number; valueEnd?: number }",
+      "description": "Fires whenever a value changes, including live while dragging. With range, value and previousValue are the moved thumb's, and thumb, valueStart, and valueEnd are also set."
+    },
+    {
+      "name": "slider-commit",
+      "detail": "{ value: number; previousValue: number; thumb?: \"start\" | \"end\"; valueStart?: number; valueEnd?: number }",
+      "description": "Fires when an interaction finishes with a new value: a pointer release or a key press. previousValue is the value when the interaction started. With range, the detail also carries thumb, valueStart, and valueEnd."
+    }
+  ],
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "slider"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-slider"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "handle",
+        "selector": "n-slider",
+        "attribute": "handle",
+        "renders": null
+      },
+      {
+        "option": "appearance",
+        "selector": "n-slider",
+        "attribute": "appearance",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-slider",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "showLabel",
+        "selector": "n-slider",
+        "attribute": "show-label",
+        "renders": null
+      },
+      {
+        "option": "showValueIndicator",
+        "selector": "n-slider",
+        "attribute": "show-value-indicator",
+        "renders": null
+      },
+      {
+        "option": "valueIndicatorSurface",
+        "selector": "n-slider",
+        "attribute": "value-indicator-surface",
+        "renders": null
+      },
+      {
+        "option": "valuePosition",
+        "selector": "n-slider",
+        "attribute": "value-position",
+        "renders": null
+      },
+      {
+        "option": "valueText",
+        "selector": "n-slider",
+        "attribute": "value-text",
+        "renders": null
+      },
+      {
+        "option": "value",
+        "selector": "n-slider",
+        "attribute": "value",
+        "renders": null
+      },
+      {
+        "option": "range",
+        "selector": "n-slider",
+        "attribute": "range",
+        "renders": null
+      },
+      {
+        "option": "valueStart",
+        "selector": "n-slider",
+        "attribute": "value-start",
+        "renders": null
+      },
+      {
+        "option": "valueEnd",
+        "selector": "n-slider",
+        "attribute": "value-end",
+        "renders": null
+      },
+      {
+        "option": "labelStart",
+        "selector": "n-slider",
+        "attribute": "label-start",
+        "renders": null
+      },
+      {
+        "option": "labelEnd",
+        "selector": "n-slider",
+        "attribute": "label-end",
+        "renders": null
+      },
+      {
+        "option": "min",
+        "selector": "n-slider",
+        "attribute": "min",
+        "renders": null
+      },
+      {
+        "option": "max",
+        "selector": "n-slider",
+        "attribute": "max",
+        "renders": null
+      },
+      {
+        "option": "step",
+        "selector": "n-slider",
+        "attribute": "step",
+        "renders": null
+      },
+      {
+        "option": "marks",
+        "selector": "n-slider",
+        "attribute": "marks",
+        "renders": null
+      },
+      {
+        "option": "icon",
+        "selector": "n-slider",
+        "attribute": "icon",
+        "renders": null
+      },
+      {
+        "option": "size",
+        "selector": "n-slider",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "trackSize",
+        "selector": "n-slider",
+        "attribute": "track-size",
+        "renders": null
+      },
+      {
+        "option": "disabled",
+        "selector": "n-slider",
+        "attribute": "disabled",
+        "renders": null
+      },
+      {
+        "option": "readOnly",
+        "selector": "n-slider",
+        "attribute": "read-only",
+        "renders": null
+      },
+      {
+        "option": "name",
+        "selector": "n-slider",
+        "attribute": "name",
+        "renders": null
+      },
+      {
+        "option": "nameStart",
+        "selector": "n-slider",
+        "attribute": "name-start",
+        "renders": null
+      },
+      {
+        "option": "nameEnd",
+        "selector": "n-slider",
+        "attribute": "name-end",
+        "renders": null
+      },
+      {
+        "option": "form",
+        "selector": "n-slider",
+        "attribute": "form",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Slider: Slider with three handles, with one thumb or, with range, a start and an end thumb: inset rides a white knob inside one filled pill track; bar stands a slim handle, taller than the track, in a gap between the active and inactive track pieces, after the Material 3 Expressive slider; dot rides a round thumb over a thin track inside a state layer, after the Material 3 slider before Expressive.",
+        "signals": [
+          "slider",
+          "range",
+          "range-slider",
+          "input-range"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "A native input type=range inside the thumb is the focusable control, so it exposes role='slider', aria-valuenow, aria-valuemin, and aria-valuemax natively.",
+        "when": null
+      },
+      {
+        "check": "The visible label names the range through aria-labelledby. A blank label lets an enclosing Field name the range through its native label.",
+        "when": null
+      },
+      {
+        "check": "valueText is announced through aria-valuetext; the visible value repeats it and is aria-hidden.",
+        "when": null
+      },
+      {
+        "check": "Keyboard input.ArrowRight, input.ArrowLeft, input.Home, input.End, input.PageUp, input.PageDown behave as documented.",
+        "when": null
+      },
+      {
+        "check": "Interactive targets meet {target-size.semantic.32}.",
+        "when": null
+      },
+      {
+        "check": "n-slider matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "slider"
+    ]
+  }
+}

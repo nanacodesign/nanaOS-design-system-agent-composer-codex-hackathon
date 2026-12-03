@@ -1,0 +1,47 @@
+<section class="content-layout__section" id="overview">
+  <h2>Token rules</h2>
+  <p>Semantic tokens name a color by intent, so components never pick raw <a href="/foundations/color-primitives.html">primitives</a>.</p>
+  <ul class="compact-bulleted-list">
+    <li><span class="content-block__text">Components use semantic tokens only.</span></li>
+    <li><span class="content-block__text">Each token maps to one primitive in Light and one in Dark.</span></li>
+    <li><span class="content-block__text">Running text uses <code>--foreground-default</code> or <code>--foreground-dim1</code>.</span></li>
+  </ul>
+</section>
+
+<section class="content-layout__section" id="core">
+  <h2>Foreground, background, and border</h2>
+  <p>
+    Text, surface, and keyline colors.
+  </p>
+  <!-- semantic-color-catalog:core -->
+</section>
+
+<section class="content-layout__section" id="system-colors">
+  <h2>System colors</h2>
+  <p>
+    Action, status, diff, writing, and interaction state colors. Writing colors are the text and background colors a writer gives words and blocks: each text color keeps 4.5:1 on the page, and the default text keeps 4.5:1 on each background, in both themes.
+  </p>
+  <!-- semantic-color-catalog:system -->
+</section>
+
+<section class="content-layout__section" id="syntax-colors">
+  <h2>Syntax colors</h2>
+  <p>
+    Code highlighting colors. They never follow the brand.
+  </p>
+  <!-- semantic-color-catalog:syntax -->
+</section>
+
+<section class="content-layout__section" id="chart-colors">
+  <h2>Chart colors</h2>
+  <p>
+    Series colors for the marks of a chart. They never follow the brand and are never text.
+  </p>
+  <ul class="compact-bulleted-list">
+    <li><span class="content-block__text"><code>--chart-categorical-{rose,butter,mint,sky,lilac,peach}</code> takes the six <a href="#token-spectrum-rose">Spectrum</a> hues, in Spectrum's order, for a line, a marker and a key. Dark is the Spectrum pastel; Light is the <code>{hue}-vivid</code> primitive, the same hue at the chroma its lightness allows, which meets 3:1 and Lc 54 or more on the first three surfaces. A lone series is sky, and a series may name its hue.</span></li>
+    <li><span class="content-block__text"><code>--chart-categorical-*-fill</code> is the pastel inside a bar, in both themes, inside a 1px <code>border-a10</code> hairline.</span></li>
+    <li><span class="content-block__text">The Light marks' lightness is spread so every pair stays apart with deuteranopia and protanopia. Hue still never carries a line series alone: a chart gives every series a marker shape, the legend order and the readout, and a series may dash or dot its line.</span></li>
+    <li><span class="content-block__text"><code>--chart-sequential-1</code> to <code>-5</code> is one sky ramp for ordered series: 1 is the least and sits nearest the surface, 5 is the most.</span></li>
+  </ul>
+  <!-- semantic-color-catalog:chart -->
+</section>

@@ -1,0 +1,62 @@
+<style>
+  .color-semantic-table [data-color-theme="light"] {
+    color-scheme: only light;
+  }
+
+  .color-semantic-table [data-color-theme="dark"] {
+    color-scheme: only dark;
+  }
+
+  .color-semantic-table [data-color-theme] {
+    background: var(--background-default);
+    color: var(--foreground-default);
+    border-color: var(--border-a20);
+  }
+
+  .color-semantic-table .catalog-table__value {
+    color: var(--foreground-default);
+  }
+
+  .color-semantic-table .catalog-table__value a {
+    color: var(--foreground-dim1);
+    text-decoration: none;
+    scroll-margin-block: var(--spacing-32);
+  }
+
+  .color-semantic-table .color-semantic-table__primitive:is(:target, :focus) {
+    outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+    border-radius: var(--border-radius-2);
+  }
+
+  /* A Semantic reference lands on the referenced token's row. */
+  .color-semantic-table tr[id] {
+    scroll-margin-block: var(--spacing-32);
+  }
+
+  .color-semantic-table tr:target > th > code {
+    outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+    border-radius: var(--border-radius-2);
+  }
+
+  .color-semantic-table code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .color-semantic-table tbody th code {
+    white-space: nowrap;
+  }
+
+  .color-semantic-table .doc-tokens__swatch {
+    border: var(--border-width-1) solid var(--border-a20);
+  }
+
+  .color-semantic-table .color-border-swatch {
+    background: var(--background-default);
+    border-width: var(--border-width-2);
+    border-style: solid;
+  }
+</style>
+<script type="module" src="/src/catalog/pages/foundations/color-semantics.navigation.js"></script>

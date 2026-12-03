@@ -1,0 +1,33 @@
+// =============================================================================
+// Status Semantic Tokens — Success, warning, error, info
+//
+// Purpose: Communicate system feedback/status to the user (success, caution, failure).
+// Scope is intentionally narrow: status signals and their low-emphasis containers.
+//
+// Naming: --status-{role}
+//   Do not add hover/active/disabled variants here — those live in
+//   interaction/_states.scss and are property-agnostic.
+//
+// light-dark() pairs: (light, dark) — resolved via color-scheme.
+// =============================================================================
+
+:root {
+  --status-success: light-dark(var(--green-52),  var(--green-80));
+  // Warning is text ink as well as a border and a mark, so Light sits at L 58:
+  // Content tier (Lc 60) on background-default, dim1 and dim2, like success
+  // and error.
+  --status-warning: light-dark(var(--yellow-58), var(--yellow-80));
+  // Dark error is L 94, the ink the Diff's deleted text already uses: L 80
+  // measured Lc 49 to 51 on background-default, dim1 and dim2, under Content
+  // (Lc 60); L 94 measures 64 to 67, so error text reads in a Callout too.
+  --status-error:   light-dark(var(--red-53),    var(--red-94));
+
+  // Containers tint their surface with the status signal at 3% Light / 6% Dark
+  // (the Brand surface ratio). Fixed family C/H cannot express a faint opaque
+  // tint, and L 100 is white, so the tint comes from alpha. The Light warning
+  // container keeps the bright yellow (L 74), the plane --background-highlight
+  // shares, not the darker warning ink.
+  --status-success-container: light-dark(var(--green-52-a03), var(--green-80-a06));
+  --status-warning-container: light-dark(var(--yellow-74-a03), var(--yellow-80-a06));
+  --status-error-container:   light-dark(var(--red-53-a03),    var(--red-94-a06));
+}

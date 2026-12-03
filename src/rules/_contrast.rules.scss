@@ -1,0 +1,44 @@
+// =============================================================================
+// Rule: Contrast — APCA use-case tiers, WCAG 2.2 reference
+//
+// Gate: APCA Lc (absolute value, 0.5 rounding tolerance) by use case:
+//   Body         Lc 75  paragraphs and other fluent reading (reading lane, prose)
+//   Content      Lc 60  other text people must read: labels, descriptions,
+//                       metadata, captions, links, text on action fills, syntax
+//   Large        Lc 45  headlines 32px and larger; fine-detail outline icons
+//   Comment      Lc 40  --syntax-comment
+//   Spot         Lc 30  placeholder and disabled text; required non-text
+//                       indicators (identity marks, Switch thumb/track, focus,
+//                       input edges, status marks)
+//   Discernible  Lc 15  frames, dividers, and separators that must stay visible
+//   Below Lc 15 is treated as invisible: decoration that may disappear only.
+//
+// Foreground rungs on background-default..dim3 in both themes:
+//   default, dim1 → Body · dim2 → Body on background-default and dim1 (the
+//   reading rung), Content below · dim3 → Content (never body copy) ·
+//   dim4 → Spot (disabled text only) · dim5 → Discernible · dim6..8 → decoration
+//
+// Reference: the WCAG 2.2 ratio (1.4.3 4.5:1, 1.4.11 3:1) is measured from the
+// same composited colors and reported beside the result. It never fails a pair,
+// and WCAG size categories (18pt, 14pt bold) are not used as tier conditions.
+//
+// AI agents: This is a CONSTRAINT.
+// - Pick the tier from the use case, then pair a foreground whose measured Lc
+//   meets that tier on the rendered surface
+// - Evaluate contrast against the final composed colors when translucency is used
+// - Report the WCAG 2.2 ratio as reference; do not present APCA as WCAG conformance
+//
+// Korean typography note (advisory):
+// APCA reference sizes assume a Latin x-height near 0.52. Dense Hangul body
+// copy (Pretendard, Noto Sans KR) should aim for the preferred Lc 90 where the
+// surface allows; the Body tier (Lc 75) remains the enforced floor.
+// =============================================================================
+
+// Stylelint-enforceable rule:
+// Disallow primitive tokens in component color declarations
+// This ensures all colors route through semantic tokens where
+// contrast has been validated.
+
+// Rule: Contrast after composition
+// Translucent colors must be evaluated against their actual rendered surface,
+// not only their token definition.

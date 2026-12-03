@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/calendar/calendar.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Calendar - nanaOS</title>
+  <meta name="description" content="Month-view date grid for choosing a single day.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+
+</head>
+<body data-page="components-calendar" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Calendar</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Calendar</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Month-view date grid for choosing a single day.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="calendar" data-pattern-live-preview-label="Calendar">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Calendar preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="calendar-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="recipe-generated-template" data-playground-source="src/components/calendar/calendar.recipe.ts" aria-label="Calendar playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-calendar value="2026-06-15" month="2026-06" label="Event date"></n-calendar></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <n-field class="configuration__field" label="appearance">
+                    <span slot="label" class="configuration__label">appearance</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="appearance"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="fixed-weeks" orientation="horizontal">
+                    <span slot="label" class="configuration__label">fixed-weeks</span>
+                  <n-switch size="14" data-prop="fixedWeeks" label=""></n-switch>
+                  </n-field>
+
+                  <input type="hidden" data-prop="locale" value="en-AU">
+
+                  <input type="hidden" data-prop="min" value="">
+
+                  <input type="hidden" data-prop="max" value="">
+
+                  <input type="hidden" data-prop="today" value="">
+
+                  <input type="hidden" data-prop="rangeStart" value="">
+
+                  <input type="hidden" data-prop="rangeEnd" value="">
+
+                  <n-field class="configuration__field" label="surface">
+                    <span slot="label" class="configuration__label">surface</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="outlined:outlined|transparent:transparent" value="outlined" default-value="outlined" data-prop="surface"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="header-layout">
+                    <span slot="label" class="configuration__label">header-layout</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="centered:centered|split:split" value="centered" default-value="centered" data-prop="headerLayout"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="number-of-months">
+                    <span slot="label" class="configuration__label">number-of-months</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="1:1|2:2" value="1" default-value="1" data-prop="numberOfMonths"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="caption-layout">
+                    <span slot="label" class="configuration__label">caption-layout</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="label:label|dropdown:dropdown" value="label" default-value="label" data-prop="captionLayout"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="14" default-value="14" data-prop="size"></n-toggle-group>
+                  </n-field>
+
+                  <input type="hidden" data-prop="value" value="2026-06-15">
+
+                  <input type="hidden" data-prop="month" value="2026-06">
+
+                  <n-field class="configuration__field" label="week-starts-on">
+                    <span slot="label" class="configuration__label">week-starts-on</span>
+                  <n-select label items="0:0|1:1|2:2|3:3|4:4|5:5|6:6" value="0" default-value="0" data-prop="weekStartsOn"></n-select>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="show-outside-days" orientation="horizontal">
+                    <span slot="label" class="configuration__label">show-outside-days</span>
+                  <n-switch size="14" data-prop="showOutsideDays" label="" checked></n-switch>
+                  </n-field>
+
+                  <input type="hidden" data-prop="dayMarkers" value="">
+
+                  <input type="hidden" data-prop="label" value="Event date">
+
+                  <input type="hidden" data-prop="previousLabel" value="Previous month">
+
+                  <input type="hidden" data-prop="nextLabel" value="Next month">
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Calendar AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Calendar with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Calendar","tag":"n-calendar","hasSlot":false,"props":[{"name":"appearance","attribute":"appearance","description":"neutral uses System dates; brand uses Brand action colors for selected dates and Brand surfaces.","default":"neutral","boolean":false},{"name":"fixedWeeks","attribute":"fixed-weeks","description":"Always render six weeks so changing months does not move the picker settings.","default":"false","boolean":true},{"name":"locale","attribute":"locale","description":"Locale for month headings, weekday names and accessible date labels.","default":"en-AU","boolean":false},{"name":"min","attribute":"min","description":"Earliest selectable ISO date.","default":"","boolean":false},{"name":"max","attribute":"max","description":"Latest selectable ISO date.","default":"","boolean":false},{"name":"today","attribute":"today","description":"Optional current date in the consuming product's time zone.","default":"","boolean":false},{"name":"rangeStart","attribute":"range-start","description":"Inclusive start of a consumer-owned date range.","default":"","boolean":false},{"name":"rangeEnd","attribute":"range-end","description":"Inclusive end of a consumer-owned date range.","default":"","boolean":false},{"name":"surface","attribute":"surface","description":"Use transparent when a parent picker panel already supplies the surface.","default":"outlined","boolean":false},{"name":"headerLayout","attribute":"header-layout","description":"split places the heading first and navigation actions at the end.","default":"centered","boolean":false},{"name":"numberOfMonths","attribute":"number-of-months","description":"Months rendered side by side.","default":"1","boolean":false},{"name":"captionLayout","attribute":"caption-layout","description":"label shows the month heading; dropdown adds month and year selects for distant dates such as a date of birth.","default":"label","boolean":false},{"name":"size","attribute":"size","description":"Date-grid text, day target size, and rectangular corner radius: sizes 14/16/18 use semantic radii 6/8/8.","default":"14","boolean":false},{"name":"value","attribute":"value","description":"Selected date as ISO YYYY-MM-DD.","default":"2026-06-15","boolean":false},{"name":"month","attribute":"month","description":"Displayed month as ISO YYYY-MM.","default":"2026-06","boolean":false},{"name":"weekStartsOn","attribute":"week-starts-on","description":"First day of the week.","default":"0","boolean":false},{"name":"showOutsideDays","attribute":"show-outside-days","description":"Render leading/trailing days of adjacent months.","default":"true","boolean":true},{"name":"dayMarkers","attribute":"day-markers","description":"Marked days as comma-separated YYYY-MM-DD entries with optional :success, :warning, or :error status; JSON arrays/objects with date/status are also accepted.","default":"","boolean":false},{"name":"label","attribute":"label","description":"Accessible name for the calendar group.","default":"Event date","boolean":false},{"name":"previousLabel","attribute":"previous-label","description":"Accessible label for the previous-month button.","default":"Previous month","boolean":false},{"name":"nextLabel","attribute":"next-label","description":"Accessible label for the next-month button.","default":"Next month","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Calendar playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="calendar-playground">&lt;n-calendar value=&quot;2026-06-15&quot; month=&quot;2026-06&quot; label=&quot;Event date&quot;&gt;&lt;/n-calendar&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html"><n-calendar appearance="{{appearance}}"{{#fixedWeeks}} fixed-weeks{{/fixedWeeks}}{{#locale}} locale="{{locale}}"{{/locale}}{{#min}} min="{{min}}"{{/min}}{{#max}} max="{{max}}"{{/max}}{{#today}} today="{{today}}"{{/today}}{{#rangeStart}} range-start="{{rangeStart}}"{{/rangeStart}}{{#rangeEnd}} range-end="{{rangeEnd}}"{{/rangeEnd}} surface="{{surface}}" header-layout="{{headerLayout}}" number-of-months="{{numberOfMonths}}" caption-layout="{{captionLayout}}" size="{{size}}"{{#value}} value="{{value}}"{{/value}}{{#month}} month="{{month}}"{{/month}} week-starts-on="{{weekStartsOn}}"{{^showOutsideDays}} show-outside-days="false"{{/showOutsideDays}}{{#dayMarkers}} day-markers="{{dayMarkers}}"{{/dayMarkers}}{{#label}} label="{{label}}"{{/label}}{{#previousLabel}} previous-label="{{previousLabel}}"{{/previousLabel}}{{#nextLabel}} next-label="{{nextLabel}}"{{/nextLabel}}></n-calendar></script>
+            <script type="text/plain" data-format="scss">@use "src/components/calendar/calendar.tokens";
+@use "src/components/calendar/calendar";
+
+.calendar-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{
+  "component": "Calendar",
+  "properties": {
+    "appearance": "{{appearance}}",
+    "fixed-weeks": "{{fixedWeeks}}",
+    "locale": "{{locale}}",
+    "min": "{{min}}",
+    "max": "{{max}}",
+    "today": "{{today}}",
+    "range-start": "{{rangeStart}}",
+    "range-end": "{{rangeEnd}}",
+    "surface": "{{surface}}",
+    "header-layout": "{{headerLayout}}",
+    "number-of-months": "{{numberOfMonths}}",
+    "caption-layout": "{{captionLayout}}",
+    "size": "{{size}}",
+    "value": "{{value}}",
+    "month": "{{month}}",
+    "week-starts-on": "{{weekStartsOn}}",
+    "show-outside-days": "{{showOutsideDays}}",
+    "day-markers": "{{dayMarkers}}",
+    "label": "{{label}}",
+    "previous-label": "{{previousLabel}}",
+    "next-label": "{{nextLabel}}"
+  }
+}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Calendar</code>:</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Calendar composition tree" copy-label="Copy Calendar composition tree">Calendar&#10;└─ header-action (span.calendar__header-action)</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Calendar preview examples">
+            <section class="preview-table" aria-labelledby="calendar-default-style-title">
+              <h4 id="calendar-default-style-title" class="typography-title-16 preview-table__heading">Default style</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Calendar default style preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-calendar value="2026-06-15" month="2026-06" label="Event date"></n-calendar>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Calendar default style properties">
+                    <div><dt>value=</dt><dd>2026-06-15</dd></div>
+                    <div><dt>month=</dt><dd>2026-06</dd></div>
+                    <div><dt>label=</dt><dd>Event date</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="calendar" aria-labelledby="calendar-calendar-preview-title">
+              <h4 id="calendar-calendar-preview-title" class="typography-title-16 preview-table__heading">Calendar</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Calendar calendar preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Default</th>
+                    <td><div class="data-table__preview-items">
+                      <n-calendar value="2026-06-15" month="2026-06" label="Event date"></n-calendar>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">show-outside-days=false</th>
+                    <td><div class="data-table__preview-items">
+                      <n-calendar month="2026-06" show-outside-days="false" label="Booking month"></n-calendar>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">week-starts-on=1</th>
+                    <td><div class="data-table__preview-items">
+                      <n-calendar value="2026-06-15" month="2026-06" week-starts-on="1" day-markers="2026-06-03,2026-06-12:success,2026-06-18:warning,2026-06-25:error" label="Task activity"></n-calendar>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="appearance" aria-labelledby="calendar-appearance-preview-title">
+              <h4 id="calendar-appearance-preview-title" class="typography-title-16 preview-table__heading">Appearance</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Calendar appearance preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">brand</th>
+                    <td><div class="data-table__preview-items">
+                      <n-calendar appearance="brand" value="2026-09-18" month="2026-09"></n-calendar>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Calendar relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Calendar used in references">
+                      <n-tag>Form</n-tag>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="calendar-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="calendar-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Calendar</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Month grid with date selection, markers, and keyboard navigation.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Calendar API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>appearance</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>neutral</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>brand</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>fixed-weeks</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>locale</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>en-AU</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>min</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>max</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>today</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>range-start</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>range-end</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>surface</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>outlined</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>transparent</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>header-layout</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>centered</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>split</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>number-of-months</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>1</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>2</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>caption-layout</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>label</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>dropdown</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>14</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>16</code></span> <span class="recipe-api__value"><code>18</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>value</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>month</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>week-starts-on</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>0</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>1</code></span> <span class="recipe-api__value"><code>2</code></span> <span class="recipe-api__value"><code>3</code></span> <span class="recipe-api__value"><code>4</code></span> <span class="recipe-api__value"><code>5</code></span> <span class="recipe-api__value"><code>6</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>show-outside-days</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>day-markers</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Calendar</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>previous-label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Previous month</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>next-label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Next month</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

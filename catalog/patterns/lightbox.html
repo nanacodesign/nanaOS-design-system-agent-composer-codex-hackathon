@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/catalog/pages/patterns/lightbox.catalog.json, src/catalog/pages/patterns/lightbox.sections.html, src/catalog/pages/patterns/lightbox.head.html. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Lightbox - nanaOS</title>
+  <meta name="description" content="Image and video inspection, captions, and gallery navigation composed with Dialog.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <link rel="stylesheet" href="../../src/patterns/lightbox/lightbox-example.css">
+  <script type="module">
+    import { initLightboxExamples } from "../../src/patterns/lightbox/lightbox-example.mjs";
+    const boot = () => requestAnimationFrame(() => initLightboxExamples());
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+    else boot();
+    document.addEventListener('catalog:playground-rendered', boot);
+  </script>
+</head>
+<body data-page="patterns-lightbox" data-catalog-group="Patterns" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Patterns</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Lightbox</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Lightbox</h1>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Open an image or video, browse its gallery, and return to the reading flow.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="lightbox" data-pattern-live-preview-pattern="lightbox" data-pattern-live-preview-label="Lightbox">
+          <h2>Playground</h2>
+          <p class="content-layout__intent">Open a thumbnail to inspect an image or play a video. Browse with the viewer controls; Arrow keys browse when the video player is not focused.</p>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Lightbox preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="lightbox-pattern-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="authored-pattern-section" data-playground-source="src/catalog/pages/patterns/lightbox.sections.html" data-pattern-playground-source="inline" data-width="1200" data-lane="1200" aria-label="Lightbox playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage><n-lightbox data-pattern-adopt>
+          <div class="lightbox-example" data-lightbox-gallery data-lightbox-pagination-kind="counter">
+            <div class="lightbox-example__gallery" aria-label="Example media gallery">
+
+              <figure class="lightbox-example__item">
+                <button class="lightbox__trigger" type="button" aria-label="Open image: Pink tulip" data-lightbox-trigger data-lightbox-index="0" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-pink-tulip.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Pink tulip against a warm peach background." data-lightbox-caption="Pink tulip">
+                  <img src="/assets/placeholders/media/object-pink-tulip.webp" alt="" width="1086" height="1448" loading="lazy">
+
+                </button>
+              </figure>
+              <figure class="lightbox-example__item">
+                <button class="lightbox__trigger" type="button" aria-label="Open video: Objects video" data-lightbox-trigger data-lightbox-index="1" data-lightbox-type="video" data-lightbox-src="/assets/placeholders/media/objects-loop.mp4" data-lightbox-poster="/assets/placeholders/media/objects-loop-poster.jpg" data-lightbox-width="960" data-lightbox-height="540" data-lightbox-alt="Still-life objects in turn: a blue glass orb, a pink macaron, a mango and a purple ceramic bird." data-lightbox-caption="Objects video">
+                  <img src="/assets/placeholders/media/objects-loop-poster.jpg" alt="" width="960" height="540" loading="lazy">
+                  <span class="lightbox-example__video-label typography-label-12">Play video</span>
+                </button>
+              </figure>
+              <figure class="lightbox-example__item">
+                <button class="lightbox__trigger" type="button" aria-label="Open image: Coffee cup" data-lightbox-trigger data-lightbox-index="2" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-coffee-cup.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Coffee with crema in a white cup, photographed from above against a warm beige background." data-lightbox-caption="Coffee cup">
+                  <img src="/assets/placeholders/media/object-coffee-cup.webp" alt="" width="1086" height="1448" loading="lazy">
+
+                </button>
+              </figure>
+              <figure class="lightbox-example__item">
+                <button class="lightbox__trigger" type="button" aria-label="Open image: Pink macaron" data-lightbox-trigger data-lightbox-index="3" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-pink-macaron.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Pink macaron on a split pink and pale blue background." data-lightbox-caption="Pink macaron">
+                  <img src="/assets/placeholders/media/object-pink-macaron.webp" alt="" width="1448" height="1086" loading="lazy">
+
+                </button>
+              </figure>
+              <figure class="lightbox-example__item">
+                <button class="lightbox__trigger" type="button" aria-label="Open image: Purple whale" data-lightbox-trigger data-lightbox-index="4" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-purple-whale.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Glossy purple whale-shaped ornament against a lavender background." data-lightbox-caption="Purple whale">
+                  <img src="/assets/placeholders/media/object-purple-whale.webp" alt="" width="1254" height="1254" loading="lazy">
+
+                </button>
+              </figure>
+              <figure class="lightbox-example__item">
+                <button class="lightbox__trigger" type="button" aria-label="Open image: Mango" data-lightbox-trigger data-lightbox-index="5" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-mango.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Ripe mango with a cut section showing golden cubes, against a coral background." data-lightbox-caption="Mango">
+                  <img src="/assets/placeholders/media/object-mango.webp" alt="" width="1086" height="1448" loading="lazy">
+
+                </button>
+              </figure>
+              <figure class="lightbox-example__item">
+                <button class="lightbox__trigger" type="button" aria-label="Open image: Blue orb" data-lightbox-trigger data-lightbox-index="6" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-blue-orb.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Luminous cobalt-blue orb against a pale blue background." data-lightbox-caption="Blue orb">
+                  <img src="/assets/placeholders/media/object-blue-orb.webp" alt="" width="1774" height="887" loading="lazy">
+
+                </button>
+              </figure>
+            </div>
+            <n-dialog heading="Media viewer" show-heading="false" close-label="Close media" initial-focus="close" size="fullscreen" surface="transparent" backdrop-blur="8" backdrop-scrim="80">
+              <div class="lightbox" data-lightbox-root></div>
+            </n-dialog>
+          </div>
+          </n-lightbox></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <n-field class="configuration__field" label="paginationKind" data-pattern-playground-control="paginationKind">
+                    <span slot="label" class="configuration__label">paginationKind</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="counter:counter|numbered:numbered" value="counter" default-value="counter" data-prop="paginationKind"></n-toggle-group>
+                  </n-field>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Lightbox AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build the nanaOS Lightbox Pattern with its default configuration.</n-code>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Lightbox pattern code" copy-label="Copy code" copy-feedback="confetti" data-code-for="lightbox-pattern-playground">&lt;n-lightbox data-pattern-adopt&gt;
+              &lt;div class=&quot;lightbox-example&quot; data-lightbox-gallery data-lightbox-pagination-kind=&quot;counter&quot;&gt;
+                &lt;div class=&quot;lightbox-example__gallery&quot; aria-label=&quot;Example media gallery&quot;&gt;
+
+                  &lt;figure class=&quot;lightbox-example__item&quot;&gt;
+                    &lt;button class=&quot;lightbox__trigger&quot; type=&quot;button&quot; aria-label=&quot;Open image: Pink tulip&quot; data-lightbox-trigger data-lightbox-index=&quot;0&quot; data-lightbox-type=&quot;image&quot; data-lightbox-src=&quot;/assets/placeholders/media/object-pink-tulip.webp&quot; data-lightbox-poster=&quot;&quot; data-lightbox-width=&quot;&quot; data-lightbox-height=&quot;&quot; data-lightbox-alt=&quot;Pink tulip against a warm peach background.&quot; data-lightbox-caption=&quot;Pink tulip&quot;&gt;
+                      &lt;img src=&quot;/assets/placeholders/media/object-pink-tulip.webp&quot; alt=&quot;&quot; width=&quot;1086&quot; height=&quot;1448&quot; loading=&quot;lazy&quot;&gt;
+
+                    &lt;/button&gt;
+                  &lt;/figure&gt;
+                  &lt;figure class=&quot;lightbox-example__item&quot;&gt;
+                    &lt;button class=&quot;lightbox__trigger&quot; type=&quot;button&quot; aria-label=&quot;Open video: Objects video&quot; data-lightbox-trigger data-lightbox-index=&quot;1&quot; data-lightbox-type=&quot;video&quot; data-lightbox-src=&quot;/assets/placeholders/media/objects-loop.mp4&quot; data-lightbox-poster=&quot;/assets/placeholders/media/objects-loop-poster.jpg&quot; data-lightbox-width=&quot;960&quot; data-lightbox-height=&quot;540&quot; data-lightbox-alt=&quot;Still-life objects in turn: a blue glass orb, a pink macaron, a mango and a purple ceramic bird.&quot; data-lightbox-caption=&quot;Objects video&quot;&gt;
+                      &lt;img src=&quot;/assets/placeholders/media/objects-loop-poster.jpg&quot; alt=&quot;&quot; width=&quot;960&quot; height=&quot;540&quot; loading=&quot;lazy&quot;&gt;
+                      &lt;span class=&quot;lightbox-example__video-label typography-label-12&quot;&gt;Play video&lt;/span&gt;
+                    &lt;/button&gt;
+                  &lt;/figure&gt;
+                  &lt;figure class=&quot;lightbox-example__item&quot;&gt;
+                    &lt;button class=&quot;lightbox__trigger&quot; type=&quot;button&quot; aria-label=&quot;Open image: Coffee cup&quot; data-lightbox-trigger data-lightbox-index=&quot;2&quot; data-lightbox-type=&quot;image&quot; data-lightbox-src=&quot;/assets/placeholders/media/object-coffee-cup.webp&quot; data-lightbox-poster=&quot;&quot; data-lightbox-width=&quot;&quot; data-lightbox-height=&quot;&quot; data-lightbox-alt=&quot;Coffee with crema in a white cup, photographed from above against a warm beige background.&quot; data-lightbox-caption=&quot;Coffee cup&quot;&gt;
+                      &lt;img src=&quot;/assets/placeholders/media/object-coffee-cup.webp&quot; alt=&quot;&quot; width=&quot;1086&quot; height=&quot;1448&quot; loading=&quot;lazy&quot;&gt;
+
+                    &lt;/button&gt;
+                  &lt;/figure&gt;
+                  &lt;figure class=&quot;lightbox-example__item&quot;&gt;
+                    &lt;button class=&quot;lightbox__trigger&quot; type=&quot;button&quot; aria-label=&quot;Open image: Pink macaron&quot; data-lightbox-trigger data-lightbox-index=&quot;3&quot; data-lightbox-type=&quot;image&quot; data-lightbox-src=&quot;/assets/placeholders/media/object-pink-macaron.webp&quot; data-lightbox-poster=&quot;&quot; data-lightbox-width=&quot;&quot; data-lightbox-height=&quot;&quot; data-lightbox-alt=&quot;Pink macaron on a split pink and pale blue background.&quot; data-lightbox-caption=&quot;Pink macaron&quot;&gt;
+                      &lt;img src=&quot;/assets/placeholders/media/object-pink-macaron.webp&quot; alt=&quot;&quot; width=&quot;1448&quot; height=&quot;1086&quot; loading=&quot;lazy&quot;&gt;
+
+                    &lt;/button&gt;
+                  &lt;/figure&gt;
+                  &lt;figure class=&quot;lightbox-example__item&quot;&gt;
+                    &lt;button class=&quot;lightbox__trigger&quot; type=&quot;button&quot; aria-label=&quot;Open image: Purple whale&quot; data-lightbox-trigger data-lightbox-index=&quot;4&quot; data-lightbox-type=&quot;image&quot; data-lightbox-src=&quot;/assets/placeholders/media/object-purple-whale.webp&quot; data-lightbox-poster=&quot;&quot; data-lightbox-width=&quot;&quot; data-lightbox-height=&quot;&quot; data-lightbox-alt=&quot;Glossy purple whale-shaped ornament against a lavender background.&quot; data-lightbox-caption=&quot;Purple whale&quot;&gt;
+                      &lt;img src=&quot;/assets/placeholders/media/object-purple-whale.webp&quot; alt=&quot;&quot; width=&quot;1254&quot; height=&quot;1254&quot; loading=&quot;lazy&quot;&gt;
+
+                    &lt;/button&gt;
+                  &lt;/figure&gt;
+                  &lt;figure class=&quot;lightbox-example__item&quot;&gt;
+                    &lt;button class=&quot;lightbox__trigger&quot; type=&quot;button&quot; aria-label=&quot;Open image: Mango&quot; data-lightbox-trigger data-lightbox-index=&quot;5&quot; data-lightbox-type=&quot;image&quot; data-lightbox-src=&quot;/assets/placeholders/media/object-mango.webp&quot; data-lightbox-poster=&quot;&quot; data-lightbox-width=&quot;&quot; data-lightbox-height=&quot;&quot; data-lightbox-alt=&quot;Ripe mango with a cut section showing golden cubes, against a coral background.&quot; data-lightbox-caption=&quot;Mango&quot;&gt;
+                      &lt;img src=&quot;/assets/placeholders/media/object-mango.webp&quot; alt=&quot;&quot; width=&quot;1086&quot; height=&quot;1448&quot; loading=&quot;lazy&quot;&gt;
+
+                    &lt;/button&gt;
+                  &lt;/figure&gt;
+                  &lt;figure class=&quot;lightbox-example__item&quot;&gt;
+                    &lt;button class=&quot;lightbox__trigger&quot; type=&quot;button&quot; aria-label=&quot;Open image: Blue orb&quot; data-lightbox-trigger data-lightbox-index=&quot;6&quot; data-lightbox-type=&quot;image&quot; data-lightbox-src=&quot;/assets/placeholders/media/object-blue-orb.webp&quot; data-lightbox-poster=&quot;&quot; data-lightbox-width=&quot;&quot; data-lightbox-height=&quot;&quot; data-lightbox-alt=&quot;Luminous cobalt-blue orb against a pale blue background.&quot; data-lightbox-caption=&quot;Blue orb&quot;&gt;
+                      &lt;img src=&quot;/assets/placeholders/media/object-blue-orb.webp&quot; alt=&quot;&quot; width=&quot;1774&quot; height=&quot;887&quot; loading=&quot;lazy&quot;&gt;
+
+                    &lt;/button&gt;
+                  &lt;/figure&gt;
+                &lt;/div&gt;
+                &lt;n-dialog heading=&quot;Media viewer&quot; show-heading=&quot;false&quot; close-label=&quot;Close media&quot; initial-focus=&quot;close&quot; size=&quot;fullscreen&quot; surface=&quot;transparent&quot; backdrop-blur=&quot;8&quot; backdrop-scrim=&quot;80&quot;&gt;
+                  &lt;div class=&quot;lightbox&quot; data-lightbox-root&gt;&lt;/div&gt;
+                &lt;/n-dialog&gt;
+              &lt;/div&gt;
+              &lt;/n-lightbox&gt;</n-code>
+              </section>
+            </div>
+          <script type="text/plain" data-format="html">
+<n-lightbox data-pattern-adopt>
+<div class="lightbox-example" data-lightbox-gallery data-lightbox-pagination-kind="{{paginationKind}}">
+  <div class="lightbox-example__gallery" aria-label="Example media gallery">
+
+    <figure class="lightbox-example__item">
+      <button class="lightbox__trigger" type="button" aria-label="Open image: Pink tulip" data-lightbox-trigger data-lightbox-index="0" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-pink-tulip.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Pink tulip against a warm peach background." data-lightbox-caption="Pink tulip">
+        <img src="/assets/placeholders/media/object-pink-tulip.webp" alt="" width="1086" height="1448" loading="lazy">
+
+      </button>
+    </figure>
+    <figure class="lightbox-example__item">
+      <button class="lightbox__trigger" type="button" aria-label="Open video: Objects video" data-lightbox-trigger data-lightbox-index="1" data-lightbox-type="video" data-lightbox-src="/assets/placeholders/media/objects-loop.mp4" data-lightbox-poster="/assets/placeholders/media/objects-loop-poster.jpg" data-lightbox-width="960" data-lightbox-height="540" data-lightbox-alt="Still-life objects in turn: a blue glass orb, a pink macaron, a mango and a purple ceramic bird." data-lightbox-caption="Objects video">
+        <img src="/assets/placeholders/media/objects-loop-poster.jpg" alt="" width="960" height="540" loading="lazy">
+        <span class="lightbox-example__video-label typography-label-12">Play video</span>
+      </button>
+    </figure>
+    <figure class="lightbox-example__item">
+      <button class="lightbox__trigger" type="button" aria-label="Open image: Coffee cup" data-lightbox-trigger data-lightbox-index="2" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-coffee-cup.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Coffee with crema in a white cup, photographed from above against a warm beige background." data-lightbox-caption="Coffee cup">
+        <img src="/assets/placeholders/media/object-coffee-cup.webp" alt="" width="1086" height="1448" loading="lazy">
+
+      </button>
+    </figure>
+    <figure class="lightbox-example__item">
+      <button class="lightbox__trigger" type="button" aria-label="Open image: Pink macaron" data-lightbox-trigger data-lightbox-index="3" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-pink-macaron.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Pink macaron on a split pink and pale blue background." data-lightbox-caption="Pink macaron">
+        <img src="/assets/placeholders/media/object-pink-macaron.webp" alt="" width="1448" height="1086" loading="lazy">
+
+      </button>
+    </figure>
+    <figure class="lightbox-example__item">
+      <button class="lightbox__trigger" type="button" aria-label="Open image: Purple whale" data-lightbox-trigger data-lightbox-index="4" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-purple-whale.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Glossy purple whale-shaped ornament against a lavender background." data-lightbox-caption="Purple whale">
+        <img src="/assets/placeholders/media/object-purple-whale.webp" alt="" width="1254" height="1254" loading="lazy">
+
+      </button>
+    </figure>
+    <figure class="lightbox-example__item">
+      <button class="lightbox__trigger" type="button" aria-label="Open image: Mango" data-lightbox-trigger data-lightbox-index="5" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-mango.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Ripe mango with a cut section showing golden cubes, against a coral background." data-lightbox-caption="Mango">
+        <img src="/assets/placeholders/media/object-mango.webp" alt="" width="1086" height="1448" loading="lazy">
+
+      </button>
+    </figure>
+    <figure class="lightbox-example__item">
+      <button class="lightbox__trigger" type="button" aria-label="Open image: Blue orb" data-lightbox-trigger data-lightbox-index="6" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-blue-orb.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Luminous cobalt-blue orb against a pale blue background." data-lightbox-caption="Blue orb">
+        <img src="/assets/placeholders/media/object-blue-orb.webp" alt="" width="1774" height="887" loading="lazy">
+
+      </button>
+    </figure>
+  </div>
+  <n-dialog heading="Media viewer" show-heading="false" close-label="Close media" initial-focus="close" size="fullscreen" surface="transparent" backdrop-blur="8" backdrop-scrim="80">
+    <div class="lightbox" data-lightbox-root></div>
+  </n-dialog>
+</div>
+</n-lightbox>
+</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Lightbox</code> Pattern. Every part is a public component instance or a pattern region:</p>
+              <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+                <strong class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Dialog-backed media viewer</strong>
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Product-owned gallery triggers open a Lightbox viewer inside an existing Dialog.</span>
+              </div>
+              <div class="content-layout__composition-tree">
+                <n-code mode="read" actions="copy" language="Plain Text" label="Dialog-backed media viewer composition tree" copy-label="Copy Dialog-backed media viewer composition tree">Consumer gallery layout and trigger buttons&#10;└─ Public n-dialog&#10;   ├─ Empty .lightbox runtime root&#10;   │  ├─ Selected image or video and caption&#10;   │  └─ Public n-pagination (numbered or counter kind)&#10;   └─ Dialog-owned close, focus, dismissal, and scroll lock</n-code>
+              </div>
+            </div>
+            <div class="content-layout__composition-block content-layout__flow">
+              <div class="content-layout__flow" data-pattern-composition-detail="composition">
+                <h3 class="content-layout__subheading">Composition</h3>
+                <p>Dialog owns modal state, dismissal, focus, and scroll locking. Lightbox uses Pagination for media navigation and owns the selected image or video, caption, playback cleanup, and image thumbnail transition.</p>
+                <p>Lightbox presents Dialog as a transparent fullscreen surface: <code>size="fullscreen"</code>, <code>surface="transparent"</code>, and a dark theme scope over the scrim. A fullscreen Dialog fades without the scale, so the media's morph supplies the movement. The close control sits at the top inline end. The image centers on the viewport with equal space above and below, uses <code>--border-radius-16</code> for its corners and keyline, and the caption and Pagination sit together <code>--spacing-5dvh</code> above the viewport bottom.</p>
+              </div>
+
+              <div class="content-layout__flow" data-pattern-composition-detail="video">
+                <h3 class="content-layout__subheading">Video</h3>
+                <p>Set <code>type: "video"</code> and supply a native video URL. One press on its trigger opens the viewer and starts playback; browsing to a video from Pagination selects it paused. The player shows browser controls, fits its intrinsic aspect ratio, and pauses when you close the viewer or select another item. Reopening starts from the beginning. YouTube and Vimeo player-page URLs require a product-owned embed.</p>
+                <p><code>alt</code> names the video player. Use same-origin WebVTT <code>tracks</code> for captions or subtitles. Arrow keys control the video when it has focus; use Pagination to browse from the player. Escape exits native fullscreen before closing the viewer.</p>
+              </div>
+
+              <div class="content-layout__flow" data-pattern-composition-detail="motion">
+                <h3 class="content-layout__subheading">Motion</h3>
+                <p>The thumbnail-to-viewer morph is a shared transform, the gesture a card makes becoming its page: opening and closing run on the nanaOS <code>--shared-transform-300</code> motion intent, and the runtime measures how far the picture travels between the trigger and the viewer and ramps the intent's 300ms floor by that travel up to the <code>--shared-transform-750</code> ceiling, so a thumbnail that grows across the screen takes longer than one that barely moves. Both scale with <code>data-motion-duration</code>. Dialog's presence intents fade the scrim and controls.</p>
+                <p>Lightbox respects reduced-motion preferences: with system or app reduced motion, it opens and closes without the transition.</p>
+                <p>Videos morph from a visible trigger like images do. Playback starts inside the press, before the morph, so one press opens, grows and plays with sound; the player runs live under the morph and morphs back to its trigger as the frame it paused on. Give a video item its <code>width</code> and <code>height</code>, so the morph lands on the player's shape before metadata arrives.</p>
+                <p>Opening shows the viewer's picture alone from the first frame; closing cross-fades the paused frame or image back into the thumbnail. A thumbnail that crops the picture, or shows another picture of the same subject, would otherwise read as a double exposure while the box grows.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Lightbox preview examples">
+            <section class="preview-table" aria-labelledby="lightbox-default-preview-title">
+              <h4 id="lightbox-default-preview-title" class="typography-title-16 preview-table__heading">Default composition</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Lightbox default composition preview">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Preview</th>
+                      <td><div class="data-table__preview-items">
+                        <n-lightbox data-pattern-adopt>
+                        <div class="lightbox-example" data-lightbox-gallery data-lightbox-pagination-kind="counter">
+                          <div class="lightbox-example__gallery" aria-label="Example media gallery">
+
+                            <figure class="lightbox-example__item">
+                              <button class="lightbox__trigger" type="button" aria-label="Open image: Pink tulip" data-lightbox-trigger data-lightbox-index="0" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-pink-tulip.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Pink tulip against a warm peach background." data-lightbox-caption="Pink tulip">
+                                <img src="/assets/placeholders/media/object-pink-tulip.webp" alt="" width="1086" height="1448" loading="lazy">
+
+                              </button>
+                            </figure>
+                            <figure class="lightbox-example__item">
+                              <button class="lightbox__trigger" type="button" aria-label="Open video: Objects video" data-lightbox-trigger data-lightbox-index="1" data-lightbox-type="video" data-lightbox-src="/assets/placeholders/media/objects-loop.mp4" data-lightbox-poster="/assets/placeholders/media/objects-loop-poster.jpg" data-lightbox-width="960" data-lightbox-height="540" data-lightbox-alt="Still-life objects in turn: a blue glass orb, a pink macaron, a mango and a purple ceramic bird." data-lightbox-caption="Objects video">
+                                <img src="/assets/placeholders/media/objects-loop-poster.jpg" alt="" width="960" height="540" loading="lazy">
+                                <span class="lightbox-example__video-label typography-label-12">Play video</span>
+                              </button>
+                            </figure>
+                            <figure class="lightbox-example__item">
+                              <button class="lightbox__trigger" type="button" aria-label="Open image: Coffee cup" data-lightbox-trigger data-lightbox-index="2" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-coffee-cup.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Coffee with crema in a white cup, photographed from above against a warm beige background." data-lightbox-caption="Coffee cup">
+                                <img src="/assets/placeholders/media/object-coffee-cup.webp" alt="" width="1086" height="1448" loading="lazy">
+
+                              </button>
+                            </figure>
+                            <figure class="lightbox-example__item">
+                              <button class="lightbox__trigger" type="button" aria-label="Open image: Pink macaron" data-lightbox-trigger data-lightbox-index="3" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-pink-macaron.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Pink macaron on a split pink and pale blue background." data-lightbox-caption="Pink macaron">
+                                <img src="/assets/placeholders/media/object-pink-macaron.webp" alt="" width="1448" height="1086" loading="lazy">
+
+                              </button>
+                            </figure>
+                            <figure class="lightbox-example__item">
+                              <button class="lightbox__trigger" type="button" aria-label="Open image: Purple whale" data-lightbox-trigger data-lightbox-index="4" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-purple-whale.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Glossy purple whale-shaped ornament against a lavender background." data-lightbox-caption="Purple whale">
+                                <img src="/assets/placeholders/media/object-purple-whale.webp" alt="" width="1254" height="1254" loading="lazy">
+
+                              </button>
+                            </figure>
+                            <figure class="lightbox-example__item">
+                              <button class="lightbox__trigger" type="button" aria-label="Open image: Mango" data-lightbox-trigger data-lightbox-index="5" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-mango.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Ripe mango with a cut section showing golden cubes, against a coral background." data-lightbox-caption="Mango">
+                                <img src="/assets/placeholders/media/object-mango.webp" alt="" width="1086" height="1448" loading="lazy">
+
+                              </button>
+                            </figure>
+                            <figure class="lightbox-example__item">
+                              <button class="lightbox__trigger" type="button" aria-label="Open image: Blue orb" data-lightbox-trigger data-lightbox-index="6" data-lightbox-type="image" data-lightbox-src="/assets/placeholders/media/object-blue-orb.webp" data-lightbox-poster="" data-lightbox-width="" data-lightbox-height="" data-lightbox-alt="Luminous cobalt-blue orb against a pale blue background." data-lightbox-caption="Blue orb">
+                                <img src="/assets/placeholders/media/object-blue-orb.webp" alt="" width="1774" height="887" loading="lazy">
+
+                              </button>
+                            </figure>
+                          </div>
+                          <n-dialog heading="Media viewer" show-heading="false" close-label="Close media" initial-focus="close" size="fullscreen" surface="transparent" backdrop-blur="8" backdrop-scrim="80">
+                            <div class="lightbox" data-lightbox-root></div>
+                          </n-dialog>
+                        </div>
+                        </n-lightbox>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Properties</th>
+                      <td>
+                        <dl class="data-table__preview-props" aria-label="Lightbox default pattern properties">
+                              <div><dt>paginationKind=</dt><dd>counter</dd></div>
+                            </dl>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Lightbox relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Built with</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Lightbox built with references">
+                      <n-tag>Dialog</n-tag>
+                      <a href="../components/pagination.html"><n-tag>Pagination</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Related patterns</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Lightbox related patterns references">
+                      <n-tag>Content Layout</n-tag>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="lightbox-pattern-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <strong id="lightbox-pattern-api-title" class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Lightbox Pattern</strong>
+              <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Pattern API describes composition and product-owned configuration. It does not introduce a custom element.</span>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+              <table class="data-table recipe-api__table" aria-label="Lightbox Pattern API reference">
+                <colgroup>
+                  <col data-width="content">
+                  <col data-width="fill">
+                  <col data-width="fill">
+                </colgroup>
+                <thead>
+                  <tr><th scope="col">API</th><th scope="col">Type / value</th><th scope="col">Responsibility</th></tr>
+                </thead>
+                <tbody>
+                <tr>
+                  <td><code>paginationKind</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>counter</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>numbered</code></span></td>
+                  <td>Pagination kind passed to the composed Pagination component: numbered page links or circular arrows with a current-item counter.</td>
+                </tr>
+                <tr>
+                  <td><code>root</code></td>
+                  <td class="recipe-api__values"><code>HTMLElement | null | undefined</code></td>
+                  <td>Pattern-owned. Empty element inside the existing Dialog body. The runtime fills and clears this root.</td>
+                </tr>
+                <tr>
+                  <td><code>dialog</code></td>
+                  <td class="recipe-api__values"><code>LightboxDialogElement</code></td>
+                  <td>Pattern-owned. Public n-dialog instance that owns modal state, focus, dismissal, and scroll locking.</td>
+                </tr>
+                <tr>
+                  <td><code>items</code></td>
+                  <td class="recipe-api__values"><code>readonly LightboxItem[]</code></td>
+                  <td>Pattern-owned. Non-empty image, video and element collection in navigation order.</td>
+                </tr>
+                <tr>
+                  <td><code>items[].src</code></td>
+                  <td class="recipe-api__values"><code>string</code></td>
+                  <td>Pattern-owned. Image URL or native video URL for one consumer-owned image or video item; embedded player pages are not media URLs. Element items take render instead.</td>
+                </tr>
+                <tr>
+                  <td><code>items[].alt</code></td>
+                  <td class="recipe-api__values"><code>string</code></td>
+                  <td>Pattern-owned. Alternative text for an image, the accessible name of a video player, or the accessible name of an element frame.</td>
+                </tr>
+                <tr>
+                  <td><code>items[].caption</code></td>
+                  <td class="recipe-api__values"><code>string | undefined</code></td>
+                  <td>Pattern-owned. Optional visible figure caption; does not replace timed video captions.</td>
+                </tr>
+                <tr>
+                  <td><code>items[].type</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>image</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>video</code></span> <span class="recipe-api__value"><code>element</code></span></td>
+                  <td>Pattern-owned. image: displays an image with the shared thumbnail transition. video: displays a native video player. element: displays live HTML from render at its logical size. Omit for existing image items.</td>
+                </tr>
+                <tr>
+                  <td><code>items[].poster</code></td>
+                  <td class="recipe-api__values"><code>string | undefined</code></td>
+                  <td>Pattern-owned. Optional image URL shown before video playback.</td>
+                </tr>
+                <tr>
+                  <td><code>items[].tracks</code></td>
+                  <td class="recipe-api__values"><code>readonly LightboxTrack[] | undefined</code></td>
+                  <td>Pattern-owned. Optional native WebVTT tracks for video. Same-origin track URLs require no cross-origin player configuration.</td>
+                </tr>
+                <tr>
+                  <td><code>items[].render</code></td>
+                  <td class="recipe-api__values"><code>((document: Document) =&gt; Element) | undefined</code></td>
+                  <td>Pattern-owned. Element items only: returns a fresh Element each time the item is shown.</td>
+                </tr>
+                <tr>
+                  <td><code>items[].width</code></td>
+                  <td class="recipe-api__values"><code>number | undefined</code></td>
+                  <td>Pattern-owned. Element items only: logical width in CSS pixels.</td>
+                </tr>
+                <tr>
+                  <td><code>items[].height</code></td>
+                  <td class="recipe-api__values"><code>number | undefined</code></td>
+                  <td>Pattern-owned. Element items only: logical height in CSS pixels.</td>
+                </tr>
+                <tr>
+                  <td><code>items[].tracks[].src</code></td>
+                  <td class="recipe-api__values"><code>string</code></td>
+                  <td>Pattern-owned. WebVTT track URL.</td>
+                </tr>
+                <tr>
+                  <td><code>items[].tracks[].kind</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value"><code>captions</code></span> <span class="recipe-api__value"><code>subtitles</code></span></td>
+                  <td>Pattern-owned. captions: transcribes speech and meaningful sounds. subtitles: translates dialogue.</td>
+                </tr>
+                <tr>
+                  <td><code>items[].tracks[].srclang</code></td>
+                  <td class="recipe-api__values"><code>string</code></td>
+                  <td>Pattern-owned. Language tag of the track, such as en or ko.</td>
+                </tr>
+                <tr>
+                  <td><code>items[].tracks[].label</code></td>
+                  <td class="recipe-api__values"><code>string</code></td>
+                  <td>Pattern-owned. Readable language or track name in the native captions menu.</td>
+                </tr>
+                <tr>
+                  <td><code>items[].tracks[].default</code></td>
+                  <td class="recipe-api__values"><code>boolean</code> <span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Pattern-owned. Whether the track is selected by default, subject to browser preferences.</td>
+                </tr>
+                <tr>
+                  <td><code>triggers</code></td>
+                  <td class="recipe-api__values"><code>readonly LightboxTrigger[]</code></td>
+                  <td>Pattern-owned. Optional explicit thumbnail-to-item mapping.</td>
+                </tr>
+                <tr>
+                  <td><code>triggers[].element</code></td>
+                  <td class="recipe-api__values"><code>HTMLElement</code></td>
+                  <td>Pattern-owned. Consumer-owned trigger element for one media item.</td>
+                </tr>
+                <tr>
+                  <td><code>triggers[].itemIndex</code></td>
+                  <td class="recipe-api__values"><code>number</code></td>
+                  <td>Pattern-owned. Integer index of the media opened by the paired trigger.</td>
+                </tr>
+                <tr>
+                  <td><code>options</code></td>
+                  <td class="recipe-api__values"><code>Record&lt;string, unknown&gt; | string</code> <span class="recipe-api__value" data-default><code></code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Pattern-owned. Runtime options as an object property or a JSON object attribute. Explicit scalar properties take precedence.</td>
+                </tr>
+                </tbody>
+              </table>
+            </n-table>
+          </section>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="lightbox-pattern-slots-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <strong id="lightbox-pattern-slots-title" class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Slots</strong>
+              <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Where the product's elements go, each with slot=&quot;name&quot;. A region shows only when its slot has content.</span>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+              <table class="data-table recipe-api__table" aria-label="Lightbox Pattern slots">
+                <colgroup>
+                  <col data-width="content">
+                  <col data-width="content">
+                  <col data-width="fill">
+                </colgroup>
+                <thead>
+                  <tr><th scope="col">Slot</th><th scope="col">Region</th><th scope="col">Responsibility</th></tr>
+                </thead>
+                <tbody>
+                <tr>
+                  <td><code>default</code></td>
+                  <td><code>div.lightbox</code></td>
+                  <td>Product-owned content or existing pattern anatomy. Authored nodes retain their identity.</td>
+                </tr>
+                </tbody>
+              </table>
+            </n-table>
+          </section>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="lightbox-structural-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <strong id="lightbox-structural-api-title" class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Structural API</strong>
+              <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Authored selectors, attributes, and responsibilities specific to this Pattern.</span>
+            </div>
+            <n-table class="content-layout__breakout" data-lane="1200"><table class="data-table" aria-label="Lightbox runtime API">
+                <thead><tr><th scope="col">API</th><th scope="col">Value</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>mountLightbox(root, options)</code></th><td>Mount into an empty element inside Dialog.</td></tr>
+                  <tr><th scope="row"><code>dialog</code></th><td>Public <code>n-dialog</code> instance.</td></tr>
+                  <tr><th scope="row"><code>items</code></th><td>Ordered images and videos. Each item has <code>src</code>, <code>alt</code>, and optional <code>caption</code>.</td></tr>
+                  <tr><th scope="row"><code>items[].type</code></th><td><code>image</code> (default) or <code>video</code>. Existing image items need no changes.</td></tr>
+                  <tr><th scope="row"><code>items[].poster</code></th><td>Optional video poster image URL.</td></tr>
+                  <tr><th scope="row"><code>items[].width</code>, <code>items[].height</code></th><td>Optional intrinsic pixel size of a video, so the stage fits the player before its metadata loads; otherwise the decoded poster's size is used.</td></tr>
+                  <tr><th scope="row"><code>items[].tracks</code></th><td>Optional WebVTT tracks: <code>{ src, kind, srclang, label, default? }[]</code>. <code>kind</code> is <code>captions</code> or <code>subtitles</code>.</td></tr>
+                  <tr><th scope="row"><code>triggers</code></th><td>Explicit <code>{ element, itemIndex }[]</code>.</td></tr>
+                  <tr><th scope="row"><code>paginationKind</code></th><td><code>counter</code> shows circular arrows and an item count; <code>numbered</code> shows page links. Defaults to <code>counter</code>.</td></tr>
+                  <tr><th scope="row"><code>open(index) / close()</code></th><td>Open selected media, playing a video, or close the viewer and pause playback.</td></tr>
+                  <tr><th scope="row"><code>next() / previous()</code></th><td>Move within the media list, stopping the previous video.</td></tr>
+                  <tr><th scope="row"><code>destroy()</code></th><td>Release the controller before replacing its markup.</td></tr>
+                </tbody>
+              </table></n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

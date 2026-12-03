@@ -1,0 +1,30 @@
+// =============================================================================
+// nanaOS — `nanaos.components` layer entry
+//
+// SINGLE SOURCE OF TRUTH. This layer is built from the components barrel
+// (`src/components/_index.scss`). `@use`-ing the `@forward` aggregator emits
+// every component's selector rules, so there is exactly ONE list to maintain.
+//
+// The dev/catalog bundle (`src/index.scss`) reads the SAME barrel, so the
+// published `dist/nanaos.css` and the dev `generated/dist/nanaos.css` cannot
+// drift: a component is either in the barrel (shipped everywhere) or not
+// (nowhere). A hand-kept list could silently ship a component with no CSS.
+//
+// Each component `@use`s foundations/semantics/ internally for typography
+// mixins, but those modules are mixin-only at load, so loading them here does
+// not duplicate the `.typography-*` utility classes already emitted in
+// `nanaos.tokens`. scripts/build-package.mjs wraps each layer entry in its
+// `@layer` at concat time.
+// =============================================================================
+
+@use "../capabilities/media/frame" as media-frame;
+@use "../capabilities/motion/selection-glide" as selection-glide;
+@use "../capabilities/motion/transitions";
+@use "../capabilities/interaction/animated-toggle-icon";
+
+// Every component, via the single barrel — the one list that both builds read.
+@use "../components/index";
+
+// Media frame ratio presets (.media-frame, .media-frame--ratio-16-9, etc.).
+@include media-frame.media-frames;
+@include selection-glide.utilities;

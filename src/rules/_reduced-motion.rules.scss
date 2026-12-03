@@ -1,0 +1,19 @@
+// =============================================================================
+// Rule: Reduced Motion — WCAG 2.3.3 (AAA)
+//
+// All animations and transitions MUST respect prefers-reduced-motion.
+// Semantic motion tokens are overridden to 0ms in reduced-motion mode
+// (see semantics/accessibility/_reduced-motion.scss).
+//
+// AI agents: When generating ANY animation or transition, prefer semantic
+// motion tokens (which auto-resolve to 0ms in reduced mode). Use this mixin
+// only as a case-specific escape hatch for non-tokenized motion.
+// =============================================================================
+
+@mixin enforce-reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

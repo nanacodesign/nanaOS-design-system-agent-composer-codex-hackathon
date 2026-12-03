@@ -1,0 +1,181 @@
+// =============================================================================
+// Resize Handle Interaction Capability
+//
+// The strip a person drags, or moves with the keys, to resize what sits beside
+// it: Split View's separator, Sidebar's resize bar and the Rich Text Editor's
+// column separator. This half
+// owns the look; resize-handle.ts owns the gesture and the keys. The host owns
+// the strip's placement and size (12, or the 32 target for a coarse pointer).
+//
+// The handle carries its own state, so one rule set serves every host:
+//   aria-orientation  vertical: a vertical line (it moves left and right);
+//                     horizontal: a level line (it moves up and down)
+//   data-separator    auto: no line and no grip at rest where the device can
+//                     hover; visible: they stay
+//   data-dragging     while the pointer holds it
+//
+// The handle has two looks: a one-pixel line through the middle of
+// the strip with a 4 x 32 grip on it, or the grip alone with the line on
+// keyboard focus ($line-shows: focus). Under the pointer and while held the line brightens to
+// --border-a60 (WCAG 1.4.11: 5.74:1 light, 7.09:1 dark) and the grip keeps
+// --foreground-dim3; keyboard focus paints both in the focus colour (WCAG
+// 2.4.7). Nothing grows: no ring and no pressed fill on the strip, which read
+// as the line thickening. Forced colours keep a ring, since colour does not
+// show there.
+// =============================================================================
+
+@use "../../../rules/focus-visible.rules" as focus;
+
+// $handle: the strip's selector. $grip: the grip's selector inside it; every
+// strip has one. $line-shows: always, or focus for a strip that stands on an
+// edge its host already draws (Resize Frame's dashed edge): the grip alone
+// shows at rest, under the pointer and while held, and the line comes only
+// with keyboard focus, in the focus colour.
+@mixin handle($handle, $grip, $line-shows: always) {
+  @if not $grip {
+    @error "resize-handle.handle: every strip has a grip; pass its selector.";
+  }
+
+  @if $line-shows != always and $line-shows != focus {
+    @error "resize-handle.handle: $line-shows is always or focus, not #{$line-shows}.";
+  }
+
+  #{$handle} {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: var(--border-radius-6);
+    color: var(--foreground-dim3);
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+    transition: color var(--exit-300);
+  }
+
+  // The role outranks the system's keyboard ring and pressed fill, which every
+  // [tabindex] gets (:focus-visible, and --state-active-background on :active).
+  #{$handle}[role="separator"] {
+    // a11y-focus: delegated to the line and the grip below.
+    outline: none;
+    background-color: transparent;
+  }
+
+  #{$handle}[aria-orientation="horizontal"] {
+    cursor: row-resize;
+  }
+
+  // The line, through the middle of the strip in either direction: a box with
+  // no width between the strip's two inline edges, centred by its auto
+  // margins. (A start offset of 50% with a translate of -50% centred it in
+  // left to right only: a translate does not follow the direction, so in right
+  // to left the line stood a pixel short of the middle.)
+  #{$handle}::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--spacing-0);
+    inset-inline: var(--spacing-0);
+    margin-inline: auto;
+    inline-size: var(--dimension-0);
+    border-inline-start: var(--border-width-1) solid var(--border-a20);
+    transition: border-color var(--exit-300);
+  }
+
+  #{$handle}[aria-orientation="horizontal"]::before {
+    inset-block: 50% auto;
+    inset-inline: var(--spacing-0);
+    inline-size: auto;
+    border-inline-start: 0;
+    border-block-start: var(--border-width-1) solid var(--border-a20);
+    translate: 0 -50%;
+  }
+
+  // The grip. Its size never changes.
+  #{$handle} > #{$grip} {
+    position: relative;
+    inline-size: var(--dimension-4);
+    block-size: var(--dimension-32);
+    border-radius: var(--border-radius-circular);
+    background: currentColor;
+    pointer-events: none;
+  }
+
+  #{$handle}[aria-orientation="horizontal"] > #{$grip} {
+    inline-size: var(--dimension-32);
+    block-size: var(--dimension-4);
+  }
+
+  // auto: no line and no grip at rest where the device can hover. A touch
+  // screen has no hover to bring them back, so there they stay.
+  @media (hover: hover) {
+    #{$handle}[data-separator="auto"] {
+      color: transparent;
+    }
+
+    #{$handle}[data-separator="auto"]::before {
+      border-color: transparent;
+    }
+  }
+
+  // Under the pointer and while held: the line brightens at the enter pace;
+  // the grip keeps --foreground-dim3 (where auto hid it, it fades in to it).
+  @media (hover: hover) {
+    #{$handle}[role="separator"]:hover {
+      color: var(--foreground-dim3);
+      transition: color var(--enter-300);
+    }
+
+    #{$handle}[role="separator"]:hover::before {
+      border-color: var(--border-a60);
+      transition: border-color var(--enter-300);
+    }
+  }
+
+  #{$handle}[data-dragging] {
+    color: var(--foreground-dim3);
+    transition: color var(--enter-300);
+  }
+
+  #{$handle}[data-dragging]::before {
+    border-color: var(--border-a60);
+    transition: border-color var(--enter-300);
+  }
+
+  // focus: no line at rest, under the pointer or while held. It comes after
+  // the hover and held rules with the same weight, so it holds against both;
+  // keyboard focus below still paints the line.
+  @if $line-shows == focus {
+    #{$handle}[role="separator"]::before,
+    #{$handle}[role="separator"]:hover::before,
+    #{$handle}[role="separator"][data-dragging]::before {
+      border-color: transparent;
+    }
+  }
+
+  // Keyboard focus: the line and the grip take the focus colour. A pointer
+  // press that focuses the handle does not, so the line returns when the
+  // pointer leaves.
+  #{$handle}[role="separator"] {
+    @include focus.focus-ring-when-keyboard {
+      &:focus-visible {
+        color: var(--focus-ring-color);
+        transition: color var(--enter-300);
+      }
+
+      &:focus-visible::before {
+        border-color: var(--focus-ring-color);
+        transition: border-color var(--enter-300);
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    #{$handle}[role="separator"] {
+      @include focus.focus-ring-when-keyboard {
+        &:focus-visible {
+          outline: var(--focus-ring-width) var(--focus-ring-style) Highlight;
+          outline-offset: var(--focus-ring-offset-2);
+        }
+      }
+    }
+  }
+}

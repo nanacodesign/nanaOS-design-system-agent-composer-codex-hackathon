@@ -1,0 +1,190 @@
+<section class="content-layout__section" id="playground" data-preview-width="720">
+  <h2>Playground</h2>
+  <p class="content-layout__intent">
+    Compose one to eight slots at the shared 14, 16, or 18 Header size. The
+    inline stage stays beside the controls, while Live Preview mirrors the same
+    authored state into a real browser viewport.
+  </p>
+  <div class="header-stage" data-viewport="desktop"><header class="header header--playground" data-size="14" data-scroll="retract" data-border="false" data-playground-slot-count="7" aria-label="Header preview" data-appearance="neutral"><div class="header-playground__group" data-position="left"><a class="header__brand" href="#site-root" aria-label="nanaOS home" data-mobile-placement="header"><svg class="header__brand-mark" viewBox="14.06 23.88 37.37 37.37" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" shape-rendering="geometricPrecision"><defs><clipPath id="brand-slot-1-clip"><use href="#brand-slot-1-square" /></clipPath></defs><rect class="header__brand-shape header__brand-shape--square" id="brand-slot-1-square" width="22" height="22" x="28.032653546227777" y="38.24921824481467" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle class="header__brand-shape header__brand-shape--circle" id="brand-slot-1-circle" cx="28.466875134716087" cy="37.87537427899407" r="13" fill="currentColor" clip-path="url(#brand-slot-1-clip)"/><circle class="header__brand-shape header__brand-shape--circle" cx="28.466875134716087" cy="37.87537427899407" r="13" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="header__brand-name typography-label-14">nanaOS</span></a></div><div class="header-playground__group" data-position="center"><nav class="header__nav" aria-label="Primary navigation" data-selection-indicator="line" data-shape="round" data-mobile-placement="menu"><a class="button button--transparent button--14 button--round" href="#work" aria-current="page"><span class="button__label">Work</span></a><a class="button button--transparent button--14 button--round" href="#writing"><span class="button__label">Writing</span></a><a class="button button--transparent button--14 button--round" href="#notes"><span class="button__label">Notes</span></a><a class="button button--transparent button--14 button--round" href="#about"><span class="button__label">About</span></a></nav></div><div class="header-playground__group" data-position="right"><div class="header__actions"><n-tooltip slots="label" side="bottom" label="Search" data-mobile-placement="menu"><span class="tooltip__list"><span class="tooltip__row"><span class="tooltip__label">Open search</span><n-tag slots="label" class="tooltip__tag" size="14" shape="rectangle">⌘K</n-tag></span></span><n-button slot="trigger" surface="transparent" size="14" slots="icon-only" icon="search" aria-label="Search"></n-button></n-tooltip><div class="header__audience" data-mobile-placement="menu"><n-tooltip slots="label" side="bottom" label="Audience"><span class="tooltip__list"><span class="tooltip__row"><span class="tooltip__label"><span data-audience-tooltip-label>Switch to Human</span></span><n-tag slots="label" class="tooltip__tag" size="14" shape="rectangle">⌘A</n-tag></span></span><n-binary-selector slot="trigger" label="Audience" value="agent" display-value="next" surface="transparent" slots="start-icon" size="14" data-audience-selector options='[{"value":"agent","label":"Agent","icon":"smart_toy"},{"value":"human","label":"Human","icon":"face"}]'></n-binary-selector></n-tooltip></div><n-tooltip slots="label" side="bottom" label="Theme" data-mobile-placement="menu"><span class="tooltip__list"><span class="tooltip__row"><span class="tooltip__label"><span data-theme-tooltip-label>Switch dark</span></span><n-tag slots="label" class="tooltip__tag" size="14" shape="rectangle">⌃⌥T</n-tag></span></span><n-binary-selector slot="trigger" label="Theme" value="light" surface="transparent" slots="start-icon" size="14" data-theme-selector options='[{"value":"light","label":"Light","icon":"light_mode"},{"value":"dark","label":"Dark","icon":"dark_mode"}]'></n-binary-selector></n-tooltip><n-button slots="label" surface="transparent" size="14" data-mobile-placement="menu"><span class="button__label">Get started</span></n-button><n-button slots="label" surface="outlined" size="14" data-mobile-placement="header"><span class="button__label">Get started</span></n-button></div><div class="header__disclosure" data-header-tablet-menu data-header-mobile-menu><n-tooltip slots="label" side="left" label="Open navigation"><span class="tooltip__list"><span class="tooltip__row"><span class="tooltip__label">Open navigation</span><span class="tooltip__value">Click</span></span></span><n-button slot="trigger" surface="transparent" size="14" slots="icon-only" icon="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="header-preview-drawer" data-header-disclosure-trigger></n-button></n-tooltip></div></div><n-drawer id="header-preview-drawer" side="right" heading="Navigation" close-label="Close navigation" data-size-context="18" data-header-disclosure data-header-playground-drawer><nav class="header-disclosure__nav" aria-label="Primary navigation" data-header-disclosure-owner="header-preview-drawer"><n-list compact surface="transparent" divider-style="none" slots="label"><a class="list__item" href="#work" aria-current="page" data-header-disclosure-link data-drawer-close><span class="list__item-label">Work</span></a><a class="list__item" href="#writing" data-header-disclosure-link data-drawer-close><span class="list__item-label">Writing</span></a><a class="list__item" href="#notes" data-header-disclosure-link data-drawer-close><span class="list__item-label">Notes</span></a><a class="list__item" href="#about" data-header-disclosure-link data-drawer-close><span class="list__item-label">About</span></a></n-list></nav><n-divider class="header-disclosure__divider" data-header-disclosure-owner="header-preview-drawer"></n-divider><div class="header-disclosure__actions" data-header-disclosure-owner="header-preview-drawer"><n-list compact surface="transparent" divider-style="none" slots="label start-icon"><button class="list__item" type="button"><span class="list__item-icon icon" aria-hidden="true">search</span><span class="list__item-label">Search</span></button><div class="list__item"><span class="list__item-icon icon" aria-hidden="true">smart_toy</span><n-switch label="Agent view" checked data-content-slot="label" data-header-setting="audience"></n-switch></div><div class="list__item"><span class="list__item-icon icon" aria-hidden="true">dark_mode</span><n-switch label="Dark mode" data-content-slot="label" data-header-setting="theme"></n-switch></div></n-list><n-button slots="label" surface="transparent" size="14"><span class="button__label">Get started</span></n-button></div></n-drawer></header></div>
+</section>
+
+<section class="content-layout__section" id="anatomy">
+  <h2>Anatomy</h2>
+  <p class="content-layout__intent">
+    Authored slots choose a bar position and an explicit mobile destination.
+    DOM order is the reading order and stays fixed at every width. The
+    responsive Menu is derived only when a slot needs it.
+  </p>
+  <n-table>
+    <table class="data-table" aria-label="Header anatomy">
+      <thead>
+        <tr><th scope="col">Region</th><th scope="col">Holds</th><th scope="col">Why it exists</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Brand</th>
+          <td>Brand mark and wordmark in one link to the site root</td>
+          <td>Identity and the always-available way home. Its geometry follows the selected Header size, and hover/focus runs the square-and-circle identity orbit; brand marks stay outside the icon registry.</td>
+        </tr>
+        <tr>
+          <th scope="row">MainNav</th>
+          <td>One flat level of destinations</td>
+          <td>Destinations only. The optional line indicator adds a hover-only keyline while the Button surface stays transparent; the block indicator is a full-item hover marker. The active destination remains semantic through <code>aria-current</code> without a persistent painted state.</td>
+        </tr>
+        <tr>
+          <th scope="row">AudienceSwitcher</th>
+          <td>Tooltip-wrapped Agent / Human Binary Selector beside the theme Binary Selector</td>
+          <td>Changes content or route. The reference header uses a borderless round icon-only Binary Selector with named current values; the current and next labels remain in the accessible name while the surrounding Tooltip explains the action without adding an interactive popup.</td>
+        </tr>
+        <tr>
+          <th scope="row">Actions</th>
+          <td>Tooltip-wrapped Search trigger, audience Binary Selector, theme Binary Selector, volume Binary Selector, session actions</td>
+          <td>Everything that acts rather than navigates, in one predictable trailing cluster.</td>
+        </tr>
+        <tr>
+          <th scope="row">Responsive Menu</th>
+          <td>A derived Tooltip-wrapped Button and Drawer</td>
+          <td>Menu-routed destinations enter below 700px and Menu-routed actions enter below 400px. If no slot is routed to Menu, neither the Button nor Drawer renders.</td>
+        </tr>
+      </tbody>
+    </table>
+  </n-table>
+</section>
+
+<section class="content-layout__section" id="scroll">
+  <h2>Scroll behavior</h2>
+  <p class="content-layout__intent">
+    One axis, three values. Away declares no positioning at all and needs no
+    scroll observation — it simply leaves with the page.
+  </p>
+  <n-table>
+    <table class="data-table" aria-label="Header scroll behavior">
+      <thead>
+        <tr><th scope="col">Value</th><th scope="col">Behavior</th><th scope="col">Cost</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><code>away</code> *</th>
+          <td>Leaves with the page and does not come back.</td>
+          <td>None. No positioning, no script.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>fixed</code></th>
+          <td>Pins to the block-start edge for the whole session.</td>
+          <td>Permanent vertical space. Choose it when navigation or search is used continuously.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>retract</code></th>
+          <td>Pins, hides on downward scroll, returns on upward scroll.</td>
+          <td>Needs product-side scroll-direction observation.</td>
+        </tr>
+      </tbody>
+    </table>
+  </n-table>
+  <p class="content-layout__intent">
+    Direction-aware reveal cannot be expressed in Baseline CSS. Scroll-state
+    container queries answer <em>stuck</em> and <em>scrollable</em>, never
+    scroll direction, so the pattern owns the two visual states and hands the
+    observation to the product through a presence attribute.
+  </p>
+  <n-code language="javascript" label="Driving data-retracted">const scope = document.scrollingElement;
+const header = document.querySelector('.header[data-scroll="retract"]');
+let previous = scope.scrollTop;
+
+scope.addEventListener("scroll", () =&gt; {
+  const current = scope.scrollTop;
+  header.toggleAttribute("data-retracted", current &gt; previous &amp;&amp; current &gt; header.offsetHeight);
+  previous = current;
+}, { passive: true });</n-code>
+</section>
+
+<section class="content-layout__section" id="usage">
+  <h2>Usage</h2>
+  <p class="content-layout__intent">
+    The pattern places regions and owns scroll behavior. Meaning, destination
+    set, and product behavior stay explicit at the point of composition.
+  </p>
+  <ul class="doc-list">
+    <li>Keep search in <code>.header__actions</code>. It opens an overlay instead of navigating, so it is an action, not a destination.</li>
+    <li>In the header bar, wrap icon-only Search, Audience, Theme, and Volume controls plus the generated menu Button in the non-interactive <code>n-tooltip</code> composition. Show a concise action label and a registered shortcut when one exists; the pattern provides the hint, not the command handling.</li>
+    <li>Fill the menu Drawer with touch rows, never a Pane or stacked Buttons: set <code>data-size-context="18"</code> on the Drawer so its title reads Title 22 and the rows read 18 with no size of their own; destinations are link rows of one <code>n-list</code>, compact, transparent, with no dividers; each setting is a row of a second List holding its icon and an <code>n-switch</code> whose label names the setting in both states; a session Button sits under that List.</li>
+    <li>If search ever becomes the primary entry point, let it replace the destinations region rather than adding a fifth region — nav-centric and search-centric are two configurations of one header.</li>
+    <li>Mark the active destination with <code>aria-current="page"</code> and let every destination use the configured Menu list surface. Both Header selection indicators are hover-only; the active state remains semantic and does not paint a persistent marker. Never restyle Button internals from the pattern.</li>
+    <li>Choose <code>data-selection-indicator="line"</code> to add a hover-only keyline while keeping the Button surface transparent, <code>data-selection-indicator="block"</code> for a full-item hover marker, or <code>data-selection-indicator="brand-primary"</code> to change the Button hover text to <code>--brand-color-ink</code> while suppressing the hover surface. Line and Block are transient markers; the active destination remains semantic.</li>
+    <li>Author destinations as Button anchors so <code>aria-current</code> lands on a real <code>&lt;a&gt;</code>; the custom element forwards <code>aria-label</code> only.</li>
+    <li>Keep the audience selector for readership changes. The default <code>AudienceSwitcher</code> uses <code>prompt="none"</code> with <code>display-value="next"</code>, so the compact control shows the next named audience value. Set <code>prompt="question"</code> to add <em>Are you human?</em> or <em>Are you an agent?</em> beside it. It sits beside the round icon-only theme Binary Selector inside <code>.header__actions</code>; appearance preference and audience choice remain separate controls.</li>
+    <li>Set <code>data-mobile-placement="header"</code> for slots that must remain visible in the mobile bar and <code>data-mobile-placement="menu"</code> for slots that move into the responsive Drawer.</li>
+    <li>Derive the menu Button and Drawer from Menu-routed slots. When no slot is routed to Menu, render neither one; one source still owns both bar and Drawer presentations.</li>
+    <li>Compose only the regions the site needs. A header without a brand, or without destinations, is a valid composition — nothing reserves width it is not using.</li>
+    <li>Choose <code>data-size="14"</code>, <code>"16"</code>, or <code>"18"</code> for the shared bar and identity scale. Pass the same <code>size</code> to the child Button and Binary Selector instances unless a deliberate mixed scale is part of the composition.</li>
+    <li><code>data-brand="center"</code> takes the brand out of the flow so it can sit on the true middle of the bar. It reserves no width, so a wide composition runs underneath it — the four-region reference composition needs roughly 1100px of header width to clear. Keep the destination set short when centering, or leave the brand at start.</li>
+    <li>Centering the brand does not split the destinations around it. One named <code>&lt;nav&gt;</code> stays one landmark; flanking groups would need a second navigation landmark.</li>
+    <li>Do not add a second navigation level, active-state logic, or command handling to the structural pattern.</li>
+  </ul>
+</section>
+
+<section class="content-layout__section" id="api">
+  <h2>API</h2>
+  <n-table>
+    <table class="data-table" aria-label="Header API">
+      <thead>
+        <tr><th scope="col">Surface</th><th scope="col">Values</th><th scope="col">Responsibility</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><code>.header</code></th><td>Required root</td><td>Creates the region tracks on a real <code>&lt;header&gt;</code>.</td></tr>
+        <tr><th scope="row"><code>data-size</code></th><td><code>14 | 16 | 18</code></td><td>Sets the shared Header scale. Defaults to <code>14</code>; the child controls keep their own public <code>size</code> props.</td></tr>
+        <tr><th scope="row"><code>data-scroll</code></th><td><code>away | fixed | retract</code></td><td>Selects the scroll behavior. Absent behaves as <code>away</code>.</td></tr>
+        <tr><th scope="row"><code>data-border</code></th><td><code>true | false</code></td><td>Shows or hides the block-end divider. Defaults to <code>false</code>; <code>true</code> shows the line while keeping the header height stable.</td></tr>
+        <tr><th scope="row"><code>data-background</code></th><td>Presence | absence</td><td>Presence keeps the header on <code>--background-default</code>; absence makes the header transparent so the underlying page surface shows through. The Live Preview uses <code>--background-dim2</code>.</td></tr>
+        <tr><th scope="row"><code>adaptiveContrast?: boolean</code></th><td>Boolean; default <code>false</code></td><td>Automatically adapts Header foreground contrast to the content behind it using blend-mode inversion. In HTML, enable it with <code>data-adaptive-contrast</code>.</td></tr>
+        <tr><th scope="row"><code>data-retracted</code></th><td>Presence</td><td>Product-set marker that slides a <code>retract</code> header out of view.</td></tr>
+        <tr><th scope="row"><code>data-brand</code></th><td><code>start | center</code></td><td>Places identity at the leading edge or pins it to the middle of the bar. Absent behaves as <code>start</code>.</td></tr>
+        <tr><th scope="row"><code>data-mobile-placement</code></th><td><code>header | menu</code></td><td>Routes each authored slot to remain in the mobile bar or move into the responsive Menu. Logo stays in <code>header</code>.</td></tr>
+        <tr><th scope="row"><code>.header__brand</code></th><td>Optional</td><td>One link to the site root holding the mark and wordmark.</td></tr>
+        <tr><th scope="row"><code>.header__brand-mark</code></th><td>Inside brand</td><td>Sizes the inline brand SVG and runs the square-and-circle orbit on hover/focus.</td></tr>
+        <tr><th scope="row"><code>.header__brand-name</code></th><td>Inside brand</td><td>Wordmark follows the selected Header size and has no hover underline.</td></tr>
+        <tr><th scope="row"><code>.header__nav</code></th><td>Optional</td><td>Groups one flat level of destinations inside a named <code>&lt;nav&gt;</code>.</td></tr>
+        <tr><th scope="row"><code>data-shape</code></th><td><code>rectangle | round</code></td><td>Passes the Menu list Button shape to the Block selection indicator so the marker follows the item geometry.</td></tr>
+        <tr><th scope="row"><code>data-selection-indicator</code></th><td><code>line | block | brand-primary</code></td><td>Selects the MainNav hover treatment: <code>line</code> adds a hover-only keyline while keeping the Button surface transparent, <code>block</code> is a hover-only full-item marker, and <code>brand-primary</code> uses the Button state override to change hover text to <code>--brand-color-ink</code> while suppressing the hover surface.</td></tr>
+        <tr><th scope="row"><code>.header__audience</code></th><td>Optional, inside actions</td><td>Holds the optional state-dependent question and Agent / Human Binary Selector beside the theme selector. Both forms display the next named value; the prompted form adds the question and the compact form uses slots=start-icon.</td></tr>
+        <tr><th scope="row"><code>.header__actions</code></th><td>Optional</td><td>Groups search, audience selector, theme selector, volume selector, and session Button instances at the trailing edge.</td></tr>
+        <tr><th scope="row"><code>.header__disclosure</code></th><td>Derived</td><td>Holds the responsive Menu trigger only when at least one slot is routed to <code>menu</code>.</td></tr>
+        <tr><th scope="row"><code>.header-disclosure__nav</code></th><td>Inside Drawer</td><td>The navigation landmark around one <code>n-list</code> whose link rows are the same destinations; it reads the Drawer's 18 region.</td></tr>
+        <tr><th scope="row"><code>.header-disclosure__actions</code></th><td>Inside Drawer</td><td>A second <code>n-list</code> in the same region: each setting is a row holding its icon and an <code>n-switch</code>, a command is a button row, and a session Button sits under the List.</td></tr>
+      </tbody>
+    </table>
+  </n-table>
+  <p class="content-layout__intent">
+    Adaptive Contrast uses pixel-level blending rather than semantic light/dark
+    theme detection, so colored imagery can produce complementary or inverted
+    colors instead of strictly black or white. Keep <code>data-background</code>
+    absent so page content remains visible behind the Header.
+  </p>
+</section>
+
+<section class="content-layout__section" id="accessibility">
+  <h2>Accessibility</h2>
+  <ul class="doc-list">
+    <li>One <code>&lt;header&gt;</code> per page and one named <code>&lt;nav&gt;</code> inside it.</li>
+    <li>The brand link carries the accessible name; the inline SVG is <code>aria-hidden</code>.</li>
+    <li><code>aria-current="page"</code> sits on the destination anchor itself, never on a wrapper.</li>
+    <li>Search and menu Buttons plus the theme, audience, and volume Binary Selector controls need concise accessible names; their current and next named values are exposed while a prompted AudienceSwitcher also exposes its visible question and Tooltip supplies the related, non-interactive hint.</li>
+    <li>A retracting header must return immediately on upward scroll so it is never unreachable.</li>
+    <li>The menu trigger sets <code>aria-expanded</code> and <code>aria-controls</code>; focus moves into the Drawer and returns to the trigger on close.</li>
+    <li>Verify wrapping, translation growth, browser zoom, 320px reflow, and both writing directions.</li>
+  </ul>
+</section>
+
+<section class="content-layout__section" id="source">
+  <h2>Source</h2>
+  <p class="content-layout__intent">
+    The guide, structural stylesheet, standalone preview, and this authored
+    catalog recipe are the editable sources.
+  </p>
+  <ul class="doc-list">
+    <li><code>src/patterns/header/header.guide.json</code></li>
+    <li><code>src/patterns/header/_index.scss</code></li>
+    <li><code>src/catalog/pages/patterns/header.catalog.json</code></li>
+    <li><code>src/catalog/pages/patterns/header.sections.html</code></li>
+  </ul>
+</section>

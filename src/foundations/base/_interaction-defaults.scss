@@ -1,0 +1,40 @@
+// Shared native interaction defaults for catalog and public package.
+// Hover paint stays component-owned so a broad anchor rule cannot mask a
+// component's authored interaction surface.
+@use "mixins";
+
+// Native/semantic interactive targets.
+// A focusable container is a Tab stop but no control: a tab panel,
+// a group or a region takes the focus so it can be reached, read or scrolled.
+// It is left out of the controls here, so it takes no press paint, which
+// :active would also give it whenever anything inside it is pressed.
+$interactive-targets: 'a[href], button, [role="button"], [role="link"], [role="menuitem"], [role="tab"], [role="checkbox"], [role="radio"], [role="switch"], [role="combobox"], [tabindex]:not([tabindex="-1"], [role="tabpanel"], [role="group"], [role="region"]), [draggable="true"], [contenteditable=""], [contenteditable="true"], [data-interactive]';
+
+// Text being written or read: an editable region, a text box, and what an
+// engine draws inside editable text (a to-do item, a link being edited), but
+// not a part it marks as not editable (contenteditable="false"), which may
+// hold real controls. A press there puts the caret or starts a selection; it
+// presses nothing.
+$text-targets: '[contenteditable=""], [contenteditable="true"], [role="textbox"], :is([contenteditable=""], [contenteditable="true"]) :not([contenteditable="false"], [contenteditable="false"] *)';
+
+@mixin interaction-defaults {
+// Global interactive state defaults for native/semantic interactive targets.
+:where(#{$interactive-targets}):not(:where(#{$text-targets})) {
+  @include mixins.interactive($include-hover: false);
+}
+
+// Text takes no press plane, so dragging across words to select them never
+// paints the text, a to-do item or a link under the pointer. It keeps the
+// keyboard focus ring and the disabled state.
+:where(#{$interactive-targets}):where(#{$text-targets}) {
+  @include mixins.interactive($include-hover: false, $include-press: false);
+}
+
+// A focusable group or region keeps everything else the default gives: the
+// keyboard focus ring and the disabled state. A tab panel gets nothing here,
+// because Tabs draws its panel's ring inside the panel's edge.
+:where([tabindex]:not([tabindex="-1"]):is([role="group"], [role="region"])) {
+  @include mixins.interactive($include-hover: false, $include-press: false);
+}
+
+}

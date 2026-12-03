@@ -1,0 +1,74 @@
+// =============================================================================
+// Price Component
+// One price: the amount with its currency in tabular figures, an optional
+// billing period on the same line, and an optional note under it. The amount
+// and the period are inline text in one line box, so the price reads as one
+// phrase; the note is the next line of the same block. Price draws no frame.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/size-context" as size-context;
+
+// amount: the number's emphasis, one title step over the text around it.
+// display: the amount with display on, two title steps over its own scale.
+// text: the period and the note, the body role at the Price's size.
+// note: the line of the amount → the note.
+$price-sizes: (
+  "14": (amount: "title-18", display: "title-24", text: "body-14", note: var(--spacing-2)),
+  "16": (amount: "title-20", display: "title-28", text: "body-16", note: var(--spacing-4)),
+  "18": (amount: "title-24", display: "title-36", text: "body-18", note: var(--spacing-4)),
+);
+
+n-price {
+  display: block;
+  min-inline-size: var(--dimension-0);
+}
+
+.price {
+  display: block;
+  min-inline-size: var(--dimension-0);
+  margin: var(--spacing-0);
+  color: var(--foreground-default);
+  overflow-wrap: anywhere;
+}
+
+.price__amount {
+  color: var(--foreground-default);
+  font-variant-numeric: tabular-nums;
+}
+
+// The period follows the amount in the same line box, after the space the
+// markup keeps between them; a long one wraps like any text.
+.price__period {
+  color: var(--foreground-dim1);
+}
+
+.price__note {
+  display: block;
+  color: var(--foreground-dim1);
+}
+
+// ── Sizes ───────────────────────────────────────────────────────────────────
+// The explicit marker, the omitted default 16, and an omitted Price in a size
+// context.
+:where(.price) {
+  @include size-context.branches($default: "16") using ($size) {
+    $values: map.get($price-sizes, $size);
+
+    @include meta.apply(meta.get-mixin("#{map.get($values, text)}-style", "typography"));
+
+    .price__amount {
+      @include meta.apply(meta.get-mixin("#{map.get($values, amount)}-style", "typography"));
+    }
+
+    &[data-display] .price__amount {
+      @include meta.apply(meta.get-mixin("#{map.get($values, display)}-style", "typography"));
+    }
+
+    .price__note {
+      margin-block-start: map.get($values, note);
+    }
+  }
+}

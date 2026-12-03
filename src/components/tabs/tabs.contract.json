@@ -1,0 +1,629 @@
+{
+  "_generated": "Generated from src/components/tabs/tabs.recipe.ts. Do not edit by hand.",
+  "name": "Tabs",
+  "tag": "n-tabs",
+  "description": "Compact tab strip for switching adjacent content panels or views.",
+  "version": "4.0.0",
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "default": "neutral",
+      "description": "neutral keeps System selection paint; brand uses the filled Button primary and inverse foreground pair for the selected tab. surface=transparent uses Brand primary without a fill."
+    },
+    {
+      "name": "slots",
+      "attribute": "slots",
+      "type": "string",
+      "default": "",
+      "description": "Space-separated tab content: label, start-icon, start-number, end-number. label is required; omitting slots shows labels only. start-number numbers each tab by its position, for ordered steps, and replaces start-icon."
+    },
+    {
+      "name": "items",
+      "attribute": "items",
+      "type": "string",
+      "default": "Overview,Details,History",
+      "description": "Comma-separated tab labels."
+    },
+    {
+      "name": "active",
+      "attribute": "active",
+      "type": "string",
+      "default": "overview",
+      "description": "Active tab id. IDs are normalized from labels."
+    },
+    {
+      "name": "value",
+      "attribute": "value",
+      "type": "string",
+      "default": "",
+      "description": "Optional comma-separated stable tab ids aligned with items."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "Tabs",
+      "description": "Accessible tablist label."
+    },
+    {
+      "name": "controls",
+      "attribute": "controls",
+      "type": "string",
+      "default": "",
+      "description": "ID of the element outside the Tabs that their tabs switch, for content that does not sit in the panel slot. Every tab gets aria-controls with this ID, and the element becomes their tabpanel, named by the selected tab, and a Tab stop (tabindex='0') unless its author set a tabindex. A slotted panel takes precedence."
+    },
+    {
+      "name": "layout",
+      "attribute": "layout",
+      "type": [
+        "standalone",
+        "grouped"
+      ],
+      "default": "standalone",
+      "description": "Shared Toggle Group frame. standalone separates triggers with a borderless moving Surface State selected background; grouped joins them inside one bordered rail with dividers."
+    },
+    {
+      "name": "surface",
+      "attribute": "surface",
+      "type": [
+        "filled",
+        "transparent"
+      ],
+      "default": "filled",
+      "description": "filled uses the standard selected fill; transparent keeps every tab unfilled and emphasizes the selected label."
+    },
+    {
+      "name": "indicator",
+      "attribute": "indicator",
+      "type": [
+        "fill",
+        "line"
+      ],
+      "default": "fill",
+      "description": "How the selected tab is marked. fill keeps the selected Surface State fill (standalone) or rail cell (grouped). line draws no fill: the tab group ends in a --border-a20 rail and the selected tab carries a --border-width-2 line in the label color on that rail, the tab-bar form that tells page tabs apart from a Toggle Group. Pairs with surface='transparent'."
+    },
+    {
+      "name": "shape",
+      "attribute": "shape",
+      "type": [
+        "rectangle",
+        "round"
+      ],
+      "default": "rectangle",
+      "description": "Tab corner shape. In standalone layout, round gives each tab and its moving selection and hover fills a pill shape; in grouped layout, it rounds the rail ends."
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Base text size in pixels. Padding, internal spacing, and related anatomy follow the selected size. An omitted size follows the nearest size context, else 16."
+    },
+    {
+      "name": "orientation",
+      "attribute": "orientation",
+      "type": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal",
+      "description": "Tablist orientation. Vertical tabs expose aria-orientation and use ArrowUp / ArrowDown."
+    },
+    {
+      "name": "icon",
+      "attribute": "icon",
+      "type": "string",
+      "default": "",
+      "description": "Comma-separated Material Symbols glyphs aligned with items when slots includes start-icon."
+    },
+    {
+      "name": "counts",
+      "attribute": "counts",
+      "type": "string",
+      "default": "",
+      "description": "Comma-separated compact counts aligned with items, styled like Toggle number marks. With explicit slots, visible only when end-number is selected."
+    }
+  ],
+  "slots": {
+    "panel": "Active panel content rendered inside .tabs__panel, a Tab stop while it shows something. Takes precedence over controls."
+  },
+  "tokens": {},
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "selected",
+    "disabled"
+  ],
+  "variants": {
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "layout": [
+      "standalone",
+      "grouped"
+    ],
+    "surface": [
+      "filled",
+      "transparent"
+    ],
+    "indicator": [
+      "fill",
+      "line"
+    ],
+    "shape": [
+      "rectangle",
+      "round"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "orientation": [
+      "horizontal",
+      "vertical"
+    ]
+  },
+  "defaults": {
+    "appearance": "neutral",
+    "slots": "",
+    "items": "Overview,Details,History",
+    "active": "overview",
+    "value": "",
+    "label": "Tabs",
+    "controls": "",
+    "layout": "standalone",
+    "surface": "filled",
+    "indicator": "fill",
+    "shape": "rectangle",
+    "size": "16",
+    "orientation": "horizontal",
+    "icon": "",
+    "counts": ""
+  },
+  "capabilities": {
+    "motion": {
+      "reducedMotion": "instant"
+    },
+    "surface": {
+      "surfaceState": {
+        "source": "src/capabilities/surface/state/_index.scss",
+        "states": [
+          "selected",
+          "hover",
+          "active",
+          "disabled"
+        ],
+        "selection": "aria-selected=true marks the selected tab; pointer :active is transient pressing. The selected marker stays on its tab while another tab is hovered or focused."
+      }
+    },
+    "interaction": {
+      "nativeControl": "button",
+      "roles": [
+        "tablist",
+        "tab",
+        "tabpanel"
+      ],
+      "keyboard": [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown",
+        "Home",
+        "End",
+        "Enter",
+        "Space"
+      ],
+      "event": "tabs-change"
+    }
+  },
+  "examples": {
+    "brand-appearance": {
+      "title": "brand",
+      "html": "<div class=\"tab-group\" data-appearance=\"brand\" role=\"tablist\" aria-label=\"Tabs\"><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"true\">Overview</button><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Details</button></div>",
+      "webComponentHtml": "<n-tabs appearance=\"brand\" items=\"Overview,Details,History\" active=\"overview\"></n-tabs>"
+    },
+    "size-14": {
+      "title": "Size 14",
+      "html": "<n-tabs size=\"14\" items=\"Overview,Details,History\"></n-tabs>",
+      "webComponentHtml": "<n-tabs size=\"14\" items=\"Overview,Details,History\"></n-tabs>"
+    },
+    "size-16": {
+      "title": "Size 16",
+      "html": "<n-tabs size=\"16\" items=\"Overview,Details,History\"></n-tabs>",
+      "webComponentHtml": "<n-tabs size=\"16\" items=\"Overview,Details,History\"></n-tabs>"
+    },
+    "size-18": {
+      "title": "Size 18",
+      "html": "<n-tabs size=\"18\" items=\"Overview,Details,History\"></n-tabs>",
+      "webComponentHtml": "<n-tabs size=\"18\" items=\"Overview,Details,History\"></n-tabs>"
+    },
+    "slots-icon-count": {
+      "title": "Icons and counts",
+      "html": "<div class=\"tab-group\" role=\"tablist\" aria-label=\"Tabs\" aria-orientation=\"horizontal\" data-layout=\"standalone\" data-orientation=\"horizontal\" data-slots=\"label start-icon end-number\"><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"true\"><span class=\"tab__icon icon\" aria-hidden=\"true\">preview</span><span class=\"tab__label\">Preview</span><span class=\"tab__count\" aria-hidden=\"true\">3</span></button><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"false\"><span class=\"tab__icon icon\" aria-hidden=\"true\">code</span><span class=\"tab__label\">Code</span><span class=\"tab__count\" aria-hidden=\"true\">8</span></button></div>",
+      "webComponentHtml": "<n-tabs slots=\"label start-icon end-number\" items=\"Preview,Code\" active=\"preview\" icon=\"preview,code\" counts=\"3,8\"></n-tabs>"
+    },
+    "slots-start-number": {
+      "title": "Numbered steps",
+      "html": "<div class=\"tabs\" data-layout=\"standalone\" data-shape=\"round\" data-orientation=\"horizontal\" data-slots=\"label start-number\"><div class=\"tab-group\" role=\"tablist\" aria-label=\"Steps\" aria-orientation=\"horizontal\" data-layout=\"standalone\" data-shape=\"round\" data-orientation=\"horizontal\" data-slots=\"label start-number\"><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"true\"><span class=\"tab__number\" aria-hidden=\"true\">1</span><span class=\"tab__label\">Monitor</span></button><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"false\"><span class=\"tab__number\" aria-hidden=\"true\">2</span><span class=\"tab__label\">Review</span></button><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"false\"><span class=\"tab__number\" aria-hidden=\"true\">3</span><span class=\"tab__label\">Hand off</span></button></div></div>",
+      "webComponentHtml": "<n-tabs slots=\"label start-number\" items=\"Monitor,Review,Hand off\" active=\"monitor\" shape=\"round\" label=\"Steps\"></n-tabs>"
+    },
+    "default": {
+      "title": "Default",
+      "html": "<div class=\"tabs tabs--filled\" data-layout=\"standalone\" data-orientation=\"horizontal\"><div class=\"tab-group\" role=\"tablist\" aria-label=\"Tabs\" aria-orientation=\"horizontal\" data-layout=\"standalone\" data-orientation=\"horizontal\"><button class=\"tab\" type=\"button\" role=\"tab\" id=\"overview-tab\" aria-selected=\"true\" aria-controls=\"overview-panel\">Overview</button><button class=\"tab\" type=\"button\" role=\"tab\" id=\"details-tab\" aria-selected=\"false\">Details</button><button class=\"tab\" type=\"button\" role=\"tab\" id=\"history-tab\" aria-selected=\"false\">History</button></div><div class=\"tabs__panel\" role=\"tabpanel\" id=\"overview-panel\" aria-labelledby=\"overview-tab\" tabindex=\"0\"><span>Overview panel</span></div></div>",
+      "webComponentHtml": "<n-tabs items=\"Overview,Details,History\" active=\"overview\"><span slot=\"panel\">Overview panel</span></n-tabs>"
+    },
+    "surface-transparent": {
+      "title": "Transparent surface",
+      "html": "<div class=\"tabs tabs--transparent\" data-layout=\"standalone\" data-orientation=\"horizontal\"><div class=\"tab-group tab-group--transparent\" role=\"tablist\" aria-label=\"Company\" aria-orientation=\"horizontal\" data-layout=\"standalone\" data-orientation=\"horizontal\"><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"true\">GitHub</button><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Clio</button><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Lovable</button></div></div>",
+      "webComponentHtml": "<n-tabs surface=\"transparent\" items=\"GitHub,Clio,Lovable\" active=\"github\" label=\"Company\"></n-tabs>"
+    },
+    "indicator-line": {
+      "title": "Line indicator",
+      "html": "<div class=\"tabs tabs--transparent\" data-layout=\"standalone\" data-indicator=\"line\" data-orientation=\"horizontal\"><div class=\"tab-group tab-group--transparent\" role=\"tablist\" aria-label=\"Lab panel\" aria-orientation=\"horizontal\" data-layout=\"standalone\" data-indicator=\"line\" data-orientation=\"horizontal\"><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"true\">Tune</button><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Notes</button></div></div>",
+      "webComponentHtml": "<n-tabs surface=\"transparent\" indicator=\"line\" items=\"Tune,Notes\" active=\"tune\" label=\"Lab panel\"></n-tabs>"
+    },
+    "indicator-line-tab-bar": {
+      "title": "A tab bar's row at measured sizes",
+      "html": "<div style=\"--tabs-inline-size: var(--container-full); --tabs-padding-block-start: var(--spacing-6); --tabs-padding-block-end: var(--spacing-5); --tabs-padding-inline: var(--spacing-8); --tabs-gap: var(--spacing-0); --tabs-tab-block-size: var(--dimension-28); --tabs-tab-padding-inline: var(--spacing-7); --tabs-tab-padding-block: var(--spacing-0); --tabs-tab-border-radius: var(--border-radius-6); --tabs-tab-font-weight: var(--font-weight-400); --tabs-tab-line-height: var(--line-height-12); --tabs-line-inset-inline: var(--spacing-7); --tabs-line-inset-block-end: var(--spacing-negative-6)\"><div class=\"tabs\" data-size=\"14\" data-layout=\"standalone\" data-indicator=\"line\" data-orientation=\"horizontal\"><div class=\"tab-group\" role=\"tablist\" aria-label=\"Add an image\" aria-orientation=\"horizontal\" data-size=\"14\" data-layout=\"standalone\" data-indicator=\"line\" data-orientation=\"horizontal\"><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"true\">Upload</button><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Link</button><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Library</button></div></div></div>",
+      "webComponentHtml": "<n-tabs style=\"--tabs-inline-size: var(--container-full); --tabs-padding-block-start: var(--spacing-6); --tabs-padding-block-end: var(--spacing-5); --tabs-padding-inline: var(--spacing-8); --tabs-gap: var(--spacing-0); --tabs-tab-block-size: var(--dimension-28); --tabs-tab-padding-inline: var(--spacing-7); --tabs-tab-padding-block: var(--spacing-0); --tabs-tab-border-radius: var(--border-radius-6); --tabs-tab-font-weight: var(--font-weight-400); --tabs-tab-line-height: var(--line-height-12); --tabs-line-inset-inline: var(--spacing-7); --tabs-line-inset-block-end: var(--spacing-negative-6)\" size=\"14\" indicator=\"line\" items=\"Upload,Link,Library\" active=\"upload\" label=\"Add an image\"></n-tabs>"
+    },
+    "icons": {
+      "title": "Icons",
+      "html": "<div class=\"tab-group\" role=\"tablist\" aria-label=\"Tabs\" aria-orientation=\"horizontal\" data-layout=\"standalone\" data-orientation=\"horizontal\"><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"true\"><span class=\"tab__icon icon\" aria-hidden=\"true\">preview</span><span class=\"tab__label\">Preview</span></button><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"false\"><span class=\"tab__icon icon\" aria-hidden=\"true\">code</span><span class=\"tab__label\">Code</span></button></div>",
+      "webComponentHtml": "<n-tabs slots=\"label start-icon\" items=\"Preview,Code\" active=\"preview\" icon=\"preview,code\"></n-tabs>"
+    },
+    "grouped": {
+      "title": "Grouped round",
+      "html": "<div class=\"tabs\" data-layout=\"grouped\" data-shape=\"round\" data-orientation=\"horizontal\"><div class=\"tab-group\" role=\"tablist\" aria-label=\"Content views\" aria-orientation=\"horizontal\" data-layout=\"grouped\" data-shape=\"round\" data-size=\"16\" data-orientation=\"horizontal\"><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"true\">Newest</button><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Oldest</button><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Popularity</button></div></div>",
+      "webComponentHtml": "<n-tabs items=\"Newest,Oldest,Popularity\" active=\"newest\" layout=\"grouped\" shape=\"round\" size=\"16\" label=\"Content views\"></n-tabs>"
+    },
+    "vertical": {
+      "title": "Vertical",
+      "html": "<div class=\"tab-group\" role=\"tablist\" aria-label=\"Account settings\" aria-orientation=\"vertical\" data-layout=\"standalone\" data-orientation=\"vertical\"><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"true\">Account</button><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Password</button><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Notifications</button></div>",
+      "webComponentHtml": "<n-tabs items=\"Account,Password,Notifications\" active=\"account\" orientation=\"vertical\" label=\"Account settings\"></n-tabs>"
+    },
+    "standalone-round": {
+      "title": "Standalone round",
+      "html": "<div class=\"tabs\" data-layout=\"standalone\" data-shape=\"round\" data-orientation=\"horizontal\"><div class=\"tab-group\" role=\"tablist\" aria-label=\"Content views\" aria-orientation=\"horizontal\" data-layout=\"standalone\" data-shape=\"round\" data-size=\"16\" data-orientation=\"horizontal\"><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"true\">Newest</button><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Oldest</button><button class=\"tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Popularity</button></div></div>",
+      "webComponentHtml": "<n-tabs items=\"Newest,Oldest,Popularity\" active=\"newest\" layout=\"standalone\" shape=\"round\" size=\"16\" label=\"Content views\"></n-tabs>"
+    },
+    "external-panel": {
+      "title": "External panel",
+      "html": "<div class=\"tabs tabs--filled\" data-layout=\"standalone\" data-orientation=\"horizontal\"><div class=\"tab-group tab-group--filled\" role=\"tablist\" aria-label=\"Report\" aria-orientation=\"horizontal\" data-layout=\"standalone\" data-orientation=\"horizontal\"><button class=\"tab\" type=\"button\" role=\"tab\" id=\"report-tabs-overview-tab\" aria-selected=\"true\" aria-controls=\"report-panel\">Overview</button><button class=\"tab\" type=\"button\" role=\"tab\" id=\"report-tabs-details-tab\" aria-selected=\"false\" aria-controls=\"report-panel\">Details</button><button class=\"tab\" type=\"button\" role=\"tab\" id=\"report-tabs-history-tab\" aria-selected=\"false\" aria-controls=\"report-panel\">History</button></div></div><div id=\"report-panel\" role=\"tabpanel\" aria-labelledby=\"report-tabs-overview-tab\" tabindex=\"0\"><p>The product shows the selected section here on tabs-change.</p></div>",
+      "webComponentHtml": "<div class=\"tabs-external\"><n-tabs id=\"report-tabs\" items=\"Overview,Details,History\" active=\"overview\" label=\"Report\" controls=\"report-panel\"></n-tabs><div class=\"tabs-external__panel\" id=\"report-panel\"><p class=\"typography-body-14\">The product shows the selected section here on tabs-change. This element sits outside the Tabs; controls makes it their panel, named by the selected tab.</p></div></div>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Internal native buttons use role='tab'.",
+      "Active tab is marked with aria-selected='true'.",
+      "Active panel is associated with the selected tab.",
+      "Vertical tablists set aria-orientation='vertical'.",
+      "Tab icons are decorative .icon glyphs with aria-hidden='true'; the visible label remains the accessible name.",
+      "Tab numbers are aria-hidden: the tablist already announces each tab's position, and the label remains the accessible name.",
+      "While a horizontal strip is wider than its line, the tablist is display:none and the Select stand-in (combobox named by the tablist label) is the only control; the panel stays labelled by the selected tab. Focus on a tab moves to the Select trigger when the strip swaps, and back to the selected tab when it returns.",
+      "controls names a panel outside the Tabs (WCAG 2.2 1.3.1 and 4.1.2): every tab has aria-controls with its ID, and the element has role='tabpanel' and aria-labelledby with the selected tab's ID, rewritten on every selection. No tab has aria-controls while no element in the Tabs' document or shadow root has that ID. A role, aria-labelledby or aria-label the author set on the element stays.",
+      "Every panel the Tabs own is a Tab stop while it is the panel (WCAG 2.2 2.4.3 and 2.1.1, WAI-ARIA APG Tabs): the slotted .tabs__panel while it shows something, a controls element while the Tabs are shown. The Tabs write tabindex='0' and remove only what they wrote; a tabindex the author set, whatever its value, stays, and tabindex='-1' opts out. The focused panel draws the system focus ring inside its edge on keyboard focus (WCAG 2.2 2.4.7), and a sticky Page Header above it keeps it out from under the band (2.4.11)."
+    ],
+    "min-target-size": "{target-size.semantic.32}",
+    "requires-focus-visible": true,
+    "keyboard": {
+      "ArrowLeft": "Move focus to the previous tab when orientation='horizontal'.",
+      "ArrowRight": "Move focus to the next tab when orientation='horizontal'.",
+      "ArrowUp": "Move focus to the previous tab when orientation='vertical'.",
+      "ArrowDown": "Move focus to the next tab when orientation='vertical'.",
+      "Home": "Move focus to the first tab.",
+      "End": "Move focus to the last tab.",
+      "Enter": "Activate the focused tab.",
+      "Space": "Activate the focused tab."
+    }
+  },
+  "constraints": [
+    "appearance=brand paints enabled selected tabs with --brand-color-primary and --foreground-inverse, including the moving selection marker. surface=transparent retains a transparent background. Disabled tabs, other tabs, and focus retain System treatments.",
+    "Standalone tabs use the shared Selection Glide CSS capability: independent hover and selected markers move with --move-300. shape='round' rounds each tab and both marker fills; shape='rectangle' keeps the default corners. The selected Surface State fill stays above hover paint without a border; enabled tabs remain transparent so clicking never hides the travelling marker. Scoped CSS anchors are feature-detected; unsupported browsers retain static selected paint. Grouped tabs keep the joined rail instead of a travelling marker. Selection, ARIA and keyboard behavior remain component responsibilities.",
+    "Geometry inputs a composition sets with a token, each defaulting to today's value: on a tab, --tabs-tab-block-size, --tabs-tab-padding-inline, --tabs-tab-padding-block, --tabs-tab-border-radius, --tabs-tab-font-weight and --tabs-tab-line-height; on a line tab bar's row, --tabs-inline-size, --tabs-padding-inline, --tabs-padding-block-start, --tabs-padding-block-end and --tabs-gap; and the selected line's place, --tabs-line-inset-inline (from the tab's edges) and --tabs-line-inset-block-end (below the tab). The Image Block's add popover sets Notion's measured tab row with them: 40 tall, 8 at each end, 28 tall tabs with a 6 corner, 8 before their words and a 14 / 16.8 label at 400 in both themes, the line under the words on the row's hairline. The keyboard ring and the 24 x 24 floor stay.",
+    "Use tabs for adjacent views with comparable hierarchy.",
+    "A strip never scrolls and never squeezes its tabs. n-tabs renders a hidden Select stand-in (.tabs__stand-in: the same labels and ids, the tablist label as its aria-label, the Tabs size) after a horizontal tablist and keeps every horizontal tab at its own width. While the strip is wider than its line, the element stamps data-overflow on .tabs, the tablist hides and the stand-in shows; choosing in it fires tabs-change like a tab, and its own select-change stays inside. The strip is measured where it would stand, after each render and on the next frame after the host, its parent or the strip resizes, so it holds in a block line, a flex row that hugs its content and a Carousel alike. Vertical tabs render no stand-in. Put n-tabs in a line that may be narrower than the strip (min-inline-size: 0 on a grid or flex item), or the line grows to the strip instead. Class markup has no runtime: its tabs shrink and end their labels with an ellipsis.",
+    "Tabs and Toggle Group share control frame, rail, and standalone selection presentation through components/axes/selection-control and selection-group. Tabs retains tablist/tab/tabpanel semantics, active state, panel association, and keyboard behavior.",
+    "The selected tab keeps its borderless Surface State selected fill while another tab is hovered or focused. The standalone marker moves only on selection changes; grouped and non-anchor layouts retain a per-tab selected fill. aria-selected='true' marks the selected tab; pointer :active is transient pressing.",
+    "A tab group is .tab-group with direct .tab children, a .tab-group--filled | .tab-group--transparent surface modifier (matching .tabs--filled | .tabs--transparent on the .tabs root), data-layout='standalone' | 'grouped', data-shape='rectangle' | 'round', data-size='14' | '16' | '18', and data-orientation='horizontal' | 'vertical'.",
+    "surface='filled' keeps the selected Surface State fill and Selection Glide. surface='transparent' keeps tab surfaces transparent and emphasizes the selected label while preserving tab semantics, focus treatment, and keyboard behavior.",
+    "indicator='line' (data-indicator on .tabs and .tab-group) is the tab-bar form: the group ends in a 1px --border-a20 rail, the selected tab shows a --border-width-2 line in its label color sitting on that rail, and no selection fill or Selection Glide paints. It belongs where tabs switch pages at the edge of a panel (a Sidebar's tabs region), so page tabs and a Toggle Group never share a shape. Use it with surface='transparent' and horizontal orientation.",
+    "Tabs keeps tab and panel IDs unique across instances while preserving value-based IDs when they do not collide.",
+    "controls names the element outside the Tabs that their tabs switch, when the content cannot sit in the panel slot: the view under a Page Header's Tabs, a template's scenes. The product still shows the content on tabs-change. Every tab gets aria-controls with the ID, and the element gets role='tabpanel' and aria-labelledby with the selected tab's ID, rewritten on every selection, as the slotted panel is. While the Select stands in for a strip wider than its line, the element stays the tabpanel named by the selected tab, as the slotted panel does.",
+    "controls looks the ID up in the Tabs' document or shadow root and follows it: no tab has aria-controls while no element has that ID, the Tabs point at the element once it appears, and they let go when it leaves or its ID changes. An element that holds the Tabs is never taken, since a panel cannot hold its own tabs; the console says so.",
+    "The element keeps what its author set. An element that already has a role keeps it: the tabs still point at it with aria-controls, and giving it a fitting role is the author's. An aria-labelledby or aria-label the author set stays, and the Tabs do not name the element then. A tabindex the author set stays too. When the Tabs leave the document, controls changes or empties, or a panel is slotted, the Tabs remove what they wrote, so the element has what it had before.",
+    "A panel slot and controls cannot both apply: the slotted panel takes precedence, controls is ignored, and the console says so, as an authored slot takes precedence over a prop elsewhere (Button's start slot over startIcon).",
+    "Several Tabs may name one element, such as one Page Header per state of a template, each with its own Tabs. The element follows the Tabs used last among those whose strip is rendered, and while none is rendered (each one under display: none) it has only what it had before. A Tabs re-checks this when its own box appears or goes.",
+    "A tab panel is a Tab stop, so Tab from the selected tab reaches the panel before its first control, as WAI-ARIA APG Tabs asks, the same for every panel whatever it holds. The slotted .tabs__panel takes tabindex='0' while it shows something: a panel whose box has no block size (no slotted content, only empty or hidden nodes, or Tabs under display: none) takes none, and its ResizeObserver says when that changes. A controls element takes tabindex='0' with the role and name exactly while it is the Tabs' panel and loses it with them, so a state where no Tabs show leaves no stop without a role or name. While the Select stands in for the tab row, the panel keeps its stop. A tabindex the author set, whatever its value, stays; tabindex='-1' opts out. A tabpanel that takes the keyboard focus draws the system ring inside its edge, as List rows and Table headers do, so its scrolling pane does not clip it; pointer focus draws none.",
+    "Class markup has no runtime, so a server that writes the tabs and their panel writes the selection and the association: aria-selected='true' on the selected .tab and 'false' on the others, an id on every .tab, aria-controls with the panel's ID on every .tab, and role='tabpanel', aria-labelledby set to the selected tab's id and tabindex='0' on the panel, rewritten with the selection; the slotted form is <div class='tabs__panel' role='tabpanel' id='…-panel' aria-labelledby='…-tab' tabindex='0'>. A panel that does not belong to the selected tab carries the hidden attribute.",
+    "Use layout='grouped' when the tab triggers should read as one connected segmented rail; keep layout='standalone' for independent tab buttons.",
+    "Use shape='round' with layout='standalone' to give each tab and its moving selection and hover fills a pill shape, or with layout='grouped' to round the rail ends. Selection colors, dividers, and tab behavior stay the same.",
+    "A grouped rail joins its tabs with no gap at every size and draws its outer edge and dividers once, on the tabs themselves: the rail keeps the standalone tab height, labels center between their own lines, the selected fill stops at those lines with a concentric end-cell corner, and a disabled selected tab adds an inner keyline.",
+    "Size 14/16/18 coordinates label typography, padding, icons, and internal gaps. Size 16 is the default.",
+    "Use orientation='vertical' for vertical tabs; vertical tablists use ArrowUp / ArrowDown for roving focus.",
+    "Decorative tab icons render through .icon using registry-backed Material Symbols glyphs. Do not use inline SVG or lucide icons in authored nanaOS markup.",
+    "slots controls visible tab content only. label is required and restored when omitted from an explicit selection; start-icon uses icon, start-number shows each tab's one-based position, and end-number uses counts.",
+    "start-number marks tabs that are ordered steps of one flow, such as the states of a walkthrough. The number sits in a currentColor ring at the start of the tab, so it follows selected, hover, brand, and disabled label colors. start-icon and start-number share the start edge; the last one listed wins.",
+    "The panel insertion slot, tab names, tab ids, selection, orientation, and keyboard behavior are independent of content slots."
+  ],
+  "contentSlots": {
+    "values": [
+      "label",
+      "start-icon",
+      "start-number",
+      "end-number"
+    ],
+    "defaults": [
+      "label"
+    ],
+    "required": [
+      "label"
+    ],
+    "exclusive": [
+      [
+        "start-icon",
+        "start-number"
+      ]
+    ]
+  },
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "textTypography",
+    "relations": {
+      "rectangleRadius": {
+        "kind": "semantic-token",
+        "family": "border-radius",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--border-radius-6",
+          "16": "--border-radius-8",
+          "18": "--border-radius-8"
+        },
+        "note": "Default rectangular corners follow size; explicit radius, round shapes, and joined interior corners retain their own geometry."
+      },
+      "frame": {
+        "kind": "semantic-token",
+        "family": "dimension",
+        "progression": "strict",
+        "values": {
+          "14": "--dimension-32",
+          "16": "--dimension-40",
+          "18": "--dimension-44"
+        }
+      },
+      "textTypography": {
+        "kind": "typography-style",
+        "family": "label",
+        "progression": "strict",
+        "values": {
+          "14": "label-14-style",
+          "16": "label-16-style",
+          "18": "label-18-style"
+        }
+      },
+      "inlinePadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-12",
+          "16": "--spacing-16",
+          "18": "--spacing-20"
+        }
+      },
+      "contentGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-6",
+          "16": "--spacing-8",
+          "18": "--spacing-10"
+        }
+      },
+      "blockPadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-6",
+          "16": "--spacing-8",
+          "18": "--spacing-10"
+        }
+      },
+      "standInSelect": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "select.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        },
+        "note": "The hidden Select stand-in matches the tabs. An explicit Tabs size passes to it; an omitted one passes nothing, so the stand-in reads the same size context."
+      }
+    },
+    "invariants": {
+      "activationTarget": "--target-size-32"
+    },
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the tab strip: tab labels, frames, padding, gaps, start numbers, corner radii and the Select stand-in",
+      "markers": [
+        ".tabs[data-size=\"{size}\"]",
+        ".tab-group[data-size=\"{size}\"]"
+      ]
+    }
+  },
+  "events": [
+    {
+      "name": "tabs-change",
+      "detail": "{ active: string }",
+      "description": "Fires when the active tab changes."
+    }
+  ],
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "tabs"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-tabs"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "appearance",
+        "selector": "n-tabs",
+        "attribute": "appearance",
+        "renders": null
+      },
+      {
+        "option": "slots",
+        "selector": "n-tabs",
+        "attribute": "slots",
+        "renders": null
+      },
+      {
+        "option": "items",
+        "selector": "n-tabs",
+        "attribute": "items",
+        "renders": null
+      },
+      {
+        "option": "active",
+        "selector": "n-tabs",
+        "attribute": "active",
+        "renders": null
+      },
+      {
+        "option": "value",
+        "selector": "n-tabs",
+        "attribute": "value",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-tabs",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "controls",
+        "selector": "n-tabs",
+        "attribute": "controls",
+        "renders": null
+      },
+      {
+        "option": "layout",
+        "selector": "n-tabs",
+        "attribute": "layout",
+        "renders": null
+      },
+      {
+        "option": "surface",
+        "selector": "n-tabs",
+        "attribute": "surface",
+        "renders": null
+      },
+      {
+        "option": "indicator",
+        "selector": "n-tabs",
+        "attribute": "indicator",
+        "renders": null
+      },
+      {
+        "option": "shape",
+        "selector": "n-tabs",
+        "attribute": "shape",
+        "renders": null
+      },
+      {
+        "option": "size",
+        "selector": "n-tabs",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "orientation",
+        "selector": "n-tabs",
+        "attribute": "orientation",
+        "renders": null
+      },
+      {
+        "option": "icon",
+        "selector": "n-tabs",
+        "attribute": "icon",
+        "renders": null
+      },
+      {
+        "option": "counts",
+        "selector": "n-tabs",
+        "attribute": "counts",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Tabs: Recipe-backed tab group.",
+        "signals": [
+          "tabs",
+          "tab-bar",
+          "tabbar",
+          "segmented-tabs"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Internal native buttons use role='tab'.",
+        "when": null
+      },
+      {
+        "check": "Active tab is marked with aria-selected='true'.",
+        "when": null
+      },
+      {
+        "check": "Active panel is associated with the selected tab.",
+        "when": null
+      },
+      {
+        "check": "Keyboard ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Home, End, Enter, Space behave as documented.",
+        "when": null
+      },
+      {
+        "check": "Interactive targets meet {target-size.semantic.32}.",
+        "when": null
+      },
+      {
+        "check": "n-tabs matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "tab-group"
+    ]
+  }
+}

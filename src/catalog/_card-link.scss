@@ -1,0 +1,13 @@
+// Catalog-owned link cards: an n-card whose title holds the link, marked as
+// its primary action, with click-area="card". Card draws the hover, the press
+// and the keyboard ring on its edge; the catalog only lets a card fill its
+// grid row, so a row of cards shares one height.
+
+.catalog-link-card {
+  display: grid;
+  min-inline-size: var(--dimension-0);
+}
+
+.catalog-link-card > .card {
+  block-size: var(--container-full);
+}

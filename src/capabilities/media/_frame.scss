@@ -1,0 +1,130 @@
+// =============================================================================
+// Media Frame Capability
+//
+// CSS-only media ratio presets. These are global compositions, not a component
+// API. Components such as Card consume the same frame property tokens instead
+// of redefining media ratios locally.
+// =============================================================================
+
+@use "../../foundations/base/mixins" as base;
+
+@mixin media-frame-base {
+  display: block;
+  inline-size: var(--container-full);
+  background: var(--background-dim2);
+  object-fit: cover;
+}
+
+@mixin media-frame-tokens {
+  :root {
+    --media-frame-ratio-16-9: 16 / 9;
+    --media-frame-ratio-3-2: 3 / 2;
+    --media-frame-ratio-1-1: 1;
+  }
+}
+
+@mixin media-frame-selectors {
+  .media-frame {
+    @include media-frame-base;
+  }
+
+  .media-frame--ratio-16-9,
+  .media-frame[data-ratio="16-9"] {
+    aspect-ratio: var(--media-frame-ratio-16-9);
+    block-size: auto;
+  }
+
+  .media-frame--ratio-3-2,
+  .media-frame[data-ratio="3-2"] {
+    aspect-ratio: var(--media-frame-ratio-3-2);
+    block-size: auto;
+  }
+
+  .media-frame--ratio-1-1,
+  .media-frame[data-ratio="1-1"] {
+    aspect-ratio: var(--media-frame-ratio-1-1);
+    block-size: auto;
+  }
+
+  .media-frame--comfort-tone,
+  .media-frame[data-tone="comfort"] {
+    --media-frame-comfort-filter-light: brightness(1) contrast(1) saturate(1);
+    --media-frame-comfort-filter-dark: brightness(0.72) contrast(0.92) saturate(0.8);
+
+    // Each theme's value joins through the scheme switches, read on the
+    // element itself, so a nested theme scope flips the tone on its own.
+    filter: base.scheme-pair(var(--media-frame-comfort-filter-light), var(--media-frame-comfort-filter-dark));
+  }
+
+  .media-frame--ambient-tone,
+  .media-frame[data-tone="ambient"] {
+    --media-frame-ambient-filter-light: brightness(1) contrast(1) saturate(1);
+    --media-frame-ambient-filter-dark: brightness(0.78) contrast(0.94) saturate(0.84);
+    --media-frame-ambient-overlay-light: transparent;
+    --media-frame-ambient-overlay-dark: var(--background-dim2);
+    --media-frame-ambient-overlay-opacity-light: 0;
+    --media-frame-ambient-overlay-opacity-dark: 0.5;
+    --media-frame-ambient-overlay: #{base.scheme-pair(var(--media-frame-ambient-overlay-light), var(--media-frame-ambient-overlay-dark))};
+    --media-frame-ambient-overlay-opacity: #{base.scheme-pair(var(--media-frame-ambient-overlay-opacity-light), var(--media-frame-ambient-overlay-opacity-dark))};
+
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--background-dim2);
+  }
+
+  :is(img, video).media-frame--ambient-tone,
+  :is(img, video).media-frame[data-tone="ambient"],
+  .media-frame--ambient-tone > :is(img, video),
+  .media-frame--ambient-tone > picture > img,
+  .media-frame[data-tone="ambient"] > :is(img, video),
+  .media-frame[data-tone="ambient"] > picture > img {
+    display: block;
+    inline-size: var(--container-full);
+    block-size: var(--container-full);
+    object-fit: cover;
+    filter: base.scheme-pair(var(--media-frame-ambient-filter-light), var(--media-frame-ambient-filter-dark));
+  }
+
+  .media-frame--ambient-tone::after,
+  .media-frame[data-tone="ambient"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--media-frame-ambient-overlay);
+    mix-blend-mode: multiply;
+    opacity: var(--media-frame-ambient-overlay-opacity);
+  }
+
+  @supports (background: color-mix(in oklab, black, transparent)) {
+    .media-frame--ambient-tone,
+    .media-frame[data-tone="ambient"] {
+      --media-frame-ambient-overlay-dark: color-mix(in oklab, var(--background-default) 88%, transparent);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .media-frame--comfort-tone,
+    .media-frame[data-tone="comfort"],
+    :is(img, video).media-frame--ambient-tone,
+    :is(img, video).media-frame[data-tone="ambient"],
+    .media-frame--ambient-tone > :is(img, video),
+    .media-frame--ambient-tone > picture > img,
+    .media-frame[data-tone="ambient"] > :is(img, video),
+    .media-frame[data-tone="ambient"] > picture > img {
+      filter: none;
+    }
+
+    .media-frame--ambient-tone::after,
+    .media-frame[data-tone="ambient"]::after {
+      display: none;
+    }
+  }
+}
+
+@mixin media-frames {
+  @include media-frame-tokens;
+  @include media-frame-selectors;
+}

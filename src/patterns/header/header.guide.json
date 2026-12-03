@@ -1,0 +1,546 @@
+{
+  "name": "Header Pattern",
+  "description": "Recommended top-level site landmark composing brand identity, one level of primary destinations, named selectors, and trailing actions.",
+  "enforcement": false,
+  "scope": "site shell",
+  "intent": "Give marketing sites, documentation sites, and product landing surfaces one recognizable header composition so brand, navigation, audience, and actions never get re-invented per page.",
+  "references": [],
+  "compositionTrees": [
+    {
+      "name": "Header",
+      "description": "Brand, destinations, and actions are authored slots carrying an explicit mobile placement. The responsive menu trigger is derived only when at least one slot is routed to Menu. Icon-only actions compose with Tooltip around the public trigger; DOM order is the reading order.",
+      "lines": [
+        "header.header[data-size][data-scroll][data-brand][data-border][data-background][data-adaptive-contrast]",
+        "├─ a.header__brand[data-mobile-placement=header]  optional",
+        "│  ├─ svg.header__brand-mark",
+        "│  └─ .header__brand-name",
+        "├─ nav.header__nav[aria-label][data-selection-indicator][data-shape][data-mobile-placement]  optional",
+        "│  └─ a.button[aria-current]         one flat level",
+        "├─ .header__actions             optional",
+        "│  ├─ n-tooltip.header__search  search wrapper; reads the header context capped at 16",
+        "│  │  └─ n-button  search trigger",
+        "│  ├─ .header__audience          optional",
+        "│  │  ├─ .header__audience-prompt        optional; prompt=question",
+        "│  │  └─ n-tooltip",
+        "│  │     └─ n-binary-selector             agent / human (prompt=none|question, display-value=next)",
+        "│  ├─ n-tooltip",
+        "│  │  └─ n-binary-selector  theme (surface=transparent, slots=start-icon, shape=round)",
+        "│  ├─ n-tooltip",
+        "│  │  └─ n-binary-selector  volume (surface=transparent, slots=start-icon, shape=round)",
+        "│  └─ n-button  session",
+        "└─ .header__disclosure          derived when a Menu-routed slot exists",
+        "   └─ n-tooltip",
+        "      └─ n-button  opens the Drawer"
+      ]
+    },
+    {
+      "name": "Responsive Menu Drawer",
+      "description": "Only slots explicitly routed to Menu are presented again here from the same configured data. A Menu-routed destination list appears from tablet width; Menu-routed action slots join it at mobile width. No Menu-routed slots means no trigger and no Drawer. The Drawer is a page of touch rows: destinations are link rows of one List, each setting is a row of a second List holding its icon and a Switch whose label names the setting in both states, and a session Button sits under that List. It holds no Pane and no Navigation List. data-size-context=18 on the Drawer makes it an 18 size region that does not follow the Header size: its title reads Title 22, one rung over the rows, and the Lists and Switches read 18 with no size of their own.",
+      "lines": [
+        "n-drawer[data-size-context=18]            the title reads Title 22, the rows 18",
+        "├─ nav.header-disclosure__nav",
+        "│  └─ n-list[compact][surface=transparent][divider-style=none]",
+        "│     └─ a.list__item[aria-current]      one row per destination",
+        "├─ n-divider                              mobile only",
+        "└─ .header-disclosure__actions        mobile only",
+        "   ├─ n-list[compact][surface=transparent][divider-style=none][slots=\"label start-icon\"]",
+        "   │  ├─ button.list__item              search",
+        "   │  └─ div.list__item                 one row per setting",
+        "   │     ├─ .list__item-icon",
+        "   │     └─ n-switch[data-content-slot=label]  Agent view, Dark mode, Sound",
+        "   └─ n-button  session"
+      ]
+    }
+  ],
+  "guidelines": {
+    "layering": {
+      "classification": "Pattern, not component. Header arranges regions and owns scroll behavior; every control inside it stays a public component instance with its own API.",
+      "dependency-rule": "The pattern consumes component styling unchanged through documented public props, attributes, slots, and classes. Pattern CSS must not target component internals or override component-owned visual properties.",
+      "landmark": "The root renders a real <header>. The destinations region renders a real <nav> with an accessible name. The pattern class adds no implicit role."
+    },
+    "anatomy": {
+      "brand": "One link to the site root containing a brand mark and wordmark aligned with the selected Header size. The default 14 scale uses a 32px brand target; 16 and 18 use the larger identity geometry. The brand mark is an inline SVG using currentColor — brand marks are excluded from the .icon registry. Hover and focus run one shared-centre orbit for the square and circle; the link keeps a transparent surface and no underline. Placement follows the data-brand axis.",
+      "nav": "MainNav — a single, flat level of destinations. Each destination is a Button instance in its anchor form so aria-current lands on a real <a>. data-selection-indicator optionally adds a hover-only line keyline while suppressing the Button hover surface, moves a full-item block marker, or selects a brand-primary text-color hover treatment using --brand-color-ink. data-shape keeps the Block marker aligned with the destination Button geometry. Never nest a second level here; deeper navigation belongs to Submenu, Sidebar, or Page Navigation.",
+      "audience": "AudienceSwitcher — a named Agent / Human Binary Selector. The default Header uses prompt=none and display-value=next for a compact control that shows the next named audience value; prompt=question adds Are you human? or Are you an agent? beside it. The canonical icon pair is smart_toy for Agent and face for Human; keep face so the face portion of the audience visual stays aligned, and do not substitute person. It sits beside the theme selector inside the trailing action cluster and changes content or route. The current and next labels remain in the accessible name, while Tooltip supplies the visible action hint. Use the outlined surface when a keyline is needed; appearance preferences are not audience.",
+      "actions": "Trailing cluster in a fixed order — Tooltip-wrapped search trigger, audience Binary Selector, theme Binary Selector, volume Binary Selector, then session actions. Search sits here because it opens an overlay rather than navigating; it is an action, not a destination.",
+      "search": "Trigger only. The Search Dialog Pattern owns the surface, results, and keyboard model. Use the Search Dialog icon-only trigger — a circular transparent Button carrying the search icon alone — and pair it with a non-interactive Tooltip that advertises Search and the registered Command-K shortcut.",
+      "iconOnlyControls": "In the header bar, wrap icon-only Search, Audience, Theme, and Volume controls plus the generated Menu Button in Tooltip. Keep the popup non-interactive, show a concise action label, and include a shortcut only when the product has registered one; in the Drawer every row carries its visible label, and the pattern does not own command handling.",
+      "disclosure": "Each authored slot carries data-mobile-placement=header or menu. Header-routed slots remain in the mobile bar. Menu-routed destinations enter the Drawer below 700 and Menu-routed actions enter it below 400. The trigger and Drawer are derived only when Menu-routed content exists.",
+      "regions": "Every region is optional. Brand, destinations, audience, and actions are each composed or omitted independently; a valid logo-and-CTA composition can render without any responsive Menu."
+    },
+    "regionOrder": {
+      "dom": "brand → nav → actions (search → audience → theme → volume → session) → derived menu trigger",
+      "rule": "DOM order is the reading order and must not change per breakpoint. Layout may reflow; meaning and interaction order must not."
+    },
+    "scroll": {
+      "axis": "data-scroll",
+      "away": "Default. The header leaves with the page and does not return. No positioning is declared and no scroll observation is needed.",
+      "fixed": "The header pins to the block-start edge and stays for the whole session. Costs vertical space permanently — choose it when navigation or search is used continuously.",
+      "retract": "The header pins, hides on downward scroll, and returns on upward scroll. Mount the published mountHeaderBehavior helper to observe scroll direction and set the data-retracted presence attribute; the pattern owns the visual states and motion, and the product owns mounting and cleanup.",
+      "why-not-css-only": "Direction-aware reveal cannot be expressed in Baseline CSS. Scroll-state container queries (Chrome 133+) answer stuck and scrollable, not scroll direction, so the pattern exposes a presence attribute instead of pretending the CSS is complete."
+    },
+    "border": {
+      "axis": "data-border",
+      "default": "false",
+      "true": "Shows the block-end divider between the header and the page body while preserving the header block size.",
+      "false": "Default. Hides the divider while preserving the header block size."
+    },
+    "background": {
+      "axis": "data-background (presence, or the value scrolled)",
+      "default": "false",
+      "present": "Keeps the header on the default page surface.",
+      "absent": "Makes the header transparent so the page surface behind it remains visible.",
+      "scrolled": "Transparent at the top of the page and on the default page surface once the page has scrolled past the header, where a header with scroll=fixed or scroll=retract stands over content. The mounted mountHeaderBehavior helper sets the data-scrolled presence attribute; the surface fades with --enter-200, and adaptive contrast applies only while the header is transparent."
+    },
+    "size": {
+      "14": "14 composition scale. Keeps the current 64px bar and 32px brand target.",
+      "16": "16 composition scale. Raises the bar to 72px and enlarges the brand geometry.",
+      "18": "18 composition scale. Raises the bar to 80px and enlarges the brand geometry again.",
+      "axis": "data-size",
+      "default": "14",
+      "rule": "Size is a shared composition contract, not a replacement for child component APIs. An omitted size follows the nearest size context, else 14, and is the context of every omitted Button and Binary Selector inside. Menu destinations (.header__nav) and the search trigger (.header__search) read that context capped at 16, so they stay 16 when the Header is 18. A slot may intentionally override the shared scale with its own explicit size when the product needs a mixed composition."
+    },
+    "textComposition": {
+      "brand": "Wordmark follows the selected Header size; it is identity, not running text.",
+      "nav": "Destination labels use the Button label slot and take no separate composition."
+    },
+    "behavior": {
+      "current-destination": "Mark the active destination with aria-current=\"page\" and follow the configured Menu list surface across every destination. The active state remains semantic; both Header selection indicators are hover-only and do not paint a persistent active marker. Do not restyle Button internals from the pattern to express current state.",
+      "search": "The trigger opens the Search Dialog Pattern. Command-K is registered by the product, not by the header.",
+      "tooltips": "Icon-only actions use the non-interactive Tooltip composition. The catalog reference shows the registered Search shortcut (⌘K), audience shortcut (⌘A), and theme shortcut (⌃⌥T); Binary Selector hints name the other value, such as Switch to Human, Switch to dark, or Volume Up. Consumers replace those hints with their own registered commands and never add command handling to the pattern.",
+      "audience": "Selecting an audience updates the document and the route. Persist the choice so a reload does not silently switch audiences.",
+      "theme": "Round icon-only Binary Selector that switches the document theme through named light and dark values. The Header reference uses the transparent surface; outlined remains available as a composition option.",
+      "volume": "Round icon-only Binary Selector that switches between the named Volume Off and Volume Up values. Keep the volume state in the selector value and use the registered volume_off and volume_up icons.",
+      "retract": "The mounted mountHeaderBehavior helper observes scroll direction and toggles data-retracted on the root. The product retains its disposer for unmount. Reveal on upward scroll must be immediate so the header is never unreachable.",
+      "scrolled": "With scroll=fixed or scroll=retract the helper also toggles data-scrolled on the root while the page is scrolled past the header's own height, from mount on, so a page restored mid-scroll starts in that state. data-background=\"scrolled\" paints the default surface on that state and stays transparent at the top; the product never writes data-scrolled itself.",
+      "disclosure": "The derived Menu Button controls a Drawer. Focus moves into the Drawer on open and returns to the trigger on close while the Drawer still holds it or focus is lost to the page (focus a row's action moved into another overlay stays there); destinations use the Drawer close contract so navigation never leaves an open modal behind."
+    },
+    "motion": {
+      "brand": "The square and circle use the website-derived shared-centre orbit on hover and focus; the preview controller expands six --emphasis-500 intervals to an approximately three-second orbit, the mark's foreground rises with --enter-200, and reduced motion resolves the orbit instantly.",
+      "navigation": "data-selection-indicator=line adds an inline keyline on hover and suppresses the Button hover surface; data-selection-indicator=block moves a full-item hover marker; data-selection-indicator=brand-primary changes the Button hover foreground to --brand-color-ink and suppresses the hover surface. The Menu list data-shape is applied to the Block marker so round destinations keep their pill geometry. Line and Block consume the shared selection-indicator capability and --move-300. The configured Menu list surface remains consistent across destinations.",
+      "retract-exit": "--exit-200",
+      "retract-enter": "--enter-200",
+      "reduced-motion": "Motion semantics resolve to instant behavior through the reduced-motion semantic layer; the pattern declares no media query of its own."
+    },
+    "accessibility": {
+      "landmarks": "One <header> per page and one named <nav> inside it.",
+      "brand": "The brand link carries the accessible name; the inline SVG is aria-hidden.",
+      "current": "aria-current=\"page\" must sit on the anchor itself, which is why destinations use the Button anchor form rather than the custom element.",
+      "icon-only": "Search and Menu Buttons need concise icon-only accessible names. Theme, audience, and volume Binary Selectors expose their current and target named values in the accessible action label; a prompted AudienceSwitcher also exposes its visible question as ordinary text.",
+      "reflow": "Verify 320px reflow, browser zoom, translation growth, and both writing directions.",
+      "text": "Runtime text uses --foreground-default, --foreground-dim1, or --foreground-dim3, and body copy stays on default or dim1 (APCA tiers); the brand mark may rest at --foreground-dim1 and rise to default on hover because it is decorative identity, not running text."
+    },
+    "acceptance-criteria": {
+      "composition": "Markup uses named nanaOS components and public anatomy only.",
+      "tokens": "No new tokens. Existing semantic tokens and Motion intent tokens only.",
+      "axis": "data-size, data-scroll, and data-brand values plus the data-background presence attribute avoid the reserved axis vocabulary; variant, type, state, status, theme, and direction are not available as axis names.",
+      "responsive": "Header-routed slots remain visible in the mobile bar. Only Menu-routed slots enter the Drawer, and a composition with no Menu-routed slots renders no trigger or Drawer. Neither state traps overflow."
+    },
+    "responsive": {
+      "mechanism": "The root is its own inline-size container, so the composition responds to the width the header actually has rather than the viewport width. That keeps it correct as a page landmark and when embedded in a narrower column.",
+      "drawerPortal": "Drawer portals its viewport to body. When it opens, the pattern mirrors the 400px container tier onto its authored action content so the compact menu stays container-responsive rather than depending on a page viewport media query. The catalog Playground opts into an embedded preview boundary so the live backdrop and panel stay inside the rendered tablet or mobile frame while the production Drawer remains portaled.",
+      "tiers": "Above 700 every authored slot stays in the bar. At 700 a Menu-routed destination list moves into the responsive Drawer. At 400 every Menu-routed action follows as a Drawer row (a Switch row for a setting, a button row for a command) or a labeled Button while Header-routed slots remain in the bar.",
+      "thresholds": "Derived from what this composition needs. A product with a longer destination set or more actions should raise them.",
+      "no-second-row": "Destinations never wrap into a second row; they leave the bar instead, so the header keeps one row of navigation at every width."
+    },
+    "brandPlacement": {
+      "axis": "data-brand",
+      "start": "Default. Identity sits at the leading edge of the flow, ahead of the destinations.",
+      "center": "Identity is pinned to the geometric middle of the bar. It leaves the flex flow to do that, so it reserves no width and the flanking regions keep their own edges.",
+      "why-geometric": "Splitting the slack in two would only centre the brand between the flanking regions, which reads as off-centre whenever those regions are different widths. A centered brand has to be centered on the bar.",
+      "cost": "A centered brand overlays the flow and reserves no width, so a wide composition can run underneath it. The four-region reference composition needs roughly 1100px of header width to clear; below that the brand overlaps the audience selector. Keep the destination set short when centering, raise the region thresholds, or leave the brand at start.",
+      "destinations": "center does not split the destinations around the brand. One named <nav> stays one landmark; flanking groups would need a second navigation landmark and are not part of this pattern."
+    },
+    "content-selection": "The ordered Header item collection remains structural. Each Button uses slots=label, label start-icon, label end-icon, label start-icon end-icon, or standalone icon-only; icon supplies its sole glyph. Binary Selector uses label and start-icon. The editor presents child slots as checkboxes. In the Drawer a setting is a Switch row and a Button keeps a visible label beside its icon payload."
+  },
+  "components-used": [
+    "button",
+    "icon",
+    "tag",
+    "binary-selector",
+    "tooltip",
+    "drawer",
+    "list",
+    "switch",
+    "divider"
+  ],
+  "capabilities-used": [
+    "motion",
+    "overlay",
+    "focus-trap",
+    "dismiss"
+  ],
+  "variants": [
+    {
+      "name": "Marketing Header",
+      "description": "Brand, a short destination set, and session actions. Usually scroll=away."
+    },
+    {
+      "name": "Documentation Header",
+      "description": "Adds the search trigger as the leading action and usually pins with scroll=fixed or scroll=retract."
+    },
+    {
+      "name": "Audience-Split Header",
+      "description": "Carries the audience selector when the same site is authored for two readerships, such as human and agent."
+    },
+    {
+      "name": "Prompted Audience Header",
+      "description": "Uses prompt=question to ask Are you human? or Are you an agent? while display-value=next shows the next named audience value; prompt=none restores the compact selector."
+    },
+    {
+      "name": "Surface-Aware Header",
+      "description": "Uses the data-background presence attribute to keep a default surface or let the page background show through behind the header."
+    },
+    {
+      "name": "Scaled Header",
+      "description": "Uses data-size=14, 16, or 18 to choose the shared bar and identity scale; omitted Button and Binary Selector children follow it as their size context, and an explicit child size still wins."
+    }
+  ],
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "data-appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "owner": "pattern",
+      "default": "neutral",
+      "systemIndex": true,
+      "description": "Selects System neutral or Brand colors. The public mount helper owns the appearance of supported composed children, including reflected defaults; a nested native data-appearance or data-brand-color scope remains independent. Generated markup forwards appearance through public component APIs.",
+      "binding": "attribute"
+    },
+    {
+      "name": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "14",
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "data-size",
+      "description": "Selects the Header bar and brand scale. An omitted size follows the nearest size context, else 14. The Header's size is the context of omitted Button and Binary Selector children; Menu destinations and the search trigger read it capped at 16 when the Header is 18. An explicit child size stays authoritative.",
+      "binding": "attribute"
+    },
+    {
+      "name": "adaptiveContrast",
+      "type": "boolean",
+      "default": false,
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "data-adaptive-contrast",
+      "description": "Automatically adapts Header foreground contrast to the content behind it using blend-mode inversion.",
+      "binding": "attribute"
+    },
+    {
+      "name": "options",
+      "type": "object",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "options",
+      "systemIndex": true,
+      "description": "Structured pattern content and runtime options. Scalar host properties take precedence when supplied."
+    }
+  ],
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "brandNameTypography",
+    "relations": {
+      "bar": {
+        "kind": "semantic-token",
+        "family": "container",
+        "progression": "strict",
+        "values": {
+          "14": "--container-64",
+          "16": "--container-72",
+          "18": "--container-80"
+        }
+      },
+      "brandTarget": {
+        "kind": "semantic-token",
+        "family": "target-size",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--target-size-32",
+          "16": "--target-size-44",
+          "18": "--target-size-44"
+        },
+        "note": "Header uses a 44px brand target for both 16 and 18 while the bar and brand mark continue scaling."
+      },
+      "brandMark": {
+        "kind": "semantic-token",
+        "family": "dimension",
+        "progression": "strict",
+        "values": {
+          "14": "--dimension-24",
+          "16": "--dimension-28",
+          "18": "--dimension-32"
+        }
+      },
+      "brandNameTypography": {
+        "kind": "typography-style",
+        "family": "label",
+        "progression": "strict",
+        "values": {
+          "14": "label-14-style",
+          "16": "label-16-style",
+          "18": "label-18-style"
+        }
+      },
+      "buttonForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "button.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        }
+      },
+      "binarySelectorForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "binary-selector.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        }
+      },
+      "menuForward": {
+        "kind": "component-size",
+        "resolution": "map",
+        "family": "button.size",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "16"
+        },
+        "note": "Header Menu-routed destinations cap the 18 Header scale at the authored 16 Menu tier. The Header writes the mapped value as the size context of .header__nav, so omitted destinations follow."
+      },
+      "searchForward": {
+        "kind": "component-size",
+        "resolution": "map",
+        "family": "button.size",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "16"
+        },
+        "note": "Header Search caps the 18 Header scale at the authored 16 Search tier. The Header writes the mapped value as the size context of the .header__search Tooltip, so an omitted trigger follows."
+      }
+    },
+    "context": {
+      "participates": true,
+      "fallback": "14",
+      "governs": "the header: bar height, brand target, mark and wordmark, and every omitted Button and Binary Selector inside; Menu destinations and the search trigger read it capped at 16",
+      "markers": [
+        ".header[data-size=\"{size}\"]"
+      ]
+    }
+  },
+  "motion": {
+    "brand": {
+      "orbit": "--emphasis-500",
+      "foreground": "--enter-200"
+    },
+    "navigation": {
+      "block": "--move-300",
+      "line": "--move-300"
+    },
+    "retract": {
+      "enter": "--enter-200",
+      "exit": "--exit-200"
+    },
+    "reducedMotion": "instant"
+  },
+  "note": "Search is deliberately part of the actions cluster. If search ever becomes the primary entry point it replaces the destinations region rather than adding a fifth region — nav-centric and search-centric are two configurations of one header, not two anatomies. After registering Web Components and creating markup, import mountHeaderBehavior from nanaos/patterns/header and call it on the Header or a containing root. Retain its disposer. This optional public helper owns center measurement, responsive Drawer synchronization and scroll retraction; theme, audience, search and navigation actions remain host-owned.",
+  "adoption": {
+    "reconciliation": {
+      "capabilities": {
+        "supported": [
+          "site-header",
+          "responsive-navigation-drawer"
+        ],
+        "excluded": []
+      },
+      "overlap": [
+        {
+          "description": "A local site header or navigation bar with its own responsive menu.",
+          "signals": [
+            "header",
+            "site-header",
+            "siteheader",
+            "navbar",
+            "nav-bar",
+            "topbar",
+            "top-bar",
+            "masthead",
+            "app-bar"
+          ],
+          "requires": [
+            "nav"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "check": "Destinations move into the Drawer at the documented container tiers and the menu trigger reflects aria-expanded.",
+          "when": null
+        },
+        {
+          "check": "Drawer dismissal returns focus to the menu trigger; the current destination has aria-current.",
+          "when": null
+        },
+        {
+          "check": "Scroll behavior and reduced motion follow the configured data-scroll.",
+          "when": null
+        }
+      ]
+    },
+    "intents": [
+      "site-header",
+      "website-header",
+      "marketing-header",
+      "documentation-header"
+    ],
+    "recommendation": {
+      "use": "Use Header Pattern for a top-level site header, website navigation, or a marketing or documentation page shell. Compose its native header landmark and optional product-owned regions using the published component APIs.",
+      "avoid": "Do not search only React or Web Component exports: Header is a published composition pattern. Do not replace its structural classes and behavior with a product-specific lookalike.",
+      "a11y": "Keep the native header landmark, label any navigation region, mark current destination anchors with aria-current, name icon-only controls, and preserve Drawer focus return and reduced motion."
+    },
+    "composition": {
+      "root": "header.header",
+      "requiredAnatomy": [
+        {
+          "selector": "header.header",
+          "description": "A native header landmark carrying the published Header pattern class. Brand, navigation, and actions remain optional."
+        }
+      ],
+      "conditions": [
+        {
+          "when": "[data-mobile-placement=\"menu\"]",
+          "required": [
+            "[data-header-disclosure-trigger]",
+            "n-drawer[data-header-disclosure]"
+          ]
+        }
+      ]
+    },
+    "dependencies": {
+      "patterns": [
+        "search-dialog"
+      ]
+    },
+    "options": [
+      {
+        "name": "scroll",
+        "attribute": "data-scroll",
+        "type": [
+          "away",
+          "fixed",
+          "retract"
+        ],
+        "default": "away",
+        "owner": "pattern",
+        "description": "Selects static flow, fixed positioning, or direction-aware retraction. Retract needs mounted behavior."
+      },
+      {
+        "name": "brand",
+        "attribute": "data-brand",
+        "type": [
+          "start",
+          "center"
+        ],
+        "default": "start",
+        "owner": "pattern",
+        "description": "Places an authored brand region at the start or geometric center. Centered compositions must account for adjacent content width."
+      },
+      {
+        "name": "border",
+        "attribute": "data-border",
+        "type": [
+          "true",
+          "false"
+        ],
+        "default": "false",
+        "owner": "pattern",
+        "description": "Shows or hides the block-end divider without changing the bar size."
+      },
+      {
+        "name": "background",
+        "attribute": "data-background",
+        "type": [
+          "boolean",
+          "scrolled"
+        ],
+        "default": false,
+        "owner": "pattern",
+        "description": "Presence selects the default page surface; absence keeps the Header transparent; scrolled is transparent at the top of the page and the default surface once scrolled past the header (data-scrolled, set by the mounted helper)."
+      },
+      {
+        "name": "mobile-placement",
+        "attribute": "data-mobile-placement",
+        "type": [
+          "header",
+          "menu"
+        ],
+        "owner": "product-slot",
+        "description": "Authored per slot. Header keeps it in the bar; menu routes it into the responsive Drawer. Create no Drawer or trigger when no slot is menu-routed."
+      }
+    ],
+    "runtime": {
+      "import": "nanaos/patterns/header",
+      "export": "mountHeaderBehavior",
+      "setup": "After the authored Header markup exists and used Web Components are registered, call mountHeaderBehavior(headerElement). In React call it inside an effect using a ref to the native header.",
+      "cleanup": "Retain the returned idempotent disposer and invoke it when the Header is removed or the host unmounts. In React return the disposer from the effect.",
+      "ownership": "The helper owns measured center collision handling, responsive Drawer synchronization, and scroll retraction. Product code owns brand assets, labels, routes, search commands, theme, audience, volume, and session state. Static compositions without the declared behavior conditions need no helper.",
+      "requiredWhen": [
+        "[data-scroll=\"retract\"]",
+        "[data-mobile-placement=\"menu\"]",
+        ".header-playground__group[data-position=\"center\"]"
+      ]
+    },
+    "productOwnedSlots": [
+      {
+        "name": "brand",
+        "selector": ".header__brand",
+        "required": false,
+        "description": "Supply the product home URL, brand mark, wordmark, and accessible name, or omit the region."
+      },
+      {
+        "name": "nav",
+        "selector": ".header__nav",
+        "required": false,
+        "description": "Supply one flat level of destination anchors, an accessible navigation label, and aria-current on the active anchor, or omit the region."
+      },
+      {
+        "name": "actions",
+        "selector": ".header__actions",
+        "required": false,
+        "description": "Supply only actions the product needs and connect their commands and state. Search, audience, theme, volume, and session controls are individually optional."
+      }
+    ],
+    "examples": [
+      {
+        "name": "HTML Header with lifecycle cleanup",
+        "format": "html",
+        "path": "patterns/header/examples/header.html"
+      },
+      {
+        "name": "React Header composition with effect cleanup",
+        "format": "tsx",
+        "path": "patterns/header/examples/header.tsx"
+      }
+    ]
+  },
+  "defaults": {
+    "appearance": "neutral"
+  }
+}

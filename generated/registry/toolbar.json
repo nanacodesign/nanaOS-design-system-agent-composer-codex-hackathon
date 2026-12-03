@@ -1,0 +1,317 @@
+{
+  "_generated": "Generated from src/components/toolbar/toolbar.recipe.ts. Do not edit by hand.",
+  "name": "Toolbar",
+  "slug": "toolbar",
+  "reconciliation": {
+    "signals": [
+      "toolbar",
+      "tool-bar",
+      "editor-toolbar",
+      "formatting-bar",
+      "menubar",
+      "action-bar"
+    ]
+  },
+  "tag": "n-toolbar",
+  "description": "A row of controls for an editor: one tab stop, arrow keys between the controls, and groups that stand apart.",
+  "version": "1.0.0",
+  "source": "src/components/toolbar/toolbar.recipe.ts",
+  "summary": "The consumer authors existing controls as children: Buttons, Toggles, Toggle Groups, Dropdown Menus, several controls that belong together in a div role=\"group\". Toolbar gives them toolbar semantics, one tab stop and arrow-key movement, stands the groups apart, turns its Toggle Groups to its direction, and sizes them through its size context. A horizontal toolbar wider than its line never scrolls, wraps or squeezes: the groups that do not fit move, whole, into a Popover behind a More button, one row per group.",
+  "previewCustomElement": true,
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "",
+      "systemIndex": true,
+      "description": "The toolbar's accessible name: Formatting. Every toolbar needs one; a page with two toolbars needs two different names."
+    },
+    {
+      "name": "orientation",
+      "typeName": "ToolbarOrientation",
+      "type": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal",
+      "systemIndex": true,
+      "description": "The direction the controls run and the arrow keys that move between them. A vertical toolbar is a rail as wide as its controls and never overflows. The Toolbar turns its Toggle Groups to the same direction, opens its Dropdown Menus across it (below a horizontal toolbar, beside a vertical one), and in a vertical toolbar a Dropdown Menu with a compactIcon shows that glyph alone."
+    },
+    {
+      "name": "size",
+      "typeName": "ToolbarSize",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "systemIndex": true,
+      "description": "The size context of the controls (32/40/44 frames) and the Toolbar's own gaps. Omitted follows the nearest size context, else 16. A control with its own size keeps it."
+    },
+    {
+      "name": "overflowLabel",
+      "attribute": "overflow-label",
+      "type": "string",
+      "default": "More",
+      "systemIndex": true,
+      "description": "The accessible name of the More button and of the panel it opens, for the controls that do not fit the line."
+    }
+  ],
+  "variants": {
+    "orientation": [
+      "horizontal",
+      "vertical"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ]
+  },
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "controlSize",
+    "relations": {
+      "itemGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--spacing-2",
+          "16": "--spacing-4",
+          "18": "--spacing-4"
+        },
+        "note": "Between controls; 16 and 18 share --spacing-4."
+      },
+      "groupSpace": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--spacing-6",
+          "16": "--spacing-12",
+          "18": "--spacing-12"
+        },
+        "note": "Added to the gap where a group meets what is beside it (8, 16 and 16 in all), the room a group Divider and its margins took before groups stood apart by space alone."
+      },
+      "controlSize": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "button.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        },
+        "note": "Buttons, Toggles, Toggle Groups and Dropdown Menu triggers read the Toolbar's size context; nothing is forwarded."
+      }
+    },
+    "invariants": {
+      "activationTarget": "--target-size-32"
+    },
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the controls in the toolbar, its gaps and the space between its groups",
+      "markers": [
+        ".toolbar[data-size=\"{size}\"]"
+      ]
+    }
+  },
+  "defaults": {
+    "label": "",
+    "orientation": "horizontal",
+    "size": "16",
+    "overflowLabel": "More"
+  },
+  "playgroundDefaults": {
+    "label": "Formatting"
+  },
+  "previewGroupOrder": [
+    "Editor",
+    "Wider than its line",
+    "Orientation",
+    "Size"
+  ],
+  "previewGroupNotes": {
+    "Editor": "An editor's formatting controls in their groups: history, the block type, the text style, a link with lists, and insertions. Tab enters on one control; the arrow keys, Home and End move between them. The block type's list opens on hover, a press or the keys.",
+    "Wider than its line": "The frame starts 320px wide: the groups that do not fit left the line, whole, for the panel behind More, one row per group. Drag the frame's corner wider, or focus it and press the Right arrow, and they return one group at a time.",
+    "Orientation": "A vertical toolbar is a rail: the Up and Down arrows move in it, its Toggle Group runs down it, and the block type is the T alone, its list opening beside the rail."
+  },
+  "previewCss": "\n[data-playground-id=\"toolbar-playground\"] .recipe-playground-preview {\n  inline-size: min(var(--container-full), var(--container-720));\n}\n[data-playground-id=\"toolbar-playground\"] .recipe-playground-preview > n-toolbar[orientation=\"horizontal\"],\n#examples n-toolbar[orientation=\"horizontal\"] {\n  inline-size: var(--container-full);\n}\n",
+  "playgroundStage": {
+    "web": "<n-toolbar label=\"{{label}}\" orientation=\"{{orientation}}\" size=\"{{size}}\" overflow-label=\"{{overflowLabel}}\"><div role=\"group\" aria-label=\"History\"><n-button slots=\"icon-only\" icon=\"undo\" surface=\"transparent\" shape=\"rectangle\" label=\"Undo\"></n-button><n-button slots=\"icon-only\" icon=\"redo\" surface=\"transparent\" shape=\"rectangle\" label=\"Redo\"></n-button></div><n-dropdown-menu label=\"Paragraph\" compact-icon=\"title\" open-on=\"hover\" width=\"220\" slots=\"label start-icon\" selection=\"single\" selected=\"paragraph\" surface=\"elevated\" options='[{\"value\":\"paragraph\",\"label\":\"Paragraph\",\"startIcon\":\"format_paragraph\"},{\"value\":\"h1\",\"label\":\"Heading 1\",\"startIcon\":\"format_h1\"},{\"value\":\"h2\",\"label\":\"Heading 2\",\"startIcon\":\"format_h2\"},{\"value\":\"h3\",\"label\":\"Heading 3\",\"startIcon\":\"format_h3\"},{\"value\":\"h4\",\"label\":\"Heading 4\",\"startIcon\":\"format_h4\"},{\"value\":\"bulleted-list\",\"label\":\"Bulleted list\",\"startIcon\":\"format_list_bulleted\"},{\"value\":\"numbered-list\",\"label\":\"Numbered list\",\"startIcon\":\"format_list_numbered\"},{\"value\":\"to-do\",\"label\":\"To-do list\",\"startIcon\":\"checklist\"},{\"value\":\"toggle\",\"label\":\"Toggle list\",\"startIcon\":\"arrow_right\"},{\"value\":\"quote\",\"label\":\"Quote\",\"startIcon\":\"format_quote\"},{\"value\":\"callout\",\"label\":\"Callout\",\"startIcon\":\"lightbulb\"},{\"value\":\"code\",\"label\":\"Code\",\"startIcon\":\"code\"}]'></n-dropdown-menu><n-toggle-group selection-mode=\"multiple\" layout=\"grouped\" surface=\"filled\" slots=\"start-icon\" value=\"bold\" items=\"Bold:bold:format_bold|Italic:italic:format_italic|Underline:underline:format_underlined|Strikethrough:strikethrough:strikethrough_s\" label=\"Text style\"></n-toggle-group><div role=\"group\" aria-label=\"Links and lists\"><n-toggle slots=\"start-icon\" surface=\"transparent\" label=\"Link\" start-icon=\"link\"></n-toggle><n-button slots=\"icon-only\" icon=\"format_list_bulleted\" surface=\"transparent\" shape=\"rectangle\" label=\"Bulleted list\"></n-button><n-button slots=\"icon-only\" icon=\"format_list_numbered\" surface=\"transparent\" shape=\"rectangle\" label=\"Numbered list\"></n-button><n-button slots=\"icon-only\" icon=\"format_quote\" surface=\"transparent\" shape=\"rectangle\" label=\"Quote\"></n-button></div><div role=\"group\" aria-label=\"Insert\"><n-button slots=\"icon-only\" icon=\"image\" surface=\"transparent\" shape=\"rectangle\" label=\"Insert image\"></n-button><n-button slots=\"icon-only\" icon=\"code\" surface=\"transparent\" shape=\"rectangle\" label=\"Code block\"></n-button></div></n-toolbar>"
+  },
+  "slots": [
+    {
+      "name": "default",
+      "description": "The controls, in order: n-button, n-toggle, n-toggle-group, n-dropdown-menu, several that belong together inside a div role=\"group\" named by aria-label. A group, a Toggle Group and a lone control are each one unit on the line and one row behind More.",
+      "className": "toolbar",
+      "element": "div"
+    }
+  ],
+  "tokens": {},
+  "states": [
+    "rest",
+    "focus-visible",
+    "overflowing"
+  ],
+  "capabilities": {
+    "interaction": {
+      "focus": [
+        "focus-visible"
+      ],
+      "runtime": "n-toolbar keeps one control in the tab order (roving tabindex over the native controls its child hosts render) and moves focus with the arrow keys of its orientation, Home and End. It turns its Toggle Groups to its direction and opens its Dropdown Menus across it. It measures a horizontal line and moves the trailing groups that do not fit into a Popover behind a More button, one row per group, and back when the line widens."
+    }
+  },
+  "accessibility": {
+    "minTargetSize": "{target-size.semantic.32}",
+    "requiresFocusVisible": true,
+    "keyboard": {
+      "Tab": "Enters the toolbar on the control that had focus last (the first one before that), then leaves it.",
+      "ArrowRight / ArrowLeft": "Horizontal: moves focus to the next or previous control, wrapping at the ends. Reversed in right-to-left text.",
+      "ArrowDown / ArrowUp": "Vertical: moves focus to the next or previous control, wrapping at the ends. In a horizontal toolbar they stay with the control, so a Dropdown Menu opens.",
+      "Home / End": "Moves focus to the first or last control.",
+      "Enter / Space": "Activates the focused control: the control's own behavior.",
+      "Escape": "In the More panel: closes it and returns focus to More."
+    },
+    "ariaRequirements": [
+      "The root is role=toolbar named by label, with aria-orientation. A group of several controls is a div role=group named by aria-label (History, Text style), so a screen reader names the group as focus enters it.",
+      "Every control keeps its own role, name and state: an icon-only Button or Toggle is named by its label, a Toggle reports aria-pressed, a Dropdown Menu trigger reports aria-haspopup and aria-expanded.",
+      "One control is in the tab order at a time; the arrow keys reach the rest, skipping disabled controls. A control that uses the arrow keys itself (a text input, a slider, a select) keeps them, so leave it with Tab.",
+      "The More button is the last control of the line, named by overflow-label, with aria-haspopup=dialog and aria-expanded. Its panel is a dialog holding a second toolbar with the same name, one tab stop and the same arrow keys, each group a row of its own."
+    ]
+  },
+  "semantics": {
+    "root": {
+      "element": "div",
+      "class": "toolbar",
+      "purpose": "The toolbar; role=toolbar, carries data-orientation and an explicit data-size.",
+      "requiredAttributes": [
+        "role",
+        "aria-label",
+        "aria-orientation"
+      ]
+    },
+    "group": {
+      "element": "div",
+      "purpose": "The consumer's group of controls that belong together: one unit on the line, one row behind More, standing apart from what is beside it.",
+      "requiredAttributes": [
+        "role='group'",
+        "aria-label"
+      ]
+    },
+    "more": {
+      "element": "n-popover",
+      "class": "toolbar__more",
+      "purpose": "The Popover behind the More button; rendered only while controls do not fit the line."
+    },
+    "overflow": {
+      "element": "div",
+      "class": "toolbar__overflow",
+      "purpose": "The groups that left the line, inside the Popover, one row per group; role=toolbar."
+    },
+    "ruler": {
+      "element": "div",
+      "class": "toolbar__ruler",
+      "purpose": "A wrapping row of no height with one box per control, as wide as that control, so the host asks for the width of the whole toolbar however many controls have left the line."
+    }
+  },
+  "packageTypes": [
+    "ToolbarOrientation",
+    "ToolbarSize"
+  ],
+  "constraints": [
+    "--toolbar-gap is a documented input: a composition sets the space between controls with a spacing token (unset, the size's gap). A notes app's selection menu sets --spacing-10 so five 32px controls span its 200px row. The More button still takes the controls that do not fit.",
+    "Use Toolbar for the controls of an editor or a canvas: formatting, history, insertions. Use Button Group for two or three related actions with no keyboard model of their own, Tabs to switch panels, and Bulk Actions for the actions on selected rows.",
+    "Children are existing hosts: n-button, n-toggle, n-toggle-group, n-dropdown-menu. Several controls that belong together stand in a div role=\"group\" named by aria-label; a Toggle Group is a group of its own. Groups stand apart by space, with no Divider. Toolbar never restyles a control; choose surface=\"transparent\" and shape=\"rectangle\" on icon-only Buttons and surface=\"transparent\" on Toggles for a quiet bar.",
+    "The Toolbar sets each Toggle Group's orientation to its own (horizontal in the panel behind More) and each Dropdown Menu's side (bottom on a horizontal line and in the panel, right in a vertical rail), whatever they were authored with. Give a Dropdown Menu with a labelled trigger a compactIcon so a vertical rail can show it as an icon-only Button.",
+    "Give every icon-only control a label, and the toolbar a label of its own.",
+    "A horizontal toolbar wider than its line moves its trailing groups, whole, into the panel behind More, each a row of its own (a group wider than the panel wraps inside its row); a group that alone is wider than the line leaves it too, and More stands alone. Nothing scrolls or is squeezed, and the controls in the panel are the same elements, with their state and their events.",
+    "A vertical toolbar never overflows; it is as tall as its controls.",
+    "The Toolbar draws no frame. Place it in the editor's header, or inside a Popover for a floating selection toolbar, which hugs its content and so never overflows.",
+    "Size is the controls' size context: 14, 16 or 18, else the nearest context, else 16.",
+    "Class markup without n-toolbar shows the row and reads right; one tab stop, the arrow keys and the overflow need the element.",
+    "Components reference semantic tokens only — never primitives."
+  ],
+  "examples": [
+    {
+      "id": "editor",
+      "title": "Formatting",
+      "group": "Editor",
+      "props": {
+        "label": "Formatting"
+      },
+      "html": "<div class=\"toolbar\" role=\"toolbar\" aria-label=\"Formatting\" aria-orientation=\"horizontal\" data-orientation=\"horizontal\"><div role=\"group\" aria-label=\"History\"><button class=\"button button--transparent button--16 button--rectangle button--icon-only\" type=\"button\" aria-label=\"Undo\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">undo</span></span></button><button class=\"button button--transparent button--16 button--rectangle button--icon-only\" type=\"button\" aria-label=\"Redo\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">redo</span></span></button></div><div role=\"group\" aria-label=\"Text style\"><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"true\" data-pressed\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">format_bold</span><span class=\"toggle__label\">Bold</span></button><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"false\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">format_italic</span><span class=\"toggle__label\">Italic</span></button><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"false\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">link</span><span class=\"toggle__label\">Link</span></button></div></div>",
+      "webComponentHtml": "<n-toolbar label=\"Formatting\"><div role=\"group\" aria-label=\"History\"><n-button slots=\"icon-only\" icon=\"undo\" surface=\"transparent\" shape=\"rectangle\" label=\"Undo\"></n-button><n-button slots=\"icon-only\" icon=\"redo\" surface=\"transparent\" shape=\"rectangle\" label=\"Redo\"></n-button></div><n-dropdown-menu label=\"Paragraph\" compact-icon=\"title\" open-on=\"hover\" width=\"220\" slots=\"label start-icon\" selection=\"single\" selected=\"paragraph\" surface=\"elevated\" options='[{\"value\":\"paragraph\",\"label\":\"Paragraph\",\"startIcon\":\"format_paragraph\"},{\"value\":\"h1\",\"label\":\"Heading 1\",\"startIcon\":\"format_h1\"},{\"value\":\"h2\",\"label\":\"Heading 2\",\"startIcon\":\"format_h2\"},{\"value\":\"h3\",\"label\":\"Heading 3\",\"startIcon\":\"format_h3\"},{\"value\":\"h4\",\"label\":\"Heading 4\",\"startIcon\":\"format_h4\"},{\"value\":\"bulleted-list\",\"label\":\"Bulleted list\",\"startIcon\":\"format_list_bulleted\"},{\"value\":\"numbered-list\",\"label\":\"Numbered list\",\"startIcon\":\"format_list_numbered\"},{\"value\":\"to-do\",\"label\":\"To-do list\",\"startIcon\":\"checklist\"},{\"value\":\"toggle\",\"label\":\"Toggle list\",\"startIcon\":\"arrow_right\"},{\"value\":\"quote\",\"label\":\"Quote\",\"startIcon\":\"format_quote\"},{\"value\":\"callout\",\"label\":\"Callout\",\"startIcon\":\"lightbulb\"},{\"value\":\"code\",\"label\":\"Code\",\"startIcon\":\"code\"}]'></n-dropdown-menu><n-toggle-group selection-mode=\"multiple\" layout=\"grouped\" surface=\"filled\" slots=\"start-icon\" value=\"bold\" items=\"Bold:bold:format_bold|Italic:italic:format_italic|Underline:underline:format_underlined|Strikethrough:strikethrough:strikethrough_s\" label=\"Text style\"></n-toggle-group><div role=\"group\" aria-label=\"Links and lists\"><n-toggle slots=\"start-icon\" surface=\"transparent\" label=\"Link\" start-icon=\"link\"></n-toggle><n-button slots=\"icon-only\" icon=\"format_list_bulleted\" surface=\"transparent\" shape=\"rectangle\" label=\"Bulleted list\"></n-button><n-button slots=\"icon-only\" icon=\"format_list_numbered\" surface=\"transparent\" shape=\"rectangle\" label=\"Numbered list\"></n-button><n-button slots=\"icon-only\" icon=\"format_quote\" surface=\"transparent\" shape=\"rectangle\" label=\"Quote\"></n-button></div><div role=\"group\" aria-label=\"Insert\"><n-button slots=\"icon-only\" icon=\"image\" surface=\"transparent\" shape=\"rectangle\" label=\"Insert image\"></n-button><n-button slots=\"icon-only\" icon=\"code\" surface=\"transparent\" shape=\"rectangle\" label=\"Code block\"></n-button></div></n-toolbar>"
+    },
+    {
+      "id": "overflow",
+      "title": "A 320px line",
+      "group": "Wider than its line",
+      "props": {
+        "label": "Formatting",
+        "overflowLabel": "More formatting"
+      },
+      "html": "<div class=\"toolbar\" role=\"toolbar\" aria-label=\"Formatting\" aria-orientation=\"horizontal\" data-orientation=\"horizontal\"><div role=\"group\" aria-label=\"History\"><button class=\"button button--transparent button--16 button--rectangle button--icon-only\" type=\"button\" aria-label=\"Undo\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">undo</span></span></button><button class=\"button button--transparent button--16 button--rectangle button--icon-only\" type=\"button\" aria-label=\"Redo\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">redo</span></span></button></div><div role=\"group\" aria-label=\"Text style\"><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"true\" data-pressed\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">format_bold</span><span class=\"toggle__label\">Bold</span></button><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"false\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">format_italic</span><span class=\"toggle__label\">Italic</span></button><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"false\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">link</span><span class=\"toggle__label\">Link</span></button></div></div>",
+      "webComponentHtml": "<n-resize-frame width=\"320\" min-width=\"120\" padding=\"8\"><n-toolbar label=\"Formatting\" overflow-label=\"More formatting\"><div role=\"group\" aria-label=\"History\"><n-button slots=\"icon-only\" icon=\"undo\" surface=\"transparent\" shape=\"rectangle\" label=\"Undo\"></n-button><n-button slots=\"icon-only\" icon=\"redo\" surface=\"transparent\" shape=\"rectangle\" label=\"Redo\"></n-button></div><n-dropdown-menu label=\"Paragraph\" compact-icon=\"title\" open-on=\"hover\" width=\"220\" slots=\"label start-icon\" selection=\"single\" selected=\"paragraph\" surface=\"elevated\" options='[{\"value\":\"paragraph\",\"label\":\"Paragraph\",\"startIcon\":\"format_paragraph\"},{\"value\":\"h1\",\"label\":\"Heading 1\",\"startIcon\":\"format_h1\"},{\"value\":\"h2\",\"label\":\"Heading 2\",\"startIcon\":\"format_h2\"},{\"value\":\"h3\",\"label\":\"Heading 3\",\"startIcon\":\"format_h3\"},{\"value\":\"h4\",\"label\":\"Heading 4\",\"startIcon\":\"format_h4\"},{\"value\":\"bulleted-list\",\"label\":\"Bulleted list\",\"startIcon\":\"format_list_bulleted\"},{\"value\":\"numbered-list\",\"label\":\"Numbered list\",\"startIcon\":\"format_list_numbered\"},{\"value\":\"to-do\",\"label\":\"To-do list\",\"startIcon\":\"checklist\"},{\"value\":\"toggle\",\"label\":\"Toggle list\",\"startIcon\":\"arrow_right\"},{\"value\":\"quote\",\"label\":\"Quote\",\"startIcon\":\"format_quote\"},{\"value\":\"callout\",\"label\":\"Callout\",\"startIcon\":\"lightbulb\"},{\"value\":\"code\",\"label\":\"Code\",\"startIcon\":\"code\"}]'></n-dropdown-menu><n-toggle-group selection-mode=\"multiple\" layout=\"grouped\" surface=\"filled\" slots=\"start-icon\" value=\"bold\" items=\"Bold:bold:format_bold|Italic:italic:format_italic|Underline:underline:format_underlined|Strikethrough:strikethrough:strikethrough_s\" label=\"Text style\"></n-toggle-group><div role=\"group\" aria-label=\"Links and lists\"><n-toggle slots=\"start-icon\" surface=\"transparent\" label=\"Link\" start-icon=\"link\"></n-toggle><n-button slots=\"icon-only\" icon=\"format_list_bulleted\" surface=\"transparent\" shape=\"rectangle\" label=\"Bulleted list\"></n-button><n-button slots=\"icon-only\" icon=\"format_list_numbered\" surface=\"transparent\" shape=\"rectangle\" label=\"Numbered list\"></n-button><n-button slots=\"icon-only\" icon=\"format_quote\" surface=\"transparent\" shape=\"rectangle\" label=\"Quote\"></n-button></div><div role=\"group\" aria-label=\"Insert\"><n-button slots=\"icon-only\" icon=\"image\" surface=\"transparent\" shape=\"rectangle\" label=\"Insert image\"></n-button><n-button slots=\"icon-only\" icon=\"code\" surface=\"transparent\" shape=\"rectangle\" label=\"Code block\"></n-button></div></n-toolbar></n-resize-frame>"
+    },
+    {
+      "id": "orientation-horizontal",
+      "title": "horizontal",
+      "previewLabel": "orientation=horizontal",
+      "group": "Orientation",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "html": "<div class=\"toolbar\" role=\"toolbar\" aria-label=\"Formatting\" aria-orientation=\"horizontal\" data-orientation=\"horizontal\"><div role=\"group\" aria-label=\"History\"><button class=\"button button--transparent button--16 button--rectangle button--icon-only\" type=\"button\" aria-label=\"Undo\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">undo</span></span></button><button class=\"button button--transparent button--16 button--rectangle button--icon-only\" type=\"button\" aria-label=\"Redo\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">redo</span></span></button></div><div role=\"group\" aria-label=\"Text style\"><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"true\" data-pressed\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">format_bold</span><span class=\"toggle__label\">Bold</span></button><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"false\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">format_italic</span><span class=\"toggle__label\">Italic</span></button><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"false\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">link</span><span class=\"toggle__label\">Link</span></button></div></div>",
+      "webComponentHtml": "<n-toolbar label=\"Formatting\" orientation=\"horizontal\"><div role=\"group\" aria-label=\"History\"><n-button slots=\"icon-only\" icon=\"undo\" surface=\"transparent\" shape=\"rectangle\" label=\"Undo\"></n-button><n-button slots=\"icon-only\" icon=\"redo\" surface=\"transparent\" shape=\"rectangle\" label=\"Redo\"></n-button></div><n-dropdown-menu label=\"Paragraph\" compact-icon=\"title\" open-on=\"hover\" width=\"220\" slots=\"label start-icon\" selection=\"single\" selected=\"paragraph\" surface=\"elevated\" options='[{\"value\":\"paragraph\",\"label\":\"Paragraph\",\"startIcon\":\"format_paragraph\"},{\"value\":\"h1\",\"label\":\"Heading 1\",\"startIcon\":\"format_h1\"},{\"value\":\"h2\",\"label\":\"Heading 2\",\"startIcon\":\"format_h2\"},{\"value\":\"h3\",\"label\":\"Heading 3\",\"startIcon\":\"format_h3\"},{\"value\":\"h4\",\"label\":\"Heading 4\",\"startIcon\":\"format_h4\"},{\"value\":\"bulleted-list\",\"label\":\"Bulleted list\",\"startIcon\":\"format_list_bulleted\"},{\"value\":\"numbered-list\",\"label\":\"Numbered list\",\"startIcon\":\"format_list_numbered\"},{\"value\":\"to-do\",\"label\":\"To-do list\",\"startIcon\":\"checklist\"},{\"value\":\"toggle\",\"label\":\"Toggle list\",\"startIcon\":\"arrow_right\"},{\"value\":\"quote\",\"label\":\"Quote\",\"startIcon\":\"format_quote\"},{\"value\":\"callout\",\"label\":\"Callout\",\"startIcon\":\"lightbulb\"},{\"value\":\"code\",\"label\":\"Code\",\"startIcon\":\"code\"}]'></n-dropdown-menu><n-toggle-group selection-mode=\"multiple\" layout=\"grouped\" surface=\"filled\" slots=\"start-icon\" value=\"bold\" items=\"Bold:bold:format_bold|Italic:italic:format_italic|Underline:underline:format_underlined|Strikethrough:strikethrough:strikethrough_s\" label=\"Text style\"></n-toggle-group></n-toolbar>"
+    },
+    {
+      "id": "orientation-vertical",
+      "title": "vertical",
+      "previewLabel": "orientation=vertical",
+      "group": "Orientation",
+      "props": {
+        "orientation": "vertical"
+      },
+      "html": "<div class=\"toolbar\" role=\"toolbar\" aria-label=\"Formatting\" aria-orientation=\"vertical\" data-orientation=\"vertical\"><div role=\"group\" aria-label=\"History\"><button class=\"button button--transparent button--16 button--rectangle button--icon-only\" type=\"button\" aria-label=\"Undo\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">undo</span></span></button><button class=\"button button--transparent button--16 button--rectangle button--icon-only\" type=\"button\" aria-label=\"Redo\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">redo</span></span></button></div><div role=\"group\" aria-label=\"Text style\"><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"true\" data-pressed\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">format_bold</span><span class=\"toggle__label\">Bold</span></button><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"false\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">format_italic</span><span class=\"toggle__label\">Italic</span></button><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"false\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">link</span><span class=\"toggle__label\">Link</span></button></div></div>",
+      "webComponentHtml": "<n-toolbar label=\"Formatting\" orientation=\"vertical\"><div role=\"group\" aria-label=\"History\"><n-button slots=\"icon-only\" icon=\"undo\" surface=\"transparent\" shape=\"rectangle\" label=\"Undo\"></n-button><n-button slots=\"icon-only\" icon=\"redo\" surface=\"transparent\" shape=\"rectangle\" label=\"Redo\"></n-button></div><n-dropdown-menu label=\"Paragraph\" compact-icon=\"title\" open-on=\"hover\" width=\"220\" slots=\"label start-icon\" selection=\"single\" selected=\"paragraph\" surface=\"elevated\" options='[{\"value\":\"paragraph\",\"label\":\"Paragraph\",\"startIcon\":\"format_paragraph\"},{\"value\":\"h1\",\"label\":\"Heading 1\",\"startIcon\":\"format_h1\"},{\"value\":\"h2\",\"label\":\"Heading 2\",\"startIcon\":\"format_h2\"},{\"value\":\"h3\",\"label\":\"Heading 3\",\"startIcon\":\"format_h3\"},{\"value\":\"h4\",\"label\":\"Heading 4\",\"startIcon\":\"format_h4\"},{\"value\":\"bulleted-list\",\"label\":\"Bulleted list\",\"startIcon\":\"format_list_bulleted\"},{\"value\":\"numbered-list\",\"label\":\"Numbered list\",\"startIcon\":\"format_list_numbered\"},{\"value\":\"to-do\",\"label\":\"To-do list\",\"startIcon\":\"checklist\"},{\"value\":\"toggle\",\"label\":\"Toggle list\",\"startIcon\":\"arrow_right\"},{\"value\":\"quote\",\"label\":\"Quote\",\"startIcon\":\"format_quote\"},{\"value\":\"callout\",\"label\":\"Callout\",\"startIcon\":\"lightbulb\"},{\"value\":\"code\",\"label\":\"Code\",\"startIcon\":\"code\"}]'></n-dropdown-menu><n-toggle-group selection-mode=\"multiple\" layout=\"grouped\" surface=\"filled\" slots=\"start-icon\" value=\"bold\" items=\"Bold:bold:format_bold|Italic:italic:format_italic|Underline:underline:format_underlined|Strikethrough:strikethrough:strikethrough_s\" label=\"Text style\"></n-toggle-group></n-toolbar>"
+    },
+    {
+      "id": "size-14",
+      "title": "14",
+      "previewLabel": "size=14",
+      "group": "Size",
+      "props": {
+        "size": "14"
+      },
+      "html": "<div class=\"toolbar\" role=\"toolbar\" aria-label=\"Formatting\" aria-orientation=\"horizontal\" data-orientation=\"horizontal\" data-size=\"14\"><div role=\"group\" aria-label=\"History\"><button class=\"button button--transparent button--16 button--rectangle button--icon-only\" type=\"button\" aria-label=\"Undo\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">undo</span></span></button><button class=\"button button--transparent button--16 button--rectangle button--icon-only\" type=\"button\" aria-label=\"Redo\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">redo</span></span></button></div><div role=\"group\" aria-label=\"Text style\"><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"true\" data-pressed\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">format_bold</span><span class=\"toggle__label\">Bold</span></button><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"false\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">format_italic</span><span class=\"toggle__label\">Italic</span></button><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"false\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">link</span><span class=\"toggle__label\">Link</span></button></div></div>",
+      "webComponentHtml": "<n-toolbar size=\"14\" label=\"Formatting\"><div role=\"group\" aria-label=\"History\"><n-button slots=\"icon-only\" icon=\"undo\" surface=\"transparent\" shape=\"rectangle\" label=\"Undo\"></n-button><n-button slots=\"icon-only\" icon=\"redo\" surface=\"transparent\" shape=\"rectangle\" label=\"Redo\"></n-button></div><div role=\"group\" aria-label=\"Text style\"><n-toggle slots=\"start-icon\" surface=\"transparent\" label=\"Bold\" start-icon=\"format_bold\" pressed></n-toggle><n-toggle slots=\"start-icon\" surface=\"transparent\" label=\"Italic\" start-icon=\"format_italic\"></n-toggle><n-toggle slots=\"start-icon\" surface=\"transparent\" label=\"Link\" start-icon=\"link\"></n-toggle></div></n-toolbar>"
+    },
+    {
+      "id": "size-16",
+      "title": "16",
+      "previewLabel": "size=16",
+      "group": "Size",
+      "props": {
+        "size": "16"
+      },
+      "html": "<div class=\"toolbar\" role=\"toolbar\" aria-label=\"Formatting\" aria-orientation=\"horizontal\" data-orientation=\"horizontal\" data-size=\"16\"><div role=\"group\" aria-label=\"History\"><button class=\"button button--transparent button--16 button--rectangle button--icon-only\" type=\"button\" aria-label=\"Undo\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">undo</span></span></button><button class=\"button button--transparent button--16 button--rectangle button--icon-only\" type=\"button\" aria-label=\"Redo\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">redo</span></span></button></div><div role=\"group\" aria-label=\"Text style\"><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"true\" data-pressed\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">format_bold</span><span class=\"toggle__label\">Bold</span></button><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"false\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">format_italic</span><span class=\"toggle__label\">Italic</span></button><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"false\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">link</span><span class=\"toggle__label\">Link</span></button></div></div>",
+      "webComponentHtml": "<n-toolbar size=\"16\" label=\"Formatting\"><div role=\"group\" aria-label=\"History\"><n-button slots=\"icon-only\" icon=\"undo\" surface=\"transparent\" shape=\"rectangle\" label=\"Undo\"></n-button><n-button slots=\"icon-only\" icon=\"redo\" surface=\"transparent\" shape=\"rectangle\" label=\"Redo\"></n-button></div><div role=\"group\" aria-label=\"Text style\"><n-toggle slots=\"start-icon\" surface=\"transparent\" label=\"Bold\" start-icon=\"format_bold\" pressed></n-toggle><n-toggle slots=\"start-icon\" surface=\"transparent\" label=\"Italic\" start-icon=\"format_italic\"></n-toggle><n-toggle slots=\"start-icon\" surface=\"transparent\" label=\"Link\" start-icon=\"link\"></n-toggle></div></n-toolbar>"
+    },
+    {
+      "id": "size-18",
+      "title": "18",
+      "previewLabel": "size=18",
+      "group": "Size",
+      "props": {
+        "size": "18"
+      },
+      "html": "<div class=\"toolbar\" role=\"toolbar\" aria-label=\"Formatting\" aria-orientation=\"horizontal\" data-orientation=\"horizontal\" data-size=\"18\"><div role=\"group\" aria-label=\"History\"><button class=\"button button--transparent button--16 button--rectangle button--icon-only\" type=\"button\" aria-label=\"Undo\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">undo</span></span></button><button class=\"button button--transparent button--16 button--rectangle button--icon-only\" type=\"button\" aria-label=\"Redo\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">redo</span></span></button></div><div role=\"group\" aria-label=\"Text style\"><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"true\" data-pressed\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">format_bold</span><span class=\"toggle__label\">Bold</span></button><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"false\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">format_italic</span><span class=\"toggle__label\">Italic</span></button><button class=\"toggle toggle--transparent toggle--icon-only\" type=\"button\" data-slots=\"start-icon\" data-label-hidden data-start-mark=\"icon\" aria-pressed=\"false\"><span class=\"toggle__mark toggle__mark--start toggle__mark--icon toggle__icon icon\" aria-hidden=\"true\">link</span><span class=\"toggle__label\">Link</span></button></div></div>",
+      "webComponentHtml": "<n-toolbar size=\"18\" label=\"Formatting\"><div role=\"group\" aria-label=\"History\"><n-button slots=\"icon-only\" icon=\"undo\" surface=\"transparent\" shape=\"rectangle\" label=\"Undo\"></n-button><n-button slots=\"icon-only\" icon=\"redo\" surface=\"transparent\" shape=\"rectangle\" label=\"Redo\"></n-button></div><div role=\"group\" aria-label=\"Text style\"><n-toggle slots=\"start-icon\" surface=\"transparent\" label=\"Bold\" start-icon=\"format_bold\" pressed></n-toggle><n-toggle slots=\"start-icon\" surface=\"transparent\" label=\"Italic\" start-icon=\"format_italic\"></n-toggle><n-toggle slots=\"start-icon\" surface=\"transparent\" label=\"Link\" start-icon=\"link\"></n-toggle></div></n-toolbar>"
+    }
+  ]
+}

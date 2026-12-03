@@ -1,0 +1,21 @@
+@use "../foundations/semantics/color/brand-scope" as brand-scope;
+
+// Native Pattern roots default to System colors. An explicit appearance or a
+// data-brand-color Brand scope on the root wins; the shared Brand scope API
+// resolves both.
+:where(
+  [data-search-dialog-root],
+  .header,
+  .footer,
+  .content-layout,
+  .date-picker,
+  .date-picker-time,
+  .date-time-editor,
+  .subscribe-pattern,
+  .poll,
+  .sign-in,
+  .form-pattern,
+  .field-composition
+):not([data-appearance], [data-brand-color]) {
+  @include brand-scope.neutral-appearance;
+}

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/popover/popover.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Popover - nanaOS</title>
+  <meta name="description" content="Non-modal floating surface opened by a button trigger.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+
+</head>
+<body data-page="components-popover" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Popover</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Popover</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Non-modal floating surface opened by a button trigger.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="popover" data-pattern-live-preview-label="Popover">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Popover preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="popover-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="recipe-generated-template" data-playground-source="src/components/popover/popover.recipe.ts" aria-label="Popover playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-popover label="Click here" heading="Popover" description="Place supporting controls or compact content here."></n-popover></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <n-field class="configuration__field" label="surface">
+                    <span slot="label" class="configuration__label">surface</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="outlined:outlined|elevated:elevated|transparent:transparent" value="elevated" default-value="elevated" data-prop="surface"></n-toggle-group>
+                  </n-field>
+
+                  <input type="hidden" data-prop="label" value="Click here">
+
+                  <input type="hidden" data-prop="heading" value="Popover">
+
+                  <n-field class="configuration__field" label="description" orientation="horizontal"  data-playground-info="Turn on to include this component's optional Description text. The checkbox includes the example copy; the public API value remains a string.">
+                    <span slot="label" class="configuration__label">description</span>
+                  <n-switch size="14" data-prop="descriptionEnabled" label="" checked></n-switch>
+                  </n-field>
+
+                  <input type="hidden" data-prop="description" value="Place supporting controls or compact content here.">
+
+                  <input type="hidden" data-prop="ariaLabel" value="Popover">
+
+                  <n-field class="configuration__field" label="side">
+                    <span slot="label" class="configuration__label">side</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="top:top|right:right|bottom:bottom|left:left" value="bottom" default-value="bottom" data-prop="side"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="align">
+                    <span slot="label" class="configuration__label">align</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="start:start|center:center|end:end" value="center" default-value="center" data-prop="align"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="border-radius">
+                    <span slot="label" class="configuration__label">border-radius</span>
+                  <n-select label items="8:8|10:10|12:12|14:14|16:16|20:20|24:24" value="16" default-value="16" data-prop="borderRadius"></n-select>
+                  </n-field>
+
+                  <input type="hidden" data-prop="anchor" value="">
+
+                  <n-field class="configuration__field" label="width">
+                    <span slot="label" class="configuration__label">width</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="fixed:fixed|content:content" value="fixed" default-value="fixed" data-prop="width"></n-toggle-group>
+                  </n-field>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Popover AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Popover with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Popover","tag":"n-popover","hasSlot":true,"props":[{"name":"surface","attribute":"surface","description":"Shared container surface: outlined uses a border, elevated uses a quiet border and soft shadow, and transparent removes background, border, and shadow.","default":"elevated","boolean":false},{"name":"label","attribute":"label","description":"Trigger button label.","default":"Click here","boolean":false},{"name":"heading","attribute":"heading","description":"Optional popup title.","default":"Popover","boolean":false},{"name":"description","attribute":"description","description":"Optional supporting copy below the title, body-14 in foreground-dim1.","default":"Place supporting controls or compact content here.","boolean":false},{"name":"ariaLabel","attribute":"aria-label","description":"Accessible dialog name used when heading is empty.","default":"Popover","boolean":false},{"name":"side","attribute":"side","description":"Preferred side of the trigger.","default":"bottom","boolean":false},{"name":"align","attribute":"align","description":"Cross-axis alignment against the anchor.","default":"center","boolean":false},{"name":"borderRadius","attribute":"border-radius","description":"Popup corner radius from semantic border-radius tokens.","default":"16","boolean":false},{"name":"anchor","attribute":"anchor","description":"Optional ancestor selector resolved with closest().","default":"","boolean":false},{"name":"width","attribute":"width","description":"Popup width.","default":"fixed","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Popover playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="popover-playground">&lt;n-popover label=&quot;Click here&quot; heading=&quot;Popover&quot; description=&quot;Place supporting controls or compact content here.&quot;&gt;&lt;/n-popover&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html"><n-popover surface="{{surface}}"{{#label}} label="{{label}}"{{/label}}{{#heading}} heading="{{heading}}"{{/heading}}{{#descriptionEnabled}} description="{{description}}"{{/descriptionEnabled}}{{#ariaLabel}} aria-label="{{ariaLabel}}"{{/ariaLabel}} side="{{side}}" align="{{align}}" border-radius="{{borderRadius}}"{{#anchor}} anchor="{{anchor}}"{{/anchor}}{{#anchorRect}} anchor-rect="{{anchorRect}}"{{/anchorRect}} width="{{width}}"></n-popover></script>
+            <script type="text/plain" data-format="scss">@use "src/components/popover/popover.tokens";
+@use "src/components/popover/popover";
+
+.popover-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{
+  "component": "Popover",
+  "properties": {
+    "surface": "{{surface}}",
+    "label": "{{label}}",
+    "heading": "{{heading}}",
+    "description": "{{#descriptionEnabled}}{{description}}{{/descriptionEnabled}}",
+    "aria-label": "{{ariaLabel}}",
+    "side": "{{side}}",
+    "align": "{{align}}",
+    "border-radius": "{{borderRadius}}",
+    "anchor": "{{anchor}}",
+    "width": "{{width}}",
+    "open": "{{open}}"
+  }
+}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Popover</code>:</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Popover composition tree" copy-label="Copy Popover composition tree">Popover&#10;├─ trigger&#10;├─ default slot&#10;└─ actions</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Popover preview examples">
+            <section class="preview-table" aria-labelledby="popover-default-style-title">
+              <h4 id="popover-default-style-title" class="typography-title-16 preview-table__heading">Default style</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Popover default style preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-popover label="Click here" heading="Popover" description="Place supporting controls or compact content here."></n-popover>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Popover default style properties">
+                    <div><dt>heading=</dt><dd>Popover</dd></div>
+                    <div><dt>description=</dt><dd>Place supporting controls or compact content here.</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="popover" aria-labelledby="popover-popover-preview-title">
+              <h4 id="popover-popover-preview-title" class="typography-title-16 preview-table__heading">Popover</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Popover popover preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Default</th>
+                    <td><div class="data-table__preview-items">
+                      <n-popover label="Click here" heading="Popover" description="Place supporting controls or compact content here."></n-popover>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="composition" aria-labelledby="popover-composition-preview-title">
+              <h4 id="popover-composition-preview-title" class="typography-title-16 preview-table__heading">Composition</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Popover composition preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Filter panel</th>
+                    <td><div class="data-table__preview-items">
+                      <n-popover label="Filters" heading="Filters" description="Refine visible results." style="--popover-max-block-size: var(--container-480)"><n-field-set kind="question" size="14" legend="Status"><n-checkbox checked label="Ready"></n-checkbox><n-checkbox label="In progress"></n-checkbox><n-checkbox label="Needs review"></n-checkbox></n-field-set><n-field size="14" label="Due date"><n-date-input size="14" label="" value="2026-06-12"></n-date-input></n-field><n-field size="14" label="Match score"><n-slider size="14" label="" value="64"></n-slider></n-field><n-button slot="actions" size="14" surface="outlined"><span class="button__label">Reset</span></n-button><n-button slot="actions" size="14" surface="filled"><span class="button__label">Apply</span></n-button></n-popover>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Content only</th>
+                    <td><div class="data-table__preview-items">
+                      <n-popover aria-label="Task actions" label="Actions" style="--popover-inline-size: var(--container-240); --popover-padding: var(--spacing-6)"><n-button surface="transparent" size="14"><span class="button__label">Edit task</span></n-button><n-button surface="transparent" size="14"><span class="button__label">Duplicate</span></n-button><n-button surface="transparent" size="14" destructive><span class="button__label">Delete</span></n-button></n-popover>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Custom trigger</th>
+                    <td><div class="data-table__preview-items">
+                      <n-popover heading="Upgrade to Pro" description="Unlock shared workspaces and advanced filters."><button slot="trigger" class="button button--filled button--16" type="button"><span class="button__label">Get more</span></button></n-popover>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Account panel in a Pane</th>
+                    <td><div class="data-table__preview-items">
+                      <div class="sidebar-demo-frame"><n-sidebar label="Admin navigation" collapsible="icon"><n-pane slots="heading pane-trigger footer"><h2 slot="heading">Admin</h2><n-navigation-list label="Content"><ul class="navigation-list__list"><li class="navigation-list__item"><a class="navigation-list__row" href="#articles" aria-current="page"><span class="icon" aria-hidden="true">article</span><span class="navigation-list__label">Articles</span></a></li><li class="navigation-list__item"><a class="navigation-list__row" href="#media"><span class="icon" aria-hidden="true">image</span><span class="navigation-list__label">Media</span></a></li><li class="navigation-list__item"><a class="navigation-list__row" href="#scheduled"><span class="icon" aria-hidden="true">schedule</span><span class="navigation-list__label">Scheduled</span></a></li></ul></n-navigation-list><n-navigation-list slot="footer" slots="label avatar end-icon"><ul class="navigation-list__list"><li class="navigation-list__item"><n-popover side="top" align="start" aria-label="Account"><button slot="trigger" class="navigation-list__row" type="button"><n-avatar data-content-slot="avatar" size="24" fallback="YN" alt=""></n-avatar><span class="navigation-list__label">Your name</span><span class="icon navigation-list__end-icon" aria-hidden="true">unfold_more</span></button><n-selection-list surface="transparent" options='{"titleKind":"text","slots":[{"type":"single-selection","title":"you@example.com","items":[{"label":"My account","icon":"account_circle","attributes":{"as":"a","href":"#account"}},{"label":"Log out","icon":"logout"}]}]}'></n-selection-list></n-popover></li></ul></n-navigation-list></n-pane><section slot="inset"><div class="sidebar-demo-canvas typography-composition" data-gap="14" data-composition-id="g14/title:14/body:14"><strong class="typography-title-14" data-composition-role="title" data-composition-slot="title">The account row opens the account panel</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Press the row at the foot of the Pane. Collapse the Sidebar with its toggle: the row shrinks to the avatar and the panel still opens beside it.</span></div></section></n-sidebar></div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="anchor" aria-labelledby="popover-anchor-preview-title">
+              <h4 id="popover-anchor-preview-title" class="typography-title-16 preview-table__heading">Anchor</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Popover anchor preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Toolbar above a selection (anchorRect)</th>
+                    <td><div class="data-table__preview-items">
+                      <div class="popover-demo-editor" data-popover-demo="selection"><n-prompt-input label="Article body" value="Select a few words in this sentence, and a toolbar opens above them."></n-prompt-input><n-popover aria-label="Text formatting" side="top" width="content" border-radius="12" anchor-rect='{"x":0,"y":0,"width":0,"height":0}' style="--popover-padding: var(--spacing-6)"><n-toolbar size="14" label="Text formatting"><n-toggle slots="start-icon" surface="transparent" label="Bold" start-icon="format_bold"></n-toggle><n-toggle slots="start-icon" surface="transparent" label="Italic" start-icon="format_italic"></n-toggle><n-button slots="icon-only" icon="link" surface="transparent" shape="rectangle" label="Link"></n-button></n-toolbar></n-popover></div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="variants" aria-labelledby="popover-variants-preview-title">
+              <h4 id="popover-variants-preview-title" class="typography-title-16 preview-table__heading">Variants</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Popover variants preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Sides</th>
+                    <td><div class="data-table__preview-items">
+                      <n-popover side="top" label="Top" heading="Top popover" description="Placed above the trigger."></n-popover>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Popover relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Popover used in references">
+                      <n-tag>Form</n-tag>
+                      <n-tag>Selection List</n-tag>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="popover-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="popover-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Popover</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Recipe-backed click Popover with dialog semantics, a single side placement axis, and the shared overlay content anatomy (head, body, actions), [data-popup-open], [data-open], [data-side], [data-starting-style], [data-ending-style], Escape dismissal, and outside-press dismissal. Geometry, viewport collision correction, dismissal, and presence lifecycle consume the shared anchored-overlay capability. The documented --popover-inline-size, --popover-padding, --popover-max-block-size, and --popover-offset runtime custom properties configure popup geometry without overriding component selectors.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Popover API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>surface</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>outlined</code></span> <span class="recipe-api__value" data-default><code>elevated</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>transparent</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Click here</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>heading</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>description</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>aria-label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Popover</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>side</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>top</code></span> <span class="recipe-api__value"><code>right</code></span> <span class="recipe-api__value" data-default><code>bottom</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>left</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>align</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>start</code></span> <span class="recipe-api__value" data-default><code>center</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>end</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>border-radius</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>8</code></span> <span class="recipe-api__value"><code>10</code></span> <span class="recipe-api__value"><code>12</code></span> <span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>20</code></span> <span class="recipe-api__value"><code>24</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>anchor</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>anchor-rect</code></td>
+                      <td class="recipe-api__values"><code>{ x: number; y: number; width?: number; height?: number }</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>width</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>fixed</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>content</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>open</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+  <script type="module">
+      const initSelectionDemo = (demo) => {
+        const prompt = demo.querySelector("n-prompt-input");
+        const popover = demo.querySelector("n-popover");
+        if (!prompt || !popover || demo.dataset.demoReady) return;
+        demo.dataset.demoReady = "";
+        const status = document.createElement("p");
+        status.className = "preview-table__note";
+        status.setAttribute("role", "status");
+        demo.after(status);
+        // Read only: the Prompt Input owns its editable node.
+        const editor = () => prompt.querySelector("[contenteditable]");
+        let dismissed = false;
+        const selectedRange = () => {
+          const selection = document.getSelection();
+          if (!selection || selection.isCollapsed || !selection.rangeCount) return null;
+          const range = selection.getRangeAt(0);
+          return editor()?.contains(range.commonAncestorContainer) ? range : null;
+        };
+        const sync = () => {
+          const range = selectedRange();
+          if (!range) {
+            // A collapsed selection ends the toolbar, unless focus is inside it.
+            if (!popover.contains(document.activeElement)) {
+              dismissed = false;
+              popover.open = false;
+            }
+            return;
+          }
+          if (dismissed) return;
+          popover.anchorRect = range.getBoundingClientRect();
+          popover.open = true;
+        };
+        document.addEventListener("selectionchange", sync);
+        window.addEventListener("scroll", () => { if (popover.open) sync(); }, true);
+        window.addEventListener("resize", () => { if (popover.open) sync(); });
+        popover.addEventListener("popover-change", (event) => {
+          if (event.detail.open) return;
+          dismissed = true;
+          status.textContent = "popover-change { open: false }. Focus is back in the text, and the toolbar waits for a new selection.";
+        });
+        popover.addEventListener("click", (event) => {
+          const button = event.target instanceof Element ? event.target.closest("n-button, n-toggle") : null;
+          if (button) status.textContent = button.getAttribute("label") + " pressed. An editor would format the selection; press Escape to go back to the text.";
+        });
+      };
+      const initSelectionDemos = () => document.querySelectorAll('#examples [data-popover-demo="selection"]').forEach(initSelectionDemo);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initSelectionDemos, { once: true });
+      } else {
+        initSelectionDemos();
+      }
+    </script>
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

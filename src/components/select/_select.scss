@@ -1,0 +1,495 @@
+// =============================================================================
+// Select Component
+// Custom trigger + listbox select translated from shadcn Select.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../capabilities/surface/container-style" as container-style;
+@use "../../capabilities/surface/state" as surface-state;
+@use "../../capabilities/control-size" as control-size;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../rules/focus-visible.rules" as *;
+@use "../../capabilities/interaction/scroll-axis" as scroll-axis;
+@use "../../capabilities/size-context" as size-context;
+@use "../../foundations/base/mixins" as mixins;
+
+n-select {
+  display: block;
+  inline-size: var(--container-320);
+  max-inline-size: var(--container-full);
+}
+
+// Before the host renders (no script, a script still loading, a React host
+// waiting to hydrate) an authored native select inside it is the control: it
+// submits, resets and validates by itself. It takes the trigger's frame at
+// the host's size, with the trigger's chevron in its place, and the host's
+// label attribute stands above it as text, where the rendered label will
+// stand, so nothing moves when the host takes the select over. A host that
+// holds no native select is left as it was: it shows nothing until it renders.
+$select-waiting: 'n-select:is(:not(:defined), [defer-hydration])';
+
+#{$select-waiting}:has(> select) {
+  position: relative;
+  display: grid;
+  // The label's gap and the trigger's inset: 14 from the label at every size.
+  gap: var(--spacing-14);
+  color: var(--foreground-default);
+}
+
+#{$select-waiting}:has(> select)[label]:not([label=""])::before {
+  @include typography.text-box-trim;
+
+  content: attr(label);
+}
+
+// The rendered trigger's chevron, where the trigger will draw it. The select
+// is the host's last box, so the mark stands on the host's end edge.
+#{$select-waiting}:has(> select)::after {
+  position: absolute;
+  inset-block-end: var(--spacing-0);
+  inset-inline-end: var(--spacing-0);
+  display: grid;
+  place-items: center;
+  inline-size: var(--target-size-32);
+  color: var(--foreground-dim1);
+  font-family: var(--icon-font-family-outlined);
+  font-size: var(--dimension-16);
+  font-style: normal;
+  font-weight: var(--icon-weight-300);
+  font-feature-settings: "liga";
+  font-variation-settings:
+    "FILL" var(--icon-fill-false),
+    "wght" var(--icon-weight-300);
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  transform: rotate(90deg);
+  pointer-events: none;
+  // A decorative mark: the second value gives it no text alternative.
+  content: "chevron_right";
+  content: "chevron_right" / "";
+}
+
+#{$select-waiting}:has(> select:disabled)::after {
+  color: var(--state-disabled-foreground);
+}
+
+#{$select-waiting} > select {
+  box-sizing: border-box;
+  inline-size: var(--container-full);
+  padding-block: var(--spacing-0);
+  // The room the chevron takes in the rendered trigger.
+  padding-inline-end: var(--target-size-32);
+  border: var(--border-width-1) solid var(--border-a20);
+  outline: var(--border-width-1) solid transparent;
+  outline-offset: 0;
+  appearance: none;
+  background: var(--nanaos-internal-field-background, transparent);
+  color: var(--foreground-default);
+  cursor: pointer;
+  @include enforce-focus-visible;
+
+  &:hover:not(:disabled) {
+    border-color: var(--border-a40);
+  }
+
+  &:focus:not(:disabled) {
+    border-color: var(--border-a60);
+  }
+
+  &:disabled {
+    color: var(--state-disabled-foreground);
+    background: var(--state-disabled-background);
+    cursor: not-allowed;
+  }
+}
+
+// The form control inside a rendered Select: a native select that carries the
+// value in the form (FormData, reset, required). The trigger and the listbox
+// are the interface, so it is out of sight; it is also out of the tab order
+// and hidden from assistive technology.
+.select__native {
+  @include mixins.visually-hidden;
+}
+
+.select {
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  gap: var(--spacing-8);
+  inline-size: var(--container-320);
+  max-inline-size: var(--container-full);
+  color: var(--foreground-default);
+}
+
+n-select .select {
+  inline-size: var(--container-full);
+}
+
+.select__label {
+  // Control labels share Input and Field's Body-S / weight-400 contract.
+  @include typography.body-16-style;
+  @include typography.text-box-trim;
+
+  // Control-owned labels stay --foreground-default; focus is shown on the
+  // control boundary and the keyboard ring.
+  color: var(--foreground-default);
+}
+
+// Add to the size-16 row gap so the visible label sits 14px above the trigger.
+.select__label:not([hidden], :empty) + .select__trigger {
+  margin-block-start: var(--spacing-6);
+}
+
+// Unavailable selects keep the shared unavailable ink and never take focus ink.
+// The Select says it once; its label reads it, so no rule on the label carries
+// a :has().
+.select:is([data-disabled], [aria-disabled="true"], :has(> .select__trigger:is(:disabled, [data-disabled], [aria-disabled="true"]))) {
+  --_select-disabled: present;
+}
+
+@container style(--_select-disabled: present) {
+  .select > .select__label {
+    color: var(--state-disabled-foreground);
+  }
+}
+
+.select__trigger {
+  @include typography.label-14-style-400;
+  @include control-size.frame("16");
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  inline-size: var(--container-full);
+  padding-block: var(--spacing-0);
+  padding-inline-start: var(--spacing-16);
+  padding-inline-end: var(--spacing-0);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-8);
+  outline: var(--border-width-1) solid transparent;
+  outline-offset: 0;
+  appearance: none;
+  // Surface field candidate; the floating listbox keeps its own paint.
+  background: var(--nanaos-internal-field-background, transparent);
+  color: var(--foreground-default);
+  cursor: pointer;
+  text-align: start;
+  transition:
+    background-color var(--enter-150),
+    border-color var(--enter-150),
+    color var(--enter-150);
+  @include enforce-focus-visible;
+}
+
+@media (hover: hover) {
+  .select__trigger:hover:not(:disabled, [data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"]) {
+    border-color: var(--border-a40);
+  }
+}
+
+.select__trigger:is(:focus, [data-popup-open]):not(:disabled, [data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"]) {
+  border-color: var(--border-a60);
+}
+
+:where(html[data-focus-source="pointer"]) .select__trigger:focus:not(:disabled, [data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"]),
+.select__trigger:focus:not(:focus-visible, :disabled, [data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"]) {
+  @include surface-state.pointer-focus-border;
+}
+
+.select__trigger:is([data-invalid], [aria-invalid="true"]):not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  // Validation owns the boundary; keyboard focus keeps its independent ring.
+  @include surface-state.invalid;
+}
+
+.select__trigger[data-disabled] {
+  color: var(--state-disabled-foreground);
+  background: var(--state-disabled-background);
+  cursor: not-allowed;
+}
+
+.select__trigger[data-disabled] .select__indicator {
+  color: var(--state-disabled-foreground);
+}
+
+// Read-only: the value shows and submits and nothing opens. The trigger
+// paints the read-only state and keeps the resting edge through hover and
+// pointer focus, as a read-only Input does; the chevron leaves (its
+// room stays, so the value does not move) and the pointer is the arrow.
+.select__trigger[data-readonly]:not([data-disabled]) {
+  background: var(--state-readonly-background);
+  cursor: default;
+}
+
+.select__trigger[data-readonly]:not([data-disabled], [data-invalid], [aria-invalid="true"]):is(:hover, :focus) {
+  border-color: var(--border-a20);
+}
+
+.select__trigger[data-readonly] .select__indicator {
+  visibility: hidden;
+}
+
+.select__value[data-placeholder] {
+  // a11y-contrast: placeholder is APCA Spot text (Lc 30);
+  // dim3 clears the Content tier (Lc 60) on background-default in both themes.
+  color: var(--foreground-dim3);
+}
+
+.select__value,
+.select__item-text {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.select__indicator {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--target-size-32);
+  // This decorative mark shares the trigger's content box; it is not a
+  // separate target whose height can enlarge the compact control.
+  align-self: stretch;
+  block-size: auto;
+  border-radius: var(--border-radius-6);
+  color: var(--foreground-dim1);
+  font-size: var(--dimension-16);
+  transform: rotate(90deg);
+  transition: transform var(--enter-150);
+}
+
+.select__trigger[data-popup-open] .select__indicator {
+  transform: rotate(270deg);
+}
+
+.select__positioner {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  z-index: var(--z-overlay);
+  min-inline-size: var(--container-full);
+  padding-top: var(--spacing-6);
+  display: none;
+}
+
+n-select .select__positioner {
+  position: fixed;
+  inset: auto;
+  min-inline-size: var(--spacing-0);
+}
+
+.select__positioner[data-open] {
+  display: block;
+}
+
+.select__popup {
+  box-sizing: border-box;
+  display: grid;
+  inline-size: var(--container-full);
+  max-block-size: var(--container-320);
+  border-radius: var(--border-radius-8);
+  // Resting surface background owned by the data-surface rule.
+  color: var(--foreground-default);
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity var(--enter-150);
+  @include container-style.container("transparent");
+}
+
+.select__listbox {
+  display: grid;
+  gap: var(--spacing-2);
+  max-block-size: var(--container-240);
+  padding: var(--spacing-6);
+  @include scroll-axis.block;
+}
+
+.select__label-row {
+  @include typography.body-12-style;
+
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-12);
+  padding-top: var(--spacing-8);
+  padding-bottom: var(--spacing-4);
+  color: var(--foreground-dim1);
+  font-weight: var(--font-weight-500);
+}
+
+.select__item {
+  @include typography.body-14-style;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-block-size: var(--target-size-32);
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-40);
+  padding-top: var(--spacing-8);
+  padding-bottom: var(--spacing-8);
+  border: 0;
+  border-radius: var(--border-radius-6);
+  appearance: none;
+  background: transparent;
+  color: var(--foreground-default);
+  cursor: pointer;
+  text-align: start;
+  user-select: none;
+  @include enforce-focus-visible;
+}
+
+.select__item:where([data-selected]) {
+  @include surface-state.selected-fill;
+}
+
+@media (hover: hover) {
+  .select__item:where(:hover):not(:where([data-disabled], [aria-disabled="true"], :disabled)) {
+    @include surface-state.hover;
+  }
+}
+
+.select__item:where([data-highlighted]):not(:where([data-disabled], [aria-disabled="true"], :disabled)) {
+  @include surface-state.hover;
+}
+
+.select__item:where(:active):not(:where([data-disabled], [aria-disabled="true"], :disabled)) {
+  @include surface-state.pressing;
+}
+
+.select__item[data-disabled],
+.select__item[aria-disabled="true"],
+.select__item:disabled {
+  @include surface-state.disabled-fill;
+  @include surface-state.disabled-foreground;
+
+  cursor: not-allowed;
+}
+
+.select__item-indicator {
+  position: absolute;
+  inset-inline-end: var(--spacing-12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--dimension-16);
+}
+
+// The check is an .icon, whose glyph is set left to right (_icon-glyph.scss),
+// so its own inline sides are a left-to-right page's: right to left, the
+// row's end is the check's inline start.
+.select__item-indicator:dir(rtl) {
+  inset-inline-start: var(--spacing-12);
+  inset-inline-end: auto;
+}
+
+.select__separator {
+  block-size: var(--border-width-1);
+  margin-top: var(--spacing-4);
+  margin-bottom: var(--spacing-4);
+  border: 0;
+  border-block-start: var(--border-width-1) solid var(--border-a20);
+}
+
+.select__supporting,
+.select__description {
+  @include typography.text-box-trim;
+}
+
+.select__supporting {
+  @include typography.body-12-style;
+
+  color: var(--foreground-dim1);
+}
+
+// Help shares the label's body size in dim3. The label-to-description
+// gap stays 10/12/14; the complete label block sits 14px above the trigger.
+.select__label:not([hidden]) + .select__description {
+  margin-block-start: var(--spacing-4);
+}
+
+.select__description {
+  @include typography.body-16-style;
+
+  margin-block-end: var(--spacing-6);
+  color: var(--foreground-dim3);
+}
+
+.select__supporting[data-invalid] {
+  color: var(--status-error);
+}
+
+// ── Sizes ─────────────────────────────────────────────────────
+// One map, three branches on .select: the explicit `[data-size="N"]` copy, the
+// omitted default 16 (the base that also paints where style queries are
+// missing), and `@container style(--size-context: N)` for an omitted select
+// inside a context. The popup and option rectangles follow the trigger's size.
+// A missing key leaves that size to the unsized base rule above.
+$select-sizes: (
+  "14": (body: "body-14", supporting: "body-12", gap: var(--spacing-6), label-inset: var(--spacing-8), description-end: var(--spacing-8), option-padding-block: var(--spacing-8)),
+  "16": (body: "body-16", supporting: "body-14", gap: var(--spacing-8), description-end: var(--spacing-6), option-padding-block: var(--spacing-10)),
+  "18": (body: "body-18", supporting: "body-16", gap: var(--spacing-10), label-inset: var(--spacing-4), description-end: var(--spacing-4), option-padding-block: var(--spacing-12)),
+);
+
+// Before the host renders, sizes key on the host attribute: `[size="N"]`,
+// else the omitted default or the nearest context.
+#{$select-waiting} {
+  @include size-context.branches($default: "16", $explicit: '[size="{size}"]', $omitted: ':not([size])') using ($size) {
+    $values: map.get($select-sizes, $size);
+    $body: meta.get-mixin("#{map.get($values, body)}-style", "typography");
+
+    &:has(> select)::before { @include meta.apply($body); }
+    &:has(> select)::after { @include control-size.frame($size); }
+
+    > select {
+      @include meta.apply($body);
+      @include control-size.frame($size);
+      @include control-size.rectangle-radius($size);
+
+      padding-inline-start: control-size.value($size, text-inset);
+    }
+  }
+}
+
+.select {
+  @include size-context.branches($default: "16") using ($size) {
+    $values: map.get($select-sizes, $size);
+    $body: meta.get-mixin("#{map.get($values, body)}-style", "typography");
+
+    gap: map.get($values, gap);
+    .select__label { @include meta.apply($body); }
+    .select__supporting {
+      @include meta.apply(meta.get-mixin("#{map.get($values, supporting)}-style", "typography"));
+      @include control-size.supporting-inset($size);
+    }
+    .select__label:not([hidden], :empty) + .select__trigger { margin-block-start: map.get($values, label-inset); }
+
+    .select__description {
+      @include meta.apply($body);
+
+      margin-block-end: map.get($values, description-end);
+    }
+
+    .select__trigger {
+      @include control-size.frame($size);
+      @include control-size.rectangle-radius($size);
+
+      padding-inline-start: control-size.value($size, text-inset);
+    }
+
+    .select__trigger,
+    .select__option { @include meta.apply($body); }
+
+    .select__option {
+      padding-block: map.get($values, option-padding-block);
+      padding-inline-start: control-size.value($size, text-inset);
+    }
+
+    :is(.select__popup, .select__item, .select__option) { @include control-size.rectangle-radius($size); }
+  }
+}

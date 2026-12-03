@@ -1,0 +1,574 @@
+// =============================================================================
+// Dialog Component
+// Modal surface with backdrop. State exposed via Base UI–style presence
+// attributes: [data-open] on viewport / popup / backdrop, [data-modal] on the
+// popup, [data-disabled] on disabled controls. Portal mounts to <body>.
+// =============================================================================
+
+@use "../../capabilities/surface/container-style" as container-style;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../foundations/base/mixins" as mixins;
+@use "../../capabilities/overlay/backdrop" as overlayBackdrop;
+@use "../../capabilities/overlay/content";
+@use "../../rules/focus-visible.rules" as *;
+@use "../../capabilities/interaction/scroll-axis" as scroll-axis;
+@use "../../foundations/base/functions" as foundation;
+
+.dialog-trigger {
+  // Trigger uses Button component classes by default; only the data hook lives
+  // here. Components consuming .dialog-trigger should also carry .button.
+}
+
+// Until the host renders (before its tag is defined, or while it defers
+// hydration), its light DOM would render in flow: a Lightbox viewer mounted
+// ahead of the element registry would cover the page.
+n-dialog:is(:not(:defined), [defer-hydration]) {
+  display: none;
+}
+
+// The open markup a server writes: the open host holding the Dialog's own class
+// markup (.dialog-viewport, its backdrop and its popup, each with data-open).
+// With the stylesheet alone it draws the open Dialog: the fixed viewport, the
+// scrim over the page, which takes the page's presses, and the popup at its
+// size. Anything else the host holds stays hidden until the element renders.
+n-dialog[open]:is(:not(:defined), [defer-hydration]):has(> .dialog-viewport) {
+  display: contents;
+}
+
+n-dialog[open]:is(:not(:defined), [defer-hydration]) > :not(.dialog-viewport) {
+  display: none;
+}
+
+.dialog-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding-block-start: var(--spacing-16);
+  padding-block-end: var(--spacing-16);
+  padding-inline-start: var(--spacing-16);
+  padding-inline-end: var(--spacing-16);
+  opacity: 0;
+  // Dismissal is a system response: the scrim leaves as quickly as the popup
+  // (--exit-150) instead of lingering twice as long as the sheet took to arrive.
+  transition:
+    opacity var(--exit-150),
+    display var(--exit-150);
+  transition-behavior: allow-discrete;
+}
+
+.dialog-viewport[data-open] {
+  display: flex;
+  opacity: 1;
+  transition:
+    opacity var(--enter-150),
+    display var(--enter-150);
+  transition-behavior: allow-discrete;
+}
+
+.dialog-viewport[data-closing] {
+  display: flex;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dialog-viewport[data-placement="top"] {
+  align-items: flex-start;
+  padding-block-start: var(--spacing-80);
+}
+
+.dialog-viewport[data-size="fullscreen"] {
+  padding-block-start: var(--spacing-0);
+  padding-block-end: var(--spacing-0);
+  padding-inline-start: var(--spacing-0);
+  padding-inline-end: var(--spacing-0);
+}
+
+.dialog-viewport[data-scroll="viewport"] {
+  align-items: flex-start;
+  @include scroll-axis.block;
+}
+
+.dialog-backdrop {
+  @include overlayBackdrop.base;
+  @include overlayBackdrop.axes;
+}
+
+.dialog-backdrop[data-open] {
+  @include overlayBackdrop.open;
+}
+
+.dialog-backdrop[data-closing] {
+  @include overlayBackdrop.closing;
+}
+
+.dialog-popup {
+  position: relative;
+  z-index: var(--z-modal);
+  // The spacious overlay content regions: header, body, and actions sit 32
+  // apart, past the 24 inset and twice the body's own 16 between its items.
+  @include content.regions(column, spacious);
+
+  width: var(--dialog-popup-width);
+  max-height: var(--container-full);
+  padding: var(--spacing-24);
+  border-radius: var(--border-radius-16);
+  background: var(--background-default);
+  color: var(--foreground-default);
+  @include scroll-axis.block;
+  opacity: 0;
+  transform: scale(var(--dialog-motion-scale-start));
+  transition:
+    opacity var(--exit-150),
+    transform var(--exit-150);
+
+  @include enforce-focus-visible;
+
+  @include container-style.container("transparent");
+
+  &:not([data-container-surface]),
+  &[data-container-surface]:not([data-container-surface="transparent"]) {
+    --nanaos-internal-surface-paint: var(--nanaos-internal-dialog-background, var(--background-default));
+  }
+}
+
+// Glass — opt in when the dialog should read as a layer floating over the page
+// rather than a solid sheet. The panel goes translucent and blurs what sits
+// behind it, so the backdrop scrim tints the popup by design. The opaque sheet
+// is the default precisely because that tint is wrong for content-bearing dialogs.
+.dialog-popup[data-glass]:not([data-container-surface="transparent"]) {
+  // Deliberately translucent, so the blurred, scrimmed page reads through the
+  // panel. The opaque sheet without glass paints --background-default.
+  background: var(--background-a80);
+  backdrop-filter: blur(var(--blur-16));
+  -webkit-backdrop-filter: blur(var(--blur-16));
+}
+
+.dialog-popup[data-border-radius="0"] {
+  border-radius: var(--border-radius-0);
+}
+
+.dialog-popup[data-border-radius="32"] {
+  border-radius: var(--border-radius-32);
+}
+
+.dialog-popup[data-border-radius="64"] {
+  border-radius: var(--border-radius-64);
+}
+
+.dialog-popup[data-size="320"] {
+  width: var(--dialog-popup-width-320);
+}
+
+.dialog-popup[data-size="600"] {
+  width: var(--dialog-popup-width-600);
+}
+
+.dialog-popup[data-size="fluid-60"] {
+  width: var(--dialog-popup-width-fluid-60);
+  max-height: var(--dialog-popup-max-height-fluid-60);
+}
+
+.dialog-popup[data-size="fluid-80"] {
+  width: var(--dialog-popup-width-fluid-80);
+  max-height: var(--dialog-popup-max-height-fluid-80);
+}
+
+.dialog-popup[data-size="fluid-90"] {
+  width: var(--dialog-popup-width-fluid-90);
+  max-height: var(--dialog-popup-max-height-fluid-90);
+}
+
+.dialog-popup[data-height="fluid-80"] {
+  block-size: var(--dialog-popup-height-fluid-80);
+}
+
+.dialog-popup[data-height="fluid-90"] {
+  block-size: var(--dialog-popup-height-fluid-90);
+}
+
+.dialog-popup:is([data-height="fluid-80"], [data-height="fluid-90"]) {
+  overflow: hidden;
+}
+
+.dialog-popup:is([data-height="fluid-80"], [data-height="fluid-90"]) .dialog-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  @include scroll-axis.block;
+}
+
+.dialog-popup[data-size="fullscreen"] {
+  width: var(--container-full);
+  min-height: var(--container-full);
+  max-height: var(--container-full);
+  border-radius: var(--border-radius-0);
+}
+
+// A fullscreen Dialog is the page on a narrow window, so at or under the 600
+// breakpoint its content insets 16, the inset a floating popup keeps from the
+// window edge, instead of the spacious 24.
+@media (width <= #{foundation.breakpoint("600")}) {
+  .dialog-popup[data-size="fullscreen"] {
+    padding: var(--spacing-16);
+  }
+}
+
+.dialog-popup[data-scroll="body"] {
+  overflow: hidden;
+}
+
+.dialog-popup[data-scroll="viewport"] {
+  overflow: visible;
+}
+
+// A fullscreen Dialog covers the window, so it fades and does not scale: a
+// popup that scaled in would move whatever morphs into it, such as a
+// Lightbox's media. data-motion="none" is the element's own state
+// for a render that draws no motion.
+.dialog-popup[data-size="fullscreen"],
+.dialog-popup[data-motion="none"] {
+  transform: none;
+}
+
+.dialog-popup[data-motion="none"],
+.dialog-backdrop[data-motion="none"],
+.dialog-viewport[data-motion="none"] {
+  transition: none;
+}
+
+.dialog-popup[data-open] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--enter-150),
+    transform var(--enter-150);
+}
+
+.dialog-popup[data-open][data-size="fullscreen"],
+.dialog-popup[data-open][data-motion="none"] {
+  transform: none;
+}
+
+.dialog-popup[data-open][data-motion="none"] {
+  transition: none;
+}
+
+@starting-style {
+  .dialog-viewport[data-open] {
+    opacity: 0;
+  }
+
+  .dialog-backdrop[data-open] {
+    @include overlayBackdrop.starting-open;
+  }
+
+  .dialog-popup[data-open] {
+    opacity: 0;
+    transform: scale(var(--dialog-motion-scale-start));
+  }
+
+  .dialog-popup[data-open][data-size="fullscreen"],
+  .dialog-popup[data-open][data-motion="none"] {
+    transform: none;
+  }
+}
+
+// Header grid: header-before nodes, the .dialog-heading Text Composition, and
+// the close button. Children auto-place in column 1, so a hidden header-before
+// node (display:none) takes no cell and the first visible child lands in
+// row 1. The close button sits on row 1 of a 24px glyph track; positioned, the
+// header is the box it centers in.
+.dialog-header {
+  // What the header holds, said once on the header and read by the rules for
+  // its heading and close through a style query. Every header says
+  // both, so a header never reads another's.
+  --_dialog-header-before: none;
+  --_dialog-header-heading: hidden;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, var(--track-1fr));
+  column-gap: var(--spacing-16);
+  row-gap: var(--spacing-0);
+  align-items: start;
+
+  @include content.head(spacious);
+}
+
+// A visible header-before node (the lockup), and a heading that shows more
+// than the visually hidden title.
+.dialog-header:has(> [slot="header-before"]:not([hidden])) {
+  --_dialog-header-before: present;
+}
+
+.dialog-header:has(> .dialog-heading > :not(.dialog-title--visually-hidden)) {
+  --_dialog-header-heading: visible;
+}
+
+// A heading holding only the visually hidden title generates no box. A header
+// left with nothing else (show-heading="false", no visible header-before,
+// description, or close) generates none either, so it adds no popup gap. The
+// absolutely positioned title stays in the accessibility tree and keeps
+// labelling the popup.
+.dialog-heading:not(:has(> :not(.dialog-title--visually-hidden))) {
+  display: contents;
+}
+
+.dialog-header:not(:has(> :not(.dialog-heading, [hidden])), :has(> .dialog-heading > :not(.dialog-title--visually-hidden))) {
+  display: contents;
+}
+
+// The second track IS the 24px glyph box, so the glyph's inline end lands on
+// the content inset.
+.dialog-header:has(> .dialog-close) {
+  grid-template-columns: minmax(0, var(--track-1fr)) var(--dimension-24);
+}
+
+.dialog-header > * {
+  grid-column: 1;
+}
+
+// A visible title with a description lends the header its two rows, so row 1
+// is the title's ink alone and the close button centers on that line. The
+// header takes the head's 14 as its row gap, so the subgrid adds no margin.
+.dialog-header:not(:has(> [slot="header-before"]:not([hidden]))):has(> .dialog-heading > .dialog-title:not(.dialog-title--visually-hidden) + .dialog-description) {
+  row-gap: var(--spacing-14);
+}
+
+@container style(--_dialog-header-before: none) {
+  .dialog-header > .dialog-heading:has(> .dialog-title:not(.dialog-title--visually-hidden) + .dialog-description) {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}
+
+// Lockup mode: the visible header-before row carries the close button, and the
+// heading spans the full width below it. The lockup is its own group, so the 32
+// below it exceeds the 24 between the heading and the body. The 32 lives on
+// the heading, never on the lockup, so row 1 stays the lockup's own height.
+// Each visible header-before node is a centered flex row, so a mark and a
+// name line up without inline baseline space and the row box equals the
+// lockup's own height.
+.dialog-header > [slot="header-before"] {
+  align-self: center;
+}
+
+.dialog-header > [slot="header-before"]:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  min-inline-size: var(--dimension-0);
+}
+
+@container style(--_dialog-header-before: present) {
+  .dialog-header > .dialog-heading {
+    grid-column: 1 / -1;
+    margin-block-start: var(--spacing-32);
+  }
+}
+
+.dialog-title {
+  @include typography.title-16-style;
+
+  margin: 0;
+  color: var(--foreground-default);
+}
+
+// Inside .dialog-heading the title is a Text Composition role. The flat
+// catalog bundle emits the role reset (0,2,0) after components, so the scoped
+// selector keeps this margin there, as the components layer does in the package.
+.dialog-title--visually-hidden,
+.dialog-heading > .dialog-title--visually-hidden[data-composition-role] {
+  @include mixins.visually-hidden;
+}
+
+.dialog-description {
+  @include typography.body-14-style;
+
+  margin: 0;
+  color: var(--foreground-dim1);
+}
+
+.dialog-body {
+  @include typography.body-14-style;
+  // Its items sit 16 apart, and a Form pattern inside takes the same gap.
+  @include content.body(spacious);
+
+  // Whole-popup scrolling keeps the body in flow before the actions.
+  flex-shrink: 0;
+  min-block-size: var(--dimension-0);
+  color: var(--foreground-default);
+}
+
+.dialog-popup[data-scroll="body"] .dialog-body {
+  flex-shrink: 1;
+  @include scroll-axis.block;
+}
+
+// Dismissive or secondary actions first, primary last. A flex item n-button
+// host is blockified and would stretch to the tallest action while its
+// control stays top-aligned inside it, so a shorter action (a link, a compact
+// Button) would sit above a 40px filled one; the actions region centers them.
+.dialog-actions {
+  @include content.actions(spacious);
+
+  margin: 0;
+}
+
+// An empty region collapses and adds no popup gap. The Web Component sets
+// data-empty when a region holds no visible element and no non-whitespace
+// text, which covers formatted markup and actions whose children are all
+// hidden; :empty is the fallback for static class-based markup. The
+// .dialog-popup prefix outranks the fluid-80 body display rule.
+.dialog-popup .dialog-body:empty,
+.dialog-popup .dialog-actions:empty,
+.dialog-popup .dialog-body[data-empty],
+.dialog-popup .dialog-actions[data-empty] {
+  display: none;
+}
+
+// The 44px target centers on the 24px glyph track, so the glyph's inline end
+// lands on the content inset; the hover fill may cover the padding. In flow
+// (beside a lockup, or alone) the negative margin keeps row 1 at 28.
+.dialog-close {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--target-size-44);
+  block-size: var(--target-size-44);
+  margin: var(--spacing-negative-8);
+  padding: var(--spacing-0);
+  appearance: none;
+  border: 0;
+  border-radius: var(--border-radius-8);
+  background: transparent;
+  color: var(--foreground-dim1);
+  // A server's open markup may write the close as a link (a.dialog-close).
+  text-decoration: none;
+  cursor: pointer;
+
+  @include enforce-focus-visible;
+}
+
+// Beside a heading the close button sits on its line the way the Sidebar's
+// toggle sits on its heading's: centered on row 1 (the title's ink, or a lone
+// description) and out of flow, so it never sizes the row and the head keeps
+// its 14.
+@container style(--_dialog-header-before: none) and style(--_dialog-header-heading: visible) {
+  .dialog-header > .dialog-close {
+    position: absolute;
+    inset: var(--spacing-0);
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    align-self: unsafe center;
+    justify-self: unsafe center;
+    margin: var(--spacing-0);
+  }
+}
+
+.dialog-close > .icon {
+  font-size: var(--dimension-24);
+}
+
+// closePlacement: corner. When the close is all the header holds (no
+// visible heading, no header-before), the header leaves the flow and lies over
+// the popup's top with the popup's own inset, so its grid still puts the close
+// on the 24px glyph track and row 1 exactly as in flow. The body then starts on
+// the inset, and its first line shares the close's row. Against the popup, the
+// close stays put while the body scrolls under it (height fluid-80 or fluid-90,
+// scroll=body) and wears the sheet, so content never shows through it. The
+// element on that line carries data-dialog-close-line, which keeps the glyph
+// track and the header's 16 gap clear at its inline end.
+$dialog-corner-header: '.dialog-popup[data-close-placement="corner"] > .dialog-header:has(> .dialog-close):not(:has(> [slot="header-before"]:not([hidden]))):not(:has(> .dialog-heading > :not(.dialog-title--visually-hidden)))';
+
+#{$dialog-corner-header} {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--spacing-0);
+  inset-inline: var(--spacing-0);
+  padding: inherit;
+  pointer-events: none;
+}
+
+// The close reads what its header holds; that the header holds the close, the
+// selector already says.
+$dialog-corner-close: '.dialog-popup[data-close-placement="corner"] > .dialog-header > .dialog-close';
+
+@container style(--_dialog-header-before: none) and style(--_dialog-header-heading: hidden) {
+  #{$dialog-corner-close} {
+    pointer-events: auto;
+    background: var(--nanaos-internal-surface-paint, var(--background-default));
+  }
+
+  // Hover paint is gated to hover-capable pointers, so a tap never leaves it.
+  @media (hover: hover) {
+    #{$dialog-corner-close}:hover {
+      background:
+        linear-gradient(var(--state-hover-background), var(--state-hover-background)),
+        var(--nanaos-internal-surface-paint, var(--background-default));
+    }
+  }
+}
+
+// :has() never nests, so the popup restates the header's condition one level
+// up, as a value on itself that the line reads.
+.dialog-popup[data-close-placement="corner"]:has(> .dialog-header > .dialog-close):not(:has(> .dialog-header > [slot="header-before"]:not([hidden]))):not(:has(> .dialog-header > .dialog-heading > :not(.dialog-title--visually-hidden))) {
+  --_dialog-popup-close-line: present;
+}
+
+@container style(--_dialog-popup-close-line: present) {
+  .dialog-popup[data-close-placement="corner"] [data-dialog-close-line] {
+    padding-inline-end: var(--spacing-40);
+  }
+}
+
+// Hover paint is gated to hover-capable pointers, so a tap never leaves it
+// behind on a touch screen.
+@media (hover: hover) {
+  .dialog-close:hover {
+    background: var(--state-hover-background);
+    color: var(--foreground-default);
+  }
+}
+
+.dialog-close[data-disabled] {
+  color: var(--state-disabled-foreground);
+  cursor: not-allowed;
+}
+
+// Shared list-order dialog. The registered Button and Dialog own their chrome.
+.reorder-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: var(--spacing-8);
+}
+
+.reorder-dialog__rows {
+  display: grid;
+  padding: var(--spacing-0);
+  margin: var(--spacing-0);
+  list-style: none;
+}
+
+.reorder-dialog__row {
+  display: grid;
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr)) auto auto;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding-block: var(--spacing-4);
+}
+
+.reorder-dialog__row + .reorder-dialog__row {
+  border-block-start: var(--border-width-1) solid var(--border-a20);
+}
+
+.reorder-dialog__status {
+  @include mixins.visually-hidden;
+}

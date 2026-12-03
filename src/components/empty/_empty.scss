@@ -1,0 +1,102 @@
+// =============================================================================
+// Empty Component
+// Empty-state layout translated from shadcn Empty.
+// =============================================================================
+
+@use "../../foundations/base/mixins" as mixins;
+
+n-empty {
+  display: block;
+  inline-size: var(--container-full);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-24);
+  min-inline-size: 0;
+  inline-size: var(--container-full);
+  padding: var(--spacing-24);
+  border: var(--border-width-1) dashed var(--border-a20);
+  // The block radius: an empty state stands where a Card, Table, or Media
+  // block would, so its corners match them.
+  border-radius: var(--border-radius-16);
+  color: var(--foreground-default);
+  text-align: center;
+  text-wrap: balance;
+}
+
+// border="false": the frame is not drawn and the box keeps its size, for an
+// Empty that stands inside another frame (a Table's empty slot).
+.empty[data-border="false"] {
+  border-color: transparent;
+}
+
+.empty__header {
+  justify-items: center;
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-320);
+  text-align: center;
+}
+
+.empty__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: var(--dimension-40);
+  block-size: var(--dimension-40);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-8);
+  background: var(--background-dim2);
+  color: var(--foreground-default);
+}
+
+.empty__media .icon {
+  font-size: var(--dimension-24);
+}
+
+.empty__title {
+  color: var(--foreground-default);
+}
+
+.empty__description {
+  max-inline-size: var(--container-320);
+  margin: 0;
+}
+
+.empty__description:not([data-composition-foreground]) {
+  color: var(--foreground-dim1);
+}
+
+.empty__description a {
+  color: var(--action-primary);
+  text-decoration: underline;
+  text-underline-offset: var(--spacing-4);
+}
+
+.empty__description a:hover {
+  color: var(--action-primary-hover);
+}
+
+:where([data-appearance="brand"], [data-brand-color~="brand"]) .empty__description a:hover {
+  color: var(--brand-color-primary);
+}
+
+.empty__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-16);
+  min-inline-size: 0;
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-320);
+}
+
+@include mixins.respond-to("600") {
+  .empty {
+    padding: var(--spacing-48);
+  }
+}

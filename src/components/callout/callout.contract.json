@@ -1,0 +1,505 @@
+{
+  "_generated": "Generated from src/components/callout/callout.recipe.ts. Do not edit by hand.",
+  "name": "Callout",
+  "tag": "n-callout",
+  "description": "Contextual block with optional icon, heading, description, meta, and action for inline guidance, warnings, or confirmation.",
+  "version": "6.1.0",
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "default": "neutral",
+      "description": "neutral keeps System note accents; brand uses Brand Primary for a note's border, icon, and title while keeping its System surface. Success, warning, and danger retain their Status colors."
+    },
+    {
+      "name": "messageTone",
+      "attribute": "message-tone",
+      "type": [
+        "note",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "note",
+      "description": "Visual tone for neutral guidance, success, warning, or danger messaging."
+    },
+    {
+      "name": "surface",
+      "attribute": "surface",
+      "type": [
+        "outlined",
+        "elevated",
+        "filled",
+        "filled-hairline"
+      ],
+      "default": "filled-hairline",
+      "description": "Callout surface, Container style's filled set, shared with Card. filled-hairline is the default and draws the a10 hairline with no shadow, and in Dark paints the floating rung, as elevated does; outlined draws the a20 border; elevated adds the a10 hairline and the floating shadow; filled paints the same Surface background as outlined with a transparent border of the same width and no shadow. A filled success, warning or danger Callout paints its Status container."
+    },
+    {
+      "name": "borderRadius",
+      "attribute": "border-radius",
+      "type": [
+        "0",
+        "4",
+        "8",
+        "12",
+        "16",
+        "24",
+        "32"
+      ],
+      "default": "16",
+      "description": "Outer callout corner radius in pixels. Omitted uses 16 at every size, the block radius Code and Media use, so a Callout matches the blocks around it. An explicit value overrides it. Inside a Content Layout that sets a border-radius, the layout's value is painted."
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Base text size in pixels. Padding, internal spacing, and related anatomy follow the selected size."
+    },
+    {
+      "name": "toneText",
+      "attribute": "tone-text",
+      "type": "boolean",
+      "default": false,
+      "description": "Paints the description and meta in the message tone's Status colour too, beside the icon and title. Off, they keep the readable neutral ink. The note tone has no Status colour, so its text stays neutral."
+    }
+  ],
+  "slots": {
+    "icon": "Optional leading slot. Use the Icon component via the .icon class and Material Symbols ligature text.",
+    "heading": "Optional short heading. The consumer owns the wording and heading level.",
+    "description": "Optional supporting body copy. The public slot name is description; no separate body slot exists.",
+    "meta": "Optional secondary context below the message: a date, source reference, or Tag. Text sits one type step under the description in dim1, or the tone's colour with toneText; a Tag passes the matching size (metaTypography). Meta names the position, not a required content type.",
+    "action": "Optional trailing action using Button. The public slot name is action; Button owns its label, style, and behavior while .callout__action only positions it."
+  },
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "variants": {
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "messageTone": [
+      "note",
+      "success",
+      "warning",
+      "danger"
+    ],
+    "surface": [
+      "outlined",
+      "elevated",
+      "filled",
+      "filled-hairline"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "borderRadius": [
+      "0",
+      "4",
+      "8",
+      "12",
+      "16",
+      "24",
+      "32"
+    ]
+  },
+  "defaults": {
+    "appearance": "neutral",
+    "messageTone": "note",
+    "surface": "filled-hairline",
+    "size": "16",
+    "borderRadius": "16",
+    "toneText": "false"
+  },
+  "capabilities": {
+    "surface": {
+      "containerStyle": {
+        "source": "src/capabilities/surface/container-style/_index.scss",
+        "tokenSource": "src/foundations/semantics/surface/container-style.json",
+        "attribute": "data-container-surface",
+        "values": [
+          "outlined",
+          "elevated",
+          "filled",
+          "filled-hairline"
+        ],
+        "default": "elevated",
+        "tokens": {
+          "outlined": [
+            "--container-outlined-border",
+            "--container-outlined-shadow"
+          ],
+          "elevated": [
+            "--container-elevated-border",
+            "--container-elevated-shadow"
+          ],
+          "filled": [
+            "--container-filled-border",
+            "--container-filled-shadow"
+          ],
+          "filled-hairline": [
+            "--container-filled-hairline-border",
+            "--container-filled-hairline-shadow"
+          ]
+        }
+      }
+    },
+    "motion": {
+      "enter": "@starting-style",
+      "reducedMotion": "instant"
+    }
+  },
+  "examples": {
+    "tone-text": {
+      "title": "toneText",
+      "html": "<aside class=\"callout callout--danger\" data-container-surface=\"outlined\" data-surface data-tone-text role=\"alert\"><span class=\"callout__icon icon\" aria-hidden=\"true\">error</span><p class=\"callout__description\">That email and password did not match. Try again.</p></aside>",
+      "webComponentHtml": "<n-callout message-tone=\"danger\" tone-text><span class=\"callout__icon icon\" aria-hidden=\"true\">error</span><p class=\"callout__description\">That email and password did not match. Try again.</p></n-callout>"
+    },
+    "brand-appearance": {
+      "title": "brand",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"brand\"><span class=\"callout__icon icon\" aria-hidden=\"true\">info</span><h3 class=\"callout__title\">Your brand, applied</h3><p class=\"callout__description\">The same color roles carry through the interface.</p></aside>",
+      "webComponentHtml": "<n-callout appearance=\"brand\"><span class=\"callout__icon icon\" aria-hidden=\"true\">info</span><h3 class=\"callout__title\">Your brand, applied</h3><p class=\"callout__description\">The same color roles carry through the interface.</p></n-callout>"
+    },
+    "border-radius-0": {
+      "title": "0",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-radius=\"0\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p class=\"callout__description\">The outer corner follows border-radius.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" border-radius=\"0\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p slot=\"description\" class=\"callout__description\">The outer corner follows border-radius.</p>\n</n-callout>"
+    },
+    "border-radius-4": {
+      "title": "4",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-radius=\"4\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p class=\"callout__description\">The outer corner follows border-radius.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" border-radius=\"4\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p slot=\"description\" class=\"callout__description\">The outer corner follows border-radius.</p>\n</n-callout>"
+    },
+    "border-radius-8": {
+      "title": "8",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-radius=\"8\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p class=\"callout__description\">The outer corner follows border-radius.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" border-radius=\"8\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p slot=\"description\" class=\"callout__description\">The outer corner follows border-radius.</p>\n</n-callout>"
+    },
+    "border-radius-12": {
+      "title": "12",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-radius=\"12\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p class=\"callout__description\">The outer corner follows border-radius.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" border-radius=\"12\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p slot=\"description\" class=\"callout__description\">The outer corner follows border-radius.</p>\n</n-callout>"
+    },
+    "border-radius-16": {
+      "title": "16",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-radius=\"16\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p class=\"callout__description\">The outer corner follows border-radius.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" border-radius=\"16\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p slot=\"description\" class=\"callout__description\">The outer corner follows border-radius.</p>\n</n-callout>"
+    },
+    "border-radius-24": {
+      "title": "24",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-radius=\"24\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p class=\"callout__description\">The outer corner follows border-radius.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" border-radius=\"24\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p slot=\"description\" class=\"callout__description\">The outer corner follows border-radius.</p>\n</n-callout>"
+    },
+    "border-radius-32": {
+      "title": "32",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-radius=\"32\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p class=\"callout__description\">The outer corner follows border-radius.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" border-radius=\"32\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p slot=\"description\" class=\"callout__description\">The outer corner follows border-radius.</p>\n</n-callout>"
+    },
+    "size-14": {
+      "title": "Size 14",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-size=\"14\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p class=\"callout__description\">Text, padding, and internal spacing follow one size.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" size=\"14\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p slot=\"description\" class=\"callout__description\">Text, padding, and internal spacing follow one size.</p>\n</n-callout>"
+    },
+    "size-16": {
+      "title": "Size 16",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p class=\"callout__description\">Text, padding, and internal spacing follow one size.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p slot=\"description\" class=\"callout__description\">Text, padding, and internal spacing follow one size.</p>\n</n-callout>"
+    },
+    "size-18": {
+      "title": "Size 18",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-size=\"18\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p class=\"callout__description\">Text, padding, and internal spacing follow one size.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" size=\"18\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <p slot=\"description\" class=\"callout__description\">Text, padding, and internal spacing follow one size.</p>\n</n-callout>"
+    },
+    "default": {
+      "title": "Heads up",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"filled-hairline\" data-surface data-appearance=\"neutral\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <h3 class=\"callout__title\">Heads up</h3>\n  <p class=\"callout__description\">A neutral note that gives the reader supporting context.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"filled-hairline\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <h3 slot=\"heading\" class=\"callout__title\">Heads up</h3>\n  <p slot=\"description\" class=\"callout__description\">A neutral note that gives the reader supporting context.</p>\n</n-callout>"
+    },
+    "note": {
+      "title": "Note",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <h3 class=\"callout__title\">Note</h3>\n  <p class=\"callout__description\">Use note for neutral guidance, caveats, or supporting instruction.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <h3 slot=\"heading\" class=\"callout__title\">Note</h3>\n  <p slot=\"description\" class=\"callout__description\">Use note for neutral guidance, caveats, or supporting instruction.</p>\n</n-callout>"
+    },
+    "warning": {
+      "title": "Warning",
+      "html": "<aside class=\"callout callout--warning\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">warning</span>\n  <h3 class=\"callout__title\">Warning</h3>\n  <p class=\"callout__description\">Use warning when the reader should slow down, review, or double-check.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"warning\" surface=\"outlined\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">warning</span>\n  <h3 slot=\"heading\" class=\"callout__title\">Warning</h3>\n  <p slot=\"description\" class=\"callout__description\">Use warning when the reader should slow down, review, or double-check.</p>\n</n-callout>"
+    },
+    "success": {
+      "title": "Success",
+      "html": "<aside class=\"callout callout--success\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">check</span>\n  <h3 class=\"callout__title\">Success</h3>\n  <p class=\"callout__description\">Use success for positive confirmation that belongs in the flow of the page.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"success\" surface=\"outlined\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">check</span>\n  <h3 slot=\"heading\" class=\"callout__title\">Success</h3>\n  <p slot=\"description\" class=\"callout__description\">Use success for positive confirmation that belongs in the flow of the page.</p>\n</n-callout>"
+    },
+    "danger": {
+      "title": "Danger",
+      "html": "<aside class=\"callout callout--danger\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-size=\"16\" role=\"alert\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">error</span>\n  <h3 class=\"callout__title\">Danger</h3>\n  <p class=\"callout__description\">Use danger for destructive consequences or high-risk warnings that need unmistakable emphasis.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"danger\" surface=\"outlined\" size=\"16\" role=\"alert\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">error</span>\n  <h3 slot=\"heading\" class=\"callout__title\">Danger</h3>\n  <p slot=\"description\" class=\"callout__description\">Use danger for destructive consequences or high-risk warnings that need unmistakable emphasis.</p>\n</n-callout>"
+    },
+    "surface-filled": {
+      "title": "Filled callout",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"filled\" data-surface data-appearance=\"neutral\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <h3 class=\"callout__title\">Filled callout</h3>\n  <p class=\"callout__description\">Use filled callouts when guidance should sit quieter than a framed surface.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"filled\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <h3 slot=\"heading\" class=\"callout__title\">Filled callout</h3>\n  <p slot=\"description\" class=\"callout__description\">Use filled callouts when guidance should sit quieter than a framed surface.</p>\n</n-callout>"
+    },
+    "surface-outlined": {
+      "title": "Outlined callout",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <h3 class=\"callout__title\">Outlined callout</h3>\n  <p class=\"callout__description\">Draw the stronger a20 edge when the callout needs a clear outline without a shadow.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <h3 slot=\"heading\" class=\"callout__title\">Outlined callout</h3>\n  <p slot=\"description\" class=\"callout__description\">Draw the stronger a20 edge when the callout needs a clear outline without a shadow.</p>\n</n-callout>"
+    },
+    "surface-elevated": {
+      "title": "Elevated callout",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"elevated\" data-surface data-appearance=\"neutral\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <h3 class=\"callout__title\">Elevated callout</h3>\n  <p class=\"callout__description\">Use a floating shadow when the message needs separation from neighboring content.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"elevated\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <h3 slot=\"heading\" class=\"callout__title\">Elevated callout</h3>\n  <p slot=\"description\" class=\"callout__description\">Use a floating shadow when the message needs separation from neighboring content.</p>\n</n-callout>"
+    },
+    "with-meta": {
+      "title": "Design review",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <h3 class=\"callout__title\">Design review</h3>\n  <p class=\"callout__description\">The meta slot supports short secondary context below the message body.</p>\n  <span class=\"callout__meta\"><n-tag size=\"14\">Updated today</n-tag></span>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">info</span>\n  <h3 slot=\"heading\" class=\"callout__title\">Design review</h3>\n  <p slot=\"description\" class=\"callout__description\">The meta slot supports short secondary context below the message body.</p>\n  <span slot=\"meta\" class=\"callout__meta\"><n-tag size=\"14\">Updated today</n-tag></span>\n</n-callout>"
+    },
+    "with-action": {
+      "title": "2 unread comments",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">visibility</span>\n  <h3 class=\"callout__title\">2 unread comments</h3>\n  <p class=\"callout__description\">Last updated five minutes ago by your design partner.</p>\n  <button class=\"button button--filled button--14 button--rectangle callout__action\" type=\"button\"><span class=\"button__label\">Review</span></button>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">visibility</span>\n  <h3 slot=\"heading\" class=\"callout__title\">2 unread comments</h3>\n  <p slot=\"description\" class=\"callout__description\">Last updated five minutes ago by your design partner.</p>\n  <button slot=\"action\" class=\"button button--filled button--14 button--rectangle callout__action\" type=\"button\"><span class=\"button__label\">Review</span></button>\n</n-callout>"
+    },
+    "all-slots": {
+      "title": "Publishing has blockers",
+      "html": "<aside class=\"callout callout--warning\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">warning</span>\n  <h3 class=\"callout__title\">Publishing has blockers</h3>\n  <p class=\"callout__description\">Resolve the listed checks before moving this release forward.</p>\n  <span class=\"callout__meta\"><n-tag size=\"14\">3 checks pending</n-tag></span>\n  <button class=\"button button--outlined button--14 button--rectangle callout__action\" type=\"button\"><span class=\"button__label\">View checks</span></button>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"warning\" surface=\"outlined\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">warning</span>\n  <h3 slot=\"heading\" class=\"callout__title\">Publishing has blockers</h3>\n  <p slot=\"description\" class=\"callout__description\">Resolve the listed checks before moving this release forward.</p>\n  <span slot=\"meta\" class=\"callout__meta\"><n-tag size=\"14\">3 checks pending</n-tag></span>\n  <button slot=\"action\" class=\"button button--outlined button--14 button--rectangle callout__action\" type=\"button\"><span class=\"button__label\">View checks</span></button>\n</n-callout>"
+    },
+    "heading-only": {
+      "title": "Saved successfully",
+      "html": "<aside class=\"callout callout--success\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-size=\"16\" role=\"status\">\n  <span class=\"callout__icon icon\" aria-hidden=\"true\">check</span>\n  <h3 class=\"callout__title\">Saved successfully</h3>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"success\" surface=\"outlined\" size=\"16\" role=\"status\">\n  <span slot=\"icon\" class=\"callout__icon icon\" aria-hidden=\"true\">check</span>\n  <h3 slot=\"heading\" class=\"callout__title\">Saved successfully</h3>\n</n-callout>"
+    },
+    "heading-action": {
+      "title": "Dark mode is now available",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-size=\"16\" role=\"status\">\n  <h3 class=\"callout__title\">Dark mode is now available</h3>\n  <button class=\"button button--filled button--14 button--rectangle callout__action\" type=\"button\"><span class=\"button__label\">Enable</span></button>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" size=\"16\" role=\"status\">\n  <h3 slot=\"heading\" class=\"callout__title\">Dark mode is now available</h3>\n  <button slot=\"action\" class=\"button button--filled button--14 button--rectangle callout__action\" type=\"button\"><span class=\"button__label\">Enable</span></button>\n</n-callout>"
+    },
+    "no-icon": {
+      "title": "Without an icon",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-size=\"16\" role=\"status\">\n  <h3 class=\"callout__title\">Callout without an icon</h3>\n  <p class=\"callout__description\">When the icon slot is omitted, the content reflows to fill the leading column.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" size=\"16\" role=\"status\">\n  <h3 slot=\"heading\" class=\"callout__title\">Callout without an icon</h3>\n  <p slot=\"description\" class=\"callout__description\">When the icon slot is omitted, the content reflows to fill the leading column.</p>\n</n-callout>"
+    },
+    "description-only": {
+      "title": "description",
+      "html": "<aside class=\"callout callout--note\" data-container-surface=\"outlined\" data-surface data-appearance=\"neutral\" data-size=\"16\" role=\"status\">\n  <h3 class=\"callout__title\">description</h3>\n  <p class=\"callout__description\">Supporting copy can stand alone without an icon or heading.</p>\n</aside>",
+      "webComponentHtml": "<n-callout appearance=\"neutral\" message-tone=\"note\" surface=\"outlined\" size=\"16\" role=\"status\">\n  <h3 slot=\"heading\" class=\"callout__title\">description</h3>\n  <p slot=\"description\" class=\"callout__description\">Supporting copy can stand alone without an icon or heading.</p>\n</n-callout>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Add role='status' for non-urgent live regions.",
+      "Add role='alert' for urgent live regions.",
+      "Do not rely on color alone for meaning; heading or icon must carry the meaning textually."
+    ]
+  },
+  "constraints": [
+    "appearance=brand accents only note tone borders, icons, and titles with --brand-color-primary. Brand ink can resolve to neutral text endpoints, so Primary carries the visible Seed accent. Background and body text keep their existing semantic roles; success, warning, and danger retain Status paint regardless of appearance.",
+    "Message tone accents use --status-success, --status-warning, and --status-error; filled message tone surfaces use --status-success-container, --status-warning-container, and --status-error-container. The default note tone uses neutral foreground and surface semantics.",
+    "The icon and title always take the tone's Status colour; the description and meta keep the neutral ink unless toneText is set. Each Status colour meets Content (Lc 60) on background-default, dim1 and dim2 and on its own container in both themes, so a toned description stays readable on every surface. The icon and the words still carry the meaning; colour never does alone.",
+    "surface follows the shared Container style capability, its filled set, shared with Card: outlined, elevated, filled, and filled-hairline, the default. Every value is painted, so the Callout carries data-surface and joins the Surface rule: its resting background is its rung, filled paints the same rung as outlined, and in Dark elevated and filled-hairline paint the floating rung. filled-hairline adds the --border-a10 hairline and no shadow; message tones and brand appearance keep their accent border on every surface.",
+    "Size 14, 16, or 18 anchors the base text and coordinates padding, internal spacing, and related anatomy. Size 16 is the default.",
+    "Icon glyphs must use the Icon component (.icon class) with Material Symbols ligatures. Do not use inline SVG or lucide-react.",
+    "Keep icon, heading, description, meta, and action as direct children.",
+    "Action controls must use Button component classes; .callout__action only positions the control in the callout grid. Supported action styles are filled (default), outlined, and text.",
+    "All five slots are optional. The component must render correctly with any subset present.",
+    "Slot names describe positions, not content presets. Consumers own text and nested component content; no body or button slot aliases exist.",
+    "The icon is one first line box tall and centers its glyph, so it sits on the first line of the leading heading (or the description when there is no heading) at every size; beside an action with one text row, both center on the row.",
+    "Meta sits one type step under the description. The catalog meta Tag is filled, base emphasis, round, and sized one step down: Tag 12 at callout 14, Tag 14 at callout 16, and Tag 16 at callout 18.",
+    "A filled meta Tag takes the Surface rule's leaf, two rungs over the Callout's rung, on every surface.",
+    "Reduced motion must produce an instant fallback through prefers-reduced-motion: reduce."
+  ],
+  "playgroundSlots": {
+    "values": [
+      "icon",
+      "heading",
+      "description",
+      "meta",
+      "action"
+    ],
+    "defaults": [
+      "icon",
+      "heading",
+      "description"
+    ],
+    "allowEmpty": true
+  },
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "textTypography",
+    "relations": {
+      "titleTypography": {
+        "kind": "typography-style",
+        "family": "title",
+        "progression": "strict",
+        "values": {
+          "14": "title-14-style",
+          "16": "title-16-style",
+          "18": "title-18-style"
+        }
+      },
+      "textTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        }
+      },
+      "metaTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-12-style",
+          "16": "body-14-style",
+          "18": "body-16-style"
+        },
+        "note": "Meta sits one type step under the description. The callout writes that step as the meta Tag's size context (14 at callout 16, 16 at callout 18), so an omitted Tag follows; at callout 14 the Tag is explicit 12, outside the context values."
+      },
+      "inlinePadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-12",
+          "16": "--spacing-16",
+          "18": "--spacing-20"
+        }
+      },
+      "contentGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-6",
+          "16": "--spacing-8",
+          "18": "--spacing-10"
+        }
+      },
+      "blockPadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-12",
+          "16": "--spacing-16",
+          "18": "--spacing-20"
+        }
+      }
+    },
+    "invariants": {
+      "activationTarget": "--target-size-32"
+    },
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the callout: icon, heading, description, meta and action spacing",
+      "markers": [
+        ".callout[data-size=\"{size}\"]"
+      ]
+    }
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "callout"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-callout"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "appearance",
+        "selector": "n-callout",
+        "attribute": "appearance",
+        "renders": null
+      },
+      {
+        "option": "messageTone",
+        "selector": "n-callout",
+        "attribute": "message-tone",
+        "renders": null
+      },
+      {
+        "option": "surface",
+        "selector": "n-callout",
+        "attribute": "surface",
+        "renders": null
+      },
+      {
+        "option": "borderRadius",
+        "selector": "n-callout",
+        "attribute": "border-radius",
+        "renders": null
+      },
+      {
+        "option": "size",
+        "selector": "n-callout",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "toneText",
+        "selector": "n-callout",
+        "attribute": "tone-text",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Callout: Grid composition with direct children (icon, heading, description, meta, action).",
+        "signals": [
+          "callout",
+          "alert-box",
+          "admonition",
+          "notice",
+          "banner"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Add role='status' for non-urgent live regions.",
+        "when": null
+      },
+      {
+        "check": "Add role='alert' for urgent live regions.",
+        "when": null
+      },
+      {
+        "check": "Do not rely on color alone for meaning; heading or icon must carry the meaning textually.",
+        "when": null
+      },
+      {
+        "check": "n-callout matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "callout"
+    ]
+  }
+}

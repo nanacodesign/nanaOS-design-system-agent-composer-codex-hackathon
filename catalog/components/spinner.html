@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/spinner/spinner.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Spinner - nanaOS</title>
+  <meta name="description" content="Compact loading status indicator.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+
+</head>
+<body data-page="components-spinner" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Spinner</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Spinner</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Compact loading status indicator.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="spinner" data-pattern-live-preview-label="Spinner">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Spinner preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="spinner-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="recipe-generated-template" data-playground-source="src/components/spinner/spinner.recipe.ts" aria-label="Spinner playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-spinner label="Loading"></n-spinner></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <input type="hidden" data-prop="label" value="Loading">
+
+                  <n-field class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18|24:24" value="16" default-value="16" data-prop="size"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="label" orientation="horizontal"  data-playground-info="Off keeps the label visually hidden: it still names the control, and the code writes show-label=&quot;false&quot;.">
+                    <span slot="label" class="configuration__label">label</span>
+                  <n-switch size="14" data-prop="showLabel" label=""></n-switch>
+                  </n-field>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Spinner AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Spinner with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Spinner","tag":"n-spinner","hasSlot":false,"props":[{"name":"label","attribute":"label","description":"Accessible loading label.","default":"Loading","boolean":false},{"name":"size","attribute":"size","description":"Indicator size.","default":"16","boolean":false},{"name":"showLabel","attribute":"show-label","description":"Render the label visibly instead of visually hidden.","default":"false","boolean":true}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Spinner playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="spinner-playground">&lt;n-spinner label=&quot;Loading&quot;&gt;&lt;/n-spinner&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html"><n-spinner{{#label}} label="{{label}}"{{/label}} size="{{size}}"{{#showLabel}} show-label{{/showLabel}}></n-spinner></script>
+            <script type="text/plain" data-format="scss">@use "src/components/spinner/spinner.tokens";
+@use "src/components/spinner/spinner";
+
+.spinner-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{
+  "component": "Spinner",
+  "properties": {
+    "label": "{{label}}",
+    "size": "{{size}}",
+    "show-label": "{{showLabel}}"
+  }
+}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Spinner preview examples">
+            <section class="preview-table" aria-labelledby="spinner-default-style-title">
+              <h4 id="spinner-default-style-title" class="typography-title-16 preview-table__heading">Default style</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Spinner default style preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-spinner label="Loading"></n-spinner>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Spinner default style properties">
+                    <div><dt>label=</dt><dd>Loading</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="spinner" aria-labelledby="spinner-spinner-preview-title">
+              <h4 id="spinner-spinner-preview-title" class="typography-title-16 preview-table__heading">Spinner</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Spinner spinner preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Default</th>
+                    <td><div class="data-table__preview-items">
+                      <n-spinner label="Loading"></n-spinner>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">With label</th>
+                    <td><div class="data-table__preview-items">
+                      <n-spinner label="Syncing" show-label></n-spinner>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="sizes" aria-labelledby="spinner-sizes-preview-title">
+              <h4 id="spinner-sizes-preview-title" class="typography-title-16 preview-table__heading">Sizes</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Spinner sizes preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">size=14</th>
+                    <td><div class="data-table__preview-items">
+                      <n-spinner size="14"></n-spinner>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">*size=16</th>
+                    <td><div class="data-table__preview-items">
+                      <n-spinner size="16"></n-spinner>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">size=18</th>
+                    <td><div class="data-table__preview-items">
+                      <n-spinner size="18"></n-spinner>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">size=24</th>
+                    <td><div class="data-table__preview-items">
+                      <n-spinner size="24"></n-spinner>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Spinner relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Spinner used in references">
+                      <a href="../patterns/search-dialog.html"><n-tag>Search Dialog</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="spinner-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="spinner-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Spinner</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Loading status with a CSS-drawn indicator and accessible label.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Spinner API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Loading</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span> <span class="recipe-api__value"><code>24</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>show-label</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

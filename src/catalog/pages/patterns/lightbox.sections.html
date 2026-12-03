@@ -1,0 +1,37 @@
+<section class="content-layout__section" id="api">
+  <h2>API</h2>
+  <n-table><table class="data-table" aria-label="Lightbox runtime API">
+    <thead><tr><th scope="col">API</th><th scope="col">Value</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>mountLightbox(root, options)</code></th><td>Mount into an empty element inside Dialog.</td></tr>
+      <tr><th scope="row"><code>dialog</code></th><td>Public <code>n-dialog</code> instance.</td></tr>
+      <tr><th scope="row"><code>items</code></th><td>Ordered images and videos. Each item has <code>src</code>, <code>alt</code>, and optional <code>caption</code>.</td></tr>
+      <tr><th scope="row"><code>items[].type</code></th><td><code>image</code> (default) or <code>video</code>. Existing image items need no changes.</td></tr>
+      <tr><th scope="row"><code>items[].poster</code></th><td>Optional video poster image URL.</td></tr>
+      <tr><th scope="row"><code>items[].width</code>, <code>items[].height</code></th><td>Optional intrinsic pixel size of a video, so the stage fits the player before its metadata loads; otherwise the decoded poster's size is used.</td></tr>
+      <tr><th scope="row"><code>items[].tracks</code></th><td>Optional WebVTT tracks: <code>{ src, kind, srclang, label, default? }[]</code>. <code>kind</code> is <code>captions</code> or <code>subtitles</code>.</td></tr>
+      <tr><th scope="row"><code>triggers</code></th><td>Explicit <code>{ element, itemIndex }[]</code>.</td></tr>
+      <tr><th scope="row"><code>paginationKind</code></th><td><code>counter</code> shows circular arrows and an item count; <code>numbered</code> shows page links. Defaults to <code>counter</code>.</td></tr>
+      <tr><th scope="row"><code>open(index) / close()</code></th><td>Open selected media, playing a video, or close the viewer and pause playback.</td></tr>
+      <tr><th scope="row"><code>next() / previous()</code></th><td>Move within the media list, stopping the previous video.</td></tr>
+      <tr><th scope="row"><code>destroy()</code></th><td>Release the controller before replacing its markup.</td></tr>
+    </tbody>
+  </table></n-table>
+</section>
+<section class="content-layout__section" id="composition">
+  <h2>Composition</h2>
+  <p>Dialog owns modal state, dismissal, focus, and scroll locking. Lightbox uses Pagination for media navigation and owns the selected image or video, caption, playback cleanup, and image thumbnail transition.</p>
+  <p>Lightbox presents Dialog as a transparent fullscreen surface: <code>size="fullscreen"</code>, <code>surface="transparent"</code>, and a dark theme scope over the scrim. A fullscreen Dialog fades without the scale, so the media's morph supplies the movement. The close control sits at the top inline end. The image centers on the viewport with equal space above and below, uses <code>--border-radius-16</code> for its corners and keyline, and the caption and Pagination sit together <code>--spacing-5dvh</code> above the viewport bottom.</p>
+</section>
+<section class="content-layout__section" id="video">
+  <h2>Video</h2>
+  <p>Set <code>type: "video"</code> and supply a native video URL. One press on its trigger opens the viewer and starts playback; browsing to a video from Pagination selects it paused. The player shows browser controls, fits its intrinsic aspect ratio, and pauses when you close the viewer or select another item. Reopening starts from the beginning. YouTube and Vimeo player-page URLs require a product-owned embed.</p>
+  <p><code>alt</code> names the video player. Use same-origin WebVTT <code>tracks</code> for captions or subtitles. Arrow keys control the video when it has focus; use Pagination to browse from the player. Escape exits native fullscreen before closing the viewer.</p>
+</section>
+<section class="content-layout__section" id="motion">
+  <h2>Motion</h2>
+  <p>The thumbnail-to-viewer morph is a shared transform, the gesture a card makes becoming its page: opening and closing run on the nanaOS <code>--shared-transform-300</code> motion intent, and the runtime measures how far the picture travels between the trigger and the viewer and ramps the intent's 300ms floor by that travel up to the <code>--shared-transform-750</code> ceiling, so a thumbnail that grows across the screen takes longer than one that barely moves. Both scale with <code>data-motion-duration</code>. Dialog's presence intents fade the scrim and controls.</p>
+  <p>Lightbox respects reduced-motion preferences: with system or app reduced motion, it opens and closes without the transition.</p>
+  <p>Videos morph from a visible trigger like images do. Playback starts inside the press, before the morph, so one press opens, grows and plays with sound; the player runs live under the morph and morphs back to its trigger as the frame it paused on. Give a video item its <code>width</code> and <code>height</code>, so the morph lands on the player's shape before metadata arrives.</p>
+  <p>Opening shows the viewer's picture alone from the first frame; closing cross-fades the paused frame or image back into the thumbnail. A thumbnail that crops the picture, or shows another picture of the same subject, would otherwise read as a double exposure while the box grows.</p>
+</section>

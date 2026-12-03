@@ -1,0 +1,110 @@
+// =============================================================================
+// Overlay Backdrop Capability Entry
+//
+// Shared backdrop visual treatment for overlay components such as Dialog, Drawer,
+// and mobile Sidebar. Components own their anatomy; this capability owns the
+// common page veil: a fixed full-bleed layer with two independent token-driven
+// axes — blur radius and scrim dim — plus the open/closing presence motion.
+//
+// Consumed through the `overlayBackdrop` namespace, so members read as
+// `overlayBackdrop.base`, `overlayBackdrop.open`, `overlayBackdrop.axes`,
+// `overlayBackdrop.starting-open`.
+// =============================================================================
+
+// Structural veil: fixed full-bleed layer, blurred + dimmed by default, hidden
+// until opened. The dim is the scrim's ALPHA (carried by `--background-scrim-a*`)
+// so the `backdrop-filter` blur shows through; element `opacity` is reserved for
+// the enter/exit fade. `backdrop-filter` keeps its `-webkit-` fallback for
+// Safari < 18 (backdrop-filter is Baseline newly available, not yet widely).
+// Defaults: blur `--blur-4`, scrim `--background-scrim-a40`.
+@mixin base {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: var(--background-scrim-a40);
+  opacity: 0;
+  pointer-events: none;
+  backdrop-filter: blur(var(--blur-4));
+  -webkit-backdrop-filter: blur(var(--blur-4));
+  transition:
+    opacity var(--exit-300),
+    backdrop-filter var(--exit-300),
+    -webkit-backdrop-filter var(--exit-300);
+}
+
+// State transitions — fade the veil in on open, fade out and release the blur on
+// close. Open holds full element opacity so the scrim alpha (not opacity) sets
+// the dim and the blur stays visible.
+@mixin open {
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    opacity var(--enter-300),
+    backdrop-filter var(--enter-300),
+    -webkit-backdrop-filter var(--enter-300);
+}
+
+@mixin closing {
+  opacity: 0;
+  pointer-events: none;
+  backdrop-filter: blur(var(--blur-0));
+  -webkit-backdrop-filter: blur(var(--blur-0));
+}
+
+// Entry-only starting frame for @starting-style consumers. Exit remains owned by
+// the closing state above.
+@mixin starting-open {
+  opacity: 0;
+  backdrop-filter: blur(var(--blur-0));
+  -webkit-backdrop-filter: blur(var(--blur-0));
+}
+
+// Two orthogonal token axes, emitted under the consumer's backdrop selector via
+// `&`. Each rule declares its property DIRECTLY from the semantic token (no
+// intermediate indirection variable, invariant 4).
+//
+// The blur variants share specificity with the `closing` rule and are emitted
+// before it, so the closing-state blur release (`--blur-0`) still wins during
+// exit by source order. `0` opts out of blur for a flat dim.
+@mixin axes {
+  &[data-backdrop-blur="0"] {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  &[data-backdrop-blur="2"] {
+    backdrop-filter: blur(var(--blur-2));
+    -webkit-backdrop-filter: blur(var(--blur-2));
+  }
+
+  &[data-backdrop-blur="4"] {
+    backdrop-filter: blur(var(--blur-4));
+    -webkit-backdrop-filter: blur(var(--blur-4));
+  }
+
+  &[data-backdrop-blur="8"] {
+    backdrop-filter: blur(var(--blur-8));
+    -webkit-backdrop-filter: blur(var(--blur-8));
+  }
+
+  &[data-backdrop-blur="16"] {
+    backdrop-filter: blur(var(--blur-16));
+    -webkit-backdrop-filter: blur(var(--blur-16));
+  }
+
+  &[data-backdrop-scrim="32"] {
+    background: var(--background-scrim-a32);
+  }
+
+  &[data-backdrop-scrim="40"] {
+    background: var(--background-scrim-a40);
+  }
+
+  &[data-backdrop-scrim="64"] {
+    background: var(--background-scrim-a64);
+  }
+
+  &[data-backdrop-scrim="80"] {
+    background: var(--background-scrim-a80);
+  }
+}

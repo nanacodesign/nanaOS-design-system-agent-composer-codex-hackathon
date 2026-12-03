@@ -1,0 +1,358 @@
+// =============================================================================
+// Calendar Component
+// Month-view date grid following the W3C APG date-picker grid pattern
+// (Base UI ships no Calendar primitive — ); shadcn Calendar is the
+// visual reference only.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../rules/focus-visible.rules" as *;
+@use "../../capabilities/surface/state" as surface-state;
+@use "../../capabilities/control-size" as control-size;
+@use "../../capabilities/size-context" as size-context;
+@use "../../foundations/base/mixins" as base;
+
+n-calendar {
+  display: inline-block;
+}
+
+.calendar {
+  display: inline-grid;
+  padding: var(--spacing-12);
+  border: var(--border-width-1) solid var(--border-a20);
+  background: var(--background-default);
+  color: var(--foreground-default);
+}
+
+// shadcn: months flex gap-4; month flex-col gap-4.
+.calendar__months {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-16);
+}
+
+.calendar__month {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-8);
+}
+
+.calendar__header {
+  display: grid;
+  grid-template-columns: auto var(--track-1fr) auto;
+  align-items: center;
+  gap: var(--spacing-4);
+  block-size: var(--target-size-32);
+}
+
+.calendar__nav-placeholder {
+  inline-size: var(--target-size-32);
+}
+
+// shadcn captionLayout="dropdown": transparent native select over a
+// visible "Oct ⌄" label.
+.calendar__dropdowns {
+  @include typography.label-14-style;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-6);
+}
+
+.calendar__dropdowns .calendar__heading {
+  @include base.visually-hidden;
+}
+
+.calendar__dropdown {
+  position: relative;
+}
+
+.calendar__dropdown-select {
+  position: absolute;
+  inset: 0;
+  inline-size: var(--container-full);
+  opacity: 0;
+  cursor: pointer;
+}
+
+.calendar__dropdown-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  block-size: var(--target-size-32);
+  padding-inline-start: var(--spacing-8);
+  padding-inline-end: var(--spacing-4);
+}
+
+.calendar__dropdown-label .icon {
+  font-size: var(--dimension-14);
+  color: var(--foreground-dim1);
+  transform: rotate(90deg);
+}
+
+@media (hover: hover) {
+  .calendar__dropdown:hover .calendar__dropdown-label {
+    background: var(--state-hover-background);
+  }
+}
+
+.calendar__dropdown:has(.calendar__dropdown-select:focus-visible) {
+  @include focus-ring-when-keyboard {
+    outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset-2);
+  }
+}
+
+.calendar__header-action:empty {
+  display: none;
+}
+
+.calendar[data-header-layout="centered"] .calendar__header-action {
+  display: none;
+}
+
+.calendar[data-header-layout="split"] .calendar__header {
+  grid-template-columns: var(--track-1fr) auto auto auto;
+}
+
+.calendar[data-header-layout="split"] .calendar__heading {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: start;
+}
+
+.calendar[data-header-layout="split"] .calendar__header-action {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.calendar[data-header-layout="split"] .calendar__nav:first-child {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.calendar[data-container-surface="transparent"] {
+  display: grid;
+  border: 0;
+  padding: var(--spacing-0);
+  background: transparent;
+}
+
+// ── Sizes ─────────────────────────────────────────────────────
+// One map, three branches: explicit `[data-size="N"]`, the omitted default
+// 14 (also the paint where style queries are missing), and
+// `@container style(--size-context: N)` for an omitted Calendar in a context.
+// Outside any context the generated rule exports 14 into the Calendar, so a
+// header action follows it. At 14 the day keeps its base 32 target with
+// body-14 and the weekday its body-12; 16 and 18 grow both.
+$calendar-sizes: (
+  "14": (day-type: null, day-target: null),
+  "16": (day-type: "body-16", day-target: var(--dimension-40)),
+  "18": (day-type: "body-18", day-target: var(--target-size-44)),
+);
+
+// All rectangular Calendar surfaces follow the date-grid size. Range
+// interiors and marker shapes retain their own topology below.
+.calendar {
+  @include size-context.branches($default: "14", $explicit: '[data-size="{size}"]', $omitted: ":not([data-size])") using ($size) {
+    $values: map.get($calendar-sizes, $size);
+    $radius: control-size.value($size, radius);
+
+    @include control-size.rectangle-radius($size);
+
+    @if map.get($values, day-type) {
+      :is(.calendar__day, .calendar__weekday) {
+        @include meta.apply(meta.get-mixin("#{map.get($values, day-type)}-style", "typography"));
+
+        inline-size: clamp(var(--target-size-32), var(--container-11cqi), map.get($values, day-target));
+        block-size: map.get($values, day-target);
+      }
+    }
+
+    :is(.calendar__cell[data-range-start], .calendar__cell:first-child > .calendar__day[data-range-middle]) {
+      border-start-start-radius: $radius;
+      border-end-start-radius: $radius;
+    }
+
+    :is(.calendar__cell[data-range-end], .calendar__cell:last-child > .calendar__day[data-range-middle]) {
+      border-start-end-radius: $radius;
+      border-end-end-radius: $radius;
+    }
+  }
+
+  // Low specificity, so the flat range interior below still wins.
+  @include size-context.branches($default: "14", $explicit: ':where([data-size="{size}"])', $omitted: ":where(:not([data-size]))") using ($size) {
+    :is(.calendar__dropdown, .calendar__dropdown-label, .calendar__nav, .calendar__day) {
+      @include control-size.rectangle-radius($size);
+    }
+  }
+}
+
+// shadcn range: start/end cells paint the band behind a primary day; the
+// middle days are a flat accent band rounded only at the row ends (the
+// exposed end radii follow size above).
+.calendar__cell[data-range-start] {
+  background: var(--background-dim1);
+}
+
+.calendar__cell[data-range-end] {
+  background: var(--background-dim1);
+}
+
+.calendar__day[data-range-middle] {
+  border-radius: var(--border-radius-0);
+  background: var(--background-dim1);
+  color: var(--foreground-default);
+}
+
+.calendar__day[aria-disabled="true"] {
+  color: var(--state-disabled-foreground);
+  cursor: not-allowed;
+}
+
+.calendar__heading {
+  @include typography.label-14-style;
+
+  text-align: center;
+}
+
+.calendar__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--target-size-32);
+  block-size: var(--target-size-32);
+  border: 0;
+  appearance: none;
+  background: transparent;
+  color: var(--foreground-dim1);
+  cursor: pointer;
+
+  @include enforce-focus-visible;
+}
+
+.calendar__nav:hover {
+  background: var(--state-hover-background);
+  color: var(--foreground-default);
+}
+
+.calendar__nav:active {
+  background: var(--state-active-background);
+}
+
+.calendar__nav .icon {
+  font-size: var(--dimension-16);
+}
+
+.calendar__grid {
+  border-collapse: separate;
+  // Row gap only (shadcn week mt-2); days touch horizontally so the range
+  // band stays continuous. The leading spacing also supplies the rest of the
+  // caption gap, so .calendar__month keeps gap-8.
+  border-spacing: var(--spacing-0) var(--spacing-8);
+}
+
+.calendar__weekday {
+  @include typography.body-12-style;
+
+  inline-size: var(--target-size-32);
+  block-size: var(--target-size-32);
+  color: var(--foreground-dim1);
+  text-align: center;
+}
+
+.calendar__cell {
+  padding: 0;
+  text-align: center;
+}
+
+.calendar__day {
+  @include typography.body-14-style;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--target-size-32);
+  block-size: var(--target-size-32);
+  border: 0;
+  appearance: none;
+  background: transparent;
+  color: var(--foreground-default);
+  cursor: pointer;
+
+  @include enforce-focus-visible;
+}
+
+.calendar__day-number {
+  line-height: inherit;
+}
+
+.calendar__day-marker {
+  position: absolute;
+  inset-block-end: var(--spacing-4);
+  inline-size: var(--dimension-6);
+  block-size: var(--dimension-6);
+  border-radius: var(--border-radius-circular);
+  background: var(--foreground-dim1);
+  pointer-events: none;
+}
+
+.calendar__day[data-marker-status="success"] .calendar__day-marker {
+  background: var(--status-success);
+}
+
+.calendar__day[data-marker-status="warning"] .calendar__day-marker {
+  background: var(--status-warning);
+  border-radius: var(--border-radius-0);
+  transform: rotate(45deg);
+}
+
+.calendar__day[data-marker-status="error"] .calendar__day-marker {
+  background: var(--status-error);
+  border-radius: var(--border-radius-0);
+}
+
+.calendar__day[data-today] {
+  background: var(--background-dim1);
+}
+
+@media (hover: hover) {
+  .calendar__day:hover:not(:disabled) { @include surface-state.hover; }
+}
+
+.calendar__day:active:not(:disabled) {
+  @include surface-state.pressing;
+}
+
+.calendar__day[data-outside-month] {
+  color: var(--foreground-dim1);
+}
+
+.calendar__day[data-selected] {
+  background: var(--action-primary);
+  color: var(--foreground-inverse);
+}
+
+.calendar__day[data-selected] .calendar__day-marker {
+  background: currentColor;
+}
+
+@media (hover: hover) {
+  .calendar__day[data-selected]:hover:not(:disabled) {
+    background: var(--action-primary-hover);
+  }
+}
+
+.calendar__day[data-selected]:active:not(:disabled) {
+  background: var(--action-primary-active);
+}
+
+.calendar__day:disabled {
+  background: transparent;
+  color: var(--state-disabled-foreground);
+  cursor: default;
+}

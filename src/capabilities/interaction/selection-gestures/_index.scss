@@ -1,0 +1,45 @@
+// =============================================================================
+// Selection gestures: the rectangle
+//
+// The rectangle a press dragged across a grid draws (index.ts, marquee): the
+// Selection Marquee. It stands in its host, the root or the wider area the
+// product names, and takes no pointer. It fills the area it covers with a
+// translucent tint of its colour and edges it with that colour, so the area
+// reads as being selected while every item under it stays in sight. Its colour
+// is blue (the System blue of the focus ring, by default), gray, or brand
+// (--brand-color-primary, read here, where a Brand scope restates it). A host
+// that is not positioned is, while the rectangle is drawn; one that already is
+// keeps its own position. Emitted once however many consumers use it.
+// =============================================================================
+
+[data-selection-marquee="relative"] {
+  position: relative;
+}
+
+.selection-marquee {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  border: var(--border-width-1) solid var(--state-marquee-blue);
+  border-radius: var(--border-radius-4);
+  background: var(--state-marquee-blue-background);
+  pointer-events: none;
+}
+
+.selection-marquee[data-color="gray"] {
+  border-color: var(--state-marquee-gray);
+  background: var(--state-marquee-gray-background);
+}
+
+.selection-marquee[data-color="brand"] {
+  border-color: var(--brand-color-primary);
+  background: color-mix(in oklab, var(--brand-color-primary) var(--opacity-12), transparent);
+}
+
+// Forced colours draw no tint: the edge takes the system highlight.
+@media (forced-colors: active) {
+  .selection-marquee {
+    border-color: Highlight;
+    background: transparent;
+  }
+}

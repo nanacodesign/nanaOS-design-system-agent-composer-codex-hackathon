@@ -1,0 +1,38 @@
+// =============================================================================
+// Interaction Semantics — Focus color + ring geometry
+//
+// Focus is a cross-property concept (color + width + offset + style).
+// Keeping all of it here avoids split definitions across color/ and
+// interaction/.
+//
+// light-dark() pairs: (light, dark) — resolved via color-scheme.
+// =============================================================================
+
+:root {
+  // Color
+  --state-focus:            light-dark(var(--blue-63), var(--blue-79));
+  --state-focus-background: light-dark(var(--blue-63-a10), var(--blue-79-a10));
+
+  // Ring geometry (default variant)
+  --focus-ring-color:  var(--state-focus);
+  --focus-ring-width:  var(--size-2);
+  --focus-ring-offset-0: var(--size-0);
+  --focus-ring-offset-2: var(--size-2);
+  --focus-ring-offset:  var(--focus-ring-offset-2);
+  --focus-ring-style:  solid;
+
+  // Pulse variant — animated ring that expands + fades on focus-visible.
+  // Motion timing is owned by --focus-ring-pulse-650 (semantics/motion/_focus-ring.scss).
+  --focus-ring-pulse-color:    var(--state-focus);
+  --focus-ring-pulse-width:    4px;
+  --focus-ring-pulse-offset:   8px;
+
+  // Move variant — global ring geometry (interaction/global-focus-ring.mjs).
+  // Motion timing is owned by --focus-ring-move-1000 (semantics/motion/motion-policy.json).
+  // Defaults: a 4px gap and a 2px ring, the width of a control's own ring.
+  // data-focus-ring-gap and data-focus-ring-width choose others
+  // (capabilities/interaction/global-focus-ring.css).
+  --focus-ring-move-color:           var(--state-focus);
+  --focus-ring-move-width:           var(--size-2);
+  --focus-ring-move-padding:         var(--size-4);
+}

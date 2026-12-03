@@ -1,0 +1,896 @@
+// =============================================================================
+// Sidebar Pattern
+// The frame around one Pane: shell + panel + inset, the rail's surfaces, the
+// collapse tracks, peek, the resize bar. The Pane owns the header, the body
+// and the footer and the Sidebar never styles them: it sets the Pane's
+// collapsed and triggerOnly modes from its runtime instead. On mobile the Pane sits in
+// an n-drawer, which owns the overlay.
+// =============================================================================
+
+@use "../../foundations/base/mixins" as base;
+@use "../../capabilities/interaction/scroll-axis" as scroll-axis;
+@use "../../capabilities/interaction/resize-handle" as resize-handle;
+
+// -----------------------------------------------------------------------------
+// Nesting boundary. n-sidebar renders in light DOM, so one Sidebar can sit
+// inside another's inset or panel (the catalog shell holds every page, and
+// configuration panels nest inside it). Shell-state rules walk the fixed shell
+// structure with child combinators, so an enclosing shell's state never styles
+// a nested Sidebar's parts, and a nested trigger never satisfies an enclosing
+// :has(). :where() keeps every rule's original specificity.
+//
+//   .sidebar-shell > aside.sidebar > .sidebar__panel > .sidebar__inner > n-pane
+//                  > main.sidebar__inset > .sidebar__inset-chrome | .sidebar__inset-body
+// -----------------------------------------------------------------------------
+$own-aside: "> :where(.sidebar)";
+$own-panel: "#{$own-aside} > :where(.sidebar__panel)";
+$own-inner: "#{$own-panel} > :where(.sidebar__inner)";
+$own-pane: "#{$own-inner} > :where(n-pane)";
+$own-inset: "> :where(.sidebar__inset)";
+$own-inset-chrome: "#{$own-inset} > :where(.sidebar__inset-chrome)";
+$peek-preview-trigger: ".sidebar__trigger[data-sidebar-peek-preview-trigger]";
+
+// Runtime-private measurement. A registered length computes to resolved
+// pixels, so the resize metrics read a token on the host itself.
+@property --sidebar-resolved-length {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+n-sidebar {
+  display: block;
+  min-inline-size: 0;
+  min-block-size: var(--container-100dvh);
+}
+
+// A configuration Pane opens at container-480, wide enough that Configuration
+// keeps every eligible choice a Toggle Group. :where() keeps it a default any
+// host or resize can override.
+:where(n-sidebar:has(> n-pane[kind="configuration"])) {
+  --sidebar-width: min(var(--container-100vw), var(--container-480));
+}
+
+// Paint. The panel is chrome beside the page, so at rest it sits one rung dim
+// of the inset in both themes (raised, the default). raised="false"
+// ([data-flat]) paints the shell, the panel and the inset as one default
+// surface. The two private values are read by the panel, its peek card, the
+// shell and the inset, so the floating and inset chrome retune them instead of
+// repainting each part.
+.sidebar-shell {
+  --sidebar-panel-background: light-dark(var(--background-default), var(--background-dim1));
+  --sidebar-inset-background: light-dark(var(--background-dim1), var(--background-default));
+
+  position: relative;
+  block-size: inherit;
+  min-block-size: inherit;
+  background: var(--sidebar-inset-background);
+  color: var(--foreground-default);
+}
+
+.sidebar-shell[data-flat] {
+  --sidebar-panel-background: var(--background-default);
+  --sidebar-inset-background: var(--background-default);
+}
+
+// Mobile: the Drawer sheet takes the Sidebar's mobile width and the panel's
+// paint; the Pane inside fills it.
+.sidebar-shell > n-drawer.sidebar__drawer {
+  --drawer-side-width: var(--sidebar-mobile-width);
+}
+
+.sidebar__panel {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  inline-size: var(--sidebar-width);
+  max-inline-size: var(--container-full);
+  block-size: var(--container-full);
+  min-block-size: 0;
+}
+
+.sidebar-shell[data-side="end"] #{$own-aside} > .sidebar__panel {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.sidebar__inner {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+  block-size: var(--container-full);
+  border-inline-end: var(--border-width-1) solid var(--border-a20);
+  background: var(--sidebar-panel-background);
+  // The panel publishes its resting paint, as the Dialog sheet does.
+  --nanaos-internal-surface-paint: var(--sidebar-panel-background);
+  color: var(--foreground-default);
+  overflow: hidden;
+}
+
+.sidebar-shell[data-side="end"] #{$own-panel} > .sidebar__inner {
+  border-inline-start: var(--border-width-1) solid var(--border-a20);
+  border-inline-end: 0;
+}
+
+// -----------------------------------------------------------------------------
+// Resize bar: the resize handle capability (Split View's separator shares
+// it) draws the line, the grip and their states; the Sidebar places the strip
+// on the panel's edge, half outside it, so the line falls on the edge.
+@include resize-handle.handle(".sidebar__resize-bar", ".sidebar__resize-handle");
+
+.sidebar-shell #{$own-panel} > .sidebar__resize-bar {
+  position: absolute;
+  z-index: var(--z-sticky);
+  inset-block: var(--spacing-0);
+  inset-inline-end: var(--spacing-0);
+  inline-size: var(--spacing-12);
+  translate: 50% 0;
+}
+
+.sidebar-shell[data-side="end"] #{$own-panel} > .sidebar__resize-bar {
+  inset-inline-start: var(--spacing-0);
+  inset-inline-end: auto;
+  translate: -50% 0;
+}
+
+.sidebar-shell[data-collapsible="peek"] #{$own-panel} > .sidebar__resize-bar,
+.sidebar-shell[data-side="end"][data-collapsible="peek"] #{$own-panel} > .sidebar__resize-bar {
+  translate: var(--spacing-0) 0;
+}
+
+// A touch needs the 32px target, as Split View's separator gets.
+@media (pointer: coarse) {
+  .sidebar-shell #{$own-panel} > .sidebar__resize-bar {
+    inline-size: var(--target-size-32);
+  }
+}
+
+n-sidebar[data-resizing] {
+  cursor: col-resize;
+  user-select: none;
+}
+
+// The width tracks the pointer without transitions, except while a drag that
+// closed or reopened the panel lets its own motion run (data-resize-snapping).
+n-sidebar[data-resizing]:not([data-resize-snapping]) {
+  > .sidebar-shell #{$own-aside} > .sidebar__panel,
+  > .sidebar-shell[data-collapsible="peek"] #{$own-aside} > .sidebar__panel,
+  > .sidebar-shell[data-collapsible="peek"][data-open] #{$own-aside} > .sidebar__panel,
+  > .sidebar-shell[data-collapsible="peek"][data-pane-trigger] #{$own-aside} > .sidebar__panel,
+  > .sidebar-shell[data-collapsible="peek"][data-pane-trigger][data-open] #{$own-aside} > .sidebar__panel {
+    transition: none;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Inset.
+.sidebar__inset {
+  min-block-size: inherit;
+  min-inline-size: 0;
+  background: var(--sidebar-inset-background);
+  // The inset publishes its resting paint, as the panel does, so an opaque
+  // sticky band in the page (a Page Header) repeats the pane behind it.
+  --nanaos-internal-surface-paint: var(--sidebar-inset-background);
+}
+
+.sidebar__inset-chrome {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
+  border-block-end: var(--border-width-1) solid var(--border-a20);
+}
+
+.sidebar__inset-body {
+  min-inline-size: 0;
+  padding: var(--spacing-24);
+}
+
+// workspace: the Sidebar frames an application. The host takes the viewport's
+// height, the shell's one row stops growing with its content, and the inset
+// body is a single full-bleed cell. The product's regions fill that cell and
+// scroll inside it, so a dock at its end stays in view.
+n-sidebar[workspace] {
+  block-size: var(--container-100dvh);
+}
+
+.sidebar-shell[data-workspace] {
+  display: grid;
+  grid-template-rows: minmax(0, var(--track-1fr));
+}
+
+.sidebar-shell[data-workspace] > .sidebar__inset {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.sidebar-shell[data-workspace] > .sidebar__inset > .sidebar__inset-body {
+  display: grid;
+  grid-template-columns: minmax(0, var(--track-1fr));
+  grid-template-rows: minmax(0, var(--track-1fr));
+  flex: 1 1 auto;
+  min-block-size: 0;
+  padding: var(--spacing-0);
+}
+
+// -----------------------------------------------------------------------------
+// floating: only the panel detaches into a card; the app stays on the default
+// surface, so the Sidebar is the element that lifts off.
+.sidebar-shell[data-floating] #{$own-panel} > .sidebar__inner {
+  block-size: auto;
+  margin: var(--spacing-8);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-12);
+}
+
+.sidebar-shell[data-floating]:not([data-inset]) {
+  --sidebar-inset-background: var(--background-default);
+}
+
+// inset: the shell becomes a recessed tray (dim1) and the page is the slab set
+// into it; the nav keeps the tray tone so it reads as chrome.
+.sidebar-shell[data-inset] {
+  --sidebar-panel-background: var(--background-dim1);
+  --sidebar-inset-background: var(--background-dim1);
+}
+
+.sidebar-shell[data-inset] #{$own-panel} > .sidebar__inner {
+  border-inline-start: 0;
+  border-inline-end: 0;
+}
+
+.sidebar-shell[data-inset] > .sidebar__inset {
+  margin: var(--spacing-8);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-12);
+  background: var(--background-default);
+  --nanaos-internal-surface-paint: var(--background-default);
+  overflow: hidden;
+}
+
+// floating + inset: the tray and the slab stay, and the panel keeps its card.
+.sidebar-shell[data-floating][data-inset] {
+  --sidebar-panel-background: var(--background-default);
+}
+
+.sidebar-shell[data-floating][data-inset] #{$own-panel} > .sidebar__inner {
+  border: var(--border-width-1) solid var(--border-a20);
+}
+
+// -----------------------------------------------------------------------------
+// Desktop tracks.
+@include base.respond-to("600") {
+  // Docked collapse and expand glide the grid track on the 300 intents; the
+  // mobile Drawer and peek slide on the same clock. Reduced motion rebinds
+  // both to instant at the semantic layer.
+  .sidebar-shell {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, var(--track-1fr));
+    transition: grid-template-columns var(--enter-300);
+  }
+
+  // A collapse glides on the symmetric --move-300 so it starts gently.
+  .sidebar-shell[data-collapsed] {
+    transition: grid-template-columns var(--move-300);
+  }
+
+  .sidebar-shell:is([data-collapsible="offcanvas"], [data-collapsible="icon"])[data-collapsed] #{$own-aside} > .sidebar__panel {
+    transition:
+      transform var(--move-300),
+      inline-size var(--move-300);
+  }
+
+  // offcanvas with a host toggle and no strip closes to nothing: once it has
+  // glided shut its panel is hidden, so no field in it keeps a tab stop or a
+  // place in the reading order while it cannot be seen (WCAG 2.4.3, 2.4.7).
+  // It shows again the moment it opens.
+  .sidebar-shell[data-collapsible="offcanvas"][data-collapsed]:not([data-pane-trigger]) #{$own-aside} > .sidebar__panel {
+    visibility: hidden;
+    transition:
+      transform var(--move-300),
+      inline-size var(--move-300),
+      visibility var(--move-300);
+  }
+
+  // The panel chrome (fill, keylines, a floating card's margin) changes between
+  // open and the strip, so it eases with the panel.
+  .sidebar-shell #{$own-panel} > .sidebar__inner {
+    transition:
+      margin-inline var(--enter-300),
+      border-color var(--enter-300),
+      border-inline-width var(--enter-300),
+      background-color var(--enter-300);
+  }
+
+  // offcanvas with the Sidebar's own trigger, outside inset mode: the inset
+  // spans both tracks and pads past the panel, so its content start follows
+  // the panel edge through a collapse instead of jumping to the strip.
+  .sidebar-shell[data-collapsible="offcanvas"][data-pane-trigger]:not([data-inset]) {
+    > .sidebar__inset {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      padding-inline: var(--sidebar-width) var(--spacing-0);
+      transition: padding-inline var(--enter-300);
+    }
+
+    > .sidebar {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    &[data-side="end"] {
+      > .sidebar__inset {
+        padding-inline: var(--spacing-0) var(--sidebar-width);
+      }
+
+      > .sidebar {
+        grid-column: 2;
+      }
+    }
+
+    &[data-collapsed] {
+      > .sidebar__inset {
+        padding-inline: var(--sidebar-icon-width) var(--spacing-0);
+        transition: padding-inline var(--move-300);
+      }
+
+      &[data-side="end"] > .sidebar__inset {
+        padding-inline: var(--spacing-0) var(--sidebar-icon-width);
+      }
+    }
+  }
+
+  n-sidebar[data-resizing]:not([data-resize-snapping]) > .sidebar-shell,
+  n-sidebar[data-resizing]:not([data-resize-snapping]) > .sidebar-shell > .sidebar__inset {
+    transition: none;
+  }
+
+  .sidebar-shell[data-side="end"] {
+    grid-template-columns: minmax(0, var(--track-1fr)) var(--sidebar-width);
+  }
+
+  .sidebar-shell[data-collapsible="icon"][data-collapsed] {
+    grid-template-columns: var(--sidebar-icon-width) minmax(0, var(--track-1fr));
+  }
+
+  .sidebar-shell[data-side="end"][data-collapsible="icon"][data-collapsed] {
+    grid-template-columns: minmax(0, var(--track-1fr)) var(--sidebar-icon-width);
+  }
+
+  // offcanvas with a host toggle collapses fully; the inset reclaims the width.
+  .sidebar-shell[data-collapsible="offcanvas"][data-collapsed] {
+    grid-template-columns: var(--dimension-0) minmax(0, var(--track-1fr));
+  }
+
+  .sidebar-shell[data-side="end"][data-collapsible="offcanvas"][data-collapsed] {
+    grid-template-columns: minmax(0, var(--track-1fr)) var(--dimension-0);
+  }
+
+  // offcanvas with the Sidebar's own trigger collapses to a bare toggle strip:
+  // the panel chrome dissolves and the Pane (in trigger-only mode) keeps only the
+  // control, which glides in on the grid-track transition.
+  .sidebar-shell[data-collapsible="offcanvas"][data-collapsed][data-pane-trigger] {
+    grid-template-columns: var(--sidebar-icon-width) minmax(0, var(--track-1fr));
+
+    &[data-side="end"] {
+      grid-template-columns: minmax(0, var(--track-1fr)) var(--sidebar-icon-width);
+
+      > .sidebar__inset {
+        padding-inline-start: var(--spacing-0);
+        padding-inline-end: var(--sidebar-icon-width);
+      }
+
+      > .sidebar {
+        grid-column: 2;
+        grid-row: 1;
+      }
+    }
+
+    > .sidebar__inset {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      padding-inline-start: var(--sidebar-icon-width);
+    }
+
+    > .sidebar {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    #{$own-panel} > .sidebar__inner {
+      margin-inline: var(--spacing-0);
+      border-color: transparent;
+      border-inline-width: 0;
+      background: transparent;
+      transition:
+        margin-inline var(--move-300),
+        border-color var(--move-300),
+        border-inline-width var(--move-300),
+        background-color var(--move-300);
+    }
+  }
+
+  .sidebar {
+    position: relative;
+    z-index: var(--z-sticky);
+    block-size: var(--container-full);
+    min-block-size: 0;
+    min-inline-size: 0;
+    overflow: visible;
+  }
+
+  .sidebar__inset {
+    block-size: var(--container-full);
+    min-block-size: 0;
+  }
+
+  .sidebar-shell[data-inset] > .sidebar__inset {
+    block-size: auto;
+  }
+
+  .sidebar-shell[data-side="end"] > .sidebar {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .sidebar-shell[data-side="end"] > .sidebar__inset {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .sidebar-shell[data-collapsible="icon"][data-collapsed] #{$own-aside} > .sidebar__panel {
+    inline-size: var(--sidebar-icon-width);
+  }
+
+  .sidebar-shell[data-collapsible="offcanvas"][data-collapsed] #{$own-aside} > .sidebar__panel {
+    inline-size: var(--dimension-0);
+    overflow: hidden;
+  }
+
+  .sidebar-shell[data-collapsible="offcanvas"][data-collapsed][data-pane-trigger] #{$own-aside} > .sidebar__panel {
+    inline-size: var(--sidebar-icon-width);
+  }
+}
+
+// =============================================================================
+// Peek: a shell-contained hover preview that a click pins into the rail. The
+// panel is absolutely positioned inside the shell, so the preview card and
+// the pinned rail both live within the app frame. Anchor positioning is a
+// progressive enhancement over the --sidebar-peek-* insets. The runtime stamps
+// [data-peek-preview] while the trigger or the card is hovered.
+// =============================================================================
+.sidebar-shell[data-collapsible="peek"] #{$peek-preview-trigger} {
+  anchor-name: --sidebar-trigger;
+}
+
+.sidebar-shell[data-collapsible="peek"] > .sidebar {
+  position: relative;
+  z-index: var(--z-modal);
+  min-block-size: 0;
+  block-size: auto;
+}
+
+// Closed: the floating card, hung under the trigger, a --dimension-40 margin
+// clear of the frame's bottom edge so a tall list scrolls inside.
+.sidebar-shell[data-collapsible="peek"] #{$own-aside} > .sidebar__panel {
+  position-anchor: --sidebar-trigger;
+  position: absolute;
+  z-index: var(--z-modal);
+  inset: auto;
+  inset-block-start: var(--sidebar-peek-block-start);
+  inset-block-end: var(--sidebar-peek-block-end);
+  inset-inline-start: var(--sidebar-peek-inline);
+  display: flex;
+  margin: var(--spacing-0);
+  border: 0;
+  padding: var(--spacing-0);
+  inline-size: var(--sidebar-width);
+  max-inline-size: none;
+  block-size: auto;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
+  visibility: hidden;
+  opacity: 0;
+  translate: calc(-1 * var(--spacing-20)) 0;
+  pointer-events: none;
+  transition:
+    translate var(--exit-300),
+    opacity var(--exit-300),
+    visibility var(--exit-300),
+    inset-block var(--exit-300),
+    inset-inline var(--exit-300);
+}
+
+.sidebar-shell[data-side="end"][data-collapsible="peek"] #{$own-aside} > .sidebar__panel {
+  inset-inline-start: auto;
+  inset-inline-end: var(--sidebar-peek-inline);
+  translate: var(--spacing-20) 0;
+}
+
+@supports (anchor-name: --sidebar-probe) {
+  .sidebar-shell[data-collapsible="peek"] #{$own-aside} > .sidebar__panel {
+    inset-block-start: anchor(bottom);
+    inset-inline-start: anchor(start);
+  }
+
+  .sidebar-shell[data-side="end"][data-collapsible="peek"] #{$own-aside} > .sidebar__panel {
+    inset-inline-start: auto;
+    inset-inline-end: anchor(end);
+  }
+}
+
+// Hover corridor: an invisible strip above the panel bridges the gap to the
+// trigger so the pointer can travel down without dropping the preview.
+.sidebar-shell[data-collapsible="peek"] #{$own-aside} > .sidebar__panel::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  block-size: var(--spacing-12);
+}
+
+// Preview: the card slides in while the trigger or the card is hovered, not
+// pinned, and not right after an unpin click.
+.sidebar-shell[data-collapsible="peek"][data-peek-preview]:not([data-open], [data-peek-suppressed]) #{$own-aside} > .sidebar__panel {
+  visibility: visible;
+  opacity: 1;
+  translate: var(--spacing-0) 0;
+  pointer-events: auto;
+  transition:
+    translate var(--enter-300),
+    opacity var(--enter-300),
+    visibility var(--enter-300);
+}
+
+// Pinned: the card grows into a flush, full-height rail within the frame while
+// the grid docks a rail-width column.
+.sidebar-shell[data-collapsible="peek"][data-open] #{$own-aside} > .sidebar__panel {
+  inset-block: var(--spacing-0);
+  inset-inline-start: var(--spacing-0);
+  visibility: visible;
+  opacity: 1;
+  translate: var(--spacing-0) 0;
+  pointer-events: auto;
+  transition:
+    translate var(--enter-300),
+    opacity var(--enter-300),
+    visibility var(--enter-300),
+    inset-block var(--enter-300),
+    inset-inline var(--enter-300);
+}
+
+.sidebar-shell[data-side="end"][data-collapsible="peek"][data-open] #{$own-aside} > .sidebar__panel {
+  inset-inline-start: auto;
+  inset-inline-end: var(--spacing-0);
+}
+
+@supports (anchor-name: --sidebar-probe) {
+  .sidebar-shell[data-collapsible="peek"][data-open] #{$own-aside} > .sidebar__panel {
+    inset-inline-start: var(--spacing-0);
+  }
+
+  .sidebar-shell[data-side="end"][data-collapsible="peek"][data-open] #{$own-aside} > .sidebar__panel {
+    inset-inline-start: auto;
+    inset-inline-end: var(--spacing-0);
+  }
+}
+
+// Offcanvas-style exit: closing a pinned peek panel slides the full-height
+// rail out to its edge, lifted to the floating elevation so it reads as a
+// drawer leaving. visibility flips at the end of the slide.
+.sidebar-shell[data-collapsible="peek"][data-open][data-peek-closing] #{$own-aside} > .sidebar__panel {
+  opacity: 1;
+  translate: -100% 0;
+  visibility: hidden;
+  box-shadow: var(--shadow-floating);
+  transition:
+    translate var(--exit-300),
+    visibility var(--exit-300);
+}
+
+.sidebar-shell[data-side="end"][data-collapsible="peek"][data-open][data-peek-closing] #{$own-aside} > .sidebar__panel {
+  translate: 100% 0;
+}
+
+// App-host peek (no in-panel trigger): the card grows continuously into the
+// docked rail.
+.sidebar-shell[data-collapsible="peek"]:not([data-pane-trigger]) #{$own-aside} > .sidebar__panel > .sidebar__inner {
+  transition:
+    margin var(--enter-300),
+    border-radius var(--enter-300),
+    border-color var(--enter-300),
+    box-shadow var(--enter-300);
+}
+
+// Pinned, the rail reads as the plain docked panel: no margin, no corners, no
+// elevation, the single seam keyline.
+.sidebar-shell[data-collapsible="peek"][data-open] #{$own-aside} > .sidebar__panel > .sidebar__inner {
+  margin: var(--spacing-0);
+  border: 0;
+  border-inline-end: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-0);
+  box-shadow: none;
+}
+
+.sidebar-shell[data-side="end"][data-collapsible="peek"][data-open] #{$own-aside} > .sidebar__panel > .sidebar__inner {
+  border-inline-end: 0;
+  border-inline-start: var(--border-width-1) solid var(--border-a20);
+}
+
+.sidebar-shell[data-side="end"][data-collapsible="peek"] #{$own-inset} > .sidebar__inset-chrome {
+  justify-content: flex-end;
+}
+
+// Web-host peek (the Sidebar's trigger in the Pane): the panel rests as the
+// toggle strip (the Pane in trigger-only mode), previews as a card drawn by the inner
+// box's ::before frame, and pins into the rail.
+.sidebar-shell[data-collapsible="peek"][data-pane-trigger] {
+  #{$own-aside} > .sidebar__panel {
+    inset-block-start: var(--spacing-0);
+    inset-block-end: var(--sidebar-icon-width);
+    inset-inline-start: var(--spacing-0);
+    inline-size: var(--sidebar-width);
+    translate: var(--spacing-0) 0;
+    visibility: visible;
+    opacity: 1;
+    overflow: hidden;
+    pointer-events: none;
+    transition:
+      inline-size var(--exit-300),
+      opacity var(--exit-300),
+      visibility var(--exit-300),
+      inset-block var(--exit-300),
+      inset-inline var(--exit-300);
+  }
+
+  &[data-side="end"] #{$own-aside} > .sidebar__panel {
+    inset-inline-start: auto;
+    inset-inline-end: var(--spacing-0);
+  }
+
+  #{$own-panel} > .sidebar__inner {
+    position: relative;
+    margin: var(--spacing-0);
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  #{$own-panel} > .sidebar__inner::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset-inline: var(--sidebar-peek-inline);
+    inset-block-start: var(--sidebar-icon-width);
+    inset-block-end: var(--spacing-0);
+    border: var(--border-width-1) solid transparent;
+    border-radius: var(--border-radius-12);
+    background: transparent;
+    box-shadow: none;
+    opacity: 0;
+    visibility: hidden;
+    translate: calc(-1 * var(--spacing-20)) 0;
+    pointer-events: none;
+    transition:
+      opacity var(--exit-300),
+      visibility var(--exit-300),
+      translate var(--exit-300),
+      border-color var(--exit-300),
+      background var(--exit-300),
+      box-shadow var(--exit-300);
+  }
+
+  #{$own-pane} {
+    position: relative;
+    z-index: 1;
+    // The control keeps taking the pointer in the strip while the rest of the
+    // panel does not.
+    pointer-events: none;
+  }
+
+  #{$own-pane} .sidebar__trigger {
+    pointer-events: auto;
+  }
+
+  &[data-side="end"] #{$own-panel} > .sidebar__inner::before {
+    translate: var(--spacing-20) 0;
+  }
+
+  &[data-open],
+  &[data-peek-preview]:not([data-open], [data-peek-suppressed]) {
+    #{$own-aside} > .sidebar__panel {
+      inline-size: var(--sidebar-width);
+      pointer-events: auto;
+      transition:
+        translate var(--enter-300),
+        opacity var(--enter-300),
+        visibility var(--enter-300);
+    }
+
+    #{$own-pane} {
+      pointer-events: auto;
+    }
+  }
+
+  &[data-peek-preview]:not([data-open], [data-peek-suppressed]) {
+    #{$own-aside} > .sidebar__panel {
+      inset-block-start: var(--spacing-0);
+      inset-block-end: var(--sidebar-icon-width);
+    }
+
+    #{$own-panel} > .sidebar__inner::before {
+      border-color: var(--border-a20);
+      background: var(--sidebar-panel-background);
+      opacity: 1;
+      visibility: visible;
+      translate: var(--spacing-0) 0;
+      transition:
+        opacity var(--enter-300),
+        visibility var(--enter-300),
+        translate var(--enter-300),
+        border-color var(--enter-300),
+        background var(--enter-300),
+        box-shadow var(--enter-300);
+    }
+
+    #{$own-pane} {
+      margin-inline: var(--sidebar-peek-inline);
+    }
+  }
+
+  &[data-open] {
+    #{$own-aside} > .sidebar__panel {
+      inset-block: var(--spacing-0);
+      transition:
+        inline-size var(--enter-300),
+        translate var(--enter-300),
+        opacity var(--enter-300),
+        visibility var(--enter-300),
+        inset-block var(--enter-300),
+        inset-inline var(--enter-300);
+    }
+
+    #{$own-panel} > .sidebar__inner {
+      margin: var(--spacing-0);
+      border: 0;
+      border-inline-end: var(--border-width-1) solid var(--border-a20);
+      border-radius: var(--border-radius-0);
+      background: var(--sidebar-panel-background);
+      box-shadow: none;
+      transition:
+        margin var(--enter-300),
+        border-radius var(--enter-300),
+        box-shadow var(--enter-300),
+        border-color var(--enter-300);
+    }
+
+    // The hover card is painted by ::before; pinning hands the frame to the
+    // inner box: the card unrolls into the rail instead of blinking.
+    #{$own-panel} > .sidebar__inner::before {
+      inset-block-start: var(--spacing-0);
+      inset-inline: var(--spacing-0);
+      border-color: transparent;
+      border-radius: var(--border-radius-0);
+      background: transparent;
+      opacity: 0;
+      transition:
+        inset-block var(--enter-300),
+        inset-inline var(--enter-300),
+        border-color var(--enter-300),
+        border-radius var(--enter-300),
+        background var(--enter-300),
+        opacity var(--enter-300);
+    }
+
+    &[data-side="end"] #{$own-panel} > .sidebar__inner {
+      border-inline-start: var(--border-width-1) solid var(--border-a20);
+      border-inline-end: 0;
+    }
+  }
+
+  // Closing slide takes the panel out and leaves the persistent toggle strip.
+  &[data-open][data-peek-closing] #{$own-aside} > .sidebar__panel {
+    translate: -100% 0;
+    visibility: hidden;
+    transition:
+      translate var(--exit-300),
+      visibility var(--exit-300);
+  }
+
+  &[data-side="end"][data-open][data-peek-closing] #{$own-aside} > .sidebar__panel {
+    translate: 100% 0;
+  }
+}
+
+@include base.respond-to("600") {
+  // Peek docks a rail-width column on pin and collapses it to zero when
+  // closed, so the inset reclaims the width while the panel floats.
+  .sidebar-shell[data-collapsible="peek"] {
+    grid-template-columns: var(--dimension-0) minmax(0, var(--track-1fr));
+  }
+
+  .sidebar-shell[data-collapsible="peek"][data-open] {
+    grid-template-columns: var(--sidebar-width) minmax(0, var(--track-1fr));
+  }
+
+  .sidebar-shell[data-side="end"][data-collapsible="peek"] {
+    grid-template-columns: minmax(0, var(--track-1fr)) var(--dimension-0);
+  }
+
+  .sidebar-shell[data-side="end"][data-collapsible="peek"][data-open] {
+    grid-template-columns: minmax(0, var(--track-1fr)) var(--sidebar-width);
+  }
+
+  .sidebar-shell[data-collapsible="peek"][data-open][data-peek-closing] {
+    grid-template-columns: var(--dimension-0) minmax(0, var(--track-1fr));
+    transition: grid-template-columns var(--exit-300);
+  }
+
+  .sidebar-shell[data-side="end"][data-collapsible="peek"][data-open][data-peek-closing] {
+    grid-template-columns: minmax(0, var(--track-1fr)) var(--dimension-0);
+  }
+
+  .sidebar-shell[data-collapsible="peek"][data-open][data-peek-closing][data-pane-trigger] {
+    grid-template-columns: var(--sidebar-icon-width) minmax(0, var(--track-1fr));
+  }
+
+  .sidebar-shell[data-side="end"][data-collapsible="peek"][data-open][data-peek-closing][data-pane-trigger] {
+    grid-template-columns: minmax(0, var(--track-1fr)) var(--sidebar-icon-width);
+  }
+
+  // In-panel peek rests as the same toggle strip as offcanvas.
+  .sidebar-shell[data-collapsible="peek"][data-collapsed][data-pane-trigger] {
+    grid-template-columns: var(--sidebar-icon-width) minmax(0, var(--track-1fr));
+
+    > .sidebar {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    > .sidebar__inset {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      padding-inline-start: var(--sidebar-icon-width);
+    }
+  }
+
+  .sidebar-shell[data-side="end"][data-collapsible="peek"][data-collapsed][data-pane-trigger] {
+    grid-template-columns: minmax(0, var(--track-1fr)) var(--sidebar-icon-width);
+
+    > .sidebar {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    > .sidebar__inset {
+      padding-inline-start: var(--spacing-0);
+      padding-inline-end: var(--sidebar-icon-width);
+    }
+  }
+
+  .sidebar-shell[data-collapsible="peek"] > .sidebar {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .sidebar-shell[data-collapsible="peek"] > .sidebar__inset {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .sidebar-shell[data-side="end"][data-collapsible="peek"] > .sidebar {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .sidebar-shell[data-side="end"][data-collapsible="peek"] > .sidebar__inset {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}

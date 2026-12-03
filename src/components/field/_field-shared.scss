@@ -1,0 +1,116 @@
+// Shared Field-family parts: the class-only legend, description and inline
+// Field Set. Field components load this module, so its anatomy emits once in
+// the components layer. Patterns use the mixin-only field-shared-mixins module.
+@forward "field-shared-mixins";
+@use "field-shared-mixins" as shared;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/size-context" as size-context;
+
+.field-legend {
+  padding: 0;
+  @include typography.text-box-trim;
+}
+
+.field-legend:not([data-composition-role]) {
+  @include shared.question-type;
+
+  color: var(--foreground-default);
+}
+
+.field-legend[data-variant="label"]:not([data-composition-role]) {
+  @include shared.question-type("14");
+}
+
+// A class-only legend follows its Field Set's size: the explicit
+// `[data-size="N"]`, else the nearest size context. 16 is the unsized rule above.
+.field-set {
+  @include size-context.branches($default: "16") using ($size) {
+    @if $size != "16" {
+      > .field-legend:not([data-composition-role], [data-variant]) { @include shared.question-type($size); }
+    }
+  }
+}
+
+.field-legend[data-variant="caption"]:not([data-composition-role]) {
+  @include typography.mono-12-style;
+
+  color: var(--foreground-dim1);
+  text-transform: uppercase;
+}
+
+// Class-only Field Set help matches the default question size in dim3;
+// sized checkbox groups adjust it with their option size.
+.field-description:not([data-composition-role]) {
+  @include typography.body-16-style;
+
+  color: var(--foreground-dim3);
+}
+
+.field-description {
+  @include typography.text-box-trim;
+}
+
+.field-set[data-layout="inline"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8) var(--spacing-16);
+  align-items: center;
+}
+
+// Public option rows are as tall as their marks and their targets reach past
+// them, so wrapped lines keep the choice option gap. Bare native labels below
+// keep their 24px line box and the compact row gap.
+.field-set[data-layout="inline"]:has(> :is(n-checkbox, n-radio, n-switch, .checkbox-field, .radio-field, .switch-field)) {
+  row-gap: var(#{shared.$choice-option-gap});
+}
+
+.field-set[data-layout="inline"] > .field-legend {
+  flex-basis: var(--track-full);
+}
+
+// An inline control fieldset whose legend carries a help note keeps both in one
+// question block: the note takes its own line directly below the legend, 8px
+// below it, instead of the stacked Field Set's legend-to-description gap.
+.field-set[data-layout="inline"] > .field-description {
+  flex-basis: var(--track-full);
+}
+
+// The :has() sits on the legend it styles. The composition form is
+// listed so the rule outweighs the Field Set composition's legend reset, as the
+// :has() on the Field Set used to.
+.field-set[data-layout="inline"] > .field-legend:has(+ .field-description),
+.field-set.typography-composition[data-layout="inline"] > .field-legend:has(+ .field-description) {
+  margin-block-end: var(--spacing-8);
+}
+
+// Playground and dense option groups use bare native controls beneath the
+// legend. They must read as the same value controls as Radio, Checkbox, Input,
+// and Select — those all resolve to body-14 at size 14, so the bare fallback
+// matches them instead of rendering as raw mono text.
+.field-set[data-layout="inline"] > label {
+  @include typography.body-14-style;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-block-size: var(--container-24);
+  color: var(--foreground-default);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.field-set[data-layout="inline"] > label > input[type="radio"],
+.field-set[data-layout="inline"] > label > input[type="checkbox"] {
+  accent-color: var(--state-focus);
+  inline-size: var(--dimension-14);
+  block-size: var(--dimension-14);
+  flex-shrink: 0;
+}
+
+:where(html:not([data-focus-source="pointer"])) {
+  .field-set[data-layout="inline"] > label > input[type="radio"]:focus-visible,
+  .field-set[data-layout="inline"] > label > input[type="checkbox"]:focus-visible {
+    outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset-2);
+  }
+}

@@ -1,0 +1,549 @@
+// =============================================================================
+// Checkbox Component
+// Anatomy mirrors Base UI / shadcn: data-checked, data-unchecked,
+// data-indeterminate, data-disabled, data-readonly presence attrs on root and
+// indicator. The box draws checked, mixed and disabled from the native input
+// itself (:checked, :indeterminate or a static aria-checked="mixed",
+// :disabled), so static markup works before and without script; n-checkbox
+// keeps the input in step, so both paths draw the same. Visual size is
+// explicit; the activation target stays 32px.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../field/field-shared-mixins" as shared;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../foundations/base/mixins" as mixins;
+@use "../../rules/focus-visible.rules" as *;
+@use "../../rules/target-size.rules" as target;
+@use "../../capabilities/size-context" as size-context;
+
+// The native states the box draws. A static aria-checked="mixed" stands for
+// the mixed state a script would set, until the box is checked. They are
+// states of the native input: the box comes right after the input in
+// .checkbox (n-checkbox renders it there), so the box and its glyph read
+// them as the input's sibling, with no :has() on .checkbox.
+$-mixed: ':is(:indeterminate, [aria-checked="mixed"]:not(:checked))';
+$-marked: ':is(:checked, :indeterminate, [aria-checked="mixed"])';
+$-disabled: ":is([data-disabled], :has(> .checkbox__native:disabled))";
+
+// One map per size. The explicit branch keys on the copy the element
+// writes on .checkbox; an omitted .checkbox paints the default 16 and follows
+// the nearest --size-context. Field rows look the copy up with :has().
+$-sizes: (
+  "14": (mixed: var(--dimension-8), content-gap: var(--spacing-10)),
+  "16": (mixed: var(--dimension-10), content-gap: var(--spacing-12)),
+  "18": (mixed: var(--dimension-12), content-gap: var(--spacing-14)),
+);
+
+@mixin -body($size) {
+  @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography"));
+}
+
+n-checkbox {
+  display: inline-flex;
+}
+
+// Option geometry: the row is as tall as its visible mark, at least the box,
+// so a parent's gap is the visible gap. The control box is exactly as tall as
+// the first option label line and centers its glyph in it, so the glyph sits on
+// that first line whether the label wraps or a description follows; a single
+// line centers on the box. The native input is the 32px activation target and
+// reaches past the row without taking layout space (target-size outset).
+.checkbox-field {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-content: center;
+  align-items: start;
+  min-inline-size: var(--target-size-32);
+  padding-inline-start: var(#{shared.$choice-row-padding});
+  padding-inline-end: var(#{shared.$choice-row-padding});
+  color: var(--foreground-default);
+  cursor: pointer;
+}
+
+.checkbox-field {
+  @include size-context.branches($explicit: ':has(.checkbox[data-size="{size}"])', $omitted: ':has(.checkbox:not([data-size]))') using ($size) {
+    gap: shared.choice-option($size, mark-gap);
+  }
+
+  // The box floor stays at class specificity, so a composition that sets its
+  // own row height (a table cell, a writing line) keeps it.
+  @include size-context.branches($explicit: ':where(:has(.checkbox[data-size="{size}"]))', $omitted: ':where(:has(.checkbox:not([data-size])))') using ($size) {
+    min-block-size: shared.choice-option($size, mark);
+  }
+}
+
+.checkbox-field:not(label) {
+  cursor: default;
+}
+
+// The control box matches the first label line box: one line height where text
+// keeps its line box, and one cap height where text-box trimming starts the
+// label at its cap top. The glyph centers on that first line either way.
+.checkbox {
+  @include typography.body-16-style;
+
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  block-size: 1lh;
+
+  @supports (text-box: trim-both cap alphabetic) {
+    block-size: 1cap;
+  }
+
+  @include focus-ring-when-keyboard {
+    > .checkbox__native:focus-visible + .checkbox__box {
+      outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset-2);
+    }
+  }
+}
+
+.checkbox[data-click-area="control"] {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox__native {
+  @include target.enforce-target-size-outset;
+
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.checkbox__box {
+  display: inline-grid;
+  place-items: center;
+  border: var(--border-width-1) solid var(--border-a20);
+  // Checkbox corners stay fixed; shared control-frame radii can make this box circular.
+  border-radius: var(--border-radius-4);
+  background: transparent;
+  color: var(--foreground-inverse);
+  scale: 1;
+  transform-origin: center;
+  // The box is decoration over the native input: it never takes the pointer,
+  // so hover, press and the click reach the input wherever the box is.
+  pointer-events: none;
+  transition:
+    background-color var(--enter-150),
+    border-color var(--enter-150),
+    color var(--enter-150),
+    scale var(--enter-150);
+}
+
+// shape=round: the check a photo grid shows on a picture it selects.
+.checkbox[data-shape="round"] .checkbox__box {
+  border-radius: var(--border-radius-circular);
+}
+
+// The control line box uses the option label typography of its size; size 14
+// also draws the compact keyboard ring.
+.checkbox {
+  @include size-context.branches using ($size) {
+    $values: map.get($-sizes, $size);
+
+    @include -body($size);
+
+    .checkbox__box {
+      width: shared.choice-option($size, mark);
+      height: shared.choice-option($size, mark);
+    }
+
+    .checkbox__indicator .icon { font-size: shared.choice-option($size, check); }
+    .checkbox__indicator::before { width: map.get($values, mixed); }
+
+    @if $size == "14" {
+      @include focus-ring-when-keyboard {
+        > .checkbox__native:focus-visible + .checkbox__box {
+          outline: var(--border-width-1) var(--focus-ring-style) var(--focus-ring-color);
+          outline-offset: var(--focus-ring-offset-0);
+        }
+      }
+    }
+  }
+}
+
+// floating: a checkbox that stands over a picture or other content. The box
+// is a small floating surface: as large as its own 32px activation target at
+// every size, so what is seen is what is pressed, filled with the default
+// surface, with a 1px edge. A checked box keeps that edge round its fill, so
+// it reads over a picture of its own colour.
+.checkbox[data-floating] .checkbox__box {
+  width: var(--target-size-32);
+  height: var(--target-size-32);
+  border-radius: var(--border-radius-8);
+  background: var(--background-default);
+}
+
+.checkbox[data-floating] .checkbox__indicator .icon {
+  font-size: var(--dimension-24);
+}
+
+.checkbox[data-floating] .checkbox__indicator::before {
+  width: var(--dimension-16);
+}
+
+.checkbox[data-floating] > .checkbox__native#{$-mixed} + .checkbox__box .checkbox__indicator::before {
+  height: var(--border-width-2);
+}
+
+.checkbox[data-floating][data-shape="round"] .checkbox__box {
+  border-radius: var(--border-radius-circular);
+}
+
+.checkbox[data-floating] > .checkbox__native#{$-marked} + .checkbox__box {
+  border-color: var(--background-default);
+}
+
+// The row is as tall as the box. With its label hidden it is the box alone:
+// no side room and no floor under the box's own width.
+.checkbox-field:has(> .checkbox[data-floating]) {
+  min-block-size: var(--target-size-32);
+}
+
+.checkbox-field[data-label-hidden]:has(> .checkbox[data-floating]) {
+  min-inline-size: var(--dimension-0);
+  padding-inline: var(--spacing-0);
+}
+
+.checkbox[data-click-area="control"] .checkbox__native {
+  inset: 50% auto auto 50%;
+  inline-size: var(--target-size-32);
+  block-size: var(--target-size-32);
+  translate: -50% -50%;
+}
+
+.checkbox__indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity var(--enter-150),
+    transform var(--enter-150);
+}
+
+// Most selectors below weigh what their :has() form weighed. Where one does
+// not, no rule that sets the same property on the same element lies between
+// the two weights, so the states keep their order of winning.
+.checkbox > .checkbox__native#{$-marked} + .checkbox__box {
+  border-color: var(--action-primary);
+  background: var(--action-primary);
+}
+
+.checkbox__native#{$-marked} + .checkbox__box .checkbox__indicator {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checkbox__native#{$-mixed} + .checkbox__box .checkbox__indicator .icon {
+  display: none;
+}
+
+.checkbox__native#{$-mixed} + .checkbox__box .checkbox__indicator::before {
+  content: "";
+  height: var(--border-width-1);
+  border-radius: var(--border-radius-4);
+  background: currentColor;
+}
+
+// Hover strengthens an empty box's edge. A checked or mixed box keeps its
+// filled edge, as on focus below, so no neutral ring appears around the fill.
+@media (hover: hover) {
+  .checkbox:not([data-readonly], [data-disabled]) .checkbox__native:hover:not(:disabled):not(#{$-marked}) + .checkbox__box {
+    border-color: var(--border-a60);
+  }
+}
+
+.checkbox:not([data-readonly], [data-disabled]) > .checkbox__native:active:not(:disabled) + .checkbox__box {
+  scale: var(--interaction-press-scale);
+}
+
+// Every focus modality keeps the stronger neutral edge, including readonly
+// controls. Checked, mixed, and invalid boxes keep their own state.
+.checkbox:not([data-invalid], [data-disabled]) > .checkbox__native:focus:not(:disabled, [aria-invalid="true"]):not(#{$-marked}) + .checkbox__box {
+  border-color: var(--border-a60);
+}
+
+.checkbox:not([data-disabled]) > .checkbox__native[aria-invalid="true"]:not(:disabled) + .checkbox__box,
+.checkbox[data-invalid]:not([data-disabled]) > .checkbox__native:not(:disabled) + .checkbox__box {
+  border-width: var(--border-width-2);
+  border-color: var(--status-error);
+}
+
+.checkbox[data-invalid]:not([data-disabled]) > .checkbox__native#{$-marked}:not(:disabled) + .checkbox__box,
+.checkbox:not([data-disabled]) > .checkbox__native#{$-marked}[aria-invalid="true"]:not(:disabled) + .checkbox__box {
+  background: var(--status-error);
+  color: var(--foreground-inverse);
+}
+
+// The row says once that its checkbox is unavailable, by n-checkbox's
+// data-disabled copy or by its native input alone (class markup, a disabled
+// fieldset around it). Its text reads that through a style query, whichever
+// of checkbox and text comes first.
+.checkbox-field:has(> .checkbox[data-disabled]) {
+  --_checkbox-field-checkbox: disabled;
+}
+
+.checkbox-field:has(> .checkbox > .checkbox__native:disabled) {
+  --_checkbox-field-native: disabled;
+}
+
+// The component owns its opt-in to semantic composition ink. Keep these rules
+// in the component layer so its default field color cannot override them in
+// the published layered CSS. A disabled label keeps its unavailable ink.
+.typography-composition__checkbox[data-composition-foreground] > n-checkbox > .checkbox-field {
+  color: inherit;
+}
+
+@container not (style(--_checkbox-field-checkbox: disabled) or style(--_checkbox-field-native: disabled)) {
+  .typography-composition__checkbox[data-composition-foreground] > n-checkbox > .checkbox-field .checkbox-label {
+    color: inherit;
+  }
+}
+
+// Option labels keep default ink unless a Text Composition supplies their
+// foreground, also when invalid: the box edge and the error message carry the
+// error, as on Radio. Unavailable ink retains priority below.
+// Rules later in the stylesheet ink a label too: a Text Composition
+// foreground, and Composer's and Subscribe's labels. The unavailable ink names
+// those cases, so it still outweighs them.
+@container style(--_checkbox-field-checkbox: disabled) or style(--_checkbox-field-native: disabled) {
+  .checkbox-field,
+  :is(.composer__context, .composer__settings [data-composer-plan], .subscribe-pattern__consent) .checkbox-field {
+    > .checkbox-label,
+    > .checkbox-label[data-composition-foreground],
+    > .checkbox-content .checkbox-label {
+      color: var(--state-disabled-foreground);
+    }
+  }
+}
+
+.checkbox#{$-disabled},
+.checkbox[data-readonly] {
+  color: var(--state-disabled-foreground);
+}
+
+.checkbox[data-disabled] .checkbox__native,
+.checkbox > .checkbox__native:disabled,
+.checkbox[data-readonly] .checkbox__native {
+  cursor: not-allowed;
+}
+
+.checkbox[data-disabled] > .checkbox__native + .checkbox__box,
+.checkbox > .checkbox__native:disabled + .checkbox__box {
+  border-color: var(--border-a20);
+  background: var(--state-disabled-background);
+  color: var(--state-disabled-foreground);
+}
+
+.checkbox-label {
+  @include typography.text-box-trim;
+
+  display: inline-block;
+}
+
+.checkbox-label:not([data-composition-role]) {
+  @include typography.body-16-style;
+}
+
+// The option text and its Text Composition roles take the option size. The
+// composition keeps its roles in the markup; these branches paint each role's
+// per size type, and an omitted size also paints the composition's gaps.
+.checkbox {
+  @include size-context.branches using ($size) {
+    + .checkbox-label,
+    ~ .checkbox-content .checkbox-label:not([data-composition-role]),
+    ~ .checkbox-content [data-composition-role] {
+      @include -body($size);
+    }
+  }
+
+  @include size-context.omitted using ($size) {
+    ~ .checkbox-content.typography-composition > .typography-composition__line {
+      column-gap: map.get($-sizes, $size, content-gap);
+      row-gap: map.get($-sizes, $size, content-gap);
+    }
+
+    ~ .checkbox-content.typography-composition > .typography-composition__line + .typography-composition__line {
+      margin-block-start: map.get($-sizes, $size, content-gap);
+    }
+  }
+}
+
+.checkbox-label--visually-hidden {
+  @include mixins.visually-hidden;
+}
+
+.checkbox-content {
+  display: inline-grid;
+}
+
+.checkbox-content:not(.typography-composition) {
+  gap: var(--spacing-12);
+}
+
+.checkbox {
+  @include size-context.branches using ($size) {
+    ~ .checkbox-content:not(.typography-composition) { gap: map.get($-sizes, $size, content-gap); }
+  }
+}
+
+// Description is help, not the name: label size in dim3.
+.checkbox-description {
+  @include typography.text-box-trim;
+
+  color: var(--foreground-dim3);
+}
+
+.checkbox-description:not([data-composition-role]) {
+  @include typography.body-16-style;
+}
+
+.checkbox {
+  @include size-context.branches using ($size) {
+    ~ .checkbox-content .checkbox-description:not([data-composition-role]) { @include -body($size); }
+  }
+}
+
+// Native Checkbox group spacing follows the direct options' size. A native
+// legend sits outside the grid/flex layout, so its separation uses a margin;
+// the help is a grid item, so the option gap already separates it from the
+// first option. The legend's option gap is one value at every size.
+@mixin checkbox-group-spacing($spec) {
+  gap: var(#{shared.$choice-option-gap}) var(#{map.get($spec, option-inline-gap)});
+}
+
+// A described question uses the Field-family label → description gap.
+@mixin -described-legend($spec) {
+  > legend:has(+ .field-description:not([hidden])) {
+    margin-block-end: var(#{map.get($spec, metadata-gap)});
+  }
+}
+
+[data-checkbox-group] {
+  // What the group holds, said once on it and read by its legend and options
+  // through style queries, so no rule on a child carries a :has().
+  // A group can sit inside another group's Field, so every group states each.
+  --_checkbox-group-option-14: none;
+  --_checkbox-group-option-16: none;
+  --_checkbox-group-option-18: none;
+  --_checkbox-group-omitted-option: none;
+  --_checkbox-group-parent: none;
+
+  display: grid;
+  @include checkbox-group-spacing(map.get(shared.$choice-group-sizes, "16"));
+
+  > legend {
+    margin-block-end: var(#{shared.$choice-option-gap});
+  }
+
+  @include -described-legend(map.get(shared.$choice-group-sizes, "16"));
+}
+
+// A class markup option keeps its intrinsic width in a column, as an
+// n-checkbox host does, so its label stays beside its box.
+[data-checkbox-group] > .checkbox-field {
+  justify-self: start;
+}
+
+[data-checkbox-group][data-orientation="horizontal"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+// The legend takes its own line; its separation comes from the shared question
+// rules above, so a horizontal group with a description keeps the same gap.
+[data-checkbox-group][data-orientation="horizontal"] > legend,
+[data-checkbox-group][data-orientation="horizontal"] > .field-description {
+  flex-basis: var(--track-full);
+}
+
+// The largest option size wins by source order, so every rule keeps one
+// specificity (:where() holds the Field tests). An omitted option counts its
+// sized Field, else the context, else 16; the omitted base sits after the 14
+// rule so a context or a larger option still outranks it. The group says
+// which options it holds; its legend reads that in the same order, and reads
+// the context the group's own children read, as it did through :has().
+@function -group-match($size: null) {
+  $field: "> n-field > .field > .field__control > n-checkbox > .checkbox-field >";
+  @if $size {
+    $control: '.checkbox[data-size="#{$size}"]';
+    @return ':has(> n-checkbox > .checkbox-field > #{$control}, > .checkbox-field > #{$control}, #{$field} #{$control}, > n-field:where([size="#{$size}"]) > .field > .field__control > n-checkbox > .checkbox-field > .checkbox:not([data-size]))';
+  }
+  $control: ".checkbox:not([data-size])";
+  @return ":has(> n-checkbox > .checkbox-field > #{$control}, > .checkbox-field > #{$control}, > n-field:where(:not([size])) > .field > .field__control > n-checkbox > .checkbox-field > #{$control})";
+}
+
+@each $size, $spec in shared.$choice-group-sizes {
+  [data-checkbox-group]#{-group-match($size)} {
+    --_checkbox-group-option-#{$size}: present;
+
+    @include checkbox-group-spacing($spec);
+  }
+
+  @container style(--_checkbox-group-option-#{$size}: present) {
+    [data-checkbox-group] {
+      @include -described-legend($spec);
+    }
+  }
+
+  @if $size == "14" {
+    [data-checkbox-group]#{-group-match()} {
+      --_checkbox-group-omitted-option: present;
+
+      @include checkbox-group-spacing(map.get(shared.$choice-group-sizes, "16"));
+    }
+
+    @container style(--_checkbox-group-omitted-option: present) {
+      [data-checkbox-group] {
+        @include -described-legend(map.get(shared.$choice-group-sizes, "16"));
+      }
+    }
+  }
+
+  @if $size != "16" {
+    @container style(--size-context: #{$size}) {
+      [data-checkbox-group]#{-group-match()} {
+        @include checkbox-group-spacing($spec);
+      }
+    }
+
+    @container style(--size-context: #{$size}) and style(--_checkbox-group-omitted-option: present) {
+      [data-checkbox-group] {
+        @include -described-legend($spec);
+      }
+    }
+  }
+}
+
+// Select-all hierarchy belongs to the group layout, not the checkbox glyph:
+// the indented children carry it, so the parent row keeps the same
+// size-selected rhythm as every other option.
+[data-checkbox-group]:has(> [data-checkbox-parent]) {
+  --_checkbox-group-parent: present;
+}
+
+@container style(--_checkbox-group-parent: present) {
+  [data-checkbox-group]:not([data-orientation="horizontal"]) > :is(n-checkbox, .checkbox-field):not([data-checkbox-parent]) {
+    margin-inline-start: var(--spacing-24);
+  }
+}
+
+// Horizontal choices keep their row layout below a full-width select-all row.
+[data-checkbox-group][data-orientation="horizontal"] > [data-checkbox-parent] {
+  flex-basis: var(--track-full);
+}
+
+// Indent the horizontal child row by the same side spacing as vertical children.
+[data-checkbox-group][data-orientation="horizontal"] > [data-checkbox-parent] + :is(n-checkbox, .checkbox-field) {
+  margin-inline-start: var(--spacing-24);
+}

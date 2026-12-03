@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/radio/radio.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Radio - nanaOS</title>
+  <meta name="description" content="Single selectable option with explicit state and validation attributes.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <style data-component-preview-style="radio">
+      body[data-page="components-radio"] [data-preview="variants"] .data-table--preview > tbody > tr > th[scope="row"] {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      [data-playground-id="radio-playground"] .playground__preview.recipe-playground-preview:has(> n-radio-group[kind="card"]) {
+        padding: var(--spacing-40);
+      }
+      body[data-page="components-radio"] [data-playground-id="radio-playground"] .playground__preview.recipe-playground-preview:has(> :is(n-radio, n-radio-group)[kind="list"]) {
+        inline-size: 100%;
+        max-inline-size: var(--container-320);
+      }
+      body[data-page="components-radio"] :is(n-radio-group, n-radio)[kind="list"] {
+        inline-size: var(--container-320);
+        max-inline-size: 100%;
+      }
+    </style>
+</head>
+<body data-page="components-radio" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Radio</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Radio</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Single selectable option with explicit state and validation attributes.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="radio" data-pattern-live-preview-label="Radio">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Radio preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="radio-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="legacy-build-template" data-playground-source="scripts/catalog/recipe-pages/form-controls.mjs#radioPlaygroundHtmlTemplate" data-mode="single" aria-label="Radio playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+          <div class="playground__modes tab-group" role="tablist" aria-label="Playground mode">
+            <button type="button" class="playground__mode tab" data-mode-target="single" role="tab" aria-selected="true" tabindex="0">Single</button>
+            <button type="button" class="playground__mode tab" data-mode-target="group" role="tab" aria-selected="false" tabindex="-1">Group</button>
+            </div>
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-radio checked label="Pro"></n-radio></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <div class="playground__mode-control" role="group" aria-label="mode"><n-radio-group label="mode" name="mode" value="single" orientation="horizontal"><n-radio size="14" name="mode" value="single" label="Single" checked><span>Single</span></n-radio>
+                  <n-radio size="14" name="mode" value="group" label="Group"><span>Group</span></n-radio></n-radio-group></div>
+
+                  <div class="configuration__fields field-group" data-mode-only="single" data-playground-section="radio-props">
+                  <n-field data-mode-only="single" class="configuration__field" label="appearance" data-variant-note="appearance">
+                    <span slot="label" class="configuration__label">appearance</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="appearance"></n-toggle-group>
+                  </n-field>
+
+                  <input type="hidden" data-prop="label" value="Pro">
+
+                  <n-field data-mode-only="single" class="configuration__field" label="description" orientation="horizontal"  data-playground-info="Description: off keeps the option label only. On adds accessible supporting text below it in every kind. List help is one body size smaller and uses foreground-dim3. The Playground control is boolean; the generated description value remains text.">
+                    <span slot="label" class="configuration__label">description</span>
+                  <n-switch size="14" data-prop="descriptionEnabled" label=""></n-switch>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="size"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="kind">
+                    <span slot="label" class="configuration__label">kind</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="base:base|card:card|list:list" value="base" default-value="base" data-prop="kind"></n-toggle-group>
+                  </n-field>
+                  </div>
+                  <div class="configuration__field-set-group" data-field-gap="24" data-mode-only="group">
+                  <n-field-set class="configuration__field-set" kind="section" data-mode-only="group" data-playground-section="radio-group-props">
+                    <span slot="legend" class="configuration__legend">Radio Group Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field data-mode-only="group" class="configuration__field" label="appearance" data-variant-note="appearance">
+                    <span slot="label" class="configuration__label">appearance</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="groupAppearance"></n-toggle-group>
+                  </n-field>
+
+                  <input type="hidden" data-prop="groupLegend" value="Which plan fits your team?">
+
+                  <n-field data-mode-only="group" class="configuration__field" label="description" orientation="horizontal"  data-playground-info="Description: off keeps the group legend only. On adds the optional public description API directly below the legend and connects it to the radiogroup as its accessible description. The Playground control is boolean; the generated description value remains text.">
+                    <span slot="label" class="configuration__label">description</span>
+                  <n-switch size="14" data-prop="groupDescriptionEnabled" label=""></n-switch>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="orientation">
+                    <span slot="label" class="configuration__label">orientation</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="vertical:vertical|horizontal:horizontal" value="vertical" default-value="vertical" data-prop="groupOrientation"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="kind">
+                    <span slot="label" class="configuration__label">kind</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="base:base|card:card|list:list" value="base" default-value="base" data-prop="groupKind"></n-toggle-group>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-mode-only="group" data-playground-section="radio-props">
+                    <span slot="legend" class="configuration__legend">Radio Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field data-mode-only="group" class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="childSize"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="description" orientation="horizontal"  data-playground-info="Description: off keeps every option at label only. On adds each option's optional public description API. The Playground control is boolean; the generated description values remain text.">
+                    <span slot="label" class="configuration__label">description</span>
+                  <n-switch size="14" data-prop="childDescriptionEnabled" label=""></n-switch>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  </div>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Radio AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Radio with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Radio","tag":"n-radio","hasSlot":true,"props":[{"name":"appearance","attribute":"appearance","description":"neutral uses System selection; brand uses Brand action colors for base/card markers and rings.","default":"neutral","boolean":false},{"name":"label","attribute":"label","description":"Visible option label (card title).","default":"Pro","boolean":false},{"name":"description","attribute":"description","description":"Optional option description below the label in every kind.","default":"","boolean":false},{"name":"size","attribute":"size","description":"Radio control and label size in pixels.","default":"16","boolean":false},{"name":"kind","attribute":"kind","description":"Option structure.","default":"base","boolean":false},{"name":"showLabel","attribute":"show-label","description":"Shows the label visibly.","default":"true","boolean":true},{"name":"checked","attribute":"checked","description":"Current checked state.","default":"true","boolean":true},{"name":"readOnly","attribute":"read-only","description":"Prevent user mutation while preserving the current value.","default":"false","boolean":true},{"name":"required","attribute":"required","description":"Mark the control required for forms.","default":"false","boolean":true},{"name":"name","attribute":"name","description":"Native form field name.","default":"","boolean":false},{"name":"value","attribute":"value","description":"Submitted value when checked.","default":"on","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Radio playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="radio-playground">&lt;n-radio checked label=&quot;Pro&quot;&gt;&lt;/n-radio&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html">{{#modeSingle}}<n-radio appearance="{{appearance}}" size="{{size}}" kind="{{kind}}"{{#kindCard}} label="Virtual Machine"{{/kindCard}}{{^kindCard}}{{#label}} label="{{label}}"{{/label}}{{/kindCard}}{{#descriptionEnabled}} description="{{#kindCard}}Access a managed virtual machine.{{/kindCard}}{{^kindCard}}Shared workspaces for growing teams.{{/kindCard}}"{{/descriptionEnabled}}></n-radio>{{/modeSingle}}{{#modeGroup}}<n-radio-group appearance="{{groupAppearance}}" legend="{{groupLegend}}"{{#groupDescriptionEnabled}} description="You can change plans at any time."{{/groupDescriptionEnabled}} name="plan" value="pro" orientation="{{groupOrientation}}" kind="{{groupKind}}"><n-radio size="{{childSize}}" value="free" label="Free"{{#childDescriptionEnabled}} description="A lightweight setup for trying the workflow."{{/childDescriptionEnabled}}></n-radio><n-radio size="{{childSize}}" value="pro" label="Pro"{{#childDescriptionEnabled}} description="Shared workspaces and stronger controls for growing teams."{{/childDescriptionEnabled}}></n-radio><n-radio size="{{childSize}}" value="enterprise" label="Enterprise"{{#childDescriptionEnabled}} description="Advanced governance for larger organizations."{{/childDescriptionEnabled}}></n-radio></n-radio-group>{{/modeGroup}}</script>
+            <script type="text/plain" data-format="scss">@use "src/components/radio/radio.tokens";
+@use "src/components/radio/radio";
+@use "src/components/radio-group/radio-group.tokens";
+@use "src/components/radio-group/radio-group";
+
+.radio-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{{#modeSingle}}{
+  "component": "Radio",
+  "properties": {
+    "appearance": "{{appearance}}",
+    "label": "{{#kindCard}}Virtual Machine{{/kindCard}}{{^kindCard}}{{label}}{{/kindCard}}",
+    "description": "{{#descriptionEnabled}}{{#kindCard}}Access a managed virtual machine.{{/kindCard}}{{^kindCard}}Shared workspaces for growing teams.{{/kindCard}}{{/descriptionEnabled}}",
+    "size": "{{size}}",
+    "kind": "{{kind}}"
+  }
+}{{/modeSingle}}{{#modeGroup}}{
+  "component": "RadioGroup",
+  "properties": {
+    "appearance": "{{groupAppearance}}",
+    "legend": "{{groupLegend}}",
+    "description": "{{#groupDescriptionEnabled}}You can change plans at any time.{{/groupDescriptionEnabled}}",
+    "name": "plan",
+    "orientation": "{{groupOrientation}}",
+    "kind": "{{groupKind}}"
+  },
+  "children": {
+    "size": "{{childSize}}",
+    "content": "{{#childDescriptionEnabled}}label + description{{/childDescriptionEnabled}}{{^childDescriptionEnabled}}label{{/childDescriptionEnabled}}"
+  }
+}{{/modeGroup}}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Radio</code>:</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Radio composition tree" copy-label="Copy Radio composition tree">Radio&#10;└─ default slot (span.radio-label)</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Radio preview examples">
+            <section class="preview-table" aria-labelledby="radio-default-style-title">
+              <h4 id="radio-default-style-title" class="typography-title-16 preview-table__heading">Selected</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Radio selected preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-radio checked label="Pro"></n-radio>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Radio selected properties">
+                    <div><dt>checked=</dt><dd>true</dd></div>
+                    <div><dt>label=</dt><dd>Pro</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="radio" aria-labelledby="radio-radio-preview-title">
+              <h4 id="radio-radio-preview-title" class="typography-title-16 preview-table__heading">Radio</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Radio radio preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Selected</th>
+                    <td><div class="data-table__preview-items">
+                      <n-radio checked label="Pro"></n-radio>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Unchecked</th>
+                    <td><div class="data-table__preview-items">
+                      <n-radio label="Free"></n-radio>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">With description</th>
+                    <td><div class="data-table__preview-items">
+                      <n-radio label="Pro" description="For advanced teams."></n-radio>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="variants" aria-labelledby="radio-variants-preview-title">
+              <h4 id="radio-variants-preview-title" class="typography-title-16 preview-table__heading">Variants</h4>
+              <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Radio variants preview">
+                  <colgroup>
+                    <col data-width="fill" data-min-width="track-96" data-content-overflow="wrap">
+                    <col data-width="content" data-max-width="track-520">
+                  </colgroup>
+                  <tbody>
+                  <tr>
+                    <th scope="row">Card option</th>
+                    <td><div class="data-table__preview-items">
+                      <n-radio kind="card" checked label="Kubernetes" description="Run GPU workloads on a K8s cluster."></n-radio>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">List options</th>
+                    <td><div class="data-table__preview-items">
+                      <n-radio-group label="Workspace" name="radio-list-workspace" value="team" kind="list"><n-radio value="team" label="Team" description="Shared"></n-radio><n-radio value="personal" label="Personal" description="Free"></n-radio></n-radio-group>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Question, base, card and list options · click or Tab</th>
+                    <td><div class="data-table__preview-items">
+                      <div class="field-group"><n-radio-group legend="Which plan?" description="Each option keeps its own label and optional description." name="radio-content-plan" value="team"><n-radio value="personal" label="Personal" description="One member and private projects."></n-radio><n-radio value="team" label="Team" description="Shared projects and roles."></n-radio></n-radio-group><n-radio-group legend="Which plan card?" description="Card options share the same label and description contract." name="radio-content-cards" value="team" kind="card"><n-radio value="personal" label="Personal" description="One member and private projects."></n-radio><n-radio value="team" label="Team" description="Shared projects and roles."></n-radio></n-radio-group><n-radio-group legend="Which plan list?" description="List options place smaller supporting text below the label and show a trailing check." name="radio-content-list" value="team" kind="list"><n-radio value="personal" label="Personal" description="One member and private projects."></n-radio><n-radio value="team" label="Team" description="Shared projects and roles."></n-radio></n-radio-group></div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="sizes" aria-labelledby="radio-sizes-preview-title">
+              <h4 id="radio-sizes-preview-title" class="typography-title-16 preview-table__heading">Sizes</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Radio sizes preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Size 14</th>
+                    <td><div class="data-table__preview-items">
+                      <n-radio size="14" label="Compact option"></n-radio>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Size 16</th>
+                    <td><div class="data-table__preview-items">
+                      <n-radio size="16" label="Default option"></n-radio>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Size 18</th>
+                    <td><div class="data-table__preview-items">
+                      <n-radio size="18" label="Large option"></n-radio>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="states" aria-labelledby="radio-states-preview-title">
+              <h4 id="radio-states-preview-title" class="typography-title-16 preview-table__heading">States</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Radio states preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Disabled</th>
+                    <td><div class="data-table__preview-items">
+                      <n-radio disabled label="Unavailable"></n-radio>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="status" aria-labelledby="radio-status-preview-title">
+              <h4 id="radio-status-preview-title" class="typography-title-16 preview-table__heading">Status</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Radio status preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Invalid</th>
+                    <td><div class="data-table__preview-items">
+                      <n-radio invalid label="Choose one"></n-radio>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="appearance" aria-labelledby="radio-appearance-preview-title">
+              <h4 id="radio-appearance-preview-title" class="typography-title-16 preview-table__heading">Appearance</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Radio appearance preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">brand</th>
+                    <td><div class="data-table__preview-items">
+                      <n-radio appearance="brand" label="Team" value="team" checked></n-radio>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Radio relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Radio used in references">
+                      <n-tag>Form</n-tag>
+                      <n-tag>Playground</n-tag>
+                      <a href="../patterns/search-dialog.html"><n-tag>Search Dialog</n-tag></a>
+                      <n-tag>Selection List</n-tag>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="radio-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="radio-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Radio</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Single selectable input with native labeling and explicit state attributes.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Radio API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>slots</code></td>
+                      <td class="recipe-api__values"><span>Space-separated selection:</span> <span class="recipe-api__value"><code>label</code></span> <span class="recipe-api__value"><code>start-icon</code></span> <span class="recipe-api__value"><code>end-icon</code></span> <span class="recipe-api__value"><code>avatar</code></span> <span class="recipe-api__value"><code>start-tag</code></span> <span class="recipe-api__value"><code>end-tag</code></span> <span class="recipe-api__value"><code>meta</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>compact</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>choice</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>emphasis</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>base</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>dim1</code></span> <span class="recipe-api__value"><code>dim2</code></span> <span class="recipe-api__value"><code>dim3</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>border-radius</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>0</code></span> <span class="recipe-api__value"><code>8</code></span> <span class="recipe-api__value"><code>16</code></span> <span class="recipe-api__value"><code>24</code></span> <span class="recipe-api__value"><code>32</code></span> <span class="recipe-api__value"><code>800</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>accessory</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>none</code></span> <span class="recipe-api__value" data-default><code>start</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>end</code></span> <span class="recipe-api__value"><code>both</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>start-accessory-vertical-align</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>start</code></span> <span class="recipe-api__value" data-default><code>center</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>end</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>end-accessory-vertical-align</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>start</code></span> <span class="recipe-api__value" data-default><code>center</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>end</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>width</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>full</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>content</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>divider-style</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>solid</code></span> <span class="recipe-api__value"><code>dashed</code></span> <span class="recipe-api__value" data-default><code>none</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>truncate</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>none</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>ellipsis</code></span> <span class="recipe-api__value"><code>fade</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>reorder-handle</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>none</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>invisible</code></span> <span class="recipe-api__value"><code>auto-hide</code></span> <span class="recipe-api__value"><code>visible</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>reorder-style</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>live</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>indicator</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>drop-dot</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>start</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>both</code></span> <span class="recipe-api__value"><code>none</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>appearance</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>neutral</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>brand</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Option</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>description</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>kind</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>base</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>card</code></span> <span class="recipe-api__value"><code>list</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>show-label</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>checked</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>disabled</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>read-only</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>required</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>invalid</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>name</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>value</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>on</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="radio-group-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="radio-group-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Radio Group</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Coordinates value, roving focus, and keyboard selection across Radio children.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Radio Group API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>slots</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>compact</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>choice</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>emphasis</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>base</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>dim1</code></span> <span class="recipe-api__value"><code>dim2</code></span> <span class="recipe-api__value"><code>dim3</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>border-radius</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>0</code></span> <span class="recipe-api__value"><code>8</code></span> <span class="recipe-api__value"><code>16</code></span> <span class="recipe-api__value"><code>24</code></span> <span class="recipe-api__value"><code>32</code></span> <span class="recipe-api__value"><code>800</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>accessory</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>none</code></span> <span class="recipe-api__value" data-default><code>start</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>end</code></span> <span class="recipe-api__value"><code>both</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>start-accessory-vertical-align</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>start</code></span> <span class="recipe-api__value" data-default><code>center</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>end</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>end-accessory-vertical-align</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>start</code></span> <span class="recipe-api__value" data-default><code>center</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>end</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>width</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>full</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>content</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>divider-style</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>solid</code></span> <span class="recipe-api__value"><code>dashed</code></span> <span class="recipe-api__value" data-default><code>none</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>truncate</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>none</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>ellipsis</code></span> <span class="recipe-api__value"><code>fade</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>reorder-handle</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>none</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>invisible</code></span> <span class="recipe-api__value"><code>auto-hide</code></span> <span class="recipe-api__value"><code>visible</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>reorder-style</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>live</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>indicator</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>drop-dot</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>start</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>both</code></span> <span class="recipe-api__value"><code>none</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>appearance</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>neutral</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>brand</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Radio group</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>legend</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>description</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>name</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>value</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>orientation</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>vertical</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>horizontal</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>kind</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>base</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>card</code></span> <span class="recipe-api__value"><code>list</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>disabled</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>required</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>invalid</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+  <script type="module">
+      // The mode radio the template reads exists only once the hidden carrier's
+      // Radio Group and Radios have rendered (each host is then hydrated). A sync
+      // that runs earlier, such as a ?mode= load or a tab chosen during
+      // hydration, checks the radio as soon as the carrier is ready.
+      function onModeCarrierReady(playground, sync) {
+        const hosts = Array.from(playground.querySelectorAll(".playground__mode-control :is(n-radio-group, n-radio)"));
+        const ready = () => hosts.every((host) => host.classList.contains("hydrated"));
+        if (ready()) {
+          sync();
+          return;
+        }
+        const observer = new MutationObserver(() => {
+          if (!ready()) return;
+          observer.disconnect();
+          sync();
+        });
+        hosts.forEach((host) => observer.observe(host, { attributes: true, attributeFilter: ["class"] }));
+      }
+
+      function syncPlaygroundMode(playground, mode) {
+        playground.dataset.mode = mode;
+        onModeCarrierReady(playground, () => {
+          // A later tab choice supersedes a sync that was still waiting.
+          if (playground.dataset.mode !== mode) return;
+          const radio = playground.querySelector(`input[name="mode"][value="${mode}"]`);
+          if (radio && !radio.checked) {
+            radio.checked = true;
+            radio.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        });
+        playground.querySelectorAll("[data-mode-target]").forEach((btn) => {
+          const active = btn.dataset.modeTarget === mode;
+          btn.setAttribute("aria-selected", String(active));
+          btn.tabIndex = active ? 0 : -1;
+        });
+      }
+
+      function initPlaygroundModes() {
+        const playground = document.querySelector('[data-playground-id="radio-playground"]');
+        if (!playground) return;
+        const tabs = Array.from(playground.querySelectorAll("[data-mode-target]"));
+        playground.addEventListener("click", (event) => {
+          const btn = event.target.closest("[data-mode-target]");
+          if (!btn || !playground.contains(btn)) return;
+          syncPlaygroundMode(playground, btn.dataset.modeTarget);
+        });
+        playground.addEventListener("keydown", (event) => {
+          const btn = event.target.closest("[data-mode-target]");
+          if (!btn || !playground.contains(btn)) return;
+          const tabs = Array.from(playground.querySelectorAll("[data-mode-target]"));
+          const index = tabs.indexOf(btn);
+          const last = tabs.length - 1;
+          const orientation = btn.closest('[role="tablist"]')?.getAttribute("aria-orientation") || "horizontal";
+          let nextIndex = index;
+          if ((orientation === "horizontal" && event.key === "ArrowRight") || (orientation === "vertical" && event.key === "ArrowDown")) nextIndex = index === last ? 0 : index + 1;
+          else if ((orientation === "horizontal" && event.key === "ArrowLeft") || (orientation === "vertical" && event.key === "ArrowUp")) nextIndex = index === 0 ? last : index - 1;
+          else if (event.key === "Home") nextIndex = 0;
+          else if (event.key === "End") nextIndex = last;
+          else if (event.key === "Enter" || event.key === " ") nextIndex = index;
+          else return;
+          event.preventDefault();
+          const next = tabs[nextIndex];
+          syncPlaygroundMode(playground, next.dataset.modeTarget);
+          next.focus();
+        });
+        const checked = playground.querySelector('input[name="mode"]:checked');
+        const requested = new URLSearchParams(window.location.search).get("mode");
+        const requestedTab = tabs.find((tab) => tab.dataset.modeTarget === requested);
+        syncPlaygroundMode(playground, requestedTab ? requested : checked?.value || playground.dataset.mode || "single");
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initPlaygroundModes, { once: true });
+      } else {
+        initPlaygroundModes();
+      }
+    </script>
+  <script type="module">
+      /**
+   * Capture author-owned light DOM before the first render, before slot
+   * projection moves the authored nodes into the rendered tree.
+   */
+  function snapshotAuthoredChildNodes(host) {
+      const NodeType = host.ownerDocument?.defaultView?.Node;
+      const getter = NodeType && host instanceof NodeType
+          ? Object.getOwnPropertyDescriptor(NodeType.prototype, "childNodes")?.get
+          : undefined;
+      return Array.from(getter ? getter.call(host) : host.childNodes);
+  }
+  /** Returns null for a blank or missing selection; each component decides what null shows. */
+  function resolveContentSlots(value, rules) {
+      if (value == null || !value.trim())
+          return null;
+      if (value.trim() === "none" && rules.allowEmpty)
+          return [];
+      const incoming = value.trim().split(/[\s,]+/);
+      const unsupported = incoming.filter((slot) => !rules.values.includes(slot));
+      if (unsupported.length) {
+          throw new RangeError(`Unsupported content slots: ${unsupported.join(", ")}. Expected ${rules.values.join(", ")}.`);
+      }
+      const selected = new Set(incoming);
+      for (const slot of rules.standalone ?? []) {
+          if (selected.has(slot) && selected.size > 1) {
+              throw new RangeError(`Content slot "${slot}" must be used alone.`);
+          }
+      }
+      for (const group of rules.exclusive ?? []) {
+          const winner = incoming.filter((slot) => group.includes(slot)).pop();
+          if (winner)
+              for (const slot of group)
+                  if (slot !== winner)
+                      selected.delete(slot);
+      }
+      for (const slot of rules.required ?? [])
+          selected.add(slot);
+      if (rules.singleWhenLabelHidden && !selected.has("label") && selected.size > 1) {
+          const winner = incoming.filter((slot) => selected.has(slot)).pop();
+          selected.clear();
+          if (winner)
+              selected.add(winner);
+      }
+      return rules.values.filter((slot) => selected.has(slot));
+  }
+
+      const contentSlotsRoot = document.querySelector('[data-playground-id="radio-playground"]');
+      const savedContentSelections = new WeakMap();
+      function syncContentSlotControls(event) {
+        if (!contentSlotsRoot || (event && !contentSlotsRoot.contains(event.target))) return;
+        contentSlotsRoot.querySelectorAll('[data-content-slot-rules]').forEach((fieldset) => {
+          const rules = JSON.parse(fieldset.dataset.contentSlotRules);
+          const owner = fieldset.dataset.contentSlotOwner;
+          const inputs = Array.from(fieldset.querySelectorAll('n-checkbox[data-value]'));
+          const changed = event?.composedPath?.().find((node) => node?.matches?.('n-checkbox[data-value]'))
+            || event?.target?.closest?.('n-checkbox[data-value]');
+          const target = inputs.includes(changed) ? changed : null;
+          let selected = inputs.filter((input) => input.checked === undefined ? input.hasAttribute("checked") : Boolean(input.checked)).map((input) => input.dataset.value);
+          if (target?.checked) selected = [...selected.filter((value) => value !== target.dataset.value), target.dataset.value];
+          const standalone = rules.standalone || [];
+          if (target && standalone.includes(target.dataset.value) && !target.checked) {
+            selected = savedContentSelections.get(fieldset) || selected;
+            savedContentSelections.delete(fieldset);
+          }
+          const trailingControl = contentSlotsRoot.querySelector('[data-playground-controls] [data-prop="' + fieldset.dataset.contentSlotTrailing + '"]');
+          const trailing = String(trailingControl?.value ?? trailingControl?.getAttribute("value") ?? "") || "none";
+          if (owner === "chip" && trailing !== "none") selected = selected.filter((value) => value !== "end-icon");
+          const solo = selected.find((value) => standalone.includes(value));
+          if (solo) {
+            const previous = selected.filter((value) => !standalone.includes(value));
+            if (previous.length) savedContentSelections.set(fieldset, previous);
+            selected = [solo];
+          } else if (owner === "button" && !selected.includes("label")) {
+            selected.unshift("label");
+          }
+          const normalized = !selected.length && rules.allowEmpty
+            ? []
+            : resolveContentSlots((selected.length ? selected : rules.defaults).join(" "), rules) || rules.defaults;
+          inputs.forEach((input) => {
+            const checked = normalized.includes(input.dataset.value);
+            const disabled = (rules.required || []).includes(input.dataset.value) || (solo && input.dataset.value !== solo) || (owner === "button" && !solo && input.dataset.value === "label") || (owner === "chip" && trailing !== "none" && input.dataset.value === "end-icon");
+            input.checked = checked;
+            input.toggleAttribute("checked", checked);
+            input.disabled = disabled;
+            input.toggleAttribute("disabled", disabled);
+          });
+        });
+      }
+      document.addEventListener("input", syncContentSlotControls, { capture: true });
+      document.addEventListener("change", syncContentSlotControls, { capture: true });
+      document.addEventListener("checkbox-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("toggle-group-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("select-change", syncContentSlotControls, { capture: true });
+      syncContentSlotControls();
+    </script>
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+{
+  "_generated": "Generated from src/components/pagination/pagination.recipe.ts. Do not edit by hand.",
+  "name": "Pagination",
+  "slug": "pagination",
+  "reconciliation": {
+    "signals": [
+      "pagination",
+      "pager",
+      "paginator",
+      "page-nav",
+      "slide-counter"
+    ]
+  },
+  "tag": "n-pagination",
+  "description": "Pagination navigation for moving between ordered result pages.",
+  "version": "3.0.0",
+  "source": "src/components/pagination/pagination.recipe.ts",
+  "summary": "Page navigation with numbered and compact counter kinds, current-page, disabled-link, and ellipsis semantics, plus a CSS Selection Glide marker for in-place page changes. Optional range text and a page-size Select serve lists a server pages; pagination-change says which page and page size the person asked for.",
+  "props": [
+    {
+      "name": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "default": "neutral",
+      "description": "neutral keeps the System current-page treatment; brand uses Brand ink and the Brand selected plane for the current page."
+    },
+    {
+      "name": "kind",
+      "type": [
+        "numbered",
+        "counter"
+      ],
+      "default": "numbered",
+      "description": "Pagination layout. numbered shows page links; counter shows 40px circular previous/next arrows with 20px icons around the current page count."
+    },
+    {
+      "name": "page",
+      "type": "string",
+      "default": "2",
+      "description": "Current page number."
+    },
+    {
+      "name": "pageCount",
+      "type": "string",
+      "default": "5",
+      "description": "Total page count."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "default": "",
+      "description": "Href template. {page} is replaced with the page number."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "pagination",
+      "description": "Accessible name for the pagination navigation landmark."
+    },
+    {
+      "name": "previousLabel",
+      "type": "string",
+      "default": "Previous",
+      "description": "Accessible control name for the previous step when kind=counter."
+    },
+    {
+      "name": "nextLabel",
+      "type": "string",
+      "default": "Next",
+      "description": "Accessible control name for the next step when kind=counter."
+    },
+    {
+      "name": "pageSize",
+      "attribute": "page-size",
+      "type": "string",
+      "default": "",
+      "systemIndex": true,
+      "description": "Number of rows on one page. It is the value the page-size Select shows and, with total, what the range text is computed from. Empty means the Pagination knows no page size. The HTML attribute is page-size."
+    },
+    {
+      "name": "pageSizes",
+      "attribute": "page-sizes",
+      "type": "string",
+      "default": "",
+      "systemIndex": true,
+      "description": "Page sizes the person may choose, separated by spaces or commas, for example 10 25 50 100. A non-empty list renders one Select (size 14) after the page links; the current pageSize joins the list when it is missing. Empty renders no Select. The HTML attribute is page-sizes."
+    },
+    {
+      "name": "total",
+      "type": "string",
+      "default": "",
+      "systemIndex": true,
+      "description": "Total number of rows across every page. With pageSize it renders the range text before the page links, for example 1–10 of 100. Empty renders no range text."
+    },
+    {
+      "name": "rangeLabel",
+      "attribute": "range-label",
+      "type": "string",
+      "default": "{start}–{end} of {total}",
+      "systemIndex": true,
+      "description": "Wording of the range text. {start}, {end} and {total} are replaced with the first row on the page, the last row on the page and the total, written in the number format of the nearest lang. Replace it for other wording or another language, for example Showing {start}–{end} of {total}. The HTML attribute is range-label."
+    },
+    {
+      "name": "pageSizeLabel",
+      "attribute": "page-size-label",
+      "type": "string",
+      "default": "Rows per page",
+      "systemIndex": true,
+      "description": "Text shown before the page-size Select and used as its accessible name. The HTML attribute is page-size-label."
+    }
+  ],
+  "variants": {
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "kind": [
+      "numbered",
+      "counter"
+    ]
+  },
+  "defaults": {
+    "appearance": "neutral",
+    "kind": "numbered",
+    "page": "2",
+    "pageCount": "5",
+    "href": "",
+    "label": "pagination",
+    "previousLabel": "Previous",
+    "nextLabel": "Next",
+    "pageSize": "",
+    "pageSizes": "",
+    "total": "",
+    "rangeLabel": "{start}–{end} of {total}",
+    "pageSizeLabel": "Rows per page"
+  },
+  "slots": [],
+  "tokens": {},
+  "events": [
+    {
+      "name": "pagination-change",
+      "detail": "{ page: number; pageSize: number | null; previousPage: number; previousPageSize: number | null }",
+      "description": "Fires when the person asks for another page (an unmodified click, Enter, on a page link or an enabled step) or chooses another page size. page is the page asked for; after a page-size choice it is the page that holds the first row of the page they were on. pageSize is null while page-size is empty. The Pagination changes nothing itself: load the rows, then set page, page-count, page-size and total. The event is cancelable: preventDefault() stops the link's own navigation, so a router can take over, and puts the Select back to page-size. Without a listener the links navigate through href as before."
+    }
+  ],
+  "previewGroupNotes": {
+    "Pagination": "Selection Glide moves the selected background when the current page changes in place. The catalog Playground syncs its same-page hash links into the preview state; package consumers keep link-first navigation and own page changes."
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "current",
+    "disabled"
+  ],
+  "capabilities": {
+    "surface": {
+      "surfaceState": {
+        "source": "src/capabilities/surface/state/_index.scss",
+        "states": [
+          "current-fill",
+          "hover",
+          "pressing",
+          "disabled"
+        ],
+        "selection": "aria-current=page; borderless Surface State selected fill travels above the independent hover track"
+      }
+    },
+    "interaction": {
+      "nativeControl": "anchor",
+      "focus": [
+        "focus-visible"
+      ],
+      "stateSync": [
+        "aria-current",
+        "aria-disabled"
+      ],
+      "pageSizeChoice": {
+        "host": "n-select",
+        "size": "14",
+        "optionsFrom": "page-sizes",
+        "valueFrom": "page-size",
+        "event": "pagination-change",
+        "changesState": false
+      }
+    },
+    "media": {
+      "icons": [
+        "chevron_left",
+        "chevron_right",
+        "more_horiz"
+      ],
+      "passiveOnly": true
+    },
+    "motion": {
+      "reducedMotion": "instant"
+    }
+  },
+  "accessibility": {
+    "ariaRequirements": [
+      "Root nav uses role='navigation' and aria-label='pagination'.",
+      "Current page link uses aria-current='page'.",
+      "Unavailable previous/next links use aria-disabled='true' and tabindex='-1'.",
+      "Ellipsis is aria-hidden with a visually hidden More pages label.",
+      "The range text is a polite status (role='status', aria-atomic='true'), so a page change made in place is announced.",
+      "The page-size Select is named by pageSizeLabel through aria-label; the same visible text before it is aria-hidden so it is read once."
+    ],
+    "keyboard": {
+      "pageLink.Enter": "Follow the link; pagination-change fires first and may cancel the navigation.",
+      "pageSizeSelect.Enter": "Open the page-size list; Enter or Space on an option chooses it and fires pagination-change."
+    },
+    "minTargetSize": "{target-size.semantic.32}",
+    "requiresFocusVisible": true
+  },
+  "semantics": {
+    "root": {
+      "element": "nav",
+      "class": "pagination",
+      "requiredAttributes": [
+        "role='navigation'",
+        "aria-label='pagination'"
+      ]
+    },
+    "content": {
+      "element": "ul",
+      "class": "pagination__content"
+    },
+    "item": {
+      "element": "li",
+      "class": "pagination__item"
+    },
+    "link": {
+      "element": "a",
+      "class": "pagination__link"
+    },
+    "ellipsis": {
+      "element": "span",
+      "class": "pagination__ellipsis",
+      "requiredAttributes": [
+        "aria-hidden='true'"
+      ]
+    },
+    "range": {
+      "element": "p",
+      "class": "pagination__range",
+      "purpose": "Range text before the page links, such as 1–10 of 100.",
+      "requiredAttributes": [
+        "role='status'",
+        "aria-atomic='true'"
+      ]
+    },
+    "size": {
+      "element": "div",
+      "class": "pagination__size",
+      "purpose": "Page-size choice after the page links: the visible label and one Select.",
+      "requiredChildren": [
+        ".pagination__size-label[aria-hidden='true']",
+        "n-select.pagination__size-select"
+      ]
+    }
+  },
+  "constraints": [
+    "appearance=brand paints the enabled current page with --brand-color-ink on the scope-swapped --state-selected-background, including the Selection Glide marker; hover and pressed use the Brand state planes. Other links, disabled steps, and keyboard focus retain System treatments. kind=counter keeps its neutral navigation controls.",
+    "Use anchors for pagination destinations. Application routers can intercept clicks, but markup remains link-first.",
+    "The current page is a state communicated with aria-current, not a disabled link.",
+    "Current page links reuse the borderless neutral Surface State selected fill. With CSS anchors, the fill travels above the independent hover/press track; enabled links stay transparent. Static fallback retains the selected fill on the link. Disabled steps suppress navigation as well as pointer feedback; class-only consumers must prevent disabled link activation.",
+    "Selection Glide uses CSS anchor positioning and the shared move intent when aria-current changes in place. Keep the pagination container mounted between page changes. Unsupported browsers retain a static current-page fill; full document navigation starts a new rendered state.",
+    "The catalog Playground intercepts its same-page page links only to keep the preview page prop and aria-current state in sync; the package component remains link-first and does not intercept consumer navigation.",
+    "Use Material Symbols chevron_left, chevron_right, arrow_back, arrow_forward, and more_horiz through .icon.",
+    "The Pagination reflects state and asks through pagination-change; it never pages, counts or loads. The consumer sets page, page-count, page-size and total after the rows change.",
+    "total with page-size renders the range text before the page links; page-sizes renders the page-size Select after them. With either one the row spreads: range at the start, page links between, page size at the end, and the parts wrap onto further lines in a narrow frame. With neither, the page links stay centered as before.",
+    "The page-size choice is one n-select at size 14 (the 32px frame of the page links), named by page-size-label. It shows the person's choice at once; the range text and the page links keep describing the rows on screen until the consumer sets the new values.",
+    "Link-first paging needs no script: every page link is an anchor whose href comes from the href template. pagination-change fires only for an unmodified primary click or Enter on a link that leads to another page, so opening a page in a new tab stays a plain link.",
+    "Components reference semantic tokens only — never primitives."
+  ],
+  "examples": [
+    {
+      "id": "brand-appearance",
+      "title": "brand",
+      "group": "Appearance",
+      "props": {
+        "appearance": "brand",
+        "page": "2",
+        "pageCount": "5"
+      },
+      "html": "<nav class=\"pagination\" data-appearance=\"brand\" aria-label=\"Pagination\"><ul class=\"pagination__content\"><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-1\">1</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-2\" aria-current=\"page\">2</a></li></ul></nav>",
+      "webComponentHtml": "<n-pagination appearance=\"brand\" page=\"2\" page-count=\"5\"></n-pagination>"
+    },
+    {
+      "id": "default",
+      "title": "Default",
+      "group": "Pagination",
+      "props": {
+        "page": "2",
+        "pageCount": "5"
+      },
+      "html": "<nav class=\"pagination\" role=\"navigation\" aria-label=\"pagination\"><ul class=\"pagination__content\"><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--previous\" href=\"#page-1\" aria-label=\"Go to previous page\"><span class=\"icon\" aria-hidden=\"true\">chevron_left</span></a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-1\">1</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-2\" aria-current=\"page\">2</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-3\">3</a></li><li class=\"pagination__item\"><span class=\"pagination__ellipsis\" aria-hidden=\"true\"><span class=\"icon\">more_horiz</span><span class=\"pagination__sr-only\">More pages</span></span></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-5\">5</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--next\" href=\"#page-3\" aria-label=\"Go to next page\"><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></a></li></ul></nav>",
+      "webComponentHtml": "<n-pagination page=\"2\" page-count=\"5\"></n-pagination>"
+    },
+    {
+      "id": "first-page",
+      "title": "First page",
+      "previewLabel": "state=previous-disabled",
+      "group": "State",
+      "props": {
+        "page": "1",
+        "pageCount": "4"
+      },
+      "html": "<nav class=\"pagination\" role=\"navigation\" aria-label=\"pagination\"><ul class=\"pagination__content\"><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--previous\" href=\"#page-1\" aria-disabled=\"true\" tabindex=\"-1\" aria-label=\"Go to previous page\"><span class=\"icon\" aria-hidden=\"true\">chevron_left</span></a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-1\" aria-current=\"page\">1</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-2\">2</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-3\">3</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--next\" href=\"#page-2\" aria-label=\"Go to next page\"><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></a></li></ul></nav>",
+      "webComponentHtml": "<n-pagination page=\"1\" page-count=\"4\"></n-pagination>"
+    },
+    {
+      "id": "last-page",
+      "title": "Last page",
+      "previewLabel": "state=next-disabled",
+      "group": "State",
+      "props": {
+        "page": "12",
+        "pageCount": "12"
+      },
+      "html": "<nav class=\"pagination\" role=\"navigation\" aria-label=\"pagination\"><ul class=\"pagination__content\"><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--previous\" href=\"#page-11\" aria-label=\"Go to previous page\"><span class=\"icon\" aria-hidden=\"true\">chevron_left</span></a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-1\">1</a></li><li class=\"pagination__item\"><span class=\"pagination__ellipsis\" aria-hidden=\"true\"><span class=\"icon\">more_horiz</span><span class=\"pagination__sr-only\">More pages</span></span></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-11\">11</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-12\" aria-current=\"page\">12</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--next\" href=\"#page-12\" aria-disabled=\"true\" tabindex=\"-1\" aria-label=\"Go to next page\"><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></a></li></ul></nav>",
+      "webComponentHtml": "<n-pagination page=\"12\" page-count=\"12\"></n-pagination>"
+    },
+    {
+      "id": "range-and-page-size",
+      "title": "Range and page size",
+      "group": "Server paging",
+      "props": {
+        "page": "1",
+        "pageCount": "10",
+        "pageSize": "10",
+        "pageSizes": "10 25 50 100",
+        "total": "100",
+        "label": "Articles pages"
+      },
+      "html": "<nav class=\"pagination\" role=\"navigation\" aria-label=\"Articles pages\" data-kind=\"numbered\" data-appearance=\"neutral\"><p class=\"pagination__range\" role=\"status\" aria-atomic=\"true\">1–10 of 100</p><ul class=\"pagination__content\"><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--previous\" href=\"#page-1\" aria-label=\"Go to previous page\" aria-disabled=\"true\" tabindex=\"-1\"><span class=\"icon\" aria-hidden=\"true\">chevron_left</span></a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-1\" aria-current=\"page\">1</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-2\">2</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-3\">3</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-4\">4</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-5\">5</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-6\">6</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-7\">7</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-8\">8</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-9\">9</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-10\">10</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--next\" href=\"#page-2\" aria-label=\"Go to next page\"><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></a></li></ul><div class=\"pagination__size\"><span class=\"pagination__size-label\" aria-hidden=\"true\">Rows per page</span><div class=\"select pagination__size-select\" data-size=\"14\"><button class=\"select__trigger\" type=\"button\" role=\"combobox\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Rows per page\"><span class=\"select__value\">10</span><span class=\"icon select__indicator\" aria-hidden=\"true\">chevron_right</span></button></div></div></nav>",
+      "webComponentHtml": "<n-pagination page=\"1\" page-count=\"10\" page-size=\"10\" page-sizes=\"10 25 50 100\" total=\"100\" label=\"Articles pages\" data-pagination-demo></n-pagination>"
+    },
+    {
+      "id": "range-label",
+      "title": "Range wording",
+      "group": "Server paging",
+      "props": {
+        "page": "1",
+        "pageCount": "10",
+        "pageSize": "10",
+        "total": "100",
+        "rangeLabel": "Showing {start}–{end} of {total}"
+      },
+      "html": "<nav class=\"pagination\" role=\"navigation\" aria-label=\"pagination\" data-kind=\"numbered\" data-appearance=\"neutral\"><p class=\"pagination__range\" role=\"status\" aria-atomic=\"true\">Showing 1–10 of 100</p><ul class=\"pagination__content\"><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--previous\" href=\"#page-1\" aria-label=\"Go to previous page\" aria-disabled=\"true\" tabindex=\"-1\"><span class=\"icon\" aria-hidden=\"true\">chevron_left</span></a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-1\" aria-current=\"page\">1</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-2\">2</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-3\">3</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-4\">4</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-5\">5</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-6\">6</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-7\">7</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-8\">8</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-9\">9</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--page\" href=\"#page-10\">10</a></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--next\" href=\"#page-2\" aria-label=\"Go to next page\"><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></a></li></ul></nav>",
+      "webComponentHtml": "<n-pagination page=\"1\" page-count=\"10\" page-size=\"10\" total=\"100\" range-label=\"Showing {start}–{end} of {total}\"></n-pagination>"
+    },
+    {
+      "id": "counter",
+      "title": "Counter",
+      "group": "Pagination",
+      "props": {
+        "kind": "counter",
+        "page": "2",
+        "pageCount": "3",
+        "label": "Pagination"
+      },
+      "html": "<nav class=\"pagination\" role=\"navigation\" aria-label=\"Pagination\" data-kind=\"counter\"><ul class=\"pagination__content\"><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--previous\" href=\"#page-1\" aria-label=\"Previous\"><span class=\"icon\" aria-hidden=\"true\">arrow_back</span></a></li><li class=\"pagination__item pagination__item--counter\"><span class=\"pagination__counter\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\">2 / 3</span></li><li class=\"pagination__item\"><a class=\"pagination__link pagination__link--next\" href=\"#page-3\" aria-label=\"Next\"><span class=\"icon\" aria-hidden=\"true\">arrow_forward</span></a></li></ul></nav>",
+      "webComponentHtml": "<n-pagination kind=\"counter\" page=\"2\" page-count=\"3\" label=\"Pagination\"></n-pagination>"
+    }
+  ]
+}

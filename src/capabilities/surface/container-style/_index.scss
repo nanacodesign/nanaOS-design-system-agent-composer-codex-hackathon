@@ -1,0 +1,92 @@
+@use "sass:list";
+@use "sass:map";
+@use "../../../foundations/semantics/surface/container-style" as tokens;
+
+// Container decoration is independent of placement, geometry, and row states.
+// Painted surfaces retain the shared automatic Surface background. Static
+// unmarked panels get its semantic fallback. plain is painted like the others
+// and only drops the border and the shadow; filled does the same behind a
+// transparent border of the outlined width, and filled-hairline adds the a10
+// hairline; transparent paints nothing.
+//
+// Every painted treatment publishes its resolved background as the internal
+// --nanaos-internal-surface-paint variable; marked panels publish
+// through the Surface rule, which also gives their fields their candidates, so
+// a marked treatment hands all three back to it (and undoes the fallback's
+// float below when an owner writes its own default for no value).
+// transparent paints nothing, so it explicitly inherits the nearest painted
+// ancestor's value: the base treatment's unmarked branch also matches
+// transparent panels and must not leak its fallback into them.
+@mixin treatment($value) {
+  border: var(--container-#{$value}-border);
+  box-shadow: var(--container-#{$value}-shadow);
+
+  @if $value == "transparent" {
+    --nanaos-internal-surface-paint: inherit;
+
+    background: transparent;
+  } @else {
+    &[data-surface] {
+      --nanaos-internal-surface-paint: revert-layer;
+      --nanaos-internal-field-background: revert-layer;
+      --nanaos-internal-field-chip-background: revert-layer;
+
+      background: revert-layer;
+    }
+
+    &:not([data-surface]) {
+      --nanaos-internal-surface-paint: var(--background-default);
+
+      background: var(--nanaos-internal-surface-paint);
+    }
+  }
+}
+
+// $set names the owner's set of treatments: "transparent" (outlined, elevated,
+// transparent), "plain" (outlined, elevated, plain) or "filled" (outlined,
+// elevated, filled, filled-hairline). An owner styles only the treatments its
+// API lists.
+@mixin container($set) {
+  @if not map.has-key(tokens.$sets, $set) {
+    @error "Unknown container style set: #{$set}";
+  }
+
+  @include treatment(tokens.$default);
+
+  // A marked container with no value, or one outside the set, renders the
+  // default, elevated, and floats as an elevated one does: in Dark it paints
+  // the floating candidate the Surface rule publishes, one rung over its own,
+  // and its fields start one rung higher, the declarations the rule's floating
+  // rule gives data-container-surface="elevated"
+  // (src/rules/_surface-elevation.rules.scss). The rule cannot tell a value
+  // outside the owner's set, so the set says it here. transparent is left out:
+  // the rule never paints a transparent container.
+  @if tokens.$default == "elevated" {
+    $listed: ();
+    @each $value in list.join(map.get(tokens.$sets, $set), ("transparent",)) {
+      @if not list.index($listed, '[data-container-surface="#{$value}"]') {
+        $listed: list.append($listed, '[data-container-surface="#{$value}"]', comma);
+      }
+    }
+
+    &[data-surface]:not(#{$listed}) {
+      --nanaos-internal-surface-paint: var(--nanaos-internal-surface-floating);
+      --nanaos-internal-field-background: var(
+        --nanaos-internal-field-levels-floating-background,
+        light-dark(var(--background-default), var(--nanaos-internal-field-floating-dark))
+      );
+      --nanaos-internal-field-chip-background: var(
+        --nanaos-internal-field-chip-levels-floating-background,
+        light-dark(var(--background-dim2), var(--nanaos-internal-field-chip-floating-dark))
+      );
+
+      background: var(--nanaos-internal-surface-paint);
+    }
+  }
+
+  @each $value in map.get(tokens.$sets, $set) {
+    &[data-container-surface="#{$value}"] {
+      @include treatment($value);
+    }
+  }
+}

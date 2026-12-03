@@ -1,0 +1,37 @@
+import * as React from "react";
+export type TableofContentsSurface = "outlined" | "elevated" | "transparent";
+export type TableofContentsMode = "list" | "rail";
+export type TableofContentsPanel = "single" | "all";
+export type TableofContentsPosition = "viewport-left" | "viewport-right" | "content-left" | "content-right" | "sticky";
+export type TableofContentsListItemSurface = "filled" | "outlined" | "transparent";
+export type TableofContentsAppearance = "neutral" | "brand";
+export type TableofContentsBorderRadius = "0" | "8" | "16" | "800";
+export type TableofContentsSize = "14" | "16" | "18";
+export type TableofContentsProps = React.HTMLAttributes<HTMLElement> & {
+    slots?: string;
+    surface?: TableofContentsSurface;
+    label?: string;
+    mode?: TableofContentsMode;
+    panel?: TableofContentsPanel;
+    lines?: boolean;
+    position?: TableofContentsPosition;
+    listItemSurface?: TableofContentsListItemSurface;
+    appearance?: TableofContentsAppearance;
+    borderRadius?: TableofContentsBorderRadius;
+    size?: TableofContentsSize;
+    animation?: boolean;
+};
+export declare const TableofContents: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLElement> & {
+    slots?: string;
+    surface?: TableofContentsSurface;
+    label?: string;
+    mode?: TableofContentsMode;
+    panel?: TableofContentsPanel;
+    lines?: boolean;
+    position?: TableofContentsPosition;
+    listItemSurface?: TableofContentsListItemSurface;
+    appearance?: TableofContentsAppearance;
+    borderRadius?: TableofContentsBorderRadius;
+    size?: TableofContentsSize;
+    animation?: boolean;
+} & React.RefAttributes<HTMLElement>>;

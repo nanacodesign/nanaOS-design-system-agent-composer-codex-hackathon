@@ -1,0 +1,469 @@
+// =============================================================================
+// Playground Pattern
+//
+// A reusable three-region authoring surface:
+//   Viewport → rendered subject
+//   Configuration → the Configuration Pattern region (controls or a
+//                   reorderable composition builder)
+//   Outputs → generated Prompt for AI and Code surfaces
+// =============================================================================
+
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../foundations/base/functions" as foundation;
+@use "../../foundations/base/mixins" as mixins;
+@use "../configuration/configuration";
+@use "../../capabilities/interaction/scroll-axis" as scroll-axis;
+
+$playground-small-breakpoint: foundation.breakpoint("600");
+
+.playground {
+  display: grid;
+  grid-template-areas:
+    "viewport"
+    "configuration"
+    "outputs";
+  width: var(--container-full);
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--foreground-default);
+  background: var(--background-dim1);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-16);
+  box-sizing: border-box;
+}
+
+.playground[data-border-radius="0"] {
+  border-radius: var(--border-radius-0);
+}
+
+.playground[data-border-radius="8"] {
+  border-radius: var(--border-radius-8);
+}
+
+.playground[data-border-radius="16"] {
+  border-radius: var(--border-radius-16);
+}
+
+.playground[data-border-radius="24"] {
+  border-radius: var(--border-radius-24);
+}
+
+// Reset only the Playground-owned heading. A descendant prose reset wins over
+// component margins in the packaged patterns layer, including Field help.
+.playground__output-title {
+  margin: var(--spacing-0);
+}
+
+// The Viewport is the page's own base, --background-default, not a surface
+// level, so a subject shows the colours it has on a page and its own surfaces
+// start at the first level, as they do on a page.
+.playground__viewport {
+  display: grid;
+  min-inline-size: var(--dimension-0);
+  background: var(--background-default);
+}
+
+// A collapsible side panel's Sidebar inset holds the Viewport instead.
+.playground > .playground__viewport {
+  grid-area: viewport;
+}
+
+// Block clearance holds one size-16 Tooltip (popup plus offset) above a subject
+// that fills the stage, so its edge controls keep their preferred side instead
+// of flipping over the subject's own content.
+.playground__stage {
+  display: grid;
+  place-items: center;
+  min-block-size: var(--container-full);
+  min-height: var(--container-240);
+  padding: var(--spacing-56) var(--spacing-32);
+}
+
+// The Configuration Pattern region owns its anatomy and rhythm and paints
+// nothing; Playground places it and draws the region boundaries.
+.playground > .configuration {
+  grid-area: configuration;
+}
+
+.playground__outputs {
+  grid-area: outputs;
+  display: grid;
+  min-inline-size: var(--dimension-0);
+  background: var(--background-dim1);
+}
+
+.playground[data-side="bottom"] > .playground__viewport,
+.playground[data-side="bottom"] > .configuration {
+  border-block-end: var(--border-width-1) solid var(--border-a20);
+}
+
+.playground:is([data-side="left"], [data-side="right"]) {
+  grid-template-rows: minmax(var(--dimension-0), var(--track-1fr)) max-content;
+  grid-template-columns:
+    minmax(var(--track-240), var(--track-320))
+    minmax(var(--dimension-0), var(--track-1fr));
+}
+
+.playground[data-side="left"] {
+  grid-template-areas:
+    "configuration viewport"
+    "outputs viewport";
+}
+
+.playground[data-side="right"] {
+  grid-template-areas:
+    "viewport configuration"
+    "viewport outputs";
+  grid-template-columns:
+    minmax(var(--dimension-0), var(--track-1fr))
+    minmax(var(--track-240), var(--track-320));
+}
+
+.playground:is([data-side="left"], [data-side="right"]) > .configuration {
+  border-block-end: var(--border-width-1) solid var(--border-a20);
+}
+
+.playground[data-side="left"] > .playground__viewport {
+  border-inline-start: var(--border-width-1) solid var(--border-a20);
+}
+
+.playground[data-side="right"] > .playground__viewport {
+  border-inline-end: var(--border-width-1) solid var(--border-a20);
+}
+
+// Panel (opt-in): a header names the subject above the Configuration Pattern
+// region and Outputs. A collapsible left or right panel is an n-sidebar around a Pane
+// instead (see "Collapsible side panel" below).
+.playground[data-panel] {
+  grid-template-areas:
+    "viewport"
+    "header"
+    "configuration"
+    "outputs";
+}
+
+.playground[data-panel][data-side="left"] {
+  grid-template-rows: max-content minmax(var(--dimension-0), var(--track-1fr)) max-content;
+  grid-template-areas:
+    "header viewport"
+    "configuration viewport"
+    "outputs viewport";
+}
+
+.playground[data-panel][data-side="right"] {
+  grid-template-rows: max-content minmax(var(--dimension-0), var(--track-1fr)) max-content;
+  grid-template-areas:
+    "viewport header"
+    "viewport configuration"
+    "viewport outputs";
+}
+
+.playground__panel-header {
+  grid-area: header;
+  display: grid;
+  gap: var(--spacing-4);
+  min-inline-size: var(--dimension-0);
+  padding: var(--spacing-24) var(--spacing-24) var(--spacing-0);
+}
+
+// The actions hug the title on every side, matching the Sidebar's
+// heading-actions region in the collapsible side panel.
+.playground__panel-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-inline-size: var(--dimension-0);
+}
+
+.playground__panel-title {
+  @include typography.title-18-style;
+
+  min-inline-size: var(--dimension-0);
+  margin: var(--spacing-0);
+  color: var(--foreground-default);
+}
+
+.playground__panel-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.playground__panel-actions:empty,
+.playground__panel-header:not(:has(.playground__panel-title, .playground__panel-description, .playground__panel-actions > *)),
+.playground__panel-header .playground__panel-title-row:not(:has(.playground__panel-title, .playground__panel-actions > *)),
+.playground__outputs:empty {
+  display: none;
+}
+
+.playground__panel-description {
+  @include typography.body-14-style;
+
+  margin: var(--spacing-0);
+  color: var(--foreground-dim1);
+}
+
+.playground[data-panel] > .configuration {
+  border-block-end: var(--border-width-1) solid var(--border-a20);
+}
+
+.playground__stage:has(> .playground__modes) {
+  grid-template-rows: max-content var(--track-1fr);
+  row-gap: var(--spacing-24);
+  padding: var(--spacing-12) var(--spacing-12) var(--spacing-32);
+}
+
+.playground__stage:has(> .playground__preview > iframe) {
+  place-items: stretch;
+  padding: var(--spacing-0);
+}
+
+// Mode controls come before the subject (stage-before), so the sibling
+// combinator proves them; a `:has()` on the stage that styled the preview made
+// every element added under the stage a restyle of the stage.
+.playground__stage > .playground__modes ~ .playground__preview {
+  place-self: center;
+}
+
+.playground__preview {
+  // The rendered subject starts from the package reset, independently of
+  // documentation-page typography. Components still own their semantic roles.
+  @include typography.body-16-style;
+
+  line-height: var(--line-height-16);
+  // The stage's own tracking stays at zero in both themes; the subject's
+  // components own their roles, including the Dark compensation.
+  letter-spacing: var(--letter-spacing-0);
+  color: var(--foreground-default);
+  display: grid;
+  place-items: center;
+  width: fit-content;
+  max-width: var(--container-full);
+}
+
+// Full-width subjects need a width supplied by the stage. Reorder List's
+// Field Sets use inline-size containment, so fit-content has no content width;
+// Scroll Stage sizes its scenes from its own width, so it has none either.
+.playground__preview:has(> .playground, .configuration) {
+  width: var(--container-full);
+}
+
+.playground__preview[data-layout="bounded"] {
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-480);
+  padding-block: var(--spacing-24);
+  border-radius: var(--border-radius-8);
+}
+
+.playground__preview:has(> iframe) {
+  place-items: stretch;
+  width: var(--container-full);
+}
+
+.playground__preview > iframe {
+  display: block;
+  width: var(--container-full);
+  height: var(--container-600);
+  border: 0;
+  background: var(--background-default);
+}
+
+.playground__mode {
+  @include typography.label-14-style;
+}
+
+.playground__modes {
+  justify-self: start;
+}
+
+.playground__mode-control {
+  display: none !important;
+}
+
+.playground[data-mode="single"] [data-mode-only="group"],
+.playground[data-mode="group"] [data-mode-only="single"] {
+  display: none;
+}
+
+// Props groups (renderPlaygroundPropGroups): a section that is the only group
+// of the current mode reads flat, so the region is never wrapped in a single
+// section. Its Fields join the region rhythm and its title stays a name.
+@each $mode in (single, group) {
+  .playground[data-mode="#{$mode}"] {
+    .configuration__field-set-group:has(> [data-flat-modes~="#{$mode}"]),
+    n-field-set[data-flat-modes~="#{$mode}"],
+    n-field-set[data-flat-modes~="#{$mode}"] > .field-set,
+    n-field-set[data-flat-modes~="#{$mode}"] > .field-set > .field-set__content {
+      display: contents;
+    }
+
+    n-field-set[data-flat-modes~="#{$mode}"] > .field-set > .field-legend {
+      @include mixins.visually-hidden;
+    }
+  }
+}
+
+.playground__stage [disabled],
+.playground__stage [aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.playground__output {
+  display: grid;
+  gap: var(--spacing-12);
+  min-inline-size: var(--dimension-0);
+  padding: var(--spacing-16) var(--spacing-24) var(--spacing-24);
+}
+
+.playground__output n-code {
+  min-inline-size: var(--dimension-0);
+}
+
+.playground__output + .playground__output {
+  border-block-start: var(--border-width-1) solid var(--border-a20);
+}
+
+.playground__output-title {
+  @include typography.title-14-style;
+
+  color: var(--foreground-default);
+}
+
+.playground__prompt-output {
+  @include typography.mono-14-style;
+
+  padding: var(--spacing-12) var(--spacing-16);
+  color: var(--foreground-default);
+  background: var(--background-default);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-8);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-block-size: var(--container-240);
+  @include scroll-axis.both;
+}
+
+.playground__state {
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.playground__state > div {
+  display: flex;
+  gap: var(--spacing-4);
+}
+
+.playground__state :is(dt, dd) {
+  @include typography.mono-12-style;
+}
+
+.playground__state dt {
+  color: var(--foreground-dim1);
+}
+
+.playground__state dd {
+  color: var(--foreground-default);
+}
+
+.playground__demo-subject {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+}
+
+@media (max-width: $playground-small-breakpoint) {
+  .playground:is([data-side="left"], [data-side="right"]) {
+    grid-template-rows: auto;
+    grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+    grid-template-areas:
+      "viewport"
+      "configuration"
+      "outputs";
+  }
+
+  .playground[data-panel]:is([data-side="left"], [data-side="right"]) {
+    grid-template-areas:
+      "viewport"
+      "header"
+      "configuration"
+      "outputs";
+  }
+
+  .playground:is([data-side="left"], [data-side="right"]) > :is(.playground__viewport, .configuration) {
+    border-inline: 0;
+    border-block-end: var(--border-width-1) solid var(--border-a20);
+  }
+
+  .playground__stage {
+    min-height: var(--container-160);
+    padding: var(--spacing-32) var(--spacing-20);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Collapsible side panel
+// A left or right panel with panelCollapsible on is n-sidebar's Configuration
+// composition: the title, actions, and description fill the Sidebar's heading,
+// heading-actions, and description regions, Configuration and Outputs fill the panel,
+// and the Viewport is the inset. The Sidebar renders the header row and its one
+// toggle, aligns the header to Configuration's 24px content line, defaults the
+// panel to container-320, and owns open state, the toggle strip, resize, motion, the
+// mobile drawer and its inset toggle, and an empty footer. The Playground docks
+// the Sidebar inside its own border, where a page shell docks it to the window.
+// -----------------------------------------------------------------------------
+
+.playground[data-panel]:has(> .playground__sidebar) {
+  grid-template-rows: auto;
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  grid-template-areas: "sidebar";
+}
+
+// The mobile drawer width inherits from an enclosing Sidebar (the catalog
+// shell sets its own), so this instance declares it.
+.playground__sidebar {
+  --sidebar-mobile-width: min(var(--container-full), var(--container-320));
+
+  grid-area: sidebar;
+  display: grid;
+  min-block-size: var(--dimension-0);
+}
+
+// The published panel-actions wrapper hands its actions to the Sidebar's
+// heading-actions region, which lays them out right beside the title.
+.playground__sidebar .playground__panel-actions {
+  display: contents;
+}
+
+// A keyline separates Outputs from Configuration; Outputs keep their own
+// paint so the Code surfaces stay distinct from the panel.
+.playground__sidebar n-pane .playground__outputs {
+  border-block-start: var(--border-width-1) solid var(--border-a20);
+}
+
+// The Sidebar inset paints the stage, including under the collapsed toggle
+// lane, and the Viewport fills it edge to edge.
+.playground__sidebar > .sidebar-shell > .sidebar__inset {
+  display: flex;
+  flex-direction: column;
+}
+
+.playground__sidebar > .sidebar-shell > .sidebar__inset > .sidebar__inset-body {
+  display: grid;
+  flex: 1 1 auto;
+  padding: var(--spacing-0);
+}
+
+@include mixins.respond-to("600") {
+  // A page shell fixes the desktop panel to the window edge. Here it stays in
+  // its grid column inside the Playground border. A containing block on an
+  // ancestor would also capture the fixed Select and Combobox popups that
+  // Configuration opens, so the panel itself returns to the flow.
+  .playground__sidebar > .sidebar-shell > .sidebar > .sidebar__panel {
+    position: relative;
+    inset: auto;
+  }
+}

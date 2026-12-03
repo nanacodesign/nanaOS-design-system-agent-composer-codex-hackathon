@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <title>Live Preview | nanaOS</title>
+  <meta name="description" content="A synchronized nanaOS pattern live preview.">
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <style>
+    html,
+    body {
+      min-block-size: var(--container-full);
+      margin: var(--spacing-0);
+      padding: var(--spacing-0);
+      background: var(--background-default);
+      color: var(--foreground-default);
+    }
+
+    body {
+      overflow-y: auto;
+    }
+
+    body[data-pattern-live-preview-shell] {
+      min-block-size: var(--container-full);
+    }
+
+    body[data-pattern-live-preview-root] {
+      min-block-size: var(--container-full);
+    }
+
+    /* The catalog owns placement around the specimen, inside its canvas. */
+    body[data-pattern-live-preview-root] [data-catalog-preview-canvas] {
+      display: grid;
+      grid-template-columns: minmax(var(--dimension-0), 1fr);
+      align-content: center;
+      justify-items: center;
+      min-block-size: 100dvh;
+    }
+
+    body[data-pattern-live-preview-root] [data-catalog-preview-canvas][data-catalog-preview-overflow] {
+      align-content: start;
+      padding-block-start: var(--spacing-96);
+    }
+
+    [data-live-preview-status][hidden] {
+      display: none;
+    }
+  </style>
+</head>
+<body data-pattern-live-preview-root data-pattern-live-preview-shell>
+  <p data-live-preview-status role="status" aria-live="polite" hidden></p>
+  <script type="module" src="./pattern-live-preview.js"></script>
+</body>
+</html>

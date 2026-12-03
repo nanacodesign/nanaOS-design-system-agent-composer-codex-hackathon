@@ -1,0 +1,465 @@
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/surface/state" as surface-state;
+@use "../../capabilities/size-context" as size-context;
+
+// =============================================================================
+// Worksheet pattern — reorder-handle consumer
+//
+// Worksheet is a stacked planning surface (Time Box, Priority, Brain Dump,
+// Daily Review). Its rows consume the SHARED reorder-handle capability so their
+// movement affordance is byte-identical to List and Table (the single source of
+// truth). The pattern owns no bespoke handle/movement chrome; it declares the
+// row anatomy and which edge the affordance anchors to.
+//
+// Row shapes:
+//   • whole-row (checklist / brain dump) — the row reorders; the handle stands
+//     in the row's leading slot, exactly like a List row.
+//   • fixed-slot (schedule / priority)   — a leading slot (hour / order number)
+//     is pinned; only the trailing content reorders, so the affordance anchors
+//     to `.worksheet-row__content`, inset past the slot. The pinned label
+//     staying put while rows move is owned by the runtime (reorder-handle.js
+//     re-stamps `[data-reorder-fixed-slot]` text by position).
+//   • text (note / Daily Review)         — no reorder; textarea rows.
+//
+// Frame axis uses a stronger worksheet-specific frame (--border-a40) with
+// --border-a20 separators. `[data-rule]` on the .worksheet surface selects the
+// user-selectable border (see the border axis below).
+// =============================================================================
+
+@use "../../capabilities/interaction/reorder-handle" as reorder-handle;
+@use "../../capabilities/surface/row-surface" as row-surface;
+@use "../../foundations/base/mixins" as mixins;
+@use "../../rules/focus-visible.rules" as focus;
+@use "../../rules/text-entry-size.rules" as text-entry;
+@use "../../capabilities/interaction/scroll-axis" as scroll-axis;
+@use "../../capabilities/interaction/drop-place";
+
+// ── reorder-handle wiring (shared SSOT — do not restyle handle/movement here) ──
+@include reorder-handle.handle(".worksheet-row__reorder-handle");
+@include reorder-handle.inactive(
+  ".worksheet-section",
+  ".worksheet-row__reorder-handle",
+  $hide-absent: false
+);
+
+// whole-row reorder (checklist / brain dump, and any section without a pinned slot)
+@include reorder-handle.visibility(
+  ".worksheet-section:not([data-reorder-anchor='content'])",
+  ".worksheet-row",
+  ".worksheet-row__reorder-handle"
+);
+
+// fixed leading slot — content reorders, slot stays pinned.
+// The handle stands in the content (after the pinned slot), and the
+// movement-state chrome follows the draggable content only. The slot label
+// belongs to its fixed position, so it never joins the dragged focus ring.
+@include reorder-handle.visibility(
+  ".worksheet-section[data-reorder-anchor='content']",
+  ".worksheet-row",
+  ".worksheet-row__reorder-handle",
+  $state-target-selector: ".worksheet-row__content"
+);
+// Time Box keeps its scroll clip (the body is the scroll window), so its
+// dragged ring is painted inside the content instead of being sliced.
+@include reorder-handle.scroll-clipped-item-ring(
+  ".worksheet-section[data-kind='schedule']",
+  ".worksheet-row",
+  $state-target-selector: ".worksheet-row__content"
+);
+@include reorder-handle.leading-slot(
+  ".worksheet-section",
+  ".worksheet-row__content",
+  ".worksheet-row__reorder-handle",
+  $layout: flex
+);
+
+// Drop the section clip in reorder mode for every reorderable section so the
+// shared movement chrome — the full-row [data-dragged]
+// focus ring — is never sliced by the rounded frame. Edge rows are re-rounded
+// below to restore the corner the clip used to provide. The Time Box scroll
+// window lives on .worksheet-section__body (its own overflow), so dropping the
+// section clip does not change scrolling.
+@include reorder-handle.visible-frame(".worksheet-section");
+
+// ── surface ───────────────────────────────────────────────────────────────────
+
+.worksheet {
+  display: grid;
+  gap: var(--spacing-16);
+  inline-size: min(var(--container-full), var(--container-720));
+  margin-inline: auto;
+}
+
+.worksheet-section {
+  display: block;
+  margin: 0;
+  padding: 0;
+  @include row-surface.frame;
+
+  overflow: hidden;
+}
+
+.worksheet[data-border-radius="0"] .worksheet-section {
+  @include row-surface.radius("0");
+}
+
+.worksheet[data-border-radius="8"] .worksheet-section {
+  @include row-surface.radius("8");
+}
+
+.worksheet[data-border-radius="16"] .worksheet-section {
+  @include row-surface.radius("16");
+}
+
+.worksheet[data-border-radius="24"] .worksheet-section {
+  @include row-surface.radius("24");
+}
+
+// ── border axis (user-selectable) — worksheet keylines ─────────────────────────
+// Both options keep the outer frame (--border-a40), the header rule, and the
+// horizontal row dividers (--border-a20). They differ only by the vertical
+// COLUMN rule between the leading slot and the content:
+//   • rows → horizontal lines only.
+//   • grid → adds the column rule (see .worksheet-row__slot below).
+.worksheet[data-rule="grid"] .worksheet-row__slot {
+  @include row-surface.divider(inline-end, solid);
+}
+
+// ── section header ──
+.worksheet-section__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  padding: var(--spacing-10) var(--spacing-16);
+  @include row-surface.divider(block-end, solid);
+
+  color: var(--foreground-default);
+}
+
+.worksheet-section__heading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--foreground-default);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-700);
+  line-height: var(--line-height-14);
+}
+
+// Daily Review mood — interactive single-select sentiment scale in the header.
+// The glyph alone carries state: outlined = unselected, filled = selected, in
+// one neutral dim3 ink for every face. No hover, pressed, or selected
+// background is painted, so the scale reads as three faces, not three buttons.
+.worksheet-mood {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  flex: 0 0 auto;
+}
+
+.worksheet-mood__option {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--target-size-32);
+  min-inline-size: var(--target-size-32);
+  block-size: var(--target-size-32);
+  min-block-size: var(--target-size-32);
+  padding: var(--spacing-0);
+  border: 0;
+  border-radius: var(--border-radius-circular);
+  background: transparent;
+  color: var(--foreground-dim1);
+  font-size: var(--dimension-20);
+  line-height: 1;
+  appearance: none;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: color var(--enter-150);
+
+  @include focus.enforce-focus-visible;
+}
+
+.worksheet-mood__option:where(:hover, .is-hover):not(:where([aria-checked="true"], :disabled, [disabled], [data-disabled], [aria-disabled="true"])) {
+  color: var(--foreground-default);
+}
+
+.worksheet-mood__option:where([aria-checked="true"]) {
+  --icon-fill: var(--icon-fill-true);
+
+  color: var(--foreground-dim3);
+}
+
+.worksheet-mood__option:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"]) {
+  @include surface-state.disabled-foreground;
+
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .worksheet-mood__option:where([aria-checked="true"]) {
+    color: Highlight;
+  }
+
+  .worksheet-mood__option:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"]) {
+    color: GrayText;
+  }
+}
+
+// ── body ──
+.worksheet-section__body {
+  display: block;
+}
+
+// Time Box scroll window. The height is a single tunable variable so the
+// consumer sets it to their own value; the default mirrors the 1200px starting
+// point. When the hour rows exceed it, the body scrolls and the title stays put.
+.worksheet-section[data-kind="schedule"] .worksheet-section__body {
+  block-size: var(--worksheet-schedule-block-size, var(--container-1200));
+  @include scroll-axis.block;
+  overscroll-behavior: contain;
+}
+
+// ── rows ──
+.worksheet-row {
+  display: grid;
+  grid-template-columns: minmax(0, var(--track-1fr));
+  align-items: center;
+  min-block-size: var(--target-size-32);
+  @include row-surface.divider(block-end, solid);
+}
+
+.worksheet-row:last-child {
+  border-block-end: 0;
+}
+
+// Fixed-slot rows split into a pinned leading slot + reorderable content.
+.worksheet-section[data-reorder-anchor="content"] .worksheet-row {
+  grid-template-columns: var(--track-48) minmax(0, var(--track-1fr));
+}
+
+// The leading slot (hour, rank, or prompt) pins to the content's FIRST line
+// instead of centring in a row that grew with wrapped text. It shares the
+// content typography and the untrimmed control line box (row-surface
+// control-text opts out of the row trim), and its block padding equals the
+// content inset plus the textarea's own control padding (row-surface
+// block-padding), so both first lines coincide at every size.
+.worksheet-row__slot {
+  @include row-surface.text;
+
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  align-self: stretch;
+  color: var(--foreground-dim1);
+  font-variant-numeric: tabular-nums;
+  text-box: normal;
+}
+
+// Daily Review note label: a persistent left-aligned prompt (Keep. / Problem. /
+// Try.) in the leading column. Not reorderable, so it carries no fixed-slot tag.
+// The rows share one subgrid column sized to the longest prompt, so labels
+// never wrap and every answer starts on the same edge.
+.worksheet-section[data-kind="note"] .worksheet-section__body {
+  display: grid;
+  grid-template-columns: max-content minmax(0, var(--track-1fr));
+}
+
+.worksheet-section[data-kind="note"] .worksheet-row {
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: stretch;
+}
+
+.worksheet-row__slot--note {
+  justify-content: flex-start;
+  padding-inline: var(--spacing-16);
+  font-variant-numeric: normal;
+  white-space: nowrap;
+}
+
+// The reorderable content cell. Fixed-slot rows pass this cell as the shared
+// capability anchor; whole-row rows let the row itself anchor the edge affordance.
+.worksheet-row__content {
+  @include row-surface.text;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-inline-size: 0;
+}
+
+.worksheet-section:not([data-reorder-anchor="content"]) .worksheet-row__content {
+  align-self: stretch;
+}
+
+.worksheet-section[data-reorder-anchor="content"] .worksheet-row__content {
+  align-self: stretch;
+}
+
+// Bare textareas grow with their text, so the cell keeps a control inset and
+// starts the control at the top: single-line rows still fill the row track,
+// wrapped text keeps symmetric breathing room, and a checklist mark stays on
+// the first line.
+.worksheet-row__content:has(.textarea[data-bare]) {
+  align-items: flex-start;
+}
+
+.worksheet[data-divider-style="dashed"] {
+  .worksheet-section__title,
+  .worksheet-row {
+    border-block-end-style: dashed;
+  }
+
+  &[data-rule="grid"] .worksheet-row__slot {
+    border-inline-end-style: dashed;
+  }
+}
+
+.worksheet[data-divider-style="none"] {
+  .worksheet-section__title,
+  .worksheet-row {
+    border-block-end: 0;
+  }
+
+  &[data-rule="grid"] .worksheet-row__slot {
+    border-inline-end: 0;
+  }
+}
+
+// Reorder mode drops the section clip (above) so the full-row drag ring is
+// drawn outside the row exactly like List/Table. Re-round the last row
+// because overflow no longer clips it to the section radius. The header sits
+// above the body, so only the END corners meet the frame; the body relays them
+// from the section, otherwise the rows inherit the body's zero radius and the
+// drag ring ends in a square corner.
+.worksheet-section:where(
+  [data-reorder-handle="auto-hide"],
+  [data-reorder-handle="visible"]
+) {
+  .worksheet-section__body {
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+
+  // Inert while the header sits above the body (it relays END radii only);
+  // kept so a header-less section still rounds its first row.
+  .worksheet-row:first-child {
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+
+  .worksheet-row:last-child {
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+
+  // A row that moves into (or out of) an edge slot morphs its corner with the
+  // same movement intent as the slide, instead of snapping square ↔ round.
+  .worksheet-row,
+  .worksheet-row__content {
+    transition: border-radius var(--move-300);
+  }
+}
+
+// Fixed-slot movement chrome is painted on the content region rather than the
+// whole row. Give that exact target the same edge-row shape so its outline
+// follows the draggable region instead of ending in square corners. Only the
+// INLINE-END corners meet the frame: the pinned slot owns the inline-start
+// edge, so the content's inline-start corners stay square.
+.worksheet-section:where(
+  [data-reorder-handle="auto-hide"],
+  [data-reorder-handle="visible"]
+)[data-reorder-anchor="content"] {
+  .worksheet-row:first-child .worksheet-row__content {
+    border-start-end-radius: inherit;
+  }
+
+  .worksheet-row:last-child .worksheet-row__content {
+    border-end-end-radius: inherit;
+  }
+}
+
+// ── content primitives ──
+.worksheet-row__label {
+  @include row-surface.text;
+  @include row-surface.single-line-ellipsis;
+}
+
+// Editable cell: n-textarea bare fills the row; the row owns the surface.
+.worksheet-row__content n-textarea,
+.worksheet-row__content .textarea-field {
+  inline-size: var(--container-full);
+  min-inline-size: 0;
+}
+
+.worksheet-row__content .textarea-field {
+  gap: 0;
+}
+
+.worksheet-row__content .textarea[data-bare] {
+  @include row-surface.control-text;
+
+  padding-inline: var(--spacing-2);
+}
+
+// Checklist mark sits flush before the editable cell. The checkbox keeps its
+// accessible name for screen readers, but the visible content is the writing
+// line, so the label text is visually hidden.
+.worksheet-row__content .checkbox-field {
+  flex: 0 0 auto;
+  padding: 0;
+  min-block-size: var(--target-size-32);
+}
+
+.worksheet-section[data-kind="checklist"] .checkbox-label {
+  @include mixins.visually-hidden;
+}
+
+// ── Sizes ─────────────────────────────────────────────────────
+// Row geometry, the pinned slot's first line inset, and the row text follow
+// one size. One map, three branches: explicit `[data-size="N"]`, the omitted
+// default 16 (the base that also paints where style queries are missing),
+// and `@container style(--size-context: N)` for an omitted worksheet in a
+// context. The worksheet's size is the context of its omitted Textarea and
+// Checkbox. A row reads at its editor's size, so the text does not jump when
+// the row turns into its bare Textarea on a phone; 14 type is under the text
+// entry floor, so it keeps the coarse pointer 16.
+$worksheet-sizes: (
+  "14": (text-entry-floor: true),
+  "16": (text-entry-floor: false),
+  "18": (text-entry-floor: false),
+);
+
+// Prompts (Keep. / Problem. / Try.) sit one weight step above the answers so
+// the label column reads as structure.
+.worksheet-row__slot--note {
+  font-weight: var(--font-weight-500);
+}
+
+.worksheet {
+  @include size-context.branches($default: "16") using ($size) {
+    .worksheet-row__slot { @include row-surface.block-padding($size); }
+    .worksheet-row__content { @include row-surface.geometry($size); }
+    .worksheet-row__content:has(.textarea[data-bare]) {
+      @include row-surface.control-geometry($size);
+      @include row-surface.control-inset($size);
+    }
+    :is(.worksheet-row__content, .worksheet-row__content .textarea[data-bare], .worksheet-row__slot) {
+      @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography"));
+      @if map.get(map.get($worksheet-sizes, $size), text-entry-floor) {
+        @include text-entry.enforce-text-entry-size;
+      }
+    }
+    // After the size typography, at its specificity, so the role's regular
+    // weight does not override the prompt weight.
+    .worksheet-section[data-kind="note"] .worksheet-row__slot--note { font-weight: var(--font-weight-500); }
+  }
+}
+
+// The dots of the line where a held row lands: each section's data-drop-dot (Drop place).
+@include drop-place.dot-style(".worksheet-section");

@@ -1,0 +1,150 @@
+// Selection Glide keeps Surface State selection and pointer feedback on two
+// independent CSS tracks. Items remain transparent above both so the selected
+// rectangle stays visible throughout its journey.
+@use "../surface/state" as state;
+
+/// Include after the consumer's local state rules. Its existing local selected
+/// and hover paint remains the non-anchor fallback. @content supplies shape.
+@mixin selection-glide(
+  $container,
+  $item,
+  $active,
+  $scope,
+  $disabled: ':disabled, [data-disabled], [aria-disabled="true"]'
+) {
+  $hover-scope: "#{$scope}-hover";
+  $hover: ':where(:hover, .is-hover):not(:where(#{$disabled}))';
+
+  @supports (
+    (anchor-name: #{$scope}) and
+    (anchor-scope: all) and
+    (position-anchor: #{$scope}) and
+    (left: anchor(left)) and
+    (width: anchor-size(width))
+  ) {
+    #{$container} {
+      position: relative;
+      isolation: isolate;
+      anchor-scope: all;
+    }
+
+    #{$container}::before,
+    #{$container}::after {
+      content: "";
+      position: absolute;
+      // Physical edges support RTL, unequal labels and wrapped rows.
+      left: anchor(left);
+      top: anchor(top);
+      width: anchor-size(width);
+      height: anchor-size(height);
+      box-sizing: border-box;
+      border: none;
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        left var(--move-300),
+        top var(--move-300),
+        width var(--move-300),
+        height var(--move-300),
+        opacity var(--move-300);
+
+      @content;
+    }
+
+    #{$container}::before {
+      position-anchor: #{$scope};
+      z-index: 1;
+      @include state.selected-fill;
+    }
+
+    #{$container}::after {
+      // Keep hidden preview geometry at the current item until hover starts.
+      position-anchor: #{$scope};
+      z-index: 0;
+      @include state.hover;
+    }
+
+    #{$container} #{$item} {
+      position: relative;
+      z-index: 2;
+    }
+
+    #{$container} #{$item}:not(:where(#{$disabled})) {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    #{$container}:has(#{$item}#{$active})::before {
+      opacity: 1;
+    }
+
+    #{$container} #{$item}#{$active} {
+      anchor-name: #{$scope};
+    }
+
+    @media (hover: hover) {
+      #{$container}:has(#{$item}#{$hover})::after {
+        position-anchor: #{$hover-scope};
+        opacity: 1;
+      }
+
+      #{$container} #{$item}#{$hover} {
+        anchor-name: #{$hover-scope};
+      }
+
+      #{$container} #{$item}#{$active}#{$hover} {
+        anchor-name: #{$scope}, #{$hover-scope};
+      }
+    }
+
+    #{$container}:has(#{$item}:where(:active):not(:where(#{$disabled})))::after {
+      @include state.pressing;
+    }
+
+    #{$container}:has(#{$item}#{$active}:where(:active):not(:where(#{$disabled})))::before {
+      @include state.pressing;
+    }
+
+    // Selection Glide intentionally uses a borderless selected surface.
+  }
+}
+
+/// Optional HTML adapter for other single-selection controls. The caller owns
+/// semantic elements, focus behavior and selection state; these hooks add paint.
+/// A native radio immediately before a labelled target can supply :checked.
+@mixin utilities {
+  $container: "[data-selection-glide]";
+  $item: "[data-selection-glide-item]";
+  $active: ':where([aria-selected="true"], [aria-current="page"], [aria-pressed="true"], :checked + *)';
+  $disabled: ':disabled, [data-disabled], [aria-disabled="true"], input[type="radio"]:disabled + *';
+
+  #{$container} #{$item}#{$active} {
+    @include state.selected-fill;
+  }
+
+
+  @media (hover: hover) {
+    #{$container} #{$item}:where(:hover):not(:where(#{$disabled})) {
+      @include state.hover;
+    }
+  }
+
+  #{$container} #{$item}:where(:active):not(:where(#{$disabled})) {
+    @include state.pressing;
+  }
+
+  #{$container} #{$item}:where(#{$disabled}) {
+    @include state.disabled;
+  }
+
+  @include selection-glide($container, $item, $active, "--selection-glide-target", $disabled) {
+    border-radius: var(--border-radius-8);
+  }
+
+  @media (forced-colors: active) {
+    #{$container} #{$item}#{$active} {
+      outline: var(--border-width-1) solid Highlight;
+      outline-offset: var(--spacing-0);
+    }
+  }
+}

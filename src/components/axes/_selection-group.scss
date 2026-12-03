@@ -1,0 +1,266 @@
+// Shared group presentation; Toggle and Tabs keep independent state semantics.
+@use "../../capabilities/motion/sliding-indicator" as indicator;
+@use "../../capabilities/motion/selection-glide" as glide;
+@use "../../capabilities/surface/state" as state;
+@use "../../capabilities/control-size" as control-size;
+
+@mixin rail-corners($horizontal, $vertical, $item, $radius, $first: ":first-child", $last: ":last-child") {
+  #{$horizontal} #{$item}#{$first} {
+    border-start-start-radius: $radius;
+    border-end-start-radius: $radius;
+  }
+
+  #{$horizontal} #{$item}#{$last} {
+    border-start-end-radius: $radius;
+    border-end-end-radius: $radius;
+  }
+
+  #{$vertical} #{$item}#{$first} {
+    border-start-start-radius: $radius;
+    border-start-end-radius: $radius;
+  }
+
+  #{$vertical} #{$item}#{$last} {
+    border-end-start-radius: $radius;
+    border-end-end-radius: $radius;
+  }
+}
+
+// A grouped rail draws each of its lines exactly once, on the items: the first
+// item owns the leading edge, every item owns the edge after it, and the seam
+// edge a following item would repeat collapses. Fills stop at the padding box,
+// so a cell's fill meets its lines without tinting them, its content centers
+// between them, and end cells take the rail's own radius as their inner corner
+// (the shape nested-radius rule with no inset) without a synthetic radius.
+// A participating container passes $size-context: true, so an omitted
+// data-size paints 16 and follows the nearest --size-context.
+@mixin rail($container, $item, $round: false, $size-context: false, $first: ":first-child", $last: ":last-child") {
+  $horizontal: '#{$container}[data-layout="grouped"]:not([data-orientation="vertical"])';
+  $vertical: '#{$container}[data-layout="grouped"][data-orientation="vertical"]';
+
+  #{$container} {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-4);
+  }
+
+  #{$container}[data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  // Stretch keeps every cell on the shared edges when item heights differ.
+  #{$container}[data-layout="grouped"] {
+    align-items: stretch;
+    gap: var(--spacing-0);
+    border-radius: var(--selection-group-radius, var(--border-radius-8));
+    background: var(--background-default);
+    isolation: isolate;
+  }
+
+  // A keyboard ring extends into its neighbors. Keep that cell above their
+  // selected/hover fills without changing the joined rail or selected value.
+  #{$container}[data-layout="grouped"] #{$item}:where(:focus-visible, .is-focus) {
+    z-index: 1;
+  }
+
+  // Orientation qualifiers keep the shared lines above component state rules
+  // that clear an item keyline (disabled, line indicator).
+  #{$horizontal} #{$item},
+  #{$vertical} #{$item} {
+    border-color: var(--border-a20);
+    border-radius: var(--border-radius-0);
+    background-clip: padding-box;
+  }
+
+  #{$horizontal} #{$item}:not(#{$first}) {
+    border-inline-start-width: 0;
+  }
+
+  #{$vertical} #{$item}:not(#{$first}) {
+    border-block-start-width: 0;
+  }
+
+  @include rail-corners($horizontal, $vertical, $item, var(--selection-group-radius, var(--border-radius-8)), $first, $last);
+
+  @each $size in ("14", "16", "18") {
+    @include rail-size($container, $horizontal, $vertical, $item, '[data-size="#{$size}"]', $size, $first, $last);
+  }
+
+  @if $size-context {
+    @include rail-size($container, $horizontal, $vertical, $item, ":not([data-size])", "16", $first, $last);
+
+    @each $size in ("14", "18") {
+      @container style(--size-context: #{$size}) {
+        @include rail-size($container, $horizontal, $vertical, $item, ":not([data-size])", $size, $first, $last);
+      }
+    }
+  }
+
+  @if $round {
+    #{$container}[data-layout="grouped"][data-shape="round"] {
+      border-radius: var(--selection-group-radius, var(--border-radius-800));
+    }
+
+    @include rail-corners('#{$horizontal}[data-shape="round"]', '#{$vertical}[data-shape="round"]', $item, var(--selection-group-radius, var(--border-radius-800)), $first, $last);
+  }
+}
+
+@mixin rail-size($container, $horizontal, $vertical, $item, $guard, $size, $first, $last) {
+  $radius: control-size.value($size, radius);
+  #{$container}[data-layout="grouped"]#{$guard}:not([data-shape="round"]) {
+    border-radius: var(--selection-group-radius, #{$radius});
+  }
+  @include rail-corners('#{$horizontal}#{$guard}:not([data-shape="round"])', '#{$vertical}#{$guard}:not([data-shape="round"])', $item, var(--selection-group-radius, #{$radius}), $first, $last);
+}
+
+// A grouped cell is already framed by the rail's shared lines, so its selected
+// fill alone carries the value. When disabled paint replaces that fill, an
+// inner keyline keeps the value visible (the neutral disabled shell alone is
+// not a value marker). Forced colors drop fills, so the cell's lines carry the
+// choice, including the dividing line its predecessor owns.
+// Include after the consumer's local state rules.
+@mixin grouped-selection(
+  $container,
+  $item,
+  $active,
+  $disabled: ':disabled, [data-disabled], [aria-disabled="true"]'
+) {
+  $horizontal: '#{$container}[data-layout="grouped"]:not([data-orientation="vertical"])';
+  $vertical: '#{$container}[data-layout="grouped"][data-orientation="vertical"]';
+
+  #{$container}[data-layout="grouped"] #{$item}:where(#{$active}):where(#{$disabled}) {
+    box-shadow: inset 0 0 0 var(--border-width-1) var(--border-a20);
+  }
+
+  @media (forced-colors: active) {
+    #{$horizontal} #{$item}:where(#{$active}),
+    #{$vertical} #{$item}:where(#{$active}) {
+      border-color: Highlight;
+    }
+
+    #{$horizontal} #{$item}:has(+ #{$item}:where(#{$active})) {
+      border-inline-end-color: Highlight;
+    }
+
+    #{$vertical} #{$item}:has(+ #{$item}:where(#{$active})) {
+      border-block-end-color: Highlight;
+    }
+
+    #{$horizontal} #{$item}:where(#{$active}):where(#{$disabled}),
+    #{$vertical} #{$item}:where(#{$active}):where(#{$disabled}) {
+      border-color: GrayText;
+    }
+
+    #{$horizontal} #{$item}:has(+ #{$item}:where(#{$active}):where(#{$disabled})) {
+      border-inline-end-color: GrayText;
+    }
+
+    #{$vertical} #{$item}:has(+ #{$item}:where(#{$active}):where(#{$disabled})) {
+      border-block-end-color: GrayText;
+    }
+  }
+}
+
+// Selection is persistent. The single marker moves only when the value changes;
+// hover, pressing and keyboard focus stay on their own interaction target.
+// Multiple selection and browsers without anchors retain one fill per value.
+@mixin standalone-selection($container, $item, $active, $scope, $round: false, $pressing: ":active", $selection-glide: false, $size-context: false) {
+  #{$container} #{$item},
+  #{$container} #{$item}:where(#{$active}) {
+    border-color: transparent;
+  }
+
+  #{$container} #{$item}:where(#{$active}) {
+    @include state.selected-fill;
+  }
+
+  @if not $selection-glide {
+    @include indicator.sliding-indicator(
+      $container: '#{$container}:where(:not([data-selection-mode="multiple"]))',
+      $item: $item,
+      $active: ':where(#{$active})',
+      $scope: $scope,
+      $interactive: null
+    ) {
+      @include state.selected-fill;
+
+      border-radius: var(--border-radius-8);
+    }
+  }
+
+  @media (hover: hover) {
+    #{$container} #{$item}:where(:hover, .is-hover):not(:where(:disabled, [data-disabled], [aria-disabled="true"])) {
+      @include state.hover;
+    }
+  }
+
+  #{$container} #{$item}:where(#{$pressing}):not(:where(:disabled, [data-disabled], [aria-disabled="true"])) {
+    @include state.pressing;
+  }
+
+  #{$container} #{$item}:where(:disabled, [data-disabled], [aria-disabled="true"]) {
+    @include state.disabled;
+  }
+
+  @if $selection-glide {
+    @include glide.selection-glide(
+      $container: '#{$container}:where(:not([data-selection-mode="multiple"]))',
+      $item: $item,
+      $active: ':where(#{$active})',
+      $scope: $scope
+    ) {
+      border-radius: var(--border-radius-8);
+    }
+  }
+
+  @media (forced-colors: active) {
+    #{$container} #{$item}:where(#{$active}) {
+      border-color: Highlight;
+    }
+
+    #{$container} #{$item}:where(#{$active}):where(:disabled, [data-disabled], [aria-disabled="true"]) {
+      border-color: GrayText;
+    }
+  }
+
+  @each $size in ("14", "16", "18") {
+    @include marker-radius($container, '[data-size="#{$size}"]', $size, $selection-glide);
+  }
+
+  @if $size-context {
+    @include marker-radius($container, ":not([data-size])", "16", $selection-glide);
+
+    @each $size in ("14", "18") {
+      @container style(--size-context: #{$size}) {
+        @include marker-radius($container, ":not([data-size])", $size, $selection-glide);
+      }
+    }
+  }
+
+  @if $round {
+    #{$container}[data-shape="round"]::before {
+      border-radius: var(--border-radius-800);
+    }
+
+    // Selection Glide adds a separate ::after hover marker; keep it in the
+    // same round shape as the ::before selected marker.
+    @if $selection-glide {
+      #{$container}[data-shape="round"]::after {
+        border-radius: var(--border-radius-800);
+      }
+    }
+  }
+}
+
+@mixin marker-radius($container, $guard, $size, $selection-glide) {
+  #{$container}#{$guard}:not([data-shape="round"])::before {
+    @include control-size.rectangle-radius($size);
+  }
+  @if $selection-glide {
+    #{$container}#{$guard}:not([data-shape="round"])::after {
+      @include control-size.rectangle-radius($size);
+    }
+  }
+}

@@ -1,0 +1,58 @@
+// =============================================================================
+// Motion Primitives (Motion physics system —)
+//
+// Numeric primitive timing values and easing curves. Components MUST consume
+// composite semantic intent tokens (`--enter-200`, `--panel-expand-500`,
+// `--overlay-enter-150`, ...) — never these primitives directly. Every primitive
+// here is bound by at least one intent in motion-policy.json;
+// an unbound primitive is a build error, not a reserve.
+// =============================================================================
+
+:root {
+  // Duration values
+  //
+  // Numeric mirror of value: `--duration-{ms}` (no `motion-` prefix).
+  // `--duration-0` is reserved for the reduced-motion override
+  // (semantics/accessibility/_reduced-motion.scss).
+  --duration-0:   0ms;
+  --duration-150: 150ms;
+  --duration-200: 200ms;
+  --duration-240: 240ms;
+  --duration-300: 300ms;
+  --duration-350: 350ms;
+  --duration-420: 420ms;
+  --duration-500: 500ms;
+  --duration-650: 650ms;
+  --duration-750: 750ms;
+  --duration-1000: 1000ms;
+  --duration-1500: 1500ms;
+  --duration-2000: 2000ms;
+
+  // Easing curves
+  //
+  // Numeric mirror of value: `--easing-{y1×100}` (no `motion-` prefix).
+  // The y1 control point is the most meaningful single number for the curve:
+  // `y1 ≤ 1.00` means no overshoot; `y1 > 1.00` means overshoot.
+  --easing-080: cubic-bezier(0.34, 0.80, 0.34, 1.00);
+  --easing-088: cubic-bezier(0.34, 0.88, 0.34, 1.00);
+  --easing-094: cubic-bezier(0.31, 0.94, 0.34, 1.00);
+  // Quartic ease-out, `1 - (1 - t)^4`: the curve a scroller settles on after
+  // one push. y1 sits exactly on 1.00, the last rung before overshoot.
+  --easing-100: cubic-bezier(0.25, 1.00, 0.50, 1.00);
+  --easing-106: cubic-bezier(0.27, 1.06, 0.18, 1.00);
+  --easing-121: cubic-bezier(0.38, 1.21, 0.22, 1.00);
+  --easing-129: cubic-bezier(0.39, 1.29, 0.35, 0.98);
+  --easing-167: cubic-bezier(0.42, 1.67, 0.21, 0.90);
+
+  // Symmetric ease-in-out family.
+  //
+  // The y1×100 ladder above describes the ease-out / spring family. A symmetric
+  // ease-in-out has y1 ≈ 0 for every member, so y1 carries no information for
+  // it; this family is keyed by `--easing-inout-{x1×100}` instead — x1 (the
+  // flat-start strength) is its defining number. Used by on-screen "move"
+  // motion (a marker travelling A→B), never by arrival/enter motion..
+  --easing-inout-077: cubic-bezier(0.77, 0, 0.175, 1);
+  // Cubic ease-in-out, `4t^3` into `1 - (-2t + 2)^3 / 2`: a scroll journey
+  // across more than one screen eases through the horizon between them.
+  --easing-inout-065: cubic-bezier(0.65, 0, 0.35, 1);
+}

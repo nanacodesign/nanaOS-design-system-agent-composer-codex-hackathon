@@ -1,0 +1,491 @@
+{
+  "id": "g32/headline:28/body:16:dim1",
+  "name": "Article body heading",
+  "description": "The heading that opens a passage inside a long-form article, bound to the paragraph it introduces. It sits one rung below Section intro. The heading holds the default foreground and the paragraph sits on dim1 — the standing contrast pairing for every reading-lane address Content Layout renders. The 32 gap is the heading's own breathing room below; the space above it belongs to the Content Layout flow, not to the composition.",
+  "category": "heading",
+  "purpose": [
+    "editorial",
+    "long-form content",
+    "reading lane"
+  ],
+  "gap": "32",
+  "slots": [
+    {
+      "id": "headline",
+      "kind": "typography",
+      "role": "headline",
+      "size": "28",
+      "foreground": "default",
+      "element": "strong",
+      "contentKey": "headline"
+    },
+    {
+      "id": "body",
+      "kind": "typography",
+      "role": "body",
+      "size": "16",
+      "foreground": "dim1",
+      "element": "span",
+      "contentKey": "body"
+    }
+  ],
+  "prose": {
+    "kind": "reading-flow",
+    "layoutSlot": "prose",
+    "edgeMargins": "trim",
+    "postText": {
+      "elements": [
+        "p",
+        "ol",
+        "ul"
+      ],
+      "adjacentMarginBlockStart": "16"
+    },
+    "blocks": {
+      "h2": {
+        "typography": {
+          "role": "headline",
+          "size": "28"
+        },
+        "foreground": "default",
+        "margin": {
+          "blockStart": "64",
+          "blockEnd": "32"
+        }
+      },
+      "h3": {
+        "typography": {
+          "role": "headline",
+          "size": "24"
+        },
+        "foreground": "default",
+        "margin": {
+          "blockStart": "40",
+          "blockEnd": "20"
+        }
+      },
+      "h4": {
+        "typography": {
+          "role": "headline",
+          "size": "20"
+        },
+        "foreground": "default",
+        "margin": {
+          "blockStart": "32",
+          "blockEnd": "16"
+        }
+      },
+      "p": {
+        "typography": {
+          "role": "body",
+          "size": "16"
+        },
+        "foreground": "dim1",
+        "margin": {
+          "blockStart": "0",
+          "blockEnd": "16"
+        }
+      },
+      "ol": {
+        "typography": {
+          "role": "body",
+          "size": "16"
+        },
+        "foreground": "dim1",
+        "margin": {
+          "blockStart": "0",
+          "blockEnd": "16"
+        },
+        "listStyleType": "decimal"
+      },
+      "ul": {
+        "typography": {
+          "role": "body",
+          "size": "16"
+        },
+        "foreground": "dim1",
+        "margin": {
+          "blockStart": "0",
+          "blockEnd": "16"
+        },
+        "listStyleType": "disc"
+      },
+      "li": {
+        "typography": {
+          "role": "body",
+          "size": "16"
+        },
+        "foreground": "dim1",
+        "margin": {
+          "blockStart": "8",
+          "blockEnd": "0"
+        }
+      }
+    },
+    "inline": {
+      "a": {
+        "foreground": "action-link",
+        "hoverForeground": "action-link-hover",
+        "textDecoration": "underline",
+        "textDecorationThickness": "0.08em",
+        "textUnderlineOffset": "0.18em",
+        "textDecorationSkipInk": "none",
+        "motion": "enter-150"
+      },
+      "strong": {
+        "fontWeight": "600"
+      },
+      "em": {
+        "fontStyle": "italic"
+      },
+      "code": {
+        "typography": {
+          "role": "mono",
+          "size": "14"
+        }
+      },
+      "sup": {
+        "typography": {
+          "role": "label",
+          "size": "14"
+        },
+        "foreground": "dim1"
+      }
+    },
+    "responsive": {
+      "compact": {
+        "breakpoint": "600",
+        "blocks": {
+          "h2": {
+            "typography": {
+              "role": "headline",
+              "size": "28"
+            },
+            "margin": {
+              "blockStart": "48",
+              "blockEnd": "24"
+            }
+          },
+          "h3": {
+            "typography": {
+              "role": "headline",
+              "size": "24"
+            },
+            "margin": {
+              "blockStart": "32",
+              "blockEnd": "16"
+            }
+          },
+          "h4": {
+            "typography": {
+              "role": "headline",
+              "size": "20"
+            },
+            "margin": {
+              "blockStart": "24",
+              "blockEnd": "12"
+            }
+          }
+        }
+      },
+      "wide": {
+        "breakpoint": "1200",
+        "blocks": {
+          "h2": {
+            "typography": {
+              "role": "headline",
+              "size": "28"
+            },
+            "margin": {
+              "blockStart": "64",
+              "blockEnd": "32"
+            }
+          },
+          "h3": {
+            "typography": {
+              "role": "headline",
+              "size": "24"
+            },
+            "margin": {
+              "blockStart": "40",
+              "blockEnd": "20"
+            }
+          },
+          "h4": {
+            "typography": {
+              "role": "headline",
+              "size": "20"
+            },
+            "margin": {
+              "blockStart": "32",
+              "blockEnd": "16"
+            }
+          }
+        }
+      }
+    },
+    "componentBoundary": {
+      "measure": "content-layout",
+      "residual": "content-layout",
+      "flow": "content-layout",
+      "typography": "text-composition",
+      "footnote": "native-html",
+      "list": "native-html",
+      "link": "native-html",
+      "media": "media",
+      "diagram": "diagram",
+      "table": "table",
+      "callout": "callout",
+      "cardGrid": "card-grid",
+      "quote": "quote",
+      "code": "code"
+    },
+    "evidence": {
+      "measuredOn": "2026-09-02",
+      "sources": [
+        {
+          "id": "core-views-on-ai-safety",
+          "url": "https://www.anthropic.com/news/core-views-on-ai-safety"
+        },
+        {
+          "id": "claude-fable-and-mythos-5-1",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1"
+        }
+      ],
+      "referenceMeasurePx": 640,
+      "body": {
+        "fontSizePx": 17,
+        "lineHeight": "1.55",
+        "lineHeightPx": 26.35
+      },
+      "viewports": [
+        {
+          "source": "core-views-on-ai-safety",
+          "viewportPx": 390,
+          "pageWrapper": {
+            "xPx": 0,
+            "widthPx": 390,
+            "paddingInlinePx": 32
+          },
+          "body": {
+            "xPx": 32,
+            "widthPx": 326
+          },
+          "reading": {
+            "xPx": 32,
+            "widthPx": 326
+          },
+          "residualPx": 0
+        },
+        {
+          "source": "core-views-on-ai-safety",
+          "viewportPx": 768,
+          "pageWrapper": {
+            "xPx": 0,
+            "widthPx": 768,
+            "paddingInlinePx": 32
+          },
+          "body": {
+            "xPx": 32,
+            "widthPx": 704
+          },
+          "reading": {
+            "xPx": 32,
+            "widthPx": 704
+          },
+          "residualPx": 0
+        },
+        {
+          "source": "core-views-on-ai-safety",
+          "viewportPx": 1024,
+          "pageWrapper": {
+            "xPx": 0,
+            "widthPx": 1024,
+            "paddingInlinePx": 64
+          },
+          "body": {
+            "xPx": 64,
+            "widthPx": 896
+          },
+          "reading": {
+            "xPx": 192,
+            "widthPx": 640
+          },
+          "residualPx": 128
+        },
+        {
+          "source": "core-views-on-ai-safety",
+          "viewportPx": 1440,
+          "pageWrapper": {
+            "xPx": 20,
+            "widthPx": 1400,
+            "paddingInlinePx": 64
+          },
+          "body": {
+            "xPx": 84,
+            "widthPx": 1272
+          },
+          "reading": {
+            "xPx": 400,
+            "widthPx": 640
+          },
+          "residualPx": 316
+        },
+        {
+          "source": "claude-fable-and-mythos-5-1",
+          "viewportPx": 390,
+          "body": {
+            "xPx": 24,
+            "widthPx": 342
+          },
+          "reading": {
+            "xPx": 24,
+            "widthPx": 342
+          },
+          "residualPx": 0,
+          "firstFigure": {
+            "xPx": 24,
+            "widthPx": 342
+          }
+        },
+        {
+          "source": "claude-fable-and-mythos-5-1",
+          "viewportPx": 768,
+          "body": {
+            "xPx": 24,
+            "widthPx": 720
+          },
+          "reading": {
+            "xPx": 24,
+            "widthPx": 720
+          },
+          "residualPx": 0,
+          "firstFigure": {
+            "xPx": 24,
+            "widthPx": 720
+          }
+        },
+        {
+          "source": "claude-fable-and-mythos-5-1",
+          "viewportPx": 1024,
+          "body": {
+            "xPx": 80,
+            "widthPx": 864
+          },
+          "reading": {
+            "xPx": 192,
+            "widthPx": 640
+          },
+          "residualPx": 112,
+          "firstFigure": {
+            "xPx": 80,
+            "widthPx": 864
+          }
+        },
+        {
+          "source": "claude-fable-and-mythos-5-1",
+          "viewportPx": 1440,
+          "body": {
+            "xPx": 80,
+            "widthPx": 1280
+          },
+          "reading": {
+            "xPx": 400,
+            "widthPx": 640
+          },
+          "residualPx": 320,
+          "firstFigure": {
+            "xPx": 280,
+            "widthPx": 880
+          }
+        }
+      ],
+      "headingResponsive": {
+        "breakpointPx": 1024,
+        "compact": {
+          "h2FontSizePx": 23,
+          "h3FontSizePx": 20,
+          "h4FontSizePx": 17,
+          "h2LineHeightPx": 27.6,
+          "h3LineHeightPx": 24,
+          "h4LineHeightPx": 20.4
+        },
+        "wide": {
+          "h2FontSizePx": 32,
+          "h3FontSizePx": 25,
+          "h4FontSizePx": 19,
+          "h2LineHeightPx": 38.4,
+          "h3LineHeightPx": 30,
+          "h4LineHeightPx": 22.8
+        }
+      },
+      "rhythm": {
+        "headings": {
+          "h2": {
+            "marginBlockStartPx": 64,
+            "marginBlockEndPx": 32
+          },
+          "h3": {
+            "marginBlockStartPx": 32,
+            "marginBlockEndPx": 8
+          },
+          "h4": {
+            "marginBlockStartPx": 32,
+            "marginBlockEndPx": 8
+          }
+        },
+        "postText": {
+          "firstMarginBlockStartPx": 0,
+          "marginBlockEndPx": 16,
+          "adjacentMarginBlockStartPx": 16,
+          "marginsCollapse": true
+        },
+        "list": {
+          "marginBlockStartPx": 16,
+          "marginBlockEndPx": 16,
+          "itemMarginBlockEndPx": 12,
+          "indent": "2ch",
+          "markerInheritsBody": true
+        },
+        "link": {
+          "foreground": "#141413",
+          "hoverForeground": "lighter",
+          "underline": true,
+          "thickness": "0.08em",
+          "offset": "0.18em",
+          "skipInk": "none",
+          "transition": "0.15s"
+        },
+        "sup": {
+          "fontSizePx": 14,
+          "lineHeightPx": 16.8,
+          "trackingPx": 0.15,
+          "foreground": "#5e5d59",
+          "decoration": "none"
+        }
+      },
+      "observations": {
+        "summary": "A fixed 640px reading measure is centered inside each page shell; residual side space is parent output rather than a token. Body prose remains 17px at 1.55 across the four audited widths while the reference headings step at 1024px.",
+        "footnote": "Neither audited DOM contained a full .post-footnote block. Only inline superscripts were observed, so a full footnote block contract is not claimed.",
+        "componentOwned": "Fable's 22 testimonial blockquotes, figures and captions, chart legends, benchmark table, and inline code remain public component concerns. Generic prose owns only native h2/h3/h4, p, ol/ul/li, and the a/strong/em/code/sup inline marks."
+      }
+    }
+  },
+  "copy": {
+    "headline": "Lightness you can trust",
+    "body": "OKLCH measures lightness the way an eye does. Set four hues to the same L and they read equally bright, so one step of a ramp means the same thing at every hue."
+  },
+  "keywords": [
+    "article",
+    "body",
+    "editorial",
+    "long-form",
+    "reading",
+    "heading",
+    "headline",
+    "paragraph",
+    "prose",
+    "flow",
+    "content-layout"
+  ]
+}

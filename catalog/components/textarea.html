@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/textarea/textarea.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Textarea - nanaOS</title>
+  <meta name="description" content="Multi-line text entry control with a label, help and a validation message.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <style data-component-preview-style="textarea">
+      n-textarea,
+      label.textarea-field {
+        /*
+          Preview-only width frame. Do not copy as part of the Textarea API.
+
+          The component stays fluid with width: 100% and follows the parent
+          container in product layouts. The catalog playground centers and
+          shrink-wraps its stage, so without this frame field-sizing: content
+          would let the intrinsic text width drive horizontal jitter while typing.
+          The pin must be a definite length: a percentage (min(100%, ...)) is
+          cyclic inside the shrink-wrapped stage and collapses back to content
+          width. max-inline-size keeps it responsive on narrow viewports.
+        */
+        inline-size: var(--container-320);
+        max-inline-size: var(--container-full);
+      }
+
+      /*
+        Preview-only bare host. Bare is composition-only: the composing container
+        owns surface, padding, and the keyboard focus ring (focus-source rule), so
+        the demo wraps bare in a minimal such container instead of showing it raw.
+        Mirrors the Composer pattern container; not a Textarea API.
+      */
+      .textarea-bare-host {
+        display: grid;
+        inline-size: var(--container-320);
+        max-inline-size: var(--container-full);
+        padding: var(--spacing-12);
+        border: var(--border-width-1) solid var(--border-a20);
+        border-radius: var(--border-radius-16);
+        background: var(--background-default);
+        transition: border-color var(--emphasis-500);
+      }
+
+      .textarea-bare-host > n-textarea,
+      .textarea-bare-host > label.textarea-field {
+        inline-size: var(--container-full);
+      }
+
+      .textarea-bare-host:focus-within {
+        border-color: var(--border-a60);
+      }
+
+      :where(html[data-focus-source="pointer"]) .textarea-bare-host:focus-within {
+        border-color: var(--border-a40);
+      }
+
+      :where(html:not([data-focus-source="pointer"])) .textarea-bare-host:has(.textarea:focus-visible) {
+        outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+        outline-offset: var(--focus-ring-offset-2);
+      }
+    </style>
+</head>
+<body data-page="components-textarea" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Textarea</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Textarea</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Multi-line text entry control with a label, help and a validation message.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="textarea" data-pattern-live-preview-label="Textarea">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Textarea preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="textarea-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="recipe-generated-template" data-playground-source="src/components/textarea/textarea.recipe.ts" aria-label="Textarea playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-textarea label="Message" placeholder="Type your message here."></n-textarea></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <n-field class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="size"></n-toggle-group>
+                  </n-field>
+
+                  <input type="hidden" data-prop="label" value="Message">
+
+                  <n-field class="configuration__field" label="label" orientation="horizontal"  data-playground-info="Off keeps the label visually hidden: it still names the control, and the code writes show-label=&quot;false&quot;.">
+                    <span slot="label" class="configuration__label">label</span>
+                  <n-switch size="14" data-prop="showLabel" label="" checked></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="description" orientation="horizontal"  data-playground-info="Turn on to include this component's optional Description text. The checkbox includes the example copy; the public API value remains a string.">
+                    <span slot="label" class="configuration__label">description</span>
+                  <n-switch size="14" data-prop="descriptionEnabled" label="" checked></n-switch>
+                  </n-field>
+
+                  <input type="hidden" data-prop="description" value="Visible to your team only.">
+
+                  <input type="hidden" data-prop="supporting" value="">
+
+                  <input type="hidden" data-prop="placeholder" value="Type your message here.">
+
+                  <input type="hidden" data-prop="value" value="">
+
+                  <input type="hidden" data-prop="pending" value="">
+
+                  <input type="hidden" data-prop="name" value="">
+
+                  <n-field class="configuration__field" label="required" orientation="horizontal">
+                    <span slot="label" class="configuration__label">required</span>
+                  <n-switch size="14" data-prop="required" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="read-only" orientation="horizontal">
+                    <span slot="label" class="configuration__label">read-only</span>
+                  <n-switch size="14" data-prop="readOnly" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="counter" orientation="horizontal"  data-playground-info="Draws the count and its limit after the field, at its end. Here the limit is counter-limit=&quot;500&quot;; a product writes its own. A read-only field draws no counter.">
+                    <span slot="label" class="configuration__label">counter</span>
+                  <n-switch size="14" data-prop="counter" label=""></n-switch>
+                  </n-field>
+
+                  <input type="hidden" data-prop="counterLabel" value="{count} of {limit} characters">
+
+                  <n-field class="configuration__field" label="rows">
+                    <span slot="label" class="configuration__label">rows</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="1:1|2:2" value="2" default-value="2" data-prop="rows"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="resize-handle">
+                    <span slot="label" class="configuration__label">resize-handle</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="vertical:vertical|none:none" value="vertical" default-value="vertical" data-prop="resizeHandle"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="bare" orientation="horizontal">
+                    <span slot="label" class="configuration__label">bare</span>
+                  <n-switch size="14" data-prop="bare" label=""></n-switch>
+                  </n-field>
+
+                  <input type="hidden" data-prop="textareaId" value="">
+
+                  <input type="checkbox" hidden data-prop="invalid">
+
+                  <input type="checkbox" hidden data-prop="disabled">
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Textarea AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Textarea with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Textarea","tag":"n-textarea","hasSlot":true,"props":[{"name":"size","attribute":"size","description":"Base text size; padding and feedback spacing grow with the selected size.","default":"16","boolean":false},{"name":"label","attribute":"label","description":"Visible label.","default":"Message","boolean":false},{"name":"showLabel","attribute":"show-label","description":"Shows the label visibly.","default":"true","boolean":true},{"name":"description","attribute":"description","description":"Optional help that describes the textarea.","default":"","boolean":false},{"name":"supporting","attribute":"supporting","description":"Validation message after the control while invalid, rendered after description.","default":"","boolean":false},{"name":"placeholder","attribute":"placeholder","description":"Native textarea placeholder text.","default":"Type your message here.","boolean":false},{"name":"value","attribute":"value","description":"Initial textarea value.","default":"","boolean":false},{"name":"pending","attribute":"pending","description":"Text shown after the committed value that is not part of it yet, such as the words of a running speech session.","default":"","boolean":false},{"name":"name","attribute":"name","description":"Native textarea name, forwarded to the inner native textarea so the field participates in form submission (FormData) and reset.","default":"","boolean":false},{"name":"required","attribute":"required","description":"Marks the field required for native constraint validation.","default":"false","boolean":true},{"name":"readOnly","attribute":"read-only","description":"Makes the native textarea read-only while retaining readable value, focus, selection/copy, and form submission.","default":"false","boolean":true},{"name":"maxLength","attribute":"maxlength","description":"Native maxlength limit, forwarded to the inner native textarea; 0 leaves the field unlimited.","default":"0","boolean":false},{"name":"counter","attribute":"counter","description":"Draws a character counter after the field, at its end: the count and its limit, counterLimit, after a slash.","default":"false","boolean":true},{"name":"counterLimit","attribute":"counter-limit","description":"Advisory limit the counter measures against, in characters as a person counts them.","default":"0","boolean":false},{"name":"counterLabel","attribute":"counter-label","description":"Wording of the count for assistive technology; {count} and {limit} are replaced, written in the number format of the nearest lang.","default":"{count} of {limit} characters","boolean":false},{"name":"rows","attribute":"rows","description":"Starting-height axis in text rows before content growth.","default":"2","boolean":false},{"name":"resizeHandle","attribute":"resize-handle","description":"Resize-handle axis — the native corner affordance users drag to resize the field (UA \"resizing mechanism\", ::-webkit-resizer).","default":"vertical","boolean":false},{"name":"bare","attribute":"bare","description":"Strips border, padding, and the local focus ring for embedded composition inside a pattern container that owns the surface, focus ring, and minimum target size.","default":"false","boolean":true},{"name":"textareaId","attribute":"textarea-id","description":"Optional id for the inner native textarea.","default":"","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Textarea playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="textarea-playground">&lt;n-textarea label=&quot;Message&quot; placeholder=&quot;Type your message here.&quot;&gt;&lt;/n-textarea&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html"><n-textarea size="{{size}}"{{#label}} label="{{label}}"{{/label}}{{^showLabel}} show-label="false"{{/showLabel}}{{#descriptionEnabled}} description="{{description}}"{{/descriptionEnabled}}{{#supporting}} supporting="{{supporting}}"{{/supporting}}{{#placeholder}} placeholder="{{placeholder}}"{{/placeholder}}{{#value}} value="{{value}}"{{/value}}{{#readOnly}}{{^value}} value="Shipped on 12 November."{{/value}}{{/readOnly}}{{#pending}} pending="{{pending}}"{{/pending}}{{#name}} name="{{name}}"{{/name}}{{#required}} required{{/required}}{{#readOnly}} read-only{{/readOnly}}{{#maxLength}} maxlength="{{maxLength}}"{{/maxLength}}{{#counter}} counter counter-limit="500"{{#counterLabel}} counter-label="{{counterLabel}}"{{/counterLabel}}{{/counter}} rows="{{rows}}" resize-handle="{{resizeHandle}}"{{#bare}} bare{{/bare}}{{#textareaId}} textarea-id="{{textareaId}}"{{/textareaId}}{{#invalid}} invalid{{/invalid}}{{#disabled}} disabled{{/disabled}}></n-textarea></script>
+            <script type="text/plain" data-format="scss">@use "src/components/textarea/textarea.tokens";
+@use "src/components/textarea/textarea";
+
+.textarea-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{
+  "component": "Textarea",
+  "properties": {
+{{#counter}}    "counter": true,
+    "counter-limit": "500",
+    "counter-label": "{{counterLabel}}",
+{{/counter}}    "size": "{{size}}",
+    "label": "{{label}}",
+    "show-label": "{{showLabel}}",
+    "description": "{{#descriptionEnabled}}{{description}}{{/descriptionEnabled}}",
+    "supporting": "{{supporting}}",
+    "placeholder": "{{placeholder}}",
+    "value": "{{value}}",
+    "pending": "{{pending}}",
+    "name": "{{name}}",
+    "required": "{{required}}",
+    "read-only": "{{readOnly}}",
+    "max-length": "{{maxLength}}",
+    "rows": "{{rows}}",
+    "resize-handle": "{{resizeHandle}}",
+    "bare": "{{bare}}",
+    "textarea-id": "{{textareaId}}",
+    "invalid": "{{invalid}}",
+    "disabled": "{{disabled}}"
+  }
+}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Textarea</code>:</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Textarea composition tree" copy-label="Copy Textarea composition tree">Textarea&#10;├─ label&#10;├─ label-aside&#10;└─ default slot</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Textarea preview examples">
+            <section class="preview-table" aria-labelledby="textarea-default-style-title">
+              <h4 id="textarea-default-style-title" class="typography-title-16 preview-table__heading">Default style</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Textarea default style preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-textarea label="Message" placeholder="Type your message here."></n-textarea>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Textarea default style properties">
+                    <div><dt>label=</dt><dd>Message</dd></div>
+                    <div><dt>placeholder=</dt><dd>Type your message here.</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="textarea" aria-labelledby="textarea-textarea-preview-title">
+              <h4 id="textarea-textarea-preview-title" class="typography-title-16 preview-table__heading">Textarea</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Textarea textarea preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Default</th>
+                    <td><div class="data-table__preview-items">
+                      <n-textarea label="Message" placeholder="Type your message here."></n-textarea>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">With value</th>
+                    <td><div class="data-table__preview-items">
+                      <n-textarea label="Bio" value="Design systems should make the right thing easy."></n-textarea>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">description</th>
+                    <td><div class="data-table__preview-items">
+                      <n-textarea label="About you" description="Shown on your public profile."></n-textarea>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">slot=label-aside</th>
+                    <td><div class="data-table__preview-items">
+                      <n-textarea label="Notes" placeholder="Jot something down…"><n-button slot="label-aside" surface="transparent" size="14"><span class="button__label">Formatting help</span></n-button></n-textarea>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="rows" aria-labelledby="textarea-rows-preview-title">
+              <h4 id="textarea-rows-preview-title" class="typography-title-16 preview-table__heading">Rows</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Textarea rows preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">rows=1</th>
+                    <td><div class="data-table__preview-items">
+                      <n-textarea label="Quick reply" rows="1" placeholder="Reply…"></n-textarea>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">*rows=2</th>
+                    <td><div class="data-table__preview-items">
+                      <n-textarea label="Message" rows="2" placeholder="Type your message here."></n-textarea>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="counter" aria-labelledby="textarea-counter-preview-title">
+              <h4 id="textarea-counter-preview-title" class="typography-title-16 preview-table__heading">Counter</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Textarea counter preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">counter counter-limit=60</th>
+                    <td><div class="data-table__preview-items">
+                      <n-textarea label="Post" description="The channel takes 60 characters. A draft may run over." counter counter-limit="60" value="Shipping the color tokens guide today. Read it here 🎉"></n-textarea>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="height" aria-labelledby="textarea-height-preview-title">
+              <h4 id="textarea-height-preview-title" class="typography-title-16 preview-table__heading">Height</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Textarea height preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">--textarea-min/max-block-size</th>
+                    <td><div class="data-table__preview-items">
+                      <n-textarea label="Notes" style="--textarea-min-block-size: var(--container-160); --textarea-max-block-size: var(--container-160)" value="A fixed-height notes field: --textarea-min-block-size and --textarea-max-block-size are pinned to the same value, so the field stays one height and scrolls past it instead of auto-growing."></n-textarea>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="resize-handle" aria-labelledby="textarea-resize-handle-preview-title">
+              <h4 id="textarea-resize-handle-preview-title" class="typography-title-16 preview-table__heading">Resize handle</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Textarea resize handle preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*resize-handle=vertical</th>
+                    <td><div class="data-table__preview-items">
+                      <n-textarea label="Notes" resize-handle="vertical" value="Drag the corner handle to grow this field."></n-textarea>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">resize-handle=none</th>
+                    <td><div class="data-table__preview-items">
+                      <n-textarea label="Notes" resize-handle="none" value="No resize handle; auto-grow still fits the content."></n-textarea>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="bare" aria-labelledby="textarea-bare-preview-title">
+              <h4 id="textarea-bare-preview-title" class="typography-title-16 preview-table__heading">Bare</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Textarea bare preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">bare=true</th>
+                    <td><div class="data-table__preview-items">
+                      <div class="textarea-bare-host"><n-textarea label="Prompt" show-label="false" bare rows="1" placeholder="Message nanaOS…"></n-textarea></div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="status" aria-labelledby="textarea-status-preview-title">
+              <h4 id="textarea-status-preview-title" class="typography-title-16 preview-table__heading">Status</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Textarea status preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">status=invalid</th>
+                    <td><div class="data-table__preview-items">
+                      <n-textarea label="Reason" invalid supporting="Reason is required."></n-textarea>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="state" aria-labelledby="textarea-state-preview-title">
+              <h4 id="textarea-state-preview-title" class="typography-title-16 preview-table__heading">State</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Textarea state preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">state=disabled</th>
+                    <td><div class="data-table__preview-items">
+                      <n-textarea label="Archived note" value="Locked by policy." disabled></n-textarea>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="pending" aria-labelledby="textarea-pending-preview-title">
+              <h4 id="textarea-pending-preview-title" class="typography-title-16 preview-table__heading">Pending</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Textarea pending preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">pending</th>
+                    <td><div class="data-table__preview-items">
+                      <n-textarea label="Message" value="Let me check the calendar" pending=" and get back to you this afternoon"></n-textarea>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="interaction" aria-labelledby="textarea-interaction-preview-title">
+              <h4 id="textarea-interaction-preview-title" class="typography-title-16 preview-table__heading">Interaction</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Textarea interaction preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Focus follows the input · click or Tab</th>
+                    <td><div class="data-table__preview-items">
+                      <div class="field-group"><n-textarea label="Message" placeholder="Click or Tab here"></n-textarea><n-field label="Additional notes"><n-textarea label="" show-label="false" placeholder="Then move here"></n-textarea></n-field></div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Textarea relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Textarea used in references">
+                      <n-tag>Configuration</n-tag>
+                      <n-tag>Form</n-tag>
+                      <n-tag>Playground</n-tag>
+                      <a href="../patterns/worksheet.html"><n-tag>Worksheet</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="textarea-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="textarea-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Textarea</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Multiline field with optional auto-growth, resize control, validation status, and pending text for words that are not yet part of the value. Hover and focus emphasize the control boundary. The label keeps a steady color whether the control supplies it or Field supplies it.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Textarea API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Label</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>show-label</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>description</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>supporting</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>placeholder</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>value</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>pending</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>name</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>required</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>read-only</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>max-length</code></td>
+                      <td class="recipe-api__values"><code>number</code> <span class="recipe-api__value" data-default><code>0</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>counter</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>counter-limit</code></td>
+                      <td class="recipe-api__values"><code>number</code> <span class="recipe-api__value" data-default><code>0</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>counter-label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>{count} of {limit} characters</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>rows</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>1</code></span> <span class="recipe-api__value" data-default><code>2</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>resize-handle</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>vertical</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>none</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>bare</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>textarea-id</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>invalid</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>disabled</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

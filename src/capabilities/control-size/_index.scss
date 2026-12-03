@@ -1,0 +1,69 @@
+// Shared compact control geometry. Public size remains the typography anchor;
+// the frame is a minimum so text zoom can grow the control without clipping.
+// Consumers retain their typography role, block padding, surfaces, and state
+// rules. text-inset is the inline padding before a control's own text (Input,
+// Textarea, Select, Combobox, Button label), and so where its supporting text
+// starts, as Material's text field supporting text does.
+@use "sass:map";
+
+$sizes: (
+  "14": (frame: var(--dimension-32), icon-only: var(--dimension-20), radius: var(--border-radius-6), label-padding: var(--spacing-4), text-inset: var(--spacing-12)),
+  "16": (frame: var(--dimension-40), icon-only: var(--dimension-20), radius: var(--border-radius-8), label-padding: var(--spacing-8), text-inset: var(--spacing-16)),
+  "18": (frame: var(--dimension-44), icon-only: var(--dimension-24), radius: var(--border-radius-8), label-padding: var(--spacing-8), text-inset: var(--spacing-20)),
+);
+
+@function value($size, $relation) {
+  @if not map.has-key($sizes, $size) {
+    @error "control-size: unsupported size #{$size}.";
+  }
+
+  @return map.get($sizes, $size, $relation);
+}
+
+@mixin frame($size) {
+  min-inline-size: value($size, frame);
+  min-block-size: value($size, frame);
+  block-size: auto;
+}
+
+@mixin rectangle-radius($size) {
+  border-radius: value($size, radius);
+}
+
+@mixin label-block-padding($size) {
+  padding-block: value($size, label-padding);
+}
+
+@mixin text-inset($size) {
+  padding-inline-start: value($size, text-inset);
+  padding-inline-end: value($size, text-inset);
+}
+
+// Text under a bordered text frame (help, error, counter) starts and ends
+// where the frame's text does: the frame's border width, then its text inset.
+@mixin supporting-inset($size) {
+  @include text-inset($size);
+
+  margin-inline-start: var(--border-width-1);
+  margin-inline-end: var(--border-width-1);
+}
+
+// Connected label controls use their actual line box once it grows beyond
+// the minimum frame. This computes a radius, never synthetic spacing.
+@function connected-end-radius($size) {
+  @return max(calc(#{value($size, frame)} / 2), calc(0.5lh + #{value($size, label-padding)}));
+}
+
+@mixin icon-only($size) {
+  @include frame($size);
+
+  inline-size: max-content;
+  aspect-ratio: 1;
+  padding-inline-start: var(--spacing-0);
+  padding-inline-end: var(--spacing-0);
+  padding-block: var(--spacing-0);
+}
+
+@mixin icon-only-glyph($size) {
+  font-size: value($size, icon-only);
+}

@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/callout/callout.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Callout - nanaOS</title>
+  <meta name="description" content="Contextual block with optional icon, heading, description, meta, and action for inline guidance, warnings, or confirmation.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+
+</head>
+<body data-page="components-callout" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Callout</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Callout</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Inline message block for guidance and status.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="callout" data-pattern-live-preview-label="Callout">
+                  <h2>Playground</h2>
+                  <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+                    <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+                    <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Callout preview.</span>
+                  </div>
+
+                  <section class="playground" data-playground data-playground-id="callout-playground" data-playground-source-kind="recipe-playground-stage" data-playground-source="src/components/callout/callout.recipe.ts#playgroundStage" data-side="bottom" data-configuration-kind="controls" aria-label="Callout playground configuration">
+                    <div class="playground__viewport" role="group" aria-label="Viewport">
+                      <div class="playground__stage">
+                        <div class="playground__preview" data-playground-stage></div>
+                      </div>
+                    </div>
+
+                    <div class="configuration" role="group" aria-label="Configuration" data-size="14">
+                      <div class="configuration__fields field-group" data-playground-controls>
+                      <n-field class="configuration__field" label="appearance">
+          <span slot="label" class="configuration__label">appearance</span>
+        <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="appearance"></n-toggle-group>
+        </n-field>
+                      <n-field class="configuration__field" label="messageTone" data-variant-note="message-tone">
+          <span slot="label" class="configuration__label">messageTone</span>
+        <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="note:callout--note|success:callout--success|warning:callout--warning|danger:callout--danger" value="callout--note" default-value="callout--note" data-prop="messageToneClass"></n-toggle-group>
+        </n-field>
+                      <n-field class="configuration__field" label="surface" data-variant-note="surface">
+          <span slot="label" class="configuration__label">surface</span>
+        <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="outlined:outlined|elevated:elevated|filled:filled|filled-hairline:filled-hairline" value="filled-hairline" default-value="filled-hairline" data-prop="surface"></n-toggle-group>
+        </n-field>
+                      <n-field class="configuration__field" label="border-radius">
+          <span slot="label" class="configuration__label">border-radius</span>
+        <n-select label items="0:0|4:4|8:8|12:12|16:16|24:24|32:32" value="16" default-value="16" data-prop="borderRadius"></n-select>
+        </n-field>
+                      <n-field class="configuration__field" label="size">
+          <span slot="label" class="configuration__label">size</span>
+        <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="size"></n-toggle-group>
+        </n-field>
+                      <n-field class="configuration__field" label="toneText" orientation="horizontal"  data-playground-info="Paints the description and meta in the message tone's Status colour too, beside the icon and title. The note tone has no Status colour, so choose success, warning, or danger to see it.">
+          <span slot="label" class="configuration__label">toneText</span>
+        <n-switch size="14" data-prop="toneText" label=""></n-switch>
+        </n-field>
+                      <input type="hidden" data-prop="heading" value="Heads up">
+                      <input type="hidden" data-prop="description" value="A neutral note that gives the reader supporting context.">
+                      <n-field-set class="configuration__field-set" kind="question" data-content-slot-rules="{&quot;values&quot;:[&quot;icon&quot;,&quot;heading&quot;,&quot;description&quot;,&quot;meta&quot;,&quot;action&quot;],&quot;defaults&quot;:[&quot;icon&quot;,&quot;heading&quot;,&quot;description&quot;],&quot;allowEmpty&quot;:true}" data-content-slot-owner="callout" data-content-slot-trailing="trailing" data-playground-info="Choose slots independently. description is body copy; meta is secondary context such as a date, source, or Tag; action holds a Button. Slot contents belong to the consumer. Selecting none renders an empty container.">
+          <span slot="legend" class="configuration__legend">slots</span>
+          <div class="field-set configuration__options" data-layout="inline">
+          <n-checkbox size="14" data-prop="slots" data-value="icon" data-separator=" " value="icon" label="icon" checked></n-checkbox>
+          <n-checkbox size="14" data-prop="slots" data-value="heading" data-separator=" " value="heading" label="heading" checked></n-checkbox>
+          <n-checkbox size="14" data-prop="slots" data-value="description" data-separator=" " value="description" label="description" checked></n-checkbox>
+          <n-checkbox size="14" data-prop="slots" data-value="meta" data-separator=" " value="meta" label="meta"></n-checkbox>
+          <n-checkbox size="14" data-prop="slots" data-value="action" data-separator=" " value="action" label="action"></n-checkbox>
+          </div>
+        </n-field-set>
+                        <input type="hidden" data-prop="metaText" value="Updated today">
+                        <input type="hidden" data-prop="actionText" value="Review">
+                      </div>
+                    </div>
+
+                    <div class="playground__outputs" role="group" aria-label="Outputs">
+                    <section class="playground__output" data-playground-prompt>
+                      <h3 class="playground__output-title">Prompt for AI</h3>
+                      <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Callout AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Callout from the exact generated HTML.</n-code>
+                    </section>
+
+                    <section class="playground__output" data-playground-code>
+                      <h3 class="playground__output-title">Code</h3>
+                      <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Callout playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="callout-playground">&lt;aside class=&quot;callout callout--note&quot; data-container-surface=&quot;filled-hairline&quot; data-surface data-appearance=&quot;neutral&quot; data-size=&quot;16&quot; role=&quot;status&quot;&gt;
+                      &lt;span class=&quot;callout__icon icon&quot; aria-hidden=&quot;true&quot;&gt;info&lt;/span&gt;
+                      &lt;h3 class=&quot;callout__title&quot;&gt;Heads up&lt;/h3&gt;
+                      &lt;p class=&quot;callout__description&quot;&gt;A neutral note that gives the reader supporting context.&lt;/p&gt;
+                    &lt;/aside&gt;</n-code>
+                    </section>
+                    </div>
+
+                    <script type="text/plain" data-format="html"><aside class="callout {{messageToneClass}}" data-container-surface="{{surface}}" data-surface data-appearance="{{appearance}}" data-size="{{size}}"{{#borderRadius}} data-radius="{{borderRadius}}"{{/borderRadius}}{{#toneText}} data-tone-text{{/toneText}} role="{{#messageToneClassCalloutDanger}}alert{{/messageToneClassCalloutDanger}}{{^messageToneClassCalloutDanger}}status{{/messageToneClassCalloutDanger}}">
+{{#slotsIcon}}  <span class="callout__icon icon" aria-hidden="true">{{#messageToneClassCalloutNote}}info{{/messageToneClassCalloutNote}}{{#messageToneClassCalloutSuccess}}check{{/messageToneClassCalloutSuccess}}{{#messageToneClassCalloutWarning}}warning{{/messageToneClassCalloutWarning}}{{#messageToneClassCalloutDanger}}error{{/messageToneClassCalloutDanger}}</span>
+{{/slotsIcon}}{{#slotsHeading}}  <h3 class="callout__title">{{heading}}</h3>
+{{/slotsHeading}}{{#slotsDescription}}  <p class="callout__description">{{description}}</p>
+{{/slotsDescription}}{{#slotsMeta}}  <span class="callout__meta"><n-tag size="{{#size14}}12{{/size14}}{{#size16}}14{{/size16}}{{#size18}}16{{/size18}}">{{metaText}}</n-tag></span>
+{{/slotsMeta}}{{#slotsAction}}  <n-button class="callout__action" surface="filled" size="14" shape="rectangle" slots="label" label="{{actionText}}"></n-button>
+{{/slotsAction}}</aside></script>
+
+                    <script type="text/plain" data-format="json">{
+  &quot;component&quot;: &quot;Callout&quot;,
+  &quot;tag&quot;: &quot;n-callout&quot;,
+  &quot;properties&quot;: {
+    &quot;appearance&quot;: &quot;{{appearance}}&quot;
+  },
+  &quot;capabilities&quot;: {
+    &quot;surface&quot;: {
+      &quot;containerStyle&quot;: {
+        &quot;source&quot;: &quot;src/capabilities/surface/container-style/_index.scss&quot;,
+        &quot;tokenSource&quot;: &quot;src/foundations/semantics/surface/container-style.json&quot;,
+        &quot;attribute&quot;: &quot;data-container-surface&quot;,
+        &quot;values&quot;: [
+          &quot;outlined&quot;,
+          &quot;elevated&quot;,
+          &quot;filled&quot;,
+          &quot;filled-hairline&quot;
+        ],
+        &quot;default&quot;: &quot;elevated&quot;,
+        &quot;tokens&quot;: {
+          &quot;outlined&quot;: [
+            &quot;--container-outlined-border&quot;,
+            &quot;--container-outlined-shadow&quot;
+          ],
+          &quot;elevated&quot;: [
+            &quot;--container-elevated-border&quot;,
+            &quot;--container-elevated-shadow&quot;
+          ],
+          &quot;filled&quot;: [
+            &quot;--container-filled-border&quot;,
+            &quot;--container-filled-shadow&quot;
+          ],
+          &quot;filled-hairline&quot;: [
+            &quot;--container-filled-hairline-border&quot;,
+            &quot;--container-filled-hairline-shadow&quot;
+          ]
+        }
+      }
+    },
+    &quot;motion&quot;: {
+      &quot;enter&quot;: &quot;@starting-style&quot;,
+      &quot;reducedMotion&quot;: &quot;instant&quot;
+    }
+  }
+}</script>
+                  </section>
+                </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Callout</code>:</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Callout composition tree" copy-label="Copy Callout composition tree">Callout&#10;├─ icon&#10;├─ heading&#10;├─ description&#10;├─ meta&#10;└─ action</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="surfaces">
+                  <h2>Surfaces</h2>
+                  <p class="content-layout__intent">Callout shares Card's surface vocabulary while messageTone owns the message color.</p>
+                  <div class="callout-examples">
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">surface=filled-hairline</div>
+                      <aside class="callout callout--note" data-container-surface="filled-hairline" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <h3 class="callout__title">Heads up</h3>
+                        <p class="callout__description">A neutral note that gives the reader supporting context.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">surface=filled</div>
+                      <aside class="callout callout--note" data-container-surface="filled" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <h3 class="callout__title">Filled callout</h3>
+                        <p class="callout__description">Use filled callouts when guidance should sit quieter than a framed surface.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">surface=elevated</div>
+                      <aside class="callout callout--note" data-container-surface="elevated" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <h3 class="callout__title">Elevated callout</h3>
+                        <p class="callout__description">Use a floating shadow when the message needs separation from neighboring content.</p>
+                      </aside>
+                    </div>
+                  </div>
+                </section>
+
+        <section class="content-layout__section" id="size">
+                  <h2>Size</h2>
+                  <p class="content-layout__intent">Size 14, 16, or 18 anchors the base text and coordinates padding, internal spacing, and related anatomy. Size 16 is the default.</p>
+                  <div class="callout-examples">
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">size=14</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="14" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <p class="callout__description">Text, padding, and internal spacing follow one size.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">size=16</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <p class="callout__description">Text, padding, and internal spacing follow one size.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">size=18</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="18" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <p class="callout__description">Text, padding, and internal spacing follow one size.</p>
+                      </aside>
+                    </div>
+                  </div>
+                </section>
+
+        <section class="content-layout__section" id="slot-combinations">
+                  <h2>Slot combinations</h2>
+                  <p class="content-layout__intent">Each label lists the exact public slots present. These are examples, not component variants; combine the five optional slots independently.</p>
+                  <div class="callout-examples">
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">icon + heading + description</div>
+                      <aside class="callout callout--note" data-container-surface="filled-hairline" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <h3 class="callout__title">Heads up</h3>
+                        <p class="callout__description">A neutral note that gives the reader supporting context.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">heading + description</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <h3 class="callout__title">description</h3>
+                        <p class="callout__description">Supporting copy can stand alone without an icon or heading.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">icon + heading</div>
+                      <aside class="callout callout--success" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">check</span>
+                        <h3 class="callout__title">Saved successfully</h3>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">icon + heading + description + meta</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <h3 class="callout__title">Design review</h3>
+                        <p class="callout__description">The meta slot supports short secondary context below the message body.</p>
+                        <span class="callout__meta"><n-tag size="14">Updated today</n-tag></span>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">icon + heading + description + action</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">visibility</span>
+                        <h3 class="callout__title">2 unread comments</h3>
+                        <p class="callout__description">Last updated five minutes ago by your design partner.</p>
+                        <button class="button button--filled button--14 button--rectangle callout__action" type="button"><span class="button__label">Review</span></button>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">icon + heading + description + meta + action</div>
+                      <aside class="callout callout--warning" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">warning</span>
+                        <h3 class="callout__title">Publishing has blockers</h3>
+                        <p class="callout__description">Resolve the listed checks before moving this release forward.</p>
+                        <span class="callout__meta"><n-tag size="14">3 checks pending</n-tag></span>
+                        <button class="button button--outlined button--14 button--rectangle callout__action" type="button"><span class="button__label">View checks</span></button>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">heading + action</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <h3 class="callout__title">Dark mode is now available</h3>
+                        <button class="button button--filled button--14 button--rectangle callout__action" type="button"><span class="button__label">Enable</span></button>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">heading + description</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <h3 class="callout__title">Callout without an icon</h3>
+                        <p class="callout__description">When the icon slot is omitted, the content reflows to fill the leading column.</p>
+                      </aside>
+                    </div>
+                  </div>
+                </section>
+
+        <section class="content-layout__section" id="examples">
+                  <h2>Preview</h2>
+                  <p class="content-layout__intent">Generated preview examples from the recipe metadata.</p>
+                  <div class="callout-examples recipe-preview-examples">
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">messageTone=danger toneText</div>
+                      <aside class="callout callout--danger" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" data-tone-text role="alert">
+                        <span class="callout__icon icon" aria-hidden="true">error</span>
+                        <p class="callout__description">That email and password did not match. Try again.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">appearance=brand</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="brand" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <h3 class="callout__title">Your brand, applied</h3>
+                        <p class="callout__description">The same color roles carry through the interface.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">border-radius=0</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-radius="0" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <p class="callout__description">The outer corner follows border-radius.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">border-radius=4</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-radius="4" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <p class="callout__description">The outer corner follows border-radius.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">border-radius=8</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-radius="8" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <p class="callout__description">The outer corner follows border-radius.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">border-radius=12</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-radius="12" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <p class="callout__description">The outer corner follows border-radius.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">border-radius=16</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-radius="16" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <p class="callout__description">The outer corner follows border-radius.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">border-radius=24</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-radius="24" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <p class="callout__description">The outer corner follows border-radius.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">border-radius=32</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-radius="32" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <p class="callout__description">The outer corner follows border-radius.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">size=14</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="14" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <p class="callout__description">Text, padding, and internal spacing follow one size.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">size=16</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <p class="callout__description">Text, padding, and internal spacing follow one size.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">size=18</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="18" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <p class="callout__description">Text, padding, and internal spacing follow one size.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">default</div>
+                      <aside class="callout callout--note" data-container-surface="filled-hairline" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <h3 class="callout__title">Heads up</h3>
+                        <p class="callout__description">A neutral note that gives the reader supporting context.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">messageTone=note</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <h3 class="callout__title">Note</h3>
+                        <p class="callout__description">Use note for neutral guidance, caveats, or supporting instruction.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">messageTone=warning</div>
+                      <aside class="callout callout--warning" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">warning</span>
+                        <h3 class="callout__title">Warning</h3>
+                        <p class="callout__description">Use warning when the reader should slow down, review, or double-check.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">messageTone=success</div>
+                      <aside class="callout callout--success" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">check</span>
+                        <h3 class="callout__title">Success</h3>
+                        <p class="callout__description">Use success for positive confirmation that belongs in the flow of the page.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">messageTone=danger</div>
+                      <aside class="callout callout--danger" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="alert">
+                        <span class="callout__icon icon" aria-hidden="true">error</span>
+                        <h3 class="callout__title">Danger</h3>
+                        <p class="callout__description">Use danger for destructive consequences or high-risk warnings that need unmistakable emphasis.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">surface=filled</div>
+                      <aside class="callout callout--note" data-container-surface="filled" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <h3 class="callout__title">Filled callout</h3>
+                        <p class="callout__description">Use filled callouts when guidance should sit quieter than a framed surface.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">surface=outlined</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <h3 class="callout__title">Outlined callout</h3>
+                        <p class="callout__description">Draw the stronger a20 edge when the callout needs a clear outline without a shadow.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">surface=elevated</div>
+                      <aside class="callout callout--note" data-container-surface="elevated" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <h3 class="callout__title">Elevated callout</h3>
+                        <p class="callout__description">Use a floating shadow when the message needs separation from neighboring content.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">slots=icon+heading+description+meta</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <h3 class="callout__title">Design review</h3>
+                        <p class="callout__description">The meta slot supports short secondary context below the message body.</p>
+                        <span class="callout__meta"><n-tag size="14">Updated today</n-tag></span>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">slots=icon+heading+description+action</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">visibility</span>
+                        <h3 class="callout__title">2 unread comments</h3>
+                        <p class="callout__description">Last updated five minutes ago by your design partner.</p>
+                        <button class="button button--filled button--14 button--rectangle callout__action" type="button"><span class="button__label">Review</span></button>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">slots=icon+heading+description+meta+action</div>
+                      <aside class="callout callout--warning" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">warning</span>
+                        <h3 class="callout__title">Publishing has blockers</h3>
+                        <p class="callout__description">Resolve the listed checks before moving this release forward.</p>
+                        <span class="callout__meta"><n-tag size="14">3 checks pending</n-tag></span>
+                        <button class="button button--outlined button--14 button--rectangle callout__action" type="button"><span class="button__label">View checks</span></button>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">slots=icon+heading</div>
+                      <aside class="callout callout--success" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">check</span>
+                        <h3 class="callout__title">Saved successfully</h3>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">slots=heading+action</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <h3 class="callout__title">Dark mode is now available</h3>
+                        <button class="button button--filled button--14 button--rectangle callout__action" type="button"><span class="button__label">Enable</span></button>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">slots=heading+description</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <h3 class="callout__title">Callout without an icon</h3>
+                        <p class="callout__description">When the icon slot is omitted, the content reflows to fill the leading column.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">slots=heading+description</div>
+                      <aside class="callout callout--note" data-container-surface="outlined" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <h3 class="callout__title">description</h3>
+                        <p class="callout__description">Supporting copy can stand alone without an icon or heading.</p>
+                      </aside>
+                    </div>
+                  </div>
+                </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Callout relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Callout used in references">
+                      <n-tag>Content Blocks</n-tag>
+                      <n-tag>Content Layout</n-tag>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section" id="states">
+                  <h2>States</h2>
+                  <p class="content-layout__intent">Message tone variants using the default callout content.</p>
+                  <div class="callout-examples">
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">messageTone=note</div>
+                      <aside class="callout callout--note" data-container-surface="filled-hairline" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">info</span>
+                        <h3 class="callout__title">Heads up</h3>
+                        <p class="callout__description">A neutral note that gives the reader supporting context.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">messageTone=success</div>
+                      <aside class="callout callout--success" data-container-surface="filled-hairline" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">check</span>
+                        <h3 class="callout__title">Heads up</h3>
+                        <p class="callout__description">A neutral note that gives the reader supporting context.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">messageTone=warning</div>
+                      <aside class="callout callout--warning" data-container-surface="filled-hairline" data-surface data-appearance="neutral" data-size="16" role="status">
+                        <span class="callout__icon icon" aria-hidden="true">warning</span>
+                        <h3 class="callout__title">Heads up</h3>
+                        <p class="callout__description">A neutral note that gives the reader supporting context.</p>
+                      </aside>
+                    </div>
+
+                    <div class="callout-examples__item" data-preview-subject>
+                      <div class="typography-mono-14">messageTone=danger</div>
+                      <aside class="callout callout--danger" data-container-surface="filled-hairline" data-surface data-appearance="neutral" data-size="16" role="alert">
+                        <span class="callout__icon icon" aria-hidden="true">error</span>
+                        <h3 class="callout__title">Heads up</h3>
+                        <p class="callout__description">A neutral note that gives the reader supporting context.</p>
+                      </aside>
+                    </div>
+                  </div>
+                </section>
+
+        <section class="content-layout__section" id="accessibility">
+          <h2>Accessibility</h2>
+          <p class="content-layout__intent">Aria requirements and keyboard contract from the recipe.</p>
+          <div class="recipe-a11y">
+            <ul class="recipe-a11y__list">
+              <li>Add role='status' for non-urgent live regions.</li>
+              <li>Add role='alert' for urgent live regions.</li>
+              <li>Do not rely on color alone for meaning; heading or icon must carry the meaning textually.</li>
+            </ul>
+
+
+          </div>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="callout-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="callout-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Callout</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Grid composition with direct children (icon, heading, description, meta, action). Four message tones: note, success, warning, danger. surface is Container style&#39;s filled set: outlined, elevated, filled, and filled-hairline (the default); size values are 14, 16, and 18 with 16 as the default. The icon centers on the first line of the leading heading or description; meta sits one type step under the description. All slots optional. Motion capability uses @starting-style with instant reduced-motion fallback.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Callout API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>appearance</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>neutral</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>brand</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>message-tone</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>note</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>success</code></span> <span class="recipe-api__value"><code>warning</code></span> <span class="recipe-api__value"><code>danger</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>surface</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>outlined</code></span> <span class="recipe-api__value"><code>elevated</code></span> <span class="recipe-api__value"><code>filled</code></span> <span class="recipe-api__value" data-default><code>filled-hairline</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>border-radius</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>0</code></span> <span class="recipe-api__value"><code>4</code></span> <span class="recipe-api__value"><code>8</code></span> <span class="recipe-api__value"><code>12</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>24</code></span> <span class="recipe-api__value"><code>32</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>tone-text</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#surfaces"><span class="list__item-label">Surfaces</span></a>
+                <a class="table-of-contents__link list__item" href="#size"><span class="list__item-label">Size</span></a>
+                <a class="table-of-contents__link list__item" href="#slot-combinations"><span class="list__item-label">Slot combinations</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#states"><span class="list__item-label">States</span></a>
+                <a class="table-of-contents__link list__item" href="#accessibility"><span class="list__item-label">Accessibility</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+  <script type="module">
+      /**
+   * Capture author-owned light DOM before the first render, before slot
+   * projection moves the authored nodes into the rendered tree.
+   */
+  function snapshotAuthoredChildNodes(host) {
+      const NodeType = host.ownerDocument?.defaultView?.Node;
+      const getter = NodeType && host instanceof NodeType
+          ? Object.getOwnPropertyDescriptor(NodeType.prototype, "childNodes")?.get
+          : undefined;
+      return Array.from(getter ? getter.call(host) : host.childNodes);
+  }
+  /** Returns null for a blank or missing selection; each component decides what null shows. */
+  function resolveContentSlots(value, rules) {
+      if (value == null || !value.trim())
+          return null;
+      if (value.trim() === "none" && rules.allowEmpty)
+          return [];
+      const incoming = value.trim().split(/[\s,]+/);
+      const unsupported = incoming.filter((slot) => !rules.values.includes(slot));
+      if (unsupported.length) {
+          throw new RangeError(`Unsupported content slots: ${unsupported.join(", ")}. Expected ${rules.values.join(", ")}.`);
+      }
+      const selected = new Set(incoming);
+      for (const slot of rules.standalone ?? []) {
+          if (selected.has(slot) && selected.size > 1) {
+              throw new RangeError(`Content slot "${slot}" must be used alone.`);
+          }
+      }
+      for (const group of rules.exclusive ?? []) {
+          const winner = incoming.filter((slot) => group.includes(slot)).pop();
+          if (winner)
+              for (const slot of group)
+                  if (slot !== winner)
+                      selected.delete(slot);
+      }
+      for (const slot of rules.required ?? [])
+          selected.add(slot);
+      if (rules.singleWhenLabelHidden && !selected.has("label") && selected.size > 1) {
+          const winner = incoming.filter((slot) => selected.has(slot)).pop();
+          selected.clear();
+          if (winner)
+              selected.add(winner);
+      }
+      return rules.values.filter((slot) => selected.has(slot));
+  }
+
+      const contentSlotsRoot = document.querySelector('[data-playground-id="callout-playground"]');
+      const savedContentSelections = new WeakMap();
+      function syncContentSlotControls(event) {
+        if (!contentSlotsRoot || (event && !contentSlotsRoot.contains(event.target))) return;
+        contentSlotsRoot.querySelectorAll('[data-content-slot-rules]').forEach((fieldset) => {
+          const rules = JSON.parse(fieldset.dataset.contentSlotRules);
+          const owner = fieldset.dataset.contentSlotOwner;
+          const inputs = Array.from(fieldset.querySelectorAll('n-checkbox[data-value]'));
+          const changed = event?.composedPath?.().find((node) => node?.matches?.('n-checkbox[data-value]'))
+            || event?.target?.closest?.('n-checkbox[data-value]');
+          const target = inputs.includes(changed) ? changed : null;
+          let selected = inputs.filter((input) => input.checked === undefined ? input.hasAttribute("checked") : Boolean(input.checked)).map((input) => input.dataset.value);
+          if (target?.checked) selected = [...selected.filter((value) => value !== target.dataset.value), target.dataset.value];
+          const standalone = rules.standalone || [];
+          if (target && standalone.includes(target.dataset.value) && !target.checked) {
+            selected = savedContentSelections.get(fieldset) || selected;
+            savedContentSelections.delete(fieldset);
+          }
+          const trailingControl = contentSlotsRoot.querySelector('[data-playground-controls] [data-prop="' + fieldset.dataset.contentSlotTrailing + '"]');
+          const trailing = String(trailingControl?.value ?? trailingControl?.getAttribute("value") ?? "") || "none";
+          if (owner === "chip" && trailing !== "none") selected = selected.filter((value) => value !== "end-icon");
+          const solo = selected.find((value) => standalone.includes(value));
+          if (solo) {
+            const previous = selected.filter((value) => !standalone.includes(value));
+            if (previous.length) savedContentSelections.set(fieldset, previous);
+            selected = [solo];
+          } else if (owner === "button" && !selected.includes("label")) {
+            selected.unshift("label");
+          }
+          const normalized = !selected.length && rules.allowEmpty
+            ? []
+            : resolveContentSlots((selected.length ? selected : rules.defaults).join(" "), rules) || rules.defaults;
+          inputs.forEach((input) => {
+            const checked = normalized.includes(input.dataset.value);
+            const disabled = (rules.required || []).includes(input.dataset.value) || (solo && input.dataset.value !== solo) || (owner === "button" && !solo && input.dataset.value === "label") || (owner === "chip" && trailing !== "none" && input.dataset.value === "end-icon");
+            input.checked = checked;
+            input.toggleAttribute("checked", checked);
+            input.disabled = disabled;
+            input.toggleAttribute("disabled", disabled);
+          });
+        });
+      }
+      document.addEventListener("input", syncContentSlotControls, { capture: true });
+      document.addEventListener("change", syncContentSlotControls, { capture: true });
+      document.addEventListener("checkbox-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("toggle-group-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("select-change", syncContentSlotControls, { capture: true });
+      syncContentSlotControls();
+    </script>
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+// =============================================================================
+// Pane Component
+// The content column a panel holds: a pinned header (the head row, then the
+// description, the tabs and any pinned content), a scrolling body and a pinned
+// footer. A Sidebar docks one, a Drawer slides one in; that host owns the
+// surface, the width and the collapse motion. The Pane owns the rhythm of its
+// three regions and the head row's two groups.
+//
+//   n-pane > .pane > header.pane__header > .pane__header-intro > .pane__header-row
+//                                        > .pane__tabs | authored pinned content
+//                  > .pane__body
+//                  > footer.pane__footer
+// =============================================================================
+
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/interaction/scroll-axis" as scroll-axis;
+@use "../../rules/focus-visible.rules" as focus;
+
+// The host fills the column its panel gives it; a flex item with no floor, so
+// the body can shrink and scroll instead of growing the panel.
+n-pane {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.pane {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+// Header and footer are the pinned regions; each stacks its blocks at the
+// group rhythm.
+.pane__header,
+.pane__footer {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+// The header spaces its blocks (the intro, the tabs, pinned content) at twice
+// the group rhythm so the head reads apart from the rows below.
+.pane__header {
+  gap: var(--spacing-16);
+  padding-block: var(--spacing-16);
+}
+
+// Pinned content under the head row (an action list, a search field): one
+// block in the header's rhythm that leaves the layout with its region.
+.pane__pinned {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  min-inline-size: 0;
+}
+
+// The head row and its description read as one block. The row's own height
+// already pads the heading line, so the description follows with no gap.
+.pane__header-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-0);
+  min-inline-size: 0;
+}
+
+// The head row: the lead (heading, then its heading actions) takes the free
+// space; the panel actions and the Pane Trigger region trail at the end. The row box owns
+// the gutter (margin + padding + border), the same line every row below uses,
+// so the heading leads on the content line with no padding of its own.
+.pane__header-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-inline-size: 0;
+  margin-inline: var(--spacing-8);
+  padding-inline-start: var(--spacing-8);
+  padding-inline-end: var(--spacing-8);
+  border: var(--border-width-1) solid transparent;
+  color: var(--foreground-dim1);
+  transition:
+    padding-inline var(--move-300),
+    border-inline-width var(--move-300);
+}
+
+.pane__header-lead {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-inline-size: 0;
+}
+
+// The heading region shrinks to its text so the heading actions hug it. The
+// authored element (h1 to h6, a link, a wordmark) takes the region's type and
+// ellipsizes on one line, so the row never grows taller; the region never
+// clips, so a heading link keeps its whole focus ring.
+.pane__heading {
+  @include typography.headline-20-style;
+
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  min-inline-size: 0;
+  color: var(--foreground-default);
+  white-space: nowrap;
+}
+
+.pane__heading > * {
+  min-inline-size: 0;
+  margin: var(--spacing-0);
+  overflow: hidden;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-overflow: ellipsis;
+}
+
+.pane__heading-actions,
+.pane__actions,
+.pane__pane-trigger,
+.pane__close {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+// The Pane Trigger region rides the row's end whatever the row still shows, so a collapse
+// never jumps it across the row.
+.pane__pane-trigger {
+  justify-content: center;
+  margin-inline-start: auto;
+}
+
+.pane__description {
+  @include typography.body-14-style;
+
+  margin-inline: var(--spacing-8);
+  padding-inline-start: var(--spacing-8);
+  padding-inline-end: var(--spacing-8);
+  border-inline: var(--border-width-1) solid transparent;
+  color: var(--foreground-dim1);
+}
+
+.pane__description > * {
+  margin: var(--spacing-0);
+}
+
+// The tabs region: the authored Tabs sits under the description on the rows'
+// content line and hugs its content, so the selected fill reads as a tab bar
+// and never as a Toggle Group rail.
+.pane__tabs {
+  display: flex;
+  justify-content: flex-start;
+  min-inline-size: 0;
+  margin-inline: var(--spacing-8);
+  padding-inline-start: var(--spacing-8);
+  padding-inline-end: var(--spacing-8);
+  border-inline: var(--border-width-1) solid transparent;
+}
+
+.pane__tabs > * {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+// Without a heading region the Tabs lead the head row on the heading's line;
+// the row carries the gutter, so the region drops its own.
+.pane__header-lead > .pane__tabs {
+  margin-inline: var(--spacing-0);
+  padding-inline-start: var(--spacing-0);
+  padding-inline-end: var(--spacing-0);
+  border-inline-width: 0;
+}
+
+// A region left out of slots, or listed with nothing authored into it, leaves
+// the layout. The slot polyfill leaves only text nodes or slot-fb placeholders
+// in an unfilled region.
+.pane__heading[hidden],
+.pane__heading-actions[hidden],
+.pane__actions[hidden],
+.pane__pane-trigger[hidden],
+.pane__close[hidden],
+.pane__description[hidden],
+.pane__tabs[hidden],
+.pane__pinned[hidden],
+.pane__footer[hidden],
+:is(.pane__heading, .pane__heading-actions, .pane__actions, .pane__pane-trigger, .pane__close, .pane__description, .pane__tabs, .pane__pinned, .pane__footer):not(:has(> :not(slot-fb, [hidden]))) {
+  display: none;
+}
+
+// The body is the one region that scrolls, on the block axis only.
+.pane__body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  @include scroll-axis.block;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-a40) transparent;
+}
+
+// A tab panel that is not the active one leaves the body entirely.
+.pane__body > [data-pane-tab][hidden] {
+  display: none;
+}
+
+// The footer rows own their block padding, as the body rows do, so the footer
+// adds only its keyline.
+.pane__footer {
+  padding-block: var(--spacing-0);
+  border-block-start: var(--border-width-1) solid var(--border-a20);
+}
+
+// The footer ends on the edge where the panel clips (a Sidebar's rail, a
+// Drawer, a frame) and its rows sit on that edge, so a ring drawn outside a
+// control there loses its lower side. A keyboard ring in the footer hugs its
+// control from the inside, as List rows and Table headers do; the row and the
+// footer keep their size, in the expanded Pane and in the icon rail.
+.pane > .pane__footer :focus-visible {
+  @include focus.focus-ring-when-keyboard {
+    outline-offset: calc(var(--focus-ring-width) * -1);
+  }
+}
+
+// kind="configuration": the body holds a Configuration region, which brings
+// its own 24px gutters, so the heading and description lead on that line and
+// the heading is a one-line title.
+.pane[data-kind="configuration"] > .pane__header .pane__heading {
+  @include typography.title-18-style;
+}
+
+.pane[data-kind="configuration"]:not([data-collapsed]) > .pane__header .pane__header-row {
+  padding-inline-start: var(--spacing-16);
+  border-inline-start-width: 0;
+}
+
+.pane[data-kind="configuration"] > .pane__header > .pane__header-intro > .pane__description,
+.pane[data-kind="configuration"] > .pane__header > .pane__tabs {
+  margin-inline: var(--spacing-0);
+  padding-inline-start: var(--spacing-24);
+  padding-inline-end: var(--spacing-24);
+  border-inline-width: 0;
+}
+
+// divider: the head row is a bar beside a Top Bar (nana). It stands
+// at the top of the Pane, the Top Bar's 44 tall, with the Top Bar's divider
+// under it across the Pane, so the two lines meet; its regions keep their
+// content line (24 before a configuration Pane's heading, 16 after the end).
+.pane[data-divider] > .pane__header {
+  padding-block-start: var(--spacing-0);
+}
+
+.pane[data-divider] > .pane__header > .pane__header-intro > .pane__header-row {
+  min-block-size: var(--dimension-44);
+  margin-inline: var(--spacing-0);
+  padding-inline-start: var(--spacing-16);
+  padding-inline-end: var(--spacing-16);
+  border-inline-width: 0;
+  border-block-start-width: 0;
+  border-block-end-color: var(--border-a20);
+}
+
+.pane[data-divider][data-kind="configuration"]:not([data-collapsed]) > .pane__header > .pane__header-intro > .pane__header-row {
+  padding-inline-start: var(--spacing-24);
+}
+
+// A configuration Pane's non-Configuration tab panel (notes, prose) reads on
+// the same 24px line the Configuration region brings for itself.
+.pane[data-kind="configuration"] > .pane__body > [data-pane-tab]:not(:has(> .configuration, > n-configuration)) {
+  padding-inline-start: var(--spacing-24);
+  padding-inline-end: var(--spacing-24);
+  padding-block: var(--spacing-16);
+}
+
+// collapsed: the icon rail. The head row keeps only its Pane Trigger region, dead-centre
+// over the icon column below. The lead and the panel actions stay in layout,
+// shrunk to nothing with no gap, so the row keeps its height and the Pane Trigger region
+// keeps its spot; the description and the tabs are text with no icon form and
+// leave the rail.
+.pane[data-collapsed] > .pane__header .pane__header-row {
+  gap: var(--spacing-0);
+  padding-inline-start: var(--spacing-0);
+  padding-inline-end: var(--spacing-4);
+  border-inline-width: 0;
+}
+
+.pane[data-collapsed] > .pane__header .pane__header-row > :is(.pane__header-lead, .pane__actions, .pane__close) {
+  flex-shrink: 1;
+  min-inline-size: var(--dimension-0);
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.pane[data-collapsed] > .pane__header > .pane__header-intro > .pane__description,
+.pane[data-collapsed] > .pane__header > .pane__tabs {
+  display: none;
+}
+
+// trigger-only: the toggle strip a Sidebar leaves when an offcanvas or peek panel
+// collapses behind its own toggle. Only the Pane Trigger region stays, centred in the
+// strip; everything else fades a rung quicker than the panel moves and leaves
+// the tab order, keeping its layout so nothing reflows under the Pane Trigger region.
+.pane[data-trigger-only] > .pane__header > .pane__header-intro > .pane__header-row {
+  gap: var(--spacing-0);
+  justify-content: flex-end;
+  padding-inline-start: var(--spacing-0);
+  padding-inline-end: var(--spacing-4);
+  border-inline-width: 0;
+}
+
+.pane[data-trigger-only] > .pane__header > .pane__header-intro > .pane__header-row > :is(.pane__header-lead, .pane__actions, .pane__close) {
+  flex: none;
+  inline-size: var(--dimension-0);
+  min-inline-size: var(--dimension-0);
+  overflow: hidden;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+.pane > .pane__header > .pane__header-intro > .pane__description,
+.pane > .pane__header > :not(.pane__header-intro),
+.pane > .pane__body,
+.pane > .pane__footer {
+  transition:
+    opacity var(--enter-200),
+    visibility var(--enter-200);
+}
+
+.pane[data-trigger-only] > .pane__header > .pane__header-intro > .pane__description,
+.pane[data-trigger-only] > .pane__header > :not(.pane__header-intro),
+.pane[data-trigger-only] > .pane__body,
+.pane[data-trigger-only] > .pane__footer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--exit-200),
+    visibility var(--exit-200);
+}

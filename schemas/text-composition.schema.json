@@ -1,0 +1,2006 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nanacodesign/nanaOS-agentic-design-system/schemas/text-composition.schema.json",
+  "title": "Address-backed Text Composition",
+  "description": "Authoring contract for an address-backed nanaOS Text Composition renderer input.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "category",
+    "purpose",
+    "gap",
+    "slots",
+    "copy",
+    "keywords"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^g(?:\\d+|fluid-24-40)(?:/(?:[biw]\\d+(?:,[biw]\\d+)*;)?(?:display:(?:\\d+|fluid-28-64)(?::(?:dim[1-4]|inverse))?|(?:headline|title|body|label|mono):\\d+(?::(?:dim[1-4]|inverse))?|(?:tag|avatar|icon|button|checkbox):\\d+(?:~g\\d+)?)(?:\\+(?:display:(?:\\d+|fluid-28-64)(?::(?:dim[1-4]|inverse))?|(?:headline|title|body|label|mono):\\d+(?::(?:dim[1-4]|inverse))?|(?:tag|avatar|icon|button|checkbox):\\d+(?:~g\\d+)?))*?)+$",
+      "description": "Canonical address containing the root gap, ordered semantic slots, optional line spacing marks, and optional fluid Display scale. The Text Composition always uses the trimmed text box."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "display",
+        "heading",
+        "title",
+        "label",
+        "body",
+        "mono",
+        "mixed"
+      ]
+    },
+    "purpose": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "gap": {
+      "type": "string",
+      "enum": [
+        "4",
+        "6",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16",
+        "20",
+        "24",
+        "28",
+        "32",
+        "40",
+        "fluid-24-40"
+      ],
+      "description": "Fixed root spacing or fluid-24-40: 24\u201340px over a 320\u2013960px width-owning Display container. Explicit row and group overrides remain fixed."
+    },
+    "slots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/slot"
+      }
+    },
+    "copy": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9_.-]*$": {
+          "type": "string"
+        }
+      }
+    },
+    "keywords": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "prose": {
+      "$ref": "#/$defs/proseProfile",
+      "description": "Optional prose treatment. Evidence is authored research metadata and is not runtime CSS."
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "gapBefore": {
+            "type": "string",
+            "enum": [
+              "0",
+              "2",
+              "4",
+              "6",
+              "8",
+              "10",
+              "12",
+              "14",
+              "16",
+              "20",
+              "24",
+              "28",
+              "32",
+              "40"
+            ]
+          },
+          "inlineGap": {
+            "type": "string",
+            "enum": [
+              "0",
+              "2",
+              "4",
+              "6",
+              "8",
+              "10",
+              "12",
+              "14",
+              "16",
+              "20",
+              "24",
+              "28",
+              "32",
+              "40"
+            ]
+          },
+          "wrapGap": {
+            "type": "string",
+            "enum": [
+              "0",
+              "2",
+              "4",
+              "6",
+              "8",
+              "10",
+              "12",
+              "14",
+              "16",
+              "20",
+              "24",
+              "28",
+              "32",
+              "40"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spacing": {
+      "type": "string",
+      "enum": [
+        "0",
+        "1",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16",
+        "20",
+        "24",
+        "32",
+        "36",
+        "40",
+        "44",
+        "48",
+        "56",
+        "60",
+        "64",
+        "72",
+        "80",
+        "96",
+        "160",
+        "200",
+        "320",
+        "400"
+      ]
+    },
+    "breakpoint": {
+      "type": "string",
+      "enum": [
+        "600",
+        "1200",
+        "1600"
+      ]
+    },
+    "typographyRole": {
+      "type": "string",
+      "enum": [
+        "display",
+        "headline",
+        "title",
+        "body",
+        "label",
+        "mono"
+      ]
+    },
+    "foreground": {
+      "type": "string",
+      "enum": [
+        "default",
+        "dim1",
+        "dim2",
+        "dim3",
+        "dim4",
+        "inverse"
+      ]
+    },
+    "tagProps": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "string",
+          "pattern": "^[1-3]$"
+        },
+        "surface": {
+          "type": "string",
+          "enum": [
+            "filled",
+            "outlined"
+          ]
+        },
+        "emphasis": {
+          "type": "string",
+          "enum": [
+            "base",
+            "dim1",
+            "dim2"
+          ]
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "round",
+            "rectangle"
+          ]
+        },
+        "size": {
+          "type": "string"
+        },
+        "startIcon": {
+          "type": "string"
+        },
+        "endIcon": {
+          "type": "string"
+        }
+      }
+    },
+    "avatarProps": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "type": "string"
+        },
+        "fallback": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "textRole": {
+          "$ref": "#/$defs/typographyRole"
+        },
+        "textSize": {
+          "type": "string"
+        },
+        "textForeground": {
+          "$ref": "#/$defs/foreground"
+        }
+      }
+    },
+    "iconProps": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "icon": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size": {
+          "type": "string"
+        },
+        "fill": {
+          "type": "boolean"
+        },
+        "decorative": {
+          "type": "boolean"
+        },
+        "label": {
+          "type": "string"
+        },
+        "textRole": {
+          "$ref": "#/$defs/typographyRole"
+        },
+        "textSize": {
+          "type": "string"
+        },
+        "textForeground": {
+          "$ref": "#/$defs/foreground"
+        }
+      }
+    },
+    "buttonProps": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "as": {
+          "type": "string",
+          "enum": [
+            "button",
+            "a"
+          ]
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "button",
+            "submit",
+            "reset"
+          ]
+        },
+        "href": {
+          "type": "string"
+        },
+        "surface": {
+          "type": "string",
+          "enum": [
+            "filled",
+            "outlined",
+            "transparent",
+            "link"
+          ]
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "rectangle",
+            "round"
+          ]
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "14",
+            "16",
+            "18"
+          ]
+        },
+        "slots": {
+          "type": "string",
+          "pattern": "^(?:\\s*|\\s*(?:label|start-icon|end-icon)(?:[\\s,]+(?:label|start-icon|end-icon))*\\s*|\\s*icon-only\\s*)$"
+        },
+        "label": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "startIcon": {
+          "type": "string"
+        },
+        "endIcon": {
+          "type": "string"
+        },
+        "destructive": {
+          "type": "boolean"
+        },
+        "disabled": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "as"
+            ],
+            "properties": {
+              "as": {
+                "const": "a"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "href"
+            ],
+            "properties": {
+              "href": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "surface"
+            ],
+            "properties": {
+              "surface": {
+                "const": "link"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "as",
+              "href"
+            ],
+            "properties": {
+              "as": {
+                "const": "a"
+              },
+              "href": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "destructive": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "checkboxProps": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "appearance": {
+          "type": "string",
+          "enum": [
+            "neutral",
+            "brand"
+          ]
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "14",
+            "16",
+            "18"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "checked": {
+          "type": "boolean"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "invalid": {
+          "type": "boolean"
+        },
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "textForeground": {
+          "$ref": "#/$defs/foreground"
+        }
+      }
+    },
+    "proseTypography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "size"
+      ],
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/typographyRole"
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "12",
+            "14",
+            "16",
+            "18",
+            "20",
+            "22",
+            "24",
+            "28",
+            "36"
+          ]
+        },
+        "utility": {
+          "type": "string",
+          "pattern": "^typography-[a-z]+-\\d+$"
+        }
+      }
+    },
+    "proseMargin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blockStart",
+        "blockEnd"
+      ],
+      "properties": {
+        "blockStart": {
+          "$ref": "#/$defs/spacing"
+        },
+        "blockEnd": {
+          "$ref": "#/$defs/spacing"
+        },
+        "tokens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "blockStart",
+            "blockEnd"
+          ],
+          "properties": {
+            "blockStart": {
+              "type": "string",
+              "pattern": "^--spacing-\\d+$"
+            },
+            "blockEnd": {
+              "type": "string",
+              "pattern": "^--spacing-\\d+$"
+            }
+          }
+        }
+      }
+    },
+    "proseBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "typography",
+        "foreground",
+        "margin"
+      ],
+      "properties": {
+        "typography": {
+          "$ref": "#/$defs/proseTypography"
+        },
+        "foreground": {
+          "$ref": "#/$defs/foreground"
+        },
+        "margin": {
+          "$ref": "#/$defs/proseMargin"
+        },
+        "listStyleType": {
+          "type": "string",
+          "enum": [
+            "decimal",
+            "disc"
+          ]
+        }
+      }
+    },
+    "proseBlocks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "h2",
+        "h3",
+        "h4",
+        "p",
+        "ol",
+        "ul",
+        "li"
+      ],
+      "properties": {
+        "h2": {
+          "$ref": "#/$defs/proseBlock"
+        },
+        "h3": {
+          "$ref": "#/$defs/proseBlock"
+        },
+        "h4": {
+          "$ref": "#/$defs/proseBlock"
+        },
+        "p": {
+          "$ref": "#/$defs/proseBlock"
+        },
+        "ol": {
+          "$ref": "#/$defs/proseBlock"
+        },
+        "ul": {
+          "$ref": "#/$defs/proseBlock"
+        },
+        "li": {
+          "$ref": "#/$defs/proseBlock"
+        }
+      }
+    },
+    "proseInline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "a",
+        "strong",
+        "em",
+        "code",
+        "sup"
+      ],
+      "properties": {
+        "a": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "foreground",
+            "hoverForeground",
+            "textDecoration",
+            "textDecorationThickness",
+            "textUnderlineOffset",
+            "textDecorationSkipInk",
+            "motion"
+          ],
+          "properties": {
+            "foreground": {
+              "const": "action-link"
+            },
+            "hoverForeground": {
+              "const": "action-link-hover"
+            },
+            "textDecoration": {
+              "const": "underline"
+            },
+            "textDecorationThickness": {
+              "const": "0.08em"
+            },
+            "textUnderlineOffset": {
+              "const": "0.18em"
+            },
+            "textDecorationSkipInk": {
+              "const": "none"
+            },
+            "motion": {
+              "const": "enter-150"
+            }
+          }
+        },
+        "strong": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fontWeight"
+          ],
+          "properties": {
+            "fontWeight": {
+              "const": "600"
+            }
+          }
+        },
+        "em": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fontStyle"
+          ],
+          "properties": {
+            "fontStyle": {
+              "const": "italic"
+            }
+          }
+        },
+        "code": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "typography"
+          ],
+          "properties": {
+            "typography": {
+              "$ref": "#/$defs/proseTypography"
+            }
+          }
+        },
+        "sup": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "typography",
+            "foreground"
+          ],
+          "properties": {
+            "typography": {
+              "$ref": "#/$defs/proseTypography"
+            },
+            "foreground": {
+              "const": "dim1"
+            }
+          }
+        }
+      }
+    },
+    "proseOverrideBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "typography": {
+          "$ref": "#/$defs/proseTypography"
+        },
+        "margin": {
+          "$ref": "#/$defs/proseMargin"
+        }
+      }
+    },
+    "proseOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "breakpoint",
+        "blocks"
+      ],
+      "properties": {
+        "breakpoint": {
+          "$ref": "#/$defs/breakpoint"
+        },
+        "blocks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "h2",
+            "h3",
+            "h4"
+          ],
+          "properties": {
+            "h2": {
+              "$ref": "#/$defs/proseOverrideBlock"
+            },
+            "h3": {
+              "$ref": "#/$defs/proseOverrideBlock"
+            },
+            "h4": {
+              "$ref": "#/$defs/proseOverrideBlock"
+            }
+          }
+        }
+      }
+    },
+    "proseBoundaryOwner": {
+      "type": "string",
+      "enum": [
+        "content-layout",
+        "text-composition",
+        "typography",
+        "native-html",
+        "media",
+        "diagram",
+        "table",
+        "callout",
+        "card-grid",
+        "quote",
+        "code"
+      ]
+    },
+    "proseComponentBoundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measure",
+        "residual",
+        "flow",
+        "typography",
+        "footnote",
+        "list",
+        "link",
+        "media",
+        "diagram",
+        "table",
+        "callout",
+        "cardGrid",
+        "quote",
+        "code"
+      ],
+      "properties": {
+        "measure": {
+          "$ref": "#/$defs/proseBoundaryOwner"
+        },
+        "residual": {
+          "$ref": "#/$defs/proseBoundaryOwner"
+        },
+        "flow": {
+          "$ref": "#/$defs/proseBoundaryOwner"
+        },
+        "typography": {
+          "$ref": "#/$defs/proseBoundaryOwner"
+        },
+        "footnote": {
+          "$ref": "#/$defs/proseBoundaryOwner"
+        },
+        "list": {
+          "$ref": "#/$defs/proseBoundaryOwner"
+        },
+        "link": {
+          "$ref": "#/$defs/proseBoundaryOwner"
+        },
+        "media": {
+          "$ref": "#/$defs/proseBoundaryOwner"
+        },
+        "diagram": {
+          "$ref": "#/$defs/proseBoundaryOwner"
+        },
+        "table": {
+          "$ref": "#/$defs/proseBoundaryOwner"
+        },
+        "callout": {
+          "$ref": "#/$defs/proseBoundaryOwner"
+        },
+        "cardGrid": {
+          "$ref": "#/$defs/proseBoundaryOwner"
+        },
+        "quote": {
+          "$ref": "#/$defs/proseBoundaryOwner"
+        },
+        "code": {
+          "$ref": "#/$defs/proseBoundaryOwner"
+        }
+      }
+    },
+    "proseSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "url"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        }
+      }
+    },
+    "proseViewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "viewportPx",
+        "body",
+        "reading",
+        "residualPx"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "viewportPx": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "body": {
+          "$ref": "#/$defs/proseViewportBox"
+        },
+        "reading": {
+          "$ref": "#/$defs/proseViewportBox"
+        },
+        "residualPx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pageWrapper": {
+          "$ref": "#/$defs/prosePageWrapper"
+        },
+        "firstFigure": {
+          "$ref": "#/$defs/proseViewportBox"
+        }
+      }
+    },
+    "proseViewportBox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "xPx",
+        "widthPx"
+      ],
+      "properties": {
+        "xPx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "widthPx": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "prosePageWrapper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "xPx",
+        "widthPx",
+        "paddingInlinePx"
+      ],
+      "properties": {
+        "xPx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "widthPx": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "paddingInlinePx": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "proseHeadingResponsiveEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "breakpointPx",
+        "compact",
+        "wide"
+      ],
+      "properties": {
+        "breakpointPx": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "compact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "h2FontSizePx",
+            "h3FontSizePx",
+            "h4FontSizePx",
+            "h2LineHeightPx",
+            "h3LineHeightPx",
+            "h4LineHeightPx"
+          ],
+          "properties": {
+            "h2FontSizePx": {
+              "type": "number",
+              "minimum": 0
+            },
+            "h3FontSizePx": {
+              "type": "number",
+              "minimum": 0
+            },
+            "h4FontSizePx": {
+              "type": "number",
+              "minimum": 0
+            },
+            "h2LineHeightPx": {
+              "type": "number",
+              "minimum": 0
+            },
+            "h3LineHeightPx": {
+              "type": "number",
+              "minimum": 0
+            },
+            "h4LineHeightPx": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "wide": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "h2FontSizePx",
+            "h3FontSizePx",
+            "h4FontSizePx",
+            "h2LineHeightPx",
+            "h3LineHeightPx",
+            "h4LineHeightPx"
+          ],
+          "properties": {
+            "h2FontSizePx": {
+              "type": "number",
+              "minimum": 0
+            },
+            "h3FontSizePx": {
+              "type": "number",
+              "minimum": 0
+            },
+            "h4FontSizePx": {
+              "type": "number",
+              "minimum": 0
+            },
+            "h2LineHeightPx": {
+              "type": "number",
+              "minimum": 0
+            },
+            "h3LineHeightPx": {
+              "type": "number",
+              "minimum": 0
+            },
+            "h4LineHeightPx": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "proseRhythmEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headings",
+        "postText",
+        "list",
+        "link",
+        "sup"
+      ],
+      "properties": {
+        "headings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "h2",
+            "h3",
+            "h4"
+          ],
+          "properties": {
+            "h2": {
+              "$ref": "#/$defs/proseMarginEvidence"
+            },
+            "h3": {
+              "$ref": "#/$defs/proseMarginEvidence"
+            },
+            "h4": {
+              "$ref": "#/$defs/proseMarginEvidence"
+            }
+          }
+        },
+        "postText": {
+          "$ref": "#/$defs/prosePostTextEvidence"
+        },
+        "list": {
+          "$ref": "#/$defs/proseListEvidence"
+        },
+        "link": {
+          "$ref": "#/$defs/proseLinkEvidence"
+        },
+        "sup": {
+          "$ref": "#/$defs/proseSupEvidence"
+        }
+      }
+    },
+    "proseMarginEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "marginBlockStartPx",
+        "marginBlockEndPx"
+      ],
+      "properties": {
+        "marginBlockStartPx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "marginBlockEndPx": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "prosePostTextEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "firstMarginBlockStartPx",
+        "marginBlockEndPx",
+        "adjacentMarginBlockStartPx",
+        "marginsCollapse"
+      ],
+      "properties": {
+        "firstMarginBlockStartPx": {
+          "type": "number",
+          "minimum": 0
+        },
+        "marginBlockEndPx": {
+          "type": "number",
+          "minimum": 0
+        },
+        "adjacentMarginBlockStartPx": {
+          "type": "number",
+          "minimum": 0
+        },
+        "marginsCollapse": {
+          "type": "boolean"
+        }
+      }
+    },
+    "proseListEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "marginBlockStartPx",
+        "marginBlockEndPx",
+        "itemMarginBlockEndPx",
+        "indent",
+        "markerInheritsBody"
+      ],
+      "properties": {
+        "marginBlockStartPx": {
+          "type": "number",
+          "minimum": 0
+        },
+        "marginBlockEndPx": {
+          "type": "number",
+          "minimum": 0
+        },
+        "itemMarginBlockEndPx": {
+          "type": "number",
+          "minimum": 0
+        },
+        "indent": {
+          "type": "string",
+          "pattern": "^\\d+(?:\\.\\d+)?ch$"
+        },
+        "markerInheritsBody": {
+          "type": "boolean"
+        }
+      }
+    },
+    "proseLinkEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "foreground",
+        "hoverForeground",
+        "underline",
+        "thickness",
+        "offset",
+        "skipInk",
+        "transition"
+      ],
+      "properties": {
+        "foreground": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hoverForeground": {
+          "type": "string",
+          "minLength": 1
+        },
+        "underline": {
+          "type": "boolean"
+        },
+        "thickness": {
+          "type": "string",
+          "minLength": 1
+        },
+        "offset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "skipInk": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transition": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "proseSupEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fontSizePx",
+        "lineHeightPx",
+        "trackingPx",
+        "foreground",
+        "decoration"
+      ],
+      "properties": {
+        "fontSizePx": {
+          "type": "number",
+          "minimum": 0
+        },
+        "lineHeightPx": {
+          "type": "number",
+          "minimum": 0
+        },
+        "trackingPx": {
+          "type": "number"
+        },
+        "foreground": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decoration": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "proseObservations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "footnote",
+        "componentOwned"
+      ],
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "footnote": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "componentOwned": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "proseEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measuredOn",
+        "sources",
+        "referenceMeasurePx",
+        "body",
+        "viewports",
+        "headingResponsive",
+        "rhythm",
+        "observations"
+      ],
+      "properties": {
+        "measuredOn": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/proseSource"
+          }
+        },
+        "referenceMeasurePx": {
+          "type": "number",
+          "minimum": 1
+        },
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fontSizePx",
+            "lineHeight",
+            "lineHeightPx"
+          ],
+          "properties": {
+            "fontSizePx": {
+              "type": "number",
+              "minimum": 0
+            },
+            "lineHeight": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lineHeightPx": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "viewports": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/proseViewport"
+          }
+        },
+        "headingResponsive": {
+          "$ref": "#/$defs/proseHeadingResponsiveEvidence"
+        },
+        "rhythm": {
+          "$ref": "#/$defs/proseRhythmEvidence"
+        },
+        "observations": {
+          "$ref": "#/$defs/proseObservations"
+        }
+      }
+    },
+    "prosePostTextProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "elements",
+        "adjacentMarginBlockStart"
+      ],
+      "properties": {
+        "elements": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "p",
+              "ol",
+              "ul"
+            ]
+          }
+        },
+        "adjacentMarginBlockStart": {
+          "const": "16"
+        },
+        "token": {
+          "type": "string",
+          "pattern": "^--spacing-\\d+$"
+        }
+      }
+    },
+    "proseProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "layoutSlot",
+        "edgeMargins",
+        "postText",
+        "blocks",
+        "inline",
+        "responsive",
+        "componentBoundary",
+        "evidence"
+      ],
+      "properties": {
+        "kind": {
+          "const": "reading-flow"
+        },
+        "layoutSlot": {
+          "const": "prose"
+        },
+        "edgeMargins": {
+          "const": "trim"
+        },
+        "postText": {
+          "$ref": "#/$defs/prosePostTextProfile"
+        },
+        "blocks": {
+          "$ref": "#/$defs/proseBlocks"
+        },
+        "inline": {
+          "$ref": "#/$defs/proseInline"
+        },
+        "responsive": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "compact",
+            "wide"
+          ],
+          "properties": {
+            "compact": {
+              "$ref": "#/$defs/proseOverride"
+            },
+            "wide": {
+              "$ref": "#/$defs/proseOverride"
+            }
+          }
+        },
+        "componentBoundary": {
+          "$ref": "#/$defs/proseComponentBoundary"
+        },
+        "evidence": {
+          "$ref": "#/$defs/proseEvidence"
+        }
+      }
+    },
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "role",
+        "contentKey"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Zero-based visual line. Omit to place the slot on a new line; reuse the previous line number to derive a + join."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "typography",
+            "component"
+          ]
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "display",
+            "headline",
+            "title",
+            "body",
+            "label",
+            "mono",
+            "tag",
+            "avatar",
+            "icon",
+            "button",
+            "checkbox"
+          ]
+        },
+        "size": {
+          "type": "string"
+        },
+        "foreground": {
+          "type": "string",
+          "enum": [
+            "default",
+            "dim1",
+            "dim2",
+            "dim3",
+            "dim4",
+            "inverse"
+          ]
+        },
+        "element": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "span"
+          ]
+        },
+        "props": {
+          "type": "object"
+        },
+        "contentKey": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "scale": {
+          "const": "fluid-28-64"
+        },
+        "groupGap": {
+          "type": "string",
+          "enum": [
+            "0",
+            "4",
+            "6",
+            "8",
+            "12",
+            "14",
+            "16",
+            "20",
+            "24",
+            "28",
+            "32",
+            "40"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "display"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "size": {
+                "enum": [
+                  "48",
+                  "56",
+                  "64"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "headline"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "size": {
+                "enum": [
+                  "16",
+                  "20",
+                  "24",
+                  "28",
+                  "36"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "title"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "size": {
+                "enum": [
+                  "14",
+                  "16",
+                  "18",
+                  "20",
+                  "22"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "body"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "size": {
+                "enum": [
+                  "12",
+                  "14",
+                  "16",
+                  "18",
+                  "20"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "label"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "size": {
+                "enum": [
+                  "12",
+                  "14",
+                  "16",
+                  "18",
+                  "20",
+                  "24"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "mono"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "size": {
+                "enum": [
+                  "12",
+                  "14",
+                  "16",
+                  "18",
+                  "20"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "typography"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "element"
+            ],
+            "not": {
+              "required": [
+                "props"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "component"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "foreground"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "tag"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "component"
+              },
+              "props": {
+                "$ref": "#/$defs/tagProps"
+              },
+              "size": {
+                "enum": [
+                  "14",
+                  "16",
+                  "18"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "avatar"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "component"
+              },
+              "props": {
+                "$ref": "#/$defs/avatarProps"
+              },
+              "size": {
+                "enum": [
+                  "16",
+                  "24",
+                  "32",
+                  "40",
+                  "44",
+                  "48",
+                  "56",
+                  "64"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "icon"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "component"
+              },
+              "props": {
+                "$ref": "#/$defs/iconProps"
+              },
+              "size": {
+                "enum": [
+                  "14",
+                  "16",
+                  "18",
+                  "20",
+                  "24",
+                  "28",
+                  "32"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "button"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "component"
+              },
+              "props": {
+                "$ref": "#/$defs/buttonProps"
+              },
+              "size": {
+                "enum": [
+                  "14",
+                  "16",
+                  "18"
+                ]
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "size": {
+                      "const": "14"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "props": {
+                      "properties": {
+                        "size": {
+                          "const": "14"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "size": {
+                      "const": "16"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "props": {
+                      "properties": {
+                        "size": {
+                          "const": "16"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "size": {
+                      "const": "18"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "props": {
+                      "properties": {
+                        "size": {
+                          "const": "18"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "checkbox"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "component"
+              },
+              "props": {
+                "$ref": "#/$defs/checkboxProps"
+              },
+              "size": {
+                "enum": [
+                  "14",
+                  "16",
+                  "18"
+                ]
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "size": {
+                      "const": "14"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "props": {
+                      "properties": {
+                        "size": {
+                          "const": "14"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "size": {
+                      "const": "16"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "props": {
+                      "properties": {
+                        "size": {
+                          "const": "16"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "size": {
+                      "const": "18"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "props": {
+                      "properties": {
+                        "size": {
+                          "const": "18"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "oneOf": [
+            {
+              "required": [
+                "size"
+              ],
+              "not": {
+                "required": [
+                  "scale"
+                ]
+              }
+            },
+            {
+              "required": [
+                "scale"
+              ],
+              "not": {
+                "required": [
+                  "size"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "not": {
+              "properties": {
+                "role": {
+                  "const": "display"
+                }
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "scale"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "typography"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "groupGap"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

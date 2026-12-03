@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/field/field.recipe.ts, src/components/field-set/field-set.recipe.ts, src/catalog/pages/components/field-set-group.playground.mjs. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Field and Field Set - nanaOS</title>
+  <meta name="description" content="Compose individual inputs with Field and meaningful input groups with Fieldset.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <style data-component-preview-style="field-set">
+      [data-playground-id="field-set-playground"] .field-set__row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(var(--dimension-0), 1fr));
+        gap: var(--spacing-16);
+      }
+
+      [data-playground-id="field-set-playground"] .field-set__row > * {
+        min-inline-size: var(--dimension-0);
+      }
+
+      [data-playground-id="field-set-playground"] .radio-group[data-orientation="horizontal"][data-kind="card"] .radio-field {
+        padding: var(--spacing-10) var(--spacing-12);
+        align-items: center;
+        gap: var(--spacing-8);
+        min-inline-size: var(--dimension-0);
+      }
+
+      [data-playground-id="field-set-playground"] .payment-method-option {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-6);
+        font-weight: var(--font-weight-medium);
+        font-size: var(--font-size-14);
+      }
+
+      [data-playground-id="field-set-playground"] .payment-brand-logo {
+        display: block;
+        height: 16px;
+        width: auto;
+        max-width: 100%;
+      }
+    </style>
+</head>
+<body data-page="components-field" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Field and Field Set</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Field and Field Set</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Field gives one input its label, help, and feedback. Fieldset groups related Fields under a shared title. Combine Fields and optional Fieldsets into one user task with the Form pattern.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="family">
+          <h2>Field and Field Set</h2>
+          <p>Field owns one control, its label, supporting text, and accessibility associations. Field Set groups related Fields under one shared legend and description. In the Playground, Field Set Group arranges existing Field Sets with twice the spacing between Fields. A Form combines Fields and optional Field Sets into a complete user task, including actions and submission.</p>
+        </section>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="field" data-pattern-live-preview-label="Field and Field Set">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Field and Field Set preview.</span>
+          </div>
+          <div class="catalog-family__playground-frame">
+            <div class="catalog-family__playground-panels">
+              <div class="catalog-family__playground-panel" id="catalog-family-field-playground" role="region" aria-label="Field playground" data-catalog-family-playground-member="field">
+                <section class="playground" data-playground data-playground-id="field-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="recipe-playground-stage" data-playground-source="src/components/field/field.recipe.ts#playgroundStage" aria-label="Field playground configuration">
+                    <div class="playground__viewport"  role="group" aria-label="Viewport">
+                      <div class="playground__stage">
+                  <div class="catalog-family__playground-tabs playground__modes">
+                    <n-tabs data-catalog-family="field" items="Field,Field Set,Field Set Group" value="catalog-family-field,catalog-family-field-set,catalog-family-field-set-group" active="catalog-family-field" layout="grouped" size="4" label="Field composition examples"></n-tabs>
+                  </div>
+                        <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+                  <div hidden data-catalog-handoff><n-field><n-input label="Name" name="name" placeholder="nanaOS"></n-input></n-field></div>
+                      </div>
+                    </div>
+                    <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                        <form class="configuration__fields field-group" data-playground-controls data-catalog-configuration-form>
+                          <n-field class="configuration__field" label="size" data-variant-note="size"  data-playground-info="Changes the size of the selected control and optional Field help.">
+                            <span slot="label" class="configuration__label">size</span>
+                          <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="size"></n-toggle-group>
+                          </n-field>
+
+                          <n-field class="configuration__field" label="content" data-playground-control="content"  data-playground-info="Choose the control inside one Field. Text-entry controls and Toggle Group use the Field label; one Checkbox or Switch is named by its own label; Radio and Radio card use the Radio Group legend as the question. Date and time Pickers live at the Pattern layer, not in Field.">
+                            <span slot="label" class="configuration__label">content</span>
+                          <n-select label items="Input:input|Date Input:date-input|Time Input:time-input|Input · Password:password|Textarea:textarea|Select:select|Checkbox:checkbox|Radio:radio|Switch:switch|Radio card:radio-card|Toggle Group:toggle-group" value="input" default-value="input" data-prop="content"></n-select>
+                          </n-field>
+
+                          <n-field class="configuration__field" label="description" orientation="horizontal"  data-playground-info="One optional description for the whole Field, directly below its label or question: Field description for text-entry controls, the Checkbox or Switch description for one choice, and the Radio Group description for a radio question.">
+                            <span slot="label" class="configuration__label">description</span>
+                          <n-switch size="14" data-prop="showDescription" label=""></n-switch>
+                          </n-field>
+
+                          <n-field class="configuration__field" label="option description" orientation="horizontal" data-playground-visible-when="content:radio|radio-card" hidden  data-playground-info="Adds a description below each option label. Use it only when an option needs its own explanation; it never repeats the Field description.">
+                            <span slot="label" class="configuration__label">option description</span>
+                          <n-switch size="14" data-prop="showOptionDescription" label=""></n-switch>
+                          </n-field>
+                        </form>
+                    </n-configuration>
+                    <div class="playground__outputs" role="group" aria-label="Outputs">
+                      <section class="playground__output" data-playground-prompt>
+                        <h3 class="playground__output-title">Prompt for AI</h3>
+                        <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Field AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Field with every property left at its default.</n-code>
+                        <script type="application/json" data-playground-prompt-meta>{"name":"Field","tag":"n-field","hasSlot":true,"props":[{"name":"size","attribute":"size","description":"Base text size for this Field's label, supporting text, and internal spacing.","default":"16","boolean":false},{"name":"label","attribute":"label","description":"Label for the existing control.","default":"","boolean":false},{"name":"description","attribute":"description","description":"Help text connected to the control with aria-describedby.","default":"","boolean":false},{"name":"descriptionPlacement","attribute":"description-placement","description":"Where the description shows.","default":"inline","boolean":false},{"name":"error","attribute":"error","description":"Validation feedback connected to the control; nonempty error text also marks the field invalid.","default":"","boolean":false},{"name":"orientation","attribute":"orientation","description":"vertical stacks the label, control, and help.","default":"vertical","boolean":false},{"name":"required","attribute":"required","description":"Adds the required marker and forwards the existing control's required semantics.","default":"false","boolean":true}]}</script>
+                      </section>
+                      <section class="playground__output" data-playground-code>
+                        <h3 class="playground__output-title">Code</h3>
+                        <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Field playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="field-playground">&lt;n-field&gt;&lt;n-input label=&quot;Name&quot; name=&quot;name&quot; placeholder=&quot;nanaOS&quot;&gt;&lt;/n-input&gt;&lt;/n-field&gt;</n-code>
+                      </section>
+                    </div>
+                    <script type="text/plain" data-format="html">{{#contentInput}}<n-field size="{{size}}" label="Name"{{#showDescription}} description="The name people use to find you."{{/showDescription}}><n-input size="{{size}}" label="" show-label="false" name="name" placeholder="nanaOS"></n-input></n-field>{{/contentInput}}{{#contentDateInput}}<n-field size="{{size}}" label="Date"{{#showDescription}} description="Type or paste a calendar date."{{/showDescription}}><n-date-input size="{{size}}" label="" name="date" value="2026-07-20"></n-date-input></n-field>{{/contentDateInput}}{{#contentTimeInput}}<n-field size="{{size}}" label="Time"{{#showDescription}} description="Type an exact time, for example 9:17 AM."{{/showDescription}}><n-time-input size="{{size}}" label="" name="time" value="09:00"></n-time-input></n-field>{{/contentTimeInput}}{{#contentPassword}}<n-field size="{{size}}" label="Password"{{#showDescription}} description="Use at least 12 characters."{{/showDescription}}><n-input size="{{size}}" label="" show-label="false" name="password" type="password" autocomplete="new-password" placeholder="Enter a password"></n-input></n-field>{{/contentPassword}}{{#contentTextarea}}<n-field size="{{size}}" label="Message"{{#showDescription}} description="Share a short introduction."{{/showDescription}}><n-textarea size="{{size}}" label="" show-label="false" name="message" placeholder="Type your message here."></n-textarea></n-field>{{/contentTextarea}}{{#contentSelect}}<n-field size="{{size}}" label="Team"{{#showDescription}} description="Choose the team you work with."{{/showDescription}}><n-select size="{{size}}" label="" name="team" items="Design:design|Engineering:engineering|Product:product" value="design"></n-select></n-field>{{/contentSelect}}{{#contentCheckbox}}<n-field size="{{size}}"><n-checkbox size="{{size}}" label="Email updates" name="email-updates"{{#showDescription}} description="Receive important account updates by email."{{/showDescription}}></n-checkbox></n-field>{{/contentCheckbox}}{{#contentRadio}}<n-field size="{{size}}"><n-radio-group legend="How often should we send updates?"{{#showDescription}} description="You can change your preference at any time."{{/showDescription}} name="frequency" value="weekly"><n-radio size="{{size}}" value="daily" label="Daily"{{#showOptionDescription}} description="Receive a short update each day."{{/showOptionDescription}}></n-radio><n-radio size="{{size}}" value="weekly" label="Weekly"{{#showOptionDescription}} description="Receive one summary each week."{{/showOptionDescription}}></n-radio><n-radio size="{{size}}" value="never" label="Never"{{#showOptionDescription}} description="Do not send a digest."{{/showOptionDescription}}></n-radio></n-radio-group></n-field>{{/contentRadio}}{{#contentSwitch}}<n-field size="{{size}}"><n-switch size="{{size}}" label="Email notifications" name="email-notifications"{{#showDescription}} description="Receive important account updates."{{/showDescription}}></n-switch></n-field>{{/contentSwitch}}{{#contentRadioCard}}<n-field size="{{size}}"><n-radio-group legend="Compute environment"{{#showDescription}} description="Choose the option that best matches your work."{{/showDescription}} name="compute-environment" value="kubernetes" kind="card"><n-radio size="{{size}}" value="kubernetes" label="Kubernetes"{{#showOptionDescription}} description="Run GPU workloads on a K8s cluster."{{/showOptionDescription}}></n-radio><n-radio size="{{size}}" value="vm" label="Virtual machine"{{#showOptionDescription}} description="Access a dedicated virtual machine."{{/showOptionDescription}}></n-radio></n-radio-group></n-field>{{/contentRadioCard}}{{#contentToggleGroup}}<n-field size="{{size}}" label="Text alignment"{{#showDescription}} description="Applies to the selected paragraph."{{/showDescription}}><n-toggle-group size="{{size}}" label="" items="Left:left|Center:center|Right:right" value="left" layout="grouped" surface="filled"></n-toggle-group></n-field>{{/contentToggleGroup}}</script>
+                    <script type="text/plain" data-format="scss">@use "src/components/field/field.tokens";
+@use "src/components/field/field";
+
+.field-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+                    <script type="text/plain" data-format="json">{ "component": "Field", "properties": { "size": "{{size}}" }, "control": {{#contentInput}}{ "type": "input", "label": "Field label", "description": {{#showDescription}}"Field description"{{/showDescription}}{{^showDescription}}null{{/showDescription}} }{{/contentInput}}{{#contentDateInput}}{ "type": "date-input", "label": "Field label", "description": {{#showDescription}}"Field description"{{/showDescription}}{{^showDescription}}null{{/showDescription}} }{{/contentDateInput}}{{#contentTimeInput}}{ "type": "time-input", "label": "Field label", "description": {{#showDescription}}"Field description"{{/showDescription}}{{^showDescription}}null{{/showDescription}} }{{/contentTimeInput}}{{#contentPassword}}{ "type": "password", "label": "Field label", "description": {{#showDescription}}"Field description"{{/showDescription}}{{^showDescription}}null{{/showDescription}} }{{/contentPassword}}{{#contentTextarea}}{ "type": "textarea", "label": "Field label", "description": {{#showDescription}}"Field description"{{/showDescription}}{{^showDescription}}null{{/showDescription}} }{{/contentTextarea}}{{#contentSelect}}{ "type": "select", "label": "Field label", "description": {{#showDescription}}"Field description"{{/showDescription}}{{^showDescription}}null{{/showDescription}} }{{/contentSelect}}{{#contentCheckbox}}{ "type": "checkbox", "label": "Checkbox label", "description": {{#showDescription}}"Checkbox description"{{/showDescription}}{{^showDescription}}null{{/showDescription}} }{{/contentCheckbox}}{{#contentRadio}}{ "type": "radio", "label": "Radio Group legend", "description": {{#showDescription}}"Radio Group description"{{/showDescription}}{{^showDescription}}null{{/showDescription}}, "optionDescription": {{#showOptionDescription}}true{{/showOptionDescription}}{{^showOptionDescription}}false{{/showOptionDescription}} }{{/contentRadio}}{{#contentSwitch}}{ "type": "switch", "label": "Switch label", "description": {{#showDescription}}"Switch description"{{/showDescription}}{{^showDescription}}null{{/showDescription}} }{{/contentSwitch}}{{#contentRadioCard}}{ "type": "radio-card", "label": "Radio Group legend", "description": {{#showDescription}}"Radio Group description"{{/showDescription}}{{^showDescription}}null{{/showDescription}}, "optionDescription": {{#showOptionDescription}}true{{/showOptionDescription}}{{^showOptionDescription}}false{{/showOptionDescription}} }{{/contentRadioCard}}{{#contentToggleGroup}}{ "type": "toggle-group", "label": "Field label", "description": {{#showDescription}}"Field description"{{/showDescription}}{{^showDescription}}null{{/showDescription}} }{{/contentToggleGroup}} }</script>
+                  </section>
+              </div>
+
+              <div class="catalog-family__playground-panel" id="catalog-family-field-set-playground" role="region" aria-label="Field Set playground" data-catalog-family-playground-member="field-set" hidden>
+                <section class="playground" data-playground data-playground-id="field-set-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="recipe-playground-stage" data-playground-source="src/components/field-set/field-set.recipe.ts#playgroundStage" aria-label="Fieldset playground configuration">
+                    <div class="playground__viewport"  role="group" aria-label="Viewport">
+                      <div class="playground__stage">
+                        <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+                  <div hidden data-catalog-handoff><n-field-set legend="Contact details"><n-field label="Email"><n-input label="" show-label="false" type="email" placeholder="you@example.com"></n-input></n-field></n-field-set></div>
+                      </div>
+                    </div>
+                    <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                        <form class="configuration__fields field-group" data-playground-controls data-catalog-configuration-form>
+                          <div class="configuration__field-set-group" data-field-gap="24">
+                          <n-field-set class="configuration__field-set" kind="section" data-playground-section="field-set-example">
+                            <span slot="legend" class="configuration__legend">Example</span>
+                            <div class="field-group configuration__options">
+                          <n-field class="configuration__field" label="content" data-playground-control="content"  data-playground-info="Every type shows the same Field Set section header. Text-entry, Toggle Group, Radio, and Radio card types hold three Fields; Radio questions use their Radio Group legend. Checkbox and Switch hold three direct options.">
+                            <span slot="label" class="configuration__label">content</span>
+                          <n-select label items="Input:input|Date Input:date-input|Time Input:time-input|Input · Password:password|Textarea:textarea|Select:select|Checkbox:checkbox|Radio:radio|Switch:switch|Radio card:radio-card|Toggle Group:toggle-group" value="input" default-value="input" data-prop="content"></n-select>
+                          </n-field>
+                            </div>
+                          </n-field-set>
+                          <n-field-set class="configuration__field-set" kind="section" data-playground-section="field-set-props">
+                            <span slot="legend" class="configuration__legend">Field Set Props</span>
+                            <div class="field-group configuration__options">
+                          <n-field class="configuration__field" label="size" data-playground-size-relations="{&quot;gap&quot;:{&quot;14&quot;:&quot;24&quot;,&quot;16&quot;:&quot;32&quot;,&quot;18&quot;:&quot;40&quot;}}"  data-variant-note="size"  data-playground-info="Coordinates section header or choice-question typography with the default Field Set content gap. Section titles resolve to 16/18/20; choice questions use Body 14/16/18. Descriptions match the body size 14/16/18 in dim3. Section gaps resolve to 24/32/40. A choice question uses the shared label → description gap 10/12/14, then sits --spacing-24 above its options; option rows sit --spacing-24 apart (6/8/10 on one line). An omitted size follows the nearest size context, else 16. Child Fields and size-capable controls with no size of their own read this size as their context; an explicit gap overrides the related gap.">
+                            <span slot="label" class="configuration__label">size</span>
+                          <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="fieldSize"></n-toggle-group>
+                          </n-field>
+
+                          <n-field class="configuration__field" label="description" orientation="horizontal"  data-playground-info="The one shared description, directly below the Field Set legend. It describes the whole group and is never repeated on each Field or option.">
+                            <span slot="label" class="configuration__label">description</span>
+                          <n-switch size="14" data-prop="showContentDescription" label=""></n-switch>
+                          </n-field>
+
+                          <n-field class="configuration__field" label="gap" data-playground-control="gap"  data-playground-info="The selected gap sets the one distance from the Field Set header (legend and optional description) to its content, and between Fields. Checkbox and Switch options keep the compact option rhythm. Sizes 14/16/18 select 24/32/40 by default; changing size resets the gap to its related value.">
+                            <span slot="label" class="configuration__label">gap</span>
+                          <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="20:20|24:24|32:32|40:40" value="32" default-value="32" data-prop="gap"></n-toggle-group>
+                          </n-field>
+                            </div>
+                          </n-field-set>
+                          <n-field-set class="configuration__field-set" kind="section" data-playground-visible-when="content:input|date-input|time-input|password|textarea|select|radio|radio-card|toggle-group" data-playground-section="field-props">
+                            <span slot="legend" class="configuration__legend">Field Props</span>
+                            <div class="field-group configuration__options">
+                          <n-field class="configuration__field" label="description" orientation="horizontal" data-playground-visible-when="content:input|date-input|time-input|password|textarea|select|radio|radio-card|toggle-group"  data-playground-info="Adds each Field's one description below its label or Radio Group legend.">
+                            <span slot="label" class="configuration__label">description</span>
+                          <n-switch size="14" data-prop="showFieldDescription" label=""></n-switch>
+                          </n-field>
+                            </div>
+                          </n-field-set>
+                          <n-field-set class="configuration__field-set" kind="section" data-playground-visible-when="content:checkbox|switch" hidden data-playground-section="option-props">
+                            <span slot="legend" class="configuration__legend">Option Props</span>
+                            <div class="field-group configuration__options">
+                          <n-field class="configuration__field" label="description" orientation="horizontal" data-playground-visible-when="content:checkbox|switch" hidden  data-playground-info="Adds a description below each option label. Use it only when an option needs its own explanation.">
+                            <span slot="label" class="configuration__label">description</span>
+                          <n-switch size="14" data-prop="showOptionDescription" label=""></n-switch>
+                          </n-field>
+                            </div>
+                          </n-field-set>
+                          </div>
+                        </form>
+                    </n-configuration>
+                    <div class="playground__outputs" role="group" aria-label="Outputs">
+                      <section class="playground__output" data-playground-prompt>
+                        <h3 class="playground__output-title">Prompt for AI</h3>
+                        <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Fieldset AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Fieldset with every property left at its default.</n-code>
+                        <script type="application/json" data-playground-prompt-meta>{"name":"Fieldset","tag":"n-field-set","hasSlot":true,"props":[{"name":"size","attribute":"size","description":"Coordinates section header or choice-question typography with the default Field Set content gap.","default":"16","boolean":false},{"name":"kind","attribute":"kind","description":"section (default) renders every Field Set with the section header: a title legend, an optional description, and one Field Set gap above the content, whatever the content holds.","default":"section","boolean":false},{"name":"legend","attribute":"legend","description":"The group title, rendered as the fieldset's first legend.","default":"Group title","boolean":false},{"name":"description","attribute":"description","description":"Optional shared description associated with the fieldset.","default":"","boolean":false},{"name":"descriptionPlacement","attribute":"description-placement","description":"Where the description shows.","default":"inline","boolean":false},{"name":"gap","attribute":"gap","description":"Accepts 20, 24, 32, or 40.","default":"32","boolean":false}]}</script>
+                      </section>
+                      <section class="playground__output" data-playground-code>
+                        <h3 class="playground__output-title">Code</h3>
+                        <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Fieldset playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="field-set-playground">&lt;n-field-set legend=&quot;Contact details&quot;&gt;&lt;n-field label=&quot;Email&quot;&gt;&lt;n-input label=&quot;&quot; show-label=&quot;false&quot; type=&quot;email&quot; placeholder=&quot;you@example.com&quot;&gt;&lt;/n-input&gt;&lt;/n-field&gt;&lt;/n-field-set&gt;</n-code>
+                      </section>
+                    </div>
+                    <script type="text/plain" data-format="html">{{#contentInput}}<n-field-set legend="Account details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Username"{{#showFieldDescription}} description="Use letters, numbers, and hyphens."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="set-username" placeholder="Enter a username"></n-input></n-field>
+  <n-field size="{{fieldSize}}" label="Display name"{{#showFieldDescription}} description="Shown on your public profile."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="set-display-name" placeholder="Enter a display name"></n-input></n-field>
+  <n-field size="{{fieldSize}}" label="Company"{{#showFieldDescription}} description="The organization you work for."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="set-company" placeholder="Enter a company name"></n-input></n-field>
+</n-field-set>{{/contentInput}}{{#contentDateInput}}<n-field-set legend="Account details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Start date"{{#showFieldDescription}} description="The first day of the project."{{/showFieldDescription}}><n-date-input size="{{fieldSize}}" label="" name="set-date-1" value="2026-10-01"></n-date-input></n-field>
+  <n-field size="{{fieldSize}}" label="Review date"{{#showFieldDescription}} description="When the team reviews progress."{{/showFieldDescription}}><n-date-input size="{{fieldSize}}" label="" name="set-date-2" value="2026-10-15"></n-date-input></n-field>
+  <n-field size="{{fieldSize}}" label="Due date"{{#showFieldDescription}} description="The final delivery date."{{/showFieldDescription}}><n-date-input size="{{fieldSize}}" label="" name="set-date-3" value="2026-10-30"></n-date-input></n-field>
+</n-field-set>{{/contentDateInput}}{{#contentTimeInput}}<n-field-set legend="Account details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Planning time"{{#showFieldDescription}} description="When the planning session starts."{{/showFieldDescription}}><n-time-input size="{{fieldSize}}" label="" name="set-time-1" value="09:00"></n-time-input></n-field>
+  <n-field size="{{fieldSize}}" label="Review time"{{#showFieldDescription}} description="When the daily review starts."{{/showFieldDescription}}><n-time-input size="{{fieldSize}}" label="" name="set-time-2" value="12:30"></n-time-input></n-field>
+  <n-field size="{{fieldSize}}" label="Handoff time"{{#showFieldDescription}} description="When work passes to the next team."{{/showFieldDescription}}><n-time-input size="{{fieldSize}}" label="" name="set-time-3" value="17:00"></n-time-input></n-field>
+</n-field-set>{{/contentTimeInput}}{{#contentPassword}}<n-field-set legend="Account details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Current password"{{#showFieldDescription}} description="The password you use today."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="set-password-1" type="password" autocomplete="current-password" placeholder="Enter a password"></n-input></n-field>
+  <n-field size="{{fieldSize}}" label="New password"{{#showFieldDescription}} description="Use at least 12 characters."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="set-password-2" type="password" autocomplete="new-password" placeholder="Enter a password"></n-input></n-field>
+  <n-field size="{{fieldSize}}" label="Confirm password"{{#showFieldDescription}} description="Enter the new password again."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="set-password-3" type="password" autocomplete="new-password" placeholder="Enter a password"></n-input></n-field>
+</n-field-set>{{/contentPassword}}{{#contentTextarea}}<n-field-set legend="Account details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Project summary"{{#showFieldDescription}} description="What the project is about."{{/showFieldDescription}}><n-textarea size="{{fieldSize}}" label="" show-label="false" name="set-message-1" rows="2" placeholder="Add your notes"></n-textarea></n-field>
+  <n-field size="{{fieldSize}}" label="Audience"{{#showFieldDescription}} description="Who the project is for."{{/showFieldDescription}}><n-textarea size="{{fieldSize}}" label="" show-label="false" name="set-message-2" rows="2" placeholder="Add your notes"></n-textarea></n-field>
+  <n-field size="{{fieldSize}}" label="Additional notes"{{#showFieldDescription}} description="Anything else the team should know."{{/showFieldDescription}}><n-textarea size="{{fieldSize}}" label="" show-label="false" name="set-message-3" rows="2" placeholder="Add your notes"></n-textarea></n-field>
+</n-field-set>{{/contentTextarea}}{{#contentSelect}}<n-field-set legend="Account details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Primary team"{{#showFieldDescription}} description="The team that owns this work."{{/showFieldDescription}}><n-select size="{{fieldSize}}" label="" name="set-team-1" items="Design:design|Engineering:engineering|Product:product" placeholder="Choose a team"></n-select></n-field>
+  <n-field size="{{fieldSize}}" label="Review team"{{#showFieldDescription}} description="The team that reviews changes."{{/showFieldDescription}}><n-select size="{{fieldSize}}" label="" name="set-team-2" items="Design:design|Engineering:engineering|Product:product" placeholder="Choose a team"></n-select></n-field>
+  <n-field size="{{fieldSize}}" label="Support team"{{#showFieldDescription}} description="The team that answers questions."{{/showFieldDescription}}><n-select size="{{fieldSize}}" label="" name="set-team-3" items="Design:design|Engineering:engineering|Product:product" placeholder="Choose a team"></n-select></n-field>
+</n-field-set>{{/contentSelect}}{{#contentCheckbox}}<n-field-set legend="Email updates"{{#showContentDescription}} description="Select every type of update you want to receive."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-checkbox size="{{fieldSize}}" name="set-updates" value="product" label="Product news"{{#showOptionDescription}} description="New features and improvements."{{/showOptionDescription}}></n-checkbox>
+  <n-checkbox size="{{fieldSize}}" name="set-updates" value="events" label="Event invitations" checked{{#showOptionDescription}} description="Webinars and community events."{{/showOptionDescription}}></n-checkbox>
+  <n-checkbox size="{{fieldSize}}" name="set-updates" value="research" label="Research requests"{{#showOptionDescription}} description="Invitations to join user research."{{/showOptionDescription}}></n-checkbox>
+</n-field-set>{{/contentCheckbox}}{{#contentSwitch}}<n-field-set legend="Push notifications"{{#showContentDescription}} description="Choose which alerts appear on your devices."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-switch size="{{fieldSize}}" name="set-mentions" label="Mentions" checked{{#showOptionDescription}} description="When someone mentions you."{{/showOptionDescription}}></n-switch>
+  <n-switch size="{{fieldSize}}" name="set-assignments" label="Assignments"{{#showOptionDescription}} description="When work is assigned to you."{{/showOptionDescription}}></n-switch>
+  <n-switch size="{{fieldSize}}" name="set-reminders" label="Reminders"{{#showOptionDescription}} description="Before a task is due."{{/showOptionDescription}}></n-switch>
+</n-field-set>{{/contentSwitch}}{{#contentRadio}}<n-field-set legend="Project emails"{{#showContentDescription}} description="Choose how often each email arrives."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Email digest"{{#showFieldDescription}} description="A summary of activity across your projects."{{/showFieldDescription}} name="set-radio-1" value="daily"><n-radio size="{{fieldSize}}" value="daily" label="Daily"></n-radio><n-radio size="{{fieldSize}}" value="weekly" label="Weekly"></n-radio><n-radio size="{{fieldSize}}" value="never" label="Never"></n-radio></n-radio-group></n-field>
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Activity summary"{{#showFieldDescription}} description="Changes in projects you follow."{{/showFieldDescription}} name="set-radio-2" value="daily"><n-radio size="{{fieldSize}}" value="daily" label="Daily"></n-radio><n-radio size="{{fieldSize}}" value="weekly" label="Weekly"></n-radio><n-radio size="{{fieldSize}}" value="never" label="Never"></n-radio></n-radio-group></n-field>
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Project report"{{#showFieldDescription}} description="Progress reports for projects you own."{{/showFieldDescription}} name="set-radio-3" value="daily"><n-radio size="{{fieldSize}}" value="daily" label="Daily"></n-radio><n-radio size="{{fieldSize}}" value="weekly" label="Weekly"></n-radio><n-radio size="{{fieldSize}}" value="never" label="Never"></n-radio></n-radio-group></n-field>
+</n-field-set>{{/contentRadio}}{{#contentRadioCard}}<n-field-set legend="Web app environments"{{#showContentDescription}} description="Choose where each stage of the project runs."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Development"{{#showFieldDescription}} description="Where you build and test changes."{{/showFieldDescription}} name="set-radiocard-1" value="kubernetes" kind="card"><n-radio size="{{fieldSize}}" value="kubernetes" label="Kubernetes"></n-radio><n-radio size="{{fieldSize}}" value="vm" label="Virtual machine"></n-radio><n-radio size="{{fieldSize}}" value="serverless" label="Serverless"></n-radio></n-radio-group></n-field>
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Staging"{{#showFieldDescription}} description="Where the team reviews releases."{{/showFieldDescription}} name="set-radiocard-2" value="kubernetes" kind="card"><n-radio size="{{fieldSize}}" value="kubernetes" label="Kubernetes"></n-radio><n-radio size="{{fieldSize}}" value="vm" label="Virtual machine"></n-radio><n-radio size="{{fieldSize}}" value="serverless" label="Serverless"></n-radio></n-radio-group></n-field>
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Production"{{#showFieldDescription}} description="Where customers use the product."{{/showFieldDescription}} name="set-radiocard-3" value="kubernetes" kind="card"><n-radio size="{{fieldSize}}" value="kubernetes" label="Kubernetes"></n-radio><n-radio size="{{fieldSize}}" value="vm" label="Virtual machine"></n-radio><n-radio size="{{fieldSize}}" value="serverless" label="Serverless"></n-radio></n-radio-group></n-field>
+</n-field-set>{{/contentRadioCard}}{{#contentToggleGroup}}<n-field-set legend="Editor preferences"{{#showContentDescription}} description="Choose how text is laid out while you write."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Text alignment"{{#showFieldDescription}} description="Applies to the selected paragraph."{{/showFieldDescription}}><n-toggle-group size="{{fieldSize}}" label="" items="Left:left|Center:center|Right:right" value="left" layout="grouped" surface="filled"></n-toggle-group></n-field>
+  <n-field size="{{fieldSize}}" label="Line spacing"{{#showFieldDescription}} description="The space between lines of body text."{{/showFieldDescription}}><n-toggle-group size="{{fieldSize}}" label="" items="Single:single|Wide:wide|Double:double" value="single" layout="grouped" surface="filled"></n-toggle-group></n-field>
+  <n-field size="{{fieldSize}}" label="Wrap mode"{{#showFieldDescription}} description="How long lines break at the editor edge."{{/showFieldDescription}}><n-toggle-group size="{{fieldSize}}" label="" items="Soft:soft|Hard:hard|Off:off" value="soft" layout="grouped" surface="filled"></n-toggle-group></n-field>
+</n-field-set>{{/contentToggleGroup}}</script>
+                    <script type="text/plain" data-format="scss">@use "src/components/field-set/field-set.tokens";
+@use "src/components/field-set/field-set";
+
+.field-set-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}
+[data-playground-id="field-set-playground"] .field-set__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(var(--dimension-0), 1fr));
+  gap: var(--spacing-16);
+}
+
+[data-playground-id="field-set-playground"] .field-set__row > * {
+  min-inline-size: var(--dimension-0);
+}
+
+[data-playground-id="field-set-playground"] .radio-group[data-orientation="horizontal"][data-kind="card"] .radio-field {
+  padding: var(--spacing-10) var(--spacing-12);
+  align-items: center;
+  gap: var(--spacing-8);
+  min-inline-size: var(--dimension-0);
+}
+
+[data-playground-id="field-set-playground"] .payment-method-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-14);
+}
+
+[data-playground-id="field-set-playground"] .payment-brand-logo {
+  display: block;
+  height: 16px;
+  width: auto;
+  max-width: 100%;
+}</script>
+                    <script type="text/plain" data-format="json">{ "component": "Fieldset", "properties": { "size": "{{fieldSize}}", "gap": "{{gap}}", "description": {{#showContentDescription}}true{{/showContentDescription}}{{^showContentDescription}}false{{/showContentDescription}} }, "example": { "content": "{{content}}", "items": "{{#contentCheckbox}}options{{/contentCheckbox}}{{#contentSwitch}}options{{/contentSwitch}}{{^contentCheckbox}}{{^contentSwitch}}fields{{/contentSwitch}}{{/contentCheckbox}}", "count": 3 }, "children": { "size": "{{fieldSize}}", {{#contentInput}}"fieldDescription": {{#showFieldDescription}}true{{/showFieldDescription}}{{^showFieldDescription}}false{{/showFieldDescription}}{{/contentInput}}{{#contentDateInput}}"fieldDescription": {{#showFieldDescription}}true{{/showFieldDescription}}{{^showFieldDescription}}false{{/showFieldDescription}}{{/contentDateInput}}{{#contentTimeInput}}"fieldDescription": {{#showFieldDescription}}true{{/showFieldDescription}}{{^showFieldDescription}}false{{/showFieldDescription}}{{/contentTimeInput}}{{#contentPassword}}"fieldDescription": {{#showFieldDescription}}true{{/showFieldDescription}}{{^showFieldDescription}}false{{/showFieldDescription}}{{/contentPassword}}{{#contentTextarea}}"fieldDescription": {{#showFieldDescription}}true{{/showFieldDescription}}{{^showFieldDescription}}false{{/showFieldDescription}}{{/contentTextarea}}{{#contentSelect}}"fieldDescription": {{#showFieldDescription}}true{{/showFieldDescription}}{{^showFieldDescription}}false{{/showFieldDescription}}{{/contentSelect}}{{#contentCheckbox}}"optionDescription": {{#showOptionDescription}}true{{/showOptionDescription}}{{^showOptionDescription}}false{{/showOptionDescription}}{{/contentCheckbox}}{{#contentRadio}}"fieldDescription": {{#showFieldDescription}}true{{/showFieldDescription}}{{^showFieldDescription}}false{{/showFieldDescription}}{{/contentRadio}}{{#contentSwitch}}"optionDescription": {{#showOptionDescription}}true{{/showOptionDescription}}{{^showOptionDescription}}false{{/showOptionDescription}}{{/contentSwitch}}{{#contentRadioCard}}"fieldDescription": {{#showFieldDescription}}true{{/showFieldDescription}}{{^showFieldDescription}}false{{/showFieldDescription}}{{/contentRadioCard}}{{#contentToggleGroup}}"fieldDescription": {{#showFieldDescription}}true{{/showFieldDescription}}{{^showFieldDescription}}false{{/showFieldDescription}}{{/contentToggleGroup}} } }</script>
+                  </section>
+              </div>
+
+              <div class="catalog-family__playground-panel" id="catalog-family-field-set-group-playground" role="region" aria-label="Field Set Group playground" data-catalog-family-playground-member="field-set-group" data-catalog-family-doc-member="field-set" hidden>
+                <section class="playground" data-playground data-playground-id="field-set-group-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="authored-pattern-section" data-playground-source="src/catalog/pages/components/field-set-group.playground.mjs" aria-label="Field Set Group composition playground configuration">
+                    <div class="playground__viewport"  role="group" aria-label="Viewport">
+                      <div class="playground__stage">
+                        <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+                  <div hidden data-catalog-handoff><div class="configuration__field-set-group" data-field-gap="32" style="display:grid;gap:var(--spacing-64)">
+                  <n-field-set legend="Account details" size="16" gap="32">
+                    <n-field size="16" label="Username"><n-input size="16" label="" show-label="false" name="handoff-account-username" placeholder="Enter a username"></n-input></n-field>
+                    <n-field size="16" label="Display name"><n-input size="16" label="" show-label="false" name="handoff-account-display-name" placeholder="Enter a display name"></n-input></n-field>
+                    <n-field size="16" label="Company"><n-input size="16" label="" show-label="false" name="handoff-account-company" placeholder="Enter a company name"></n-input></n-field>
+                  </n-field-set>
+                  <n-field-set legend="Contact details" size="16" gap="32">
+                    <n-field size="16" label="Username"><n-input size="16" label="" show-label="false" name="handoff-contact-username" placeholder="Enter a username"></n-input></n-field>
+                    <n-field size="16" label="Display name"><n-input size="16" label="" show-label="false" name="handoff-contact-display-name" placeholder="Enter a display name"></n-input></n-field>
+                    <n-field size="16" label="Company"><n-input size="16" label="" show-label="false" name="handoff-contact-company" placeholder="Enter a company name"></n-input></n-field>
+                  </n-field-set>
+                  </div></div>
+                      </div>
+                    </div>
+                    <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                        <form class="configuration__fields field-group" data-playground-controls data-catalog-configuration-form>
+                          <div class="configuration__field-set-group" data-field-gap="24">
+                          <n-field-set class="configuration__field-set" kind="section" data-playground-section="field-set-example">
+                            <span slot="legend" class="configuration__legend">Example</span>
+                            <div class="field-group configuration__options">
+                          <n-field class="configuration__field" label="content" data-playground-control="content"  data-playground-info="Every type shows the same Field Set section header. Text-entry, Toggle Group, Radio, and Radio card types hold three Fields; Radio questions use their Radio Group legend. Checkbox and Switch hold three direct options.">
+                            <span slot="label" class="configuration__label">content</span>
+                          <n-select label items="Input:input|Date Input:date-input|Time Input:time-input|Input · Password:password|Textarea:textarea|Select:select|Checkbox:checkbox|Radio:radio|Switch:switch|Radio card:radio-card|Toggle Group:toggle-group" value="input" default-value="input" data-prop="content"></n-select>
+                          </n-field>
+                            </div>
+                          </n-field-set>
+                          <n-field-set class="configuration__field-set" kind="section" data-playground-section="field-set-props">
+                            <span slot="legend" class="configuration__legend">Field Set Props</span>
+                            <div class="field-group configuration__options">
+                          <n-field class="configuration__field" label="size" data-playground-size-relations="{&quot;gap&quot;:{&quot;14&quot;:&quot;24&quot;,&quot;16&quot;:&quot;32&quot;,&quot;18&quot;:&quot;40&quot;}}"  data-variant-note="size"  data-playground-info="Coordinates section header or choice-question typography with the default Field Set content gap. Section titles resolve to 16/18/20; choice questions use Body 14/16/18. Descriptions match the body size 14/16/18 in dim3. Section gaps resolve to 24/32/40. A choice question uses the shared label → description gap 10/12/14, then sits --spacing-24 above its options; option rows sit --spacing-24 apart (6/8/10 on one line). An omitted size follows the nearest size context, else 16. Child Fields and size-capable controls with no size of their own read this size as their context; an explicit gap overrides the related gap.">
+                            <span slot="label" class="configuration__label">size</span>
+                          <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="fieldSize"></n-toggle-group>
+                          </n-field>
+
+                          <n-field class="configuration__field" label="description" orientation="horizontal"  data-playground-info="The one shared description, directly below the Field Set legend. It describes the whole group and is never repeated on each Field or option.">
+                            <span slot="label" class="configuration__label">description</span>
+                          <n-switch size="14" data-prop="showContentDescription" label=""></n-switch>
+                          </n-field>
+
+                          <n-field class="configuration__field" label="gap" data-playground-control="gap"  data-playground-info="The selected gap sets the one distance from the Field Set header (legend and optional description) to its content, and between Fields. Checkbox and Switch options keep the compact option rhythm. Sizes 14/16/18 select 24/32/40 by default; changing size resets the gap to its related value.">
+                            <span slot="label" class="configuration__label">gap</span>
+                          <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="20:20|24:24|32:32|40:40" value="32" default-value="32" data-prop="gap"></n-toggle-group>
+                          </n-field>
+                            </div>
+                          </n-field-set>
+                          <n-field-set class="configuration__field-set" kind="section" data-playground-visible-when="content:input|date-input|time-input|password|textarea|select|radio|radio-card|toggle-group" data-playground-section="field-props">
+                            <span slot="legend" class="configuration__legend">Field Props</span>
+                            <div class="field-group configuration__options">
+                          <n-field class="configuration__field" label="description" orientation="horizontal" data-playground-visible-when="content:input|date-input|time-input|password|textarea|select|radio|radio-card|toggle-group"  data-playground-info="Adds each Field's one description below its label or Radio Group legend.">
+                            <span slot="label" class="configuration__label">description</span>
+                          <n-switch size="14" data-prop="showFieldDescription" label=""></n-switch>
+                          </n-field>
+                            </div>
+                          </n-field-set>
+                          <n-field-set class="configuration__field-set" kind="section" data-playground-visible-when="content:checkbox|switch" hidden data-playground-section="option-props">
+                            <span slot="legend" class="configuration__legend">Option Props</span>
+                            <div class="field-group configuration__options">
+                          <n-field class="configuration__field" label="description" orientation="horizontal" data-playground-visible-when="content:checkbox|switch" hidden  data-playground-info="Adds a description below each option label. Use it only when an option needs its own explanation.">
+                            <span slot="label" class="configuration__label">description</span>
+                          <n-switch size="14" data-prop="showOptionDescription" label=""></n-switch>
+                          </n-field>
+                            </div>
+                          </n-field-set>
+                          </div>
+                        </form>
+                    </n-configuration>
+                    <div class="playground__outputs" role="group" aria-label="Outputs">
+                      <section class="playground__output" data-playground-prompt>
+                        <h3 class="playground__output-title">Prompt for AI</h3>
+                        <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Field Set Group composition AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Field Set Group composition from the exact generated HTML.</n-code>
+                      </section>
+                      <section class="playground__output" data-playground-code>
+                        <h3 class="playground__output-title">Code</h3>
+                        <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Field Set Group composition playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="field-set-group-playground">&lt;div class=&quot;configuration__field-set-group&quot; data-field-gap=&quot;32&quot; style=&quot;display:grid;gap:var(--spacing-64)&quot;&gt;
+                      &lt;n-field-set legend=&quot;Account details&quot; size=&quot;16&quot; gap=&quot;32&quot;&gt;
+                        &lt;n-field size=&quot;16&quot; label=&quot;Username&quot;&gt;&lt;n-input size=&quot;16&quot; label=&quot;&quot; show-label=&quot;false&quot; name=&quot;account-username&quot; placeholder=&quot;Enter a username&quot;&gt;&lt;/n-input&gt;&lt;/n-field&gt;
+                        &lt;n-field size=&quot;16&quot; label=&quot;Display name&quot;&gt;&lt;n-input size=&quot;16&quot; label=&quot;&quot; show-label=&quot;false&quot; name=&quot;account-display-name&quot; placeholder=&quot;Enter a display name&quot;&gt;&lt;/n-input&gt;&lt;/n-field&gt;
+                        &lt;n-field size=&quot;16&quot; label=&quot;Company&quot;&gt;&lt;n-input size=&quot;16&quot; label=&quot;&quot; show-label=&quot;false&quot; name=&quot;account-company&quot; placeholder=&quot;Enter a company name&quot;&gt;&lt;/n-input&gt;&lt;/n-field&gt;
+                      &lt;/n-field-set&gt;
+                      &lt;n-field-set legend=&quot;Contact details&quot; size=&quot;16&quot; gap=&quot;32&quot;&gt;
+                        &lt;n-field size=&quot;16&quot; label=&quot;Username&quot;&gt;&lt;n-input size=&quot;16&quot; label=&quot;&quot; show-label=&quot;false&quot; name=&quot;contact-username&quot; placeholder=&quot;Enter a username&quot;&gt;&lt;/n-input&gt;&lt;/n-field&gt;
+                        &lt;n-field size=&quot;16&quot; label=&quot;Display name&quot;&gt;&lt;n-input size=&quot;16&quot; label=&quot;&quot; show-label=&quot;false&quot; name=&quot;contact-display-name&quot; placeholder=&quot;Enter a display name&quot;&gt;&lt;/n-input&gt;&lt;/n-field&gt;
+                        &lt;n-field size=&quot;16&quot; label=&quot;Company&quot;&gt;&lt;n-input size=&quot;16&quot; label=&quot;&quot; show-label=&quot;false&quot; name=&quot;contact-company&quot; placeholder=&quot;Enter a company name&quot;&gt;&lt;/n-input&gt;&lt;/n-field&gt;
+                      &lt;/n-field-set&gt;
+                      &lt;/div&gt;</n-code>
+                      </section>
+                    </div>
+                    <script type="text/plain" data-format="html"><div class="configuration__field-set-group" data-field-gap="{{gap}}"{{#gap20}} style="display:grid;gap:var(--spacing-40)"{{/gap20}}{{#gap24}} style="display:grid;gap:var(--spacing-48)"{{/gap24}}{{#gap32}} style="display:grid;gap:var(--spacing-64)"{{/gap32}}{{#gap40}} style="display:grid;gap:var(--spacing-80)"{{/gap40}}>
+{{#contentInput}}<n-field-set legend="Account details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Username"{{#showFieldDescription}} description="Use letters, numbers, and hyphens."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="account-username" placeholder="Enter a username"></n-input></n-field>
+  <n-field size="{{fieldSize}}" label="Display name"{{#showFieldDescription}} description="Shown on your public profile."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="account-display-name" placeholder="Enter a display name"></n-input></n-field>
+  <n-field size="{{fieldSize}}" label="Company"{{#showFieldDescription}} description="The organization you work for."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="account-company" placeholder="Enter a company name"></n-input></n-field>
+</n-field-set>{{/contentInput}}{{#contentDateInput}}<n-field-set legend="Account details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Start date"{{#showFieldDescription}} description="The first day of the project."{{/showFieldDescription}}><n-date-input size="{{fieldSize}}" label="" name="account-date-1" value="2026-10-01"></n-date-input></n-field>
+  <n-field size="{{fieldSize}}" label="Review date"{{#showFieldDescription}} description="When the team reviews progress."{{/showFieldDescription}}><n-date-input size="{{fieldSize}}" label="" name="account-date-2" value="2026-10-15"></n-date-input></n-field>
+  <n-field size="{{fieldSize}}" label="Due date"{{#showFieldDescription}} description="The final delivery date."{{/showFieldDescription}}><n-date-input size="{{fieldSize}}" label="" name="account-date-3" value="2026-10-30"></n-date-input></n-field>
+</n-field-set>{{/contentDateInput}}{{#contentTimeInput}}<n-field-set legend="Account details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Planning time"{{#showFieldDescription}} description="When the planning session starts."{{/showFieldDescription}}><n-time-input size="{{fieldSize}}" label="" name="account-time-1" value="09:00"></n-time-input></n-field>
+  <n-field size="{{fieldSize}}" label="Review time"{{#showFieldDescription}} description="When the daily review starts."{{/showFieldDescription}}><n-time-input size="{{fieldSize}}" label="" name="account-time-2" value="12:30"></n-time-input></n-field>
+  <n-field size="{{fieldSize}}" label="Handoff time"{{#showFieldDescription}} description="When work passes to the next team."{{/showFieldDescription}}><n-time-input size="{{fieldSize}}" label="" name="account-time-3" value="17:00"></n-time-input></n-field>
+</n-field-set>{{/contentTimeInput}}{{#contentPassword}}<n-field-set legend="Account details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Current password"{{#showFieldDescription}} description="The password you use today."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="account-password-1" type="password" autocomplete="current-password" placeholder="Enter a password"></n-input></n-field>
+  <n-field size="{{fieldSize}}" label="New password"{{#showFieldDescription}} description="Use at least 12 characters."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="account-password-2" type="password" autocomplete="new-password" placeholder="Enter a password"></n-input></n-field>
+  <n-field size="{{fieldSize}}" label="Confirm password"{{#showFieldDescription}} description="Enter the new password again."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="account-password-3" type="password" autocomplete="new-password" placeholder="Enter a password"></n-input></n-field>
+</n-field-set>{{/contentPassword}}{{#contentTextarea}}<n-field-set legend="Account details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Project summary"{{#showFieldDescription}} description="What the project is about."{{/showFieldDescription}}><n-textarea size="{{fieldSize}}" label="" show-label="false" name="account-message-1" rows="2" placeholder="Add your notes"></n-textarea></n-field>
+  <n-field size="{{fieldSize}}" label="Audience"{{#showFieldDescription}} description="Who the project is for."{{/showFieldDescription}}><n-textarea size="{{fieldSize}}" label="" show-label="false" name="account-message-2" rows="2" placeholder="Add your notes"></n-textarea></n-field>
+  <n-field size="{{fieldSize}}" label="Additional notes"{{#showFieldDescription}} description="Anything else the team should know."{{/showFieldDescription}}><n-textarea size="{{fieldSize}}" label="" show-label="false" name="account-message-3" rows="2" placeholder="Add your notes"></n-textarea></n-field>
+</n-field-set>{{/contentTextarea}}{{#contentSelect}}<n-field-set legend="Account details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Primary team"{{#showFieldDescription}} description="The team that owns this work."{{/showFieldDescription}}><n-select size="{{fieldSize}}" label="" name="account-team-1" items="Design:design|Engineering:engineering|Product:product" placeholder="Choose a team"></n-select></n-field>
+  <n-field size="{{fieldSize}}" label="Review team"{{#showFieldDescription}} description="The team that reviews changes."{{/showFieldDescription}}><n-select size="{{fieldSize}}" label="" name="account-team-2" items="Design:design|Engineering:engineering|Product:product" placeholder="Choose a team"></n-select></n-field>
+  <n-field size="{{fieldSize}}" label="Support team"{{#showFieldDescription}} description="The team that answers questions."{{/showFieldDescription}}><n-select size="{{fieldSize}}" label="" name="account-team-3" items="Design:design|Engineering:engineering|Product:product" placeholder="Choose a team"></n-select></n-field>
+</n-field-set>{{/contentSelect}}{{#contentCheckbox}}<n-field-set legend="Email updates"{{#showContentDescription}} description="Select every type of update you want to receive."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-checkbox size="{{fieldSize}}" name="account-updates" value="product" label="Product news"{{#showOptionDescription}} description="New features and improvements."{{/showOptionDescription}}></n-checkbox>
+  <n-checkbox size="{{fieldSize}}" name="account-updates" value="events" label="Event invitations" checked{{#showOptionDescription}} description="Webinars and community events."{{/showOptionDescription}}></n-checkbox>
+  <n-checkbox size="{{fieldSize}}" name="account-updates" value="research" label="Research requests"{{#showOptionDescription}} description="Invitations to join user research."{{/showOptionDescription}}></n-checkbox>
+</n-field-set>{{/contentCheckbox}}{{#contentSwitch}}<n-field-set legend="Push notifications"{{#showContentDescription}} description="Choose which alerts appear on your devices."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-switch size="{{fieldSize}}" name="account-mentions" label="Mentions" checked{{#showOptionDescription}} description="When someone mentions you."{{/showOptionDescription}}></n-switch>
+  <n-switch size="{{fieldSize}}" name="account-assignments" label="Assignments"{{#showOptionDescription}} description="When work is assigned to you."{{/showOptionDescription}}></n-switch>
+  <n-switch size="{{fieldSize}}" name="account-reminders" label="Reminders"{{#showOptionDescription}} description="Before a task is due."{{/showOptionDescription}}></n-switch>
+</n-field-set>{{/contentSwitch}}{{#contentRadio}}<n-field-set legend="Project emails"{{#showContentDescription}} description="Choose how often each email arrives."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Email digest"{{#showFieldDescription}} description="A summary of activity across your projects."{{/showFieldDescription}} name="account-radio-1" value="daily"><n-radio size="{{fieldSize}}" value="daily" label="Daily"></n-radio><n-radio size="{{fieldSize}}" value="weekly" label="Weekly"></n-radio><n-radio size="{{fieldSize}}" value="never" label="Never"></n-radio></n-radio-group></n-field>
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Activity summary"{{#showFieldDescription}} description="Changes in projects you follow."{{/showFieldDescription}} name="account-radio-2" value="daily"><n-radio size="{{fieldSize}}" value="daily" label="Daily"></n-radio><n-radio size="{{fieldSize}}" value="weekly" label="Weekly"></n-radio><n-radio size="{{fieldSize}}" value="never" label="Never"></n-radio></n-radio-group></n-field>
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Project report"{{#showFieldDescription}} description="Progress reports for projects you own."{{/showFieldDescription}} name="account-radio-3" value="daily"><n-radio size="{{fieldSize}}" value="daily" label="Daily"></n-radio><n-radio size="{{fieldSize}}" value="weekly" label="Weekly"></n-radio><n-radio size="{{fieldSize}}" value="never" label="Never"></n-radio></n-radio-group></n-field>
+</n-field-set>{{/contentRadio}}{{#contentRadioCard}}<n-field-set legend="Web app environments"{{#showContentDescription}} description="Choose where each stage of the project runs."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Development"{{#showFieldDescription}} description="Where you build and test changes."{{/showFieldDescription}} name="account-radiocard-1" value="kubernetes" kind="card"><n-radio size="{{fieldSize}}" value="kubernetes" label="Kubernetes"></n-radio><n-radio size="{{fieldSize}}" value="vm" label="Virtual machine"></n-radio><n-radio size="{{fieldSize}}" value="serverless" label="Serverless"></n-radio></n-radio-group></n-field>
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Staging"{{#showFieldDescription}} description="Where the team reviews releases."{{/showFieldDescription}} name="account-radiocard-2" value="kubernetes" kind="card"><n-radio size="{{fieldSize}}" value="kubernetes" label="Kubernetes"></n-radio><n-radio size="{{fieldSize}}" value="vm" label="Virtual machine"></n-radio><n-radio size="{{fieldSize}}" value="serverless" label="Serverless"></n-radio></n-radio-group></n-field>
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Production"{{#showFieldDescription}} description="Where customers use the product."{{/showFieldDescription}} name="account-radiocard-3" value="kubernetes" kind="card"><n-radio size="{{fieldSize}}" value="kubernetes" label="Kubernetes"></n-radio><n-radio size="{{fieldSize}}" value="vm" label="Virtual machine"></n-radio><n-radio size="{{fieldSize}}" value="serverless" label="Serverless"></n-radio></n-radio-group></n-field>
+</n-field-set>{{/contentRadioCard}}{{#contentToggleGroup}}<n-field-set legend="Editor preferences"{{#showContentDescription}} description="Choose how text is laid out while you write."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Text alignment"{{#showFieldDescription}} description="Applies to the selected paragraph."{{/showFieldDescription}}><n-toggle-group size="{{fieldSize}}" label="" items="Left:left|Center:center|Right:right" value="left" layout="grouped" surface="filled"></n-toggle-group></n-field>
+  <n-field size="{{fieldSize}}" label="Line spacing"{{#showFieldDescription}} description="The space between lines of body text."{{/showFieldDescription}}><n-toggle-group size="{{fieldSize}}" label="" items="Single:single|Wide:wide|Double:double" value="single" layout="grouped" surface="filled"></n-toggle-group></n-field>
+  <n-field size="{{fieldSize}}" label="Wrap mode"{{#showFieldDescription}} description="How long lines break at the editor edge."{{/showFieldDescription}}><n-toggle-group size="{{fieldSize}}" label="" items="Soft:soft|Hard:hard|Off:off" value="soft" layout="grouped" surface="filled"></n-toggle-group></n-field>
+</n-field-set>{{/contentToggleGroup}}
+{{#contentInput}}<n-field-set legend="Contact details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Username"{{#showFieldDescription}} description="Use letters, numbers, and hyphens."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="contact-username" placeholder="Enter a username"></n-input></n-field>
+  <n-field size="{{fieldSize}}" label="Display name"{{#showFieldDescription}} description="Shown on your public profile."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="contact-display-name" placeholder="Enter a display name"></n-input></n-field>
+  <n-field size="{{fieldSize}}" label="Company"{{#showFieldDescription}} description="The organization you work for."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="contact-company" placeholder="Enter a company name"></n-input></n-field>
+</n-field-set>{{/contentInput}}{{#contentDateInput}}<n-field-set legend="Contact details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Start date"{{#showFieldDescription}} description="The first day of the project."{{/showFieldDescription}}><n-date-input size="{{fieldSize}}" label="" name="contact-date-1" value="2026-10-01"></n-date-input></n-field>
+  <n-field size="{{fieldSize}}" label="Review date"{{#showFieldDescription}} description="When the team reviews progress."{{/showFieldDescription}}><n-date-input size="{{fieldSize}}" label="" name="contact-date-2" value="2026-10-15"></n-date-input></n-field>
+  <n-field size="{{fieldSize}}" label="Due date"{{#showFieldDescription}} description="The final delivery date."{{/showFieldDescription}}><n-date-input size="{{fieldSize}}" label="" name="contact-date-3" value="2026-10-30"></n-date-input></n-field>
+</n-field-set>{{/contentDateInput}}{{#contentTimeInput}}<n-field-set legend="Contact details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Planning time"{{#showFieldDescription}} description="When the planning session starts."{{/showFieldDescription}}><n-time-input size="{{fieldSize}}" label="" name="contact-time-1" value="09:00"></n-time-input></n-field>
+  <n-field size="{{fieldSize}}" label="Review time"{{#showFieldDescription}} description="When the daily review starts."{{/showFieldDescription}}><n-time-input size="{{fieldSize}}" label="" name="contact-time-2" value="12:30"></n-time-input></n-field>
+  <n-field size="{{fieldSize}}" label="Handoff time"{{#showFieldDescription}} description="When work passes to the next team."{{/showFieldDescription}}><n-time-input size="{{fieldSize}}" label="" name="contact-time-3" value="17:00"></n-time-input></n-field>
+</n-field-set>{{/contentTimeInput}}{{#contentPassword}}<n-field-set legend="Contact details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Current password"{{#showFieldDescription}} description="The password you use today."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="contact-password-1" type="password" autocomplete="current-password" placeholder="Enter a password"></n-input></n-field>
+  <n-field size="{{fieldSize}}" label="New password"{{#showFieldDescription}} description="Use at least 12 characters."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="contact-password-2" type="password" autocomplete="new-password" placeholder="Enter a password"></n-input></n-field>
+  <n-field size="{{fieldSize}}" label="Confirm password"{{#showFieldDescription}} description="Enter the new password again."{{/showFieldDescription}}><n-input size="{{fieldSize}}" label="" show-label="false" name="contact-password-3" type="password" autocomplete="new-password" placeholder="Enter a password"></n-input></n-field>
+</n-field-set>{{/contentPassword}}{{#contentTextarea}}<n-field-set legend="Contact details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Project summary"{{#showFieldDescription}} description="What the project is about."{{/showFieldDescription}}><n-textarea size="{{fieldSize}}" label="" show-label="false" name="contact-message-1" rows="2" placeholder="Add your notes"></n-textarea></n-field>
+  <n-field size="{{fieldSize}}" label="Audience"{{#showFieldDescription}} description="Who the project is for."{{/showFieldDescription}}><n-textarea size="{{fieldSize}}" label="" show-label="false" name="contact-message-2" rows="2" placeholder="Add your notes"></n-textarea></n-field>
+  <n-field size="{{fieldSize}}" label="Additional notes"{{#showFieldDescription}} description="Anything else the team should know."{{/showFieldDescription}}><n-textarea size="{{fieldSize}}" label="" show-label="false" name="contact-message-3" rows="2" placeholder="Add your notes"></n-textarea></n-field>
+</n-field-set>{{/contentTextarea}}{{#contentSelect}}<n-field-set legend="Contact details"{{#showContentDescription}} description="Manage the related details for this account."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Primary team"{{#showFieldDescription}} description="The team that owns this work."{{/showFieldDescription}}><n-select size="{{fieldSize}}" label="" name="contact-team-1" items="Design:design|Engineering:engineering|Product:product" placeholder="Choose a team"></n-select></n-field>
+  <n-field size="{{fieldSize}}" label="Review team"{{#showFieldDescription}} description="The team that reviews changes."{{/showFieldDescription}}><n-select size="{{fieldSize}}" label="" name="contact-team-2" items="Design:design|Engineering:engineering|Product:product" placeholder="Choose a team"></n-select></n-field>
+  <n-field size="{{fieldSize}}" label="Support team"{{#showFieldDescription}} description="The team that answers questions."{{/showFieldDescription}}><n-select size="{{fieldSize}}" label="" name="contact-team-3" items="Design:design|Engineering:engineering|Product:product" placeholder="Choose a team"></n-select></n-field>
+</n-field-set>{{/contentSelect}}{{#contentCheckbox}}<n-field-set legend="Push updates"{{#showContentDescription}} description="Select every type of update you want to receive."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-checkbox size="{{fieldSize}}" name="contact-updates" value="product" label="Product news"{{#showOptionDescription}} description="New features and improvements."{{/showOptionDescription}}></n-checkbox>
+  <n-checkbox size="{{fieldSize}}" name="contact-updates" value="events" label="Event invitations" checked{{#showOptionDescription}} description="Webinars and community events."{{/showOptionDescription}}></n-checkbox>
+  <n-checkbox size="{{fieldSize}}" name="contact-updates" value="research" label="Research requests"{{#showOptionDescription}} description="Invitations to join user research."{{/showOptionDescription}}></n-checkbox>
+</n-field-set>{{/contentCheckbox}}{{#contentSwitch}}<n-field-set legend="Email notifications"{{#showContentDescription}} description="Choose which alerts appear on your devices."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-switch size="{{fieldSize}}" name="contact-mentions" label="Mentions" checked{{#showOptionDescription}} description="When someone mentions you."{{/showOptionDescription}}></n-switch>
+  <n-switch size="{{fieldSize}}" name="contact-assignments" label="Assignments"{{#showOptionDescription}} description="When work is assigned to you."{{/showOptionDescription}}></n-switch>
+  <n-switch size="{{fieldSize}}" name="contact-reminders" label="Reminders"{{#showOptionDescription}} description="Before a task is due."{{/showOptionDescription}}></n-switch>
+</n-field-set>{{/contentSwitch}}{{#contentRadio}}<n-field-set legend="Team emails"{{#showContentDescription}} description="Choose how often each email arrives."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Email digest"{{#showFieldDescription}} description="A summary of activity across your projects."{{/showFieldDescription}} name="contact-radio-1" value="daily"><n-radio size="{{fieldSize}}" value="daily" label="Daily"></n-radio><n-radio size="{{fieldSize}}" value="weekly" label="Weekly"></n-radio><n-radio size="{{fieldSize}}" value="never" label="Never"></n-radio></n-radio-group></n-field>
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Activity summary"{{#showFieldDescription}} description="Changes in projects you follow."{{/showFieldDescription}} name="contact-radio-2" value="daily"><n-radio size="{{fieldSize}}" value="daily" label="Daily"></n-radio><n-radio size="{{fieldSize}}" value="weekly" label="Weekly"></n-radio><n-radio size="{{fieldSize}}" value="never" label="Never"></n-radio></n-radio-group></n-field>
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Project report"{{#showFieldDescription}} description="Progress reports for projects you own."{{/showFieldDescription}} name="contact-radio-3" value="daily"><n-radio size="{{fieldSize}}" value="daily" label="Daily"></n-radio><n-radio size="{{fieldSize}}" value="weekly" label="Weekly"></n-radio><n-radio size="{{fieldSize}}" value="never" label="Never"></n-radio></n-radio-group></n-field>
+</n-field-set>{{/contentRadio}}{{#contentRadioCard}}<n-field-set legend="API environments"{{#showContentDescription}} description="Choose where each stage of the project runs."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Development"{{#showFieldDescription}} description="Where you build and test changes."{{/showFieldDescription}} name="contact-radiocard-1" value="kubernetes" kind="card"><n-radio size="{{fieldSize}}" value="kubernetes" label="Kubernetes"></n-radio><n-radio size="{{fieldSize}}" value="vm" label="Virtual machine"></n-radio><n-radio size="{{fieldSize}}" value="serverless" label="Serverless"></n-radio></n-radio-group></n-field>
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Staging"{{#showFieldDescription}} description="Where the team reviews releases."{{/showFieldDescription}} name="contact-radiocard-2" value="kubernetes" kind="card"><n-radio size="{{fieldSize}}" value="kubernetes" label="Kubernetes"></n-radio><n-radio size="{{fieldSize}}" value="vm" label="Virtual machine"></n-radio><n-radio size="{{fieldSize}}" value="serverless" label="Serverless"></n-radio></n-radio-group></n-field>
+  <n-field size="{{fieldSize}}"><n-radio-group legend="Production"{{#showFieldDescription}} description="Where customers use the product."{{/showFieldDescription}} name="contact-radiocard-3" value="kubernetes" kind="card"><n-radio size="{{fieldSize}}" value="kubernetes" label="Kubernetes"></n-radio><n-radio size="{{fieldSize}}" value="vm" label="Virtual machine"></n-radio><n-radio size="{{fieldSize}}" value="serverless" label="Serverless"></n-radio></n-radio-group></n-field>
+</n-field-set>{{/contentRadioCard}}{{#contentToggleGroup}}<n-field-set legend="Reading preferences"{{#showContentDescription}} description="Choose how text is laid out while you write."{{/showContentDescription}} size="{{fieldSize}}" gap="{{gap}}">
+  <n-field size="{{fieldSize}}" label="Text alignment"{{#showFieldDescription}} description="Applies to the selected paragraph."{{/showFieldDescription}}><n-toggle-group size="{{fieldSize}}" label="" items="Left:left|Center:center|Right:right" value="left" layout="grouped" surface="filled"></n-toggle-group></n-field>
+  <n-field size="{{fieldSize}}" label="Line spacing"{{#showFieldDescription}} description="The space between lines of body text."{{/showFieldDescription}}><n-toggle-group size="{{fieldSize}}" label="" items="Single:single|Wide:wide|Double:double" value="single" layout="grouped" surface="filled"></n-toggle-group></n-field>
+  <n-field size="{{fieldSize}}" label="Wrap mode"{{#showFieldDescription}} description="How long lines break at the editor edge."{{/showFieldDescription}}><n-toggle-group size="{{fieldSize}}" label="" items="Soft:soft|Hard:hard|Off:off" value="soft" layout="grouped" surface="filled"></n-toggle-group></n-field>
+</n-field-set>{{/contentToggleGroup}}
+</div></script>
+                    <script type="text/plain" data-format="scss">@use "src/components/field-set/field-set.tokens";
+@use "src/components/field-set/field-set";
+
+.field-set-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}
+[data-playground-id="field-set-group-playground"] .field-set__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(var(--dimension-0), 1fr));
+  gap: var(--spacing-16);
+}
+
+[data-playground-id="field-set-group-playground"] .field-set__row > * {
+  min-inline-size: var(--dimension-0);
+}
+
+[data-playground-id="field-set-group-playground"] .radio-group[data-orientation="horizontal"][data-kind="card"] .radio-field {
+  padding: var(--spacing-10) var(--spacing-12);
+  align-items: center;
+  gap: var(--spacing-8);
+  min-inline-size: var(--dimension-0);
+}
+
+[data-playground-id="field-set-group-playground"] .payment-method-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-14);
+}
+
+[data-playground-id="field-set-group-playground"] .payment-brand-logo {
+  display: block;
+  height: 16px;
+  width: auto;
+  max-width: 100%;
+}</script>
+                    <script type="text/plain" data-format="json">{
+  "example": "Field Set Group",
+  "composition": { "fieldSetCount": 2, "content": "{{content}}" },
+  "settings": {
+    "fieldSize": "{{fieldSize}}",
+    "fieldSetGap": "{{gap}}",
+    "sharedDescription": {{#showContentDescription}}true{{/showContentDescription}}{{^showContentDescription}}false{{/showContentDescription}},
+    {{#contentCheckbox}}"optionDescription": {{#showOptionDescription}}true{{/showOptionDescription}}{{^showOptionDescription}}false{{/showOptionDescription}}{{/contentCheckbox}}{{#contentSwitch}}"optionDescription": {{#showOptionDescription}}true{{/showOptionDescription}}{{^showOptionDescription}}false{{/showOptionDescription}}{{/contentSwitch}}{{^contentCheckbox}}{{^contentSwitch}}"fieldDescription": {{#showFieldDescription}}true{{/showFieldDescription}}{{^showFieldDescription}}false{{/showFieldDescription}}{{/contentSwitch}}{{/contentCheckbox}}
+  }
+}</script>
+                  </section>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="catalog-family__panel content-layout" id="catalog-family-field-panel" role="tabpanel" aria-labelledby="catalog-family-field-tab" data-catalog-family-member="field">
+          <section class="content-layout__section" id="usage">
+            <h2>Usage</h2>
+            <p class="content-layout__intent">Start from the smallest canonical markup, then add axes or slots only when needed.</p>
+            <div class="doc-code">
+              <div class="doc-code__toolbar">
+                <div class="doc-code__tabs tab-group" role="tablist" aria-label="Code format">
+                  <n-button class="doc-code__tab" surface="transparent" size="14" shape="round" data-tab="html"><span class="button__label">HTML</span></n-button>
+                </div>
+                <n-button class="doc-code__copy" surface="outlined" size="14" shape="round" data-copy><span class="button__label">Copy</span></n-button>
+              </div>
+              <div class="doc-code__panels">
+                <pre class="doc-code__panel" data-panel-format="html" role="tabpanel"><code>&lt;n-field&gt;&lt;n-input label=&quot;Name&quot; name=&quot;name&quot; placeholder=&quot;nanaOS&quot;&gt;&lt;/n-input&gt;&lt;/n-field&gt;&#10;&#10;&lt;n-field&gt;&lt;n-input label=&quot;Name&quot; name=&quot;name&quot; placeholder=&quot;nanaOS&quot;&gt;&lt;/n-input&gt;&lt;/n-field&gt;</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <section class="content-layout__section" id="composition">
+            <h2>Composition</h2>
+            <div class="content-layout__composition">
+              <div class="content-layout__composition-block">
+                <h3 class="content-layout__subheading">Field, Fieldset, and Form</h3>
+                <p class="content-layout__intent">Form → Fieldset → Field describes the relationship between a user task, a meaningful group, and one input unit. Fieldset is an optional grouping layer. It contains Fields; placing a Fieldset inside a Field reverses their responsibilities.</p>
+                <div class="content-layout__composition-tree">
+                <n-code mode="read" actions="copy" language="Plain Text" label="Field, Fieldset, and Form composition tree" copy-label="Copy Field, Fieldset, and Form composition tree">Form — one user action&#10;└── Fieldset — optional semantic grouping&#10;    ├── Field — one input unit&#10;    ├── Field — one input unit&#10;    └── Field — one input unit</n-code>
+              </div>
+                <dl class="content-layout__composition-list">
+                  <div>
+                    <dt><code>Field</code></dt>
+                    <dd>A component that wraps one control with its label, optional help, errors, state, and accessibility associations.</dd>
+                  </div>
+                  <div>
+                    <dt><code>Fieldset</code></dt>
+                    <dd>A separate component that groups related Fields under a native legend, with an optional shared description.</dd>
+                  </div>
+                  <div>
+                    <dt><code>Form</code></dt>
+                    <dd>A pattern that combines Fields and optional Fieldsets into one complete user action.</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="content-layout__composition-block">
+                <h3 class="content-layout__subheading">Two Fieldsets, one checkout</h3>
+                <p class="content-layout__intent">Personal information and Card payment are distinct semantic groups. A checkout Form joins both Fieldsets into one submission task; neither Fieldset owns a submit button.</p>
+                <div class="content-layout__composition-tree">
+                <n-code mode="read" actions="copy" language="Plain Text" label="Two Fieldsets, one checkout composition tree" copy-label="Copy Two Fieldsets, one checkout composition tree">Form — Checkout&#10;├── Fieldset — Personal information&#10;│   ├── Field — First name&#10;│   ├── Field — Last name&#10;│   └── Field — Email&#10;└── Fieldset — Card payment&#10;    ├── Field — Card number&#10;    ├── Field — Expiry date&#10;    └── Field — CVV</n-code>
+              </div>
+
+              </div>
+              <div class="content-layout__composition-block">
+                <h3 class="content-layout__subheading">A Form without a Fieldset</h3>
+                <p class="content-layout__intent">A simple sign-in task can place Fields directly in its Form. Add a Fieldset only when a shared legend helps explain the relationship between inputs; a Form does not require one.</p>
+                <div class="content-layout__composition-tree">
+                <n-code mode="read" actions="copy" language="Plain Text" label="A Form without a Fieldset composition tree" copy-label="Copy A Form without a Fieldset composition tree">Form — Sign in&#10;├── Field — Email&#10;├── Field — Password&#10;└── Button — Sign in</n-code>
+              </div>
+
+              </div>
+              <div class="content-layout__composition-block">
+                <h3 class="content-layout__subheading">Several meaningful sections</h3>
+                <p class="content-layout__intent">A Form can contain zero, one, or multiple Fieldsets. Checkout may use Contact details, Shipping address, and Payment details as separate groups while keeping one overall user task. The Form pattern owns the completed flow; this page focuses on Field and Fieldset components.</p>
+                <div class="content-layout__composition-tree">
+                <n-code mode="read" actions="copy" language="Plain Text" label="Several meaningful sections composition tree" copy-label="Copy Several meaningful sections composition tree">Form — Checkout&#10;├── Fieldset — Contact details&#10;├── Fieldset — Shipping address&#10;└── Fieldset — Payment details</n-code>
+              </div>
+
+              </div>
+            </div>
+          </section>
+
+          <section class="content-layout__section" id="examples">
+            <h2>Preview</h2>
+            <div class="content-layout__examples recipe-preview-examples" aria-label="Field preview examples">
+              <section class="preview-table" aria-labelledby="field-default-style-title--field">
+                <h4 id="field-default-style-title--field" class="typography-title-16 preview-table__heading">Control-owned label</h4>
+                <n-table class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table data-table--preview" aria-label="Field control-owned label preview">
+                    <tbody>
+                    <tr>
+                      <th scope="row">Preview</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field><n-input label="Name" name="name" placeholder="nanaOS"></n-input></n-field>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Properties</th>
+                      <td><dl class="data-table__preview-props" aria-label="Field control-owned label properties">
+                      <div><dt>orientation=</dt><dd>vertical</dd></div>
+                      </dl></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+              </section>
+
+              <section class="preview-table" aria-labelledby="field-anatomy-title--field">
+                <h4 id="field-anatomy-title--field" class="typography-title-16 preview-table__heading">Anatomy</h4>
+                <n-table class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table data-table--preview" aria-label="Field anatomy">
+                    <tbody>
+                    <tr>
+                      <th scope="row">Parts</th>
+                      <td><dl class="data-table__preview-props card-anatomy-list" aria-label="Field anatomy list">
+                  <div><dt><code>Field</code></dt><dd>A component that wraps one control with its label, optional help, errors, state, and accessibility associations.</dd></div>
+                  <div><dt><code>Fieldset</code></dt><dd>A separate component that groups related Fields under a native legend, with an optional shared description.</dd></div>
+                  <div><dt><code>Form</code></dt><dd>A pattern that combines Fields and optional Fieldsets into one complete user action.</dd></div>
+                      </dl></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+              </section>
+
+              <section class="preview-table" data-preview="basics" aria-labelledby="field-basics-preview-title--field">
+                <h4 id="field-basics-preview-title--field" class="typography-title-16 preview-table__heading">Basics</h4>
+                <n-table class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table data-table--preview" aria-label="Field basics preview">
+                    <tbody>
+                    <tr>
+                      <th scope="row">*Control-owned label</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field><n-input label="Name" name="name" placeholder="nanaOS"></n-input></n-field>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">size=14</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field size="14" label="Email address" description="We will send account updates here."><n-input size="14" label="" show-label="false" name="email" type="email" placeholder="name@example.com"></n-input></n-field>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">size=18</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field size="18" label="Email address" description="We will send account updates here."><n-input size="18" label="" show-label="false" name="email" type="email" placeholder="name@example.com"></n-input></n-field>
+                      </div></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+              </section>
+
+              <section class="preview-table" data-preview="interaction" aria-labelledby="field-interaction-preview-title--field">
+                <h4 id="field-interaction-preview-title--field" class="typography-title-16 preview-table__heading">Interaction</h4>
+                <n-table class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table data-table--preview" aria-label="Field interaction preview">
+                    <tbody>
+                    <tr>
+                      <th scope="row">Label ownership and control focus</th>
+                      <td><div class="data-table__preview-items">
+                        <div class="field-group"><n-field><n-input label="Control-owned label" name="focus-own" placeholder="Click or Tab here"></n-input></n-field><n-field label="Field-owned label"><n-input label="" show-label="false" name="focus-external" placeholder="Label stays steady"></n-input></n-field><n-input label="Standalone control" name="focus-standalone" placeholder="Control boundary shows focus"></n-input></div>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Fixed labels, focused control</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set legend="Personal information" description="Use Tab and Shift+Tab. Control boundaries show focus; labels stay unchanged."><n-field><n-input label="First name" name="focus-first-name" autocomplete="given-name" size="14"></n-input></n-field><n-field label="Last name"><n-input label="" show-label="false" name="focus-last-name" autocomplete="family-name"></n-input></n-field><n-field label="Email" size="18"><n-input label="" show-label="false" name="focus-email" type="email" autocomplete="email" size="18"></n-input></n-field></n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Text entry and selection</th>
+                      <td><div class="data-table__preview-items">
+                        <div class="field-group"><n-field><n-textarea label="About you" name="focus-about" placeholder="Write a short introduction"></n-textarea></n-field><n-field label="Team"><n-select label="" name="focus-team" items="Design:design|Engineering:engineering|Product:product"></n-select></n-field><n-field><n-combobox label="Location" name="focus-location" items="Sydney,Melbourne,Brisbane" placeholder="Search locations"></n-combobox></n-field></div>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Label and description across controls</th>
+                      <td><div class="data-table__preview-items">
+                        <div class="field-group"><n-input label="Email" name="content-email" type="email" description="We only use this address for account updates."></n-input><n-textarea label="About you" name="content-about" description="Shown on your public profile."></n-textarea><n-select label="Team" name="content-team" items="Design:design|Engineering:engineering|Product:product" description="Used to route requests."></n-select><n-combobox label="Location" items="Sydney,Melbourne,Brisbane" placeholder="Search locations" description="Choose the office closest to you."></n-combobox><n-checkbox label="Email updates" name="content-updates" description="Occasional product news, at most monthly."></n-checkbox><n-switch label="Product notifications" name="content-notifications" description="Alerts for mentions and assignments."></n-switch><n-radio-group legend="Plan" name="content-plan" value="team"><n-radio value="personal" label="Personal" description="One member and private projects."></n-radio><n-radio value="team" label="Team" description="Shared projects and roles."></n-radio></n-radio-group><n-radio-group legend="Compute environment" name="content-compute" value="kubernetes" kind="card"><n-radio value="kubernetes" label="Kubernetes" description="Run GPU workloads on a K8s cluster."></n-radio><n-radio value="vm" label="Virtual Machine" description="Access a cluster to run GPU workloads."></n-radio></n-radio-group></div>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Choice labels · click or Tab</th>
+                      <td><div class="data-table__preview-items">
+                        <div class="field-group"><n-checkbox label="Standalone checkbox" name="choice-standalone"></n-checkbox><n-field><n-switch label="Control-owned switch label" name="choice-owned"></n-switch></n-field><n-field label="Field-owned checkbox label" description="Field help stays independent of the control."><n-checkbox label="" show-label="false" name="choice-external"></n-checkbox></n-field><n-field orientation="horizontal" label="Field-owned switch label"><n-switch label="" name="choice-external-switch"></n-switch></n-field></div>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Focus with control states</th>
+                      <td><div class="data-table__preview-items">
+                        <div class="field-group"><n-field label="Workspace" disabled description="Managed by your administrator."><n-input label="" show-label="false" value="nanaOS"></n-input></n-field><n-field label="Account ID" description="Readonly values can still receive focus and be copied."><n-input label="" show-label="false" read-only value="account-1042"></n-input></n-field><n-field label="Email" error="Enter a valid email address."><n-input label="" show-label="false" type="email" value="invalid-email"></n-input></n-field><n-field><n-input label="Username" value="nana" success supporting="This username is available."></n-input></n-field></div>
+                      </div></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+              </section>
+
+              <section class="preview-table" data-preview="orientation" aria-labelledby="field-orientation-preview-title--field">
+                <h4 id="field-orientation-preview-title--field" class="typography-title-16 preview-table__heading">Orientation</h4>
+                <n-table class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table data-table--preview" aria-label="Field orientation preview">
+                    <tbody>
+                    <tr>
+                      <th scope="row">Notification preference</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field orientation="horizontal" label="Product updates" description="Receive occasional news about new features."><n-switch label="" name="updates"></n-switch></n-field>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Responsive field</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field orientation="responsive" label="Display name" description="Stacks in a narrow container."><n-input label="" show-label="false" name="display-name" placeholder="Nana"></n-input></n-field>
+                      </div></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+              </section>
+
+              <section class="preview-table" data-preview="controls" aria-labelledby="field-controls-preview-title--field">
+                <h4 id="field-controls-preview-title--field" class="typography-title-16 preview-table__heading">Controls</h4>
+                <n-table class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table data-table--preview" aria-label="Field controls preview">
+                    <tbody>
+                    <tr>
+                      <th scope="row">Existing Select</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field label="Account type" description="Choose the account that fits your work."><n-select label="" name="account-type" items="Personal|Team|Business" placeholder="Select account type"></n-select></n-field>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Existing Checkbox</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field orientation="horizontal" label="Accept terms" description="Review the terms before continuing."><n-checkbox label="" show-label="false" name="terms"></n-checkbox></n-field>
+                      </div></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+              </section>
+
+              <section class="preview-table" data-preview="status" aria-labelledby="field-status-preview-title--field">
+                <h4 id="field-status-preview-title--field" class="typography-title-16 preview-table__heading">Status</h4>
+                <n-table class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table data-table--preview" aria-label="Field status preview">
+                    <tbody>
+                    <tr>
+                      <th scope="row">status=invalid</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field label="Email address" invalid error="Enter a valid email address."><n-input label="" show-label="false" type="email" value="invalid-email"></n-input></n-field>
+                      </div></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+              </section>
+
+              <section class="preview-table" data-preview="state" aria-labelledby="field-state-preview-title--field">
+                <h4 id="field-state-preview-title--field" class="typography-title-16 preview-table__heading">State</h4>
+                <n-table class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table data-table--preview" aria-label="Field state preview">
+                    <tbody>
+                    <tr>
+                      <th scope="row">state=required</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field label="Email address" required><n-input label="" show-label="false" name="email" type="email" placeholder="name@example.com"></n-input></n-field>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">state=disabled</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field label="Workspace name" disabled description="Your administrator manages this setting."><n-input label="" show-label="false" value="nanaOS"></n-input></n-field>
+                      </div></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+              </section>
+
+              <section class="preview-table" data-preview="composition" aria-labelledby="field-composition-preview-title--field">
+                <h4 id="field-composition-preview-title--field" class="typography-title-16 preview-table__heading">Composition</h4>
+                <n-table class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table data-table--preview" aria-label="Field composition preview">
+                    <tbody>
+                    <tr>
+                      <th scope="row">Rich label and description</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field><span slot="label">Website (optional)</span><span slot="description">Use the full address, including <strong>https://</strong>.</span><n-input label="" show-label="false" name="website" type="url" placeholder="https://example.com"></n-input></n-field>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Description in a tooltip</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field label="Alternative text" description="What the picture shows, for people who cannot see it." description-placement="tooltip"><n-input label="" show-label="false" name="alt" value="A purple toy whale on a lilac background."></n-input></n-field>
+                      </div></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+              </section>
+            </div>
+          </section>
+
+          <section class="content-layout__section" id="accessibility">
+            <h2>Accessibility</h2>
+            <p class="content-layout__intent">Aria requirements and keyboard contract from the recipe.</p>
+            <div class="recipe-a11y">
+              <ul class="recipe-a11y__list">
+                <li>Field connects its native label to the actual light-DOM input, textarea, select, or supported control trigger using for and aria-labelledby. A non-labelable group control such as a radiogroup or a Toggle Group (role=group) is named through aria-labelledby only; the label never points its for attribute at it.</li>
+                <li>Descriptions and errors are added to aria-describedby without replacing consumer-owned ID references.</li>
+                <li>descriptionPlacement=tooltip keeps the description in the DOM, visually hidden, and still in the control's aria-describedby. The info Button beside the label is a keyboard stop named by the label; its Tooltip shows the description on hover and keyboard focus and closes on Escape (WCAG 1.4.13, 2.1.1). It stands outside the label element, so a press on it never moves focus to the control.</li>
+                <li>The required marker is decorative; the actual control receives required or aria-required semantics.</li>
+                <li>An error message implies invalid status and uses role='alert'. Field does not validate values or submit data.</li>
+                <li>Control rerenders and replacement are observed; Field removes only its own associations and state when detached or disabled props are cleared.</li>
+                <li>Visible error feedback uses status-error and owns the control's error message; composed controls retain native validity while suppressing duplicate local error text.</li>
+                <li>Nested Fields retain independent associations. Related choices with a common question should use Fieldset and a native legend.</li>
+                <li>The existing control retains its own keyboard focus-visible ring; Field does not add a second focus indicator.</li>
+              </ul>
+              <div class="recipe-a11y__meta"><span>requires-focus-visible: <code>true</code></span></div>
+              <n-table class="content-layout__breakout" data-lane="1200">
+              <table class="data-table recipe-a11y__keyboard">
+                <thead><tr><th scope="col">Key</th><th scope="col">Effect</th></tr></thead>
+                <tbody>
+                  <tr><td><code>control.Tab</code></td><td>Uses the existing control's focus behavior.</td></tr>
+                  <tr><td><code>control.activation</code></td><td>Keyboard and pointer interaction remain owned by the existing control.</td></tr>
+                </tbody>
+              </table>
+              </n-table>
+            </div>
+          </section>
+
+          <section class="content-layout__section recipe-api" id="contract">
+            <div class="content-layout__section-heading-row">
+              <h2 class="content-layout__section-heading">API Reference</h2>
+              <n-tag size="14">* default</n-tag>
+            </div>
+            <section class="recipe-api__block content-layout__flow" aria-labelledby="field-api-title--field">
+              <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+                <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                  <strong class="typography-headline-16" id="field-api-title--field" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Field</strong>
+                </div>
+                <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                  <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Field is the component for one input unit: its control, label, optional help, errors, and accessibility associations. Fieldset is a separate component that names and groups related Fields. The Form pattern combines Fields and optional Fieldsets into one user action, such as checkout or sign in. Labels keep a steady color while the control boundary shows hover and focus.</span>
+                </div>
+              </div>
+              <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table recipe-api__table" aria-label="Field API reference">
+                    <colgroup>
+                      <col data-width="content">
+                      <col data-width="fill">
+                    </colgroup>
+                    <thead>
+                      <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>size</code></td>
+                        <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>label</code></td>
+                        <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>description</code></td>
+                        <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>description-placement</code></td>
+                        <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>inline</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>tooltip</code></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>error</code></td>
+                        <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>orientation</code></td>
+                        <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>vertical</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>horizontal</code></span> <span class="recipe-api__value"><code>responsive</code></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>invalid</code></td>
+                        <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>required</code></td>
+                        <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>disabled</code></td>
+                        <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+            </section>
+          </section>
+        </div>
+
+        <div class="catalog-family__panel content-layout" id="catalog-family-field-set-panel" role="tabpanel" aria-labelledby="catalog-family-field-set-tab" data-catalog-family-member="field-set" hidden>
+          <section class="content-layout__section" id="usage--field-set">
+            <h2>Usage</h2>
+            <p class="content-layout__intent">Start from the smallest canonical markup, then add axes or slots only when needed.</p>
+            <div class="doc-code">
+              <div class="doc-code__toolbar">
+                <div class="doc-code__tabs tab-group" role="tablist" aria-label="Code format">
+                  <n-button class="doc-code__tab" surface="transparent" size="14" shape="round" data-tab="html"><span class="button__label">HTML</span></n-button>
+                </div>
+                <n-button class="doc-code__copy" surface="outlined" size="14" shape="round" data-copy><span class="button__label">Copy</span></n-button>
+              </div>
+              <div class="doc-code__panels">
+                <pre class="doc-code__panel" data-panel-format="html" role="tabpanel"><code>&lt;fieldset class=&quot;field-set typography-composition&quot; data-size=&quot;16&quot; data-field-set-gap=&quot;32&quot; data-gap=&quot;14&quot; data-composition-id=&quot;g14/title:18/body:16:dim3&quot;&gt;&lt;legend class=&quot;field-legend typography-title-18&quot; data-composition-role=&quot;title&quot; data-composition-slot=&quot;title&quot; data-composition-foreground=&quot;default&quot;&gt;Contact details&lt;/legend&gt;&lt;div class=&quot;field&quot;&gt;&lt;div class=&quot;field__content&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;fs-direct-email&quot;&gt;Email&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;field__control&quot;&gt;&lt;input class=&quot;input&quot; id=&quot;fs-direct-email&quot; type=&quot;email&quot; placeholder=&quot;you@example.com&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/fieldset&gt;&#10;&#10;&lt;n-field-set legend=&quot;Contact details&quot;&gt;&lt;n-field label=&quot;Email&quot;&gt;&lt;n-input label=&quot;&quot; show-label=&quot;false&quot; type=&quot;email&quot; placeholder=&quot;you@example.com&quot;&gt;&lt;/n-input&gt;&lt;/n-field&gt;&lt;/n-field-set&gt;</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <section class="content-layout__section" id="composition--field-set">
+            <h2>Fieldset header and content</h2>
+            <div class="content-layout__composition">
+              <div class="content-layout__composition-block">
+                <div class="typography-composition" data-gap="14" data-composition-id="g14/title:18/body:16:dim3">
+                <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="14" data-composition-wrap-gap="14">
+                  <strong class="typography-title-18" data-composition-role="title" data-composition-slot="title" data-composition-foreground="default">Native Fieldset section header</strong>
+                </div>
+                <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="14" data-composition-inline-gap="14" data-composition-wrap-gap="14">
+                  <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">A Field Set containing child Fields keeps its legend as the first child and uses the section title composition. The separate optional description stays associated through aria-describedby. From size 16, the title scales 18→16/20 and the description 16→14/18 at sizes 14/18. The selected Field Set gap controls title-to-Fields spacing when no description is present.</span>
+                </div>
+              </div>
+                <div class="content-layout__composition-tree">
+                <n-code mode="read" actions="copy" language="Plain Text" label="Native Fieldset section header composition tree" copy-label="Copy Native Fieldset section header composition tree">fieldset.field-set.typography-composition[data-composition-id='g14/title:18/body:16:dim3']&#10;├── legend.field-legend (title-16/18/20 by size)&#10;├── p.field-description (optional body-14/16/18, foreground-dim3)&#10;└── div.field-set__content (Field components)</n-code>
+              </div>
+
+              </div>
+              <div class="content-layout__composition-block">
+                <div class="typography-composition" data-gap="12" data-composition-id="g12/body:16/body:16:dim3">
+                <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="12" data-composition-wrap-gap="12">
+                  <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="default">With kind=question, Checkbox, Switch, Radio, or native controls without an independent question use the Field question and help composition through layout wrappers. The native legend remains first; its repeated body slots use canonical body and body-2 identities. Fields and Radio Groups with their own legends select the section composition instead.</span>
+                </div>
+                <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="12" data-composition-inline-gap="12" data-composition-wrap-gap="12">
+                  <span class="typography-body-16" data-composition-role="body" data-composition-slot="body-2" data-composition-foreground="dim3">With kind=question, Checkbox, Switch, Radio, or native controls without an independent question use the Field question and help composition through layout wrappers. The native legend remains first; its repeated body slots use canonical body and body-2 identities. Fields and Radio Groups with their own legends select the section composition instead.</span>
+                </div>
+              </div>
+                <div class="content-layout__composition-tree">
+                <n-code mode="read" actions="copy" language="Plain Text" label="Native Fieldset choice question (kind=question) composition tree" copy-label="Copy Native Fieldset choice question (kind=question) composition tree">fieldset.field-set.typography-composition[data-composition-id='g12/body:16/body:16:dim3']&#10;├── legend.field-legend (body-14/16/18, foreground-default)&#10;├── p.field-description (optional body-14/16/18, foreground-dim3)&#10;└── div.field-set__content (direct choices or data-checkbox-group)</n-code>
+              </div>
+
+              </div>
+            </div>
+          </section>
+
+          <section class="content-layout__section" id="examples--field-set">
+            <h2>Preview</h2>
+            <div class="content-layout__examples recipe-preview-examples" aria-label="Fieldset preview examples">
+              <section class="preview-table" aria-labelledby="field-set-default-direct-style-title--field-set">
+                <h4 id="field-set-default-direct-style-title--field-set" class="typography-title-16 preview-table__heading">Direct fields</h4>
+                <n-table class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table data-table--preview" aria-label="Fieldset direct fields preview">
+                    <tbody>
+                    <tr>
+                      <th scope="row">Preview</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set legend="Contact details"><n-field label="Email"><n-input label="" show-label="false" type="email" placeholder="you@example.com"></n-input></n-field></n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Properties</th>
+                      <td><dl class="data-table__preview-props" aria-label="Fieldset direct fields properties">
+                      <div><dt>size=</dt><dd>16</dd></div>
+                      <div><dt>legend=</dt><dd>Group title</dd></div>
+                      <div><dt>description=</dt><dd></dd></div>
+                      <div><dt>description-placement=</dt><dd>inline</dd></div>
+                      <div><dt>disabled=</dt><dd>false</dd></div>
+                      <div><dt>gap=</dt><dd>32</dd></div>
+                      <div><dt>kind=</dt><dd>section</dd></div>
+                      </dl></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+              </section>
+
+              <section class="preview-table" data-preview="composition" aria-labelledby="field-set-composition-preview-title--field-set">
+                <h4 id="field-set-composition-preview-title--field-set" class="typography-title-16 preview-table__heading">Composition</h4>
+                <n-table class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table data-table--preview" aria-label="Fieldset composition preview">
+                    <tbody>
+                    <tr>
+                      <th scope="row">Direct fields</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set legend="Contact details"><n-field label="Email"><n-input label="" show-label="false" type="email" placeholder="you@example.com"></n-input></n-field></n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Related fields</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set legend="Billing address" description="The address associated with your payment method."><n-field label="City"><n-input label="" show-label="false" value="Sydney"></n-input></n-field><n-field label="Postcode"><n-input label="" show-label="false" value="2000"></n-input></n-field></n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Choice card</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set legend="Compute Environment" description="Select the compute environment for your cluster."><n-radio-group label="Compute Environment" name="compute-environment" value="kubernetes" kind="card"><n-radio value="kubernetes" label="Kubernetes" description="Run GPU workloads on a cluster."></n-radio><n-radio value="vm" label="Virtual Machine" description="Access a cluster to run GPU workloads."></n-radio></n-radio-group></n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Compact fields, independent group title</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set size="14" legend="Contact details"><n-field size="14" label="Email"><n-input size="14" label="" show-label="false" name="email" type="email" placeholder="you@example.com"></n-input></n-field><n-field size="14" label="Phone"><n-input size="14" label="" show-label="false" name="phone" type="tel" placeholder="+61"></n-input></n-field></n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Description in a tooltip</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set legend="Shipping address" description="Where the order goes. The courier calls this number on the day." description-placement="tooltip"><n-field label="Street"><n-input label="" show-label="false" name="ship-street" autocomplete="street-address"></n-input></n-field><n-field label="Phone"><n-input label="" show-label="false" name="ship-phone" type="tel" autocomplete="tel"></n-input></n-field></n-field-set>
+                      </div></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+              </section>
+
+              <section class="preview-table" data-preview="state" aria-labelledby="field-set-state-preview-title--field-set">
+                <h4 id="field-set-state-preview-title--field-set" class="typography-title-16 preview-table__heading">State</h4>
+                <n-table class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table data-table--preview" aria-label="Fieldset state preview">
+                    <tbody>
+                    <tr>
+                      <th scope="row">Disabled group</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set legend="Delivery address" disabled><n-field label="Street address"><n-input label="" show-label="false" placeholder="Street and number"></n-input></n-field></n-field-set>
+                      </div></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+              </section>
+
+              <section class="preview-table" data-preview="controls" aria-labelledby="field-set-controls-preview-title--field-set">
+                <h4 id="field-set-controls-preview-title--field-set" class="typography-title-16 preview-table__heading">Controls</h4>
+                <n-table class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table data-table--preview" aria-label="Fieldset controls preview">
+                    <tbody>
+                    <tr>
+                      <th scope="row">Text input fields</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set size="16" legend="Profile details" description="Add the related name and work information.">
+                          <n-field size="16" label="Full name"><n-input size="16" label="" show-label="false" name="contact-name" placeholder="Jane Smith"></n-input></n-field>
+                          <n-field size="16" label="Display name"><n-input size="16" label="" show-label="false" name="contact-display-name" placeholder="jane-smith"></n-input></n-field>
+                          <n-field size="16" label="Company"><n-input size="16" label="" show-label="false" name="contact-company" placeholder="nanaOS"></n-input></n-field>
+                        </n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Email input fields</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set size="16" legend="Contact addresses" description="Add the email addresses used for account communication.">
+                          <n-field size="16" label="Primary email"><n-input size="16" label="" show-label="false" name="primary-email" type="email" placeholder="jane@example.com"></n-input></n-field>
+                          <n-field size="16" label="Work email"><n-input size="16" label="" show-label="false" name="work-email" type="email" placeholder="jane@example.com"></n-input></n-field>
+                          <n-field size="16" label="Backup email"><n-input size="16" label="" show-label="false" name="backup-email" type="email" placeholder="backup@example.com"></n-input></n-field>
+                        </n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Password input fields</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set size="16" legend="Account security" description="Enter the credentials for this account.">
+                          <n-field size="16" label="Current password"><n-input size="16" label="" show-label="false" name="current-password" type="password" placeholder="Current password"></n-input></n-field>
+                          <n-field size="16" label="New password"><n-input size="16" label="" show-label="false" name="new-password" type="password" placeholder="New password"></n-input></n-field>
+                          <n-field size="16" label="Confirm password"><n-input size="16" label="" show-label="false" name="confirm-password" type="password" placeholder="Confirm password"></n-input></n-field>
+                        </n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Textarea fields</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set size="16" legend="Project details" description="Add the related notes for this request.">
+                          <n-field size="16" label="Project summary"><n-textarea size="16" label="" show-label="false" name="project-summary" rows="2" placeholder="What are you working on?"></n-textarea></n-field>
+                          <n-field size="16" label="Audience"><n-textarea size="16" label="" show-label="false" name="project-audience" rows="2" placeholder="Who is this for?"></n-textarea></n-field>
+                          <n-field size="16" label="Additional notes"><n-textarea size="16" label="" show-label="false" name="project-notes" rows="2" placeholder="Anything else to share?"></n-textarea></n-field>
+                        </n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Select fields</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set size="16" legend="Work location" description="Choose the location details for your profile.">
+                          <n-field size="16" label="Country"><n-select size="16" label="" name="country" items="Australia:au|New Zealand:nz|United States:us" value="au"></n-select></n-field>
+                          <n-field size="16" label="State or territory"><n-select size="16" label="" name="region" items="New South Wales:nsw|Victoria:vic|Queensland:qld" placeholder="Select a region"></n-select></n-field>
+                          <n-field size="16" label="Time zone"><n-select size="16" label="" name="timezone" items="Sydney:sydney|Melbourne:melbourne|Brisbane:brisbane" value="sydney"></n-select></n-field>
+                        </n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Combobox fields</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set size="16" legend="Office locations" description="Search for the office closest to your team.">
+                          <n-field size="16" label="Primary office"><n-combobox size="16" label="" slots="none" items="Sydney,Melbourne,Brisbane" placeholder="Search offices"></n-combobox></n-field>
+                          <n-field size="16" label="Secondary office"><n-combobox size="16" label="" slots="none" items="Sydney,Melbourne,Brisbane" placeholder="Search offices"></n-combobox></n-field>
+                          <n-field size="16" label="Visitor office"><n-combobox size="16" label="" slots="none" items="Sydney,Melbourne,Brisbane" placeholder="Search offices"></n-combobox></n-field>
+                        </n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Date input fields</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set size="16" legend="Project dates" description="Set the related dates for this project.">
+                          <n-field size="16" label="Start date"><n-date-input size="16" label="" name="project-start" value="2026-10-01"></n-date-input></n-field>
+                          <n-field size="16" label="Review date"><n-date-input size="16" label="" name="project-review" value="2026-10-15"></n-date-input></n-field>
+                          <n-field size="16" label="Due date"><n-date-input size="16" label="" name="project-due" value="2026-10-30"></n-date-input></n-field>
+                        </n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Time input fields</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set size="16" legend="Meeting times" description="Choose the times for the project check-ins.">
+                          <n-field size="16" label="Planning"><n-time-input size="16" label="" name="planning-time" value="09:00"></n-time-input></n-field>
+                          <n-field size="16" label="Review"><n-time-input size="16" label="" name="review-time" value="12:30"></n-time-input></n-field>
+                          <n-field size="16" label="Handoff"><n-time-input size="16" label="" name="handoff-time" value="17:00"></n-time-input></n-field>
+                        </n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Checkbox choices</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set size="16" legend="Updates" description="Select every type of update you want to receive.">
+                          <n-checkbox size="16" name="updates" value="product" label="Product news"></n-checkbox>
+                          <n-checkbox size="16" name="updates" value="events" label="Event invitations" checked></n-checkbox>
+                          <n-checkbox size="16" name="updates" value="research" label="Research requests"></n-checkbox>
+                        </n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Switch choices</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set size="16" legend="Notifications" description="Choose which alerts appear on your account.">
+                          <n-switch size="16" name="notifications-mentions" label="Mentions" checked></n-switch>
+                          <n-switch size="16" name="notifications-assignments" label="Assignments"></n-switch>
+                          <n-switch size="16" name="notifications-reminders" label="Reminders"></n-switch>
+                        </n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Radio choices</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set size="16" legend="Delivery method" description="Choose one way to receive your order.">
+                          <n-radio-group label="Delivery method" name="delivery-method" value="standard" orientation="vertical">
+                            <n-radio size="16" value="standard" label="Standard delivery"></n-radio>
+                            <n-radio size="16" value="express" label="Express delivery"></n-radio>
+                            <n-radio size="16" value="pickup" label="Pick up in store"></n-radio>
+                          </n-radio-group>
+                        </n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Radio card choices</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set size="16" legend="Compute environment" description="Choose the environment that fits this workload.">
+                          <n-radio-group label="Compute environment" name="compute-environment-cards" value="kubernetes" orientation="vertical" kind="card">
+                            <n-radio size="16" value="kubernetes" label="Kubernetes" description="Run GPU workloads on a cluster."></n-radio>
+                            <n-radio size="16" value="virtual-machine" label="Virtual machine" description="Access a dedicated virtual machine."></n-radio>
+                            <n-radio size="16" value="serverless" label="Serverless" description="Run short jobs without managing infrastructure."></n-radio>
+                          </n-radio-group>
+                        </n-field-set>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Toggle Group fields</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set size="16" legend="Editor preferences" description="Choose how text is laid out while you write.">
+                          <n-field size="16" label="Text alignment"><n-toggle-group size="16" label="" items="Left:left|Center:center|Right:right" value="left" layout="grouped" surface="filled"></n-toggle-group></n-field>
+                          <n-field size="16" label="Line spacing"><n-toggle-group size="16" label="" items="Single:single|Wide:wide|Double:double" value="single" layout="grouped" surface="filled"></n-toggle-group></n-field>
+                          <n-field size="16" label="Wrap mode"><n-toggle-group size="16" label="" items="Soft:soft|Hard:hard|Off:off" value="soft" layout="grouped" surface="filled"></n-toggle-group></n-field>
+                        </n-field-set>
+                      </div></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+              </section>
+
+              <section class="preview-table" data-preview="interaction" aria-labelledby="field-set-interaction-preview-title--field-set">
+                <h4 id="field-set-interaction-preview-title--field-set" class="typography-title-16 preview-table__heading">Interaction</h4>
+                <n-table class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table data-table--preview" aria-label="Fieldset interaction preview">
+                    <tbody>
+                    <tr>
+                      <th scope="row">Focus stays with one Field</th>
+                      <td><div class="data-table__preview-items">
+                        <n-field-set legend="Contact information" description="Use Tab and Shift+Tab. The section title and Field labels stay unchanged as each control boundary shows focus."><n-field><n-input label="First name" name="contact-first" autocomplete="given-name"></n-input></n-field><n-field label="Last name"><n-input label="" show-label="false" name="contact-last" autocomplete="family-name"></n-input></n-field><n-field label="Email"><n-input label="" show-label="false" name="contact-email" type="email" autocomplete="email"></n-input></n-field></n-field-set>
+                      </div></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+              </section>
+            </div>
+          </section>
+
+          <section class="content-layout__section" id="accessibility--field-set">
+            <h2>Accessibility</h2>
+            <p class="content-layout__intent">Aria requirements and keyboard contract from the recipe.</p>
+            <div class="recipe-a11y">
+              <ul class="recipe-a11y__list">
+                <li>Always render a native fieldset with its first child legend; the legend supplies the group name.</li>
+                <li>aria-describedby refers to the shared description when provided, visible or, with descriptionPlacement=tooltip, visually hidden while its Tooltip shows it on the info Button's hover and keyboard focus (WCAG 1.4.13).</li>
+                <li>A disabled fieldset disables native descendants without overwriting the child components' disabled properties.</li>
+                <li>Choose Fieldset by the meaning shared by inputs, including radio choices with a single final value.</li>
+              </ul>
+
+              <n-table class="content-layout__breakout" data-lane="1200">
+              <table class="data-table recipe-a11y__keyboard">
+                <thead><tr><th scope="col">Key</th><th scope="col">Effect</th></tr></thead>
+                <tbody>
+                  <tr><td><code>Tab</code></td><td>Native enabled descendant controls retain their existing tab order; Fieldset itself is not focusable.</td></tr>
+                </tbody>
+              </table>
+              </n-table>
+            </div>
+          </section>
+
+          <section class="content-layout__section recipe-api" id="contract--field-set">
+            <div class="content-layout__section-heading-row">
+              <h2 class="content-layout__section-heading">API Reference</h2>
+              <n-tag size="14">* default</n-tag>
+            </div>
+            <section class="recipe-api__block content-layout__flow" aria-labelledby="field-set-api-title--field-set">
+              <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+                <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                  <strong class="typography-headline-16" id="field-set-api-title--field-set" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Fieldset</strong>
+                </div>
+                <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                  <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Fieldset is an independent component that groups related Field components under one native legend. Field owns an individual input; the Form pattern combines Fields and optional Fieldsets into one user task.</span>
+                </div>
+              </div>
+              <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table recipe-api__table" aria-label="Fieldset API reference">
+                    <colgroup>
+                      <col data-width="content">
+                      <col data-width="fill">
+                    </colgroup>
+                    <thead>
+                      <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>size</code></td>
+                        <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>kind</code></td>
+                        <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>section</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>question</code></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>legend</code></td>
+                        <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Group title</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>description</code></td>
+                        <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>description-placement</code></td>
+                        <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>inline</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>tooltip</code></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>disabled</code></td>
+                        <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>gap</code></td>
+                        <td class="recipe-api__values"><span class="recipe-api__value"><code>20</code></span> <span class="recipe-api__value"><code>24</code></span> <span class="recipe-api__value" data-default><code>32</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>40</code></span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+            </section>
+          </section>
+        </div>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Field relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Field used in references">
+                      <n-tag>Configuration</n-tag>
+                      <n-tag>Form</n-tag>
+                      <n-tag>Playground</n-tag>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#family"><span class="list__item-label">Overview</span></a>
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#usage"><span class="list__item-label">Usage</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#accessibility"><span class="list__item-label">Accessibility</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+                <a class="table-of-contents__link list__item" href="#usage--field-set"><span class="list__item-label">Usage</span></a>
+                <a class="table-of-contents__link list__item" href="#composition--field-set"><span class="list__item-label">Fieldset header and content</span></a>
+                <a class="table-of-contents__link list__item" href="#examples--field-set"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#accessibility--field-set"><span class="list__item-label">Accessibility</span></a>
+                <a class="table-of-contents__link list__item" href="#contract--field-set"><span class="list__item-label">API Reference</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+// Slider declares semantic tokens directly on each property. Its only private
+// custom properties are runtime or derived values: --_slider-position (0–1
+// thumb, fill, and thumb-positioned value position, written on the root by the
+// component; with range, --_slider-position-start and --_slider-position-end
+// are written instead and each thumb derives its own), --_slider-mark (0–1
+// mark offset, written per mark), and composites computed in CSS from the
+// positions: --_slider-thumb-center (the thumb center each handle's geometry
+// sets), --_slider-indicator-x (the value indicator's clamp inside the
+// control), --_slider-icon-swap (0 or 1, which inset icon copy the bar handle
+// shows), and --_slider-overlap (0 or 1, whether two range thumbs meet). There
+// are intentionally no component tokens.

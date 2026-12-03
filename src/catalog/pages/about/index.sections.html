@@ -1,0 +1,71 @@
+<section class="content-layout__section" id="install">
+  <h2>Install</h2>
+  <p class="content-layout__intent">
+    nanaOS is one npm package, <code>nanaos</code>. React is optional: the
+    package declares React 18 or 19 as an optional peer dependency.
+  </p>
+  <n-code language="Shell" label="Install the package" copy-label="Copy command">npm install nanaos</n-code>
+</section>
+
+<section class="content-layout__section" id="stylesheet">
+  <h2>Load the stylesheet</h2>
+  <p class="content-layout__intent">
+    Every component reads the same stylesheet. Import it once, with the fonts
+    if you want Geist and Geist Mono.
+  </p>
+  <n-code language="JavaScript" label="Import the stylesheet with a bundler" copy-label="Copy import">import "nanaos/css";&#10;import "nanaos/css/fonts";</n-code>
+  <p>
+    Without a bundler, link <code>node_modules/nanaos/dist/nanaos.css</code>
+    and <code>node_modules/nanaos/dist/nanaos.fonts.css</code> from your page.
+    The stylesheet puts its rules in cascade layers, <code>nanaos.reset</code>
+    to <code>nanaos.product</code>, so your own unlayered styles win.
+  </p>
+</section>
+
+<section class="content-layout__section" id="react">
+  <h2>Use a component in React</h2>
+  <p class="content-layout__intent">
+    <code>nanaos/react</code> exports one typed wrapper per component. Each
+    wrapper registers its custom element when it renders.
+  </p>
+  <n-code language="JavaScript" label="A Button in React" copy-label="Copy code">import "nanaos/css";&#10;import { Button } from "nanaos/react";&#10;&#10;export function SaveButton() {&#10;  return &lt;Button label="Save" /&gt;;&#10;}</n-code>
+</section>
+
+<section class="content-layout__section" id="web-components">
+  <h2>Use a component as a Web Component</h2>
+  <p class="content-layout__intent">
+    Import the element you need from <code>nanaos/web-components</code>, then
+    write its tag in HTML.
+  </p>
+  <n-code language="JavaScript" label="Register the Button element" copy-label="Copy import">import "nanaos/css";&#10;import "nanaos/web-components/n-button";</n-code>
+  <n-code language="HTML" label="A Button in HTML" copy-label="Copy markup">&lt;n-button label="Save"&gt;&lt;/n-button&gt;</n-code>
+</section>
+
+<section class="content-layout__section" id="tokens-and-contracts">
+  <h2>Tokens and contracts</h2>
+  <p class="content-layout__intent">
+    The package describes itself in JSON, for tools and coding agents.
+  </p>
+  <n-table>
+    <table class="data-table">
+      <thead><tr><th scope="col">Import</th><th scope="col">What it holds</th></tr></thead>
+      <tbody>
+        <tr><td><code>nanaos/css/tokens</code></td><td>The design tokens as CSS custom properties, without components.</td></tr>
+        <tr><td><code>nanaos/contracts/tokens</code></td><td>The same tokens as W3C Design Tokens JSON.</td></tr>
+        <tr><td><code>nanaos/contracts/components</code></td><td>Each component's props, slots, states, tokens and examples.</td></tr>
+        <tr><td><code>nanaos/contracts/patterns</code></td><td>Each pattern's composition, options and examples.</td></tr>
+        <tr><td><code>nanaos/schemas/schema</code></td><td>The JSON Schema the contracts follow.</td></tr>
+      </tbody>
+    </table>
+  </n-table>
+</section>
+
+<section class="content-layout__section" id="next">
+  <h2>Next</h2>
+  <ul>
+    <li><a href="../components/button.html">Button</a> and every other component page has a live Playground and its code.</li>
+    <li><a href="../foundations/color-semantics.html">Color semantics</a> and <a href="../foundations/typography.html">Typography</a> name the values the components read.</li>
+    <li><a href="./changelog.html">Changelog</a> lists what each release changed.</li>
+    <li><a href="https://github.com/nanacodesign/nanaOS-agentic-design-system">The repository on GitHub</a> holds the source, issues and contribution guide.</li>
+  </ul>
+</section>

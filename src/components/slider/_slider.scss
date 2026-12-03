@@ -1,0 +1,1037 @@
+// =============================================================================
+// Slider Component
+// Range control with a native range input inside each thumb, with three handles
+// selected by [data-handle]:
+// - knob: a chunky pill track like the Switch; the theme-constant white thumb
+//   fills the track height and the fill carries the theme.
+// - handle: the Material 3 Expressive slider; the track splits into an active
+//   and an inactive piece around a slim handle that stands taller than the
+//   track, with a gap on either side of it (see the bar handle below).
+// - thumb: the Material 3 slider before Expressive (material-web md-slider);
+//   a 4px track with a 20px round thumb riding over it inside a 40px state
+//   layer (see the dot handle below).
+// [data-track-size] sets the track height of the inset and bar handles to one
+//   of the Material 3 Expressive sizes, 16 24 40 56 96 (XS to XL); the handle
+//   height, the outer corner, and the inset icon follow it. [data-size] keeps
+//   the text scale of the label, the value, and the edges at 14, 16, or 18.
+// The value shows in one value indicator: [data-value-indicator-surface]
+//   paints it transparent (text), filled (the Material pill or bubble), or outlined,
+//   the same in every placement. Always shown, it sits in the header where
+//   [data-value-position] places it; shown only while the thumb is used
+//   ([data-value-indicator]), it rides above the thumb (see the value
+//   indicator below).
+// [data-icon] insets a glyph at the start of the bar handle's track from
+//   track size 40; it never moves, and the handle passes over it.
+// [data-range] renders a start and an end thumb (see the range section): the
+//   active track runs between them with every handle, each thumb reads its own
+//   position, and the bar handle grows a second inactive track piece.
+// Slotted start and end content (units, icons) stands beside the track.
+//
+// Motion: value and position are separate. While dragging, [data-dragging]
+// drops every position transition so the thumb, fill, and active marks follow
+// the pointer, with the component's magnetic pull toward the nearest step on
+// stepped ranges. Release, track taps, keys, and programmatic changes settle on
+// the value with --enter-150, and a new change retargets mid-glide. Thumb,
+// fill, active marks, and a thumb-positioned value all derive from
+// --_slider-position on the root, so they move as one.
+//
+// Header: the label sits at the start as a caption; [data-value-position]
+// places the value. thumb (default) gives it its own row and rides it above
+// the thumb; end puts it at the end of the label row; center is a
+// three-column grid with the value centered above the track in body text with
+// medium emphasis. The complete value enters through the shared Rise preset,
+// while filled and outlined value surfaces resize independently.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../foundations/base/mixins" as mixins;
+@use "../../rules/focus-visible.rules" as focus;
+@use "../../capabilities/size-context" as size-context;
+
+// trackSize auto follows size with the M3 XS, S and M tracks: the
+// explicit branch keys on the copy on .slider, an omitted one paints 16's
+// track and follows the nearest --size-context. :where() keeps the auto
+// rules at the specificity of a fixed track.
+$-auto-tracks: ("14": "16", "16": "24", "18": "40");
+
+n-slider {
+  display: block;
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+}
+
+// Three columns, the start edge, the control, and the end edge, which the
+// body and a thumb-positioned header share as subgrids, so that value travels
+// over the control alone. An absent edge leaves an empty auto column, and the
+// edges own their gap, so no gutter is left behind.
+.slider {
+  display: grid;
+  grid-template-columns: auto minmax(var(--dimension-0), var(--track-1fr)) auto;
+  row-gap: var(--spacing-14);
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  color: var(--foreground-default);
+}
+
+// The label column keeps its content minimum, so a long label at a narrow
+// width moves the centered value toward the end instead of running under it.
+.slider__header {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(auto, var(--track-1fr)) auto minmax(var(--dimension-0), var(--track-1fr));
+  align-items: baseline;
+  column-gap: var(--spacing-16);
+  row-gap: var(--spacing-14);
+  min-inline-size: var(--dimension-0);
+}
+
+// The header collapses when the label is visually hidden and no value shows.
+.slider__header:not(:has(> :not(.slider__label--visually-hidden))) {
+  display: contents;
+}
+
+.slider__label {
+  @include typography.text-box-trim;
+
+  grid-column: 1;
+  // The label shares the plain value and edge text foreground.
+  color: var(--foreground-dim1);
+}
+
+.slider__label--visually-hidden {
+  @include mixins.visually-hidden;
+}
+
+// The intrinsic phrase stays independent of the surface width, so the
+// filled or outlined box can grow and shrink without stretching its text.
+.slider__value {
+  @include typography.text-box-trim;
+
+  position: relative;
+  display: grid;
+  justify-items: center;
+  grid-column: 2;
+  justify-self: center;
+  color: var(--foreground-dim1);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.slider__value-text {
+  @include typography.text-box-trim;
+
+  display: block;
+  inline-size: max-content;
+  white-space: pre;
+}
+
+// end: the label at the start and the value at the end of one row.
+.slider[data-value-position="end"] {
+  .slider__header { grid-template-columns: minmax(var(--dimension-0), var(--track-1fr)) auto; }
+
+  .slider__value {
+    justify-self: end;
+    text-align: end;
+  }
+}
+
+// thumb: the value takes its own row under the label and rides above the
+// thumb. The header shares the root's columns; the label spans them, and the
+// value's rail stands in the control's column as the query container, so the
+// value travels over the same inline size as the thumb, past any start and end
+// edges (see the size geometry below).
+.slider[data-value-position="thumb"] {
+  .slider__header {
+    grid-template-columns: subgrid;
+    column-gap: normal;
+  }
+
+  .slider__label { grid-column: 1 / -1; }
+
+  .slider__value-rail {
+    container-type: inline-size;
+    display: grid;
+    grid-column: 2;
+    min-inline-size: var(--dimension-0);
+  }
+
+  .slider__value {
+    position: relative;
+    grid-column: 1;
+    justify-self: start;
+    transition: translate var(--move-300);
+  }
+
+
+}
+
+// The body puts the control between the optional start and end edges: units
+// or icons that name the ends of the range (M3: "Plus and minus icons, or
+// text, can be added to the left and right of the slider"). Each edge keeps
+// --spacing-12 from the control on its own side, so an absent edge leaves no
+// gap.
+.slider__body {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-inline-size: var(--dimension-0);
+}
+
+.slider__edge {
+  @include typography.text-box-trim;
+
+  color: var(--foreground-dim1);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.slider__edge--start {
+  grid-column: 1;
+  margin-inline-end: var(--spacing-12);
+}
+
+.slider__edge--end {
+  grid-column: 3;
+  margin-inline-start: var(--spacing-12);
+}
+
+// Every layer stacks in one grid cell and centers on the activation target.
+.slider__control {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  grid-column: 2;
+  align-items: center;
+  min-inline-size: var(--dimension-0);
+  min-block-size: var(--target-size-32);
+  cursor: pointer;
+  // Vertical pans still scroll a containing panel; horizontal drags move the thumb.
+  touch-action: pan-y;
+  user-select: none;
+
+  > * { grid-area: 1 / 1; }
+}
+
+.slider__track {
+  box-sizing: border-box;
+  display: block;
+  inline-size: var(--container-full);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-circular);
+  background: var(--background-dim3);
+  // Only the bar handle clips the track; the inset handle never changes it.
+  transition: clip-path var(--enter-150);
+}
+
+// The fill spans the track, painting inside its border so the neutral outline
+// stays continuous and the minimum fill cannot fringe around the leading cap.
+// Its moving edge stops at the thumb center, safely beneath the opaque knob.
+// Matching the thumb's outer curve would paint color through its antialiased
+// trailing rim, even when both shapes have the same diameter and position.
+.slider__indicator {
+  box-sizing: border-box;
+  display: block;
+  inline-size: var(--container-full);
+  border: var(--border-width-1) solid transparent;
+  border-radius: var(--border-radius-circular);
+  background: var(--action-primary);
+  background-clip: padding-box;
+  transition:
+    clip-path        var(--enter-150),
+    background-color var(--enter-150);
+}
+
+.slider__marks {
+  position: relative;
+  display: block;
+  inline-size: var(--container-full);
+  pointer-events: none;
+  transition: clip-path var(--enter-150);
+}
+
+.slider__mark {
+  position: absolute;
+  inset-block-start: 50%;
+  inline-size: var(--dimension-6);
+  block-size: var(--dimension-6);
+  border-radius: var(--border-radius-circular);
+  background: var(--foreground-dim3);
+  translate: -50% -50%;
+}
+
+.slider__control:dir(rtl) .slider__mark { translate: 50% -50%; }
+
+// Marks inside the fill share its clip, so each one turns as the fill edge
+// reaches it rather than at the value midpoint.
+.slider__marks--active .slider__mark { background: var(--foreground-inverse); }
+
+.slider__thumb {
+  position: relative;
+  display: grid;
+  // The pressed knob overflows equally instead of enlarging the grid track.
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  place-items: center;
+  justify-self: start;
+  transition: translate var(--enter-150);
+}
+
+.slider__knob {
+  box-sizing: border-box;
+  display: block;
+  block-size: var(--container-full);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-circular);
+  background: var(--background-thumb);
+  transition: inline-size var(--enter-150);
+}
+
+// The native range is the focusable, announced control; it never paints.
+.slider__input {
+  @include mixins.visually-hidden;
+
+  pointer-events: none;
+}
+
+// A range names each thumb's input by the label plus this hidden text.
+.slider__thumb-label {
+  @include mixins.visually-hidden;
+}
+
+// Position transitions stop while dragging and before the first frame.
+.slider:is([data-dragging], [data-instant]) :is(.slider__thumb, .slider__track, .slider__indicator, .slider__marks, .slider__value, .slider__value-indicator) {
+  transition: none;
+}
+
+.slider[data-dragging] .slider__thumb,
+.slider[data-dragging][data-value-position="thumb"] .slider__value { will-change: translate; }
+
+// --- Focus ---
+// Keyboard-only: pointer presses focus the range programmatically, which the
+// UA can promote to :focus-visible, so the ring follows the focus-source gate.
+// The inset handle rings the whole track, as on a native range; the bar handle
+// rings the handle and narrows it, as M3 does (a clipped track clips its ring);
+// the dot handle and every range ring the focused thumb, so two thumbs tell
+// which one the keys move.
+//
+// The control and each thumb say once that their range shows focus; the
+// track, knob, halo and value indicator read it, so no rule on them carries a
+// :has().
+
+.slider__control:has(.slider__input:focus-visible) {
+  --_slider-control-focus: visible;
+}
+
+.slider__thumb:has(> .slider__input:focus-visible) {
+  --_slider-thumb-focus: visible;
+}
+
+@container style(--_slider-control-focus: visible) {
+  .slider[data-handle="inset"]:not([data-range]) .slider__control .slider__track {
+    @include focus.focus-ring-when-keyboard {
+      outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset-2);
+    }
+  }
+}
+
+@container style(--_slider-thumb-focus: visible) {
+  .slider[data-handle="inset"][data-range] .slider__thumb .slider__knob,
+  .slider[data-handle="dot"] .slider__thumb .slider__knob {
+    @include focus.focus-ring-when-keyboard {
+      outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset-2);
+    }
+  }
+
+  .slider[data-handle="bar"] .slider__thumb .slider__knob {
+    @include focus.focus-ring-when-keyboard {
+      inline-size: var(--dimension-2);
+      outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset-2);
+    }
+  }
+}
+
+// --- Hover / pressed ---
+// Only the inset handle shifts the fill color. The Material handles keep their
+// primary paint in every state, as M3 does: handle narrows the handle, thumb
+// shows the state layer. Press cues follow the held thumb ([data-active]), so
+// a range changes only the thumb the hand holds.
+
+.slider[data-handle="inset"]:not([data-disabled], [data-readonly]) .slider__control:hover .slider__indicator {
+  background: var(--action-primary-hover);
+}
+
+.slider[data-handle="inset"][data-pressed]:not([data-disabled], [data-readonly]) .slider__indicator {
+  background: var(--action-primary-active);
+}
+
+// --- Readonly / Disabled ---
+
+.slider:is([data-disabled], [data-readonly]) .slider__control {
+  cursor: not-allowed;
+}
+
+.slider[data-disabled] {
+  :is(.slider__label, .slider__value, .slider__edge) { color: var(--state-disabled-foreground); }
+  .slider__indicator { background: var(--background-dim6); }
+  .slider__track { border-color: transparent; }
+}
+
+// --- Range ---
+// The root carries --_slider-position-start and --_slider-position-end. Each
+// thumb reads its own as --_slider-position, so the travel, thumb center, and
+// value indicator clamp below need no range rule, and the root's
+// --_slider-position becomes their midpoint, where a thumb-positioned value
+// rides. Both thumbs share one grid cell; the thumb that moved or took focus
+// last paints above the other through order-modified document order.
+.slider[data-range] {
+  --_slider-position: calc((var(--_slider-position-start, 0) + var(--_slider-position-end, 0)) / 2);
+
+  .slider__thumb--start { --_slider-position: var(--_slider-position-start, 0); }
+  .slider__thumb--end { --_slider-position: var(--_slider-position-end, 0); }
+  .slider__thumb[data-on-top] { order: 1; }
+}
+
+// --- Inset handle: track-size geometry ---
+// $track is the track height and resting thumb diameter, $half its radius, and
+// $pressed the stretched thumb width, one row per Material 3 Expressive size
+// (XS to XL). The owned header-to-control boundary stays spacing-14 at every
+// size and value position; the text scale follows [data-size] separately.
+$-inset-tracks: (
+  "16": (track: var(--dimension-16), half: var(--dimension-8), pressed: var(--dimension-20)),
+  "24": (track: var(--dimension-24), half: var(--dimension-12), pressed: var(--dimension-28)),
+  "40": (track: var(--dimension-40), half: var(--dimension-20), pressed: var(--dimension-48)),
+  "56": (track: var(--dimension-56), half: var(--dimension-28), pressed: var(--dimension-64)),
+  "96": (track: var(--dimension-96), half: var(--dimension-48), pressed: var(--dimension-108))
+);
+
+@mixin -inset-track($track-size) {
+  $track: map.get($-inset-tracks, $track-size, track);
+  $half: map.get($-inset-tracks, $track-size, half);
+  $pressed: map.get($-inset-tracks, $track-size, pressed);
+
+  // The value's center follows the thumb's center (the thumb travels
+  // 100cqi - $track from $half), clamped so the text stays inside the
+  // slider's inline edges at either end. RTL mirrors it like the thumb.
+  &[data-value-position="thumb"] .slider__value {
+    translate: clamp(0px, var(--_slider-position, 0) * (100cqi - #{$track}) + #{$half} - 50%, 100cqi - 100%) 0;
+  }
+
+  &[data-value-position="thumb"] .slider__header:dir(rtl) .slider__value {
+    translate: calc(-1 * clamp(0px, var(--_slider-position, 0) * (100cqi - #{$track}) + #{$half} - 50%, 100cqi - 100%)) 0;
+  }
+
+  .slider__track,
+  .slider__indicator,
+  .slider__marks { block-size: $track; }
+
+  .slider__thumb {
+    --_slider-thumb-center: calc(var(--_slider-position, 0) * (100cqi - #{$track}) + #{$half});
+
+    inline-size: $track;
+    block-size: $track;
+    translate: calc(var(--_slider-position, 0) * (100cqi - #{$track})) 0;
+  }
+
+  .slider__knob { inline-size: $track; }
+
+  .slider__indicator,
+  .slider__marks--active {
+    clip-path: inset(0 calc((1 - var(--_slider-position, 0)) * (100% - #{$track}) + #{$half}) 0 0);
+  }
+
+  .slider__mark {
+    inset-inline-start: calc(#{$half} + var(--_slider-mark, 0) * (100% - #{$track}));
+  }
+
+  .slider__control:dir(rtl) {
+    .slider__thumb { translate: calc(var(--_slider-position, 0) * (#{$track} - 100cqi)) 0; }
+
+    .slider__indicator,
+    .slider__marks--active {
+      clip-path: inset(0 0 0 calc((1 - var(--_slider-position, 0)) * (100% - #{$track}) + #{$half}));
+    }
+  }
+
+  // A range fills between the two knob centers, under both opaque knobs.
+  &[data-range] {
+    .slider__indicator,
+    .slider__marks--active {
+      clip-path: inset(0 calc((1 - var(--_slider-position-end, 0)) * (100% - #{$track}) + #{$half}) 0 calc(var(--_slider-position-start, 0) * (100% - #{$track}) + #{$half}));
+    }
+
+    .slider__control:dir(rtl) :is(.slider__indicator, .slider__marks--active) {
+      clip-path: inset(0 calc(var(--_slider-position-start, 0) * (100% - #{$track}) + #{$half}) 0 calc((1 - var(--_slider-position-end, 0)) * (100% - #{$track}) + #{$half}));
+    }
+  }
+
+  &:not([data-disabled], [data-readonly]) .slider__thumb[data-active] .slider__knob {
+    inline-size: $pressed;
+  }
+}
+
+@each $track-size in map.keys($-inset-tracks) {
+  .slider[data-handle="inset"][data-track-size="#{$track-size}"] { @include -inset-track($track-size); }
+}
+
+.slider[data-handle="inset"][data-track-size="auto"] {
+  @include size-context.branches($explicit: ':where([data-size="{size}"])', $omitted: ":where(:not([data-size]))") using ($size) {
+    @include -inset-track(map.get($-auto-tracks, $size));
+  }
+}
+
+// --- Bar handle (Material 3 Expressive) ---
+// Both track pieces are full-width layers clipped to their side of the handle,
+// so the gap, the corners, and the marks move with the one position: the
+// active piece (.slider__indicator) ends one reach before the handle's travel
+// origin and the inactive piece (.slider__track) starts one reach after it,
+// where a reach is the handle's width plus the gap. The clip rounds the outer
+// corners to the size's track corner and the corners facing the handle to
+// border-radius-2. Each mark layer shares its piece's clip, so no mark shows
+// in the gap or under the handle.
+//
+// The handle is dimension-4 wide at rest and dimension-2 while pressed,
+// dragged, or keyboard-focused (M3's press cue); its paint never shifts.
+// Dots come only with marks=steps: a dimension-4 dot inside the inactive end
+// (M3's stop indicator), the matching first mark inside the active start, and
+// inner marks under the handle centers.
+$handle-width: var(--dimension-4);
+$handle-reach: calc(var(--dimension-4) + var(--spacing-6));
+
+.slider[data-handle="bar"] {
+  // The clip shapes each piece; the layers keep square edges so the element's
+  // own rounding cannot double the outer corner on a taller track.
+  .slider__track,
+  .slider__indicator {
+    border: 0;
+    border-radius: var(--border-radius-0);
+  }
+
+  .slider__mark {
+    inline-size: var(--dimension-4);
+    block-size: var(--dimension-4);
+  }
+
+  .slider__thumb { inline-size: $handle-width; }
+
+  .slider__knob {
+    inline-size: $handle-width;
+    border: 0;
+    background: var(--action-primary);
+  }
+
+  &[data-disabled] .slider__knob { background: var(--background-dim6); }
+}
+
+.slider[data-handle="bar"]:not([data-disabled], [data-readonly]) .slider__thumb[data-active] .slider__knob {
+  inline-size: var(--dimension-2);
+}
+
+// One row per Material 3 Expressive size (XS to XL): $track is the track
+// height, $handle the handle height, $corner the outer corner of both track
+// pieces, and $icon the inset icon's glyph size (M3: none below the M track).
+$-bar-tracks: (
+  "16": (track: var(--dimension-16), handle: var(--dimension-44), corner: var(--border-radius-8), icon: null),
+  "24": (track: var(--dimension-24), handle: var(--dimension-44), corner: var(--border-radius-8), icon: null),
+  "40": (track: var(--dimension-40), handle: var(--dimension-52), corner: var(--border-radius-12), icon: var(--dimension-24)),
+  "56": (track: var(--dimension-56), handle: var(--dimension-68), corner: var(--border-radius-16), icon: var(--dimension-24)),
+  "96": (track: var(--dimension-96), handle: var(--dimension-108), corner: var(--border-radius-28), icon: var(--dimension-32))
+);
+
+@mixin -bar-track($track-size) {
+  $track: map.get($-bar-tracks, $track-size, track);
+  $handle: map.get($-bar-tracks, $track-size, handle);
+  $corner: map.get($-bar-tracks, $track-size, corner);
+  $icon: map.get($-bar-tracks, $track-size, icon);
+
+  &[data-value-position="thumb"] .slider__value {
+    translate: clamp(0px, var(--_slider-position, 0) * (100cqi - #{$handle-width}) + #{$handle-width} / 2 - 50%, 100cqi - 100%) 0;
+  }
+
+  &[data-value-position="thumb"] .slider__header:dir(rtl) .slider__value {
+    translate: calc(-1 * clamp(0px, var(--_slider-position, 0) * (100cqi - #{$handle-width}) + #{$handle-width} / 2 - 50%, 100cqi - 100%)) 0;
+  }
+
+  .slider__track,
+  .slider__indicator,
+  .slider__marks { block-size: $track; }
+
+  .slider__thumb {
+    --_slider-thumb-center: calc(var(--_slider-position, 0) * (100cqi - #{$handle-width}) + #{$handle-width} / 2);
+
+    block-size: $handle;
+    translate: calc(var(--_slider-position, 0) * (100cqi - #{$handle-width})) 0;
+  }
+
+  .slider__indicator,
+  .slider__marks--active {
+    clip-path: inset(0 calc((1 - var(--_slider-position, 0)) * (100% - #{$handle-width}) + #{$handle-reach}) 0 0 round #{$corner} var(--border-radius-2) var(--border-radius-2) #{$corner});
+  }
+
+  .slider__track,
+  .slider__marks:not(.slider__marks--active) {
+    clip-path: inset(0 0 0 calc(var(--_slider-position, 0) * (100% - #{$handle-width}) + #{$handle-reach}) round var(--border-radius-2) #{$corner} #{$corner} var(--border-radius-2));
+  }
+
+  .slider__mark {
+    inset-inline-start: calc(#{$handle-width} / 2 + var(--_slider-mark, 0) * (100% - #{$handle-width}));
+  }
+
+  .slider__mark--start { inset-inline-start: $corner; }
+  .slider__mark--end { inset-inline-start: calc(100% - #{$corner}); }
+
+  @if $icon {
+    // The icon's cell is a square the track's height; the glyph scales with
+    // the M3 size. The icon occupies the start cell, so the start step mark
+    // yields to it.
+    .slider__icon {
+      display: inline-grid;
+      inline-size: $track;
+      block-size: $track;
+      font-size: $icon;
+    }
+
+    &[data-icon] .slider__mark--start { display: none; }
+  } @else {
+    // M3 has no inset icon below the M track; trackSize auto renders the icon
+    // at every size, so a smaller resolved track hides it (and a larger one
+    // restates the display above, over an omitted base branch).
+    .slider__icon { display: none; }
+  }
+
+  .slider__control:dir(rtl) {
+    .slider__thumb { translate: calc(var(--_slider-position, 0) * (#{$handle-width} - 100cqi)) 0; }
+
+    .slider__indicator,
+    .slider__marks--active {
+      clip-path: inset(0 0 0 calc((1 - var(--_slider-position, 0)) * (100% - #{$handle-width}) + #{$handle-reach}) round var(--border-radius-2) #{$corner} #{$corner} var(--border-radius-2));
+    }
+
+    .slider__track,
+    .slider__marks:not(.slider__marks--active) {
+      clip-path: inset(0 calc(var(--_slider-position, 0) * (100% - #{$handle-width}) + #{$handle-reach}) 0 0 round #{$corner} var(--border-radius-2) var(--border-radius-2) #{$corner});
+    }
+  }
+
+  // A range (M3 Expressive range slider) has three pieces from the same
+  // layers: the inactive start piece (.slider__track) ends one reach before
+  // the start handle and keeps the outer corner and its end dot; the active
+  // piece runs between the handles with the inside corner at both ends; the
+  // inactive end piece (.slider__track--end) starts one reach after the end
+  // handle. Each mark layer still shares its piece's clip.
+  &[data-range] {
+    .slider__track:not(.slider__track--end),
+    .slider__marks:not(.slider__marks--active, .slider__marks--end) {
+      clip-path: inset(0 calc((1 - var(--_slider-position-start, 0)) * (100% - #{$handle-width}) + #{$handle-reach}) 0 0 round #{$corner} var(--border-radius-2) var(--border-radius-2) #{$corner});
+    }
+
+    .slider__indicator,
+    .slider__marks--active {
+      clip-path: inset(0 calc((1 - var(--_slider-position-end, 0)) * (100% - #{$handle-width}) + #{$handle-reach}) 0 calc(var(--_slider-position-start, 0) * (100% - #{$handle-width}) + #{$handle-reach}) round var(--border-radius-2));
+    }
+
+    .slider__track--end,
+    .slider__marks--end {
+      clip-path: inset(0 0 0 calc(var(--_slider-position-end, 0) * (100% - #{$handle-width}) + #{$handle-reach}) round var(--border-radius-2) #{$corner} #{$corner} var(--border-radius-2));
+    }
+
+    .slider__control:dir(rtl) {
+      :is(.slider__track:not(.slider__track--end), .slider__marks:not(.slider__marks--active, .slider__marks--end)) {
+        clip-path: inset(0 0 0 calc((1 - var(--_slider-position-start, 0)) * (100% - #{$handle-width}) + #{$handle-reach}) round var(--border-radius-2) #{$corner} #{$corner} var(--border-radius-2));
+      }
+
+      :is(.slider__indicator, .slider__marks--active) {
+        clip-path: inset(0 calc(var(--_slider-position-start, 0) * (100% - #{$handle-width}) + #{$handle-reach}) 0 calc((1 - var(--_slider-position-end, 0)) * (100% - #{$handle-width}) + #{$handle-reach}) round var(--border-radius-2));
+      }
+
+      :is(.slider__track--end, .slider__marks--end) {
+        clip-path: inset(0 calc(var(--_slider-position-end, 0) * (100% - #{$handle-width}) + #{$handle-reach}) 0 0 round #{$corner} var(--border-radius-2) var(--border-radius-2) #{$corner});
+      }
+    }
+  }
+}
+
+@each $track-size in map.keys($-bar-tracks) {
+  .slider[data-handle="bar"][data-track-size="#{$track-size}"] { @include -bar-track($track-size); }
+}
+
+.slider[data-handle="bar"][data-track-size="auto"] {
+  @include size-context.branches($explicit: ':where([data-size="{size}"])', $omitted: ":where(:not([data-size]))") using ($size) {
+    @include -bar-track(map.get($-auto-tracks, $size));
+  }
+}
+
+// --- Dot handle (Material 3 slider before Expressive) ---
+// The material-web md-slider: a dimension-4 track with a dimension-20 round
+// thumb riding over it inside a dimension-40 state layer, one geometry at
+// every size and track size, as M3 has one. The thumb wrapper is the state
+// layer, so the thumb center travels from 20px to 100cqi - 20px and the track
+// layers span exactly that travel: the fill clips to the thumb center, under
+// the opaque knob, and the ticks sit at the thumb centers. The halo paints the
+// thumb's color at the state-layer opacities (hover 8%, keyboard focus 10%,
+// pressed 12%); the knob casts the raised shadow (M3 elevation level 1).
+// Ticks are dimension-2 dots: foreground-dim4 on the inactive track (M3
+// on-surface-variant at 38%) and foreground-inverse on the active track.
+$thumb-layer: var(--dimension-40);
+$thumb-layer-half: var(--dimension-20);
+
+.slider[data-handle="dot"] {
+  .slider__track,
+  .slider__indicator,
+  .slider__marks {
+    inline-size: calc(var(--container-full) - #{$thumb-layer});
+    block-size: var(--dimension-4);
+    justify-self: center;
+  }
+
+  .slider__track,
+  .slider__indicator { border: 0; }
+
+  .slider__track { background: var(--background-dim5); }
+
+  .slider__indicator,
+  .slider__marks--active {
+    clip-path: inset(0 calc((1 - var(--_slider-position, 0)) * 100%) 0 0);
+  }
+
+  .slider__mark {
+    inset-inline-start: calc(var(--_slider-mark, 0) * 100%);
+    inline-size: var(--dimension-2);
+    block-size: var(--dimension-2);
+    // a11y-contrast: non-text tick on the inactive track (M3 on-surface-variant at 38%).
+    background: var(--foreground-dim4);
+  }
+
+  .slider__marks--active .slider__mark { background: var(--foreground-inverse); }
+
+  .slider__thumb {
+    --_slider-thumb-center: calc(var(--_slider-position, 0) * (100cqi - #{$thumb-layer}) + #{$thumb-layer-half});
+
+    inline-size: $thumb-layer;
+    block-size: $thumb-layer;
+    translate: calc(var(--_slider-position, 0) * (100cqi - #{$thumb-layer})) 0;
+  }
+
+  .slider__halo,
+  .slider__knob { grid-area: 1 / 1; }
+
+  .slider__halo {
+    display: block;
+    inline-size: var(--container-full);
+    block-size: var(--container-full);
+    border-radius: var(--border-radius-circular);
+    background: var(--action-primary);
+    opacity: 0;
+    transition: opacity var(--enter-150);
+  }
+
+  .slider__knob {
+    inline-size: var(--dimension-20);
+    block-size: var(--dimension-20);
+    border: 0;
+    background: var(--action-primary);
+    box-shadow: var(--shadow-raised);
+  }
+
+  &[data-value-position="thumb"] .slider__value {
+    translate: clamp(0px, var(--_slider-position, 0) * (100cqi - #{$thumb-layer}) + #{$thumb-layer-half} - 50%, 100cqi - 100%) 0;
+  }
+
+  &[data-value-position="thumb"] .slider__header:dir(rtl) .slider__value {
+    translate: calc(-1 * clamp(0px, var(--_slider-position, 0) * (100cqi - #{$thumb-layer}) + #{$thumb-layer-half} - 50%, 100cqi - 100%)) 0;
+  }
+
+  .slider__control:dir(rtl) {
+    .slider__thumb { translate: calc(var(--_slider-position, 0) * (#{$thumb-layer} - 100cqi)) 0; }
+
+    .slider__indicator,
+    .slider__marks--active {
+      clip-path: inset(0 0 0 calc((1 - var(--_slider-position, 0)) * 100%));
+    }
+  }
+
+  &[data-disabled] .slider__knob {
+    background: var(--background-dim6);
+    box-shadow: none;
+  }
+
+  // A range fills between the two thumb centers over the full inactive track.
+  &[data-range] {
+    .slider__indicator,
+    .slider__marks--active {
+      clip-path: inset(0 calc((1 - var(--_slider-position-end, 0)) * 100%) 0 calc(var(--_slider-position-start, 0) * 100%));
+    }
+
+    .slider__control:dir(rtl) :is(.slider__indicator, .slider__marks--active) {
+      clip-path: inset(0 calc(var(--_slider-position-start, 0) * 100%) 0 calc((1 - var(--_slider-position-end, 0)) * 100%));
+    }
+  }
+}
+
+// When the two thumbs meet, the one on top rings itself in the surface color
+// inside its edge (material-web's overlap outline), so both stay visible. The
+// ring is a step of the distance between the thumb centers computed in CSS,
+// like the inset icon swap: 1 while that distance is under the thumb diameter.
+.slider[data-handle="dot"][data-range]:not([data-disabled]) .slider__thumb[data-on-top] .slider__knob {
+  --_slider-overlap: clamp(0, calc(tan(atan2(var(--dimension-20) - (var(--_slider-position-end, 0) - var(--_slider-position-start, 0)) * (100cqi - #{$thumb-layer}), var(--dimension-1))) * 1000), 1);
+
+  border: calc(var(--_slider-overlap) * var(--border-width-1)) solid var(--background-default);
+}
+
+// A single value shows the state layer while the control is hovered; a range
+// shows the hovered thumb's own.
+.slider[data-handle="dot"]:not([data-disabled], [data-readonly], [data-range]) .slider__control:hover .slider__halo,
+.slider[data-handle="dot"]:not([data-disabled], [data-readonly]) .slider__thumb:hover .slider__halo {
+  opacity: var(--state-hover-layer-opacity);
+}
+
+// Focus outranks hover on the same thumb: the hover selectors are listed so
+// the focus rule weighs as much as they do and wins by coming after them.
+@container style(--_slider-thumb-focus: visible) {
+  .slider[data-handle="dot"] .slider__thumb .slider__halo,
+  .slider[data-handle="dot"]:not([data-disabled], [data-readonly], [data-range]) .slider__control:hover .slider__halo,
+  .slider[data-handle="dot"]:not([data-disabled], [data-readonly]) .slider__thumb:hover .slider__halo {
+    @include focus.focus-ring-when-keyboard {
+      opacity: var(--state-focus-layer-opacity);
+    }
+  }
+}
+
+// A held thumb is also hovered, so the press opacity outranks both.
+.slider[data-handle="dot"]:not([data-disabled], [data-readonly]) .slider__control .slider__thumb[data-active] .slider__halo {
+  opacity: var(--state-active-layer-opacity);
+}
+
+// --- Value indicator ---
+// One value, two placements, three surfaces. Always shown, the value is the
+// header's .slider__value, placed by [data-value-position]; shown only while a
+// thumb is used ([data-value-indicator]), it is the .slider__value-indicator
+// inside each thumb, which rides the thumb's translate and adds only its own
+// clamp: centered on the thumb center (inline-start at half the wrapper, then
+// back half its own width) and kept inside the control's inline edges, from
+// the --_slider-thumb-center each handle's geometry sets. It shows while its
+// thumb is held ([data-active]) or keyboard-focused (handle=dot also on hover,
+// as material-web does), so a range shows one indicator at a time, rising
+// from one presence offset below over --enter-150; the exit is
+// --exit-150. Hidden, it keeps its clamp, so it never slides in from the
+// wrong side; the reduced-motion rebind makes both phases instant.
+//
+// [data-value-indicator-surface] paints both placements alike. transparent is text
+// in --foreground-dim1, like the edges. filled is the Material value indicator:
+// knob and handle use the M3 Expressive inverse-surface pill, dimension-44 tall and at
+// least dimension-48 wide; thumb uses the M3 label bubble in the thumb color,
+// dimension-28 with a dimension-14 pointer turned 45° under it wherever it
+// stands over the thumb, in label-12. outlined is the same box with a
+// --border-a20 hairline and default ink.
+@mixin value-pill {
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  inline-size: var(--panel-width, max-content);
+  min-inline-size: var(--dimension-48);
+  block-size: var(--dimension-44);
+  padding-inline-start: var(--spacing-16);
+  padding-inline-end: var(--spacing-16);
+  border-radius: var(--border-radius-circular);
+  text-align: center;
+  white-space: nowrap;
+}
+
+@mixin value-bubble {
+  @include typography.label-12-style;
+
+  min-inline-size: var(--dimension-28);
+  block-size: var(--dimension-28);
+  padding-inline-start: var(--spacing-4);
+  padding-inline-end: var(--spacing-4);
+}
+
+@mixin value-pointer {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block-end: calc(var(--dimension-14) / -5);
+  inset-inline: 0;
+  inline-size: var(--dimension-14);
+  block-size: var(--dimension-14);
+  margin-inline: auto;
+  background: inherit;
+  rotate: 45deg;
+}
+
+.slider__value-indicator {
+  --_slider-indicator-x: clamp(calc(-1 * var(--_slider-thumb-center)), -50%, calc(100cqi - 100% - var(--_slider-thumb-center)));
+
+  position: absolute;
+  inset-block-end: calc(100% + var(--spacing-12));
+  inset-inline-start: 50%;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: block;
+  inline-size: max-content;
+  color: var(--foreground-dim1);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: var(--overlay-presence-fade);
+  translate: var(--_slider-indicator-x) var(--overlay-presence-offset);
+  transition:
+    opacity   var(--exit-150),
+    translate var(--exit-150);
+}
+
+.slider__control:dir(rtl) .slider__value-indicator {
+  --_slider-indicator-x: calc(-1 * clamp(calc(-1 * var(--_slider-thumb-center)), -50%, calc(100cqi - 100% - var(--_slider-thumb-center))));
+}
+
+// The dot handle's bubble stands directly above the state layer.
+.slider[data-handle="dot"] .slider__value-indicator { inset-block-end: 100%; }
+
+.slider[data-value-indicator-surface="filled"] :is(.slider__value, .slider__value-indicator) {
+  @include value-pill;
+
+  background: var(--background-inverse-dim2);
+  color: var(--foreground-inverse);
+}
+
+.slider[data-value-indicator-surface="outlined"] :is(.slider__value, .slider__value-indicator) {
+  @include value-pill;
+
+  border: var(--border-width-1) solid var(--border-a20);
+  color: var(--foreground-default);
+}
+
+.slider[data-handle="dot"][data-value-indicator-surface="filled"] :is(.slider__value, .slider__value-indicator) {
+  @include value-bubble;
+
+  background: var(--action-primary);
+  color: var(--foreground-inverse);
+}
+
+.slider[data-handle="dot"][data-value-indicator-surface="outlined"] :is(.slider__value, .slider__value-indicator) {
+  @include value-bubble;
+}
+
+// Box sizing has its own motion lane, separate from text and pointer tracking.
+.slider:is([data-value-indicator-surface="filled"], [data-value-indicator-surface="outlined"]) {
+  .slider__value {
+    transition: inline-size var(--panel-expand-500), translate var(--panel-expand-500);
+  }
+
+  .slider__value-indicator {
+    transition: inline-size var(--panel-expand-500), opacity var(--exit-150), translate var(--exit-150);
+  }
+}
+
+// The pointer sits behind the text, its lower corner reaching toward the
+// thumb; M3 offsets the square a tenth of the container height. It appears
+// only where the bubble stands over the thumb: the thumb-riding indicator and
+// a thumb-positioned header value.
+.slider[data-handle="dot"][data-value-indicator-surface="filled"] .slider__value-indicator::before,
+.slider[data-handle="dot"][data-value-indicator-surface="filled"][data-value-position="thumb"] .slider__value::before {
+  @include value-pointer;
+}
+
+.slider[data-handle="dot"][data-value-indicator-surface="filled"][data-value-position="thumb"] .slider__value { isolation: isolate; }
+
+.slider[data-disabled]:is([data-value-indicator-surface="filled"], [data-value-indicator-surface="outlined"]) :is(.slider__value, .slider__value-indicator) {
+  border-color: transparent;
+  background: var(--background-dim6);
+  color: var(--state-disabled-foreground);
+}
+
+// Presence conditions add no specificity; pointer tracking and initial layout
+// below can override timing without changing when the indicator is visible.
+.slider .slider__thumb:where([data-active]) .slider__value-indicator,
+.slider:where([data-handle="dot"]:not([data-disabled], [data-readonly], [data-range])) .slider__control:where(:hover) .slider__value-indicator,
+.slider:where([data-handle="dot"]:not([data-disabled], [data-readonly])) .slider__thumb:where(:hover) .slider__value-indicator {
+  opacity: 1;
+  translate: var(--_slider-indicator-x) 0;
+  transition:
+    inline-size var(--panel-expand-500),
+    opacity   var(--enter-150),
+    translate var(--enter-150);
+}
+
+// Keyboard focus is the key-driven press, gated like the handle's narrowing.
+@container style(--_slider-thumb-focus: visible) {
+  .slider .slider__thumb .slider__value-indicator {
+    @include focus.focus-ring-when-keyboard {
+      opacity: 1;
+      translate: var(--_slider-indicator-x) 0;
+      transition:
+        inline-size var(--panel-expand-500),
+        opacity   var(--enter-150),
+        translate var(--enter-150);
+    }
+  }
+}
+
+// Tracking stays direct even while hovered or keyboard-focused. Only the
+// intrinsic surface width interpolates; plain values still have no box.
+.slider[data-dragging] :is(.slider__value, .slider__value-indicator) {
+  transition: inline-size var(--panel-expand-500);
+}
+
+.slider[data-instant] :is(.slider__value, .slider__value-indicator) {
+  transition: none;
+}
+
+// --- Bar handle: inset icon (track size 40 and up) ---
+// M3's optional inset icon for the M, L, and XL tracks never moves: it stands
+// in a square cell the track's height at the track start, and the handle and
+// its gap pass over it. Two copies of the glyph share that cell, each clipped
+// to its piece with the pieces' own position math: the active copy, in the
+// fill's text color, shows up to one --spacing-6 before the handle; the
+// inactive copy, in --foreground-dim3, from one reach after it. The glyph
+// changes color where a piece ends, and the gap and handle cut through it.
+// The clips follow --_slider-position with the pieces, so no layout is read
+// and no script runs per frame. The cell and glyph sizes come from the
+// track-size geometry above.
+.slider__icon {
+  // The clipped fill forms a stacking context and paints after plain flow
+  // content; positioning the icon puts it in the same paint step, where DOM
+  // order places it above the fill.
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  align-self: center;
+  justify-self: start;
+  pointer-events: none;
+}
+
+.slider__icon--active {
+  color: var(--foreground-inverse);
+  clip-path: inset(0 calc(100% - var(--_slider-position, 0) * (100cqi - #{$handle-width}) + var(--spacing-6)) 0 0);
+}
+
+.slider__icon--inactive {
+  color: var(--foreground-dim3);
+  clip-path: inset(0 0 0 calc(var(--_slider-position, 0) * (100cqi - #{$handle-width}) + #{$handle-reach}));
+}
+
+.slider__control:dir(rtl) {
+  .slider__icon--active { clip-path: inset(0 0 0 calc(100% - var(--_slider-position, 0) * (100cqi - #{$handle-width}) + var(--spacing-6))); }
+  .slider__icon--inactive { clip-path: inset(0 calc(var(--_slider-position, 0) * (100cqi - #{$handle-width}) + #{$handle-reach}) 0 0); }
+}
+
+.slider[data-disabled] .slider__icon { color: var(--state-disabled-foreground); }
+
+// --- Text scale ---
+// [data-size] sets the body text of the header, the thumb-riding value
+// indicator, and the edges; the dot handle's bubble keeps label-12 (above).
+// The label inherits the header's size.
+.slider {
+  @include size-context.branches using ($size) {
+    :is(.slider__header, .slider__value-indicator, .slider__edge) { @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography")); }
+  }
+}
+
+// center keeps the header's body size and leading, with one weight step of emphasis.
+.slider[data-value-position="center"] .slider__value { @include typography.medium-weight; }

@@ -1,0 +1,20 @@
+// =============================================================================
+// Interaction Semantics — Hover, press, loading state tokens
+// =============================================================================
+
+:root {
+  --interaction-hover-scale: 1;
+  // Media-only enlargement; the card and its text retain their geometry.
+  --interaction-media-hover-scale: 1.08;
+  --interaction-press-scale: 0.98;
+  --interaction-loading-opacity: 0.6;
+  // Siblings of the hovered or focused row while a collection dims the rest
+  // (the Dim Siblings capability: List and Content Blocks lists with
+  // data-dim-siblings). Approved by nana on 2026-10-20.
+  --interaction-dim-opacity: 0.3;
+  // Dim Siblings selects actual opacity percentages: 50 or the original 30.
+  --interaction-dim-opacity-50: var(--opacity-50);
+  // Resting media of a grayscale media tone (Card mediaTone); colour returns
+  // while the card is hovered, focused, or playing. Approved by nana on 2026-10-21.
+  --interaction-media-rest-grayscale: 1;
+}

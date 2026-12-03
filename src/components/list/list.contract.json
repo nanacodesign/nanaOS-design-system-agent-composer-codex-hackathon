@@ -1,0 +1,1168 @@
+{
+  "_generated": "Generated from src/components/list/list.recipe.ts. Do not edit by hand.",
+  "name": "List",
+  "tag": "n-list",
+  "description": "Vertical row group for navigation, metadata, status, and content lists.",
+  "version": "7.1.0",
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "default": "neutral",
+      "description": "neutral keeps System row feedback; brand uses Brand ink and the Brand hover and pressed planes on enabled interactive or explicitly highlighted rows."
+    },
+    {
+      "name": "hoverEffects",
+      "attribute": "hover-effects",
+      "type": "string",
+      "default": "fill",
+      "description": "Space-separated row hover feedback: fill and media-zoom. Defaults to fill. fill paints the Surface State hover plane behind the hovered row. media-zoom enlarges the visual inside the hovered row's Media frame by --interaction-media-hover-scale while the frame keeps its bounds, and releases it while pressed. Combine them, or pass an empty string to disable both. Sibling dimming uses dimSiblings instead. Pressed, highlighted, focus, and disabled feedback are unaffected."
+    },
+    {
+      "name": "dimSiblings",
+      "attribute": "dim-siblings",
+      "type": [
+        "50",
+        "30"
+      ],
+      "description": "Opacity percentage for the other rows while an enabled link or button row is hovered or a row holds keyboard focus: 50 leaves 50% opacity and 30 leaves 30%. Omit dimSiblings to leave every row at full opacity. The hovered and keyboard-focused rows and their dividers stay at full strength."
+    },
+    {
+      "name": "mediaTone",
+      "attribute": "media-tone",
+      "type": [
+        "color",
+        "grayscale"
+      ],
+      "default": "color",
+      "description": "Colour of each row's Media frame at rest. color keeps it as authored; grayscale grays it (--interaction-media-rest-grayscale) and restores colour while the row is hovered or holds keyboard focus, so a list of pictures reads as one set."
+    },
+    {
+      "name": "slots",
+      "attribute": "slots",
+      "type": "string",
+      "default": "",
+      "description": "Space-separated row content selection: label, start-icon, end-icon, avatar, start-tag, end-tag, meta. label keeps each complete text composition. A row region's slot comes from its data-content-slot, or from the .list__item-icon and .list__item-end anatomy classes when it has none. Blank or omitted slots shows every authored region, and the List reserves the start and end rails its rows carry. List size still scales standard accessories."
+    },
+    {
+      "name": "surface",
+      "attribute": "surface",
+      "type": [
+        "outlined",
+        "elevated",
+        "transparent"
+      ],
+      "default": "outlined",
+      "description": "List container surface. outlined is the default; elevated adds a soft shadow and transparent removes the frame."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "",
+      "description": "Optional accessible label for the list region."
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Base text size in pixels. Padding, internal spacing, and related anatomy follow the selected size; compact reduces row insets while preserving the reading scale. An omitted size follows the nearest size context, else 16."
+    },
+    {
+      "name": "compact",
+      "attribute": "compact",
+      "type": "boolean",
+      "default": false,
+      "description": "Reduce row padding without changing text size, accessories, or content gap. Sizes 14/16/18 use padding 8/12/16 instead of 12/16/20. In both modes, rows fit their content above the 32px activation target floor. Omit compact for the default padding."
+    },
+    {
+      "name": "choice",
+      "attribute": "choice",
+      "type": "boolean",
+      "default": false,
+      "description": "Match Radio List row geometry for choices and commands: block padding 10, inline padding 12, row and accessory gaps 8, and a 32px activation floor at every size. Takes precedence over compact. Typography and icons keep their selected size; this visual modifier adds no selection state or ARIA role."
+    },
+    {
+      "name": "emphasis",
+      "attribute": "emphasis",
+      "type": [
+        "base",
+        "dim1",
+        "dim2",
+        "dim3"
+      ],
+      "default": "base",
+      "description": "Foreground emphasis for the whole row: base, dim1, dim2, or dim3. Each uses its matching foreground token; dim2 is for reading content on background-default or background-dim1, and dim3 is the quiet UI rung. Enabled hover, pressing, and current states share Row Surface ink feedback and lift the complete row to the hover foreground without changing font weight."
+    },
+    {
+      "name": "borderRadius",
+      "attribute": "border-radius",
+      "type": [
+        "0",
+        "8",
+        "16",
+        "24",
+        "32",
+        "800"
+      ],
+      "default": "",
+      "description": "Shared row-surface frame radius. Omitted follows size 14/16/18 with 6/8/8px corners. Explicit border-radius takes precedence."
+    },
+    {
+      "name": "startAccessoryVerticalAlign",
+      "attribute": "start-accessory-vertical-align",
+      "type": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "center",
+      "description": "Vertical alignment for start accessory content. start, center, and end align it to the row's block-start, vertical center, or block-end independently of the end accessory."
+    },
+    {
+      "name": "endAccessoryVerticalAlign",
+      "attribute": "end-accessory-vertical-align",
+      "type": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "center",
+      "description": "Vertical alignment for end accessory content. start, center, and end align it to the row's block-start, vertical center, or block-end independently of the start accessory."
+    },
+    {
+      "name": "width",
+      "attribute": "width",
+      "type": [
+        "full",
+        "content"
+      ],
+      "default": "full",
+      "description": "Container and row-content width behavior. full fills the parent and stretches labels or Text Compositions across the available row; content shrinks to row content while staying constrained by the parent."
+    },
+    {
+      "name": "dividerStyle",
+      "attribute": "divider-style",
+      "type": [
+        "solid",
+        "dashed",
+        "none"
+      ],
+      "default": "solid",
+      "description": "Shared row-surface separator style. The HTML attribute is divider-style."
+    },
+    {
+      "name": "truncate",
+      "attribute": "truncate",
+      "type": [
+        "none",
+        "ellipsis",
+        "fade"
+      ],
+      "default": "none",
+      "description": "How each standalone label or Text Composition slot ends when it is longer than the row. none wraps it. ellipsis keeps it to one line and cuts it with an ellipsis. fade keeps it to one line and fades its end out over --dimension-24 when, and only when, it runs past the row. The full text stays available to assistive technology."
+    },
+    {
+      "name": "fold",
+      "attribute": "fold",
+      "type": [
+        "none",
+        "headline"
+      ],
+      "default": "none",
+      "description": "How rows answer a narrow List. none keeps every row line at every width. headline folds each row to the first child of its Text Composition (the headline line, or the title of a flat composition) below 600px of the List's own inline size: the lines after it and the row's Media frame leave, and the start and end slots stay, so a long index reads as a list of titles on a phone. Needs width=full, since the fold measures the List's own width."
+    },
+    {
+      "name": "reorderHandle",
+      "attribute": "reorder-handle",
+      "type": [
+        "none",
+        "invisible",
+        "auto-hide",
+        "visible"
+      ],
+      "default": "none",
+      "description": "Whether rows move, and what a person grabs to move one. none: nothing moves. invisible: no handle shows and the row itself is grabbed. auto-hide and visible show .list__reorder-handle, and then only the handle moves the row. The HTML attribute is reorder-handle."
+    },
+    {
+      "name": "reorderStyle",
+      "attribute": "reorder-style",
+      "type": [
+        "live",
+        "indicator"
+      ],
+      "default": "live",
+      "description": "What a held row looks like. live: the row follows the pointer and the other rows make room at once. indicator: the rows stay where they are, the held row dims, a copy of it follows the pointer and a line shows where it will land. The HTML attribute is reorder-style."
+    },
+    {
+      "name": "dropDot",
+      "attribute": "drop-dot",
+      "type": [
+        "start",
+        "both",
+        "none"
+      ],
+      "default": "start",
+      "description": "The dots of the line that shows where a held row will land, with reorder-style indicator: start, a dot at the line's start that names the level it lands at (the default); both, a dot at each end; none, the line alone. It is the Drop place line. The HTML attribute is drop-dot."
+    }
+  ],
+  "slots": {
+    "default": "List rows. Use an address-backed .typography-composition root with generic data-composition-role and data-composition-slot hooks."
+  },
+  "tokens": {},
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "dragged",
+    "drop-target"
+  ],
+  "variants": {
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "hoverEffects": [
+      "fill",
+      "media-zoom"
+    ],
+    "dimSiblings": [
+      "50",
+      "30"
+    ],
+    "mediaTone": [
+      "color",
+      "grayscale"
+    ],
+    "fold": [
+      "none",
+      "headline"
+    ],
+    "surface": [
+      "outlined",
+      "elevated",
+      "transparent"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "emphasis": [
+      "base",
+      "dim1",
+      "dim2",
+      "dim3"
+    ],
+    "borderRadius": [
+      "0",
+      "8",
+      "16",
+      "24",
+      "32",
+      "800"
+    ],
+    "startAccessoryVerticalAlign": [
+      "start",
+      "center",
+      "end"
+    ],
+    "endAccessoryVerticalAlign": [
+      "start",
+      "center",
+      "end"
+    ],
+    "width": [
+      "full",
+      "content"
+    ],
+    "dividerStyle": [
+      "solid",
+      "dashed",
+      "none"
+    ],
+    "truncate": [
+      "none",
+      "ellipsis",
+      "fade"
+    ],
+    "reorderHandle": [
+      "none",
+      "invisible",
+      "auto-hide",
+      "visible"
+    ],
+    "reorderStyle": [
+      "live",
+      "indicator"
+    ],
+    "dropDot": [
+      "start",
+      "both",
+      "none"
+    ]
+  },
+  "defaults": {
+    "appearance": "neutral",
+    "hoverEffects": "fill",
+    "mediaTone": "color",
+    "slots": "",
+    "surface": "outlined",
+    "label": "",
+    "size": "16",
+    "compact": false,
+    "choice": false,
+    "emphasis": "base",
+    "borderRadius": "",
+    "startAccessoryVerticalAlign": "center",
+    "endAccessoryVerticalAlign": "center",
+    "width": "full",
+    "dividerStyle": "solid",
+    "truncate": "none",
+    "fold": "none",
+    "reorderHandle": "none",
+    "reorderStyle": "live",
+    "dropDot": "start"
+  },
+  "capabilities": {
+    "surface": {
+      "containerStyle": {
+        "source": "src/capabilities/surface/container-style/_index.scss",
+        "tokenSource": "src/foundations/semantics/surface/container-style.json",
+        "attribute": "data-container-surface",
+        "values": [
+          "outlined",
+          "elevated",
+          "transparent"
+        ],
+        "default": "elevated",
+        "tokens": {
+          "outlined": [
+            "--container-outlined-border",
+            "--container-outlined-shadow"
+          ],
+          "elevated": [
+            "--container-elevated-border",
+            "--container-elevated-shadow"
+          ],
+          "transparent": [
+            "--container-transparent-border",
+            "--container-transparent-shadow"
+          ]
+        }
+      },
+      "surfaceState": {
+        "source": "src/capabilities/surface/state/_index.scss",
+        "states": [
+          "hover",
+          "pressing",
+          "disabled"
+        ],
+        "selection": "none; data-highlighted is transient navigation"
+      },
+      "rowSurface": {
+        "source": "src/capabilities/surface/row-surface/_index.scss",
+        "attributes": [
+          "size",
+          "choice",
+          "border-radius",
+          "divider-style"
+        ],
+        "textSelector": ".typography-composition [data-composition-role]"
+      }
+    },
+    "interaction": {
+      "nativeControl": "a/button",
+      "rowClass": "list__item",
+      "slottedRows": true,
+      "scrollEdge": {
+        "runtime": "interaction/scroll-edge",
+        "enabledBy": "truncate=fade: installTextEdges marks each row text that runs past the row"
+      },
+      "stateSync": [
+        "data-hover-effects",
+        "data-dim-siblings",
+        "data-media-tone",
+        "data-size",
+        "data-compact",
+        "data-choice",
+        "data-emphasis",
+        "data-radius",
+        "data-accessory",
+        "data-start-accessory-vertical-align",
+        "data-end-accessory-vertical-align",
+        "data-width",
+        "data-container-surface",
+        "data-divider-style",
+        "data-truncate",
+        "data-fold",
+        "data-reorder-handle",
+        "data-reorder-style",
+        "data-dragged",
+        "data-drag-source",
+        "data-drop-target",
+        "aria-posinset",
+        "aria-setsize"
+      ],
+      "reorderHandle": {
+        "source": "src/capabilities/interaction/reorder-handle/_index.scss",
+        "attribute": "reorder-handle",
+        "values": [
+          "none",
+          "invisible",
+          "auto-hide",
+          "visible"
+        ],
+        "handleClass": "list__reorder-handle",
+        "patternOwnsBehavior": false
+      }
+    }
+  },
+  "examples": {
+    "choice-rows": {
+      "title": "choice=true",
+      "html": "<div class=\"list\" data-size=\"16\" data-choice data-container-surface=\"transparent\" data-divider-style=\"none\" data-radius=\"8\" data-accessory=\"start\" aria-label=\"Project actions\"><button class=\"list__item\" type=\"button\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">add</span><span class=\"list__item-label\">New project</span></button><button class=\"list__item\" type=\"button\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">close</span><span class=\"list__item-label\">Don't work in a project</span></button></div>",
+      "webComponentHtml": "<n-list size=\"16\" choice surface=\"transparent\" divider-style=\"none\" border-radius=\"8\" slots=\"label start-icon\" label=\"Project actions\"><button class=\"list__item\" type=\"button\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">add</span><span class=\"list__item-label\">New project</span></button><button class=\"list__item\" type=\"button\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">close</span><span class=\"list__item-label\">Don't work in a project</span></button></n-list>"
+    },
+    "compact-off": {
+      "title": "compact=false",
+      "html": "<div class=\"list\" data-size=\"16\" aria-label=\"Default project padding\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></div>",
+      "webComponentHtml": "<n-list label=\"Default project padding\" size=\"16\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></n-list>"
+    },
+    "compact-on": {
+      "title": "compact=true",
+      "html": "<div class=\"list\" data-size=\"16\" data-compact aria-label=\"Compact project padding\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></div>",
+      "webComponentHtml": "<n-list label=\"Compact project padding\" size=\"16\" compact><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></n-list>"
+    },
+    "brand-appearance": {
+      "title": "brand",
+      "html": "<div class=\"list\" data-appearance=\"brand\" aria-label=\"Project navigation\"><a class=\"list__item\" href=\"#overview\"><span class=\"list__item-label\">Overview</span></a><a class=\"list__item\" href=\"#details\" data-highlighted><span class=\"list__item-label\">Details</span></a></div>",
+      "webComponentHtml": "<n-list appearance=\"brand\" label=\"Project navigation\"><a class=\"list__item\" href=\"#overview\"><span class=\"list__item-label\">Overview</span></a><a class=\"list__item\" href=\"#details\" data-highlighted><span class=\"list__item-label\">Details</span></a></n-list>"
+    },
+    "default": {
+      "title": "g16/label:12",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"16\" aria-label=\"Workspace navigation\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></div>",
+      "webComponentHtml": "<n-list label=\"Workspace navigation\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"16\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></n-list>"
+    },
+    "truncate-ellipsis": {
+      "title": "truncate=ellipsis",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" data-truncate=\"ellipsis\" aria-label=\"Truncated project notes\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Design system migration plan and phased implementation notes for the cross-platform workspace navigation experience</span></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Quarterly planning notes for the component inventory, ownership model, and release coordination workflow</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Truncated project notes\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\" truncate=\"ellipsis\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Design system migration plan and phased implementation notes for the cross-platform workspace navigation experience</span></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Quarterly planning notes for the component inventory, ownership model, and release coordination workflow</span></div></a></n-list>"
+    },
+    "truncate-fade": {
+      "title": "truncate=fade",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" data-truncate=\"fade\" aria-label=\"Faded project notes\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Design system migration plan and phased implementation notes for the cross-platform workspace navigation experience</span></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Quarterly planning notes for the component inventory, ownership model, and release coordination workflow</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Faded project notes\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\" truncate=\"fade\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Design system migration plan and phased implementation notes for the cross-platform workspace navigation experience</span></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Quarterly planning notes for the component inventory, ownership model, and release coordination workflow</span></div></a></n-list>"
+    },
+    "composition-g16-label12-title16": {
+      "title": "g16/label:12/title:16",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Metadata list\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12/title:16\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Owner</span><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Design Systems</strong></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12/title:16\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Updated</span><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">2 Jun 2026</strong></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Metadata list\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12/title:16\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Owner</span><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Design Systems</strong></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12/title:16\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Updated</span><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">2 Jun 2026</strong></div></a></n-list>"
+    },
+    "composition-g16-title16-body16": {
+      "title": "g16/title:16/body:16:dim3",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Content index\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Release notes</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Design token updates and component changes.</span></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Migration guide</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Steps for adopting the latest recipe contract.</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Content index\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Release notes</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Design token updates and component changes.</span></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Migration guide</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Steps for adopting the latest recipe contract.</span></div></a></n-list>"
+    },
+    "composition-g16-label12-title16-body16": {
+      "title": "g16/title:16/body:16:dim3",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Status list\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Ready · Catalog handoff</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Preview, contract, and package artifacts are aligned.</span></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Next · Visual QA</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Open the generated catalog page and inspect row rhythm.</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Status list\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Ready · Catalog handoff</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Preview, contract, and package artifacts are aligned.</span></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Next · Visual QA</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Open the generated catalog page and inspect row rhythm.</span></div></a></n-list>"
+    },
+    "composition-g16-title16-label12-body16": {
+      "title": "g16/title:16/body:16:dim3",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Activity list\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Design review · Today, 3:30 PM</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Review Text Composition usage before package build.</span></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Contract check · Tomorrow</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Confirm generated component metadata stays in sync.</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Activity list\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Design review · Today, 3:30 PM</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Review Text Composition usage before package build.</span></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Contract check · Tomorrow</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Confirm generated component metadata stays in sync.</span></div></a></n-list>"
+    },
+    "size-14": {
+      "title": "Size 14",
+      "html": "<div class=\"list\" data-size=\"14\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Size 14\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:14/body:14\"><strong class=\"typography-title-14\" data-composition-role=\"title\" data-composition-slot=\"title\">Release notes</strong><span class=\"typography-body-14\" data-composition-role=\"body\" data-composition-slot=\"body\">Design token updates and component changes.</span></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:14/body:14\"><strong class=\"typography-title-14\" data-composition-role=\"title\" data-composition-slot=\"title\">Migration guide</strong><span class=\"typography-body-14\" data-composition-role=\"body\" data-composition-slot=\"body\">Steps for adopting the latest recipe contract.</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Size 14\" size=\"14\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:14/body:14\"><strong class=\"typography-title-14\" data-composition-role=\"title\" data-composition-slot=\"title\">Release notes</strong><span class=\"typography-body-14\" data-composition-role=\"body\" data-composition-slot=\"body\">Design token updates and component changes.</span></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:14/body:14\"><strong class=\"typography-title-14\" data-composition-role=\"title\" data-composition-slot=\"title\">Migration guide</strong><span class=\"typography-body-14\" data-composition-role=\"body\" data-composition-slot=\"body\">Steps for adopting the latest recipe contract.</span></div></a></n-list>"
+    },
+    "size-16": {
+      "title": "Size 16",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Size 16\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Release notes</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Design token updates and component changes.</span></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Migration guide</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Steps for adopting the latest recipe contract.</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Size 16\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Release notes</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Design token updates and component changes.</span></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Migration guide</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Steps for adopting the latest recipe contract.</span></div></a></n-list>"
+    },
+    "size-18": {
+      "title": "Size 18",
+      "html": "<div class=\"list\" data-size=\"18\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Size 18\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></div>",
+      "webComponentHtml": "<n-list label=\"Size 18\" size=\"18\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></n-list>"
+    },
+    "emphasis-base": {
+      "title": "Base",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"start\" data-width=\"full\" data-container-surface=\"transparent\" data-divider-style=\"none\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Base emphasis\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">home</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Default row</span></div></a><a class=\"list__item is-hover\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">tune</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Hover row</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Base emphasis\" size=\"16\" width=\"full\" surface=\"transparent\" divider-style=\"none\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">home</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Default row</span></div></a><a class=\"list__item is-hover\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">tune</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Hover row</span></div></a></n-list>"
+    },
+    "emphasis-dim1": {
+      "title": "Dim 1",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"start\" data-width=\"full\" data-container-surface=\"transparent\" data-divider-style=\"none\" data-emphasis=\"dim1\" data-radius=\"0\" aria-label=\"Dim 1 emphasis\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">home</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Default row</span></div></a><a class=\"list__item is-hover\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">tune</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Hover row</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Dim 1 emphasis\" size=\"16\" width=\"full\" surface=\"transparent\" divider-style=\"none\" emphasis=\"dim1\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">home</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Default row</span></div></a><a class=\"list__item is-hover\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">tune</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Hover row</span></div></a></n-list>"
+    },
+    "emphasis-dim2": {
+      "title": "Dim 2",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"start\" data-width=\"full\" data-container-surface=\"transparent\" data-divider-style=\"none\" data-emphasis=\"dim2\" data-radius=\"0\" aria-label=\"Dim 2 emphasis\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">home</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Default row</span></div></a><a class=\"list__item is-hover\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">tune</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Hover row</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Dim 2 emphasis\" size=\"16\" width=\"full\" surface=\"transparent\" divider-style=\"none\" emphasis=\"dim2\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">home</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Default row</span></div></a><a class=\"list__item is-hover\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">tune</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Hover row</span></div></a></n-list>"
+    },
+    "emphasis-dim3": {
+      "title": "Dim 3",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"start\" data-width=\"full\" data-container-surface=\"transparent\" data-divider-style=\"none\" data-emphasis=\"dim3\" data-radius=\"0\" aria-label=\"Dim 3 emphasis\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">home</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Default row</span></div></a><a class=\"list__item is-hover\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">tune</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Hover row</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Dim 3 emphasis\" size=\"16\" width=\"full\" surface=\"transparent\" divider-style=\"none\" emphasis=\"dim3\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">home</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Default row</span></div></a><a class=\"list__item is-hover\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">tune</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Hover row</span></div></a></n-list>"
+    },
+    "emphasis-composition-ramp": {
+      "title": "Composition ramp",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"transparent\" data-divider-style=\"none\" data-emphasis=\"dim3\" data-radius=\"0\" aria-label=\"Dim composition ramp\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Ready · Catalog handoff</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Preview, contract, and package artifacts are aligned.</span></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Design review · Today, 3:30 PM</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Review Text Composition usage before package build.</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Dim composition ramp\" size=\"16\" width=\"full\" surface=\"transparent\" divider-style=\"none\" emphasis=\"dim3\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Ready · Catalog handoff</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Preview, contract, and package artifacts are aligned.</span></div></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Design review · Today, 3:30 PM</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Review Text Composition usage before package build.</span></div></a></n-list>"
+    },
+    "slot-none": {
+      "title": "No slots",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Simple navigation\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></div>",
+      "webComponentHtml": "<n-list label=\"Simple navigation\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></n-list>"
+    },
+    "slot-start": {
+      "title": "Start",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"start\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Start accessory navigation\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">home</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Dashboard</span></div></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">book_2</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Projects</span></div></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">tune</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Settings</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Start accessory navigation\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">home</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Dashboard</span></div></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">book_2</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Projects</span></div></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">tune</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Settings</span></div></a></n-list>"
+    },
+    "slot-end": {
+      "title": "End",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"end\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"End accessory content list\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Release notes</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Design token updates and component changes.</span></div><span class=\"list__item-icon icon\" aria-hidden=\"true\">chevron_right</span></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Migration guide</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Steps for adopting the latest recipe contract.</span></div><span class=\"list__item-icon icon\" aria-hidden=\"true\">arrow_forward</span></a></div>",
+      "webComponentHtml": "<n-list label=\"End accessory content list\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Release notes</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Design token updates and component changes.</span></div><span class=\"list__item-icon icon\" aria-hidden=\"true\">chevron_right</span></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Migration guide</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Steps for adopting the latest recipe contract.</span></div><span class=\"list__item-icon icon\" aria-hidden=\"true\">arrow_forward</span></a></n-list>"
+    },
+    "slot-end-label": {
+      "title": "End with label",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"end\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"End accessory label list\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Changelog</span></div><span class=\"list__item-icon icon\" aria-hidden=\"true\">chevron_right</span></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">API reference</span></div><span class=\"list__item-icon icon\" aria-hidden=\"true\">arrow_forward</span></a></div>",
+      "webComponentHtml": "<n-list label=\"End accessory label list\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Changelog</span></div><span class=\"list__item-icon icon\" aria-hidden=\"true\">chevron_right</span></a><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">API reference</span></div><span class=\"list__item-icon icon\" aria-hidden=\"true\">arrow_forward</span></a></n-list>"
+    },
+    "slot-start-end": {
+      "title": "Start + end",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"both\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Paired accessory content list\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">book_2</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Release notes</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Design token updates and component changes.</span></div><span class=\"list__item-end tag tag--outlined tag--14\">6h</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">deployed_code</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Migration guide</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Steps for adopting the latest recipe contract.</span></div><span class=\"list__item-end spinner\" role=\"status\" data-size=\"14\" data-label-hidden><span class=\"spinner__icon\" aria-hidden=\"true\"></span><span class=\"spinner__label\">Syncing</span></span></a></div>",
+      "webComponentHtml": "<n-list label=\"Paired accessory content list\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">book_2</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Release notes</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Design token updates and component changes.</span></div><span class=\"list__item-end tag tag--outlined tag--14\">6h</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">deployed_code</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Migration guide</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Steps for adopting the latest recipe contract.</span></div><span class=\"list__item-end spinner\" role=\"status\" data-size=\"14\" data-label-hidden><span class=\"spinner__icon\" aria-hidden=\"true\"></span><span class=\"spinner__label\">Syncing</span></span></a></n-list>"
+    },
+    "slot-start-end-label": {
+      "title": "Start + end label",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"both\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Paired accessory label list\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">book_2</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Changelog</span></div><span class=\"list__item-end icon\" aria-hidden=\"true\">arrow_forward</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">deployed_code</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">API reference</span></div><span class=\"list__item-end icon\" aria-hidden=\"true\">arrow_outward</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">terminal</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">New command</span></div><span class=\"list__item-end icon\" aria-hidden=\"true\">add</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">warning</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Dismiss alert</span></div><span class=\"list__item-end icon\" aria-hidden=\"true\">close</span></a></div>",
+      "webComponentHtml": "<n-list label=\"Paired accessory label list\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">book_2</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Changelog</span></div><span class=\"list__item-end icon\" aria-hidden=\"true\">arrow_forward</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">deployed_code</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">API reference</span></div><span class=\"list__item-end icon\" aria-hidden=\"true\">arrow_outward</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">terminal</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">New command</span></div><span class=\"list__item-end icon\" aria-hidden=\"true\">add</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">warning</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Dismiss alert</span></div><span class=\"list__item-end icon\" aria-hidden=\"true\">close</span></a></n-list>"
+    },
+    "accessory-vertical-alignment": {
+      "title": "Start center, end start",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"both\" data-start-accessory-vertical-align=\"center\" data-end-accessory-vertical-align=\"start\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Independently aligned accessories\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">book_2</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Release notes</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Design token updates and component changes.</span></div><span class=\"list__item-end tag tag--outlined tag--14\">6h</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">deployed_code</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Migration guide</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Steps for adopting the latest recipe contract.</span></div><span class=\"list__item-end spinner\" role=\"status\" data-size=\"14\" data-label-hidden><span class=\"spinner__icon\" aria-hidden=\"true\"></span><span class=\"spinner__label\">Syncing</span></span></a></div>",
+      "webComponentHtml": "<n-list label=\"Independently aligned accessories\" size=\"16\" start-accessory-vertical-align=\"center\" end-accessory-vertical-align=\"start\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">book_2</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Release notes</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Design token updates and component changes.</span></div><span class=\"list__item-end tag tag--outlined tag--14\">6h</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">deployed_code</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Migration guide</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Steps for adopting the latest recipe contract.</span></div><span class=\"list__item-end spinner\" role=\"status\" data-size=\"14\" data-label-hidden><span class=\"spinner__icon\" aria-hidden=\"true\"></span><span class=\"spinner__label\">Syncing</span></span></a></n-list>"
+    },
+    "width-full": {
+      "title": "Full",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Full width\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></div>",
+      "webComponentHtml": "<n-list label=\"Full width\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></n-list>"
+    },
+    "width-content": {
+      "title": "Content",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"content\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Content width\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></div>",
+      "webComponentHtml": "<n-list label=\"Content width\" size=\"16\" width=\"content\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></n-list>"
+    },
+    "surface-outlined": {
+      "title": "Outlined",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Outlined container\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></div>",
+      "webComponentHtml": "<n-list label=\"Outlined container\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></n-list>"
+    },
+    "surface-transparent": {
+      "title": "Transparent",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"transparent\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"No container\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></div>",
+      "webComponentHtml": "<n-list label=\"No container\" size=\"16\" width=\"full\" surface=\"transparent\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></n-list>"
+    },
+    "divider-style-solid": {
+      "title": "Solid",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"16\" aria-label=\"Solid dividers\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></div>",
+      "webComponentHtml": "<n-list label=\"Solid dividers\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"16\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></n-list>"
+    },
+    "divider-style-dashed": {
+      "title": "Dashed",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"dashed\" data-emphasis=\"base\" data-radius=\"16\" aria-label=\"Dashed dividers\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></div>",
+      "webComponentHtml": "<n-list label=\"Dashed dividers\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"dashed\" emphasis=\"base\" border-radius=\"16\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></n-list>"
+    },
+    "divider-style-none": {
+      "title": "None",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"none\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Quiet rows\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></div>",
+      "webComponentHtml": "<n-list label=\"Quiet rows\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"none\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></n-list>"
+    },
+    "radius-0": {
+      "title": "Radius 0",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"transparent\" data-divider-style=\"none\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Radius 0\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Default row</span></div></a><a class=\"list__item is-hover\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Hover row</span></div></a><a class=\"list__item is-active\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Active row</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Radius 0\" size=\"16\" width=\"full\" surface=\"transparent\" divider-style=\"none\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Default row</span></div></a><a class=\"list__item is-hover\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Hover row</span></div></a><a class=\"list__item is-active\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Active row</span></div></a></n-list>"
+    },
+    "radius-8": {
+      "title": "Radius 8",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"transparent\" data-divider-style=\"none\" data-emphasis=\"base\" data-radius=\"8\" aria-label=\"Radius 8\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Default row</span></div></a><a class=\"list__item is-hover\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Hover row</span></div></a><a class=\"list__item is-active\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Active row</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Radius 8\" size=\"16\" width=\"full\" surface=\"transparent\" divider-style=\"none\" emphasis=\"base\" border-radius=\"8\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Default row</span></div></a><a class=\"list__item is-hover\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Hover row</span></div></a><a class=\"list__item is-active\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Active row</span></div></a></n-list>"
+    },
+    "radius-800": {
+      "title": "Radius 800",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"transparent\" data-divider-style=\"none\" data-emphasis=\"base\" data-radius=\"800\" aria-label=\"Radius 800\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Default row</span></div></a><a class=\"list__item is-hover\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Hover row</span></div></a><a class=\"list__item is-active\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Active row</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Radius 800\" size=\"16\" width=\"full\" surface=\"transparent\" divider-style=\"none\" emphasis=\"base\" border-radius=\"800\"><a class=\"list__item\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Default row</span></div></a><a class=\"list__item is-hover\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Hover row</span></div></a><a class=\"list__item is-active\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Active row</span></div></a></n-list>"
+    },
+    "static-list": {
+      "title": "static",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Release status\"><div class=\"list__item\" type=\"button\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Catalog build</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Generated pages are ready for review.</span></div></div><div class=\"list__item\" type=\"button\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Contract sync</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Component metadata matches the recipe source.</span></div></div></div>",
+      "webComponentHtml": "<n-list label=\"Release status\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><div class=\"list__item\" type=\"button\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Catalog build</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Generated pages are ready for review.</span></div></div><div class=\"list__item\" type=\"button\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Contract sync</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Component metadata matches the recipe source.</span></div></div></n-list>"
+    },
+    "sortable-list": {
+      "title": "sortable-list",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"end\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" data-reorder-handle=\"auto-hide\" aria-label=\"Sortable settings\"><button class=\"list__item\" type=\"button\"><span class=\"list__reorder-handle icon\" aria-hidden=\"true\">drag_indicator</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Notifications</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Move row priority with drag or arrow keys.</span></div><span class=\"list__item-end tag tag--outlined tag--14\">1</span></button><button class=\"list__item\" type=\"button\"><span class=\"list__reorder-handle icon\" aria-hidden=\"true\">drag_indicator</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Privacy</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Sortable rows stay compact for settings menus.</span></div><span class=\"list__item-end tag tag--outlined tag--14\">2</span></button><button class=\"list__item\" type=\"button\"><span class=\"list__reorder-handle icon\" aria-hidden=\"true\">drag_indicator</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Billing</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Reorder Handle capability owns reorder behavior.</span></div><span class=\"list__item-end tag tag--outlined tag--14\">3</span></button><button class=\"list__item\" type=\"button\"><span class=\"list__reorder-handle icon\" aria-hidden=\"true\">drag_indicator</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Integrations</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Drop targets highlight as rows move.</span></div><span class=\"list__item-end tag tag--outlined tag--14\">4</span></button><p class=\"list__sortable-status\" aria-live=\"polite\" data-reorder-status></p></div>",
+      "webComponentHtml": "<n-list label=\"Sortable settings\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\" reorder-handle=\"auto-hide\"><button class=\"list__item\" type=\"button\"><span class=\"list__reorder-handle icon\" aria-hidden=\"true\">drag_indicator</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Notifications</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Move row priority with drag or arrow keys.</span></div><span class=\"list__item-end tag tag--outlined tag--14\">1</span></button><button class=\"list__item\" type=\"button\"><span class=\"list__reorder-handle icon\" aria-hidden=\"true\">drag_indicator</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Privacy</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Sortable rows stay compact for settings menus.</span></div><span class=\"list__item-end tag tag--outlined tag--14\">2</span></button><button class=\"list__item\" type=\"button\"><span class=\"list__reorder-handle icon\" aria-hidden=\"true\">drag_indicator</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Billing</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Reorder Handle capability owns reorder behavior.</span></div><span class=\"list__item-end tag tag--outlined tag--14\">3</span></button><button class=\"list__item\" type=\"button\"><span class=\"list__reorder-handle icon\" aria-hidden=\"true\">drag_indicator</span><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Integrations</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Drop targets highlight as rows move.</span></div><span class=\"list__item-end tag tag--outlined tag--14\">4</span></button><p class=\"list__sortable-status\" aria-live=\"polite\" data-reorder-status></p></n-list>"
+    },
+    "hover-effects-fill": {
+      "title": "fill",
+      "html": "<div class=\"list\" data-hover-effects=\"fill\" data-size=\"16\" data-container-surface=\"transparent\" data-divider-style=\"solid\" data-radius=\"0\" aria-label=\"Fill on hover\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></div>",
+      "webComponentHtml": "<n-list label=\"Fill on hover\" size=\"16\" surface=\"transparent\" divider-style=\"solid\" border-radius=\"0\" hover-effects=\"fill\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></n-list>"
+    },
+    "dim-siblings-50": {
+      "title": "50",
+      "html": "<div class=\"list\" data-hover-effects=\"\" data-dim-siblings=\"50\" data-size=\"16\" data-container-surface=\"transparent\" data-divider-style=\"solid\" data-radius=\"0\" aria-label=\"Sibling opacity 50%\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></div>",
+      "webComponentHtml": "<n-list label=\"Sibling opacity 50%\" size=\"16\" surface=\"transparent\" divider-style=\"solid\" border-radius=\"0\" hover-effects=\"\" dim-siblings=\"50\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></n-list>"
+    },
+    "dim-siblings-30": {
+      "title": "30",
+      "html": "<div class=\"list\" data-hover-effects=\"\" data-dim-siblings=\"30\" data-size=\"16\" data-container-surface=\"transparent\" data-divider-style=\"solid\" data-radius=\"0\" aria-label=\"Sibling opacity 30%\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></div>",
+      "webComponentHtml": "<n-list label=\"Sibling opacity 30%\" size=\"16\" surface=\"transparent\" divider-style=\"solid\" border-radius=\"0\" hover-effects=\"\" dim-siblings=\"30\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></n-list>"
+    },
+    "fill-and-dim-siblings": {
+      "title": "Fill with 50% sibling opacity",
+      "html": "<div class=\"list\" data-hover-effects=\"fill\" data-dim-siblings=\"50\" data-size=\"16\" data-container-surface=\"transparent\" data-divider-style=\"solid\" data-radius=\"0\" aria-label=\"Fill and dim\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></div>",
+      "webComponentHtml": "<n-list label=\"Fill and dim\" size=\"16\" surface=\"transparent\" divider-style=\"solid\" border-radius=\"0\" hover-effects=\"fill\" dim-siblings=\"50\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dashboard</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Projects</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Components</span></a></n-list>"
+    },
+    "hover-effects-media-zoom": {
+      "title": "media-zoom",
+      "html": "<div class=\"list\" data-hover-effects=\"media-zoom\" data-size=\"16\" data-container-surface=\"transparent\" data-divider-style=\"none\" data-radius=\"16\" aria-label=\"Zoom the row picture\"><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-blue-orb.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Blue orb</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">A sphere lit from the left.</span></div></a><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-pink-macaron.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Pink macaron</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">On a split pink and pale blue ground.</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Zoom the row picture\" size=\"16\" surface=\"transparent\" divider-style=\"none\" border-radius=\"16\" hover-effects=\"media-zoom\"><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-blue-orb.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Blue orb</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">A sphere lit from the left.</span></div></a><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-pink-macaron.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Pink macaron</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">On a split pink and pale blue ground.</span></div></a></n-list>"
+    },
+    "media-tone-color": {
+      "title": "color",
+      "html": "<div class=\"list\" data-hover-effects=\"fill media-zoom\" data-media-tone=\"color\" data-size=\"16\" data-container-surface=\"transparent\" data-divider-style=\"none\" data-radius=\"16\" aria-label=\"Pictures in colour\"><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-blue-orb.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Blue orb</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">A sphere lit from the left.</span></div></a><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-pink-macaron.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Pink macaron</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">On a split pink and pale blue ground.</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Pictures in colour\" size=\"16\" surface=\"transparent\" divider-style=\"none\" border-radius=\"16\" hover-effects=\"fill media-zoom\"><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-blue-orb.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Blue orb</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">A sphere lit from the left.</span></div></a><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-pink-macaron.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Pink macaron</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">On a split pink and pale blue ground.</span></div></a></n-list>"
+    },
+    "media-tone-grayscale": {
+      "title": "grayscale",
+      "html": "<div class=\"list\" data-hover-effects=\"fill media-zoom\" data-media-tone=\"grayscale\" data-size=\"16\" data-container-surface=\"transparent\" data-divider-style=\"none\" data-radius=\"16\" aria-label=\"Pictures grey at rest\"><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-blue-orb.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Blue orb</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">A sphere lit from the left.</span></div></a><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-pink-macaron.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Pink macaron</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">On a split pink and pale blue ground.</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Pictures grey at rest\" size=\"16\" surface=\"transparent\" divider-style=\"none\" border-radius=\"16\" hover-effects=\"fill media-zoom\" media-tone=\"grayscale\"><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-blue-orb.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Blue orb</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">A sphere lit from the left.</span></div></a><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-pink-macaron.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Pink macaron</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">On a split pink and pale blue ground.</span></div></a></n-list>"
+    },
+    "fold-none": {
+      "title": "none",
+      "html": "<div class=\"list\" data-fold=\"none\" data-size=\"16\" data-width=\"full\" data-container-surface=\"transparent\" data-divider-style=\"solid\" data-radius=\"16\" aria-label=\"Every line on a narrow list\"><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-blue-orb.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Blue orb</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">A sphere lit from the left.</span></div></a><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-pink-macaron.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Pink macaron</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">On a split pink and pale blue ground.</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Every line on a narrow list\" size=\"16\" surface=\"transparent\" divider-style=\"solid\" border-radius=\"16\"><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-blue-orb.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Blue orb</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">A sphere lit from the left.</span></div></a><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-pink-macaron.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Pink macaron</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">On a split pink and pale blue ground.</span></div></a></n-list>"
+    },
+    "fold-headline": {
+      "title": "headline",
+      "html": "<div class=\"list\" data-fold=\"headline\" data-size=\"16\" data-width=\"full\" data-container-surface=\"transparent\" data-divider-style=\"solid\" data-radius=\"16\" aria-label=\"Titles on a narrow list\"><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-blue-orb.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Blue orb</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">A sphere lit from the left.</span></div></a><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-pink-macaron.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Pink macaron</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">On a split pink and pale blue ground.</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Titles on a narrow list\" size=\"16\" surface=\"transparent\" divider-style=\"solid\" border-radius=\"16\" fold=\"headline\"><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-blue-orb.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Blue orb</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">A sphere lit from the left.</span></div></a><a class=\"list__item\" href=\"#\"><n-media ratio=\"16-9\" fit=\"cover\" border-radius=\"8\"><img src=\"/assets/placeholders/media/object-pink-macaron.webp\" alt=\"\"></n-media><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Pink macaron</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">On a split pink and pale blue ground.</span></div></a></n-list>"
+    },
+    "hover": {
+      "title": "Hover",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Hover state\"><a class=\"list__item is-hover\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Hovered row</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Hover state\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item is-hover\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Hovered row</span></div></a></n-list>"
+    },
+    "highlighted": {
+      "title": "Highlighted",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Highlighted state\"><a class=\"list__item\" data-highlighted href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Highlighted row</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Highlighted state\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item\" data-highlighted href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Highlighted row</span></div></a></n-list>"
+    },
+    "active": {
+      "title": "Active",
+      "html": "<div class=\"list\" data-size=\"16\" data-accessory=\"none\" data-width=\"full\" data-container-surface=\"outlined\" data-divider-style=\"solid\" data-emphasis=\"base\" data-radius=\"0\" aria-label=\"Active state\"><a class=\"list__item is-active\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Pressing row</span></div></a></div>",
+      "webComponentHtml": "<n-list label=\"Active state\" size=\"16\" width=\"full\" surface=\"outlined\" divider-style=\"solid\" emphasis=\"base\" border-radius=\"0\"><a class=\"list__item is-active\" href=\"#\"><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/label:12\"><span class=\"typography-label-12\" data-composition-role=\"label\" data-composition-slot=\"label\">Pressing row</span></div></a></n-list>"
+    },
+    "slots-avatar-tag": {
+      "title": "Avatar and end tag",
+      "html": "<n-list slots=\"label avatar end-tag\" label=\"Project owners\"><a class=\"list__item\" href=\"#owner\"><n-avatar class=\"list__item-icon\" data-content-slot=\"avatar\" src=\"/assets/placeholders/avatars/nana.png\" fallback=\"NA\" size=\"24\" alt=\"Nana\"></n-avatar><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Design system</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Owned by Nana</span></div><n-tag class=\"list__item-end\" data-content-slot=\"end-tag\" size=\"14\">Ready</n-tag></a></n-list>",
+      "webComponentHtml": "<n-list slots=\"label avatar end-tag\" label=\"Project owners\"><a class=\"list__item\" href=\"#owner\"><n-avatar class=\"list__item-icon\" data-content-slot=\"avatar\" src=\"/assets/placeholders/avatars/nana.png\" fallback=\"NA\" size=\"24\" alt=\"Nana\"></n-avatar><div class=\"typography-composition\" data-gap=\"16\" data-composition-id=\"g16/title:16/body:16:dim3\"><strong class=\"typography-title-16\" data-composition-role=\"title\" data-composition-slot=\"title\">Design system</strong><span class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Owned by Nana</span></div><n-tag class=\"list__item-end\" data-content-slot=\"end-tag\" size=\"14\">Ready</n-tag></a></n-list>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Use anchors for navigational rows and buttons for action rows.",
+      "Use div rows for informational content. Static rows keep the default cursor and do not receive hover or active feedback.",
+      "Disabled native, data-disabled, and aria-disabled rows suppress pointer feedback. n-list also blocks click, auxiliary click, and Enter/Space activation on owned disabled rows; class-only consumers must provide the same activation guard.",
+      "Provide label when a list group needs a distinct accessible name.",
+      "Keep each interactive row as one focus target; nested interactive controls belong in Item or a dedicated pattern.",
+      "Use button rows for sortable list patterns because moving a row is an action, not navigation.",
+      "reorder-handle says what a person grabs and reorder-style what a held row looks like; drag and drop, keyboard movement, and announcements are the capability runtime's.",
+      "With reorder-handle auto-hide or visible a sortable row includes a reorder handle node; with invisible the row itself is grabbed. Runtime behavior is owned by interaction/reorder-handle."
+    ],
+    "requires-focus-visible": true,
+    "keyboard": {
+      "Tab": "Moves through interactive rows in document order.",
+      "Enter": "Activates the focused anchor or button row.",
+      "Space": "Activates a focused button row.",
+      "ArrowUp": "Moves the focused sortable row toward the start when reorder-handle behavior is enabled.",
+      "ArrowDown": "Moves the focused sortable row toward the end when reorder-handle behavior is enabled.",
+      "Alt + ArrowUp / ArrowDown": "Moves the row from any control inside it, unless the keys already mean something there (a text field, a select).",
+      "Escape": "With reorder-style indicator: puts a held row back."
+    }
+  },
+  "constraints": [
+    "appearance=brand changes enabled native link/button hover and pressed states and explicit highlighted/active rows to --brand-color-ink on the scope-swapped Brand hover and pressed planes (--state-hover-background, --state-active-background). Static informational rows, disabled rows, and focus retain their existing treatments.",
+    "hoverEffects media-zoom and mediaTone act on each row's Media frame (an n-media inside the row), the way Card's act on .card__media. media-zoom scales the frame's content on hover of an enabled link or button row over --enter-200, back over --exit-200, and releases it on press over --enter-150; the frame clips at its own radius, so row height, frame bounds, and the hairline never change, and reduced motion resolves the scale to 1. mediaTone=grayscale grays the frame at rest and fades the colour back while the row is hovered (hover-capable pointers) or holds keyboard focus-visible; colour never carries the only signal.",
+    "hoverEffects is a space-separated set of fill and media-zoom; default fill. fill paints the hover plane on enabled link and button rows; class-only .list markup without data-hover-effects keeps it. dimSiblings independently selects the remaining opacity percentage, 50 or 30. Omission leaves every row at full opacity.",
+    "dimSiblings needs a hover-capable pointer for hover and also follows keyboard focus-visible. Other rows transition their opacity over --enter-200 and all rows return at full opacity once the pointer or focus leaves. The hovered row and the keyboard-focused row both keep full strength, including the dividers above and below them, even when they differ, so dimming never fades the focus ring or carries the only signal; static div rows never trigger it. Use dimSiblings with hoverEffects empty for quiet index lists whose rows drive a nearby preview.",
+    "slots selects optional direct row regions only. The accessible list label, complete Text Compositions, row actions, selected indicators, and reorder handles retain their own contracts. Optional authored regions may use data-content-slot; consumer hidden state and event handlers are preserved when the selection changes.",
+    "Use size to choose readable row text and related anatomy. Enable compact when dense content needs smaller padding at the same text size; do not shrink text to reduce row spacing.",
+    "Row interaction styling follows native semantics: enabled a[href] and button rows receive shared Surface State hover and pressing fill. Disabled rows override emphasis without changing row dividers. div rows remain static unless an explicit component state such as data-highlighted or is-active is applied.",
+    "List does not own persistent selection. aria-current is a navigation state, data-highlighted is a transient navigation highlight, and .is-active is the forced pressing state that catalog state matrices use; selected row markers belong to the consuming pattern.",
+    "Text Composition values are concrete addresses. A standalone label is represented by g14/label:12, g16/label:12, or g20/label:14; it is not a label alias.",
+    "Composition roots use .typography-composition with data-composition-id and data-gap; every slot carries a semantic typography utility plus data-composition-role and data-composition-slot.",
+    "Address gaps map to the List text ladder: 14, 16, and 20. Title and body sizes are 14, 16, and 18; label sizes are 12, 12, and 14.",
+    "A row Avatar with no size follows the List's size context through Avatar's dimension map (24 at 14, 32 at 16, 44 at 18); an explicit Avatar size stays. Row Tags, n-tag or .tag, are never resized: an omitted Tag size follows the List's size context, and an authored one stays.",
+    "List size steps plain labels and row icons 14/16/18, avatars 24/32/44, and metadata 12/14/16; row Tags follow the List's size context. Row icon glyphs, including public n-icon content, follow List text size without rewriting the Icon size attribute. Explicit Text Composition addresses remain authoritative and are not resized.",
+    "The label slot Playground accepts any valid canonical Text Composition address, including single-line or multi-line compositions not saved in the registry. Clear the input to return to the size-driven plain label.",
+    "Size 14, 16, or 18 anchors the base text and coordinates padding, internal spacing, and related anatomy. An omitted size follows the nearest size context, else 16; row Tags receive no size, so an omitted Tag size reads the List's context. Avatar is outside the size context, so n-list maps it from the requested size, else 16 (24/32/44).",
+    "All List sizes use --target-size-32 as the minimum row height. Trimmed text, wrapped content, and accessories determine the natural row height above that activation floor; size does not impose a 40/48/56px row track.",
+    "compact is a boolean presence modifier, false by default. It reduces all-side row padding from 12/16/20 to 8/12/16 at sizes 14/16/18. Text Compositions, accessory sizes, content gaps, and the activation floor remain unchanged.",
+    "choice is a boolean presence modifier, false by default. It shares Radio List's block padding 10, inline padding 12, and group gap 0 through the Row Surface capability. It takes precedence over compact while text and icons follow size. Use choice with surface=transparent, divider-style=none, and border-radius=8 for commands beside Radio List options; each native button or link retains its own semantics.",
+    "Emphasis accepts base, dim1, dim2, and dim3 and uses the matching foreground token for the complete row, including icons and presentational accessory slots. Interactive hover and active rows plus explicit highlighted, active, and aria-current states lift the full row to --state-hover-foreground.",
+    "borderRadius uses the shared row-surface values 0, 8, 16, 24, 32, and 800. Omitted follows size 14/16/18 with 6/8/8px outer corners; explicit values remain authoritative.",
+    "Side rails follow the rows. With slots, n-list reserves the start and end rails of the selected slots; without it, the rails of the visible start and end regions its rows carry. Class-only .list markup writes data-accessory none, start, end, or both to match its rows.",
+    "startAccessoryVerticalAlign and endAccessoryVerticalAlign are independent start, center, or end axes. Both default to center so all slots share the vertical center of the row.",
+    "Use start for leading identity, context, or object-type cues. Use end for secondary actions, status, metadata, or navigation affordances.",
+    "Use .list__item-end for compact end accessories such as Tag, Spinner, or approved icon glyphs when the end content is wider or richer than a plain icon rail.",
+    "Icon glyphs render through .icon; do not place inline SVG or brand marks in list rows.",
+    "Use [data-highlighted] for the row currently highlighted by pointer or keyboard navigation. Do not reuse .is-active for transient navigation highlight.",
+    "width values are full or content. full is the default and stretches the host, internal container, rows, labels, and Text Compositions across the available parent width; content uses intrinsic sizing and stays parent-constrained.",
+    "surface values follow the shared container-style capability; transparent removes the outer list container without removing row dividers.",
+    "dividerStyle uses the shared row-surface values solid, dashed, and none; divider-style=none removes row separators without changing the outer frame.",
+    "truncate is none by default: row text wraps. ellipsis keeps each standalone label or Text Composition slot on one line and cuts it with an ellipsis. fade keeps it on one line and, only when it runs past the row, fades its inline end out over --dimension-24 through the Scroll Edge text edge (installTextEdges); a text that fits shows every letter. Any other value, the empty string of a bare truncate attribute included, reads as none. The full text remains available to assistive technology, and forced colors removes the fade.",
+    "fold is none by default. fold=headline declares the List its own inline-size container and, below 600px of it, hides every child of a row's Text Composition after the first and the row's Media frame (n-media or .media); start and end slots, plain labels and the row's own padding stay. It needs width=full: inline-size containment would collapse a width=content List, so the container is not declared for one. Products that need a summary on a phone keep fold=none.",
+    "reorderHandle values are none, invisible, auto-hide, or visible; it consumes the shared interaction/reorder-handle capability. invisible shows no handle: a press on the row that travels, or a finger held on it, picks the row up, and a control inside the row keeps its own press.",
+    "reorderStyle is live or indicator. live moves the held row with the pointer while the other rows make room. indicator leaves every row in place until the release: the held row dims, a copy of it follows the pointer, and a line with a ring at its start shows where it will land; Escape puts it back.",
+    "An active List offers Change order after its rows. Its Dialog moves one original row at a time with Move up and Move down. A Repeater supplies these commands in its row menu.",
+    "Rows that opt into reorderHandle include a .list__reorder-handle.icon node separate from .list__item-icon, so row icons and movement affordances do not share one slot.",
+    "List does not own reorder mechanics; use interaction/reorder-handle for drag/drop, keyboard movement, and live announcements.",
+    "Use data-dragged and data-drop-target only with app-level pointer and keyboard move affordances.",
+    "Do not nest card surfaces inside list rows.",
+    "Do not add list-specific title/body/meta slots when an address-backed Typography Text Composition already expresses the stack."
+  ],
+  "contentSlots": {
+    "values": [
+      "label",
+      "start-icon",
+      "end-icon",
+      "avatar",
+      "start-tag",
+      "end-tag",
+      "meta"
+    ],
+    "defaults": [
+      "label"
+    ],
+    "required": [
+      "label"
+    ],
+    "exclusive": [
+      [
+        "start-icon",
+        "avatar",
+        "start-tag"
+      ],
+      [
+        "end-icon",
+        "end-tag",
+        "meta"
+      ]
+    ]
+  },
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "textTypography",
+    "relations": {
+      "rectangleRadius": {
+        "kind": "semantic-token",
+        "family": "border-radius",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--border-radius-6",
+          "16": "--border-radius-8",
+          "18": "--border-radius-8"
+        },
+        "note": "Default rectangular corners follow size; explicit radius, round shapes, and joined interior corners retain their own geometry."
+      },
+      "textTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        }
+      },
+      "inlinePadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-12",
+          "16": "--spacing-16",
+          "18": "--spacing-20"
+        }
+      },
+      "contentGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-6",
+          "16": "--spacing-8",
+          "18": "--spacing-10"
+        }
+      },
+      "blockPadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-12",
+          "16": "--spacing-16",
+          "18": "--spacing-20"
+        }
+      },
+      "compactInlinePadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-8",
+          "16": "--spacing-12",
+          "18": "--spacing-16"
+        },
+        "note": "Applies only when compact is true. Text size and content gap retain the selected size."
+      },
+      "compactBlockPadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-8",
+          "16": "--spacing-12",
+          "18": "--spacing-16"
+        },
+        "note": "Applies only when compact is true. In both modes, content determines row height above the --target-size-32 activation floor."
+      }
+    },
+    "invariants": {
+      "activationTarget": "--target-size-32",
+      "choiceBlockPadding": "--spacing-10",
+      "choiceInlinePadding": "--spacing-12",
+      "choiceRowGap": "--spacing-0",
+      "choiceContentGap": "--spacing-8"
+    },
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the list: row padding, gaps and corners, row text, meta and row icons",
+      "markers": [
+        ".list[data-size=\"{size}\"]"
+      ]
+    }
+  },
+  "semantics": {
+    "root": {
+      "element": "div",
+      "class": "list",
+      "requiredAttributes": [
+        "data-size",
+        "data-emphasis",
+        "data-radius",
+        "data-accessory",
+        "data-start-accessory-vertical-align",
+        "data-end-accessory-vertical-align",
+        "data-width",
+        "data-container-surface",
+        "data-divider-style",
+        "data-truncate",
+        "data-fold",
+        "data-reorder-handle"
+      ]
+    },
+    "row": {
+      "element": "a | button | div",
+      "class": "list__item"
+    },
+    "label": {
+      "element": "span",
+      "class": ".typography-composition [data-composition-role='label']"
+    },
+    "icon": {
+      "element": "span",
+      "class": "list__item-icon icon | list__item-end",
+      "requiredAttributes": [
+        "aria-hidden='true' for decorative icon glyphs"
+      ]
+    },
+    "reorderHandle": {
+      "element": "span",
+      "class": "list__reorder-handle icon",
+      "requiredAttributes": [
+        "aria-hidden='true'"
+      ],
+      "capability": "interaction/reorder-handle"
+    },
+    "composition": {
+      "element": "div",
+      "class": ".typography-composition",
+      "requiredAttributes": [
+        "data-gap",
+        "data-composition-id",
+        "data-composition-role",
+        "data-composition-slot",
+        "semantic typography utility class per text slot"
+      ]
+    }
+  },
+  "markup": {
+    "compositionTrees": [
+      {
+        "name": "Standalone label row",
+        "description": "Use this when the row has one compact text value.",
+        "lines": [
+          "n-list[size][emphasis][border-radius][start-accessory-vertical-align][end-accessory-vertical-align][width][surface][divider-style]",
+          "- a.list__item[href]",
+          "  - .typography-composition[data-composition-id='g16/label:12'][data-gap='16']",
+          "    - span.typography-label-12[data-composition-role='label'][data-composition-slot='label']"
+        ]
+      },
+      {
+        "name": "Text Composition row",
+        "description": "Use this when the row needs a reusable Typography Text Composition.",
+        "lines": [
+          "n-list[size][emphasis][border-radius][start-accessory-vertical-align][end-accessory-vertical-align][width][surface][divider-style]",
+          "- a.list__item[href]",
+          "  - .typography-composition[data-composition-id='g16/title:16/body:16:dim3'][data-gap='16']",
+          "    - semantic typography utility slots with data-composition-role and data-composition-slot"
+        ]
+      },
+      {
+        "name": "Reorder handle row",
+        "description": "Use this when rows can be reordered. The interaction/reorder-handle capability provides pointer drag and arrow-key movement; rows need no draggable attribute.",
+        "lines": [
+          "n-list[reorder-handle='auto-hide' | 'visible']",
+          "- button.list__item",
+          "  - span.list__reorder-handle.icon[aria-hidden='true']",
+          "  - .typography-composition | semantic text slots"
+        ]
+      },
+      {
+        "name": "Start accessory row",
+        "description": "Use this when each row needs leading identity, context, or object-type content in the same rail. n-list reserves the start rail from the rows.",
+        "lines": [
+          "n-list",
+          "- a.list__item[href]",
+          "  - span.list__item-icon.icon[aria-hidden='true']",
+          "  - .typography-composition | semantic text slots"
+        ]
+      },
+      {
+        "name": "End accessory row",
+        "description": "Use this when each row needs an action, status, metadata, or navigation affordance in the end rail. n-list reserves the end rail from the rows.",
+        "lines": [
+          "n-list",
+          "- a.list__item[href]",
+          "  - .typography-composition | semantic text slots",
+          "  - span.list__item-icon.icon[aria-hidden='true'] | .list__item-end"
+        ]
+      },
+      {
+        "name": "Start and end accessory row",
+        "description": "Use this when each row needs a leading identity/context cue plus an end-side action, status, metadata, or navigation affordance. n-list reserves both rails from the rows.",
+        "lines": [
+          "n-list",
+          "- a.list__item[href]",
+          "  - span.list__item-icon.icon[aria-hidden='true']",
+          "  - .typography-composition | semantic text slots",
+          "  - .list__item-end | span.list__item-icon.icon[aria-hidden='true']"
+        ]
+      }
+    ]
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "list"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-list"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "appearance",
+        "selector": "n-list",
+        "attribute": "appearance",
+        "renders": null
+      },
+      {
+        "option": "hoverEffects",
+        "selector": "n-list",
+        "attribute": "hover-effects",
+        "renders": null
+      },
+      {
+        "option": "mediaTone",
+        "selector": "n-list",
+        "attribute": "media-tone",
+        "renders": null
+      },
+      {
+        "option": "slots",
+        "selector": "n-list",
+        "attribute": "slots",
+        "renders": null
+      },
+      {
+        "option": "surface",
+        "selector": "n-list",
+        "attribute": "surface",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-list",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "size",
+        "selector": "n-list",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "compact",
+        "selector": "n-list",
+        "attribute": "compact",
+        "renders": null
+      },
+      {
+        "option": "choice",
+        "selector": "n-list",
+        "attribute": "choice",
+        "renders": null
+      },
+      {
+        "option": "emphasis",
+        "selector": "n-list",
+        "attribute": "emphasis",
+        "renders": null
+      },
+      {
+        "option": "borderRadius",
+        "selector": "n-list",
+        "attribute": "border-radius",
+        "renders": null
+      },
+      {
+        "option": "startAccessoryVerticalAlign",
+        "selector": "n-list",
+        "attribute": "start-accessory-vertical-align",
+        "renders": null
+      },
+      {
+        "option": "endAccessoryVerticalAlign",
+        "selector": "n-list",
+        "attribute": "end-accessory-vertical-align",
+        "renders": null
+      },
+      {
+        "option": "width",
+        "selector": "n-list",
+        "attribute": "width",
+        "renders": null
+      },
+      {
+        "option": "dividerStyle",
+        "selector": "n-list",
+        "attribute": "divider-style",
+        "renders": null
+      },
+      {
+        "option": "truncate",
+        "selector": "n-list",
+        "attribute": "truncate",
+        "renders": null
+      },
+      {
+        "option": "fold",
+        "selector": "n-list",
+        "attribute": "fold",
+        "renders": null
+      },
+      {
+        "option": "reorderHandle",
+        "selector": "n-list",
+        "attribute": "reorder-handle",
+        "renders": null
+      },
+      {
+        "option": "reorderStyle",
+        "selector": "n-list",
+        "attribute": "reorder-style",
+        "renders": null
+      },
+      {
+        "option": "dropDot",
+        "selector": "n-list",
+        "attribute": "drop-dot",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of List: Recipe-backed list container.",
+        "signals": [
+          "list-item",
+          "listitem",
+          "item-list",
+          "list-row"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Use anchors for navigational rows and buttons for action rows.",
+        "when": null
+      },
+      {
+        "check": "Use div rows for informational content. Static rows keep the default cursor and do not receive hover or active feedback.",
+        "when": null
+      },
+      {
+        "check": "Disabled native, data-disabled, and aria-disabled rows suppress pointer feedback. n-list also blocks click, auxiliary click, and Enter/Space activation on owned disabled rows; class-only consumers must provide the same activation guard.",
+        "when": null
+      },
+      {
+        "check": "Keyboard Tab, Enter, Space, ArrowUp, ArrowDown, Alt + ArrowUp / ArrowDown, Escape behave as documented.",
+        "when": null
+      },
+      {
+        "check": "n-list matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "list"
+    ]
+  }
+}

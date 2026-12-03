@@ -1,0 +1,124 @@
+// =============================================================================
+// Size Primitives — Unified size scale
+// NEVER use directly in components. Use semantic tokens (spacing, border-radius, etc.)
+// =============================================================================
+
+:root {
+  --size-negative-1: -1px;
+  --size-negative-2: -2px;
+  --size-negative-4: -4px;
+  --size-negative-6: -6px;
+  --size-negative-8: -8px;
+  --size-negative-9: -9px;
+  --size-negative-10: -10px;
+  --size-0: 0;
+  --size-1: 1px;
+  --size-2: 2px;
+  --size-3: 3px;
+  --size-4: 4px;
+  --size-5: 5px;
+  --size-6: 6px;
+  --size-7: 7px;
+  --size-8: 8px;
+  --size-10: 10px;
+  --size-11: 11px;
+  --size-12: 12px;
+  --size-14: 14px;
+  --size-15: 15px;
+  --size-16: 16px;
+  --size-18: 18px;
+  --size-20: 20px;
+  --size-22: 22px;
+  --size-24: 24px;
+  --size-25: 25px;
+  --size-26: 26px;
+  --size-28: 28px;
+  --size-30: 30px;
+  --size-32: 32px;
+  --size-36: 36px;
+  --size-40: 40px;
+  --size-44: 44px;
+  --size-48: 48px;
+  --size-52: 52px;
+  --size-54: 54px;
+  --size-56: 56px;
+  --size-60: 60px;
+  --size-64: 64px;
+  --size-68: 68px;
+  --size-72: 72px;
+  --size-80: 80px;
+  --size-84: 84px;
+  --size-90: 90px;
+  --size-96: 96px;
+  --size-108: 108px;
+  --size-120: 120px;
+  --size-140: 140px;
+  --size-160: 160px;
+  --size-190: 190px;
+  --size-192: 192px;
+  --size-200: 200px;
+  --size-220: 220px;
+  --size-232: 232px;
+  --size-240: 240px;
+  --size-265: 265px;
+  --size-280: 280px;
+  --size-300: 300px;
+  --size-310: 310px;
+  --size-320: 320px;
+  --size-324: 324px;
+  --size-360: 360px;
+  --size-400: 400px;
+  --size-450: 450px;
+  --size-480: 480px;
+  --size-520: 520px;
+  --size-540: 540px;
+  --size-600: 600px;
+  --size-720: 720px;
+  --size-800: 800px;
+  --size-1000: 1000px;
+  --size-1200: 1200px;
+  --size-1600: 1600px;
+  --size-2000: 2000px;
+
+  // Sizes that are not pixels. The name is the CSS value itself, so the
+  // unit tells vw from vi and dvh from svh.
+  --size-full: 100%;
+  --size-0-percent: 0%;
+  --size-1-percent: 1%;
+  --size-26-percent: 26%;
+  --size-36-percent: 36%;
+  --size-38-percent: 38%;
+  --size-40-percent: 40%;
+
+  // Grid track fractions.
+  --size-0fr: 0fr;
+  --size-1fr: 1fr;
+  --size-2fr: 2fr;
+  --size-3fr: 3fr;
+  --size-40fr: 40fr;
+  --size-60fr: 60fr;
+
+  // Viewport sizes.
+  --size-60vw: 60vw;
+  --size-80vw: 80vw;
+  --size-90vw: 90vw;
+  --size-100vw: 100vw;
+  --size-100vi: 100vi;
+  --size-5dvh: 5dvh;
+  --size-60dvh: 60dvh;
+  --size-70dvh: 70dvh;
+  --size-80dvh: 80dvh;
+  --size-90dvh: 90dvh;
+  --size-100dvh: 100dvh;
+  --size-100svh: 100svh;
+
+  // Query container sizes.
+  --size-11cqi: 11cqi;
+  --size-70cqi: 70cqi;
+  --size-85cqi: 85cqi;
+  --size-100cqi: 100cqi;
+  --size-100cqb: 100cqb;
+
+  // 16px growth over a 640px container interval.
+  --size-fluid-slope-250: 2.5cqi;
+}

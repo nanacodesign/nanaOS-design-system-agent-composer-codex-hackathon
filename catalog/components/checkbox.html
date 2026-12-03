@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/checkbox/checkbox.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Checkbox - nanaOS</title>
+  <meta name="description" content="Binary or indeterminate form control with explicit state and validation attributes.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+
+</head>
+<body data-page="components-checkbox" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Checkbox</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Checkbox</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Binary or indeterminate form control with explicit state and validation attributes.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="checkbox" data-pattern-live-preview-label="Checkbox">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Checkbox preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="checkbox-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="legacy-build-template" data-playground-source="scripts/catalog/recipe-pages/form-controls.mjs#checkboxPlaygroundHtmlTemplate" data-mode="single" aria-label="Checkbox playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+          <div class="playground__modes tab-group" role="tablist" aria-label="Playground mode">
+            <button type="button" class="playground__mode tab" data-mode-target="single" role="tab" aria-selected="true" tabindex="0">Single</button>
+            <button type="button" class="playground__mode tab" data-mode-target="group" role="tab" aria-selected="false" tabindex="-1">Group</button>
+            </div>
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-checkbox checked label="Enable notifications"></n-checkbox></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <div class="playground__mode-control" role="group" aria-label="mode"><n-radio-group label="mode" name="mode" value="single" orientation="horizontal"><n-radio size="14" name="mode" value="single" label="Single" checked><span>Single</span></n-radio>
+                  <n-radio size="14" name="mode" value="group" label="Group"><span>Group</span></n-radio></n-radio-group></div>
+
+                  <div class="configuration__fields field-group" data-mode-only="single" data-playground-section="checkbox-props">
+                  <n-field data-mode-only="single" class="configuration__field" label="appearance" data-variant-note="appearance">
+                    <span slot="label" class="configuration__label">appearance</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="appearance"></n-toggle-group>
+                  </n-field>
+
+                  <input type="hidden" data-prop="label" value="Enable notifications">
+
+                  <n-field data-mode-only="single" class="configuration__field" label="label" orientation="horizontal"  data-playground-info="Off keeps the label visually hidden: it still names the control, and the code writes show-label=&quot;false&quot;.">
+                    <span slot="label" class="configuration__label">label</span>
+                  <n-switch size="14" data-prop="showLabel" label="" checked></n-switch>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="description" orientation="horizontal"  data-playground-info="Description: off keeps the option label only. On adds the optional public description API below it, connected as the accessible description. A question above one checkbox is a Field label. The Playground control is boolean; the generated description value remains text.">
+                    <span slot="label" class="configuration__label">description</span>
+                  <n-switch size="14" data-prop="descriptionEnabled" label=""></n-switch>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="size"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="click-area">
+                    <span slot="label" class="configuration__label">click-area</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="control-and-label:control-and-label|control:control" value="control-and-label" default-value="control-and-label" data-prop="clickArea"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="shape">
+                    <span slot="label" class="configuration__label">shape</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="rectangle:rectangle|round:round" value="rectangle" default-value="rectangle" data-prop="shape"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="floating" orientation="horizontal"  data-playground-info="For a checkbox that stands over a picture: the box is one step larger, filled with the default surface, with a 1px edge. Turn the label off to see the box alone.">
+                    <span slot="label" class="configuration__label">floating</span>
+                  <n-switch size="14" data-prop="floating" label=""></n-switch>
+                  </n-field>
+                  </div>
+                  <div class="configuration__field-set-group" data-field-gap="24" data-mode-only="group">
+                  <n-field-set class="configuration__field-set" kind="section" data-mode-only="group" data-playground-section="checkbox-group-example">
+                    <span slot="legend" class="configuration__legend">Example</span>
+                    <div class="field-group configuration__options">
+                  <n-field data-mode-only="group" class="configuration__field" label="parent" orientation="horizontal"  data-playground-info="Adds an All notifications checkbox above the child choices. Its checked or mixed state is derived from the child checkboxes.">
+                    <span slot="label" class="configuration__label">parent</span>
+                  <n-switch size="14" data-prop="groupParent" label="" checked></n-switch>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-mode-only="group" data-playground-section="checkbox-group-props">
+                    <span slot="legend" class="configuration__legend">Checkbox Group Props</span>
+                    <div class="field-group configuration__options">
+                  <input type="hidden" data-prop="groupLegend" value="Where should we reach you?">
+
+                  <n-field data-mode-only="group" class="configuration__field" label="description" orientation="horizontal"  data-playground-info="Description: off keeps the Fieldset legend only. On adds the optional public description API directly below the legend and references it from the Fieldset. The Playground control is boolean; the generated description value remains text.">
+                    <span slot="label" class="configuration__label">description</span>
+                  <n-switch size="14" data-prop="groupDescriptionEnabled" label=""></n-switch>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="orientation">
+                    <span slot="label" class="configuration__label">orientation</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="horizontal:horizontal|vertical:vertical" value="horizontal" default-value="vertical" data-prop="groupOrientation"></n-toggle-group>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-mode-only="group" data-playground-section="checkbox-props">
+                    <span slot="legend" class="configuration__legend">Checkbox Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field data-mode-only="group" class="configuration__field" label="appearance" data-variant-note="appearance">
+                    <span slot="label" class="configuration__label">appearance</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="childAppearance"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="childSize"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="click-area">
+                    <span slot="label" class="configuration__label">click-area</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="control-and-label:control-and-label|control:control" value="control-and-label" default-value="control-and-label" data-prop="childClickArea"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="description" orientation="horizontal"  data-playground-info="Description: off keeps every option at label only. On adds each option's optional public description API. The Playground control is boolean; the generated description values remain text.">
+                    <span slot="label" class="configuration__label">description</span>
+                  <n-switch size="14" data-prop="childDescriptionEnabled" label=""></n-switch>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  </div>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Checkbox AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Checkbox with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Checkbox","tag":"n-checkbox","hasSlot":false,"props":[{"name":"appearance","attribute":"appearance","description":"neutral uses System selection; brand uses Brand action colors for checked and indeterminate controls.","default":"neutral","boolean":false},{"name":"label","attribute":"label","description":"Option label beside the box, visible by default.","default":"Enable notifications","boolean":false},{"name":"showLabel","attribute":"show-label","description":"Shows the label visibly.","default":"true","boolean":true},{"name":"description","attribute":"description","description":"Optional option description below the option label.","default":"","boolean":false},{"name":"size","attribute":"size","description":"Checkbox indicator and option text size in pixels.","default":"16","boolean":false},{"name":"clickArea","attribute":"click-area","description":"Defines whether the label joins the checkbox click area or only the checkbox control is clickable.","default":"control-and-label","boolean":false},{"name":"shape","attribute":"shape","description":"rectangle is the box of a form, with its small corner radius.","default":"rectangle","boolean":false},{"name":"floating","attribute":"floating","description":"Draws the box as a small floating surface, for a checkbox that stands over a picture or other content: 32px at every size, the size of its own activation target, so what is seen is what is pressed; filled with the default surface, with a 1px edge that stays round the fill when it is checked.","default":"false","boolean":true},{"name":"checked","attribute":"checked","description":"Current checked state.","default":"true","boolean":true},{"name":"indeterminate","attribute":"indeterminate","description":"Mixed state when neither checked nor unchecked.","default":"false","boolean":true},{"name":"readOnly","attribute":"read-only","description":"Prevent user mutation while preserving the current value.","default":"false","boolean":true},{"name":"required","attribute":"required","description":"Mark the control required for forms.","default":"false","boolean":true},{"name":"name","attribute":"name","description":"Native form field name.","default":"","boolean":false},{"name":"value","attribute":"value","description":"Submitted value when checked.","default":"on","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Checkbox playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="checkbox-playground">&lt;n-checkbox checked label=&quot;Enable notifications&quot;&gt;&lt;/n-checkbox&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html">{{#modeSingle}}<n-checkbox appearance="{{appearance}}" size="{{size}}" click-area="{{clickArea}}"{{#shapeRound}} shape="round"{{/shapeRound}}{{#floating}} floating{{/floating}}{{#label}} label="{{label}}"{{/label}}{{^showLabel}} show-label="false"{{/showLabel}}{{#descriptionEnabled}} description="We only send important account updates."{{/descriptionEnabled}}></n-checkbox>{{/modeSingle}}{{#modeGroup}}<fieldset class="field-set" data-checkbox-group data-orientation="{{groupOrientation}}"{{#groupDescriptionEnabled}} aria-describedby="checkbox-playground-group-description"{{/groupDescriptionEnabled}}><legend class="field-legend">{{groupLegend}}</legend>{{#groupDescriptionEnabled}}<p class="field-description" id="checkbox-playground-group-description">Choose every channel that may reach you.</p>{{/groupDescriptionEnabled}}{{#groupParent}}<n-checkbox appearance="{{childAppearance}}" size="{{childSize}}" click-area="{{childClickArea}}" label="All notifications" data-checkbox-parent></n-checkbox>{{/groupParent}}<n-checkbox appearance="{{childAppearance}}" size="{{childSize}}" click-area="{{childClickArea}}" checked label="Email"{{#childDescriptionEnabled}} description="Receipts and account notices."{{/childDescriptionEnabled}}></n-checkbox><n-checkbox appearance="{{childAppearance}}" size="{{childSize}}" click-area="{{childClickArea}}" label="Push"{{#childDescriptionEnabled}} description="Mentions and replies."{{/childDescriptionEnabled}}></n-checkbox><n-checkbox appearance="{{childAppearance}}" size="{{childSize}}" click-area="{{childClickArea}}" checked label="SMS"{{#childDescriptionEnabled}} description="Security codes only."{{/childDescriptionEnabled}}></n-checkbox></fieldset>{{/modeGroup}}</script>
+            <script type="text/plain" data-format="scss">@use "src/components/checkbox/checkbox.tokens";
+@use "src/components/checkbox/checkbox";
+
+.checkbox-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{{#modeSingle}}{
+  "component": "Checkbox",
+  "properties": {
+    "appearance": "{{appearance}}",
+    "label": "{{label}}",
+    "show-label": {{#showLabel}}true{{/showLabel}}{{^showLabel}}false{{/showLabel}},
+    "description": "{{#descriptionEnabled}}We only send important account updates.{{/descriptionEnabled}}",
+    "size": "{{size}}",
+    "click-area": "{{clickArea}}",
+    "shape": "{{shape}}",
+    "floating": {{#floating}}true{{/floating}}{{^floating}}false{{/floating}}
+  }
+}{{/modeSingle}}{{#modeGroup}}{
+  "pattern": "fieldset",
+  "legend": "{{groupLegend}}",
+  "description": "{{#groupDescriptionEnabled}}Choose every channel that may reach you.{{/groupDescriptionEnabled}}",
+  "orientation": "{{groupOrientation}}",
+  "parent": {{groupParent}},
+  "children": {
+    "appearance": "{{childAppearance}}",
+    "size": "{{childSize}}",
+    "click-area": "{{childClickArea}}",
+    "content": "{{#childDescriptionEnabled}}label + description{{/childDescriptionEnabled}}{{^childDescriptionEnabled}}label{{/childDescriptionEnabled}}"
+  }
+}{{/modeGroup}}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Checkbox preview examples">
+            <section class="preview-table" aria-labelledby="checkbox-default-style-title">
+              <h4 id="checkbox-default-style-title" class="typography-title-16 preview-table__heading">Checked</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Checkbox checked preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox checked label="Enable notifications"></n-checkbox>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Checkbox checked properties">
+                    <div><dt>checked=</dt><dd>true</dd></div>
+                    <div><dt>label=</dt><dd>Enable notifications</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="composition" aria-labelledby="checkbox-composition-preview-title">
+              <h4 id="checkbox-composition-preview-title" class="typography-title-16 preview-table__heading">Composition</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Checkbox composition preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Transparent unchecked box</th>
+                    <td><div class="data-table__preview-items">
+                      <div style="display:grid;gap:var(--spacing-12);padding:var(--spacing-16);background:var(--background-dim2)"><n-checkbox label="Worktree"></n-checkbox><n-checkbox label="Selected" checked></n-checkbox></div>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Table</th>
+                    <td><div class="data-table__preview-items">
+                      <n-table width="content" size="14" class="content-layout__breakout" data-lane="1200"><table class="data-table data-table--selection" aria-label="Team member selection"><thead><tr><th class="data-table__select" scope="col"><label class="checkbox-field" for="checkbox-table-select-all--checkbox-composition-table-1"><span class="checkbox" data-size="16" data-unchecked><input class="checkbox__native" id="checkbox-table-select-all--checkbox-composition-table-1" name="checkbox-table-select-all" type="checkbox" aria-checked="false" aria-label="Select all rows"><span class="checkbox__box" aria-hidden="true"><span class="checkbox__indicator" data-unchecked><span class="icon" aria-hidden="true">check</span></span></span></span></label></th><th class="data-table__name" scope="col">Name</th><th class="data-table__email" scope="col">Email</th><th class="data-table__role" scope="col">Role</th></tr></thead><tbody><tr data-selected><td class="data-table__select"><label class="checkbox-field" for="checkbox-table-row-1--checkbox-composition-table-1"><span class="checkbox" data-size="16" data-checked><input class="checkbox__native" id="checkbox-table-row-1--checkbox-composition-table-1" name="checkbox-table-row-1" type="checkbox" checked aria-checked="true" aria-label="Select Sarah Chen"><span class="checkbox__box" aria-hidden="true"><span class="checkbox__indicator" data-checked><span class="icon" aria-hidden="true">check</span></span></span></span></label></td><th class="data-table__name" scope="row">Sarah Chen</th><td class="data-table__email">sarah.chen@example.com</td><td class="data-table__role">Admin</td></tr><tr><td class="data-table__select"><label class="checkbox-field" for="checkbox-table-row-2--checkbox-composition-table-1"><span class="checkbox" data-size="16" data-unchecked><input class="checkbox__native" id="checkbox-table-row-2--checkbox-composition-table-1" name="checkbox-table-row-2" type="checkbox" aria-checked="false" aria-label="Select Marcus Rodriguez"><span class="checkbox__box" aria-hidden="true"><span class="checkbox__indicator" data-unchecked><span class="icon" aria-hidden="true">check</span></span></span></span></label></td><th class="data-table__name" scope="row">Marcus Rodriguez</th><td class="data-table__email">marcus.rodriguez@example.com</td><td class="data-table__role">User</td></tr><tr><td class="data-table__select"><label class="checkbox-field" for="checkbox-table-row-3--checkbox-composition-table-1"><span class="checkbox" data-size="16" data-unchecked><input class="checkbox__native" id="checkbox-table-row-3--checkbox-composition-table-1" name="checkbox-table-row-3" type="checkbox" aria-checked="false" aria-label="Select Priya Patel"><span class="checkbox__box" aria-hidden="true"><span class="checkbox__indicator" data-unchecked><span class="icon" aria-hidden="true">check</span></span></span></span></label></td><th class="data-table__name" scope="row">Priya Patel</th><td class="data-table__email">priya.patel@example.com</td><td class="data-table__role">User</td></tr><tr><td class="data-table__select"><label class="checkbox-field" for="checkbox-table-row-4--checkbox-composition-table-1"><span class="checkbox" data-size="16" data-unchecked><input class="checkbox__native" id="checkbox-table-row-4--checkbox-composition-table-1" name="checkbox-table-row-4" type="checkbox" aria-checked="false" aria-label="Select David Kim"><span class="checkbox__box" aria-hidden="true"><span class="checkbox__indicator" data-unchecked><span class="icon" aria-hidden="true">check</span></span></span></span></label></td><th class="data-table__name" scope="row">David Kim</th><td class="data-table__email">david.kim@example.com</td><td class="data-table__role">Editor</td></tr></tbody></table></n-table>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="checkbox" aria-labelledby="checkbox-checkbox-preview-title">
+              <h4 id="checkbox-checkbox-preview-title" class="typography-title-16 preview-table__heading">Checkbox</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Checkbox checkbox preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Checked</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox checked label="Enable notifications"></n-checkbox>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Indeterminate</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox indeterminate label="Some files selected"></n-checkbox>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Visually hidden label</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox label="Mark Draft the launch email complete" show-label="false"></n-checkbox>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Description</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox name="terms-checkbox-desc" checked label="Accept terms and conditions" description="By clicking this checkbox, you agree to the terms and conditions."></n-checkbox>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="sizes" aria-labelledby="checkbox-sizes-preview-title">
+              <h4 id="checkbox-sizes-preview-title" class="typography-title-16 preview-table__heading">Sizes</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Checkbox sizes preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Size 14</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox size="14" label="Compact option"></n-checkbox>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Size 16</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox size="16" label="Default option"></n-checkbox>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Size 18</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox size="18" label="Large option"></n-checkbox>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="click-area" aria-labelledby="checkbox-click-area-preview-title">
+              <h4 id="checkbox-click-area-preview-title" class="typography-title-16 preview-table__heading">Click area</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Checkbox click area preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Control only</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox click-area="control" label="Label is not clickable"></n-checkbox>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="shape" aria-labelledby="checkbox-shape-preview-title">
+              <h4 id="checkbox-shape-preview-title" class="typography-title-16 preview-table__heading">Shape</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Checkbox shape preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">round</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox shape="round" checked label="Select this photo"></n-checkbox>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="floating" aria-labelledby="checkbox-floating-preview-title">
+              <h4 id="checkbox-floating-preview-title" class="typography-title-16 preview-table__heading">Floating</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Checkbox floating preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">floating</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox floating label="Select blue-orb.webp" show-label="false" click-area="control"></n-checkbox>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">floating, round, checked</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox floating shape="round" checked label="Select pink-tulip.webp" show-label="false" click-area="control"></n-checkbox>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="content-roles" aria-labelledby="checkbox-content-roles-preview-title">
+              <h4 id="checkbox-content-roles-preview-title" class="typography-title-16 preview-table__heading">Content roles</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Checkbox content roles preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Field · one checkbox</th>
+                    <td><div class="data-table__preview-items">
+                      <n-field error="Accept the terms to continue."><n-checkbox label="I accept the terms" description="Read the terms before continuing." name="terms-field"></n-checkbox></n-field>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Question · checkbox group</th>
+                    <td><div class="data-table__preview-items">
+                      <fieldset class="field-set" data-checkbox-group data-orientation="vertical" aria-describedby="checkbox-question-description--checkbox-content-roles-question-group-1"><legend class="field-legend">Where should we reach you?</legend><p class="field-description" id="checkbox-question-description--checkbox-content-roles-question-group-1">Choose at least one channel.</p><n-checkbox checked label="Email" description="Receipts and account notices."></n-checkbox><n-checkbox label="SMS" description="Security codes only."></n-checkbox></fieldset>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="states" aria-labelledby="checkbox-states-preview-title">
+              <h4 id="checkbox-states-preview-title" class="typography-title-16 preview-table__heading">States</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Checkbox states preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Disabled</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox disabled label="Unavailable option"></n-checkbox>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="status" aria-labelledby="checkbox-status-preview-title">
+              <h4 id="checkbox-status-preview-title" class="typography-title-16 preview-table__heading">Status</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Checkbox status preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Invalid</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox label="Accept the terms" invalid></n-checkbox>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Invalid · Checked</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox checked invalid label="Required and invalid"></n-checkbox>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Invalid · Indeterminate</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox indeterminate invalid label="Partial and invalid"></n-checkbox>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="group" aria-labelledby="checkbox-group-preview-title">
+              <h4 id="checkbox-group-preview-title" class="typography-title-16 preview-table__heading">Group</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Checkbox group preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Vertical</th>
+                    <td><div class="data-table__preview-items">
+                      <fieldset class="field-set" data-checkbox-group data-orientation="vertical" aria-describedby="checkbox-tree-description--checkbox-group-tree-0"><legend class="field-legend">Notification preferences</legend><p class="field-description" id="checkbox-tree-description--checkbox-group-tree-0">Choose every channel that may reach you.</p><n-checkbox indeterminate label="All notifications" data-checkbox-parent></n-checkbox><n-checkbox checked label="Email"></n-checkbox><n-checkbox label="Push"></n-checkbox><n-checkbox checked label="SMS"></n-checkbox></fieldset>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Horizontal</th>
+                    <td><div class="data-table__preview-items">
+                      <fieldset class="field-set" data-checkbox-group data-orientation="horizontal" aria-describedby="checkbox-channels-description--checkbox-group-horizontal-1"><legend class="field-legend">Delivery channels</legend><p class="field-description" id="checkbox-channels-description--checkbox-group-horizontal-1">Standard message rates apply to SMS.</p><n-checkbox checked label="Email"></n-checkbox><n-checkbox label="Push"></n-checkbox><n-checkbox checked label="SMS"></n-checkbox></fieldset>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="static-markup" aria-labelledby="checkbox-static-markup-preview-title">
+              <h4 id="checkbox-static-markup-preview-title" class="typography-title-16 preview-table__heading">Static markup</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Checkbox static markup preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">native states</th>
+                    <td><div class="data-table__preview-items">
+                      <div class="no-script-frames"><iframe class="no-script-frame" data-block-size="320" title="Checkbox without script, Light" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Checkbox without script, Light&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../../generated/dist/nanaos.css&quot;&gt;&lt;style&gt;body{margin:0;padding:var(--spacing-24)}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form aria-label=&quot;Sign up&quot;&gt;&lt;fieldset class=&quot;field-set&quot; data-checkbox-group data-orientation=&quot;vertical&quot;&gt;&lt;legend class=&quot;field-legend&quot;&gt;Before you sign up&lt;/legend&gt;&lt;label class=&quot;checkbox-field&quot;&gt;&lt;span class=&quot;checkbox&quot; data-size=&quot;16&quot;&gt;&lt;input class=&quot;checkbox__native&quot; type=&quot;checkbox&quot; name=&quot;terms&quot; value=&quot;yes&quot; required&gt;&lt;span class=&quot;checkbox__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;checkbox__indicator&quot;&gt;&lt;span class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;check&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;checkbox-label&quot;&gt;I accept the terms&lt;/span&gt;&lt;/label&gt;&lt;label class=&quot;checkbox-field&quot;&gt;&lt;span class=&quot;checkbox&quot; data-size=&quot;16&quot;&gt;&lt;input class=&quot;checkbox__native&quot; type=&quot;checkbox&quot; name=&quot;newsletter&quot; value=&quot;yes&quot; checked&gt;&lt;span class=&quot;checkbox__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;checkbox__indicator&quot;&gt;&lt;span class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;check&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;checkbox-label&quot;&gt;Send me the newsletter&lt;/span&gt;&lt;/label&gt;&lt;label class=&quot;checkbox-field&quot;&gt;&lt;span class=&quot;checkbox&quot; data-size=&quot;16&quot;&gt;&lt;input class=&quot;checkbox__native&quot; type=&quot;checkbox&quot; name=&quot;topics&quot; value=&quot;all&quot; aria-checked=&quot;mixed&quot;&gt;&lt;span class=&quot;checkbox__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;checkbox__indicator&quot;&gt;&lt;span class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;check&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;checkbox-label&quot;&gt;All topics (some chosen)&lt;/span&gt;&lt;/label&gt;&lt;label class=&quot;checkbox-field&quot;&gt;&lt;span class=&quot;checkbox&quot; data-size=&quot;16&quot;&gt;&lt;input class=&quot;checkbox__native&quot; type=&quot;checkbox&quot; name=&quot;early-access&quot; value=&quot;yes&quot; disabled&gt;&lt;span class=&quot;checkbox__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;checkbox__indicator&quot;&gt;&lt;span class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;check&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;checkbox-label&quot;&gt;Early access (full)&lt;/span&gt;&lt;/label&gt;&lt;label class=&quot;checkbox-field&quot;&gt;&lt;span class=&quot;checkbox&quot; data-size=&quot;16&quot;&gt;&lt;input class=&quot;checkbox__native&quot; type=&quot;checkbox&quot; name=&quot;account-email&quot; value=&quot;yes&quot; checked disabled&gt;&lt;span class=&quot;checkbox__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;checkbox__indicator&quot;&gt;&lt;span class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;check&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;checkbox-label&quot;&gt;Account email (always on)&lt;/span&gt;&lt;/label&gt;&lt;/fieldset&gt;&lt;/form&gt;&lt;/body&gt;&lt;/html&gt;"></iframe><iframe class="no-script-frame" data-block-size="320" title="Checkbox without script, Dark" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Checkbox without script, Dark&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../../generated/dist/nanaos.css&quot;&gt;&lt;style&gt;body{margin:0;padding:var(--spacing-24)}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form aria-label=&quot;Sign up&quot;&gt;&lt;fieldset class=&quot;field-set&quot; data-checkbox-group data-orientation=&quot;vertical&quot;&gt;&lt;legend class=&quot;field-legend&quot;&gt;Before you sign up&lt;/legend&gt;&lt;label class=&quot;checkbox-field&quot;&gt;&lt;span class=&quot;checkbox&quot; data-size=&quot;16&quot;&gt;&lt;input class=&quot;checkbox__native&quot; type=&quot;checkbox&quot; name=&quot;terms&quot; value=&quot;yes&quot; required&gt;&lt;span class=&quot;checkbox__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;checkbox__indicator&quot;&gt;&lt;span class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;check&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;checkbox-label&quot;&gt;I accept the terms&lt;/span&gt;&lt;/label&gt;&lt;label class=&quot;checkbox-field&quot;&gt;&lt;span class=&quot;checkbox&quot; data-size=&quot;16&quot;&gt;&lt;input class=&quot;checkbox__native&quot; type=&quot;checkbox&quot; name=&quot;newsletter&quot; value=&quot;yes&quot; checked&gt;&lt;span class=&quot;checkbox__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;checkbox__indicator&quot;&gt;&lt;span class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;check&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;checkbox-label&quot;&gt;Send me the newsletter&lt;/span&gt;&lt;/label&gt;&lt;label class=&quot;checkbox-field&quot;&gt;&lt;span class=&quot;checkbox&quot; data-size=&quot;16&quot;&gt;&lt;input class=&quot;checkbox__native&quot; type=&quot;checkbox&quot; name=&quot;topics&quot; value=&quot;all&quot; aria-checked=&quot;mixed&quot;&gt;&lt;span class=&quot;checkbox__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;checkbox__indicator&quot;&gt;&lt;span class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;check&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;checkbox-label&quot;&gt;All topics (some chosen)&lt;/span&gt;&lt;/label&gt;&lt;label class=&quot;checkbox-field&quot;&gt;&lt;span class=&quot;checkbox&quot; data-size=&quot;16&quot;&gt;&lt;input class=&quot;checkbox__native&quot; type=&quot;checkbox&quot; name=&quot;early-access&quot; value=&quot;yes&quot; disabled&gt;&lt;span class=&quot;checkbox__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;checkbox__indicator&quot;&gt;&lt;span class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;check&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;checkbox-label&quot;&gt;Early access (full)&lt;/span&gt;&lt;/label&gt;&lt;label class=&quot;checkbox-field&quot;&gt;&lt;span class=&quot;checkbox&quot; data-size=&quot;16&quot;&gt;&lt;input class=&quot;checkbox__native&quot; type=&quot;checkbox&quot; name=&quot;account-email&quot; value=&quot;yes&quot; checked disabled&gt;&lt;span class=&quot;checkbox__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;checkbox__indicator&quot;&gt;&lt;span class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;check&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;checkbox-label&quot;&gt;Account email (always on)&lt;/span&gt;&lt;/label&gt;&lt;/fieldset&gt;&lt;/form&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="appearance" aria-labelledby="checkbox-appearance-preview-title">
+              <h4 id="checkbox-appearance-preview-title" class="typography-title-16 preview-table__heading">Appearance</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Checkbox appearance preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">brand</th>
+                    <td><div class="data-table__preview-items">
+                      <n-checkbox appearance="brand" label="Notifications" checked></n-checkbox>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Checkbox relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Checkbox used in references">
+                      <n-tag>Configuration</n-tag>
+                      <n-tag>Content Blocks</n-tag>
+                      <a href="../patterns/footer.html"><n-tag>Footer</n-tag></a>
+                      <n-tag>Form</n-tag>
+                      <n-tag>Playground</n-tag>
+                      <a href="../patterns/subscribe.html"><n-tag>Subscribe</n-tag></a>
+                      <a href="../patterns/worksheet.html"><n-tag>Worksheet</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="checkbox-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="checkbox-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Checkbox</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Binary or indeterminate input with native labeling and explicit state attributes.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Checkbox API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>appearance</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>neutral</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>brand</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Enable notifications</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>show-label</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>description</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>click-area</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>control-and-label</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>control</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>shape</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>rectangle</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>round</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>floating</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>checked</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>indeterminate</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>disabled</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>read-only</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>required</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>invalid</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>name</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>value</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>on</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+  <script type="module">
+      // The mode radio the template reads exists only once the hidden carrier's
+      // Radio Group and Radios have rendered (each host is then hydrated). A sync
+      // that runs earlier, such as a ?mode= load or a tab chosen during
+      // hydration, checks the radio as soon as the carrier is ready.
+      function onModeCarrierReady(playground, sync) {
+        const hosts = Array.from(playground.querySelectorAll(".playground__mode-control :is(n-radio-group, n-radio)"));
+        const ready = () => hosts.every((host) => host.classList.contains("hydrated"));
+        if (ready()) {
+          sync();
+          return;
+        }
+        const observer = new MutationObserver(() => {
+          if (!ready()) return;
+          observer.disconnect();
+          sync();
+        });
+        hosts.forEach((host) => observer.observe(host, { attributes: true, attributeFilter: ["class"] }));
+      }
+
+      function syncPlaygroundMode(playground, mode) {
+        playground.dataset.mode = mode;
+        onModeCarrierReady(playground, () => {
+          // A later tab choice supersedes a sync that was still waiting.
+          if (playground.dataset.mode !== mode) return;
+          const radio = playground.querySelector(`input[name="mode"][value="${mode}"]`);
+          if (radio && !radio.checked) {
+            radio.checked = true;
+            radio.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        });
+        playground.querySelectorAll("[data-mode-target]").forEach((btn) => {
+          const active = btn.dataset.modeTarget === mode;
+          btn.setAttribute("aria-selected", String(active));
+          btn.tabIndex = active ? 0 : -1;
+        });
+      }
+
+      function initPlaygroundModes() {
+        const playground = document.querySelector('[data-playground-id="checkbox-playground"]');
+        if (!playground) return;
+        const tabs = Array.from(playground.querySelectorAll("[data-mode-target]"));
+        playground.addEventListener("click", (event) => {
+          const btn = event.target.closest("[data-mode-target]");
+          if (!btn || !playground.contains(btn)) return;
+          syncPlaygroundMode(playground, btn.dataset.modeTarget);
+        });
+        playground.addEventListener("keydown", (event) => {
+          const btn = event.target.closest("[data-mode-target]");
+          if (!btn || !playground.contains(btn)) return;
+          const tabs = Array.from(playground.querySelectorAll("[data-mode-target]"));
+          const index = tabs.indexOf(btn);
+          const last = tabs.length - 1;
+          const orientation = btn.closest('[role="tablist"]')?.getAttribute("aria-orientation") || "horizontal";
+          let nextIndex = index;
+          if ((orientation === "horizontal" && event.key === "ArrowRight") || (orientation === "vertical" && event.key === "ArrowDown")) nextIndex = index === last ? 0 : index + 1;
+          else if ((orientation === "horizontal" && event.key === "ArrowLeft") || (orientation === "vertical" && event.key === "ArrowUp")) nextIndex = index === 0 ? last : index - 1;
+          else if (event.key === "Home") nextIndex = 0;
+          else if (event.key === "End") nextIndex = last;
+          else if (event.key === "Enter" || event.key === " ") nextIndex = index;
+          else return;
+          event.preventDefault();
+          const next = tabs[nextIndex];
+          syncPlaygroundMode(playground, next.dataset.modeTarget);
+          next.focus();
+        });
+        const checked = playground.querySelector('input[name="mode"]:checked');
+        const requested = new URLSearchParams(window.location.search).get("mode");
+        const requestedTab = tabs.find((tab) => tab.dataset.modeTarget === requested);
+        syncPlaygroundMode(playground, requestedTab ? requested : checked?.value || playground.dataset.mode || "single");
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initPlaygroundModes, { once: true });
+      } else {
+        initPlaygroundModes();
+      }
+    </script>
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

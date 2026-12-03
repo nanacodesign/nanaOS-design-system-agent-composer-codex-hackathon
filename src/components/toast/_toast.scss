@@ -1,0 +1,585 @@
+// =============================================================================
+// Toast Component
+// Temporary notification surface translated from shadcn Toast/Sonner, plus
+// the stacked viewport runtime behind the imperative toast() API.
+// Inspired by Sonner by Emil Kowalski (https://sonner.emilkowal.ski, MIT,
+// Copyright (c) 2023 Emil Kowalski); reimplemented on nanaOS tokens.
+// =============================================================================
+
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../rules/focus-visible.rules" as *;
+
+// Zero-height host (every descendant list is position: fixed). Kept as a
+// real box — display: contents on a live region breaks announcements in
+// some screen reader/browser pairs.
+n-toast {
+  display: block;
+}
+
+.toast-region {
+  display: block;
+}
+
+.toast {
+  @include typography.body-14-style;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--track-1fr) auto;
+  gap: var(--spacing-8) var(--spacing-12);
+  align-items: start;
+  padding: var(--spacing-16);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-8);
+  background: var(--background-default);
+  color: var(--foreground-default);
+  box-shadow: var(--shadow-floating);
+  pointer-events: auto;
+  opacity: 1;
+  transform: translate(0, 0);
+  transition:
+    opacity var(--enter-300),
+    transform var(--enter-300);
+}
+
+.toast[data-starting-style],
+.toast[data-ending-style] {
+  opacity: var(--overlay-presence-fade);
+  transform: translateY(var(--overlay-presence-offset));
+}
+
+.toast[data-ending-style] {
+  transition:
+    opacity var(--exit-200),
+    transform var(--exit-200);
+}
+
+// Entry on DOM insertion (static or JS-inserted toasts, no controller needed).
+@starting-style {
+  .toast {
+    opacity: var(--overlay-presence-fade);
+    transform: translateY(var(--overlay-presence-offset));
+  }
+}
+
+.toast[data-message-tone="success"] {
+  border-color: var(--status-success);
+}
+
+.toast[data-message-tone="warning"] {
+  border-color: var(--status-warning);
+}
+
+.toast[data-message-tone="danger"] {
+  border-color: var(--status-error);
+}
+
+.toast__content {
+  display: grid;
+  gap: var(--spacing-4);
+  min-inline-size: 0;
+}
+
+.toast__title {
+  @include typography.label-14-style;
+
+  margin: 0;
+}
+
+.toast__description {
+  margin: 0;
+  color: var(--foreground-dim1);
+}
+
+.toast[data-message-tone="success"] .toast__title {
+  color: var(--status-success);
+}
+
+.toast[data-message-tone="warning"] .toast__title {
+  color: var(--status-warning);
+}
+
+.toast[data-message-tone="danger"] .toast__title {
+  color: var(--status-error);
+}
+
+.toast__action {
+  @include typography.label-14-style;
+
+  grid-column: 1 / span 1;
+  justify-self: start;
+  min-block-size: var(--target-size-32);
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-12);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-6);
+  appearance: none;
+  background: transparent;
+  color: var(--foreground-default);
+  cursor: pointer;
+
+  @include enforce-focus-visible;
+}
+
+.toast__action:hover:not(:disabled) {
+  background: var(--state-hover-background);
+}
+
+.toast__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--target-size-32);
+  block-size: var(--target-size-32);
+  border: 0;
+  border-radius: var(--border-radius-6);
+  appearance: none;
+  background: transparent;
+  color: var(--foreground-dim1);
+  cursor: pointer;
+
+  @include enforce-focus-visible;
+}
+
+@media (hover: hover) {
+  .toast__close:hover {
+    background: var(--state-hover-background);
+    color: var(--foreground-default);
+  }
+}
+
+.toast__close:active {
+  background: var(--state-active-background);
+  color: var(--foreground-default);
+}
+
+.toast__close .icon {
+  font-size: var(--dimension-16);
+}
+
+// -----------------------------------------------------------------------------
+// Stacked viewport — runtime stack behind the imperative toast() API.
+// -----------------------------------------------------------------------------
+
+.toast-viewport {
+  // Runtime stacking contract written by NToast (reason 3:
+  // JS-driven runtime API, hover-card shift-variable precedent).
+  --toast-front-height: 0px;
+
+  position: fixed;
+  z-index: var(--z-toast);
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  inline-size: var(--container-320);
+  max-inline-size: var(--container-full);
+  pointer-events: none;
+}
+
+.toast-viewport[data-position-y="top"] {
+  inset-block-start: var(--spacing-24);
+}
+
+.toast-viewport[data-position-y="bottom"] {
+  inset-block-end: var(--spacing-24);
+}
+
+.toast-viewport[data-position-y="center"] {
+  inset-block-start: 50%;
+}
+
+.toast-viewport[data-position-x="left"] {
+  inset-inline-start: var(--spacing-24);
+}
+
+.toast-viewport[data-position-x="right"] {
+  inset-inline-end: var(--spacing-24);
+}
+
+.toast-viewport[data-position-x="center"] {
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+
+.toast-viewport__item {
+  // Per-item runtime variables driven by NToast.
+  --toast-index: 0;
+  --toast-toasts-before: 0;
+  --toast-translate-y: 0px;
+  --toast-scale: 1;
+  --toast-swipe-x: 0px;
+  --toast-swipe-y: 0px;
+  --toast-height: 0px;
+
+  position: absolute;
+  inline-size: var(--container-full);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: auto;
+  touch-action: none;
+  transform: translateY(var(--toast-translate-y)) scale(var(--toast-scale));
+  transition:
+    transform var(--enter-200),
+    opacity var(--enter-300),
+    block-size var(--enter-200);
+
+  @include enforce-focus-visible;
+
+  // The item is a focus and swipe host, not a pressable control: tabindex
+  // matches the global interactive default and :active matches it whenever
+  // its toast or a button inside is pressed. The toast and its buttons own
+  // press feedback; the :not() guard mirrors the default's specificity.
+  &:where(:active, .is-active):not(:disabled, [disabled], [aria-disabled="true"], [data-disabled]) {
+    background-color: transparent;
+  }
+}
+
+.toast-viewport[data-position-y="top"] .toast-viewport__item {
+  inset-block-start: 0;
+}
+
+.toast-viewport[data-position-y="bottom"] .toast-viewport__item {
+  inset-block-end: 0;
+}
+
+.toast-viewport[data-position-y="center"] .toast-viewport__item {
+  inset-block-start: 0;
+  transform: translateY(-50%) translateY(var(--toast-translate-y)) scale(var(--toast-scale));
+}
+
+// Collapsed stack: back toasts adopt the front toast's height and hide
+// their content so only the surface peeks out behind the front toast.
+.toast-viewport__item:not([data-expanded], [data-front]) {
+  block-size: var(--toast-front-height);
+  overflow: hidden;
+}
+
+// Collapsed back toasts only peek as thin strips, so their own drop shadow
+// piles up at the rounded corners and reads as a hard edge. Drop it and let
+// the front toast's elevation carry the whole stack's depth; each toast
+// regains its shadow when the stack expands.
+.toast-viewport__item:not([data-expanded], [data-front]) .toast {
+  box-shadow: none;
+}
+
+.toast-viewport__item .toast > * {
+  transition: opacity var(--enter-150);
+}
+
+.toast-viewport__item:not([data-expanded], [data-front]) .toast > * {
+  opacity: 0;
+}
+
+// Toasts beyond the visible window stay in the DOM for the live region but
+// are invisible and inert.
+.toast-viewport__item:not([data-visible]) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+// Hover continuity: invisible strip bridging the inter-toast gap so the
+// pointer never leaves the stack while moving between expanded toasts.
+.toast-viewport__item[data-expanded]::after {
+  position: absolute;
+  inset-inline: 0;
+  block-size: var(--spacing-16);
+  content: "";
+}
+
+.toast-viewport[data-position-y="bottom"] .toast-viewport__item[data-expanded]::after,
+.toast-viewport[data-position-y="center"] .toast-viewport__item[data-expanded]::after {
+  inset-block-end: 100%;
+}
+
+.toast-viewport[data-position-y="top"] .toast-viewport__item[data-expanded]::after {
+  inset-block-start: 100%;
+}
+
+// Enter presence: slide in from the anchored edge.
+.toast-viewport__item[data-starting-style] {
+  opacity: 0;
+}
+
+.toast-viewport[data-position-y="bottom"] .toast-viewport__item[data-starting-style] {
+  transform: translateY(calc(var(--toast-translate-y) + 100%)) scale(var(--toast-scale));
+}
+
+.toast-viewport[data-position-y="top"] .toast-viewport__item[data-starting-style] {
+  transform: translateY(calc(var(--toast-translate-y) - 100%)) scale(var(--toast-scale));
+}
+
+.toast-viewport[data-position-y="center"] .toast-viewport__item[data-starting-style] {
+  transform: translateY(-50%) translateY(calc(var(--toast-translate-y) + 100%)) scale(var(--toast-scale));
+}
+
+// Exit presence: slide back out toward the anchored edge.
+.toast-viewport__item[data-ending-style] {
+  opacity: 0;
+  transition:
+    transform var(--exit-200),
+    opacity var(--exit-200);
+}
+
+.toast-viewport[data-position-y="bottom"] .toast-viewport__item[data-ending-style] {
+  transform: translateY(calc(var(--toast-translate-y) + 100%)) scale(var(--toast-scale));
+}
+
+.toast-viewport[data-position-y="top"] .toast-viewport__item[data-ending-style] {
+  transform: translateY(calc(var(--toast-translate-y) - 100%)) scale(var(--toast-scale));
+}
+
+.toast-viewport[data-position-y="center"] .toast-viewport__item[data-ending-style] {
+  transform: translateY(-50%) translateY(calc(var(--toast-translate-y) + 100%)) scale(var(--toast-scale));
+}
+
+// Swipe: the pointer drives the transform 1:1; CSS transitions are off.
+.toast-viewport__item[data-swiping] {
+  user-select: none;
+  transform: translateY(calc(var(--toast-translate-y) + var(--toast-swipe-y)))
+    translateX(var(--toast-swipe-x)) scale(var(--toast-scale));
+  transition: none;
+}
+
+.toast-viewport[data-position-y="center"] .toast-viewport__item[data-swiping] {
+  transform: translateY(-50%) translateY(calc(var(--toast-translate-y) + var(--toast-swipe-y)))
+    translateX(var(--toast-swipe-x)) scale(var(--toast-scale));
+}
+
+.toast-viewport__item[data-swipe-out] {
+  pointer-events: none;
+}
+
+.toast-viewport__item[data-swipe-out][data-swipe-direction="right"] {
+  animation: toast-swipe-out-right var(--exit-200) forwards;
+}
+
+.toast-viewport__item[data-swipe-out][data-swipe-direction="left"] {
+  animation: toast-swipe-out-left var(--exit-200) forwards;
+}
+
+.toast-viewport__item[data-swipe-out][data-swipe-direction="up"] {
+  animation: toast-swipe-out-up var(--exit-200) forwards;
+}
+
+.toast-viewport__item[data-swipe-out][data-swipe-direction="down"] {
+  animation: toast-swipe-out-down var(--exit-200) forwards;
+}
+
+.toast-viewport[data-position-y="center"] .toast-viewport__item[data-swipe-out][data-swipe-direction="right"] {
+  animation: toast-swipe-out-right-center var(--exit-200) forwards;
+}
+
+.toast-viewport[data-position-y="center"] .toast-viewport__item[data-swipe-out][data-swipe-direction="left"] {
+  animation: toast-swipe-out-left-center var(--exit-200) forwards;
+}
+
+.toast-viewport[data-position-y="center"] .toast-viewport__item[data-swipe-out][data-swipe-direction="up"] {
+  animation: toast-swipe-out-up-center var(--exit-200) forwards;
+}
+
+.toast-viewport[data-position-y="center"] .toast-viewport__item[data-swipe-out][data-swipe-direction="down"] {
+  animation: toast-swipe-out-down-center var(--exit-200) forwards;
+}
+
+@keyframes toast-swipe-out-right {
+  from {
+    opacity: 1;
+    transform: translateY(var(--toast-translate-y)) translateX(var(--toast-swipe-x));
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(var(--toast-translate-y)) translateX(calc(var(--toast-swipe-x) + 100%));
+  }
+}
+
+@keyframes toast-swipe-out-left {
+  from {
+    opacity: 1;
+    transform: translateY(var(--toast-translate-y)) translateX(var(--toast-swipe-x));
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(var(--toast-translate-y)) translateX(calc(var(--toast-swipe-x) - 100%));
+  }
+}
+
+@keyframes toast-swipe-out-up {
+  from {
+    opacity: 1;
+    transform: translateY(calc(var(--toast-translate-y) + var(--toast-swipe-y)));
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--toast-translate-y) + var(--toast-swipe-y) - 100%));
+  }
+}
+
+@keyframes toast-swipe-out-down {
+  from {
+    opacity: 1;
+    transform: translateY(calc(var(--toast-translate-y) + var(--toast-swipe-y)));
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--toast-translate-y) + var(--toast-swipe-y) + 100%));
+  }
+}
+
+@keyframes toast-swipe-out-right-center {
+  from {
+    opacity: 1;
+    transform: translateY(-50%) translateY(var(--toast-translate-y)) translateX(var(--toast-swipe-x));
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-50%) translateY(var(--toast-translate-y)) translateX(calc(var(--toast-swipe-x) + 100%));
+  }
+}
+
+@keyframes toast-swipe-out-left-center {
+  from {
+    opacity: 1;
+    transform: translateY(-50%) translateY(var(--toast-translate-y)) translateX(var(--toast-swipe-x));
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-50%) translateY(var(--toast-translate-y)) translateX(calc(var(--toast-swipe-x) - 100%));
+  }
+}
+
+@keyframes toast-swipe-out-up-center {
+  from {
+    opacity: 1;
+    transform: translateY(-50%) translateY(calc(var(--toast-translate-y) + var(--toast-swipe-y)));
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-50%) translateY(calc(var(--toast-translate-y) + var(--toast-swipe-y) - 100%));
+  }
+}
+
+@keyframes toast-swipe-out-down-center {
+  from {
+    opacity: 1;
+    transform: translateY(-50%) translateY(calc(var(--toast-translate-y) + var(--toast-swipe-y)));
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-50%) translateY(calc(var(--toast-translate-y) + var(--toast-swipe-y) + 100%));
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Toast anatomy extensions owned by the stack: tone icon column, button row,
+// cancel control, loading spinner slot, and rich-color surfaces. Scoped under
+// .toast-viewport so hand-authored .toast cards keep the documented base anatomy.
+// -----------------------------------------------------------------------------
+
+.toast-viewport .toast[data-has-icon] {
+  grid-template-columns: auto var(--track-1fr) auto;
+}
+
+.toast-viewport .toast__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--dimension-20);
+  block-size: var(--dimension-20);
+}
+
+.toast-viewport .toast__icon .icon {
+  font-size: var(--dimension-20);
+}
+
+.toast-viewport .toast[data-message-tone="success"] .toast__icon {
+  color: var(--status-success);
+}
+
+.toast-viewport .toast[data-message-tone="warning"] .toast__icon {
+  color: var(--status-warning);
+}
+
+.toast-viewport .toast[data-message-tone="danger"] .toast__icon {
+  color: var(--status-error);
+}
+
+.toast-viewport .toast__buttons {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: var(--spacing-8);
+  justify-self: start;
+}
+
+.toast-viewport .toast[data-has-icon] .toast__buttons {
+  grid-column: 2;
+}
+
+.toast-viewport .toast__cancel {
+  @include typography.label-14-style;
+
+  min-block-size: var(--target-size-32);
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-12);
+  border: 0;
+  border-radius: var(--border-radius-6);
+  appearance: none;
+  background: var(--background-dim1);
+  color: var(--foreground-dim1);
+  cursor: pointer;
+
+  @include enforce-focus-visible;
+}
+
+.toast-viewport .toast__cancel:hover {
+  background: var(--state-hover-background);
+  color: var(--foreground-default);
+}
+
+// Status containers are translucent tints; a floating Toast keeps its opaque
+// base under the tint so page content never shows through.
+.toast-viewport .toast[data-rich-colors][data-message-tone="success"] {
+  background: linear-gradient(var(--status-success-container), var(--status-success-container)), var(--background-default);
+}
+
+.toast-viewport .toast[data-rich-colors][data-message-tone="warning"] {
+  background: linear-gradient(var(--status-warning-container), var(--status-warning-container)), var(--background-default);
+}
+
+.toast-viewport .toast[data-rich-colors][data-message-tone="danger"] {
+  background: linear-gradient(var(--status-error-container), var(--status-error-container)), var(--background-default);
+}
+
+@media (width <= 600px) {
+  .toast-viewport {
+    inline-size: auto;
+  }
+
+  .toast-viewport[data-position-x="left"],
+  .toast-viewport[data-position-x="right"],
+  .toast-viewport[data-position-x="center"] {
+    inset-inline-start: var(--spacing-16);
+    inset-inline-end: var(--spacing-16);
+  }
+
+  .toast-viewport[data-position-x="center"] {
+    transform: none;
+  }
+
+  .toast-viewport[data-position-y="top"] {
+    inset-block-start: var(--spacing-16);
+  }
+
+  .toast-viewport[data-position-y="bottom"] {
+    inset-block-end: var(--spacing-16);
+  }
+}

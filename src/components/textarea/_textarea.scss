@@ -1,0 +1,459 @@
+// =============================================================================
+// Textarea Component
+// Multi-line form control translated from shadcn Textarea.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../foundations/base/mixins" as mixins;
+@use "../../capabilities/surface/state" as surface-state;
+@use "../../capabilities/control-size" as control-size;
+@use "../../rules/focus-visible.rules" as *;
+@use "../../rules/text-entry-size.rules" as text-entry;
+@use "../../capabilities/size-context" as size-context;
+
+n-textarea {
+  display: block;
+  inline-size: var(--container-full);
+  min-inline-size: 0;
+}
+
+.textarea-field {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+// What the Textarea Field holds, said once on it and read by its parts through
+// style queries, so no rule on a part carries a :has().
+.textarea-field:has(> .textarea-label-row:not([hidden]) > .textarea-label:not(.textarea-label--visually-hidden, :empty, [hidden])) {
+  --_textarea-field-row-label: present;
+}
+
+// The textarea right after the visible label block: a visible label, or a
+// label row whose label shows.
+@mixin -after-label-block {
+  > .textarea-label:not(.textarea-label--visually-hidden, :empty, [hidden]) + .textarea {
+    @content;
+  }
+
+  @container style(--_textarea-field-row-label: present) {
+    > .textarea-label-row:not([hidden]) + .textarea {
+      @content;
+    }
+  }
+}
+
+// Keep the supporting-message cadence separate from the visible label block.
+// The field gap and this control inset resolve to spacing-14 at every size.
+.textarea-field:not([data-gap], [data-label-hidden]) {
+  @include -after-label-block {
+    margin-block-start: var(--spacing-6);
+  }
+}
+
+.textarea-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+
+.textarea-label {
+  // Control labels share Input and Field's Body-S / weight-400 contract.
+  @include typography.body-16-style;
+  @include typography.text-box-trim;
+
+  // Control-owned labels stay --foreground-default; focus is shown on the
+  // control boundary and the keyboard ring.
+  color: var(--foreground-default);
+}
+
+// Unavailable textareas keep the shared unavailable ink and never take focus ink.
+.textarea-field:has(> .textarea:is(:disabled, [data-disabled], [aria-disabled="true"])) {
+  --_textarea-field-disabled: present;
+}
+
+@container style(--_textarea-field-disabled: present) {
+  .textarea-field {
+    > .textarea-label,
+    > .textarea-label-row > .textarea-label {
+      color: var(--state-disabled-foreground);
+    }
+  }
+}
+
+.textarea-label--visually-hidden {
+  @include mixins.visually-hidden;
+}
+
+// required: Field's marker after the label text, hidden from the name.
+.textarea-required {
+  margin-inline-start: var(--spacing-4);
+}
+
+.textarea-supporting,
+.textarea-field > span:not(.textarea-label, .textarea-description) {
+  @include typography.body-14-style;
+  @include typography.text-box-trim;
+
+  color: var(--foreground-dim1);
+}
+
+// counter: the count stands after the field, at its end, on the line of the
+// supporting message when there is one. The field becomes two columns for
+// that line only; every other part still spans the field.
+.textarea-field[data-counter] {
+  grid-template-columns: minmax(0, var(--track-1fr)) auto;
+
+  > * {
+    grid-column: 1 / -1;
+  }
+
+  > .textarea-supporting {
+    grid-column: 1;
+  }
+
+  > .textarea-counter {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+
+.textarea-counter {
+  @include typography.body-14-style;
+  @include typography.text-box-trim;
+
+  color: var(--foreground-dim1);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+// Near the limit and past it. The numbers say it too, so ink is never the
+// only signal. The child selector outranks the field's rule for authored help.
+.textarea-field > .textarea-counter[data-counter-state="near"] {
+  color: var(--status-warning);
+}
+
+.textarea-field > .textarea-counter[data-counter-state="over"] {
+  color: var(--status-error);
+}
+
+// The sentence and the polite status are for assistive technology.
+.textarea-counter__label,
+.textarea-counter__status {
+  @include mixins.visually-hidden;
+}
+
+// Help shares the label's body size in dim3. With the 6/8/10 field
+// gap it sits 10/12/14 below the label. The gap and help's end inset resolve
+// to spacing-14 from the described label block to the control.
+:is(.textarea-label, .textarea-label-row) + .textarea-description {
+  margin-block-start: var(--spacing-4);
+}
+
+.textarea-description {
+  @include typography.body-16-style;
+  @include typography.text-box-trim;
+
+  margin-block-end: var(--spacing-8);
+  color: var(--foreground-dim3);
+}
+
+.textarea-field:not([data-gap]) > .textarea-description {
+  margin-block-end: var(--spacing-6);
+}
+
+.textarea {
+  @include typography.label-14-style-400;
+  @include text-entry.enforce-text-entry-size;
+
+  line-height: 1.6;
+  display: block;
+  width: var(--container-full);
+  // rows=2 default starting height (≈2 lines + padding). field-sizing: content
+  // ignores the native rows attribute, so this floor carries the start size;
+  // the rows attribute stays as the no-field-sizing fallback.
+  //
+  // --textarea-min-block-size / --textarea-max-block-size are the consumer-set
+  // height knobs (default: the rows floor and none). field-sizing: content sizes
+  // to content but stays clamped to [min, max], so setting both equal pins a
+  // fixed N-row field that scrolls; setting only the max caps auto-grow.
+  min-block-size: var(--textarea-min-block-size, var(--container-64));
+  max-block-size: var(--textarea-max-block-size, none);
+  padding-inline-start: var(--spacing-10);
+  padding-inline-end: var(--spacing-10);
+  padding-top: var(--spacing-8);
+  padding-bottom: var(--spacing-8);
+  border: var(--border-width-1) solid var(--border-a20);
+  @include control-size.rectangle-radius("16");
+
+  outline: var(--border-width-1) solid transparent;
+  outline-offset: 0;
+  // Surface field candidate; bare composition stays unfilled below.
+  background: var(--nanaos-internal-field-background, transparent);
+  color: var(--foreground-default);
+
+  // Auto-grow with content (shadcn parity). width: 100% must stay explicit:
+  // it pins the inline axis so field-sizing only grows the block axis.
+  // Browsers without field-sizing fall back to the rows attribute.
+  field-sizing: content;
+  resize: vertical;
+
+  @include enforce-focus-visible;
+
+  &::placeholder {
+    // a11y-contrast: placeholder is APCA Spot text (Lc 30);
+    // The composing surface owns the backdrop; verify placeholder contrast there.
+    color: var(--foreground-dim3);
+  }
+}
+
+// Pending text. The mirror shares the control's typography, padding,
+// and border box so its text lines up with the native text it re-colors; it
+// paints no surface or boundary of its own. The native textarea keeps carrying
+// value + pending, so growth, scrolling, and the accessible text stay native.
+.textarea-mirror {
+  @include typography.label-14-style-400;
+  @include text-entry.enforce-text-entry-size;
+
+  line-height: 1.6;
+  display: none;
+  padding-inline-start: var(--spacing-10);
+  padding-inline-end: var(--spacing-10);
+  padding-top: var(--spacing-8);
+  padding-bottom: var(--spacing-8);
+  border: var(--border-width-1) solid transparent;
+  overflow: hidden;
+  // Reserve the same scrollbar gutter as the pending control so both wrap
+  // text at one width wherever scrollbars take space.
+  scrollbar-gutter: stable;
+  pointer-events: none;
+  color: var(--foreground-default);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+// The text block is translated by the native scroll offset.
+.textarea-mirror__text {
+  display: block;
+}
+
+.textarea-mirror[data-bare] {
+  padding: 0;
+  border: none;
+}
+
+// The pending words are still arriving: dim3 italic at the body weight keeps
+// the native text's advance widths while marking the words provisional.
+.textarea-pending {
+  color: var(--foreground-dim3);
+  font-style: italic;
+}
+
+// The mirror sits on the control's own box through CSS anchor positioning.
+// Where anchors are unsupported the native text simply stays visible and the
+// pending words read as normal text.
+@supports (
+  (anchor-name: --textarea-control) and
+  (position-anchor: --textarea-control) and
+  (top: anchor(top)) and
+  (width: anchor-size(width))
+) {
+  .textarea-field {
+    position: relative;
+    anchor-scope: --textarea-control;
+  }
+
+  .textarea[data-pending] {
+    anchor-name: --textarea-control;
+    scrollbar-gutter: stable;
+    color: transparent;
+    caret-color: var(--foreground-default);
+  }
+
+  .textarea[data-pending] + .textarea-mirror {
+    position: absolute;
+    position-anchor: --textarea-control;
+    inset-block-start: anchor(top);
+    inset-inline-start: anchor(left);
+    inline-size: anchor-size(width);
+    block-size: anchor-size(height);
+    display: block;
+  }
+}
+
+// Rows axis — starting height before content growth, not a growth limit.
+// One line of label-14/1.6 plus padding sits under the 32px target-size rule,
+// so rows=1 floors at the target size instead of the bare line box.
+.textarea[data-rows="1"] {
+  min-block-size: var(--textarea-min-block-size, var(--target-size-32));
+}
+
+// Resize-handle axis — vertical is the base style (drag the corner handle to
+// grow the field); none removes the handle for fixed compositions. Auto-grow
+// via field-sizing stays on either way, so content never becomes unreachable.
+// disabled and bare keep their own resize: none below regardless of the axis.
+.textarea[data-resize-handle="none"] {
+  resize: none;
+}
+
+// Bare — embedded composition mode (e.g. Composer pattern). The composing
+// container must own the surface, padding, focus ring, and the 32px minimum
+// target; never use bare outside such a container. Auto-grow stays on the
+// textarea, so the container needs no replacement resize affordance.
+.textarea[data-bare] {
+  min-block-size: auto;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  resize: none;
+}
+
+.textarea[data-bare]:focus-visible {
+  // a11y-focus: delegated to the composing container required by data-bare.
+  outline: none;
+}
+
+.textarea:hover:not([data-bare], :disabled, [data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"]) {
+  border-color: var(--border-a40);
+}
+
+.textarea:focus:not([data-bare], :disabled, [data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"]) {
+  border-color: var(--border-a60);
+}
+
+:where(html[data-focus-source="pointer"]) .textarea:focus:not([data-bare], :disabled, [data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"]),
+.textarea:focus:not(:focus-visible, [data-bare], :disabled, [data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"]) {
+  @include surface-state.pointer-focus-border;
+}
+
+.textarea[data-invalid]:not([data-bare]),
+.textarea[aria-invalid="true"]:not([data-bare]) {
+  border-color: var(--status-error);
+}
+
+.textarea[data-invalid]:not([data-bare], :focus-visible),
+.textarea[aria-invalid="true"]:not([data-bare], :focus-visible) {
+  outline: var(--border-width-1) solid var(--status-error);
+  outline-offset: 0;
+}
+
+:where(html[data-focus-source="pointer"]) .textarea[data-invalid]:focus:not([data-bare]),
+:where(html[data-focus-source="pointer"]) .textarea[aria-invalid="true"]:focus:not([data-bare]) {
+  // a11y-focus: pointer-only; the error border remains visible and keyboard focus keeps its independent ring.
+  // Own this suppression so the layered package matches the catalog rule.
+  outline: none;
+}
+
+.textarea[data-invalid] ~ .textarea-supporting,
+.textarea[aria-invalid="true"] ~ .textarea-supporting {
+  color: var(--status-error);
+}
+
+// Read-only: the text keeps full ink, the fill is the read-only
+// state, and nothing invites typing: no caret, no placeholder, no resize
+// handle, the arrow pointer, and the resting edge through hover and pointer
+// focus. It stays a Tab stop with its keyboard ring, so the value can be
+// reached, read and copied. data-readonly is the readOnly prop alone: pending
+// words make the textarea read-only for a moment and keep the field. Bare
+// composition stays transparent.
+.textarea[data-readonly]:not([data-bare], :disabled, [data-disabled]) {
+  background: var(--state-readonly-background);
+  caret-color: transparent;
+  cursor: default;
+  resize: none;
+
+  &::placeholder {
+    color: transparent;
+  }
+}
+
+.textarea[data-readonly]:not([data-bare], :disabled, [data-disabled], [data-invalid], [aria-invalid="true"]):is(:hover, :focus) {
+  border-color: var(--border-a20);
+}
+
+.textarea[data-disabled],
+.textarea:disabled {
+  color: var(--state-disabled-foreground);
+  background: var(--state-disabled-background);
+  cursor: not-allowed;
+  resize: none;
+}
+
+// ── Sizes ─────────────────────────────────────────────────────
+// One map, three branches on .textarea-field: the explicit
+// `[data-size="N"]` copy, the omitted default 16 (the base that also paints
+// where style queries are missing), and
+// `@container style(--size-context: N)` for an omitted field inside a context.
+// A missing key leaves that size to the unsized base rule above.
+$textarea-sizes: (
+  "14": (
+    body: "body-14", supporting: "body-12", gap: var(--spacing-6), label-inset: var(--spacing-8),
+    min-block-size: var(--container-64), one-row-block-size: var(--dimension-40),
+    padding-block: var(--spacing-8),
+    label-row-gap: var(--spacing-6), described-end: var(--spacing-8), description-end: var(--spacing-8),
+  ),
+  "16": (
+    body: "body-16", supporting: "body-14", gap: var(--spacing-8),
+    min-block-size: var(--container-72), one-row-block-size: var(--dimension-48),
+    padding-block: var(--spacing-10),
+    label-row-gap: var(--spacing-8), described-end: var(--spacing-8), description-end: var(--spacing-6),
+  ),
+  "18": (
+    body: "body-18", supporting: "body-16", gap: var(--spacing-10), label-inset: var(--spacing-4),
+    min-block-size: var(--container-80), one-row-block-size: var(--dimension-56),
+    padding-block: var(--spacing-12),
+    label-row-gap: var(--spacing-10), described-end: var(--spacing-10), description-end: var(--spacing-4),
+  ),
+);
+
+.textarea-field {
+  @include size-context.branches($default: "16") using ($size) {
+    $values: map.get($textarea-sizes, $size);
+    $body: meta.get-mixin("#{map.get($values, body)}-style", "typography");
+
+    gap: map.get($values, gap);
+    .textarea-label { @include meta.apply($body); }
+
+    &:not([data-gap], [data-label-hidden]) {
+      @include -after-label-block {
+        margin-block-start: map.get($values, label-inset);
+      }
+    }
+
+    .textarea:not([data-bare]) {
+      @include control-size.rectangle-radius($size);
+
+      min-block-size: var(--textarea-min-block-size, #{map.get($values, min-block-size)});
+    }
+
+    :is(.textarea, .textarea-mirror):not([data-bare]) {
+      @include control-size.text-inset($size);
+
+      padding-block: map.get($values, padding-block);
+    }
+
+    :is(.textarea, .textarea-mirror) {
+      @include meta.apply($body);
+      @if $size == "14" { @include text-entry.enforce-text-entry-size; }
+    }
+
+    .textarea[data-rows="1"]:not([data-bare]) {
+      min-block-size: var(--textarea-min-block-size, #{map.get($values, one-row-block-size)});
+    }
+
+    .textarea-label-row { gap: map.get($values, label-row-gap); }
+    :is(.textarea-supporting, .textarea-counter) { @include meta.apply(meta.get-mixin("#{map.get($values, supporting)}-style", "typography")); }
+    .textarea:not([data-bare]) ~ :is(.textarea-supporting, .textarea-counter) { @include control-size.supporting-inset($size); }
+
+    .textarea-description {
+      @include meta.apply($body);
+
+      margin-block-end: map.get($values, described-end);
+    }
+
+    &:not([data-gap]) > .textarea-description { margin-block-end: map.get($values, description-end); }
+  }
+}

@@ -1,0 +1,38 @@
+// Registered pattern hosts participate in layout. Adopted catalog roots keep their existing layout box.
+:where(n-carousel,
+  n-configuration,
+  n-content-blocks,
+  n-content-layout,
+  n-footer,
+  n-form,
+  n-gallery,
+  n-header,
+  n-lightbox,
+  n-playground,
+  n-search,
+  n-search-dialog,
+  n-selection-list,
+  n-sidebar,
+  n-subscribe,
+  n-worksheet) {
+  display: block;
+}
+
+:where(n-carousel[data-pattern-adopt],
+  n-configuration[data-pattern-adopt],
+  n-content-blocks[data-pattern-adopt],
+  n-content-layout[data-pattern-adopt],
+  n-footer[data-pattern-adopt],
+  n-form[data-pattern-adopt],
+  n-gallery[data-pattern-adopt],
+  n-header[data-pattern-adopt],
+  n-lightbox[data-pattern-adopt],
+  n-playground[data-pattern-adopt],
+  n-search[data-pattern-adopt],
+  n-search-dialog[data-pattern-adopt],
+  n-selection-list[data-pattern-adopt],
+  n-sidebar[data-pattern-adopt],
+  n-subscribe[data-pattern-adopt],
+  n-worksheet[data-pattern-adopt]) {
+  display: contents;
+}

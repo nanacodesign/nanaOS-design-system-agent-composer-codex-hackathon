@@ -1,0 +1,33 @@
+{
+  "id": "g16/headline:24/body:16:dim3",
+  "name": "Form title and description",
+  "description": "The Form title and optional supporting description use a shared Text Composition. Field Set uses its own size-aware header composition.",
+  "category": "heading",
+  "purpose": ["form introduction", "task title", "supporting description"],
+  "gap": "16",
+  "slots": [
+    {
+      "id": "headline",
+      "kind": "typography",
+      "role": "headline",
+      "size": "24",
+      "foreground": "default",
+      "element": "strong",
+      "contentKey": "headline"
+    },
+    {
+      "id": "body",
+      "kind": "typography",
+      "role": "body",
+      "size": "16",
+      "foreground": "dim3",
+      "element": "span",
+      "contentKey": "body"
+    }
+  ],
+  "copy": {
+    "headline": "Form",
+    "body": "Enter your information to continue."
+  },
+  "keywords": ["form", "introduction", "title", "description", "headline", "body"]
+}

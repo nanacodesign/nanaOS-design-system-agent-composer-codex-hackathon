@@ -1,0 +1,334 @@
+@use "../../components/field/field-shared-mixins" as field;
+@use "../../capabilities/interaction/dim-siblings" as dim-siblings;
+@use "../../foundations/base/mixins";
+@use "presentation";
+
+// =============================================================================
+// Content Blocks pattern
+//
+// Notion-style document blocks. `data-kind` describes document meaning rather
+// than the lower-level component used to render it. Typography roles come from
+// Typography Semantics, image and video geometry comes from Media Capability,
+// and interactive/rich blocks compose existing components through public APIs.
+// =============================================================================
+
+.content-block {
+  min-inline-size: var(--dimension-0);
+  margin: var(--spacing-0);
+  box-sizing: border-box;
+}
+
+// Canonical document text shares the finished Content Layout article scale.
+// Unmarked blocks use size 16; explicit sizes work without a Layout parent.
+@each $kind in presentation.$text-kinds {
+  $selector: '[data-kind="#{$kind}"]';
+
+  .content-block#{$selector} {
+    @include presentation.text($kind);
+    @include presentation.text-box($kind);
+
+    overflow-wrap: anywhere;
+  }
+
+  @each $size in presentation.$text-sizes {
+    .content-block#{$selector}[data-content-size="#{$size}"] {
+      @include presentation.text($kind, $size);
+    }
+  }
+
+  // An unmarked block reads the nearest size context; 16 is its base.
+  @each $size in presentation.$text-sizes {
+    @if $size != "16" {
+      @container style(--size-context: #{$size}) {
+        .content-block#{$selector}:not([data-content-size]) {
+          @include presentation.text($kind, $size);
+        }
+      }
+    }
+  }
+}
+
+@each $heading-size, $rank in presentation.$heading-sizes {
+  .content-block[data-heading-size="#{$heading-size}"] {
+    @include presentation.heading-size($heading-size);
+  }
+  @each $size in presentation.$text-sizes {
+    .content-block[data-heading-size="#{$heading-size}"][data-content-size="#{$size}"] {
+      @include presentation.heading-size($heading-size, $size);
+    }
+  }
+
+  @each $size in presentation.$text-sizes {
+    @if $size != "16" {
+      @container style(--size-context: #{$size}) {
+        .content-block[data-heading-size="#{$heading-size}"]:not([data-content-size]) {
+          @include presentation.heading-size($heading-size, $size);
+        }
+      }
+    }
+  }
+}
+
+.compact-bulleted-list,
+.compact-numbered-list,
+// Checkbox rows are as tall as their marks with outset targets, so items keep
+// the shared choice option gap between them.
+.to-do-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(#{field.$choice-option-gap});
+}
+
+.compact-bulleted-list,
+.compact-numbered-list {
+  margin-top: var(--spacing-0);
+  margin-bottom: var(--spacing-0);
+  padding-inline-start: var(--spacing-0);
+  list-style: none;
+}
+
+.compact-bulleted-list > li,
+.compact-numbered-list > li {
+  display: grid;
+  grid-template-columns: var(--dimension-20) minmax(0, var(--track-1fr));
+  align-items: start;
+  column-gap: var(--spacing-8);
+}
+
+.compact-bulleted-list > li::before,
+.compact-numbered-list > li::before {
+  grid-column: 1;
+  color: currentColor;
+  text-align: center;
+}
+
+.compact-bulleted-list > li::before {
+  content: "•";
+}
+
+.compact-numbered-list {
+  counter-reset: compact-numbered-list-item;
+}
+
+.compact-numbered-list > li {
+  counter-increment: compact-numbered-list-item;
+}
+
+.compact-numbered-list > li::before {
+  content: counter(compact-numbered-list-item) ".";
+}
+
+.content-block__text {
+  grid-column: 2;
+  min-inline-size: var(--dimension-0);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.to-do-list > n-checkbox {
+  display: flex;
+}
+
+// A read-only check list for article content: a native list whose items are
+// Checkbox class markup made inert, so it shows which items are done before
+// and without script. Each item keeps its intrinsic width, as an n-checkbox
+// host does, and a visually hidden word says its state.
+ul.to-do-list {
+  margin-block-start: var(--spacing-0);
+  margin-block-end: var(--spacing-0);
+  padding-inline-start: var(--spacing-0);
+  list-style: none;
+}
+
+.to-do-list > .checkbox-field {
+  align-self: flex-start;
+}
+
+.to-do-list__state {
+  @include mixins.visually-hidden;
+}
+
+// Collapsible List: a native list with one Collapsible per item, such as the
+// questions of an FAQ. The list owns only its own box: no markers, and the
+// shared list item gap between items. Each Collapsible keeps its trigger,
+// typography and motion. A div[role=list] root with n-collapsible children
+// takes the same column.
+.collapsible-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-block-list-item-gap, var(--spacing-12));
+  min-inline-size: var(--dimension-0);
+  margin-block-start: var(--spacing-0);
+  margin-block-end: var(--spacing-0);
+  padding-inline-start: var(--spacing-0);
+  list-style: none;
+}
+
+.collapsible-list > li {
+  display: block;
+  min-inline-size: var(--dimension-0);
+}
+
+// Before its script, an n-collapsible with an authored trigger shows the
+// question and its answer one after the other, so the page reads in full.
+// The answer keeps the paragraph gap under its question until the element
+// takes over.
+.collapsible-list n-collapsible:not(:defined) > [slot="trigger"] ~ * {
+  margin-block-start: var(--spacing-8);
+  margin-block-end: var(--spacing-0);
+}
+
+// The answer is showing, so the chevron takes Collapsible's open turn.
+.collapsible-list n-collapsible:not(:defined) > [slot="trigger"] .collapsible__indicator {
+  transform: rotate(var(--collapsible-indicator-open-rotation));
+}
+
+// A Bulleted or Numbered List block is a document list: .content-block with
+// data-kind, and no list class. It has native markers in the 24px gutter and
+// the size-related item gap. Its outer margins belong to the surrounding
+// layout. The compact list above, with drawn markers in a 20px rail, is
+// .compact-bulleted-list and .compact-numbered-list.
+.content-block:is([data-kind="bulleted-list"], [data-kind="numbered-list"]) {
+  @include presentation.text(body);
+  @include presentation.list-values;
+  @include presentation.list-flow;
+
+  margin-block: var(--spacing-0);
+}
+
+@each $size in presentation.$text-sizes {
+  .content-block:is([data-kind="bulleted-list"], [data-kind="numbered-list"])[data-content-size="#{$size}"] {
+    @include presentation.text(body, $size);
+    @include presentation.list-values($size);
+  }
+}
+
+// data-dim-siblings="50" or "30": a list of links lowers every other item,
+// marker included, while one item's link is hovered or holds keyboard focus
+// (the Dim Siblings capability, as on List). The links keep their own inline
+// link styling.
+$list-dim-root: '.content-block:is([data-kind="bulleted-list"], [data-kind="numbered-list"]):is([data-dim-siblings="50"], [data-dim-siblings="30"])';
+
+#{$list-dim-root} > li {
+  transition: opacity var(--enter-200);
+}
+
+@include dim-siblings.dim($list-dim-root, "> li", within);
+
+// Illustrated List: one decorative picture beside each item's words, picture
+// first, in a 6:5 frame, with one gap between every item's words. data-split
+// sets the columns as picture : words (1-2 by default, or 1-1); a list 600px
+// or narrower stacks the picture, centred, above its words.
+.illustrated-list {
+  container: illustrated-list / inline-size;
+  display: grid;
+  gap: var(--spacing-40);
+  margin-block: var(--spacing-0);
+  padding: var(--spacing-0);
+  list-style: none;
+}
+
+// Picture and words start at the top of their row, so each picture starts
+// level with its lead term.
+.illustrated-list__item {
+  display: grid;
+  grid-template-columns: minmax(0, var(--track-1fr)) minmax(0, var(--track-2fr));
+  align-items: start;
+  gap: var(--spacing-40);
+  margin: var(--spacing-0);
+}
+
+.illustrated-list[data-split="1-1"] > .illustrated-list__item {
+  grid-template-columns: repeat(2, minmax(0, var(--track-1fr)));
+}
+
+// Every picture sits in one 6:5 frame as wide as its column, so every picture
+// takes the same box whatever its drawing's shape. 6:5 is tall enough for an
+// item of about 55 words beside it at 1-2. The
+// frame's child fills it; an img, svg or video keeps its own ratio inside,
+// centred (contain), and a drawn figure scales itself to the frame.
+.illustrated-list__picture {
+  display: grid;
+  grid-template: minmax(0, var(--track-1fr)) / minmax(0, var(--track-1fr));
+  aspect-ratio: 6 / 5;
+  min-inline-size: var(--dimension-0);
+  min-block-size: var(--dimension-0);
+
+  > *,
+  > picture > img {
+    inline-size: var(--container-full);
+    block-size: var(--container-full);
+    object-fit: contain;
+  }
+
+  > picture > img { display: block; }
+}
+
+.illustrated-list__text {
+  min-inline-size: var(--dimension-0);
+  max-inline-size: var(--lane-600);
+  margin: var(--spacing-0);
+  text-wrap: pretty;
+
+  // The lead term of each item is a reading strong: presentation.text(body)
+  // paints it at dim1, one step brighter than its words.
+}
+
+@container illustrated-list (width <= 600px) {
+  .illustrated-list__item,
+  .illustrated-list[data-split="1-1"] > .illustrated-list__item {
+    grid-template-columns: minmax(0, var(--track-1fr));
+    gap: var(--spacing-12);
+  }
+
+  // A stacked picture keeps its frame at most 280 wide, centred over its words.
+  .illustrated-list__picture {
+    justify-self: center;
+    inline-size: var(--container-full);
+    max-inline-size: var(--container-280);
+  }
+}
+
+// While pictures sit beside their words, the words set each row's height, so
+// every item's words end --spacing-96 above the next item's. A picture taller
+// than its words hangs into that gap (its negative end margin keeps 72px of it
+// out of the row's height) and still ends --spacing-24 above the next picture,
+// so only words shorter than the picture less 72px leave a taller row. The last
+// picture keeps its whole height in the list. A container cannot query itself,
+// so the block that holds the list (Content Layout's block or n-content-blocks,
+// as wide as the list) answers its width; a stacked list keeps each item's own
+// height and its --spacing-40 gaps.
+:is(.content-layout__block, n-content-blocks):has(> .illustrated-list) {
+  container: illustrated-list-host / inline-size;
+}
+
+@container illustrated-list-host (width > 600px) {
+  .illustrated-list {
+    gap: var(--spacing-96);
+  }
+
+  .illustrated-list__item:not(:last-child) > .illustrated-list__picture {
+    margin-block-end: calc(var(--spacing-24) - var(--spacing-96));
+  }
+}
+
+.content-block[data-kind="illustrated-list"] {
+  @include presentation.text(body);
+}
+
+@each $size in presentation.$text-sizes {
+  .content-block[data-kind="illustrated-list"][data-content-size="#{$size}"] {
+    @include presentation.text(body, $size);
+  }
+}
+
+.content-blocks-playground {
+  place-items: stretch;
+  inline-size: min(var(--lane-full), var(--lane-600));
+
+  // Illustrated List sets picture and words side by side only above its 600
+  // container, so it takes the whole Playground lane to show that row.
+  &:has(> n-content-blocks > [data-kind="illustrated-list"]) {
+    inline-size: var(--container-full);
+  }
+}

@@ -1,0 +1,839 @@
+{
+  "_generated": "Generated from src/components/combobox/combobox.recipe.ts. Do not edit by hand.",
+  "name": "Combobox",
+  "slug": "combobox",
+  "reconciliation": {
+    "signals": [
+      "combobox",
+      "autocomplete",
+      "typeahead",
+      "autosuggest"
+    ]
+  },
+  "tag": "n-combobox",
+  "description": "Input combined with a filterable listbox of predefined items, or of options a server search returns while the person types.",
+  "version": "2.0.0",
+  "source": "src/components/combobox/combobox.recipe.ts",
+  "summary": "Searchable input with selectable options, grouped lists, and keyboard navigation. Hover and focus emphasize the control boundary. The label keeps a steady color whether the control supplies it or Field supplies it.",
+  "props": [
+    {
+      "name": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Base text size; padding and internal spacing grow with the selected size. An omitted size follows the nearest size context, else 16."
+    },
+    {
+      "name": "slots",
+      "type": "string",
+      "default": "",
+      "description": "Visible label, start-icon, and optional clear-action. Omitted or blank shows the label only; none hides the visible label. The input, selected chips, popup trigger, and selection indicators retain their state semantics."
+    },
+    {
+      "name": "surface",
+      "attribute": "surface",
+      "type": [
+        "outlined",
+        "elevated",
+        "transparent"
+      ],
+      "default": "elevated",
+      "description": "Shared container surface: outlined uses a border, elevated uses a quiet border and soft shadow, and transparent removes background, border, and shadow. Placement and item styling are independent."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Choose a fruit",
+      "description": "Visible input label."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "",
+      "description": "Optional help that describes the choice. Rendered below the label and before the control, and connected as the input's accessible description. Blank or whitespace-only values render nothing."
+    },
+    {
+      "name": "items",
+      "type": "string",
+      "default": "Apple,Banana,Orange,Mango",
+      "description": "Comma-separated selectable items."
+    },
+    {
+      "name": "options",
+      "type": "Array<{ label: string; value?: string }>",
+      "systemIndex": true,
+      "playgroundControl": false,
+      "description": "Structured options: React passes an array, HTML can pass a JSON string. Once set it replaces items, and an empty array is an empty list (the empty text shows). value is the id the Combobox reports and defaults to a slug of the label; a value never holds a comma. Replace options at any time: an open popup keeps focus, the typed text and the highlight on an option that is still offered."
+    },
+    {
+      "name": "selectedOptions",
+      "attribute": "selected-options",
+      "type": "Array<{ label: string; value?: string }>",
+      "systemIndex": true,
+      "description": "Labels for selected values that are not among the current options, in the shape of options. A field whose options come from a search passes the records it already holds, so the single value and every chip read by name. A choice made in the list keeps its label without it. The HTML attribute is selected-options."
+    },
+    {
+      "name": "filter",
+      "type": [
+        "contains",
+        "none"
+      ],
+      "default": "contains",
+      "systemIndex": true,
+      "description": "How typing narrows the list. contains keeps the options whose label holds the typed text. none shows the options as given, for a consumer that searches itself (a server) and replaces options after combobox-query-change."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": false,
+      "systemIndex": true,
+      "description": "The consumer is loading options. The popup shows a Spinner with loadingText, under results still on screen or in place of the empty text; the listbox carries aria-busy and the status region says loadingText."
+    },
+    {
+      "name": "loadingText",
+      "attribute": "loading-text",
+      "type": "string",
+      "default": "Loading…",
+      "systemIndex": true,
+      "playgroundControl": false,
+      "description": "Text beside the Spinner and in the status while loading. The HTML attribute is loading-text."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "e.g. Apple",
+      "description": "Input placeholder."
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "",
+      "description": "Optional Material Symbols name rendered as a leading control addon when slots includes start-icon."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "description": "Selected item id. With multiSelect, use comma-separated item ids."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "",
+      "description": "Initial selected item id or label. With multiSelect, use comma-separated values."
+    },
+    {
+      "name": "emptyText",
+      "type": "string",
+      "default": "",
+      "description": "Empty state text rendered when filtering returns no items. When omitted, Combobox derives 'No [items] found.' from the label."
+    },
+    {
+      "name": "createLabel",
+      "attribute": "create-label",
+      "type": "string",
+      "default": "",
+      "systemIndex": true,
+      "playgroundControl": false,
+      "description": "A nonempty label adds a final create action to the listbox, including during loading and empty results. Activating it requests creation with the typed query."
+    },
+    {
+      "name": "createQueryLabel",
+      "attribute": "create-query-label",
+      "type": "string",
+      "default": "Create “{query}”…",
+      "systemIndex": true,
+      "playgroundControl": false,
+      "description": "Label for the final create action while typing. Each {query} is replaced by the search text. An empty template uses createLabel."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the listbox is open."
+    },
+    {
+      "name": "multiSelect",
+      "type": "boolean",
+      "default": false,
+      "description": "Select more than one value: render the selected values as removable chips and keep the popup open while selecting. The HTML attribute is multi-select."
+    },
+    {
+      "name": "autoHighlight",
+      "type": "boolean",
+      "default": false,
+      "description": "Highlight the first filtered option automatically while searching."
+    },
+    {
+      "name": "allowCustomValue",
+      "type": "boolean",
+      "default": false,
+      "description": "In single-selection mode, allow an unlisted typed value to be committed on Enter or blur. Listed options retain their existing identifiers."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark the control invalid using aria-invalid and data-invalid."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the input and buttons."
+    }
+  ],
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "textTypography",
+    "relations": {
+      "rectangleRadius": {
+        "kind": "semantic-token",
+        "family": "border-radius",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--border-radius-6",
+          "16": "--border-radius-8",
+          "18": "--border-radius-8"
+        },
+        "note": "Default rectangular corners follow size; explicit radius, round shapes, and joined interior corners retain their own geometry."
+      },
+      "frame": {
+        "kind": "semantic-token",
+        "family": "dimension",
+        "progression": "strict",
+        "values": {
+          "14": "--dimension-32",
+          "16": "--dimension-40",
+          "18": "--dimension-44"
+        }
+      },
+      "textTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        }
+      },
+      "contentGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-6",
+          "16": "--spacing-8",
+          "18": "--spacing-10"
+        },
+        "note": "Outer grid row gap for metadata; the label block uses additional semantic margins to keep its control boundary fixed."
+      },
+      "labelControlGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--spacing-14",
+          "16": "--spacing-14",
+          "18": "--spacing-14"
+        },
+        "note": "The visible label block, including an optional description, sits 14px above the control at every public size."
+      }
+    },
+    "invariants": {
+      "activationTarget": "--target-size-32"
+    },
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the combobox: label, description, control frame and text, popup and option rectangles",
+      "markers": [
+        ".combobox[data-size=\"{size}\"]"
+      ]
+    }
+  },
+  "variants": {
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "surface": [
+      "outlined",
+      "elevated",
+      "transparent"
+    ],
+    "state": [
+      "closed",
+      "open"
+    ],
+    "filter": [
+      "contains",
+      "none"
+    ]
+  },
+  "playgroundDefaults": {
+    "surface": "elevated"
+  },
+  "defaults": {
+    "size": "16",
+    "surface": "elevated",
+    "label": "Choose a fruit",
+    "items": "Apple,Banana,Orange,Mango",
+    "placeholder": "e.g. Apple",
+    "icon": "",
+    "value": "",
+    "defaultValue": "",
+    "emptyText": "",
+    "createLabel": "",
+    "createQueryLabel": "Create “{query}”…",
+    "description": "",
+    "open": "false",
+    "autoHighlight": "false",
+    "filter": "contains",
+    "loading": "false",
+    "loadingText": "Loading…"
+  },
+  "previewGroupOrder": [
+    "Interaction",
+    "Selection",
+    "Server search",
+    "Popup",
+    "Control",
+    "Behavior",
+    "State"
+  ],
+  "contentSlots": {
+    "values": [
+      "label",
+      "start-icon",
+      "clear-action"
+    ],
+    "defaults": [
+      "label"
+    ],
+    "allowEmpty": true
+  },
+  "slots": [
+    {
+      "name": "control",
+      "description": "Control shell containing the input, optional chips, clear action, and trigger action.",
+      "className": "combobox__control",
+      "element": "div"
+    },
+    {
+      "name": "control-addon",
+      "description": "Inline icon addon inside the control, aligned before the combobox input.",
+      "className": "combobox__control-addon",
+      "element": "span"
+    },
+    {
+      "name": "clear",
+      "description": "Clear selection action rendered in place of the trigger when slots includes clear-action and a selected value exists.",
+      "className": "combobox__clear",
+      "element": "button"
+    },
+    {
+      "name": "trigger",
+      "description": "Popup trigger action with a chevron_right icon rotated by CSS.",
+      "className": "combobox__trigger",
+      "element": "button"
+    },
+    {
+      "name": "chips",
+      "description": "Multi-select value area containing removable chips and the combobox input.",
+      "className": "combobox__value",
+      "element": "span"
+    },
+    {
+      "name": "popup",
+      "description": "Overlay surface containing the empty state or listbox.",
+      "className": "combobox__popup",
+      "element": "div"
+    },
+    {
+      "name": "listbox",
+      "description": "ARIA listbox container for selectable options.",
+      "className": "combobox__listbox",
+      "element": "div"
+    },
+    {
+      "name": "option",
+      "description": "ARIA option row inside the listbox.",
+      "className": "combobox__option",
+      "element": "div"
+    },
+    {
+      "name": "option-text",
+      "description": "Text label inside an option, with overflow handling.",
+      "className": "combobox__option-text",
+      "element": "span"
+    },
+    {
+      "name": "option-indicator",
+      "description": "Selected-state marker inside an option. The Web Component renders this automatically for selected options.",
+      "className": "combobox__option-indicator",
+      "element": "span"
+    },
+    {
+      "name": "option-group",
+      "description": "ARIA group wrapper for related options.",
+      "className": "combobox__option-group",
+      "element": "div"
+    },
+    {
+      "name": "option-group-label",
+      "description": "Section heading inside grouped option lists.",
+      "className": "combobox__option-group-label",
+      "element": "div"
+    },
+    {
+      "name": "option-group-body",
+      "description": "Presentation-only body used to apply grouped option spacing without adding extra ARIA semantics.",
+      "className": "combobox__option-group-body",
+      "element": "div"
+    },
+    {
+      "name": "separator",
+      "description": "Visual divider between option groups using .combobox__separator. Static markup only.",
+      "className": "combobox__separator",
+      "element": "div"
+    },
+    {
+      "name": "empty",
+      "description": "Optional empty state content when filtering produces no results.",
+      "className": "combobox__empty",
+      "element": "div"
+    },
+    {
+      "name": "loading",
+      "description": "Presentation row shown while loading: one Spinner and the loading text. It is aria-hidden; the listbox carries aria-busy and the status region speaks.",
+      "className": "combobox__loading",
+      "element": "div"
+    }
+  ],
+  "markup": {
+    "compositionTrees": [
+      {
+        "name": "Combobox",
+        "description": "Input-as-search combobox anatomy.",
+        "lines": [
+          "Combobox",
+          "├─ label",
+          "├─ control",
+          "│  ├─ control-addon (optional)",
+          "│  ├─ chips / value (multi-select)",
+          "│  │  └─ chip-remove",
+          "│  ├─ input",
+          "│  └─ actions",
+          "│     ├─ clear (optional)",
+          "│     └─ trigger",
+          "├─ status (aria-live)",
+          "└─ positioner",
+          "   └─ popup",
+          "      ├─ listbox",
+          "      │  ├─ option",
+          "      │  │  ├─ option-text",
+          "      │  │  └─ option-indicator (selected)",
+          "      │  ├─ option-group",
+          "      │  │  ├─ option-group-label",
+          "      │  │  └─ option-group-body",
+          "      │  │     └─ option",
+          "      │  └─ separator",
+          "      ├─ empty",
+          "      └─ loading (Spinner + text, while loading)"
+        ]
+      }
+    ]
+  },
+  "tokens": {},
+  "states": [
+    "closed",
+    "open",
+    "selected",
+    "highlighted",
+    "focus-visible",
+    "disabled",
+    "invalid",
+    "empty",
+    "loading"
+  ],
+  "capabilities": {
+    "surface": {
+      "containerStyle": {
+        "source": "src/capabilities/surface/container-style/_index.scss",
+        "tokenSource": "src/foundations/semantics/surface/container-style.json",
+        "attribute": "data-container-surface",
+        "values": [
+          "outlined",
+          "elevated",
+          "transparent"
+        ],
+        "default": "elevated",
+        "tokens": {
+          "outlined": [
+            "--container-outlined-border",
+            "--container-outlined-shadow"
+          ],
+          "elevated": [
+            "--container-elevated-border",
+            "--container-elevated-shadow"
+          ],
+          "transparent": [
+            "--container-transparent-border",
+            "--container-transparent-shadow"
+          ]
+        }
+      },
+      "surfaceState": {
+        "source": "src/capabilities/surface/state/_index.scss",
+        "selector": ".combobox__option",
+        "states": [
+          "selected",
+          "hover",
+          "pressing",
+          "disabled"
+        ],
+        "selection": "data-selected is committed selection; keyboard data-highlighted adds an independent inset ring.",
+        "validation": "The control error border survives hover and focus while its standard keyboard ring remains independent."
+      }
+    },
+    "interaction": {
+      "nativeControl": "input",
+      "roles": [
+        "combobox",
+        "listbox",
+        "option",
+        "group"
+      ],
+      "keyboard": [
+        "ArrowDown",
+        "ArrowUp",
+        "Home",
+        "End",
+        "Enter",
+        "Escape",
+        "Tab",
+        "Backspace",
+        "Delete"
+      ],
+      "event": "combobox-change",
+      "queryEvent": "combobox-query-change",
+      "scrollEdge": {
+        "runtime": "interaction/scroll-edge",
+        "enabledBy": "scrollable options in an open popup"
+      },
+      "stateSync": [
+        "data-open",
+        "data-selected",
+        "data-highlighted",
+        "data-disabled",
+        "data-invalid",
+        "aria-expanded",
+        "aria-controls",
+        "aria-activedescendant",
+        "aria-selected",
+        "aria-invalid",
+        "aria-busy",
+        "data-loading"
+      ]
+    },
+    "overlay": {
+      "positioning": {
+        "strategy": "fixed",
+        "anchor": "control",
+        "placement": "bottom-start",
+        "matchWidth": true,
+        "firstFrame": "measure-before-open"
+      },
+      "dismiss": {
+        "escapeKey": true,
+        "outsidePress": true
+      },
+      "modal": false
+    },
+    "motion": {
+      "enter": {
+        "hook": "presence-attr",
+        "semantic": "enter-150"
+      },
+      "exit": {
+        "hook": "presence-attr",
+        "semantic": "exit-150"
+      },
+      "reducedMotion": "instant"
+    }
+  },
+  "accessibility": {
+    "ariaRequirements": [
+      "Actual focus emphasizes the control boundary independently of focus-visible. Label color stays --foreground-default in every usable state; disabled label colors and explicit validation boundaries keep their existing priority. External Field labels retain their Field association.",
+      "Input uses role='combobox', aria-autocomplete='list', aria-haspopup='listbox', aria-expanded, and aria-controls.",
+      "aria-controls points at a stable listbox id whenever the popup is open, so the empty state remains a controllable region. aria-activedescendant is only emitted while an option is highlighted.",
+      "Listbox container is named through aria-labelledby pointing at the visible combobox label.",
+      "An optional description is connected to the input with aria-describedby. The control adds and removes only its own reference and preserves Field or consumer references.",
+      "Listbox renders even when filtering produces zero options, so the empty announcement keeps a target for assistive tech.",
+      "Options use role='option' and aria-selected.",
+      "Highlighted option is mirrored through aria-activedescendant on the input.",
+      "Filtered result count is announced through a visually-hidden role='status' aria-live='polite' region, debounced ~300ms during typing to avoid spamming assistive tech.",
+      "Selection commit announces '{label} selected' (single) or '{label} added' / '{label} removed' (multi-select) through the same status region.",
+      "Chip removal with multi-select announces '{label} removed' through the same status region for screen-reader feedback.",
+      "The popup does not open from input focus alone; it opens on click, ArrowDown/ArrowUp, or typing — so tabbing through the field does not trigger status announcements.",
+      "Internal trigger, clear, and chip-remove buttons use tabindex='-1' so the combobox stays a single tab stop.",
+      "Clear button has an explicit aria-label when slots includes clear-action and replaces the trigger while a single-select value exists.",
+      "Invalid status mirrors data-invalid with aria-invalid='true' on the input. Its error border survives hover and pointer or keyboard focus; keyboard focus keeps the independent standard ring.",
+      "Multiple selection chips expose remove buttons with item-specific aria-label values.",
+      "While loading, the listbox carries aria-busy='true' and the status region says loadingText; when loading ends it says the option count or the empty text. The Spinner row is aria-hidden so the state is said once.",
+      "With filter='none' the status does not count the options on screen while the person types: they answer the previous text. It speaks when loading starts or when the options are replaced."
+    ],
+    "minTargetSize": "{target-size.semantic.32}",
+    "requiresFocusVisible": true,
+    "keyboard": {
+      "input.ArrowDown": "Open the list and move to the next option.",
+      "input.ArrowUp": "Open the list and move to the previous option.",
+      "input.Home": "Move to the first filtered option.",
+      "input.End": "Move to the last filtered option.",
+      "input.Enter": "Select the highlighted option.",
+      "input.Escape": "Close the list.",
+      "input.Backspace": "When the chips input is empty, remove the last selected chip.",
+      "input.Delete": "When the chips input is empty, remove the last selected chip."
+    }
+  },
+  "packageTypes": [
+    "ComboboxChangeDetail",
+    "ComboboxQueryChangeDetail",
+    "ComboboxCreateDetail",
+    "ComboboxOption"
+  ],
+  "previewCss": "\n.data-table__preview-items:has(.combobox[data-open]),\n.data-table__preview-items:has(.combobox[data-open]) {\n  align-items: flex-start;\n  min-block-size: var(--container-400);\n}\n  ",
+  "constraints": [
+    "The enabled control shell paints the Surface field candidate at rest, hover, focus, readonly, and validation states, and its query input stays transparent. Chips paint the chip candidate, one rung over the field in Dark. Disabled keeps its semantic fill; the floating listbox retains its surface paint.",
+    "Combobox is restricted to predefined selectable items. Use Input for free-form search.",
+    "Options loaded while typing: set options (an empty array until something loads), filter='none' and listen to combobox-query-change { query }. The Combobox never fetches: the consumer searches, sets loading while it waits, then replaces options. The input keeps focus and the typed text, and the highlight stays on an option that is still offered.",
+    "Set create-label to offer creation at the end of the list. The results scroll above this action. A click or keyboard activation emits combobox-create with the current query. The product handles saving.",
+    "Scroll Edge fades only the overflowing edges of the results viewport. The fixed creation option stays clear. Keyboard navigation reveals the active record within the readable area.",
+    "Each option uses one line. When space is limited a middle ellipsis preserves the name and trailing word or quantity. The pointer tooltip and accessible name carry the complete label.",
+    "combobox-query-change fires once per change of the typed text: after typing, after the person clears the field, and with an empty query after a choice or Escape empties it. Debouncing the search is the consumer's.",
+    "A selected value reads by name even when the current options do not offer it: the label comes from the options, then from selectedOptions, then from the choice made in the list. Without any of them the value itself shows.",
+    "With options set, values are the consumer's ids and are never rewritten; items keep deriving each id from its label. A value never holds a comma, since value joins multiple ids with commas.",
+    "loading shows one Spinner row in the popup: under results that are still on screen, or in place of the empty text. The empty text shows only when loading is off and no option is offered.",
+    "Content contract: label names the input; optional description is help rendered below the label and before the control. Blank description renders no node, spacing, or reference. Validation stays on invalid and the owning Field error.",
+    "Combobox uses input-as-search anatomy: the visible input is the query source, listbox controller, and focus target. A readonly trigger with an internal popup search belongs to a future lookup, picker, or command-menu contract.",
+    "Expose boolean state through presence attributes, not is-* classes.",
+    "Trigger indicator uses the Material Symbols 'chevron_right' ligature through .icon and rotates with CSS.",
+    "Leading icon addons use the `icon` prop and render through .icon as decorative Material Symbols.",
+    "Clear button uses the Material Symbols 'close' ligature through .icon and replaces the trigger only for selected single-select comboboxes.",
+    "Selected item indicator uses the Material Symbols 'check' ligature through .icon.",
+    "Single and multiple options share the Surface State selected fill, hover, and pressing paint while retaining borderless row geometry and their selected check marker. Keyboard highlight adds an inset focus ring without clearing the committed selection fill.",
+    "Combobox inputs opt out of credential autofill overlays with autocomplete='off', data-1p-ignore, and data-op-ignore because the query field is not a username, password, or one-time-code field.",
+    "The visible input owns role='combobox' and DOM focus, but focus chrome belongs to .combobox__control. Suppress duplicate .combobox__input:focus-visible outline and input hover/active background while preserving keyboard-visible focus on the control shell.",
+    "defaultValue accepts the same comma-separated id or label shape as value and initializes uncontrolled examples.",
+    "Multiple-selection chips are visually scoped to Combobox and do not depend on Chip Group coordination semantics.",
+    "The fixed popup measures its control and commits top/left/width before exposing [data-open], so the first visible frame is anchored to the control.",
+    "Components reference semantic tokens only — never primitives, no synthetic spacing calc()."
+  ],
+  "events": [
+    {
+      "name": "combobox-change",
+      "detail": "{ value: string; label: string; values: string[]; labels: string[] }",
+      "description": "Fires when the combobox value or selection changes."
+    },
+    {
+      "name": "combobox-create",
+      "detail": "{ query: string }",
+      "description": "Requests creation when the final action is activated. The consumer owns the new record. Accepting closes the popup and clears the query. Preventing the event keeps the search open. The selected value is preserved."
+    },
+    {
+      "name": "combobox-query-change",
+      "detail": "{ query: string }",
+      "description": "Fires when the typed text changes: after typing, after the person clears the field, and with an empty query after a choice or Escape empties it. query is the text as typed. A consumer that searches itself sets filter='none', loads on this event (debounced as it sees fit), sets loading while it waits and replaces options."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "title": "default",
+      "group": "Default",
+      "previewGroup": false,
+      "props": {
+        "label": "Choose a fruit",
+        "items": "Apple,Banana,Orange,Mango,Pear,Grape"
+      },
+      "html": "<div class=\"combobox\"><label class=\"combobox-label\" id=\"fruit-combobox-label\" for=\"fruit-combobox\">Choose a fruit</label><div class=\"combobox__control\"><input class=\"combobox__input\" id=\"fruit-combobox\" role=\"combobox\" autocomplete=\"off\" data-1p-ignore data-op-ignore aria-autocomplete=\"list\" aria-haspopup=\"listbox\" aria-expanded=\"false\" placeholder=\"e.g. Apple\"><span class=\"combobox__actions\"><button class=\"combobox__button combobox__trigger\" type=\"button\" tabindex=\"-1\" aria-label=\"Open options\"><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></button></span></div></div>",
+      "webComponentHtml": "<n-combobox label=\"Choose a fruit\" items=\"Apple,Banana,Orange,Mango,Pear,Grape\" placeholder=\"e.g. Apple\"></n-combobox>"
+    },
+    {
+      "id": "multi-select",
+      "title": "multi-select",
+      "group": "Selection",
+      "props": {
+        "label": "Add fruits",
+        "multiSelect": "true",
+        "open": "true",
+        "autoHighlight": "true"
+      },
+      "html": "<div class=\"combobox\" data-open data-multi-select><label class=\"combobox-label\" id=\"fruits-multiple-label\" for=\"fruits-multiple\">Add fruits</label><div class=\"combobox__control\" data-chips><span class=\"combobox__value\"></span><input class=\"combobox__input combobox__chips-input\" id=\"fruits-multiple\" role=\"combobox\" autocomplete=\"off\" data-1p-ignore data-op-ignore aria-autocomplete=\"list\" aria-haspopup=\"listbox\" aria-expanded=\"true\" aria-controls=\"fruits-list\"></div><div class=\"combobox__positioner\" data-open><div class=\"combobox__popup\" data-open data-side=\"bottom\" data-align=\"start\"><div class=\"combobox__listbox\" role=\"listbox\" id=\"fruits-list\" aria-labelledby=\"fruits-multiple-label\" aria-multiselectable=\"true\"><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\" data-highlighted><span class=\"combobox__option-text\">Apple</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Banana</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Orange</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Mango</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pear</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Grape</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Peach</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Plum</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Kiwi</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Cherry</span></div></div></div></div></div>",
+      "webComponentHtml": "<n-combobox label=\"Add fruits\" items=\"Apple,Banana,Orange,Mango,Pear,Grape,Peach,Plum,Kiwi,Cherry\" multi-select open auto-highlight></n-combobox>"
+    },
+    {
+      "id": "server-search",
+      "title": "Options loaded while typing",
+      "group": "Server search",
+      "previewCustomElement": true,
+      "props": {
+        "filter": "none",
+        "options": "[]",
+        "selectedOptions": "[{\"label\":\"Ada Lovelace\",\"value\":\"p-204\"}]",
+        "value": "p-204"
+      },
+      "html": "<div class=\"field-group\"><div class=\"combobox\"><label class=\"combobox-label\" id=\"author-search-label\" for=\"author-search\">Author</label><div class=\"combobox__control\"><input class=\"combobox__input\" id=\"author-search\" role=\"combobox\" autocomplete=\"off\" data-1p-ignore data-op-ignore aria-autocomplete=\"list\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-labelledby=\"author-search-label\" value=\"Ada Lovelace\" placeholder=\"Search people\"><span class=\"combobox__actions\"><button class=\"combobox__button combobox__clear\" type=\"button\" tabindex=\"-1\" aria-label=\"Clear selection\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></span></div></div><div class=\"combobox\" data-open data-multi-select><label class=\"combobox-label\" id=\"reviewers-search-label\" for=\"reviewers-search\">Reviewers</label><div class=\"combobox__control\" data-chips><span class=\"combobox__value\"><span class=\"combobox__chip\">Katherine Johnson<button class=\"combobox__chip-remove\" type=\"button\" tabindex=\"-1\" aria-label=\"Remove Katherine Johnson\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></span><span class=\"combobox__chip\">Alan Turing<button class=\"combobox__chip-remove\" type=\"button\" tabindex=\"-1\" aria-label=\"Remove Alan Turing\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></span></span><input class=\"combobox__input combobox__chips-input\" id=\"reviewers-search\" role=\"combobox\" autocomplete=\"off\" data-1p-ignore data-op-ignore aria-autocomplete=\"list\" aria-haspopup=\"listbox\" aria-expanded=\"true\" aria-controls=\"reviewers-search-list\" aria-labelledby=\"reviewers-search-label\" value=\"gr\"></div><div class=\"combobox__positioner\" data-open><div class=\"combobox__popup\" data-open data-loading data-side=\"bottom\" data-align=\"start\"><div class=\"combobox__listbox\" role=\"listbox\" id=\"reviewers-search-list\" aria-labelledby=\"reviewers-search-label\" aria-multiselectable=\"true\" aria-busy=\"true\"><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Grace Hopper</span></div></div><div class=\"combobox__loading\" aria-hidden=\"true\"><span class=\"spinner\" role=\"status\" data-size=\"16\" data-label-hidden><span class=\"spinner__icon\" aria-hidden=\"true\"></span><span class=\"spinner__label\">Loading</span></span><span class=\"combobox__loading-text\">Loading…</span></div></div></div></div></div>",
+      "webComponentHtml": "<div class=\"field-group\"><n-combobox label=\"Author\" placeholder=\"Search people\" slots=\"label clear-action\" filter=\"none\" options=\"[]\" value=\"p-204\" selected-options='[{\"label\":\"Ada Lovelace\",\"value\":\"p-204\"}]' empty-text=\"No people found.\" data-combobox-demo></n-combobox><n-combobox label=\"Reviewers\" multi-select filter=\"none\" options=\"[]\" value=\"p-311,p-127\" selected-options='[{\"label\":\"Katherine Johnson\",\"value\":\"p-311\"},{\"label\":\"Alan Turing\",\"value\":\"p-127\"}]' empty-text=\"No people found.\" data-combobox-demo></n-combobox></div>"
+    },
+    {
+      "id": "list-group",
+      "title": "list-group",
+      "group": "Popup",
+      "props": {
+        "label": "Choose a fruit"
+      },
+      "html": "<div class=\"combobox\">\n        <label class=\"combobox-label\" id=\"fruit-grouped-label\" for=\"fruit-grouped\">Choose a fruit</label>\n        <div class=\"combobox__control\">\n          <input class=\"combobox__input\" id=\"fruit-grouped\" role=\"combobox\" autocomplete=\"off\" data-1p-ignore data-op-ignore aria-autocomplete=\"list\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-controls=\"fruit-grouped-list\" placeholder=\"Select a fruit\">\n          <span class=\"combobox__actions\"><button class=\"combobox__button combobox__trigger\" type=\"button\" tabindex=\"-1\" aria-label=\"Open options\"><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></button></span>\n        </div>\n        <div class=\"combobox__positioner\">\n          <div class=\"combobox__popup\" data-surface data-side=\"bottom\" data-align=\"start\">\n            <div class=\"combobox__listbox\" role=\"listbox\" id=\"fruit-grouped-list\" aria-labelledby=\"fruit-grouped-label\">\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"fruit-grouped-tropical-label\">\n                <div class=\"combobox__option-group-label\" id=\"fruit-grouped-tropical-label\">Tropical</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Mango</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Papaya</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pineapple</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Guava</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Banana</span></div>\n                </div>\n              </div>\n              <div class=\"combobox__separator\" role=\"separator\"></div>\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"fruit-grouped-citrus-label\">\n                <div class=\"combobox__option-group-label\" id=\"fruit-grouped-citrus-label\">Citrus</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Orange</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Lime</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Grapefruit</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Tangerine</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Yuzu</span></div>\n                </div>\n              </div>\n              <div class=\"combobox__separator\" role=\"separator\"></div>\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"fruit-grouped-orchard-label\">\n                <div class=\"combobox__option-group-label\" id=\"fruit-grouped-orchard-label\">Orchard</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Apple</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pear</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Peach</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Plum</span></div>\n                </div>\n              </div>\n            </div>\n          </div>\n        </div>\n      </div>",
+      "webComponentHtml": "<div class=\"combobox\">\n        <label class=\"combobox-label\" id=\"fruit-grouped-label\" for=\"fruit-grouped\">Choose a fruit</label>\n        <div class=\"combobox__control\">\n          <input class=\"combobox__input\" id=\"fruit-grouped\" role=\"combobox\" autocomplete=\"off\" data-1p-ignore data-op-ignore aria-autocomplete=\"list\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-controls=\"fruit-grouped-list\" placeholder=\"Select a fruit\">\n          <span class=\"combobox__actions\"><button class=\"combobox__button combobox__trigger\" type=\"button\" tabindex=\"-1\" aria-label=\"Open options\"><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></button></span>\n        </div>\n        <div class=\"combobox__positioner\">\n          <div class=\"combobox__popup\" data-surface data-side=\"bottom\" data-align=\"start\">\n            <div class=\"combobox__listbox\" role=\"listbox\" id=\"fruit-grouped-list\" aria-labelledby=\"fruit-grouped-label\">\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"fruit-grouped-tropical-label\">\n                <div class=\"combobox__option-group-label\" id=\"fruit-grouped-tropical-label\">Tropical</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Mango</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Papaya</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pineapple</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Guava</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Banana</span></div>\n                </div>\n              </div>\n              <div class=\"combobox__separator\" role=\"separator\"></div>\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"fruit-grouped-citrus-label\">\n                <div class=\"combobox__option-group-label\" id=\"fruit-grouped-citrus-label\">Citrus</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Orange</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Lime</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Grapefruit</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Tangerine</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Yuzu</span></div>\n                </div>\n              </div>\n              <div class=\"combobox__separator\" role=\"separator\"></div>\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"fruit-grouped-orchard-label\">\n                <div class=\"combobox__option-group-label\" id=\"fruit-grouped-orchard-label\">Orchard</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Apple</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pear</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Peach</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Plum</span></div>\n                </div>\n              </div>\n            </div>\n          </div>\n        </div>\n      </div>"
+    },
+    {
+      "id": "start-icon",
+      "title": "start-icon",
+      "group": "Control",
+      "props": {
+        "label": "Choose a timezone",
+        "icon": "public",
+        "open": "true"
+      },
+      "html": "<div class=\"combobox\" data-open>\n        <label class=\"combobox-label\" id=\"timezone-control-addon-label\" for=\"timezone-control-addon\">Choose a timezone</label>\n        <div class=\"combobox__control\">\n          <span class=\"combobox__control-addon\" aria-hidden=\"true\"><span class=\"icon\">public</span></span>\n          <input class=\"combobox__input\" id=\"timezone-control-addon\" role=\"combobox\" autocomplete=\"off\" data-1p-ignore data-op-ignore aria-autocomplete=\"list\" aria-haspopup=\"listbox\" aria-expanded=\"true\" aria-controls=\"timezone-control-addon-list\" placeholder=\"Select a timezone\">\n          <span class=\"combobox__actions\"><button class=\"combobox__button combobox__trigger\" type=\"button\" tabindex=\"-1\" aria-label=\"Close options\" data-popup-open><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></button></span>\n        </div>\n        <div class=\"combobox__positioner\" data-open>\n          <div class=\"combobox__popup\" data-surface data-open data-side=\"bottom\" data-align=\"start\">\n            <div class=\"combobox__listbox\" role=\"listbox\" id=\"timezone-control-addon-list\" aria-labelledby=\"timezone-control-addon-label\">\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"timezone-control-addon-utc-label\">\n                <div class=\"combobox__option-group-label\" id=\"timezone-control-addon-utc-label\">UTC</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">UTC</span></div>\n                </div>\n              </div>\n              <div class=\"combobox__separator\" role=\"separator\"></div>\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"timezone-control-addon-africa-label\">\n                <div class=\"combobox__option-group-label\" id=\"timezone-control-addon-africa-label\">Africa</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Abidjan - Abidjan</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Accra - Accra</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Addis_Ababa - Addis Ababa</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Algiers - Algiers</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Asmera - Asmera</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Bamako - Bamako</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Bangui - Bangui</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Banjul - Banjul</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Bissau - Bissau</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Blantyre - Blantyre</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Brazzaville - Brazzaville</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Bujumbura - Bujumbura</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Cairo - Cairo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Casablanca - Casablanca</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Ceuta - Ceuta</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Conakry - Conakry</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Dakar - Dakar</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Dar_es_Salaam - Dar es Salaam</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Djibouti - Djibouti</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Douala - Douala</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/El_Aaiun - El Aaiun</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Freetown - Freetown</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Gaborone - Gaborone</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Harare - Harare</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Johannesburg - Johannesburg</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Juba - Juba</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Kampala - Kampala</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Khartoum - Khartoum</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Kigali - Kigali</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Kinshasa - Kinshasa</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Lagos - Lagos</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Libreville - Libreville</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Lome - Lome</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Luanda - Luanda</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Lubumbashi - Lubumbashi</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Lusaka - Lusaka</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Malabo - Malabo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Maputo - Maputo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Maseru - Maseru</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Mbabane - Mbabane</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Mogadishu - Mogadishu</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Monrovia - Monrovia</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Nairobi - Nairobi</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Ndjamena - Ndjamena</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Niamey - Niamey</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Nouakchott - Nouakchott</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Ouagadougou - Ouagadougou</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Porto-Novo - Porto-Novo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Sao_Tome - Sao Tome</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Tripoli - Tripoli</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Tunis - Tunis</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Africa/Windhoek - Windhoek</span></div>\n                </div>\n              </div>\n              <div class=\"combobox__separator\" role=\"separator\"></div>\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"timezone-control-addon-america-label\">\n                <div class=\"combobox__option-group-label\" id=\"timezone-control-addon-america-label\">America</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Adak - Adak</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Anchorage - Anchorage</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Anguilla - Anguilla</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Antigua - Antigua</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Araguaina - Araguaina</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Argentina/La_Rioja - La Rioja</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Argentina/Rio_Gallegos - Rio Gallegos</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Argentina/Salta - Salta</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Argentina/San_Juan - San Juan</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Argentina/San_Luis - San Luis</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Argentina/Tucuman - Tucuman</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Argentina/Ushuaia - Ushuaia</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Aruba - Aruba</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Asuncion - Asuncion</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Bahia - Bahia</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Bahia_Banderas - Bahia Banderas</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Barbados - Barbados</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Belem - Belem</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Belize - Belize</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Blanc-Sablon - Blanc-Sablon</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Boa_Vista - Boa Vista</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Bogota - Bogota</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Boise - Boise</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Buenos_Aires - Buenos Aires</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Cambridge_Bay - Cambridge Bay</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Campo_Grande - Campo Grande</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Cancun - Cancun</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Caracas - Caracas</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Catamarca - Catamarca</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Cayenne - Cayenne</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Cayman - Cayman</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Chicago - Chicago</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Chihuahua - Chihuahua</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Ciudad_Juarez - Ciudad Juarez</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Coral_Harbour - Coral Harbour</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Cordoba - Cordoba</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Costa_Rica - Costa Rica</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Coyhaique - Coyhaique</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Creston - Creston</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Cuiaba - Cuiaba</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Curacao - Curacao</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Danmarkshavn - Danmarkshavn</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Dawson - Dawson</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Dawson_Creek - Dawson Creek</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Denver - Denver</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Detroit - Detroit</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Dominica - Dominica</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Edmonton - Edmonton</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Eirunepe - Eirunepe</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/El_Salvador - El Salvador</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Fort_Nelson - Fort Nelson</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Fortaleza - Fortaleza</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Glace_Bay - Glace Bay</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Godthab - Godthab</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Goose_Bay - Goose Bay</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Grand_Turk - Grand Turk</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Grenada - Grenada</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Guadeloupe - Guadeloupe</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Guatemala - Guatemala</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Guayaquil - Guayaquil</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Guyana - Guyana</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Halifax - Halifax</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Havana - Havana</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Hermosillo - Hermosillo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Indiana/Knox - Knox</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Indiana/Marengo - Marengo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Indiana/Petersburg - Petersburg</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Indiana/Tell_City - Tell City</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Indiana/Vevay - Vevay</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Indiana/Vincennes - Vincennes</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Indiana/Winamac - Winamac</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Indianapolis - Indianapolis</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Inuvik - Inuvik</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Iqaluit - Iqaluit</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Jamaica - Jamaica</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Jujuy - Jujuy</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Juneau - Juneau</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Kentucky/Monticello - Monticello</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Kralendijk - Kralendijk</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/La_Paz - La Paz</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Lima - Lima</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Los_Angeles - Los Angeles</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Louisville - Louisville</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Lower_Princes - Lower Princes</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Maceio - Maceio</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Managua - Managua</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Manaus - Manaus</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Marigot - Marigot</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Martinique - Martinique</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Matamoros - Matamoros</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Mazatlan - Mazatlan</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Mendoza - Mendoza</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Menominee - Menominee</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Merida - Merida</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Metlakatla - Metlakatla</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Mexico_City - Mexico City</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Miquelon - Miquelon</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Moncton - Moncton</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Monterrey - Monterrey</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Montevideo - Montevideo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Montserrat - Montserrat</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Nassau - Nassau</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/New_York - New York</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Nome - Nome</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Noronha - Noronha</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/North_Dakota/Beulah - Beulah</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/North_Dakota/Center - Center</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/North_Dakota/New_Salem - New Salem</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Ojinaga - Ojinaga</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Panama - Panama</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Paramaribo - Paramaribo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Phoenix - Phoenix</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Port-au-Prince - Port-au-Prince</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Port_of_Spain - Port of Spain</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Porto_Velho - Porto Velho</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Puerto_Rico - Puerto Rico</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Punta_Arenas - Punta Arenas</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Rankin_Inlet - Rankin Inlet</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Recife - Recife</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Regina - Regina</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Resolute - Resolute</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Rio_Branco - Rio Branco</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Santarem - Santarem</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Santiago - Santiago</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Santo_Domingo - Santo Domingo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Sao_Paulo - Sao Paulo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Scoresbysund - Scoresbysund</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Sitka - Sitka</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/St_Barthelemy - St Barthelemy</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/St_Johns - St Johns</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/St_Kitts - St Kitts</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/St_Lucia - St Lucia</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/St_Thomas - St Thomas</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/St_Vincent - St Vincent</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Swift_Current - Swift Current</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Tegucigalpa - Tegucigalpa</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Thule - Thule</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Tijuana - Tijuana</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Toronto - Toronto</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Tortola - Tortola</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Vancouver - Vancouver</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Whitehorse - Whitehorse</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Winnipeg - Winnipeg</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">America/Yakutat - Yakutat</span></div>\n                </div>\n              </div>\n              <div class=\"combobox__separator\" role=\"separator\"></div>\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"timezone-control-addon-antarctica-label\">\n                <div class=\"combobox__option-group-label\" id=\"timezone-control-addon-antarctica-label\">Antarctica</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Antarctica/Casey - Casey</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Antarctica/Davis - Davis</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Antarctica/DumontDUrville - DumontDUrville</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Antarctica/Macquarie - Macquarie</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Antarctica/Mawson - Mawson</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Antarctica/McMurdo - McMurdo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Antarctica/Palmer - Palmer</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Antarctica/Rothera - Rothera</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Antarctica/Syowa - Syowa</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Antarctica/Troll - Troll</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Antarctica/Vostok - Vostok</span></div>\n                </div>\n              </div>\n              <div class=\"combobox__separator\" role=\"separator\"></div>\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"timezone-control-addon-arctic-label\">\n                <div class=\"combobox__option-group-label\" id=\"timezone-control-addon-arctic-label\">Arctic</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Arctic/Longyearbyen - Longyearbyen</span></div>\n                </div>\n              </div>\n              <div class=\"combobox__separator\" role=\"separator\"></div>\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"timezone-control-addon-asia-label\">\n                <div class=\"combobox__option-group-label\" id=\"timezone-control-addon-asia-label\">Asia</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Aden - Aden</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Almaty - Almaty</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Amman - Amman</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Anadyr - Anadyr</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Aqtau - Aqtau</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Aqtobe - Aqtobe</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Ashgabat - Ashgabat</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Atyrau - Atyrau</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Baghdad - Baghdad</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Bahrain - Bahrain</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Baku - Baku</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Bangkok - Bangkok</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Barnaul - Barnaul</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Beirut - Beirut</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Bishkek - Bishkek</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Brunei - Brunei</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Calcutta - Calcutta</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Chita - Chita</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Colombo - Colombo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Damascus - Damascus</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Dhaka - Dhaka</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Dili - Dili</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Dubai - Dubai</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Dushanbe - Dushanbe</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Famagusta - Famagusta</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Gaza - Gaza</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Hebron - Hebron</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Hong_Kong - Hong Kong</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Hovd - Hovd</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Irkutsk - Irkutsk</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Jakarta - Jakarta</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Jayapura - Jayapura</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Jerusalem - Jerusalem</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Kabul - Kabul</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Kamchatka - Kamchatka</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Karachi - Karachi</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Katmandu - Katmandu</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Khandyga - Khandyga</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Krasnoyarsk - Krasnoyarsk</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Kuala_Lumpur - Kuala Lumpur</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Kuching - Kuching</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Kuwait - Kuwait</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Macau - Macau</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Magadan - Magadan</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Makassar - Makassar</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Manila - Manila</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Muscat - Muscat</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Nicosia - Nicosia</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Novokuznetsk - Novokuznetsk</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Novosibirsk - Novosibirsk</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Omsk - Omsk</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Oral - Oral</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Phnom_Penh - Phnom Penh</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Pontianak - Pontianak</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Pyongyang - Pyongyang</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Qatar - Qatar</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Qostanay - Qostanay</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Qyzylorda - Qyzylorda</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Rangoon - Rangoon</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Riyadh - Riyadh</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Saigon - Saigon</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Sakhalin - Sakhalin</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Samarkand - Samarkand</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Seoul - Seoul</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Shanghai - Shanghai</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Singapore - Singapore</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Srednekolymsk - Srednekolymsk</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Taipei - Taipei</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Tashkent - Tashkent</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Tbilisi - Tbilisi</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Tehran - Tehran</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Thimphu - Thimphu</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Tokyo - Tokyo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Tomsk - Tomsk</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Ulaanbaatar - Ulaanbaatar</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Urumqi - Urumqi</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Ust-Nera - Ust-Nera</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Vientiane - Vientiane</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Vladivostok - Vladivostok</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Yakutsk - Yakutsk</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Yekaterinburg - Yekaterinburg</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Asia/Yerevan - Yerevan</span></div>\n                </div>\n              </div>\n              <div class=\"combobox__separator\" role=\"separator\"></div>\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"timezone-control-addon-atlantic-label\">\n                <div class=\"combobox__option-group-label\" id=\"timezone-control-addon-atlantic-label\">Atlantic</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Atlantic/Azores - Azores</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Atlantic/Bermuda - Bermuda</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Atlantic/Canary - Canary</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Atlantic/Cape_Verde - Cape Verde</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Atlantic/Faeroe - Faeroe</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Atlantic/Madeira - Madeira</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Atlantic/Reykjavik - Reykjavik</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Atlantic/South_Georgia - South Georgia</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Atlantic/St_Helena - St Helena</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Atlantic/Stanley - Stanley</span></div>\n                </div>\n              </div>\n              <div class=\"combobox__separator\" role=\"separator\"></div>\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"timezone-control-addon-australia-label\">\n                <div class=\"combobox__option-group-label\" id=\"timezone-control-addon-australia-label\">Australia</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Australia/Adelaide - Adelaide</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Australia/Brisbane - Brisbane</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Australia/Broken_Hill - Broken Hill</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Australia/Darwin - Darwin</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Australia/Eucla - Eucla</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Australia/Hobart - Hobart</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Australia/Lindeman - Lindeman</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Australia/Lord_Howe - Lord Howe</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Australia/Melbourne - Melbourne</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Australia/Perth - Perth</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Australia/Sydney - Sydney</span></div>\n                </div>\n              </div>\n              <div class=\"combobox__separator\" role=\"separator\"></div>\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"timezone-control-addon-europe-label\">\n                <div class=\"combobox__option-group-label\" id=\"timezone-control-addon-europe-label\">Europe</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Amsterdam - Amsterdam</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Andorra - Andorra</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Astrakhan - Astrakhan</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Athens - Athens</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Belgrade - Belgrade</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Berlin - Berlin</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Bratislava - Bratislava</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Brussels - Brussels</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Bucharest - Bucharest</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Budapest - Budapest</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Busingen - Busingen</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Chisinau - Chisinau</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Copenhagen - Copenhagen</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Dublin - Dublin</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Gibraltar - Gibraltar</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Guernsey - Guernsey</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Helsinki - Helsinki</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Isle_of_Man - Isle of Man</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Istanbul - Istanbul</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Jersey - Jersey</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Kaliningrad - Kaliningrad</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Kiev - Kiev</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Kirov - Kirov</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Lisbon - Lisbon</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Ljubljana - Ljubljana</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/London - London</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Luxembourg - Luxembourg</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Madrid - Madrid</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Malta - Malta</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Mariehamn - Mariehamn</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Minsk - Minsk</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Monaco - Monaco</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Moscow - Moscow</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Oslo - Oslo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Paris - Paris</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Podgorica - Podgorica</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Prague - Prague</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Riga - Riga</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Rome - Rome</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Samara - Samara</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/San_Marino - San Marino</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Sarajevo - Sarajevo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Saratov - Saratov</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Simferopol - Simferopol</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Skopje - Skopje</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Sofia - Sofia</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Stockholm - Stockholm</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Tallinn - Tallinn</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Tirane - Tirane</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Ulyanovsk - Ulyanovsk</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Vaduz - Vaduz</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Vatican - Vatican</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Vienna - Vienna</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Vilnius - Vilnius</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Volgograd - Volgograd</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Warsaw - Warsaw</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Zagreb - Zagreb</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Europe/Zurich - Zurich</span></div>\n                </div>\n              </div>\n              <div class=\"combobox__separator\" role=\"separator\"></div>\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"timezone-control-addon-indian-label\">\n                <div class=\"combobox__option-group-label\" id=\"timezone-control-addon-indian-label\">Indian</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Indian/Antananarivo - Antananarivo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Indian/Chagos - Chagos</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Indian/Christmas - Christmas</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Indian/Cocos - Cocos</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Indian/Comoro - Comoro</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Indian/Kerguelen - Kerguelen</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Indian/Mahe - Mahe</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Indian/Maldives - Maldives</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Indian/Mauritius - Mauritius</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Indian/Mayotte - Mayotte</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Indian/Reunion - Reunion</span></div>\n                </div>\n              </div>\n              <div class=\"combobox__separator\" role=\"separator\"></div>\n              <div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"timezone-control-addon-pacific-label\">\n                <div class=\"combobox__option-group-label\" id=\"timezone-control-addon-pacific-label\">Pacific</div>\n                <div class=\"combobox__option-group-body\" role=\"presentation\">\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Apia - Apia</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Auckland - Auckland</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Bougainville - Bougainville</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Chatham - Chatham</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Easter - Easter</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Efate - Efate</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Enderbury - Enderbury</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Fakaofo - Fakaofo</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Fiji - Fiji</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Funafuti - Funafuti</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Galapagos - Galapagos</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Gambier - Gambier</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Guadalcanal - Guadalcanal</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Guam - Guam</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Honolulu - Honolulu</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Kiritimati - Kiritimati</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Kosrae - Kosrae</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Kwajalein - Kwajalein</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Majuro - Majuro</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Marquesas - Marquesas</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Midway - Midway</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Nauru - Nauru</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Niue - Niue</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Norfolk - Norfolk</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Noumea - Noumea</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Pago_Pago - Pago Pago</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Palau - Palau</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Pitcairn - Pitcairn</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Ponape - Ponape</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Port_Moresby - Port Moresby</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Rarotonga - Rarotonga</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Saipan - Saipan</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Tahiti - Tahiti</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Tarawa - Tarawa</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Tongatapu - Tongatapu</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Truk - Truk</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Wake - Wake</span></div>\n                  <div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pacific/Wallis - Wallis</span></div>\n                </div>\n              </div>\n            </div>\n          </div>\n        </div>\n      </div>",
+      "webComponentHtml": "<div class=\"combobox\" data-open><label class=\"combobox-label\" id=\"timezone-control-addon-label\" for=\"timezone-control-addon\">Choose a timezone</label><div class=\"combobox__control\"><span class=\"combobox__control-addon\" aria-hidden=\"true\"><span class=\"icon\">public</span></span><input class=\"combobox__input\" id=\"timezone-control-addon\" role=\"combobox\" autocomplete=\"off\" data-1p-ignore data-op-ignore aria-autocomplete=\"list\" aria-haspopup=\"listbox\" aria-expanded=\"true\" aria-controls=\"timezone-control-addon-list\" placeholder=\"Select a timezone\"><span class=\"combobox__actions\"><button class=\"combobox__button combobox__trigger\" type=\"button\" tabindex=\"-1\" aria-label=\"Close options\" data-popup-open><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></button></span></div><div class=\"combobox__positioner\" data-open><div class=\"combobox__popup\" data-open data-side=\"bottom\" data-align=\"start\"><div class=\"combobox__listbox\" role=\"listbox\" id=\"timezone-control-addon-list\" aria-labelledby=\"timezone-control-addon-label\"><div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"timezone-control-addon-americas-label\"><div class=\"combobox__option-group-label\" id=\"timezone-control-addon-americas-label\">Americas</div><div class=\"combobox__option-group-body\" role=\"presentation\"><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">(GMT-5) New York</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">(GMT-8) Los Angeles</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">(GMT-6) Chicago</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">(GMT-5) Toronto</span></div></div></div><div class=\"combobox__separator\" role=\"separator\"></div><div class=\"combobox__option-group\" role=\"group\" aria-labelledby=\"timezone-control-addon-europe-label\"><div class=\"combobox__option-group-label\" id=\"timezone-control-addon-europe-label\">Europe</div><div class=\"combobox__option-group-body\" role=\"presentation\"><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">(GMT+0) London</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">(GMT+1) Berlin</span></div></div></div></div></div></div></div>"
+    },
+    {
+      "id": "open",
+      "title": "open",
+      "group": "State",
+      "props": {
+        "label": "Choose a fruit",
+        "items": "Apple,Banana,Orange,Mango,Pear,Grape",
+        "value": "banana",
+        "open": "true"
+      },
+      "html": "<div class=\"combobox\" data-open><label class=\"combobox-label\" id=\"fruit-open-label\" for=\"fruit-open\">Choose a fruit</label><div class=\"combobox__control\"><input class=\"combobox__input\" id=\"fruit-open\" role=\"combobox\" autocomplete=\"off\" data-1p-ignore data-op-ignore aria-autocomplete=\"list\" aria-haspopup=\"listbox\" aria-expanded=\"true\" aria-controls=\"fruit-open-list\" aria-activedescendant=\"fruit-open-banana\" value=\"Banana\"><span class=\"combobox__actions\"><button class=\"combobox__button combobox__trigger\" type=\"button\" tabindex=\"-1\" aria-label=\"Close options\" data-popup-open><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></button></span></div><div class=\"combobox__positioner\" data-open><div class=\"combobox__popup\" data-open data-side=\"bottom\" data-align=\"start\"><div class=\"combobox__listbox\" role=\"listbox\" id=\"fruit-open-list\" aria-labelledby=\"fruit-open-label\"><div class=\"combobox__option\" role=\"option\" id=\"fruit-open-apple\" aria-selected=\"false\"><span class=\"combobox__option-text\">Apple</span></div><div class=\"combobox__option\" role=\"option\" id=\"fruit-open-banana\" aria-selected=\"true\" data-selected data-highlighted><span class=\"combobox__option-text\">Banana</span><span class=\"icon combobox__option-indicator\" aria-hidden=\"true\">check</span></div><div class=\"combobox__option\" role=\"option\" id=\"fruit-open-orange\" aria-selected=\"false\"><span class=\"combobox__option-text\">Orange</span></div><div class=\"combobox__option\" role=\"option\" id=\"fruit-open-mango\" aria-selected=\"false\"><span class=\"combobox__option-text\">Mango</span></div><div class=\"combobox__option\" role=\"option\" id=\"fruit-open-pear\" aria-selected=\"false\"><span class=\"combobox__option-text\">Pear</span></div><div class=\"combobox__option\" role=\"option\" id=\"fruit-open-grape\" aria-selected=\"false\"><span class=\"combobox__option-text\">Grape</span></div></div></div></div></div>",
+      "webComponentHtml": "<n-combobox label=\"Choose a fruit\" items=\"Apple,Banana,Orange,Mango,Pear,Grape\" value=\"banana\" open></n-combobox>"
+    },
+    {
+      "id": "default-value",
+      "title": "default-value",
+      "group": "State",
+      "props": {
+        "label": "Choose a fruit",
+        "items": "Apple,Banana,Orange,Mango,Pear,Grape",
+        "defaultValue": "mango"
+      },
+      "html": "<div class=\"combobox\"><label class=\"combobox-label\" id=\"fruit-default-value-label\" for=\"fruit-default-value\">Choose a fruit</label><div class=\"combobox__control\"><input class=\"combobox__input\" id=\"fruit-default-value\" role=\"combobox\" autocomplete=\"off\" data-1p-ignore data-op-ignore aria-autocomplete=\"list\" aria-haspopup=\"listbox\" aria-expanded=\"false\" value=\"Mango\" placeholder=\"e.g. Apple\"><span class=\"combobox__actions\"><button class=\"combobox__button combobox__trigger\" type=\"button\" tabindex=\"-1\" aria-label=\"Open options\"><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></button></span></div></div>",
+      "webComponentHtml": "<n-combobox label=\"Choose a fruit\" items=\"Apple,Banana,Orange,Mango,Pear,Grape\" default-value=\"mango\"></n-combobox>"
+    },
+    {
+      "id": "empty",
+      "title": "empty",
+      "group": "State",
+      "props": {
+        "label": "Choose a country",
+        "items": "Argentina,Australia,Brazil,Canada,China",
+        "open": "true"
+      },
+      "html": "<div class=\"combobox\" data-open><label class=\"combobox-label\" id=\"country-empty-label\" for=\"country-empty\">Choose a country</label><div class=\"combobox__control\"><input class=\"combobox__input\" id=\"country-empty\" role=\"combobox\" autocomplete=\"off\" data-1p-ignore data-op-ignore aria-autocomplete=\"list\" aria-haspopup=\"listbox\" aria-expanded=\"true\" aria-controls=\"country-empty-list\" value=\"zzz\" placeholder=\"Select a country\"><span class=\"combobox__actions\"><button class=\"combobox__button combobox__trigger\" type=\"button\" tabindex=\"-1\" aria-label=\"Close options\" data-popup-open><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></button></span></div><div class=\"combobox__positioner\" data-open><div class=\"combobox__popup\" data-open data-empty data-side=\"bottom\" data-align=\"start\"><div class=\"combobox__listbox\" role=\"listbox\" id=\"country-empty-list\" aria-labelledby=\"country-empty-label\"></div><div class=\"combobox__empty\">No countries found.</div></div></div></div>",
+      "webComponentHtml": "<n-combobox label=\"Choose a country\" items=\"\" placeholder=\"Select a country\" open></n-combobox>"
+    },
+    {
+      "id": "auto-highlight",
+      "title": "auto-highlight",
+      "group": "Behavior",
+      "props": {
+        "label": "Choose a framework",
+        "items": "Next.js,SvelteKit,Nuxt.js,Remix,Astro,SolidStart,Qwik,Angular,Vue,React",
+        "open": "true",
+        "autoHighlight": "true"
+      },
+      "html": "<div class=\"combobox\" data-open><label class=\"combobox-label\" id=\"framework-auto-highlight-label\" for=\"framework-auto-highlight\">Choose a framework</label><div class=\"combobox__control\"><input class=\"combobox__input\" id=\"framework-auto-highlight\" role=\"combobox\" autocomplete=\"off\" data-1p-ignore data-op-ignore aria-autocomplete=\"list\" aria-haspopup=\"listbox\" aria-expanded=\"true\" aria-controls=\"framework-auto-highlight-list\" aria-activedescendant=\"framework-auto-highlight-next\" placeholder=\"Select a framework\"><span class=\"combobox__actions\"><button class=\"combobox__button combobox__trigger\" type=\"button\" tabindex=\"-1\" aria-label=\"Close options\" data-popup-open><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></button></span></div><div class=\"combobox__positioner\" data-open><div class=\"combobox__popup\" data-open data-side=\"bottom\" data-align=\"start\"><div class=\"combobox__listbox\" role=\"listbox\" id=\"framework-auto-highlight-list\" aria-labelledby=\"framework-auto-highlight-label\"><div class=\"combobox__option\" role=\"option\" id=\"framework-auto-highlight-next\" aria-selected=\"false\" data-highlighted><span class=\"combobox__option-text\">Next.js</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">SvelteKit</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Nuxt.js</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Remix</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Astro</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">SolidStart</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Qwik</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Angular</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">Vue</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span class=\"combobox__option-text\">React</span></div></div></div></div></div>",
+      "webComponentHtml": "<n-combobox label=\"Choose a framework\" items=\"Next.js,SvelteKit,Nuxt.js,Remix,Astro,SolidStart,Qwik,Angular,Vue,React\" placeholder=\"Select a framework\" open auto-highlight></n-combobox>"
+    },
+    {
+      "id": "clear",
+      "title": "clear",
+      "group": "Behavior",
+      "props": {
+        "slots": "label clear-action",
+        "label": "Choose a fruit",
+        "items": "Apple,Banana,Orange,Mango,Pear,Grape",
+        "value": "banana"
+      },
+      "html": "<div class=\"combobox\" data-slots=\"label clear-action\"><label class=\"combobox-label\" id=\"fruit-clear-label\" for=\"fruit-clear\">Choose a fruit</label><div class=\"combobox__control\"><input class=\"combobox__input\" id=\"fruit-clear\" role=\"combobox\" autocomplete=\"off\" data-1p-ignore data-op-ignore aria-autocomplete=\"list\" aria-haspopup=\"listbox\" aria-expanded=\"false\" value=\"Banana\" placeholder=\"e.g. Apple\"><span class=\"combobox__actions\"><button class=\"combobox__button combobox__clear\" type=\"button\" tabindex=\"-1\" aria-label=\"Clear selection\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></span></div></div>",
+      "webComponentHtml": "<n-combobox slots=\"label clear-action\" label=\"Choose a fruit\" items=\"Apple,Banana,Orange,Mango,Pear,Grape\" value=\"banana\"></n-combobox>"
+    },
+    {
+      "id": "invalid",
+      "title": "invalid",
+      "group": "State",
+      "props": {
+        "label": "Choose a framework",
+        "invalid": "true"
+      },
+      "html": "<div class=\"combobox\" data-invalid><label class=\"combobox-label\" id=\"framework-invalid-label\" for=\"framework-invalid\">Choose a framework</label><div class=\"combobox__control\" data-invalid><input class=\"combobox__input\" id=\"framework-invalid\" role=\"combobox\" autocomplete=\"off\" data-1p-ignore data-op-ignore aria-autocomplete=\"list\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-invalid=\"true\" placeholder=\"Select a framework\"><span class=\"combobox__actions\"><button class=\"combobox__button combobox__trigger\" type=\"button\" tabindex=\"-1\" aria-label=\"Open options\"><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></button></span></div></div>",
+      "webComponentHtml": "<n-combobox label=\"Choose a framework\" items=\"Next.js,SvelteKit,Nuxt.js,Remix,Astro,SolidStart,Qwik,Angular,Vue,React\" placeholder=\"Select a framework\" invalid></n-combobox>"
+    },
+    {
+      "id": "disabled",
+      "title": "disabled",
+      "group": "State",
+      "props": {
+        "label": "Choose a framework",
+        "items": "Next.js,SvelteKit,Nuxt.js,Remix,Astro,SolidStart,Qwik,Angular,Vue,React",
+        "placeholder": "Select a framework",
+        "disabled": "true"
+      },
+      "html": "<div class=\"combobox\" data-disabled><label class=\"combobox-label\" id=\"framework-disabled-label\" for=\"framework-disabled\">Choose a framework</label><div class=\"combobox__control\" data-disabled><input class=\"combobox__input\" id=\"framework-disabled\" role=\"combobox\" autocomplete=\"off\" data-1p-ignore data-op-ignore aria-autocomplete=\"list\" aria-haspopup=\"listbox\" aria-expanded=\"false\" placeholder=\"Select a framework\" disabled><span class=\"combobox__actions\"><button class=\"combobox__button combobox__trigger\" type=\"button\" tabindex=\"-1\" aria-label=\"Open options\" disabled><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></button></span></div></div>",
+      "webComponentHtml": "<n-combobox label=\"Choose a framework\" items=\"Next.js,SvelteKit,Nuxt.js,Remix,Astro,SolidStart,Qwik,Angular,Vue,React\" placeholder=\"Select a framework\" disabled></n-combobox>"
+    },
+    {
+      "id": "description",
+      "title": "Label and description",
+      "group": "Control",
+      "props": {
+        "label": "Location",
+        "description": "Choose the office closest to you."
+      },
+      "previewCustomElement": true,
+      "html": "<n-combobox label=\"Location\" items=\"Sydney,Melbourne,Brisbane\" placeholder=\"Search locations\" description=\"Choose the office closest to you.\"></n-combobox>",
+      "webComponentHtml": "<n-combobox label=\"Location\" items=\"Sydney,Melbourne,Brisbane\" placeholder=\"Search locations\" description=\"Choose the office closest to you.\"></n-combobox>"
+    },
+    {
+      "id": "slots-clear",
+      "title": "Content slots",
+      "group": "Slots",
+      "previewCustomElement": true,
+      "props": {
+        "slots": "label start-icon clear-action",
+        "icon": "search",
+        "value": "banana"
+      },
+      "html": "<n-combobox slots=\"label start-icon clear-action\" label=\"Choose a fruit\" icon=\"search\" value=\"banana\"></n-combobox>",
+      "webComponentHtml": "<n-combobox slots=\"label start-icon clear-action\" label=\"Choose a fruit\" icon=\"search\" value=\"banana\"></n-combobox>"
+    },
+    {
+      "id": "focus-label-owners",
+      "title": "Focus follows the input · click or Tab",
+      "group": "Interaction",
+      "props": {},
+      "previewCustomElement": true,
+      "html": "<div class=\"field-group\"><n-combobox label=\"Location\" items=\"Sydney,Melbourne,Brisbane\" placeholder=\"Search locations\"></n-combobox><n-field label=\"Another location\"><n-combobox label=\"\" slots=\"none\" items=\"Sydney,Melbourne,Brisbane\" placeholder=\"Search locations\"></n-combobox></n-field></div>",
+      "webComponentHtml": "<div class=\"field-group\"><n-combobox label=\"Location\" items=\"Sydney,Melbourne,Brisbane\" placeholder=\"Search locations\"></n-combobox><n-field label=\"Another location\"><n-combobox label=\"\" slots=\"none\" items=\"Sydney,Melbourne,Brisbane\" placeholder=\"Search locations\"></n-combobox></n-field></div>"
+    }
+  ]
+}

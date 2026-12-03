@@ -1,0 +1,764 @@
+// =============================================================================
+// Radio Component
+// Anatomy mirrors Base UI: data-checked, data-unchecked, data-disabled,
+// data-readonly, data-required, data-invalid presence attributes on root and
+// indicator. Visual size is explicit; the activation target stays 32px.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../foundations/base/mixins";
+@use "../../rules/focus-visible.rules" as *;
+@use "../../rules/target-size.rules" as target;
+@use "../../capabilities/surface/state" as surface-state;
+@use "../../capabilities/control-size" as control-size;
+@use "../../capabilities/surface/row-surface" as row-surface;
+@use "../../capabilities/interaction/reorder-handle" as reorder-handle;
+@use "../../capabilities/interaction/scroll-edge" as scroll-edge;
+@use "../../capabilities/size-context" as size-context;
+@use "../field/field-shared-mixins" as shared;
+@use "../../capabilities/interaction/drop-place";
+
+// One map per size. The explicit branch keys on the copy the element
+// writes on .radio (and on a list row's .radio-field); an omitted copy paints
+// the default 16 and follows the nearest --size-context.
+$-sizes: (
+  "14": (dot: var(--dimension-6), content-gap: var(--spacing-10), card-padding: var(--spacing-12) var(--spacing-16), list-description: 12),
+  "16": (dot: var(--dimension-8), content-gap: var(--spacing-12), card-padding: var(--spacing-16) var(--spacing-20), list-description: 14),
+  "18": (dot: var(--dimension-10), content-gap: var(--spacing-14), card-padding: var(--spacing-20) var(--spacing-24), list-description: 16),
+);
+
+// List row padding, compact padding and gap per size.
+$-list-rows: (
+  "14": (padding: var(--spacing-12), compact: var(--spacing-8), gap: var(--spacing-6)),
+  "16": (padding: var(--spacing-16), compact: var(--spacing-12), gap: var(--spacing-8)),
+  "18": (padding: var(--spacing-20), compact: var(--spacing-16), gap: var(--spacing-10)),
+);
+
+@mixin -type($role, $size) {
+  @include meta.apply(meta.get-mixin("#{$role}-#{$size}-style", "typography"));
+}
+
+n-radio {
+  display: inline-flex;
+}
+
+n-radio:is([kind="card"], [kind="list"]) {
+  display: block;
+  inline-size: var(--container-full);
+}
+
+n-radio[kind="card"] > .radio-field[data-kind="card"] {
+  block-size: var(--container-full);
+}
+
+// Option geometry: the base row is as tall as its visible mark, at least the
+// ring, so a parent's gap is the visible gap. The radio box is exactly as tall
+// as the first option label line and centers its ring in it, so the ring sits
+// on that first line whether the label wraps or a description follows; a
+// single line centers on the ring. The native input is the 32px activation
+// target and reaches past the row without taking layout space (target-size
+// outset). Card and list rows are visible surfaces with their own geometry.
+.radio-field {
+  @include typography.body-16-style;
+
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-content: center;
+  align-items: start;
+  gap: var(--spacing-8);
+  min-inline-size: var(--target-size-32);
+  padding-inline-start: var(#{shared.$choice-row-padding});
+  padding-inline-end: var(#{shared.$choice-row-padding});
+  color: var(--foreground-default);
+  cursor: pointer;
+}
+
+.radio-field {
+  @include size-context.branches($explicit: ':where(:not([data-kind="card"], [data-kind="list"]):has(.radio[data-size="{size}"]))', $omitted: ':where(:not([data-kind="card"], [data-kind="list"]):has(.radio:not([data-size])))') using ($size) {
+    min-block-size: shared.choice-option($size, mark);
+  }
+
+  @include size-context.branches($explicit: ':has(.radio[data-size="{size}"])', $omitted: ':has(.radio:not([data-size]))') using ($size) {
+    @include -type("body", $size);
+
+    gap: shared.choice-option($size, mark-gap);
+  }
+}
+
+// A card is one option row inside a selectable surface: option content at
+// inline-start, the radio at inline-end. A single title line centers in the
+// card; with a description or a wrapped title, the radio stays on the first
+// title line. No empty space is reserved for an absent description.
+.radio-field[data-kind="card"] {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr)) auto;
+  align-content: center;
+  align-items: start;
+  inline-size: var(--container-full);
+  min-block-size: var(--target-size-44);
+  padding: var(--spacing-16) var(--spacing-20);
+  @include control-size.rectangle-radius("16");
+
+  gap: var(--spacing-16);
+
+  // The native input keeps DOM focus and the dot; the card owns surface paint.
+  // Invalid feedback remains on the native glyph and the owning form/group.
+  @include surface-state.surface(
+    $selected: ":has(.radio[data-checked])",
+    $disabled: ":has(.radio[data-disabled])",
+    $readonly: ":has(.radio[data-readonly])",
+    $invalid: null,
+    $focus: ":has(.radio__native:focus-visible)"
+  );
+}
+
+// The card edge speaks the same neutral language as the other controls:
+// border-a20 at rest and border-a60 when checked or focused. Pointer focus adds
+// a matching edge outline; keyboard focus adds the system ring. The checked
+// card's glyph is neutral while its selected fill remains visible.
+// Border width is unchanged. Disabled keeps the shared transparent edge;
+// forced colors keep the Surface State system edges.
+.radio-field[data-kind="card"]:not(:has(.radio[data-checked], .radio[data-disabled])) {
+  border-color: var(--border-a20);
+}
+
+@media (forced-colors: none) {
+  .radio-field[data-kind="card"]:has(.radio[data-checked]):not(:has(.radio[data-disabled], .radio__native:disabled)) {
+    border-color: var(--border-a60);
+  }
+
+  .radio-field[data-kind="card"]:has(.radio__native:focus):not(:has(.radio[data-checked], .radio[data-disabled], .radio__native:disabled)) {
+    border-color: var(--border-a60);
+  }
+
+  :where(html[data-focus-source="pointer"]) .radio-field[data-kind="card"]:has(.radio__native:focus):not(:has(.radio[data-disabled], .radio__native:disabled)),
+  .radio-field[data-kind="card"]:has(.radio__native:focus:not(:focus-visible)):not(:has(.radio[data-disabled], .radio__native:disabled)) {
+    @include surface-state.pointer-focus-border;
+  }
+}
+
+.radio-field[data-kind="card"] {
+  @include size-context.branches($explicit: ':has(.radio[data-size="{size}"])', $omitted: ':has(.radio:not([data-size]))') using ($size) {
+    @include control-size.rectangle-radius($size);
+
+    padding: map.get($-sizes, $size, card-padding);
+  }
+}
+
+.radio-field[data-kind="card"] > .radio {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.radio-field[data-kind="card"] > :is(.radio-label, .typography-composition, .radio-content) {
+  grid-column: 1;
+  grid-row: 1;
+  min-inline-size: var(--dimension-0);
+}
+
+.radio-field[data-kind="card"] .radio-description {
+  color: var(--foreground-dim3);
+}
+
+// The row says once what its radio is, and its text, slots and accessories
+// read that through style queries, whichever of radio and text comes first:
+// disabled or readonly by n-radio's copy on .radio (disabled when
+// it has both), and disabled by its native input alone (class markup, a
+// disabled fieldset around it).
+.radio-field:has(.radio[data-readonly]) {
+  --_radio-field-radio: readonly;
+}
+
+.radio-field:has(.radio[data-disabled]) {
+  --_radio-field-radio: disabled;
+}
+
+.radio-field:has(> .radio > .radio__native:disabled) {
+  --_radio-field-native: disabled;
+}
+
+// The card description's dim3 above and a composition role's own foreground
+// are named too, so the unavailable ink still outweighs them.
+@container style(--_radio-field-radio: disabled) {
+  .radio-field[data-kind="card"] {
+    :where(.radio-label, .radio-description, [data-composition-role]),
+    .radio-description,
+    [data-composition-role][data-composition-foreground] {
+      // Composition roles own explicit ink, so the unavailable card must adapt them.
+      @include surface-state.disabled-foreground;
+    }
+  }
+}
+
+// The radio box matches the first label line box: one line height where text
+// keeps its line box, and one cap height where text-box trimming starts the
+// label at its cap top. The ring centers on that first line either way.
+.radio {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  block-size: 1lh;
+
+  @supports (text-box: trim-both cap alphabetic) {
+    block-size: 1cap;
+  }
+}
+
+// Every card title uses the card title typography, with or without a
+// description, and the radio box takes the same typography so it matches the
+// first title line. The card composition's roles take the same size.
+.radio-field[data-kind="card"] > .radio {
+  @include size-context.branches using ($size) {
+    @include -type("title", $size);
+
+    + .radio-label,
+    ~ .typography-composition [data-composition-role="title"] { @include -type("title", $size); }
+    ~ .typography-composition [data-composition-role="body"] { @include -type("body", $size); }
+  }
+
+  // An omitted card composition carries no gap attribute; this is its gap.
+  @include size-context.omitted using ($size) {
+    ~ .typography-composition { gap: map.get($-sizes, $size, content-gap); }
+  }
+}
+
+.radio__native {
+  @include target.enforce-target-size-outset;
+
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.radio__ring {
+  display: inline-grid;
+  place-items: center;
+  width: var(--dimension-16);
+  height: var(--dimension-16);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-circular);
+  background: transparent;
+  color: var(--action-primary);
+  transition:
+    background-color var(--enter-150),
+    border-color var(--enter-150),
+    color var(--enter-150);
+}
+
+.radio {
+  @include size-context.branches using ($size) {
+    .radio__ring {
+      width: shared.choice-option($size, mark);
+      height: shared.choice-option($size, mark);
+    }
+  }
+}
+
+.radio__indicator {
+  width: var(--dimension-8);
+  height: var(--dimension-8);
+  border-radius: var(--border-radius-circular);
+  background: currentColor;
+  opacity: 0;
+  // Nothing appears from nothing: the dot starts at Checkbox's 0.8 and fades
+  // in, so the Field family shares one entrance.
+  transform: scale(0.8);
+  transition:
+    opacity var(--enter-150),
+    transform var(--enter-150);
+}
+
+.radio {
+  @include size-context.branches using ($size) {
+    .radio__indicator {
+      width: map.get($-sizes, $size, dot);
+      height: map.get($-sizes, $size, dot);
+    }
+  }
+}
+
+.radio[data-checked] .radio__ring {
+  border-color: var(--action-primary);
+}
+
+// The card's neutral selection treatment does not change base Radio accents.
+// Validation and unavailable states keep their later, state-owned paint.
+:where(.radio-field[data-kind="card"]) .radio[data-checked] .radio__ring {
+  border-color: var(--border-a60);
+  color: var(--foreground-default);
+}
+
+.radio[data-checked] .radio__indicator {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.radio__native:hover:not(:disabled, [aria-readonly="true"]) + .radio__ring {
+  border-color: var(--border-a60);
+}
+
+// Every focus modality keeps the stronger neutral ring edge, including
+// readonly controls. Checked and invalid rings keep their state-owned edge.
+// The ring comes right after the native input in .radio (n-radio renders it
+// there), so it reads the input's state as its sibling, with no :has() on
+// .radio; each selector weighs what its :has() form weighed.
+.radio:not([data-checked], [data-invalid], [data-disabled]) > .radio__native:focus:not(:disabled, [aria-invalid="true"]) + .radio__ring {
+  border-color: var(--border-a60);
+}
+
+.radio:where(:not(.radio-field:is([data-kind="card"], [data-kind="list"]) .radio)) > .radio__native:focus-visible + .radio__ring {
+  // Card variants delegate the single visible ring to the complete shell.
+  @include focus-ring-when-keyboard {
+    @include surface-state.focus-ring;
+  }
+}
+
+.radio:not([data-disabled]) > .radio__native[aria-invalid="true"] + .radio__ring,
+.radio[data-invalid]:not([data-disabled]) .radio__ring {
+  border-width: var(--border-width-2);
+  border-color: var(--status-error);
+}
+
+.radio[data-invalid][data-checked]:not([data-disabled]) .radio__ring,
+.radio[data-checked]:not([data-disabled]) > .radio__native[aria-invalid="true"] + .radio__ring {
+  color: var(--status-error);
+}
+
+.radio[data-disabled],
+.radio[data-readonly] {
+  color: var(--state-disabled-foreground);
+}
+
+.radio[data-disabled] .radio__native,
+.radio[data-readonly] .radio__native {
+  cursor: not-allowed;
+}
+
+.radio[data-disabled] .radio__ring {
+  border-color: var(--border-a20);
+  background: var(--state-disabled-background);
+  color: var(--state-disabled-foreground);
+}
+
+.radio-label {
+  @include typography.text-box-trim;
+
+  display: inline-block;
+}
+
+.radio-label:not([data-composition-role]) {
+  @include typography.body-16-style;
+}
+
+// show-label false: the label stays in the DOM and names the input, as the
+// Checkbox's does; the 32px activation target is the native input's.
+.radio-label--visually-hidden {
+  @include mixins.visually-hidden;
+}
+
+// Option label ink. The text beside the ring and a card title name
+// this option, not the question: they keep --foreground-default at rest, on
+// hover, checked, and focused (base labels inherit it from .radio-field; card
+// titles use their default composition ink). The question above the options is
+// owned by Radio Group (legend) or Field and follows focus there. Unavailable
+// ink keeps priority. The text reads the row's facts (above). A Text
+// Composition foreground inks a label later in the stylesheet, and the
+// unavailable ink names that case here; a list row's emphasis ink comes later
+// in this file, and the unavailable label names that case after it (below the
+// emphasis rules).
+@container style(--_radio-field-radio: disabled) or style(--_radio-field-native: disabled) {
+  .radio-field {
+    > .radio-label,
+    > .radio-label[data-composition-foreground],
+    > .radio-content .radio-label {
+      color: var(--state-disabled-foreground);
+    }
+  }
+}
+
+// The owned dim3 card/list description is readable on its resting/selected surface.
+// Temporary darker hover/pressing fills require dim1 so the description keeps
+// the body contrast floor. Titles already use the default ink.
+@mixin radio-card-interaction-ink {
+  .radio-description,
+  .typography-composition [data-composition-foreground="dim3"] {
+    color: var(--foreground-dim1);
+  }
+}
+
+@container not (style(--_radio-field-radio: disabled) or style(--_radio-field-radio: readonly)) {
+  @media (hover: hover) {
+    .radio-field:is([data-kind="card"], [data-kind="list"]):hover {
+      @include radio-card-interaction-ink;
+    }
+  }
+
+  .radio-field:is([data-kind="card"], [data-kind="list"]):active {
+    @include radio-card-interaction-ink;
+  }
+}
+
+// Option text and the base and list Text Composition roles take the option
+// size (a list description one body step down). The roles stay in the markup;
+// an omitted size also paints the composition's gaps.
+.radio {
+  @include size-context.branches using ($size) {
+    + .radio-label,
+    ~ .radio-content .radio-label:not([data-composition-role]),
+    ~ .radio-content [data-composition-role] {
+      @include -type("body", $size);
+    }
+  }
+
+  @include size-context.omitted using ($size) {
+    ~ .radio-content.typography-composition > .typography-composition__line {
+      column-gap: map.get($-sizes, $size, content-gap);
+      row-gap: map.get($-sizes, $size, content-gap);
+    }
+
+    ~ .radio-content.typography-composition > .typography-composition__line + .typography-composition__line {
+      margin-block-start: map.get($-sizes, $size, content-gap);
+    }
+  }
+}
+
+.radio-field[data-kind="list"] > .radio {
+  @include size-context.branches using ($size) {
+    ~ .radio-content .radio-description[data-composition-role] { @include -type("body", map.get($-sizes, $size, list-description)); }
+  }
+}
+
+.radio-content {
+  display: inline-grid;
+}
+
+// Base options and cards share the Field-family label → description gap.
+.radio-field > .radio-content:not(.typography-composition) {
+  gap: var(--spacing-12);
+}
+
+.radio-field > .radio {
+  @include size-context.branches using ($size) {
+    ~ .radio-content:not(.typography-composition) { gap: map.get($-sizes, $size, content-gap); }
+  }
+}
+
+.radio-description {
+  @include typography.text-box-trim;
+
+  color: var(--foreground-dim3);
+}
+
+// The option description shares its label's body size in dim3.
+.radio-description:not([data-composition-role]) {
+  @include typography.body-16-style;
+}
+
+.radio {
+  @include size-context.branches using ($size) {
+    ~ .radio-content .radio-description:not([data-composition-role]) { @include -type("body", $size); }
+  }
+}
+
+// List options keep native radio behavior in a compact, borderless row. The
+// selected check is the only persistent selection paint; the row owns feedback.
+.radio-field[data-kind="list"] {
+  @include row-surface.choice-row;
+
+  display: grid;
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr)) auto;
+
+  // Center authored label compositions without an anonymous inline baseline.
+  .radio-label {
+    display: flex;
+    align-items: center;
+  }
+
+  .radio-label__text {
+    @include typography.text-box-trim;
+
+    display: block;
+    min-inline-size: 0;
+  }
+
+  > .radio {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  > :is(.radio-label, .radio-content) {
+    grid-column: 1;
+    grid-row: 1;
+    min-inline-size: var(--dimension-0);
+    overflow-wrap: anywhere;
+  }
+
+  @include row-surface.choice-feedback(
+    $disabled: ":has(.radio[data-disabled])",
+    $readonly: ":has(.radio[data-readonly])",
+    $focus: ":has(.radio__native:focus-visible)"
+  );
+
+  // The unavailable row's text reads the row's fact.
+  @container style(--_radio-field-radio: disabled) {
+    :where(.radio-label, .radio-description, [data-composition-role]) {
+      @include surface-state.disabled-foreground;
+    }
+  }
+}
+
+.radio__check.icon {
+  font-size: inherit;
+  color: var(--foreground-default);
+  opacity: 0;
+}
+
+.radio[data-checked] .radio__check {
+  opacity: 1;
+}
+
+.radio[data-invalid]:not([data-disabled]) .radio__check {
+  color: var(--status-error);
+}
+
+.radio[data-disabled] .radio__check {
+  color: var(--state-disabled-foreground);
+}
+
+@media (forced-colors: active) {
+  .radio__check.icon {
+    color: CanvasText;
+  }
+
+  .radio[data-disabled] .radio__check {
+    color: GrayText;
+  }
+}
+
+// List presentation is component-owned: every list row takes the same geometry.
+.radio-field[data-kind="list"] {
+  @include size-context.branches using ($size) {
+    $row: map.get($-list-rows, $size);
+
+    &:not([data-choice]) {
+      padding: map.get($row, padding);
+      min-block-size: var(--target-size-32);
+      gap: map.get($row, gap);
+    }
+
+    &[data-compact]:not([data-choice]) { padding: map.get($row, compact); }
+    &:not([data-choice]) [data-radio-list-content] { gap: map.get($row, gap); }
+  }
+}
+
+.radio-field[data-kind="list"][data-choice] {
+  @include row-surface.choice-geometry;
+
+  gap: var(--spacing-8);
+}
+
+@each $radius in ("0", "8", "16", "24", "32", "800") {
+  .radio-field[data-kind="list"][data-border-radius="#{$radius}"] {
+    @include row-surface.radius($radius);
+  }
+}
+
+.radio-field[data-kind="list"] {
+  @include size-context.branches using ($size) {
+    &:not([data-border-radius]) { @include control-size.rectangle-radius($size); }
+  }
+}
+
+n-radio[kind="list"][width="content"],
+.radio-field[data-kind="list"][data-width="content"] {
+  inline-size: fit-content;
+  max-inline-size: var(--container-full);
+}
+
+.radio-field[data-kind="list"] [data-radio-list-content] {
+  display: grid;
+  grid-template-columns: max-content minmax(var(--dimension-0), var(--track-1fr));
+  align-items: center;
+  gap: var(--spacing-8);
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+}
+
+@each $accessory, $columns in (
+  "none": minmax(var(--dimension-0), var(--track-1fr)),
+  "start": max-content minmax(var(--dimension-0), var(--track-1fr)),
+  "end": minmax(var(--dimension-0), var(--track-1fr)) max-content,
+  "both": max-content minmax(var(--dimension-0), var(--track-1fr)) max-content
+) {
+  .radio-field[data-kind="list"][data-accessory="#{$accessory}"] [data-radio-list-content],
+  .radio-field[data-kind="list"][data-content-accessory="#{$accessory}"] [data-radio-list-content] {
+    grid-template-columns: $columns;
+  }
+}
+
+.radio-field[data-kind="list"][data-accessory="end"] [data-radio-list-content] > [data-content-slot="start-icon"] {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.radio-field[data-kind="list"][data-accessory="end"] [data-radio-list-content] > [data-content-slot="label"] {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.radio-field[data-kind="list"] [data-radio-list-content] > [data-content-slot] {
+  min-inline-size: var(--dimension-0);
+}
+
+@each $alignment in (start, center, end) {
+  .radio-field[data-kind="list"][data-start-accessory-vertical-align="#{$alignment}"] [data-radio-list-content] > :is([data-content-slot="start-icon"], [data-content-slot="avatar"], [data-content-slot="start-tag"]) {
+    align-self: $alignment;
+  }
+
+  .radio-field[data-kind="list"][data-end-accessory-vertical-align="#{$alignment}"] [data-radio-list-content] > :is([data-content-slot="end-icon"], [data-content-slot="end-tag"], [data-content-slot="meta"]) {
+    align-self: $alignment;
+  }
+}
+
+.radio-field[data-kind="list"] {
+  @include size-context.branches using ($size) {
+    [data-radio-list-content] > :is([data-content-slot="start-icon"], [data-content-slot="end-icon"]) {
+      &:is(.icon),
+      > .icon,
+      > n-icon > .icon {
+        font-size: var(--dimension-#{$size});
+      }
+    }
+  }
+}
+
+n-radio[kind="list"] [data-content-slot-hidden] {
+  display: none !important;
+}
+
+// truncate: list-row text keeps to one line and ends in an ellipsis, or fades
+// its end where n-radio marks it as running past the row (Scroll Edge text edge).
+.radio-field[data-kind="list"][data-truncate="ellipsis"] :where(.radio-label__text, [data-radio-list-content] > [data-content-slot="label"], .typography-composition [data-composition-role]) {
+  @include scroll-edge.text-ellipsis;
+}
+
+.radio-field[data-kind="list"][data-truncate="fade"] :where(.radio-label__text, [data-radio-list-content] > [data-content-slot="label"], .typography-composition [data-composition-role]) {
+  @include scroll-edge.text-fade;
+}
+
+$radio-row-content: ".radio-label, [data-content-slot]";
+$radio-row-accessories: "[data-radio-list-content] > :is([data-content-slot='start-icon'], [data-content-slot='end-icon'], [data-content-slot='avatar'], [data-content-slot='start-tag'], [data-content-slot='end-tag'], [data-content-slot='meta'])";
+
+@each $emphasis, $foreground in ("base": "--foreground-default", "dim1": "--foreground-dim1", "dim2": "--foreground-dim2", "dim3": "--foreground-dim3") {
+  @include row-surface.foreground('.radio-field[data-kind="list"][data-emphasis="#{$emphasis}"]', var(#{$foreground}), $radio-row-content, $radio-row-accessories);
+
+  .radio-field[data-kind="list"][data-emphasis="#{$emphasis}"] .typography-composition [data-composition-foreground="default"] {
+    color: var(#{$foreground});
+  }
+}
+
+// An unavailable label keeps its ink over the emphasis ink above and stays
+// behind the feedback ink below, as it did: these selectors name
+// the emphasis (and a composition label's default foreground) and weigh what
+// the emphasis rules weigh.
+@container style(--_radio-field-radio: disabled) or style(--_radio-field-native: disabled) {
+  .radio-field[data-kind="list"][data-emphasis] > .radio-label,
+  .radio-field[data-emphasis] > .radio-content .radio-label,
+  .radio-field[data-emphasis] > .radio-content .radio-label[data-composition-foreground="default"] {
+    color: var(--state-disabled-foreground);
+  }
+}
+
+// Row ink for what a list row holds, painted as row-surface.foreground paints
+// a row's content, accessories and composition; the callers read the row's
+// facts through a style query. A role whose own foreground is default is
+// named too, so the ink weighs what the emphasis rule above weighs there. The
+// row's own color stays in a rule on the row.
+@mixin -row-ink($row, $foreground, $content) {
+  #{$row} {
+    #{$content} { color: $foreground; }
+    #{$radio-row-accessories} :where(.icon, .tag, .avatar, .avatar__fallback, .spinner) { color: $foreground; }
+
+    :where(.typography-composition, .typography-composition [data-composition-role]),
+    .typography-composition [data-composition-foreground="default"]:where([data-composition-role]) {
+      color: $foreground;
+    }
+
+    .typography-composition :where([data-composition-role="tag"], [data-composition-role="avatar"], [data-composition-role="icon"]) :where(.icon, .tag, n-icon, .avatar, n-avatar, .avatar__fallback) { color: $foreground; }
+  }
+}
+
+$-list-row: '.radio-field[data-kind="list"]';
+$-list-row-enabled: ":not(:has(.radio[data-disabled], .radio[data-readonly]))";
+$-radio-enabled: "not (style(--_radio-field-radio: disabled) or style(--_radio-field-radio: readonly))";
+$-radio-disabled: "style(--_radio-field-radio: disabled)";
+
+// Feedback ink, as row-surface.choice-interaction-ink paints a choice row.
+#{$-list-row}#{$-list-row-enabled}:active { color: var(--state-hover-foreground); }
+@container #{$-radio-enabled} { @include -row-ink("#{$-list-row}:active", var(--state-hover-foreground), $radio-row-content); }
+#{$-list-row}#{$-list-row-enabled}[data-appearance="brand"]:active { color: var(--brand-color-ink); }
+@container #{$-radio-enabled} { @include -row-ink("#{$-list-row}[data-appearance=\"brand\"]:active", var(--brand-color-ink), $radio-row-content); }
+
+@media (hover: hover) {
+  #{$-list-row}#{$-list-row-enabled}:hover { color: var(--state-hover-foreground); }
+  @container #{$-radio-enabled} { @include -row-ink("#{$-list-row}:hover", var(--state-hover-foreground), $radio-row-content); }
+  #{$-list-row}#{$-list-row-enabled}[data-appearance="brand"]:hover { color: var(--brand-color-ink); }
+  @container #{$-radio-enabled} { @include -row-ink("#{$-list-row}[data-appearance=\"brand\"]:hover", var(--brand-color-ink), $radio-row-content); }
+}
+
+// Supporting copy lifts one rung on feedback surfaces.
+@container #{$-radio-enabled} {
+  #{$-list-row}:is(:hover, :active) .typography-composition [data-composition-foreground="dim3"] {
+    color: var(--foreground-dim1);
+  }
+}
+
+// The unavailable ink names the emphasis too, so it outweighs the emphasis
+// ink above as it did.
+#{$-list-row}:has(.radio[data-disabled]) { color: var(--state-disabled-foreground); }
+@container #{$-radio-disabled} { @include -row-ink("#{$-list-row}, #{$-list-row}[data-emphasis]", var(--state-disabled-foreground), $radio-row-content); }
+
+.radio-field[data-kind="list"]:has(.radio[data-disabled]) {
+  @include surface-state.disabled-fill;
+}
+
+.radio-field[data-kind="list"] .radio__check {
+  color: inherit;
+}
+
+.radio-list-row {
+  position: relative;
+  display: grid;
+  min-inline-size: var(--dimension-0);
+}
+
+@include reorder-handle.handle(".radio__reorder-handle");
+@include reorder-handle.visibility(":where(n-radio)", ".radio-list-row", ".radio__reorder-handle");
+@include reorder-handle.inactive(":where(n-radio)", ".radio__reorder-handle");
+@include reorder-handle.leading-slot(":where(n-radio)", ".radio-list-row", ".radio__reorder-handle", $layout: grid);
+@include reorder-handle.visibility(":where(.radio-group)", "n-radio[data-reorder-item]", ".radio__reorder-handle", $state-target-selector: ".radio-field");
+
+n-radio:is([reorder-handle="auto-hide"], [reorder-handle="visible"]) > .radio-list-row > .radio-field {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+// Explicit composition ink can otherwise outrank the inherited disabled color.
+#{$-list-row}:has(.radio[data-disabled]) { color: var(--state-disabled-foreground); }
+@container #{$-radio-disabled} { @include -row-ink("#{$-list-row}, #{$-list-row}[data-emphasis]", var(--state-disabled-foreground), ".radio-label, .radio-description, [data-content-slot], [data-composition-role]"); }
+
+// Like List, separated rows keep straight rules; the outer frame owns rounding.
+.radio-field[data-kind="list"]:is([data-divider-style="solid"], [data-divider-style="dashed"]) {
+  border-radius: var(--border-radius-0);
+}
+
+// The dots of the line where a held row lands: drop-dot on a Radio's list rows or on the Radio Group, reflected on its host (Drop place).
+@include drop-place.dot-style("n-radio");
+
+// Radio Group's own drop-dot, for the line among its Radios.
+@include drop-place.dot-style("n-radio-group");

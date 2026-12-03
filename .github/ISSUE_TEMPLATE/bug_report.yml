@@ -1,0 +1,66 @@
+name: Bug report
+description: A component, pattern, token or catalog page does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug. For a security vulnerability, do not use this form: follow SECURITY.md instead.
+  - type: input
+    id: version
+    attributes:
+      label: nanaos version
+      description: The version in your package.json or package-lock.json.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: Component, pattern or page
+      placeholder: "Combobox"
+    validations:
+      required: true
+  - type: dropdown
+    id: usage
+    attributes:
+      label: How you use it
+      options:
+        - React wrapper (nanaos/react)
+        - Web Component (nanaos/web-components)
+        - CSS only (nanaos/css)
+        - The catalog
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest code or page that shows the bug, and the steps to follow.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+      placeholder: "Chrome 143 on macOS 26"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: Screenshots, theme (light or dark), screen reader, zoom level or other details.

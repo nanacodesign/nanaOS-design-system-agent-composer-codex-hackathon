@@ -1,0 +1,190 @@
+// =============================================================================
+// Mixins — Reusable style patterns. No CSS output until @included.
+// =============================================================================
+
+@use "sass:list";
+@use "sass:map";
+@use "sass:string";
+@use "functions" as *;
+@use "variables" as *;
+
+// ---------------------------------------------------------------------------
+// Theme pair for values light-dark() cannot carry
+// ---------------------------------------------------------------------------
+
+/// A theme-dependent value that is not a color (weight, tracking, filter,
+/// opacity, a border's presence) joins the two scheme switches declared in
+/// src/rules/_color-scheme.rules.scss in one declaration: the active scheme's
+/// branch resolves, the other contributes nothing. Equal values return as they
+/// are. Never a [data-theme] selector: the switches sit on every theme
+/// boundary, so a nested theme scope flips the value on its own.
+@function scheme-pair($light, $dark) {
+  @if $light == $dark {
+    @return $light;
+  }
+  @return string.unquote("var(--nanaos-internal-scheme-light, #{$light}) var(--nanaos-internal-scheme-dark, #{$dark})");
+}
+
+// ---------------------------------------------------------------------------
+// Mark edge inline padding
+// ---------------------------------------------------------------------------
+
+/// Inline padding for the edge of a labelled control whose edge content is a
+/// self-contained mark rather than plain text. A Material Symbols glyph keeps
+/// optical whitespace inside its own em box, and a tag pill carries its own
+/// padding and fill, so frame padding stacked on top of either reads as
+/// doubled — that side takes the tight value instead.
+/// The tight value is shared system-wide — Button, Chip, and Toggle all land on
+/// 8 / 12 / 16 — while the roomy label-side value stays with each component,
+/// which is why only the tight half lives here.
+/// Plain-text marks such as Toggle's number keep the roomy value: they read as
+/// part of the label, not as a separate object.
+$mark-edge-inline-padding: (
+  "14": var(--spacing-8),
+  "16": var(--spacing-12),
+  "18": var(--spacing-16),
+  // Button owns the only 24 step. Its icon-only case stays at --spacing-20
+  // locally, a deliberate break in the pattern.
+  "24": var(--spacing-24),
+);
+
+/// Size-owned roomy disclosure edge.
+$size-inline-padding: (
+  "14": var(--spacing-12),
+  "16": var(--spacing-16),
+  "18": var(--spacing-20),
+);
+
+@mixin size-inline-padding($size, $edges: ("start", "end")) {
+  $padding: map.get($size-inline-padding, $size);
+  @if list.index($edges, "start") { padding-inline-start: $padding; }
+  @if list.index($edges, "end") { padding-inline-end: $padding; }
+}
+
+/// Padding adjacent to an icon or other optical mark.
+@mixin mark-edge-inline-padding($value, $edges: ("start", "end")) {
+  $padding-scale: $mark-edge-inline-padding;
+  $padding: map.get($padding-scale, $value);
+
+  @if not $padding {
+    @error "mark-edge-inline-padding: no tight value for size #{$value}.";
+  }
+
+  @if list.index($edges, "start") {
+    padding-inline-start: $padding;
+  }
+
+  @if list.index($edges, "end") {
+    padding-inline-end: $padding;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Responsive
+// ---------------------------------------------------------------------------
+
+/// Media query for min-width breakpoint
+/// @param {String} $name - Breakpoint name ("600", "1200", "1600")
+@mixin respond-to($name) {
+  @media (min-width: breakpoint($name)) {
+    @content;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Typography — Longhand only
+// ---------------------------------------------------------------------------
+
+/// Apply typography style using longhand properties only
+/// NEVER use font shorthand — it implicitly resets unspecified properties
+@mixin typography-style($family, $size, $weight, $line-height, $letter-spacing: 0) {
+  font-family: $family;
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height;
+  letter-spacing: $letter-spacing;
+}
+
+// ---------------------------------------------------------------------------
+// Interaction States
+// ---------------------------------------------------------------------------
+
+/// Focus-visible ring (required by rules/_focus-visible.rules.scss)
+/// Keyboard-only: gated on the focus-source modality attribute. Base sits
+/// below the rules layer and cannot @use it, so the zero-specificity
+/// :where() gate from rules/_focus-visible.rules.scss is mirrored here.
+@mixin focus-ring {
+  :where(html:not([data-focus-source="pointer"])) &:focus-visible {
+    outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset-2);
+  }
+}
+
+/// Interactive element base (focus ring, disabled, and optional hover and
+/// press states)
+///
+/// Shared defaults can omit hover paint when a component owns its own
+/// interaction surface, and press paint for a Tab stop that is not a control.
+@mixin interactive($include-hover: true, $include-press: true) {
+  @include focus-ring;
+
+  @if $include-hover {
+    &:where(:hover, .is-hover):not(:disabled, [disabled], [aria-disabled="true"], [data-disabled]) {
+      background-color: var(--state-hover-background);
+    }
+  }
+
+  @if $include-press {
+    &:where(:active, .is-active):not(:disabled, [disabled], [aria-disabled="true"], [data-disabled]) {
+      background-color: var(--state-active-background);
+    }
+  }
+
+  // Real focus rings are keyboard-gated; the .is-focus forced demo state
+  // stays modality-independent so catalog state matrices always render.
+  :where(html:not([data-focus-source="pointer"])) &:where(:focus-visible),
+  &:where(.is-focus) {
+    outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset-2);
+  }
+
+  &:where(:disabled, [disabled], [aria-disabled="true"], [data-disabled]) {
+    color: var(--state-disabled-foreground);
+    background-color: var(--state-disabled-background);
+    cursor: not-allowed;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Accessibility
+// ---------------------------------------------------------------------------
+
+/// Visually hidden but accessible to screen readers
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/// nanaOS minimum target size (32×32px; above WCAG 2.5.8 AA's 24×24px floor)
+@mixin touch-target($size: $min-target-size) {
+  min-width: $size;
+  min-height: $size;
+}
+
+// ---------------------------------------------------------------------------
+// Reduced Motion
+// ---------------------------------------------------------------------------
+
+/// Wrap motion declarations for prefers-reduced-motion
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "_generated": "Generated from src/patterns/configuration/configuration.recipe.ts. Do not edit by hand.",
+  "name": "Configuration",
+  "slug": "configuration",
+  "owner": "pattern",
+  "guideSource": "src/patterns/configuration/configuration.guide.json",
+  "omitProps": [],
+  "tag": "n-configuration",
+  "description": "The official Web Component interface for the Configuration pattern.",
+  "version": "1.0.0",
+  "source": "src/patterns/configuration/configuration.recipe.ts",
+  "summary": "Compose existing public components through the Configuration pattern.",
+  "reconciliation": {
+    "signals": [
+      "configuration"
+    ],
+    "supported": [
+      "configuration"
+    ]
+  },
+  "props": [
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "binding": "attribute",
+      "default": "14",
+      "description": "Size context of every Field, Field Set, and control in the region, which carry no size of their own. The row gap follows it: 14 uses spacing-20, 16 uses spacing-24, and 18 uses spacing-32. An omitted size follows the nearest size context, else 14."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "binding": "attribute",
+      "default": "Configuration",
+      "description": "Name of the configuration region: its accessible name, and its title when showLabel is on."
+    },
+    {
+      "name": "showLabel",
+      "attribute": "show-label",
+      "type": "boolean",
+      "binding": "attribute",
+      "default": false,
+      "description": "Shows the label as the region's title, in a section legend's type, and names the group by it. Off by default: the label stays the accessible name only."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "type": "object",
+      "binding": "attribute",
+      "description": "Structured pattern content and runtime options. Scalar host properties take precedence when supplied."
+    }
+  ],
+  "variants": {
+    "size": [
+      "14",
+      "16",
+      "18"
+    ]
+  },
+  "defaults": {
+    "size": "14",
+    "label": "Configuration",
+    "showLabel": false
+  },
+  "slots": [
+    {
+      "className": "configuration__content",
+      "name": "default",
+      "description": "Existing public components and authored pattern regions.",
+      "element": "slot"
+    }
+  ],
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "capabilities": {},
+  "accessibility": {
+    "ariaRequirements": [
+      "Preserve the accessible names and semantics of composed content."
+    ]
+  },
+  "semantics": {
+    "root": {
+      "element": "n-configuration",
+      "class": "configuration"
+    }
+  },
+  "constraints": [
+    "The pattern owns composition; child components retain their public APIs and interaction ownership."
+  ],
+  "examples": [
+    {
+      "id": "composition",
+      "title": "Configuration",
+      "group": "Configuration",
+      "html": "<n-configuration><n-field label=\"Name\"><n-input aria-label=\"Name\"></n-input></n-field><n-field class=\"configuration__field\" label=\"Show labels\" orientation=\"horizontal\"><n-switch label=\"\" checked></n-switch></n-field></n-configuration>",
+      "webComponentHtml": "<n-configuration><n-field label=\"Name\"><n-input aria-label=\"Name\"></n-input></n-field><n-field class=\"configuration__field\" label=\"Show labels\" orientation=\"horizontal\"><n-switch label=\"\" checked></n-switch></n-field></n-configuration>"
+    },
+    {
+      "id": "shown-label",
+      "title": "Shown label",
+      "group": "Configuration",
+      "html": "<n-configuration show-label><n-field class=\"configuration__field\" label=\"size\"><n-toggle-group label=\"size\" layout=\"grouped\" surface=\"filled\" selection-mode=\"single\" value=\"16\" items=\"14:14|16:16|18:18\"></n-toggle-group></n-field><n-field class=\"configuration__field\" label=\"Show labels\" orientation=\"horizontal\"><n-switch label=\"\" checked></n-switch></n-field></n-configuration>",
+      "webComponentHtml": "<n-configuration show-label><n-field class=\"configuration__field\" label=\"size\"><n-toggle-group label=\"size\" layout=\"grouped\" surface=\"filled\" selection-mode=\"single\" value=\"16\" items=\"14:14|16:16|18:18\"></n-toggle-group></n-field><n-field class=\"configuration__field\" label=\"Show labels\" orientation=\"horizontal\"><n-switch label=\"\" checked></n-switch></n-field></n-configuration>"
+    }
+  ]
+}

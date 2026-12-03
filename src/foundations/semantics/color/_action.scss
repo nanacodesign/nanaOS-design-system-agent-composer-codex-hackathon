@@ -1,0 +1,48 @@
+// =============================================================================
+// Action Semantic Tokens — Interactive emphasis (primary, link, danger)
+//
+// Purpose: Surfaces and foregrounds for user-initiated actions.
+//   primary  — high-emphasis action surface (e.g. primary button fill)
+//   link     — text-link foreground (prose links, text-style buttons)
+//   danger   — destructive action surface (e.g. delete button fill), and
+//              the plane under a destructive action's own red ink where the
+//              surface has no fill (an outlined or transparent delete button)
+//
+// Naming: --action-{role}-{property}[-{state}]
+//   property: bg | fg | container
+//   state:    hover | active (omit for default; a container has no default)
+//
+// action-danger shares its color with status-error by intent — Action means
+// "user does this", Status means "system reports this". They stay separate
+// so consumers pick the right semantic.
+//
+// light-dark() pairs: (light, dark) — resolved via color-scheme.
+//
+// System scopes restore these exact defaults. Brand scopes project the
+// unified semantic colors onto the published action names.
+// =============================================================================
+
+:root,
+[data-brand-color="system"] {
+  // Shared primary action color for high-emphasis fills and link foregrounds.
+  --action-primary:        light-dark(var(--blue-54), var(--blue-81));
+  --action-primary-hover:  light-dark(var(--blue-63), var(--blue-88));
+  --action-primary-active: light-dark(var(--blue-44), var(--blue-69));
+
+  // Destructive action surface. Feedback steps toward the theme's ink: Light
+  // drops ten L below red-53; Dark lifts seven L above red-80, the Brand Dark
+  // hover offset, instead of falling 27 L to red-53.
+  --action-danger-bg:         var(--status-error);
+  --action-danger-bg-hover:   light-dark(var(--red-43), var(--red-87));
+  --action-danger-bg-active:  light-dark(var(--red-43), var(--red-87));
+
+  // The plane under a destructive action's own red ink, on hover and on
+  // press, where the surface has no fill: the same red as a tint, fainter on
+  // hover than on press, and one step stronger in Dark, where a tint shows
+  // less. Over background-default --status-error measures Lc 66.4 and 61.6 on
+  // them in Light and 64.8 and 62.5 in Dark, at the Content tier
+  // (audit:contrast). A tint is translucent, so over a dimmer plane it
+  // measures less.
+  --action-danger-container-hover:  light-dark(var(--red-53-a08), var(--red-80-a12));
+  --action-danger-container-active: light-dark(var(--red-53-a12), var(--red-80-a20));
+}

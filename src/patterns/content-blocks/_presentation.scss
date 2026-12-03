@@ -1,0 +1,119 @@
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+
+// Content Blocks owns the shared native text scale. H1 is the document title;
+// smaller headings retain Content Layout's existing size-specific scale.
+// These mappings select existing semantic roles; they introduce no tokens.
+$text-sizes: ("14", "16", "18");
+$text-kinds: (h1, h2, h3, h4, body, caption);
+$text-styles: (
+  "14": (h1: display-64, h2: headline-28, h3: headline-24, h4: headline-20, body: body-14, caption: body-14),
+  "16": (h1: display-64, h2: headline-36, h3: headline-28, h4: headline-24, body: body-16, caption: body-14),
+  "18": (h1: display-64, h2: headline-48, h3: headline-36, h4: headline-28, body: body-18, caption: body-14)
+);
+$list-item-gaps: ("14": 10, "16": 12, "18": 14);
+
+// Visual presets reuse the established heading scale without changing HTML rank.
+$heading-sizes: (large: h2, medium: h3, small: h4);
+
+@mixin heading-size($heading-size, $size: "16") {
+  @include text(map.get($heading-sizes, $heading-size), $size);
+}
+
+@mixin foreground {
+  color: var(--foreground-dim1);
+}
+
+// Bold in the reading rung reads one step up, at the dim1 of its headings, so
+// a stressed word stands out of its dim2 prose by colour as well as weight. A
+// classed strong (a callout title, a link card title) keeps its own colour.
+@mixin reading-strong {
+  strong:not([class]) { color: var(--foreground-dim1); }
+}
+
+@mixin text($kind, $size: "16", $foreground: true) {
+  $styles: map.get($text-styles, $size);
+  $role: map.get($styles, $kind);
+  @include meta.apply(meta.get-mixin("#{$role}-style", "typography"));
+
+  @if $foreground {
+    @if $kind == caption {
+      // a11y-contrast: captions use quiet dim3 secondary styling.
+      color: var(--foreground-dim3);
+    } @else if $kind == body {
+      // The reading rung: body copy and list items sit one step under their
+      // dim1 headings.
+      color: var(--foreground-dim2);
+
+      @include reading-strong;
+    } @else {
+      @include foreground;
+    }
+  }
+}
+
+@mixin text-box($kind) {
+  @if $kind == body or $kind == caption {
+    text-box: normal;
+  } @else {
+    @include typography.text-box-trim;
+  }
+}
+
+@mixin list-values($size: "16") {
+  $gap: map.get($list-item-gaps, $size);
+  --content-block-list-item-gap: var(--spacing-#{$gap});
+}
+
+// Internal list anatomy is shared by native article lists and Content Blocks.
+// Outer list margins belong to the surrounding Content Layout relationship.
+@mixin list-flow($item-gap: var(--content-block-list-item-gap, var(--spacing-12))) {
+  padding: var(--spacing-0);
+  padding-inline-start: var(--spacing-24);
+
+  &:is(ol), :is(ol) { list-style-type: decimal; }
+  &:is(ul), :is(ul) { list-style-type: disc; }
+
+  li {
+    text-box: normal;
+    margin-block: var(--spacing-0);
+  }
+
+  li + li { margin-block-start: $item-gap; }
+
+  li > :is(ol, ul) {
+    padding: var(--spacing-0);
+    padding-inline-start: var(--spacing-24);
+    margin-block: $item-gap var(--spacing-0);
+  }
+
+  // Interactive list items own their breathing room, so adjacent hover areas
+  // touch. Emit this with each list-flow scope: Content Layout's composed
+  // selectors must not restore the prose margins above it.
+  &[data-dim-siblings] > li {
+    margin-block: var(--spacing-0);
+    padding-block: var(--spacing-6);
+  }
+}
+
+@mixin figure {
+  display: grid;
+  gap: var(--spacing-16);
+  min-inline-size: var(--dimension-0);
+}
+
+@mixin caption {
+  @include typography.body-14-style;
+
+  // a11y-contrast: captions use quiet dim3 secondary styling.
+  color: var(--foreground-dim3);
+}
+
+// The alignment of the media figure captions Content Layout adapts, one
+// source for every rule that applies it, a rule inside a style query among
+// them. Table captions and document Caption text do not opt into this
+// presentation.
+@mixin media-caption-alignment {
+  text-align: center;
+}

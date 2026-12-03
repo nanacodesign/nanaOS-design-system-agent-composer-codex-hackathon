@@ -1,0 +1,65 @@
+// =============================================================================
+// Capability: Edge Slide
+//
+// A surface that stands at an edge travels its own size from that edge to
+// come in, and back past it to leave. It is the Drawer's slide from a window
+// edge and the Backplate's plate from behind a host's edge: one
+// motion, so the two feel the same.
+//
+// Geometry: the hidden surface is offset by 100% of its own size toward the
+// edge it comes from; shown, it has no offset. Only transform moves.
+// Tempo: it enters on --enter-300 (regular) or on --enter-500 (slow: a sheet
+// that crosses the whole window or most of it, and a small plate that should
+// rise gently), and always leaves on --exit-200, one rung quicker. Reduced
+// motion makes both instant through the intents.
+//
+// These are reusable Motion capabilities, not a component. The consumer owns
+// what open means, its presence attributes or its visibility, focus, and any
+// gesture that writes its own transform (the Drawer's swipe).
+// =============================================================================
+
+@use "sass:map";
+
+$tempos: ("regular": var(--enter-300), "slow": var(--enter-500));
+
+/// The intent a surface enters on: `var(--enter-300)` or `var(--enter-500)`.
+/// Use it for the properties that keep step with the slide (a visibility or an
+/// opacity the consumer transitions with it).
+@function enter-intent($tempo: "regular") {
+  @if not map.has-key($tempos, $tempo) {
+    @error "edge-slide: unknown tempo #{$tempo}; use regular or slow.";
+  }
+
+  @return map.get($tempos, $tempo);
+}
+
+/// The intent every surface leaves on.
+@function exit-intent() {
+  @return var(--exit-200);
+}
+
+/// The offset of a surface hidden past the edge it comes from.
+/// @param {String} $from - right | left | bottom | top
+@mixin away($from) {
+  @if $from == "right" {
+    transform: translateX(100%);
+  } @else if $from == "left" {
+    transform: translateX(-100%);
+  } @else if $from == "bottom" {
+    transform: translateY(100%);
+  } @else if $from == "top" {
+    transform: translateY(-100%);
+  } @else {
+    @error "edge-slide: unknown edge #{$from}; use right, left, bottom or top.";
+  }
+}
+
+/// The transition of the shown state: the surface comes in.
+@mixin enter($tempo: "regular") {
+  transition: transform enter-intent($tempo);
+}
+
+/// The transition of the hidden or closing state: the surface leaves.
+@mixin exit {
+  transition: transform exit-intent();
+}

@@ -1,0 +1,218 @@
+{
+  "_generated": "Generated from src/patterns/worksheet/worksheet.recipe.ts. Do not edit by hand.",
+  "owner": "pattern",
+  "source": "src/patterns/worksheet/worksheet.recipe.ts",
+  "name": "Worksheet",
+  "tag": "n-worksheet",
+  "description": "The registered Web Component interface for the Worksheet pattern.",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "label",
+      "attribute": "label",
+      "binding": "attribute",
+      "type": "string",
+      "default": "Worksheet",
+      "description": "label"
+    },
+    {
+      "name": "layout",
+      "attribute": "layout",
+      "binding": "attribute",
+      "type": [
+        "stacked",
+        "columns"
+      ],
+      "default": "stacked",
+      "description": "layout"
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "binding": "attribute",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Size 14, 16, or 18 anchors the base text and coordinates padding, internal spacing, and related anatomy. An omitted size follows the nearest size context, else 16, and is the context of the omitted Textarea and Checkbox in its rows."
+    },
+    {
+      "name": "borderRadius",
+      "attribute": "border-radius",
+      "binding": "attribute",
+      "type": [
+        "0",
+        "8",
+        "16",
+        "24"
+      ],
+      "default": "16",
+      "description": "Shared section frame border radius. The default is 16 and the class API is data-border-radius on .worksheet."
+    },
+    {
+      "name": "dividerStyle",
+      "attribute": "divider-style",
+      "binding": "attribute",
+      "type": [
+        "solid",
+        "dashed",
+        "none"
+      ],
+      "default": "solid",
+      "description": "dividerStyle"
+    },
+    {
+      "name": "rule",
+      "attribute": "rule",
+      "binding": "attribute",
+      "type": [
+        "rows",
+        "grid"
+      ],
+      "default": "rows",
+      "description": "rule"
+    }
+  ],
+  "slots": {
+    "default": "Existing public components and product-owned content."
+  },
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "variants": {
+    "layout": [
+      "stacked",
+      "columns"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "borderRadius": [
+      "0",
+      "8",
+      "16",
+      "24"
+    ],
+    "dividerStyle": [
+      "solid",
+      "dashed",
+      "none"
+    ],
+    "rule": [
+      "rows",
+      "grid"
+    ]
+  },
+  "defaults": {
+    "label": "Worksheet",
+    "layout": "stacked",
+    "size": "16",
+    "borderRadius": "16",
+    "dividerStyle": "solid",
+    "rule": "rows"
+  },
+  "capabilities": {},
+  "examples": {
+    "composition": {
+      "title": "Worksheet",
+      "html": "<div aria-label=\"Worksheet\"></div>",
+      "webComponentHtml": "<n-worksheet></n-worksheet>"
+    },
+    "sections": {
+      "title": "Worksheet sections",
+      "html": "<n-worksheet size=\"16\" label=\"Daily planning\"><section class=\"worksheet-section\" data-kind=\"checklist\" aria-labelledby=\"worksheet-example-checklist\"><div class=\"worksheet-section__title\"><h3 class=\"worksheet-section__heading\" id=\"worksheet-example-checklist\">Brain Dump</h3></div><div class=\"worksheet-section__body\"><div class=\"worksheet-row\"><div class=\"worksheet-row__content\"><n-checkbox label=\"Brain dump 1 complete\" show-label=\"false\" name=\"brain-dump-1-done\"></n-checkbox><n-textarea label=\"Brain dump 1\" show-label=\"false\" bare rows=\"1\" resize-handle=\"none\" name=\"brain-dump-1\" value=\"Capture release note\"></n-textarea></div></div></div></section><section class=\"worksheet-section\" data-kind=\"note\" aria-labelledby=\"worksheet-example-note\"><div class=\"worksheet-section__title\"><h3 class=\"worksheet-section__heading\" id=\"worksheet-example-note\">Daily Review</h3></div><div class=\"worksheet-section__body\"><div class=\"worksheet-row\"><span class=\"worksheet-row__slot worksheet-row__slot--note\">Keep.</span><div class=\"worksheet-row__content\"><n-textarea label=\"Keep, what to keep doing\" show-label=\"false\" bare rows=\"1\" resize-handle=\"none\" name=\"review-keep\" value=\"Short daily notes\"></n-textarea></div></div></div></section></n-worksheet>",
+      "webComponentHtml": "<n-worksheet size=\"16\" label=\"Daily planning\"><section class=\"worksheet-section\" data-kind=\"checklist\" aria-labelledby=\"worksheet-example-checklist\"><div class=\"worksheet-section__title\"><h3 class=\"worksheet-section__heading\" id=\"worksheet-example-checklist\">Brain Dump</h3></div><div class=\"worksheet-section__body\"><div class=\"worksheet-row\"><div class=\"worksheet-row__content\"><n-checkbox label=\"Brain dump 1 complete\" show-label=\"false\" name=\"brain-dump-1-done\"></n-checkbox><n-textarea label=\"Brain dump 1\" show-label=\"false\" bare rows=\"1\" resize-handle=\"none\" name=\"brain-dump-1\" value=\"Capture release note\"></n-textarea></div></div></div></section><section class=\"worksheet-section\" data-kind=\"note\" aria-labelledby=\"worksheet-example-note\"><div class=\"worksheet-section__title\"><h3 class=\"worksheet-section__heading\" id=\"worksheet-example-note\">Daily Review</h3></div><div class=\"worksheet-section__body\"><div class=\"worksheet-row\"><span class=\"worksheet-row__slot worksheet-row__slot--note\">Keep.</span><div class=\"worksheet-row__content\"><n-textarea label=\"Keep, what to keep doing\" show-label=\"false\" bare rows=\"1\" resize-handle=\"none\" name=\"review-keep\" value=\"Short daily notes\"></n-textarea></div></div></div></section></n-worksheet>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Preserve labels, keyboard access, and child component semantics."
+    ]
+  },
+  "constraints": [
+    "Pattern classification is independent of its registered Web Component interface."
+  ],
+  "semantics": {
+    "root": {
+      "element": "n-worksheet"
+    }
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-worksheet"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "label",
+        "selector": "n-worksheet",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "layout",
+        "selector": "n-worksheet",
+        "attribute": "layout",
+        "renders": null
+      },
+      {
+        "option": "size",
+        "selector": "n-worksheet",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "borderRadius",
+        "selector": "n-worksheet",
+        "attribute": "border-radius",
+        "renders": null
+      },
+      {
+        "option": "dividerStyle",
+        "selector": "n-worksheet",
+        "attribute": "divider-style",
+        "renders": null
+      },
+      {
+        "option": "rule",
+        "selector": "n-worksheet",
+        "attribute": "rule",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Worksheet: Compose the existing public controls through a registered pattern host.",
+        "signals": [
+          "worksheet"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Preserve labels, keyboard access, and child component semantics.",
+        "when": null
+      },
+      {
+        "check": "n-worksheet matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "worksheet"
+    ]
+  }
+}

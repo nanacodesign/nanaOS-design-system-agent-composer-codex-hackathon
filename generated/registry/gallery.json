@@ -1,0 +1,278 @@
+{
+  "_generated": "Generated from src/patterns/gallery/gallery.recipe.ts. Do not edit by hand.",
+  "name": "Gallery",
+  "slug": "gallery",
+  "owner": "pattern",
+  "guideSource": "src/patterns/gallery/gallery.guide.json",
+  "omitProps": [
+    "items",
+    "media"
+  ],
+  "tag": "n-gallery",
+  "description": "The official Web Component interface for the Gallery pattern.",
+  "version": "1.0.0",
+  "source": "src/patterns/gallery/gallery.recipe.ts",
+  "summary": "Arrange existing Media children through Gallery's shared layout and configuration.",
+  "reconciliation": {
+    "signals": [
+      "gallery",
+      "image-grid",
+      "photo-grid",
+      "media-grid"
+    ],
+    "supported": [
+      "media-grid",
+      "media-row"
+    ]
+  },
+  "props": [
+    {
+      "name": "layout",
+      "attribute": "layout",
+      "type": [
+        "equal-width",
+        "equal-height",
+        "shared-row"
+      ],
+      "binding": "attribute",
+      "default": "equal-width",
+      "description": "equal-width uses equal-width tracks; equal-height shares media visual heights within each row, with fixed or fill rowSizing; shared-row keeps one row and gives each item the share of it that shares names."
+    },
+    {
+      "name": "columns",
+      "attribute": "columns",
+      "type": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "binding": "attribute",
+      "default": "2",
+      "description": "Maximum equal-width tracks in equal-width mode. Narrow containers reduce tracks; content count never changes."
+    },
+    {
+      "name": "shares",
+      "attribute": "shares",
+      "type": "string",
+      "binding": "attribute",
+      "default": "",
+      "description": "shared-row only. Each item's share of the row, in item order: positive numbers separated by spaces (2 1 1, or 50 25 25). Only the proportions matter; an item without a share takes 1. Static markup sets --gallery-item-share on each .gallery__item instead."
+    },
+    {
+      "name": "rowSizing",
+      "attribute": "row-sizing",
+      "type": [
+        "fixed",
+        "fill"
+      ],
+      "binding": "attribute",
+      "default": "fixed",
+      "description": "equal-height only. fixed retains itemHeight and wraps intrinsic widths; fill uses itemHeight as a grouping target and calculates a shared height so every row, including the final row, fills the available lane without changing media proportions."
+    },
+    {
+      "name": "itemHeight",
+      "attribute": "item-height",
+      "type": [
+        "240",
+        "320",
+        "480"
+      ],
+      "binding": "attribute",
+      "default": "320",
+      "description": "Semantic layout-token height in equal-height mode: the visual height for rowSizing=fixed, or the target guiding row grouping for rowSizing=fill. Actual fill row heights follow the container and media proportions. Captions do not contribute."
+    },
+    {
+      "name": "gap",
+      "attribute": "gap",
+      "type": [
+        "8",
+        "12",
+        "16",
+        "24",
+        "32"
+      ],
+      "binding": "attribute",
+      "default": "16",
+      "description": "Spacing token value between items."
+    },
+    {
+      "name": "alignItems",
+      "attribute": "align-items",
+      "type": [
+        "start",
+        "center",
+        "end",
+        "stretch"
+      ],
+      "binding": "attribute",
+      "default": "stretch",
+      "description": "start, center, and end align the whole item box within its row; stretch fills the row height. equal-width and shared-row stretch default to cover fitting; captions keep their own space. equal-height visual height follows rowSizing and itemHeight."
+    },
+    {
+      "name": "justifyContent",
+      "attribute": "justify-content",
+      "type": [
+        "start",
+        "center",
+        "end"
+      ],
+      "binding": "attribute",
+      "default": "center",
+      "description": "Align an incomplete run of equal-height items in fixed rowSizing. fill consumes the available row width, so no horizontal remainder needs alignment."
+    },
+    {
+      "name": "mediaTone",
+      "attribute": "media-tone",
+      "type": [
+        "color",
+        "grayscale"
+      ],
+      "binding": "attribute",
+      "default": "color",
+      "description": "Colour of each item's Media frame at rest. color keeps it as authored; grayscale grays it (--interaction-media-rest-grayscale) and restores colour while the item is hovered, focused within, or playing a preview, so the collection reads as one set."
+    },
+    {
+      "name": "mediaPlayback",
+      "attribute": "media-playback",
+      "type": [
+        "none",
+        "hover"
+      ],
+      "binding": "attribute",
+      "default": "none",
+      "description": "Video behavior for an item's video without native controls. none leaves playback to the consumer; hover plays it muted while the item is hovered or focused, then pauses and rewinds. Where nothing can hover the preview stays still and the item's own action plays the video. It never plays under reduced motion. Use preload=\"none\" with a poster so nothing downloads before the first play."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "binding": "attribute",
+      "default": "Media gallery",
+      "description": "Accessible name for this collection."
+    },
+    {
+      "name": "description",
+      "attribute": "description",
+      "type": "string",
+      "binding": "attribute",
+      "default": "",
+      "description": "Optional visible description of the entire collection."
+    }
+  ],
+  "variants": {
+    "layout": [
+      "equal-width",
+      "equal-height",
+      "shared-row"
+    ],
+    "columns": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "rowSizing": [
+      "fixed",
+      "fill"
+    ],
+    "itemHeight": [
+      "240",
+      "320",
+      "480"
+    ],
+    "gap": [
+      "8",
+      "12",
+      "16",
+      "24",
+      "32"
+    ],
+    "alignItems": [
+      "start",
+      "center",
+      "end",
+      "stretch"
+    ],
+    "justifyContent": [
+      "start",
+      "center",
+      "end"
+    ],
+    "mediaTone": [
+      "color",
+      "grayscale"
+    ],
+    "mediaPlayback": [
+      "none",
+      "hover"
+    ]
+  },
+  "defaults": {
+    "layout": "equal-width",
+    "columns": "2",
+    "shares": "",
+    "rowSizing": "fixed",
+    "itemHeight": "320",
+    "gap": "16",
+    "alignItems": "stretch",
+    "justifyContent": "center",
+    "mediaTone": "color",
+    "mediaPlayback": "none",
+    "label": "Media gallery",
+    "description": ""
+  },
+  "slots": [
+    {
+      "name": "default",
+      "description": "Ordered existing n-media children. Media owns each visual and caption.",
+      "className": "gallery__items",
+      "element": "div"
+    }
+  ],
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "capabilities": {
+    "motion": {
+      "reducedMotion": "instant"
+    }
+  },
+  "accessibility": {
+    "ariaRequirements": [
+      "The collection has a non-empty accessible label.",
+      "Existing Media children remain ordered list items without nested Media hosts.",
+      "Native image alternatives and video controls stay owned by Media content.",
+      "mediaPlayback=\"hover\" videos are decorative previews: keep them muted, without controls, and aria-hidden=\"true\" when a caption or the item's action already names the subject. Playback never starts under prefers-reduced-motion, and where nothing can hover the item's own action plays the video."
+    ]
+  },
+  "semantics": {
+    "root": {
+      "element": "n-gallery",
+      "class": "gallery"
+    },
+    "items": {
+      "element": "div",
+      "class": "gallery__items"
+    }
+  },
+  "constraints": [
+    "Gallery remains a pattern; its Web Component delegates to the shared Gallery runtime and stylesheet.",
+    "The data-driven renderGallery API retains its section output for fixed rows. Equal-height fill uses n-gallery and requires n-gallery and n-media registration.",
+    "Collection layout sets public Media sizing props without recreating child Media instances.",
+    "layout=\"shared-row\" keeps one row and gives each item its share of it through --gallery-item-share, written from shares by n-gallery or authored on each .gallery__item in static markup; the collection is its own inline-size container (gallery) and stacks its items in source order at 600px and narrower.",
+    "mediaTone acts on each item's Media frame; mediaPlayback acts on videos without native controls and marks the playing item with data-media-playing, which also restores its colour. Hover playback emits n-gallery from renderGallery."
+  ],
+  "examples": [
+    {
+      "id": "collection",
+      "title": "Media collection",
+      "group": "Gallery",
+      "html": "<section class=\"gallery\" data-columns=\"3\" aria-label=\"Image gallery\"><div class=\"gallery__items\" role=\"list\"><div class=\"gallery__item\" role=\"listitem\"><n-media><img src=\"/assets/placeholders/media/object-pink-tulip.webp\" alt=\"Pink tulip against a warm peach background.\" width=\"1086\" height=\"1448\"><span slot=\"caption\">Pink tulip</span></n-media></div></div></section>",
+      "webComponentHtml": "<n-gallery columns=\"3\" label=\"Image gallery\"><n-media><img src=\"/assets/placeholders/media/object-pink-tulip.webp\" alt=\"Pink tulip against a warm peach background.\" width=\"1086\" height=\"1448\"><span slot=\"caption\">Pink tulip</span></n-media></n-gallery>"
+    }
+  ]
+}

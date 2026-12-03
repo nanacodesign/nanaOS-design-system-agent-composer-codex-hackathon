@@ -1,0 +1,60 @@
+// =============================================================================
+// Shape Semantics — Border radius and stroke scale
+// References primitive size tokens. Components USE these.
+//
+// Nested radius rule:
+// When a child surface follows a rounded parent contour, subtract half the inset
+// from the outer radius, then step down to the nearest existing radius token.
+// Clamp at --border-radius-0. Half, not the whole inset: the whole inset (the
+// concentric corner) leaves a card of radius 16 and padding 16 with a square
+// picture; half keeps every inner corner visibly round, and nana chose it by
+// eye. nested-radius() below is the rule. Independent media, thumbnails, and
+// avatars keep their documented component radius. Do not synthesize ad hoc
+// radii or add tokens without nana's approval.
+// =============================================================================
+
+// The numbered radius tokens below, in pixels. A new radius token joins this
+// list in the same change, so nested-radius() can step down to it.
+$border-radius-steps: (0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 48, 64, 800);
+
+/// The nested radius rule: the outer radius minus half the inset, stepped down
+/// to the nearest radius token, clamped at --border-radius-0. Both arguments
+/// are pixel numbers; the result is the token.
+@function nested-radius($outer, $inset) {
+  $step: 0;
+  @each $value in $border-radius-steps {
+    @if $value <= $outer - $inset * 0.5 {
+      $step: $value;
+    }
+  }
+  @return var(--border-radius-#{$step});
+}
+
+:root {
+  --border-width-1: var(--size-1);
+  --border-width-2: var(--size-2);
+  // 3: the heaviest Chart line (line-width="3").
+  --border-width-3: var(--size-3);
+  --border-width-4: var(--size-4);
+
+  --border-radius-0: var(--size-0);
+  // 2: the Material 3 slider track corner facing the handle.
+  --border-radius-2: var(--size-2);
+  --border-radius-4: var(--size-4);
+  --border-radius-6: var(--size-6);
+  --border-radius-8: var(--size-8);
+  // 10 and 14: the corners of the menus the Rich Text Editor draws as
+  // Notion's, measured: 10 for its lists, 14 for the selection menu.
+  --border-radius-10: var(--size-10);
+  --border-radius-12: var(--size-12);
+  --border-radius-14: var(--size-14);
+  --border-radius-16: var(--size-16);
+  --border-radius-20: var(--size-20);
+  --border-radius-24: var(--size-24);
+  --border-radius-28: var(--size-28);
+  --border-radius-32: var(--size-32);
+  --border-radius-48: var(--size-48);
+  --border-radius-64: var(--size-64);
+  --border-radius-800: var(--size-800);
+  --border-radius-circular: 999px;
+}

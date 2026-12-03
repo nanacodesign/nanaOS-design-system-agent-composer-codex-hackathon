@@ -1,0 +1,323 @@
+// =============================================================================
+// Search Dialog pattern
+//
+// The pattern composes Dialog, Input, Scroll Area, and List. These classes are
+// shared by the pattern preview and every product consumer so the search
+// surface never drifts into a catalog-specific lookalike.
+// =============================================================================
+
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/interaction/scroll-axis" as scroll-axis;
+
+.search-dialog-dialog {
+  display: grid;
+  gap: var(--spacing-16);
+  inline-size: var(--container-full);
+}
+
+.search-dialog-dialog__query {
+  max-inline-size: none;
+}
+
+// a11y-focus: The dialog query is a large round Input. Pointer focus already has a visible
+// border, so suppress the shared pointer-only outline here to keep the field
+// reading as one boundary. Keyboard focus still receives Input's focus-visible
+// ring through the existing focus-source gate.
+:where(html[data-focus-source="pointer"]) .search-dialog-dialog__query .input:focus,
+.search-dialog-dialog__query .input[data-pointer-focus]:focus {
+  // a11y-focus: Pointer focus uses visible input border; keyboard focus retains focus-visible ring.
+  outline: none;
+  outline-offset: 0;
+}
+
+.search-dialog-result-group {
+  @include typography.label-14-style;
+
+  padding-top: var(--spacing-10);
+  padding-right: var(--spacing-16);
+  padding-bottom: var(--spacing-4);
+  padding-left: var(--spacing-16);
+  color: var(--foreground-dim1);
+}
+
+.search-dialog-result__line {
+  display: flex;
+  align-items: baseline;
+  flex: 1 1 auto;
+  min-inline-size: var(--dimension-0);
+  gap: var(--spacing-4);
+}
+
+.search-dialog-result__title {
+  flex: 0 1 auto;
+  color: var(--foreground-default);
+}
+
+.search-dialog-result__separator {
+  flex: 0 0 auto;
+  // a11y-contrast: decorative separator; title and path provide the content.
+  color: var(--foreground-dim4);
+}
+
+// a11y-contrast: result path and snippet use dim3 metadata tone per pattern specification.
+.search-dialog-result__path,
+.search-dialog-result__snippet {
+  color: var(--foreground-dim3);
+}
+
+.search-dialog-result__path {
+  flex: 1 1 auto;
+}
+
+.search-dialog-result__snippet {
+  display: block;
+}
+
+// A match is the system's search hit mark: the --background-highlight plane
+// under the matched letters, the text keeping its own color. The
+// query rewrites the marks on every keystroke, and letters in order mark
+// single letters, so the mark takes no inline padding: the result text never
+// moves while the person types.
+.search-dialog-result mark {
+  @include typography.inline-highlight-style;
+  background: var(--search-dialog-highlight, var(--background-highlight));
+
+  padding: var(--spacing-0);
+}
+
+// System rows: token, boolean and variant names read as identifiers and carry
+// their resolved value inline, so a simple lookup resolves without leaving the
+// dialog.
+.search-dialog-result--system .search-dialog-result__title code {
+  @include typography.mono-14-style;
+
+  color: inherit;
+}
+
+.search-dialog-result__value {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  color: var(--foreground-dim1);
+}
+
+.search-dialog-result__value code {
+  @include typography.mono-12-style;
+}
+
+// In the brand appearance (or a product's brand scope) the hit mark is the
+// brand's primary action fill with the inverse text on it, the pair a primary
+// Button's label is measured on, so a match reads as a small chip in the
+// product's colour: the solid fill, not a wash. Neutral keeps the system's search hit plane and its text.
+:is([data-appearance="brand"], [data-brand-color~="brand"]) .search-dialog-result mark {
+  --search-dialog-highlight: var(--action-primary);
+  color: var(--foreground-inverse);
+}
+
+// The "more results" destination shares the result emphasis treatment.
+.search-dialog-result--more .search-dialog-result__title {
+  color: var(--brand-color-ink);
+}
+
+// Each state changes pattern-owned layout or authored row content only.
+.search-dialog-dialog[data-search-dialog-controlled] {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-block-size: var(--dimension-0);
+}
+
+.search-dialog-dialog__toolbar,
+.search-dialog-dialog__filters,
+.search-dialog-dialog__result-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  flex: 0 0 auto;
+  min-inline-size: var(--dimension-0);
+}
+
+.search-dialog-dialog__toolbar {
+  gap: var(--spacing-8);
+}
+
+.search-dialog-dialog__toolbar .search-dialog-dialog__query {
+  flex: 1 1 auto;
+  min-inline-size: var(--dimension-0);
+}
+
+.search-dialog-dialog__toolbar :where(n-pane-trigger, .pane-trigger) .animated-toggle-icon,
+.search-dialog-dialog__toolbar .pane-trigger[data-size="48"] .animated-toggle-icon {
+  inline-size: var(--dimension-20);
+  block-size: var(--dimension-16);
+}
+
+.search-dialog-dialog__toolbar n-toggle.search-dialog-dialog__icon-toggle > .toggle {
+  min-inline-size: var(--dimension-48);
+  border-color: transparent;
+  background: transparent;
+}
+
+.search-dialog-dialog__toolbar n-toggle.search-dialog-dialog__icon-toggle > .toggle:where([data-pressed], [aria-pressed="true"]) {
+  border-color: transparent;
+  background: transparent;
+}
+
+.search-dialog-dialog__toolbar n-toggle.search-dialog-dialog__icon-toggle .toggle__icon {
+  font-size: var(--dimension-24);
+}
+
+@media (hover: hover) {
+  .search-dialog-dialog__toolbar n-toggle.search-dialog-dialog__icon-toggle > .toggle:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    border-color: transparent;
+    background: var(--state-hover-background);
+  }
+}
+
+.search-dialog-dialog__toolbar n-toggle.search-dialog-dialog__icon-toggle > .toggle:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  border-color: transparent;
+  background: var(--state-active-background);
+}
+
+// -----------------------------------------------------------------------------
+// Kind
+//
+// `popup` is the floating composition the rest of this file arranges, in the
+// Dialog. `full-page` is the search as the page, in the Drawer:
+// a sheet at the host's size that slides in from its
+// side, the toolbar keeps the query and the close, an arrow toward the Drawer's side at
+// the row's end nearest it, and the result List is the only region
+// under it. The runtime hides the popup regions with [hidden], places the
+// close and moves the content between the surfaces; this block arranges what
+// remains.
+// -----------------------------------------------------------------------------
+
+.search-dialog-dialog__close {
+  flex: 0 0 auto;
+}
+
+[data-search-dialog-controlled][data-kind="full-page"] .search-dialog-playground__layout,
+[data-search-dialog-controlled][data-kind="full-page"][data-preview="true"] .search-dialog-playground__layout {
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  grid-template-rows: minmax(var(--dimension-0), var(--track-1fr));
+}
+
+// A soft keyboard shortens the visual viewport without shrinking the window.
+// The runtime writes the content's visible block size while that holds, so
+// the query row stays and the result List scrolls above the keyboard instead
+// of under it; without it the sheet's own size applies. The query
+// row keeps its height and the region under it takes the rest.
+[data-search-dialog-controlled][data-kind="full-page"] {
+  grid-template-rows: auto minmax(var(--dimension-0), var(--track-1fr));
+  max-block-size: var(--search-dialog-visible-block-size, none);
+}
+
+// The Title only Toggle keeps its own glyph: a labeled icon is the label's
+// font size, so the Toggle stands on the same 40px frame as the Chips beside it.
+.search-dialog-dialog__filters n-toggle.search-dialog-dialog__title-toggle > .toggle {
+  border-color: var(--border-a20);
+}
+
+.search-dialog-dialog__filters {
+  flex-wrap: wrap;
+}
+
+.search-dialog-dialog__result-toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.search-dialog-playground__layout {
+  display: grid;
+  grid-template-columns: minmax(0, var(--track-1fr));
+  gap: var(--spacing-24);
+  flex: 1 1 auto;
+  min-inline-size: var(--dimension-0);
+  min-block-size: var(--dimension-0);
+}
+
+[data-search-dialog-controlled][data-preview="true"] .search-dialog-playground__layout {
+  grid-template-columns: minmax(0, var(--track-3fr)) minmax(0, var(--track-2fr));
+}
+
+.search-dialog-dialog__result-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  min-inline-size: var(--dimension-0);
+  min-block-size: var(--dimension-0);
+}
+
+// The results are a Scroll Area with edge-fade that fills the result column:
+// its own scrollport scrolls, so the Scroll Edge fade follows the list as it
+// passes under the query row and above the window edge.
+[data-search-dialog-controlled] .search-dialog-dialog__results {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-rows: minmax(0, var(--track-1fr));
+  min-block-size: var(--dimension-0);
+}
+
+.search-dialog-playground__preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  min-inline-size: var(--dimension-0);
+  min-block-size: var(--dimension-0);
+  padding: var(--spacing-20);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-16);
+  background: var(--background-dim1);
+  @include scroll-axis.both;
+}
+
+.search-dialog-playground__preview h3,
+.search-dialog-playground__preview p { margin: var(--spacing-0); }
+.search-dialog-playground__preview h3 { @include typography.title-20-style; color: var(--foreground-default); }
+.search-dialog-playground__preview p { @include typography.body-14-style; color: var(--foreground-dim1); }
+.search-dialog-playground__preview > n-button { align-self: flex-start; }
+
+.search-dialog-playground__group {
+  display: grid;
+  gap: var(--spacing-24);
+  padding-top: var(--spacing-24);
+  padding-bottom: var(--spacing-12);
+}
+
+.search-dialog-playground__group:has(n-divider[hidden]) { padding-top: var(--spacing-8); }
+
+[data-search-dialog-controlled] [hidden] { display: none; }
+
+@media (width <= 860px) {
+  [data-search-dialog-controlled][data-preview="true"] .search-dialog-playground__layout {
+    grid-template-columns: minmax(0, var(--track-1fr));
+    grid-template-rows: minmax(0, var(--track-1fr)) minmax(0, var(--track-1fr));
+  }
+
+  .search-dialog-dialog__filters {
+    max-block-size: var(--container-160);
+    @include scroll-axis.block;
+  }
+  .search-dialog-playground__preview { padding: var(--spacing-12); }
+}
+
+// -----------------------------------------------------------------------------
+// Trigger
+//
+// The pattern's resting affordance, exposed as the `trigger` axis. `field`
+// borrows Input anatomy - search icon, placeholder, shortcut end mark - so the
+// resting state reads as the surface it opens. `icon-only` reduces to a single
+// Button for dense hosts such as Header, where the bar has no room for a
+// field. Both values open the same dialog; only the entry point changes.
+// -----------------------------------------------------------------------------
+
+.search-dialog-trigger[data-trigger="field"] {
+  inline-size: min(var(--container-full), var(--container-480));
+}
+
+.search-dialog-trigger[data-trigger="icon-only"] {
+  inline-size: auto;
+}
+
+.search-dialog-trigger[hidden] {
+  display: none;
+}

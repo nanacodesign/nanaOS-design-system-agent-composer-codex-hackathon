@@ -1,0 +1,110 @@
+{
+  "_generated": "Generated from src/patterns/lightbox/lightbox.recipe.ts. Do not edit by hand.",
+  "name": "Lightbox",
+  "slug": "lightbox",
+  "owner": "pattern",
+  "guideSource": "src/patterns/lightbox/lightbox.guide.json",
+  "omitProps": [
+    "root",
+    "items",
+    "dialog",
+    "triggers",
+    "items[].src",
+    "items[].alt",
+    "items[].caption",
+    "items[].type",
+    "items[].poster",
+    "items[].tracks",
+    "items[].tracks[].src",
+    "items[].tracks[].kind",
+    "items[].tracks[].srclang",
+    "items[].tracks[].label",
+    "items[].tracks[].default",
+    "items[].render",
+    "items[].width",
+    "items[].height",
+    "triggers[].element",
+    "triggers[].itemIndex"
+  ],
+  "tag": "n-lightbox",
+  "description": "The official Web Component interface for the Lightbox pattern.",
+  "version": "1.0.0",
+  "source": "src/patterns/lightbox/lightbox.recipe.ts",
+  "summary": "Compose public components through the shared Lightbox runtime.",
+  "reconciliation": {
+    "signals": [
+      "lightbox"
+    ],
+    "supported": [
+      "lightbox"
+    ]
+  },
+  "props": [
+    {
+      "name": "paginationKind",
+      "attribute": "pagination-kind",
+      "type": [
+        "numbered",
+        "counter"
+      ],
+      "binding": "attribute",
+      "default": "counter",
+      "description": "Pagination kind passed to the composed Pagination component: numbered page links or circular arrows with a current-item counter."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "type": "Record<string, unknown> | string",
+      "binding": "attribute",
+      "default": "",
+      "description": "Runtime options as an object property or a JSON object attribute. Explicit scalar properties take precedence."
+    }
+  ],
+  "variants": {
+    "paginationKind": [
+      "numbered",
+      "counter"
+    ]
+  },
+  "defaults": {
+    "paginationKind": "counter",
+    "options": ""
+  },
+  "slots": [
+    {
+      "name": "default",
+      "description": "Product-owned content or existing pattern anatomy. Authored nodes retain their identity.",
+      "className": "lightbox",
+      "element": "div"
+    }
+  ],
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "capabilities": {},
+  "accessibility": {
+    "ariaRequirements": [
+      "Composed public controls retain their accessible names and keyboard behavior."
+    ]
+  },
+  "semantics": {
+    "root": {
+      "element": "n-lightbox",
+      "class": "lightbox"
+    }
+  },
+  "constraints": [
+    "The host remains a pattern and delegates behavior to its existing runtime.",
+    "Object properties carry product data and callbacks; no product data is invented."
+  ],
+  "examples": [
+    {
+      "id": "host",
+      "title": "Lightbox",
+      "group": "Lightbox",
+      "html": "<div class=\"lightbox\"></div>",
+      "webComponentHtml": "<n-lightbox></n-lightbox>"
+    }
+  ]
+}

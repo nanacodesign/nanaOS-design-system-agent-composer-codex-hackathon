@@ -1,0 +1,290 @@
+{
+  "_generated": "Generated from src/patterns/selection-list/selection-list.recipe.ts. Do not edit by hand.",
+  "name": "Selection List",
+  "slug": "selection-list",
+  "owner": "pattern",
+  "guideSource": "src/patterns/selection-list/selection-list.guide.json",
+  "omitProps": [
+    "slots"
+  ],
+  "tag": "n-selection-list",
+  "description": "The official Web Component interface for the Selection List pattern.",
+  "version": "1.0.0",
+  "source": "src/patterns/selection-list/selection-list.recipe.ts",
+  "summary": "Compose public components through the shared Selection List runtime.",
+  "reconciliation": {
+    "signals": [
+      "selection-list"
+    ],
+    "supported": [
+      "selection-list"
+    ]
+  },
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "binding": "attribute",
+      "default": "neutral",
+      "description": "Forward neutral or brand to Radio choices and Button list commands. Selection checks remain independent of optional icons."
+    },
+    {
+      "name": "surface",
+      "attribute": "surface",
+      "type": [
+        "outlined",
+        "elevated",
+        "transparent"
+      ],
+      "binding": "attribute",
+      "default": "outlined",
+      "description": "Outer panel decoration through the shared Container Style capability: outlined, elevated, or transparent. Row presentation remains Radio List in every surface. The n-selection-list host exposes this as the surface attribute; the rendered panel carries it as data-selection-list-surface, because data-surface is the automatic surface-depth marker."
+    },
+    {
+      "name": "borderRadius",
+      "attribute": "border-radius",
+      "type": [
+        "0",
+        "8",
+        "16",
+        "24",
+        "32"
+      ],
+      "binding": "attribute",
+      "default": "16",
+      "description": "Outer panel corner radius only. Radio List and Button list rows retain their canonical radius 8 independently."
+    },
+    {
+      "name": "truncate",
+      "attribute": "truncate",
+      "type": [
+        "none",
+        "ellipsis",
+        "fade"
+      ],
+      "binding": "attribute",
+      "default": "none",
+      "description": "How each row's copy line ends. none lets the inline label and smaller description wrap. ellipsis keeps the line to one line and cuts it with an ellipsis. fade keeps it to one line and fades its end out over --dimension-24 when it runs past the row; the n-selection-list element marks those lines (Scroll Edge text edge), and a panel mounted without it clips them. Complete accessible names and descriptions are retained."
+    },
+    {
+      "name": "divider",
+      "attribute": "divider",
+      "type": "boolean",
+      "binding": "attribute",
+      "default": true,
+      "description": "Place a solid public Divider at every boundary between adjacent present slots, group to group included. False retains section separation without a line. The first or hidden slot has no boundary, and a data-selection-list-after-body slot never draws a Divider before it. Rows inside a group never have dividers."
+    },
+    {
+      "name": "edgeFade",
+      "attribute": "edge-fade",
+      "type": "boolean",
+      "binding": "attribute",
+      "default": true,
+      "description": "Forward edgeFade to every Scroll Area segment. Search and fixed Single Selection sections remain outside the mask."
+    },
+    {
+      "name": "stickyTitles",
+      "attribute": "sticky-titles",
+      "type": "boolean",
+      "binding": "attribute",
+      "default": true,
+      "description": "Keep each group title inside a scroll segment at the top of its region while its rows pass under it; the next title pushes it away. Enabled by default; false lets titles scroll with their rows. Needs a numeric maxBlock and has no effect with none. Fixed footer titles never stick. Keep edgeFade on so the Scroll Edge focus reveal clears the stuck band in every engine."
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "binding": "attribute",
+      "default": "16",
+      "description": "Shared Search, option, command, and group title reading size. 14 is compact, 16 is standard, and 18 is larger. Group titles use the matching body size in foreground-dim1. The panel is the size context of its Search, rows, and title Tags, which carry no size of their own. An omitted size follows the nearest size context, else 16."
+    },
+    {
+      "name": "maxBlock",
+      "attribute": "max-block",
+      "type": [
+        "240",
+        "320",
+        "400",
+        "480",
+        "600",
+        "none"
+      ],
+      "binding": "attribute",
+      "default": "240",
+      "description": "Forward the exact Scroll Area maximum block size to each scrolling group region: 240, 320, 400, 480, 600, or none. none shows every row at full content height without scrolling. Search and fixed footers stay outside the cap."
+    },
+    {
+      "name": "width",
+      "attribute": "width",
+      "type": [
+        "full",
+        "content",
+        "240",
+        "320",
+        "400",
+        "480"
+      ],
+      "binding": "attribute",
+      "default": "full",
+      "description": "Frame width only; rows always fill the frame. full fills the parent, content fits the widest row between container-240 and container-480, and numeric values are fixed layout widths that never exceed the parent. Inside a Popover, the Popover sets the width. The hook is namespaced because rows reserve data-width. The n-selection-list host exposes this as the width attribute; the rendered panel carries it as data-selection-list-width."
+    },
+    {
+      "name": "titleKind",
+      "attribute": "title-kind",
+      "type": [
+        "tag",
+        "text"
+      ],
+      "binding": "attribute",
+      "default": "tag",
+      "description": "Which title anatomy renders inside the unchanged title band. tag nests one public label-only Tag (surface filled, emphasis dim1, shape rectangle, no size of its own, reading the list's size context); text keeps direct foreground-dim1 text. The band keeps one body line box either way, so band plus section gap stays one row slot and the sticky clearance is unchanged. Tags stay on one line, so keep tag titles to short category names; a wrapping title needs text. The title Tag stays neutral in a brand list. Structure is set at render time; re-render to switch."
+    },
+    {
+      "name": "startIcon",
+      "attribute": "start-icon",
+      "type": "boolean",
+      "binding": "attribute",
+      "default": true,
+      "description": "Show authored leading icons. Labels always remain visible; the Radio selected check is independent."
+    },
+    {
+      "name": "endIcon",
+      "attribute": "end-icon",
+      "type": "boolean",
+      "binding": "attribute",
+      "default": true,
+      "description": "Show authored trailing icons. Labels always remain visible; the Radio selected check is independent."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "type": "Record<string, unknown> | string",
+      "binding": "attribute",
+      "default": "",
+      "description": "Runtime options as an object property or a JSON object attribute. Explicit scalar properties take precedence."
+    }
+  ],
+  "variants": {
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "surface": [
+      "outlined",
+      "elevated",
+      "transparent"
+    ],
+    "borderRadius": [
+      "0",
+      "8",
+      "16",
+      "24",
+      "32"
+    ],
+    "truncate": [
+      "none",
+      "ellipsis",
+      "fade"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "maxBlock": [
+      "240",
+      "320",
+      "400",
+      "480",
+      "600",
+      "none"
+    ],
+    "width": [
+      "full",
+      "content",
+      "240",
+      "320",
+      "400",
+      "480"
+    ],
+    "titleKind": [
+      "tag",
+      "text"
+    ]
+  },
+  "defaults": {
+    "appearance": "neutral",
+    "surface": "outlined",
+    "borderRadius": "16",
+    "truncate": "none",
+    "divider": true,
+    "edgeFade": true,
+    "stickyTitles": true,
+    "size": "16",
+    "maxBlock": "240",
+    "width": "full",
+    "titleKind": "tag",
+    "startIcon": true,
+    "endIcon": true,
+    "options": ""
+  },
+  "slots": [
+    {
+      "name": "default",
+      "description": "Product-owned content or existing pattern anatomy. Authored nodes retain their identity.",
+      "className": "selection-list",
+      "element": "div"
+    }
+  ],
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "capabilities": {
+    "interaction": {
+      "scrollEdge": {
+        "runtime": "interaction/scroll-edge",
+        "enabledBy": "truncate=fade on the rendered panel: installTextEdges marks each row copy line that runs past the row"
+      }
+    }
+  },
+  "accessibility": {
+    "ariaRequirements": [
+      "Composed public controls retain their accessible names and keyboard behavior."
+    ]
+  },
+  "semantics": {
+    "root": {
+      "element": "n-selection-list",
+      "class": "selection-list"
+    }
+  },
+  "constraints": [
+    "The host remains a pattern and delegates behavior to its existing runtime.",
+    "Object properties carry product data and callbacks; no product data is invented."
+  ],
+  "examples": [
+    {
+      "id": "host",
+      "title": "Selection List",
+      "group": "Selection List",
+      "html": "<div class=\"selection-list\"></div>",
+      "webComponentHtml": "<n-selection-list></n-selection-list>"
+    },
+    {
+      "id": "projects",
+      "title": "Project picker",
+      "group": "Selection List",
+      "html": "<div class=\"selection-list\"></div>",
+      "webComponentHtml": "<n-selection-list options=\"{&quot;slots&quot;:[{&quot;type&quot;:&quot;search&quot;,&quot;label&quot;:&quot;Search projects&quot;},{&quot;type&quot;:&quot;group-selection&quot;,&quot;title&quot;:&quot;Projects&quot;,&quot;name&quot;:&quot;project&quot;,&quot;value&quot;:&quot;nanaos&quot;,&quot;items&quot;:[{&quot;label&quot;:&quot;nanaOS&quot;,&quot;value&quot;:&quot;nanaos&quot;,&quot;icon&quot;:&quot;folder&quot;,&quot;description&quot;:&quot;Design system&quot;},{&quot;label&quot;:&quot;Site&quot;,&quot;value&quot;:&quot;site&quot;,&quot;icon&quot;:&quot;folder&quot;}]},{&quot;type&quot;:&quot;single-selection&quot;,&quot;items&quot;:[{&quot;label&quot;:&quot;New project&quot;,&quot;icon&quot;:&quot;add&quot;}]}]}\"></n-selection-list>"
+    }
+  ]
+}

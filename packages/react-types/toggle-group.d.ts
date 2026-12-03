@@ -1,0 +1,77 @@
+import * as React from "react";
+export type ToggleGroupSelectionMode = "single" | "multiple";
+export type ToggleGroupSelectionIndicator = "block" | "line";
+export type ToggleGroupSize = "14" | "16" | "18";
+export type ToggleGroupShape = "rectangle" | "round";
+export type ToggleGroupLayout = "standalone" | "grouped";
+export type ToggleGroupOrientation = "horizontal" | "vertical";
+export type ToggleGroupOverflow = "separate" | "joined" | "scroll";
+export type ToggleGroupSurface = "outlined" | "filled";
+export type ToggleGroupProps = React.HTMLAttributes<HTMLElement> & {
+    slots?: string;
+    selectionMode?: ToggleGroupSelectionMode;
+    selectionIndicator?: ToggleGroupSelectionIndicator;
+    value?: string;
+    defaultValue?: string;
+    items?: string;
+    options?: Array<{
+        label: string;
+        value?: string;
+        icon?: string;
+        iconFill?: boolean;
+        tooltip?: string;
+        disabled?: boolean;
+    }>;
+    size?: ToggleGroupSize;
+    shape?: ToggleGroupShape;
+    layout?: ToggleGroupLayout;
+    orientation?: ToggleGroupOrientation;
+    overflow?: ToggleGroupOverflow;
+    disabled?: boolean;
+    label?: string;
+    surface?: ToggleGroupSurface;
+    startIcon?: string;
+    startNumber?: string;
+    startTag?: string;
+    endIcon?: string;
+    endNumber?: string;
+    endTag?: string;
+    onToggleGroupChange?: (event: CustomEvent<{
+        value: string;
+        values: string[];
+    }>) => void;
+};
+export declare const ToggleGroup: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLElement> & {
+    slots?: string;
+    selectionMode?: ToggleGroupSelectionMode;
+    selectionIndicator?: ToggleGroupSelectionIndicator;
+    value?: string;
+    defaultValue?: string;
+    items?: string;
+    options?: Array<{
+        label: string;
+        value?: string;
+        icon?: string;
+        iconFill?: boolean;
+        tooltip?: string;
+        disabled?: boolean;
+    }>;
+    size?: ToggleGroupSize;
+    shape?: ToggleGroupShape;
+    layout?: ToggleGroupLayout;
+    orientation?: ToggleGroupOrientation;
+    overflow?: ToggleGroupOverflow;
+    disabled?: boolean;
+    label?: string;
+    surface?: ToggleGroupSurface;
+    startIcon?: string;
+    startNumber?: string;
+    startTag?: string;
+    endIcon?: string;
+    endNumber?: string;
+    endTag?: string;
+    onToggleGroupChange?: (event: CustomEvent<{
+        value: string;
+        values: string[];
+    }>) => void;
+} & React.RefAttributes<HTMLElement>>;

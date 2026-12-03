@@ -1,0 +1,64 @@
+@use "../capabilities/surface/state" as state;
+
+// Catalog geometry is local; reusable state paint comes from the capability.
+.surface-state-example {
+  @include state.surface($selected: "[aria-pressed='true']");
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  inline-size: var(--container-full);
+  min-block-size: var(--target-size-44);
+  padding: var(--spacing-20);
+  border-radius: var(--border-radius-8);
+  text-align: start;
+  appearance: none;
+  transition:
+    background-color var(--enter-150),
+    border-color var(--enter-150),
+    color var(--enter-150);
+}
+
+button.surface-state-example:enabled { cursor: pointer; }
+
+.surface-state-example__copy {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.surface-state-example__description { color: var(--foreground-dim1); }
+
+.surface-state-example__marker {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  inline-size: var(--dimension-24);
+  block-size: var(--dimension-24);
+  visibility: hidden;
+  color: currentColor;
+}
+
+.surface-state-example[aria-pressed="true"] .surface-state-example__marker,
+[data-preview-state~="checked"] .surface-state-example__marker { visibility: visible; }
+
+// Fixed specimens use the same paint mixins and property order as live states.
+[data-preview-state~="checked"] .surface-state-example { @include state.selected; }
+[data-preview-state~="hover"] .surface-state-example { @include state.hover; }
+[data-preview-state~="active"] .surface-state-example { @include state.pressing; }
+[data-preview-state~="invalid"] .surface-state-example { @include state.invalid; }
+[data-preview-state~="disabled"] .surface-state-example { @include state.disabled; }
+[data-preview-state~="focus"] .surface-state-example { @include state.focus-ring; }
+
+.surface-state-example:disabled .surface-state-example__description,
+[data-preview-state~="disabled"] .surface-state-example__description { color: inherit; }
+
+@media (forced-colors: active) {
+  [data-preview-state~="checked"] .surface-state-example { border-color: Highlight; }
+
+  [data-preview-state~="disabled"] .surface-state-example {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}

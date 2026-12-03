@@ -1,0 +1,43 @@
+@use "../foundations/semantics/typography/default" as typography;
+@use "../capabilities/size-context" as size-context;
+@use "../capabilities/control-size" as control-size;
+
+// Token use plan: Input owns surface, ink, spacing and focus semantics.
+// Joined controls use transparent paint; validation uses status-error.
+.temporal-input {
+  min-inline-size: 0;
+}
+
+.temporal-input__error {
+  @include typography.body-14-style;
+  @include typography.text-box-trim;
+
+  margin: var(--spacing-0);
+  color: var(--status-error);
+}
+
+// The error starts where the typed date or time does (control-size).
+.temporal-input:not([data-container-surface="transparent"]) {
+  @include size-context.branches($default: "16") using ($size) {
+    > .temporal-input__error { @include control-size.supporting-inset($size); }
+  }
+}
+
+.temporal-input[data-container-surface="transparent"] > .temporal-input__control {
+  border-color: transparent;
+  border-radius: var(--border-radius-0);
+  background: transparent;
+  padding-inline-start: var(--spacing-8);
+  padding-inline-end: var(--spacing-8);
+}
+
+.temporal-input[data-container-surface="transparent"] > .temporal-input__error {
+  margin-inline-start: var(--border-width-1);
+  margin-inline-end: var(--border-width-1);
+  padding-inline-start: var(--spacing-8);
+  padding-inline-end: var(--spacing-8);
+}
+
+.temporal-input[data-container-surface="transparent"]:focus-within {
+  border-radius: var(--border-radius-4);
+}

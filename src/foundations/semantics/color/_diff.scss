@@ -1,0 +1,27 @@
+// =============================================================================
+// Diff Semantic Tokens — inserted and deleted text
+//
+// Purpose: Mark what a revision adds and what it removes, in prose and in
+// line comparisons. A diff is not a validation result, so these stay apart
+// from the status success and error pair. The ink is one step further from
+// the surface, and the container is a visible plane under the words, not the
+// faint status tint.
+//
+// Naming: --diff-{insert|delete} is the ink (text, strike line, row marker);
+// --diff-{insert|delete}-container is the plane under it.
+//
+// Contrast: each ink meets the Content tier (Lc 60) on its own container over
+// background-default and dim1, in both themes. Color never carries the change
+// alone: inserted and deleted text also differ by <ins> / <del>, a strike
+// line, or a row marker.
+//
+// light-dark() pairs: (light, dark) — resolved via color-scheme.
+// =============================================================================
+
+:root {
+  --diff-insert: light-dark(var(--green-44), var(--green-84));
+  --diff-delete: light-dark(var(--red-43),   var(--red-94));
+
+  --diff-insert-container: light-dark(var(--green-52-a14), var(--green-80-a12));
+  --diff-delete-container: light-dark(var(--red-53-a14),   var(--red-80-a12));
+}

@@ -1,0 +1,171 @@
+<style>
+  .a11y-proof {
+    display: grid;
+    gap: var(--spacing-16);
+    align-content: start;
+    block-size: var(--container-full);
+  }
+
+  .a11y-proof > .typography-composition {
+    align-content: start;
+  }
+
+  .a11y-proof__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-8);
+    align-items: center;
+  }
+
+  .a11y-proof__field {
+    flex: 1 1 var(--track-240);
+    min-inline-size: min(var(--container-full), var(--container-240));
+  }
+
+  .a11y-proof__readout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-8);
+    align-items: center;
+    margin: var(--dimension-0);
+    color: var(--foreground-dim1);
+  }
+
+  .a11y-theme-specimen {
+    color-scheme: light;
+  }
+
+  .a11y-theme-specimen[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  .a11y-theme-specimen[data-theme="light"] .a11y-theme-specimen__headline {
+    font-weight: var(--font-weight-600);
+    letter-spacing: var(--letter-spacing-0);
+  }
+
+  .a11y-theme-specimen[data-theme="dark"] .a11y-theme-specimen__headline {
+    font-weight: var(--font-weight-500);
+    letter-spacing: var(--letter-spacing-012);
+  }
+
+  .a11y-theme-specimen[data-theme="light"] .a11y-theme-specimen__body {
+    font-weight: var(--font-weight-400);
+    letter-spacing: var(--letter-spacing-0);
+  }
+
+  .a11y-theme-specimen[data-theme="dark"] .a11y-theme-specimen__body {
+    font-weight: var(--font-weight-400);
+    letter-spacing: var(--letter-spacing-012);
+  }
+
+  .a11y-theme-specimen [data-composition-role="title"],
+  .a11y-theme-specimen [data-composition-role="headline"] {
+    color: var(--foreground-default);
+  }
+
+  .a11y-theme-specimen [data-composition-role="body"] {
+    color: var(--foreground-dim1);
+  }
+
+  [data-a11y-motion="reduced"] {
+    --enter-200: 0ms linear;
+    --enter-150: 0ms linear;
+    --exit-200: 0ms linear;
+    --exit-150: 0ms linear;
+    --panel-expand-500: 0ms linear;
+    --panel-collapse-500: 0ms linear;
+    --interaction-press-scale: 1;
+  }
+
+</style>
+
+<script type="module">
+  const initializeAccessibilityLab = () => {
+    const focusReadout = document.querySelector("#a11y-focus-source-readout");
+    const syncFocusSource = () => {
+      if (!focusReadout) return;
+      const source = document.documentElement.dataset.focusSource;
+      focusReadout.textContent = source
+        ? `Focus source: ${source}`
+        : "Focus source: native fallback";
+    };
+
+    syncFocusSource();
+    new MutationObserver(syncFocusSource).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-focus-source"],
+    });
+
+    const themeSwitch = document.querySelector("#a11y-theme-switch");
+    const themeSpecimen = document.querySelector("#a11y-theme-specimen");
+    const themeReadout = document.querySelector("#a11y-theme-readout");
+    themeSwitch?.addEventListener("switch-change", (event) => {
+      const isDark = Boolean(event.detail?.checked);
+      const theme = isDark ? "dark" : "light";
+      themeSpecimen?.setAttribute("data-theme", theme);
+      if (themeReadout) {
+        themeReadout.textContent = isDark
+          ? "Dark: headline 600 → 500, tracking +0.012em"
+          : "Light: headline 600, tracking 0";
+      }
+    });
+
+    const motionSwitch = document.querySelector("#a11y-motion-switch");
+    const motionSpecimen = document.querySelector("#a11y-motion-specimen");
+    const motionReadout = document.querySelector("#a11y-motion-readout");
+    motionSwitch?.addEventListener("switch-change", (event) => {
+      const isReduced = Boolean(event.detail?.checked);
+      motionSpecimen?.setAttribute(
+        "data-a11y-motion",
+        isReduced ? "reduced" : "full",
+      );
+      if (motionReadout) {
+        motionReadout.textContent = isReduced
+          ? "Reduced specimen: panel intents resolve to 0ms"
+          : "Full specimen: panel intent motion is active";
+      }
+    });
+
+    const targetDrawer = document.querySelector("#a11y-target-drawer");
+    document
+      .querySelector("#a11y-target-drawer-open")
+      ?.addEventListener("click", () => {
+        if (targetDrawer) targetDrawer.open = true;
+      });
+
+    const toast = document.querySelector("#a11y-live-toast");
+    document
+      .querySelector("#a11y-live-success")
+      ?.addEventListener("click", () => {
+        toast?.show({
+          heading: "Settings saved",
+          description:
+            "The result is announced with text, an icon, tone, and a polite live region.",
+          messageTone: "success",
+          duration: Infinity,
+        });
+      });
+    document
+      .querySelector("#a11y-live-danger")
+      ?.addEventListener("click", () => {
+        toast?.show({
+          heading: "Could not save",
+          description:
+            "The error remains identifiable without relying on red alone.",
+          messageTone: "danger",
+          duration: Infinity,
+        });
+      });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initializeAccessibilityLab,
+      { once: true },
+    );
+  } else {
+    initializeAccessibilityLab();
+  }
+</script>

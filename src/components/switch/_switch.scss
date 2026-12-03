@@ -1,0 +1,359 @@
+// =============================================================================
+// Switch Component
+// Setting control translated from Base UI Switch semantics, styled to mirror
+// the Claude app switch: chunky pill track (44×24 / 32×20), theme-constant
+// white thumb riding the track, soft thumb shadow, hover tint, and
+// an iOS-style press squish along the travel axis. The thumb stays the same
+// white handle in both states and both themes; only the track carries the
+// theme. Unchecked stays neutral. Checked paints --action-primary, hovered
+// --action-primary-hover and pressed --action-primary-active; a Brand scope
+// sets those three to its own primary family.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../rules/focus-visible.rules" as *;
+@use "../../capabilities/size-context" as size-context;
+
+// One map per size. The explicit branch keys on the copy the element
+// writes on .switch; an omitted .switch paints the default 16 and follows the
+// nearest --size-context. Checked travel is the track less the 2px insets and
+// the thumb, at rest and pressed.
+$-sizes: (
+  "14": (track: var(--dimension-32), track-block: var(--dimension-20), thumb: var(--dimension-16), travel: var(--dimension-12), pressed: var(--dimension-18), pressed-travel: var(--dimension-10), gap: var(--spacing-10)),
+  "16": (track: var(--dimension-44), track-block: var(--dimension-24), thumb: var(--dimension-20), travel: var(--dimension-20), pressed: var(--dimension-24), pressed-travel: var(--dimension-16), gap: var(--spacing-12)),
+  "18": (track: var(--dimension-48), track-block: var(--dimension-28), thumb: var(--dimension-24), travel: var(--dimension-20), pressed: var(--dimension-28), pressed-travel: var(--dimension-16), gap: var(--spacing-14)),
+);
+
+@mixin -body($size) {
+  @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography"));
+}
+
+n-switch {
+  display: block;
+  inline-size: var(--container-full);
+}
+
+// The parent supplies the row width: keep option content at inline-start and
+// let the switch occupy the trailing column, with the parent width setting the
+// flexible separation between them. A setting row centers the switch on its
+// whole text block (label and optional description), like a settings list.
+// Like the other option rows, the row is as tall as its visible mark (the
+// track or the text block); the switch's own hit area reaches past the track.
+// The column gap between track and text is the composition's label →
+// description gap (10/12/14), so the text sits as far from the track as the
+// description sits from the label, in both control positions.
+.switch-field {
+  @include typography.body-16-style;
+
+  display: grid;
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr)) auto;
+  align-content: center;
+  align-items: center;
+  column-gap: var(--spacing-12);
+  inline-size: var(--container-full);
+  color: var(--foreground-default);
+}
+
+.switch-field[data-disabled] {
+  color: var(--state-disabled-foreground);
+}
+
+.switch-content {
+  display: grid;
+  min-inline-size: var(--dimension-0);
+}
+
+.switch-content:not(.typography-composition) {
+  gap: var(--spacing-12);
+}
+
+// The option text gap, and an omitted composition's gaps (it carries no gap
+// attributes, so these read the context).
+.switch {
+  @include size-context.branches using ($size) {
+    ~ .switch-content:not(.typography-composition) { gap: map.get($-sizes, $size, gap); }
+  }
+
+  @include size-context.omitted using ($size) {
+    ~ .switch-content.typography-composition > .typography-composition__line {
+      column-gap: map.get($-sizes, $size, gap);
+      row-gap: map.get($-sizes, $size, gap);
+    }
+
+    ~ .switch-content.typography-composition > .typography-composition__line + .typography-composition__line {
+      margin-block-start: map.get($-sizes, $size, gap);
+    }
+  }
+}
+
+.switch-label {
+  @include typography.text-box-trim;
+
+  color: currentColor;
+}
+
+.switch-label:not([data-composition-role]) {
+  @include typography.body-16-style;
+}
+
+// Option label ink. The text beside the switch names this setting
+// option, not the question: it keeps --foreground-default at rest, on hover,
+// checked, and focused, and never changes its words with checked state. A
+// question above the switch is owned by Field. Unavailable ink keeps priority.
+// The row says once that its switch is unavailable, and its text reads that
+// through a style query, whichever of switch and text comes first.
+// A Text Composition foreground inks a label later in the stylesheet; the
+// unavailable ink names that case, so it still outweighs it.
+.switch-field:has(> .switch:is(:disabled, [data-disabled], [aria-disabled="true"])) {
+  --_switch-field-switch: disabled;
+}
+
+@container style(--_switch-field-switch: disabled) {
+  .switch-field {
+    > .switch-label,
+    > .switch-label[data-composition-foreground],
+    > .switch-content .switch-label {
+      color: var(--state-disabled-foreground);
+    }
+  }
+}
+
+// The option description is help, not the name: the same Body dim3 style as
+// every other option description, with no focus emphasis.
+.switch-description {
+  @include typography.text-box-trim;
+
+  color: var(--foreground-dim3);
+}
+
+.switch-description:not([data-composition-role]) {
+  @include typography.body-16-style;
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  inline-size: var(--dimension-44);
+  block-size: var(--dimension-24);
+  padding: var(--spacing-0);
+  border: 0;
+  border-radius: var(--border-radius-circular);
+  background: transparent;
+  color: var(--foreground-default);
+  cursor: pointer;
+  appearance: none;
+  box-sizing: border-box;
+  @include enforce-focus-visible;
+}
+
+// The control follows the content visually while remaining first in the
+// component's semantic markup. It centers on the option content.
+.switch-field > .switch {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+}
+
+.switch-field > :is(.switch-label, .switch-content) {
+  grid-column: 1;
+  grid-row: 1;
+  min-inline-size: var(--dimension-0);
+}
+
+// control-position=start leads with the switch, the way a Checkbox leads its
+// label: the track takes the first column and the text follows one column gap
+// after it, so the row's free width falls after the text.
+.switch-field[data-control-position="start"] {
+  grid-template-columns: auto minmax(var(--dimension-0), var(--track-1fr));
+}
+
+.switch-field[data-control-position="start"] > .switch {
+  grid-column: 1;
+}
+
+.switch-field[data-control-position="start"] > :is(.switch-label, .switch-content) {
+  grid-column: 2;
+}
+
+// Extended hit area beyond the visual track. The area never extends past the
+// row edge the track sits on (inline-end by default, inline-start with
+// control-position=start): the switch can align with the container edge
+// without overflowing it.
+.switch::before {
+  content: "";
+  position: absolute;
+  inset: var(--spacing-negative-8);
+  inset-inline-end: var(--spacing-0);
+  border-radius: var(--border-radius-circular);
+}
+
+.switch-field[data-control-position="start"] > .switch::before {
+  inset-inline-start: var(--spacing-0);
+  inset-inline-end: var(--spacing-negative-8);
+}
+
+// Track stays in normal flow (not a positioning context) so the thumb
+// anchors to the control box; a track border can never knock it off-center.
+.switch__track {
+  display: block;
+  box-sizing: border-box;
+  inline-size: var(--container-full);
+  block-size: var(--container-full);
+  border: var(--border-width-1) solid transparent;
+  border-radius: var(--border-radius-circular);
+  background: var(--background-dim6);
+  transition:
+    background-color var(--enter-150),
+    border-color     var(--enter-150);
+}
+
+// Theme-constant white handle — the track carries the theme, the
+// thumb reads as an object resting on it in both light and dark.
+.switch__thumb {
+  position: absolute;
+  inset-block-start: var(--spacing-2);
+  inset-inline-start: var(--spacing-2);
+  display: block;
+  inline-size: var(--dimension-20);
+  block-size: var(--dimension-20);
+  border-radius: var(--border-radius-circular);
+  background: var(--background-thumb);
+  box-shadow: none;
+  transform: translateX(var(--dimension-0));
+  transition:
+    background-color var(--enter-150),
+    inline-size      var(--enter-150),
+    transform        var(--enter-150);
+}
+
+// --- Neutral boundary ---
+// The unchecked track uses a20 at rest and a60 during every focus modality,
+// including readonly controls. The keyboard ring is a separate indicator.
+// The checked fill owns its edge. Border width never moves the thumb.
+
+.switch:not([data-checked], [aria-checked="true"], :disabled, [data-disabled], [aria-disabled="true"]) .switch__track {
+  border-color: var(--border-a20);
+}
+
+.switch:focus:not([data-checked], [aria-checked="true"], :disabled, [data-disabled], [aria-disabled="true"]) .switch__track {
+  border-color: var(--border-a60);
+}
+
+// --- Checked ---
+
+.switch[data-checked] .switch__track,
+.switch[aria-checked="true"] .switch__track {
+  background: var(--action-primary);
+}
+
+// The handle stays theme-constant white in BOTH states: the track alone
+// carries the theme, so checked just slides the same white thumb across. A
+// Brand whose track is too pale for white binds --brand-color-thumb to the
+// theme's inverse foreground; only the checked thumb reads it.
+.switch[data-checked] .switch__thumb,
+.switch[aria-checked="true"] .switch__thumb {
+  background: var(--brand-color-thumb, var(--background-thumb));
+  transform: translateX(var(--dimension-20));
+}
+
+// --- Hover ---
+
+.switch:hover:not([data-checked], [aria-checked="true"], :disabled, [data-disabled], [data-readonly]) .switch__track {
+  background: var(--background-dim7);
+}
+
+.switch[data-checked]:hover:not(:disabled, [data-disabled], [data-readonly]) .switch__track,
+.switch[aria-checked="true"]:hover:not(:disabled, [data-disabled], [data-readonly]) .switch__track {
+  background: var(--action-primary-hover);
+}
+
+// --- Pressed squish ---
+// The thumb stretches along the travel axis while held. Checked thumbs stay
+// pinned to the far edge, so the travel distance shrinks by the same amount
+// the thumb grows (track − 2×2 inset − stretched thumb).
+
+.switch:active:not(:disabled, [data-disabled], [data-readonly]) .switch__thumb {
+  inline-size: var(--dimension-24);
+}
+
+.switch[data-checked]:active:not(:disabled, [data-disabled], [data-readonly]) .switch__thumb,
+.switch[aria-checked="true"]:active:not(:disabled, [data-disabled], [data-readonly]) .switch__thumb {
+  transform: translateX(var(--dimension-16));
+}
+
+.switch[data-checked]:active:not(:disabled, [data-disabled], [data-readonly]) .switch__track,
+.switch[aria-checked="true"]:active:not(:disabled, [data-disabled], [data-readonly]) .switch__track {
+  background: var(--action-primary-active);
+}
+
+// --- Readonly / Disabled ---
+
+.switch:disabled,
+.switch[data-disabled],
+.switch[aria-disabled="true"],
+.switch[data-readonly] {
+  cursor: not-allowed;
+}
+
+.switch:disabled .switch__track,
+.switch[data-disabled] .switch__track,
+.switch[aria-disabled="true"] .switch__track {
+  background: var(--background-dim6);
+  border-color: transparent;
+}
+
+.switch:disabled .switch__thumb,
+.switch[data-disabled] .switch__thumb,
+.switch[aria-disabled="true"] .switch__thumb {
+  background: var(--background-thumb);
+  box-shadow: none;
+}
+
+// Track, thumb, travel and the pressed squish per size. Each rule outranks its
+// state rule above by one attribute, so source order does not decide.
+.switch {
+  @include size-context.branches using ($size) {
+    $values: map.get($-sizes, $size);
+
+    @include -body($size);
+
+    inline-size: map.get($values, track);
+    block-size: map.get($values, track-block);
+
+    .switch__thumb {
+      inline-size: map.get($values, thumb);
+      block-size: map.get($values, thumb);
+    }
+
+    &:is([data-checked], [aria-checked="true"]) .switch__thumb { transform: translateX(map.get($values, travel)); }
+    &:active:not(:disabled, [data-disabled], [data-readonly]) .switch__thumb { inline-size: map.get($values, pressed); }
+    &:is([data-checked], [aria-checked="true"]):active:not(:disabled, [data-disabled], [data-readonly]) .switch__thumb { transform: translateX(map.get($values, pressed-travel)); }
+  }
+}
+
+// The row typography and the text gap follow the label size; the composition's
+// roles stay in the markup and take the same size. The row says once which
+// size its text takes, and the text reads that through a style query,
+// whichever of switch and text comes first.
+.switch-field {
+  @include size-context.branches($explicit: ':has(.switch[data-size="{size}"])', $omitted: ':has(.switch:not([data-size]))') using ($size) {
+    @include -body($size);
+
+    --_switch-field-text: size-#{$size};
+    column-gap: map.get($-sizes, $size, gap);
+  }
+}
+
+@each $size in size-context.$sizes {
+  @container style(--_switch-field-text: size-#{$size}) {
+    .switch-field {
+      .switch-label:not([data-composition-role]),
+      .switch-description:not([data-composition-role]),
+      .switch-content [data-composition-role] { @include -body($size); }
+    }
+  }
+}

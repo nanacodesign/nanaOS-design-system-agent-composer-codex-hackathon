@@ -1,0 +1,317 @@
+// =============================================================================
+// Toggle Group Component
+// Grouped toggle buttons translated from shadcn Toggle Group.
+// =============================================================================
+
+@use "../../capabilities/motion/sliding-indicator" as indicator;
+@use "../../capabilities/interaction/scroll-edge" as scroll-edge;
+@use "../axes/selection-group" as selection;
+@use "../../capabilities/surface/state" as state;
+
+n-toggle-group {
+  display: inline-block;
+}
+
+// A horizontal group stays inside the line it stands on, and a grid track may
+// make it narrower than its choices, so a narrow line reaches the group's
+// overflow answer instead of widening the line. In a flex row it keeps its
+// width until the row itself is narrower: a Pattern that answers its own line
+// (Filter's fold, Toolbar's More) measures the whole group there. Neither rule
+// has specificity, so a consumer's placement rule wins.
+n-toggle-group:where(:not([orientation="vertical"])) {
+  flex-shrink: 0;
+  min-inline-size: var(--dimension-0);
+  max-inline-size: var(--container-full);
+}
+
+// A wrapped rail takes the whole line its host stands on, also where that
+// line does not stretch its items (a Field's control, a column that starts).
+n-toggle-group:where(:has(> .toggle-group[data-overflowing]:is([data-overflow="joined"], [data-overflow="separate"]))) {
+  display: block;
+  inline-size: var(--container-full);
+}
+
+// Toggle Group participates in the size context: an omitted root
+// paints 16 and follows the nearest context, like its omitted items. A
+// wrapped rail's first and last cells are not the ends of one line: there the
+// row markers below draw the lines and corners instead.
+@include selection.rail(
+  ".toggle-group",
+  ".toggle-group__item",
+  $round: true,
+  $size-context: true,
+  $first: ":is([data-rail-first]:not([data-first-row]), :not([data-rail-item]):first-child)",
+  $last: ":is([data-rail-last]:not([data-last-row]), :not([data-rail-item]):last-child)",
+);
+
+.toggle-group__tooltip,
+.toggle-group__tooltip > .tooltip {
+  display: flex;
+}
+
+.toggle-group__tooltip .toggle-group__item {
+  flex: 1;
+}
+
+// ── Overflow ────────────────────────────────────────────────────────────────
+// A horizontal rail is as wide as its line lets it be and its cells keep their
+// own width, so the element can read the width the choices need. While that
+// is wider than the line, n-toggle-group stamps data-overflowing and the
+// overflow mode answers. Class markup with no element keeps one line.
+.toggle-group:not([data-orientation="vertical"]) {
+  max-inline-size: var(--container-full);
+}
+
+.toggle-group:not([data-orientation="vertical"]) > * {
+  flex-shrink: 0;
+}
+
+// scroll: the one line scrolls, and the edge that has more fades.
+.toggle-group[data-overflow="scroll"][data-overflowing]:not([data-orientation="vertical"]) {
+  @include scroll-edge.mask;
+
+  --scroll-edge-extent-top: var(--dimension-0);
+  --scroll-edge-extent-bottom: var(--dimension-0);
+
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+
+// The scrollport clips a ring drawn outside a cell, so a focused cell draws
+// the system ring inside its edge, as a focused tab panel does.
+.toggle-group[data-overflow="scroll"][data-overflowing] .toggle-group__item:focus-visible {
+  outline-offset: calc(var(--focus-ring-width) * -1);
+}
+
+// joined and separate: equal columns as wide as the widest cell, as many as
+// the line holds (the element writes --toggle-group-columns), filling it.
+.toggle-group[data-overflowing]:is([data-overflow="joined"], [data-overflow="separate"]):not([data-orientation="vertical"]) {
+  display: grid;
+  grid-template-columns: repeat(var(--toggle-group-columns, 1), minmax(var(--dimension-0), 1fr));
+  inline-size: var(--container-full);
+}
+
+// A cell inside a Tooltip takes the rail's corners through the Tooltip.
+.toggle-group[data-overflowing] > .toggle-group__tooltip,
+.toggle-group[data-overflowing] > .toggle-group__tooltip > .tooltip {
+  border-radius: inherit;
+}
+
+// joined, grouped: the rows touch and the rail's lines continue across them.
+// Each row's first cell draws its leading line, a cell below the first row
+// leaves its top line to the cell above, and only the block's outer corners
+// round. The selectors match the rail's seam rule and follow it.
+.toggle-group[data-layout="grouped"][data-overflow="joined"][data-overflowing] .toggle-group__item[data-row-start] {
+  border-inline-start-width: var(--border-width-1);
+}
+
+.toggle-group[data-layout="grouped"][data-overflow="joined"][data-overflowing] .toggle-group__item:not([data-first-row]) {
+  border-block-start-width: 0;
+}
+
+.toggle-group[data-layout="grouped"][data-overflow="joined"][data-overflowing] .toggle-group__item[data-first-row][data-row-start] {
+  border-start-start-radius: inherit;
+}
+
+.toggle-group[data-layout="grouped"][data-overflow="joined"][data-overflowing] .toggle-group__item[data-first-row][data-row-end] {
+  border-start-end-radius: inherit;
+}
+
+.toggle-group[data-layout="grouped"][data-overflow="joined"][data-overflowing] .toggle-group__item[data-last-row][data-row-start] {
+  border-end-start-radius: inherit;
+}
+
+.toggle-group[data-layout="grouped"][data-overflow="joined"][data-overflowing] .toggle-group__item:is([data-last-row][data-row-end], [data-notch]) {
+  border-end-end-radius: inherit;
+}
+
+// separate, grouped: every cell its own outlined, rounded cell, with the
+// standalone gap across and down. A standalone rail already has that gap.
+.toggle-group[data-layout="grouped"][data-overflow="separate"][data-overflowing] {
+  gap: var(--spacing-4);
+}
+
+.toggle-group[data-layout="grouped"][data-overflow="separate"][data-overflowing] .toggle-group__item[data-rail-item] {
+  border-inline-start-width: var(--border-width-1);
+  border-radius: inherit;
+}
+
+// A grouped rail is a choice, so it stays transparent and shows the surface
+// behind it: a Dialog sheet, a Card or a raised rung, not the page's default
+// rung. Only the selected cell lifts (below).
+.toggle-group[data-layout="grouped"] {
+  background: transparent;
+}
+
+// Every group item carries the .toggle class, and the group's data-size copy
+// when its size is explicit, so Toggle owns the item's typography, geometry,
+// padding, border metrics, and focus ring; an omitted item reads the context.
+// This file only declares what the group changes about an item.
+
+// The group owns the resting frame and the sliding indicator, so an item must
+// not paint its own keyline or fill — otherwise every item boxes itself inside
+// the group. This neutralizes the surface modifiers (.toggle--outlined and
+// .toggle--filled) at matching specificity; the pressed and interaction rules
+// below sit higher and still repaint.
+.toggle-group__item {
+  border-color: transparent;
+  background: transparent;
+}
+
+// Grouped choices have a persistent local fill; the standalone block adapter
+// below replaces it with a marker that moves only when selection changes.
+// The fill is the contextual neutral leaf a Filled Tag reads: two rungs
+// toward the opposite ink from the nearest painted owner, in both themes, so
+// the selected cell keeps the same lift on every surface. It adds no depth.
+.toggle-group .toggle-group__item:where([aria-pressed="true"], [data-pressed]) {
+  @include state.selected;
+  background: light-dark(
+    var(--nanaos-internal-tag-levels-light, var(--nanaos-internal-tag-light, var(--background-dim2))),
+    var(--nanaos-internal-tag-levels-dark, var(--nanaos-internal-tag-dark, var(--background-dim2)))
+  );
+}
+
+@include indicator.line-indicator(
+  $container: ".toggle-group[data-selection-mode=\"single\"][data-selection-indicator=\"line\"]",
+  $item: ".toggle-group__item",
+  $active: ":is([data-pressed], [aria-pressed=\"true\"])",
+  $scope: "--toggle-group-line-target",
+  $interactive: null,
+  $anchor: ".toggle__label",
+) {
+  background: var(--foreground-default);
+  block-size: var(--border-width-2);
+  border-radius: var(--border-radius-800);
+  z-index: 2;
+  translate: 0 var(--border-width-4);
+}
+
+.toggle-group[data-selection-mode="single"][data-selection-indicator="line"]:has(.toggle-group__item:is([data-pressed], [aria-pressed="true"]):is(:disabled, [data-disabled], [aria-disabled="true"]))::before {
+  background: var(--state-disabled-foreground);
+}
+
+// Per-item lines serve multiple selection and the single-selection fallback
+// when CSS anchors are unavailable. Selection is independent of hover/focus.
+.toggle-group[data-selection-indicator="line"] {
+  .toggle-group__item:where([data-pressed], [aria-pressed="true"]) {
+    background: transparent;
+    border-color: transparent;
+
+    .toggle__label::after,
+    &::after {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  .toggle__label,
+  .toggle-group__item:not(:has(.toggle__label)) {
+    position: relative;
+  }
+
+  .toggle__label {
+    display: inline-block;
+    overflow: visible;
+  }
+
+  .toggle__label::after,
+  .toggle-group__item:not(:has(.toggle__label))::after {
+    background: currentColor;
+    block-size: var(--border-width-2);
+    border-radius: var(--border-radius-800);
+    content: "";
+    inset-block-start: 100%;
+    inset-inline: var(--dimension-0);
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    scale: 0 1;
+    transform-origin: var(--dimension-0) 50%;
+    translate: 0 var(--border-width-4);
+    transition: opacity var(--move-300), scale var(--move-300);
+  }
+
+}
+
+:dir(rtl)
+  .toggle-group[data-selection-indicator="line"]
+  .toggle__label::after,
+:dir(rtl)
+  .toggle-group[data-selection-indicator="line"]
+  .toggle-group__item:not(:has(.toggle__label))::after {
+  transform-origin: 100% 50%;
+}
+
+@supports (
+  (anchor-name: --toggle-group-line-target) and
+  (position-anchor: --toggle-group-line-target) and
+  (left: anchor(left)) and
+  (width: anchor-size(width))
+) {
+  .toggle-group[data-selection-mode="single"][data-selection-indicator="line"] {
+    .toggle-group__item:where([data-pressed], [aria-pressed="true"]) .toggle__label::after,
+    .toggle-group__item:where([data-pressed], [aria-pressed="true"]):not(:has(.toggle__label))::after {
+      opacity: 0;
+    }
+  }
+}
+
+@include selection.standalone-selection(
+  $container: '.toggle-group:not([data-layout="grouped"])[data-selection-indicator="block"]',
+  $item: ".toggle-group__item",
+  $active: ':is([data-pressed], [aria-pressed="true"])',
+  $scope: "--toggle-group-target",
+  $round: true,
+  $pressing: ':active, .is-active',
+  $size-context: true
+);
+
+// Qualifying the indicator keeps group feedback above Toggle's own surface
+// rules while retaining the shared rail's geometry and separators.
+@media (hover: hover) {
+  .toggle-group[data-selection-indicator] .toggle-group__item:where(:hover, .is-hover):not(:where(:disabled, [data-disabled], [aria-disabled="true"])) {
+    @include state.hover;
+  }
+}
+
+.toggle-group[data-selection-indicator] .toggle-group__item:where(:active, .is-active):not(:where(:disabled, [data-disabled], [aria-disabled="true"])) {
+  @include state.pressing;
+}
+
+.toggle-group[data-selection-indicator] .toggle-group__item:where(:disabled, [data-disabled], [aria-disabled="true"]) {
+  @include state.disabled;
+}
+
+.toggle-group[data-selection-indicator="block"] .toggle-group__item:where([data-pressed], [aria-pressed="true"]):where(:disabled, [data-disabled], [aria-disabled="true"]) {
+  border-color: var(--border-a20);
+}
+
+@include selection.grouped-selection(
+  $container: '.toggle-group[data-selection-indicator="block"]',
+  $item: ".toggle-group__item",
+  $active: ':is([data-pressed], [aria-pressed="true"])'
+);
+
+@media (forced-colors: active) {
+  .toggle-group[data-selection-indicator="block"] .toggle-group__item:where([data-pressed], [aria-pressed="true"]) {
+    border-color: Highlight;
+  }
+
+  .toggle-group[data-selection-indicator="block"] .toggle-group__item:where([data-pressed], [aria-pressed="true"]):where(:disabled, [data-disabled], [aria-disabled="true"]) {
+    border-color: GrayText;
+  }
+
+  // In a wrapped rail the cell before a value in source order can end the row
+  // above, so its dividing line is not the value's: it keeps the rail's line,
+  // and a joined value draws all four of its own lines instead.
+  .toggle-group[data-layout="grouped"][data-overflowing]:is([data-overflow="joined"], [data-overflow="separate"]) .toggle-group__item[data-rail-item]:not(:where([data-pressed], [aria-pressed="true"])) {
+    border-inline-end-color: var(--border-a20);
+  }
+
+  .toggle-group[data-layout="grouped"][data-overflow="joined"][data-overflowing] .toggle-group__item[data-rail-item]:where([data-pressed], [aria-pressed="true"]) {
+    border-width: var(--border-width-1);
+  }
+}

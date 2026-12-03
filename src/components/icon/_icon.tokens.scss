@@ -1,0 +1,34 @@
+// =============================================================================
+// Icon - Component-level tokens
+//
+// Material Symbols axis tokens are a runtime API for the catalog configurator
+// and consumers. The @font-face declaration points to nanaOS's subset WOFF2,
+// cut by `npm run icons:subset` from the pinned full Outlined font in
+// `src/components/icon/fonts/` for the glyphs in
+// `src/components/icon/icons.registry.json`. Fill and weight stay variable;
+// grade is pinned at 0 and optical size at 24. A product that draws
+// more glyphs replaces this face with its own subset from
+// `nanaos-icons build`, loaded in nanaos.product.
+// =============================================================================
+
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-weight: 100 700;
+  src: url("../../generated/fonts/material-symbols-outlined.subset.woff2") format("woff2");
+  font-display: block;
+}
+
+:root {
+  --icon-font-family-outlined: "Material Symbols Outlined";
+
+  --icon-fill-false: 0;
+  --icon-fill-true: 1;
+
+  --icon-weight-100: 100;
+  --icon-weight-200: 200;
+  --icon-weight-300: 300;
+  --icon-weight-400: 400;
+  --icon-weight-500: 500;
+  --icon-weight-600: 600;
+  --icon-weight-700: 700;
+}

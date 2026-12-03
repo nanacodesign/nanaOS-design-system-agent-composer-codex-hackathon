@@ -1,0 +1,27 @@
+// =============================================================================
+// Border Semantic Tokens — readable keylines for borders, dividers, outlines
+//
+// The neutral border palette is one foreground-aligned keyline plus seven
+// surface-blended alpha steps:
+// - border: same resolved color as foreground-default
+// - a04/a08/a10: decorative background-pattern intensity ladder
+// - a10: also the floating hairline, the 1px keyline every floating surface
+//   pairs with its shadow (Elevated containers, Tooltip, Media)
+// - a20: table cell lines, dividers, and preview internal separators
+// - a40: subtle frames such as table/card/list/preview-table outer edges
+// - a60: stronger blended keyline
+// - a80: strongest surface-blended keyline
+//
+// light-dark() pairs: (light, dark) — resolved via color-scheme.
+// =============================================================================
+
+:root {
+  --border: var(--foreground-default);
+  --border-a04: light-dark(var(--black-a04), var(--white-a04));
+  --border-a08: light-dark(var(--black-a08), var(--white-a08));
+  --border-a10: light-dark(var(--black-a10), var(--white-a10));
+  --border-a20: light-dark(var(--black-a20), var(--white-a20));
+  --border-a40: light-dark(var(--black-a40), var(--white-a40));
+  --border-a60: light-dark(var(--black-a60), var(--white-a60));
+  --border-a80: light-dark(var(--black-a80), var(--white-a80));
+}

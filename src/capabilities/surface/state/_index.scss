@@ -1,0 +1,123 @@
+// Neutral Surface State selectors emit only when a consumer includes a mixin.
+// Components retain geometry, markers, native/ARIA semantics and activation.
+// Container Style and automatic Surface depth remain independent owners.
+@use "../../../rules/focus-visible.rules" as focus;
+
+@mixin rest {
+  border: var(--border-width-1) solid var(--border-a08);
+  background: var(--background-default);
+  color: var(--foreground-default);
+}
+
+@mixin selected-fill {
+  background: var(--state-selected-background);
+}
+
+@mixin selected {
+  border-color: var(--border-a20);
+  @include selected-fill;
+}
+
+@mixin hover {
+  background: var(--state-hover-background);
+}
+
+@mixin pressing {
+  background: var(--state-active-background);
+}
+
+@mixin invalid {
+  border-color: var(--status-error);
+}
+
+@mixin disabled-fill {
+  background: var(--state-disabled-background);
+}
+
+@mixin disabled-foreground {
+  color: var(--state-disabled-foreground);
+}
+
+@mixin disabled {
+  border-color: transparent;
+  @include disabled-fill;
+  @include disabled-foreground;
+
+  cursor: not-allowed;
+}
+
+// Also reused by fixed catalog specimens; real focus uses the modality rule.
+@mixin focus-ring {
+  outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset-2);
+}
+
+// Pointer-focused controls emphasize their existing single-pixel boundary
+// without adding an outer outline. Callers own the pointer-focus selector and state
+// exclusions; the keyboard ring remains a separate treatment.
+@mixin pointer-focus-border {
+  border-color: var(--border-a60);
+  // a11y-focus: pointer feedback uses the border; callers preserve keyboard and
+  // native :focus-visible rings separately (Combobox's later ring rule wins).
+  outline: none;
+  outline-offset: 0;
+}
+
+// All state qualifiers are zero-specificity. Declaration order determines
+// property precedence even when a consumer supplies a :has() adapter.
+// Pass only the selectors valid for that consumer; checked/pressed/selected
+// are deliberately not interchangeable global ARIA selectors.
+@mixin surface(
+  $selected: "[data-selected]",
+  $disabled: ":disabled, [disabled], [data-disabled], [aria-disabled='true']",
+  $invalid: "[data-invalid], [aria-invalid='true']",
+  $readonly: "[data-readonly], [aria-readonly='true']",
+  $focus: ":focus-visible"
+) {
+  @include rest;
+
+  @if $selected {
+    &:where(#{$selected}) {
+      @include selected;
+    }
+  }
+
+  @media (hover: hover) {
+    &:where(:hover):not(:where(#{$disabled}, #{$readonly})) {
+      @include hover;
+    }
+  }
+
+  &:where(:active):not(:where(#{$disabled}, #{$readonly})) {
+    @include pressing;
+  }
+
+  @if $invalid {
+    &:where(#{$invalid}):not(:where(#{$disabled})) {
+      @include invalid;
+    }
+  }
+
+  &:where(#{$disabled}) {
+    @include disabled;
+  }
+
+  // A focusable aria-disabled widget still needs its independent focus ring.
+  @if $focus {
+    @include focus.focus-ring-when-keyboard {
+      &:where(#{$focus}) {
+        @include focus-ring;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    @if $selected {
+      &:where(#{$selected}) { border-color: Highlight; }
+    }
+    &:where(#{$disabled}) {
+      color: GrayText;
+      border-color: GrayText;
+    }
+  }
+}

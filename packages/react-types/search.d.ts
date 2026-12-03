@@ -1,0 +1,35 @@
+import * as React from "react";
+export type SearchShape = "rectangle" | "round";
+export type SearchSize = "14" | "16" | "18";
+export type SearchProps = Omit<React.HTMLAttributes<HTMLElement>, "expandable" | "border" | "shape" | "size" | "slots" | "label" | "placeholder" | "value" | "description" | "supporting" | "disabled" | "invalid" | "success" | "options"> & {
+    expandable?: boolean;
+    border?: boolean;
+    shape?: SearchShape;
+    size?: SearchSize;
+    slots?: string;
+    label?: string;
+    placeholder?: string;
+    value?: string;
+    description?: string;
+    supporting?: string;
+    disabled?: boolean;
+    invalid?: boolean;
+    success?: boolean;
+    options?: Record<string, unknown> | string;
+};
+export declare const Search: React.ForwardRefExoticComponent<Omit<React.HTMLAttributes<HTMLElement>, "disabled" | "border" | "description" | "size" | "label" | "invalid" | "value" | "options" | "slots" | "shape" | "success" | "placeholder" | "supporting" | "expandable"> & {
+    expandable?: boolean;
+    border?: boolean;
+    shape?: SearchShape;
+    size?: SearchSize;
+    slots?: string;
+    label?: string;
+    placeholder?: string;
+    value?: string;
+    description?: string;
+    supporting?: string;
+    disabled?: boolean;
+    invalid?: boolean;
+    success?: boolean;
+    options?: Record<string, unknown> | string;
+} & React.RefAttributes<HTMLElement>>;

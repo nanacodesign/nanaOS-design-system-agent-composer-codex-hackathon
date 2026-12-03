@@ -1,0 +1,490 @@
+{
+  "_generated": "Generated from src/components/collapsible/collapsible.recipe.ts. Do not edit by hand.",
+  "name": "Collapsible",
+  "tag": "n-collapsible",
+  "description": "Bare inline disclosure with a Button-backed trigger that reuses Button size, surface, shape, and content slots.",
+  "version": "6.0.0",
+  "props": [
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Button size for the trigger and the matching Collapsible panel text and spacing. An omitted size follows the nearest size context, else 16."
+    },
+    {
+      "name": "surface",
+      "attribute": "surface",
+      "type": [
+        "filled",
+        "outlined",
+        "transparent"
+      ],
+      "default": "transparent",
+      "description": "Button surface for the trigger. filled, outlined, and transparent are action surfaces; link is navigation-only and is not valid for a disclosure action."
+    },
+    {
+      "name": "shape",
+      "attribute": "shape",
+      "type": [
+        "rectangle",
+        "round"
+      ],
+      "default": "rectangle",
+      "description": "Button shape for the trigger: rectangle or round."
+    },
+    {
+      "name": "slots",
+      "attribute": "slots",
+      "type": "string",
+      "default": "label end-icon",
+      "description": "Button content slots: label with optional start-icon and end-icon, or icon-only. The fixed disclosure chevron follows the selected icon slot, preferring end-icon when both are selected. icon-only keeps the label available to assistive technology."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "Recovery keys",
+      "description": "Visible label and accessible name for the disclosure trigger and panel."
+    },
+    {
+      "name": "open",
+      "attribute": "open",
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the panel is open."
+    },
+    {
+      "name": "disabled",
+      "attribute": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the Button trigger."
+    },
+    {
+      "name": "emphasis",
+      "attribute": "emphasis",
+      "type": [
+        "base",
+        "dim1",
+        "dim2",
+        "dim3"
+      ],
+      "default": "base",
+      "description": "Foreground emphasis for panel content. The Button trigger keeps its own foreground and icon colors for the selected surface."
+    }
+  ],
+  "slots": {
+    "trigger": "Optional consumer-supplied Button or native button that replaces the built-in Button trigger. A single Tooltip wrapper may contain the button. Give the button an accessible name; Collapsible synchronizes aria-expanded and aria-controls and handles activation.",
+    "start": "Optional presentational Button start-slot content. Interactive descendants are not allowed.",
+    "default": "Panel content rendered inside .collapsible__content.",
+    "end": "Optional presentational Button end-slot content. Interactive descendants are not allowed."
+  },
+  "tokens": {
+    "indicator-open-rotation": "270deg"
+  },
+  "states": [
+    "closed",
+    "open",
+    "hover",
+    "active",
+    "focus-visible",
+    "disabled"
+  ],
+  "variants": {
+    "state": [
+      "closed",
+      "open"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "surface": [
+      "filled",
+      "outlined",
+      "transparent"
+    ],
+    "shape": [
+      "rectangle",
+      "round"
+    ],
+    "emphasis": [
+      "base",
+      "dim1",
+      "dim2",
+      "dim3"
+    ]
+  },
+  "defaults": {
+    "slots": "label end-icon",
+    "label": "Recovery keys",
+    "open": "false",
+    "disabled": "false",
+    "size": "16",
+    "surface": "transparent",
+    "shape": "rectangle",
+    "emphasis": "base"
+  },
+  "capabilities": {
+    "surface": {
+      "surfaceState": {
+        "source": "src/capabilities/surface/state/_index.scss",
+        "states": [
+          "hover",
+          "pressing",
+          "disabled"
+        ],
+        "selection": "expanded is disclosure, not selected"
+      }
+    },
+    "interaction": {
+      "nativeControl": "button",
+      "roles": [
+        "region"
+      ],
+      "keyboard": [
+        "Enter",
+        "Space"
+      ],
+      "event": "collapsible-change",
+      "stateSync": [
+        "data-panel-open",
+        "data-open",
+        "data-disabled",
+        "data-size",
+        "data-slots",
+        "data-emphasis",
+        "aria-expanded",
+        "aria-controls",
+        "aria-labelledby"
+      ]
+    },
+    "motion": {
+      "enter": {
+        "hook": "panel-dimension",
+        "semantic": "panel-expand-500",
+        "dimension": "height"
+      },
+      "exit": {
+        "hook": "panel-dimension",
+        "semantic": "panel-collapse-500",
+        "dimension": "height"
+      },
+      "reducedMotion": "instant"
+    }
+  },
+  "examples": {
+    "default": {
+      "title": "Closed",
+      "html": "<div class=\"collapsible\" data-size=\"16\" data-slots=\"label end-icon\" data-emphasis=\"base\"><button class=\"collapsible__trigger button button--transparent button--16 button--rectangle button--icon-end\" type=\"button\" id=\"recovery-trigger\" aria-expanded=\"false\" aria-controls=\"recovery-panel\" aria-labelledby=\"recovery-label\"><span class=\"button__icon\" aria-hidden=\"true\"></span><span class=\"button__label\"><span class=\"collapsible__label\" id=\"recovery-label\">Recovery keys</span></span><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon collapsible__indicator\">chevron_right</span></span></button><div class=\"collapsible__panel\" id=\"recovery-panel\" role=\"region\" aria-labelledby=\"recovery-label\"><div class=\"collapsible__content\"><p class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Keep recovery keys somewhere safe, separate from your account. They can help you get back in if sign-in fails.</p></div></div></div>",
+      "webComponentHtml": "<n-collapsible label=\"Recovery keys\"><p class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Keep recovery keys somewhere safe, separate from your account. They can help you get back in if sign-in fails.</p></n-collapsible>"
+    },
+    "surface-outlined": {
+      "title": "Outlined Button surface",
+      "html": "<div class=\"collapsible\" data-size=\"16\" data-slots=\"label end-icon\" data-emphasis=\"base\"><button class=\"collapsible__trigger button button--outlined button--16 button--rectangle button--icon-end\" type=\"button\" aria-expanded=\"false\" aria-controls=\"outlined-panel\" aria-labelledby=\"outlined-label\"><span class=\"button__label\"><span class=\"collapsible__label\" id=\"outlined-label\">Advanced settings</span></span><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon collapsible__indicator\">chevron_right</span></span></button><div class=\"collapsible__panel\" id=\"outlined-panel\" role=\"region\" aria-labelledby=\"outlined-label\"><div class=\"collapsible__content\">Configure optional settings.</div></div></div>",
+      "webComponentHtml": "<n-collapsible label=\"Advanced settings\" surface=\"outlined\">Configure optional settings.</n-collapsible>"
+    },
+    "surface-filled": {
+      "title": "Filled Button surface",
+      "html": "<div class=\"collapsible\" data-size=\"16\" data-slots=\"label end-icon\" data-emphasis=\"base\"><button class=\"collapsible__trigger button button--filled button--16 button--rectangle button--icon-end\" type=\"button\" aria-expanded=\"false\" aria-controls=\"filled-panel\" aria-labelledby=\"filled-label\"><span class=\"button__label\"><span class=\"collapsible__label\" id=\"filled-label\">Review changes</span></span><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon collapsible__indicator\">chevron_right</span></span></button><div class=\"collapsible__panel\" id=\"filled-panel\" role=\"region\" aria-labelledby=\"filled-label\"><div class=\"collapsible__content\">Review the pending changes.</div></div></div>",
+      "webComponentHtml": "<n-collapsible label=\"Review changes\" surface=\"filled\">Review the pending changes.</n-collapsible>"
+    },
+    "shape-round": {
+      "title": "Round Button shape",
+      "html": "<div class=\"collapsible\" data-size=\"16\" data-slots=\"label end-icon\" data-emphasis=\"base\"><button class=\"collapsible__trigger button button--transparent button--16 button--round button--icon-end\" type=\"button\" aria-expanded=\"false\" aria-controls=\"round-panel\" aria-labelledby=\"round-label\"><span class=\"button__label\"><span class=\"collapsible__label\" id=\"round-label\">More details</span></span><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon collapsible__indicator\">chevron_right</span></span></button><div class=\"collapsible__panel\" id=\"round-panel\" role=\"region\" aria-labelledby=\"round-label\"><div class=\"collapsible__content\">Read more details.</div></div></div>",
+      "webComponentHtml": "<n-collapsible label=\"More details\" shape=\"round\">Read more details.</n-collapsible>"
+    },
+    "open": {
+      "title": "Open",
+      "html": "<div class=\"collapsible\" data-open data-size=\"16\" data-slots=\"label end-icon\" data-emphasis=\"base\"><button class=\"collapsible__trigger button button--transparent button--16 button--rectangle button--icon-end\" type=\"button\" id=\"recovery-open-trigger\" aria-expanded=\"true\" aria-controls=\"recovery-open-panel\" aria-labelledby=\"recovery-open-label\" data-panel-open><span class=\"button__label\"><span class=\"collapsible__label\" id=\"recovery-open-label\">Recovery keys</span></span><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon collapsible__indicator\">chevron_right</span></span></button><div class=\"collapsible__panel\" id=\"recovery-open-panel\" role=\"region\" aria-labelledby=\"recovery-open-label\" data-open><div class=\"collapsible__content\"><p class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Keep recovery keys somewhere safe, separate from your account. They can help you get back in if sign-in fails.</p></div></div></div>",
+      "webComponentHtml": "<n-collapsible label=\"Recovery keys\" open size=\"16\"><p class=\"typography-body-16\" data-composition-role=\"body\" data-composition-slot=\"body\">Keep recovery keys somewhere safe, separate from your account. They can help you get back in if sign-in fails.</p></n-collapsible>"
+    },
+    "size-18": {
+      "title": "Large label",
+      "html": "<div class=\"collapsible\" data-size=\"18\" data-slots=\"label end-icon\" data-emphasis=\"base\"><button class=\"collapsible__trigger button button--transparent button--18 button--rectangle button--icon-end\" type=\"button\" id=\"size-trigger\" aria-expanded=\"false\" aria-controls=\"size-panel\" aria-labelledby=\"size-label\"><span class=\"button__label\"><span class=\"collapsible__label\" id=\"size-label\">Long-form settings</span></span><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon collapsible__indicator\">chevron_right</span></span></button><div class=\"collapsible__panel\" id=\"size-panel\" role=\"region\" aria-labelledby=\"size-label\"><div class=\"collapsible__content\">Use the larger label size when the disclosure is a primary step in the reading flow.</div></div></div>",
+      "webComponentHtml": "<n-collapsible label=\"Long-form settings\" size=\"18\">Use the larger label size when the disclosure is a primary step in the reading flow.</n-collapsible>"
+    },
+    "emphasis-dim1": {
+      "title": "Dim emphasis",
+      "html": "<div class=\"collapsible\" data-emphasis=\"dim1\" data-size=\"16\" data-slots=\"label end-icon\"><button class=\"collapsible__trigger button button--transparent button--16 button--rectangle button--icon-end\" type=\"button\" id=\"emphasis-trigger\" aria-expanded=\"false\" aria-controls=\"emphasis-panel\" aria-labelledby=\"emphasis-label\"><span class=\"button__label\"><span class=\"collapsible__label\" id=\"emphasis-label\">Secondary settings</span></span><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon collapsible__indicator\">chevron_right</span></span></button><div class=\"collapsible__panel\" id=\"emphasis-panel\" role=\"region\" aria-labelledby=\"emphasis-label\"><div class=\"collapsible__content\">Use dim emphasis for supporting disclosures that should recede behind the main content.</div></div></div>",
+      "webComponentHtml": "<n-collapsible label=\"Secondary settings\" emphasis=\"dim1\">Use dim emphasis for supporting disclosures that should recede behind the main content.</n-collapsible>"
+    },
+    "slots-start-icon": {
+      "title": "Leading icon slot",
+      "html": "<div class=\"collapsible\" data-size=\"16\" data-slots=\"label start-icon\" data-emphasis=\"base\"><button class=\"collapsible__trigger button button--transparent button--16 button--rectangle button--icon-start\" type=\"button\" aria-expanded=\"false\" aria-controls=\"leading-panel\" aria-labelledby=\"leading-label\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon collapsible__indicator\">chevron_right</span></span><span class=\"button__label\"><span class=\"collapsible__label\" id=\"leading-label\">Advanced options</span></span></button><div class=\"collapsible__panel\" id=\"leading-panel\" role=\"region\" aria-labelledby=\"leading-label\"><div class=\"collapsible__content\">Optional configuration appears here.</div></div></div>",
+      "webComponentHtml": "<n-collapsible label=\"Advanced options\" slots=\"label start-icon\">Optional configuration appears here.</n-collapsible>"
+    },
+    "slots-icon-only": {
+      "title": "Icon-only trigger",
+      "html": "<div class=\"collapsible\" data-size=\"16\" data-slots=\"icon-only\" data-emphasis=\"base\"><button class=\"collapsible__trigger button button--transparent button--16 button--rectangle button--icon-only\" type=\"button\" id=\"release-trigger\" aria-expanded=\"false\" aria-controls=\"release-panel\" aria-labelledby=\"release-label\"><span class=\"button__label button__label--visually-hidden\"><span class=\"collapsible__label\" id=\"release-label\">Release notes</span></span><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon collapsible__indicator\">chevron_right</span></span></button><div class=\"collapsible__panel\" id=\"release-panel\" role=\"region\" aria-labelledby=\"release-label\"><div class=\"collapsible__content\">The chevron is the only visible trigger content; the Collapsible label remains available to assistive technology.</div></div></div>",
+      "webComponentHtml": "<n-collapsible label=\"Release notes\" slots=\"icon-only\">The chevron is the only visible trigger content; the Collapsible label remains available to assistive technology.</n-collapsible>"
+    },
+    "slots-accessories": {
+      "title": "Start and end content",
+      "html": "<div class=\"collapsible\" data-size=\"16\" data-slots=\"label start-icon end-icon\" data-emphasis=\"base\"><button class=\"collapsible__trigger button button--filled button--16 button--rectangle button--icon-both\" type=\"button\" id=\"security-trigger\" aria-expanded=\"false\" aria-controls=\"security-panel\" aria-labelledby=\"security-label\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"collapsible__accessory collapsible__accessory--start\"><span class=\"icon\">info</span></span></span><span class=\"button__label\"><span class=\"collapsible__label\" id=\"security-label\">Security notice</span></span><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon collapsible__indicator\">chevron_right</span></span></button><div class=\"collapsible__panel\" id=\"security-panel\" role=\"region\" aria-labelledby=\"security-label\"><div class=\"collapsible__content\">Review recovery and verification requirements.</div></div></div>",
+      "webComponentHtml": "<n-collapsible slots=\"label start-icon end-icon\" label=\"Security notice\" surface=\"filled\"><span slot=\"start\" class=\"icon\" aria-hidden=\"true\">info</span>Review recovery and verification requirements.</n-collapsible>"
+    },
+    "disabled": {
+      "title": "Disabled",
+      "html": "<div class=\"collapsible\" data-disabled data-size=\"16\" data-slots=\"label end-icon\" data-emphasis=\"base\"><button class=\"collapsible__trigger button button--transparent button--16 button--rectangle button--icon-end\" type=\"button\" id=\"locked-trigger\" aria-expanded=\"false\" aria-controls=\"locked-panel\" aria-labelledby=\"locked-label\" aria-disabled=\"true\" disabled><span class=\"button__label\"><span class=\"collapsible__label\" id=\"locked-label\">Locked section</span></span><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon collapsible__indicator\">chevron_right</span></span></button><div class=\"collapsible__panel\" id=\"locked-panel\" role=\"region\" aria-labelledby=\"locked-label\"><div class=\"collapsible__content\">This panel is unavailable.</div></div></div>",
+      "webComponentHtml": "<n-collapsible label=\"Locked section\" disabled>This panel is unavailable.</n-collapsible>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "The default button uses aria-labelledby to reference the visible label. A custom trigger keeps its own accessible name and receives aria-expanded from Collapsible.",
+      "Trigger aria-controls points to the panel id.",
+      "Panel uses role='region' and is named by the visible label or the Collapsible label in custom-trigger mode.",
+      "A closed panel is hidden with visibility once it has collapsed, so the controls inside it take no focus and are not read.",
+      "The fixed chevron follows the selected Button icon slot. The icon-only composition keeps the Collapsible label available to assistive technology.",
+      "A custom trigger must be a focusable button-like element, directly or inside one non-interactive wrapper, and expose aria-expanded and aria-controls for the labelled region.",
+      "Start and end slots are presentational only and must not contain links, buttons, inputs, or other interactive descendants.",
+      "Disabled trigger uses native disabled, aria-disabled='true', and [data-disabled]."
+    ],
+    "min-target-size": "{target-size.semantic.32}",
+    "requires-focus-visible": true,
+    "keyboard": {
+      "trigger.Enter": "Toggle the panel instantly without spatial motion.",
+      "trigger.Space": "Toggle the panel instantly without spatial motion."
+    }
+  },
+  "constraints": [
+    "slots follows Button content composition: label with optional start-icon/end-icon, or icon-only. The default is label end-icon, and a selection with neither label nor icon-only shows the default. The fixed chevron follows the selected icon slot, preferring end-icon when both are selected. icon-only keeps the Collapsible label visually hidden but available to assistive technology.",
+    "Bare inline disclosure: the root carries no border, radius, or surface background — chrome comes from a wrapping surface, never from Collapsible itself.",
+    "The disclosure chevron is fixed. Button slots choose its position; start and end slots provide optional presentational content.",
+    "The built-in trigger is one Button action. Start and end slots are aria-hidden and must remain non-interactive so the Button never nests another control.",
+    "The disclosure chevron rotates with CSS transitions.",
+    "Keyboard activation is instant; pointer activation uses --panel-expand-500 / --panel-collapse-500 and existing enter / exit intents.",
+    "Panel height interpolates through syncPanelDimension and --panel-height, measured from the content, so an open panel grows and gets shorter with what it holds.",
+    "Size 14, 16, or 18 sets the size context for the Button trigger and coordinates panel text and spacing. An omitted size follows the nearest size context, else 16; the trigger always reads the Collapsible's context.",
+    "Panel text starts on the trigger's text edge: label-first triggers share the Button label inset (--spacing-12 / 16 / 20), leading-icon triggers share the Button mark edge, and icon-only triggers sit flush with the root.",
+    "The transparent surface is Button's transparent surface: the frame and padding of filled and outlined, no fill or edge at rest, and the state box on hover and press. Panel text starts on the label's edge, as it does under a filled or outlined trigger.",
+    "Surface accepts filled, outlined, or transparent and shape accepts rectangle or round, matching Button. The link surface is excluded because Button reserves it for navigation and Collapsible performs an action.",
+    "Button's destructive prop is not exposed because Collapsible toggles disclosure visibility and does not perform a destructive action.",
+    "Button size changes trigger size and coordinates panel content typography and spacing without changing disclosure mechanics.",
+    "Emphasis accepts base, dim1, dim2, or dim3 and applies to panel content, each the foreground rung of that name. Button owns trigger foreground, surface, icon color, and interaction states.",
+    "Inline sizing comes from the parent layout; frame and radius remain wrapper-owned.",
+    "Panel content is an unrestricted slot. The Playground and Open example use a Body 16 paragraph; consumers choose the content that fits their context.",
+    "A custom trigger supplied through slot='trigger' replaces the built-in n-button. It must be a focusable Button or native button with its own accessible name, directly or inside one non-interactive wrapper such as Tooltip; Collapsible wires activation and disclosure state attributes to both.",
+    "Expose boolean state through presence attributes, not is-* classes.",
+    "Components reference semantic tokens only — never primitives, no synthetic spacing calc()."
+  ],
+  "contentSlots": {
+    "values": [
+      "label",
+      "start-icon",
+      "end-icon",
+      "icon-only"
+    ],
+    "defaults": [
+      "label",
+      "end-icon"
+    ],
+    "standalone": [
+      "icon-only"
+    ]
+  },
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "triggerButton",
+    "relations": {
+      "triggerButton": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "button.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        },
+        "note": "The internal Button trigger reads the Collapsible's size context (its explicit size or the nearest region); no size is forwarded."
+      },
+      "panelTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        }
+      },
+      "panelInlinePadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-12",
+          "16": "--spacing-16",
+          "18": "--spacing-20"
+        },
+        "note": "Panel inline-start padding matches the Button label inset so panel text starts on the label's text edge. Leading-icon triggers use the Button mark edge; icon-only triggers set it to --spacing-0."
+      },
+      "panelBlockPadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-12",
+          "16": "--spacing-16",
+          "18": "--spacing-20"
+        }
+      }
+    },
+    "invariants": {
+      "activationTarget": "--target-size-32"
+    },
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the collapsible: the Button trigger, panel text and panel padding",
+      "markers": [
+        ".collapsible[data-size=\"{size}\"]"
+      ]
+    }
+  },
+  "semantics": {
+    "trigger": {
+      "element": "button",
+      "requiredAttributes": [
+        "type",
+        "aria-expanded",
+        "aria-controls",
+        "aria-labelledby or aria-label"
+      ],
+      "activation": [
+        "Enter",
+        "Space"
+      ],
+      "disabledPattern": "disabled + aria-disabled='true'"
+    },
+    "panel": {
+      "element": "div",
+      "requiredAttributes": [
+        "role='region'",
+        "aria-labelledby or aria-label",
+        "id"
+      ]
+    }
+  },
+  "events": [
+    {
+      "name": "collapsible-change",
+      "detail": "{ open: boolean }",
+      "description": "Fires when the collapsible expands or collapses."
+    }
+  ],
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "collapsible"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-collapsible"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "size",
+        "selector": "n-collapsible",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "surface",
+        "selector": "n-collapsible",
+        "attribute": "surface",
+        "renders": null
+      },
+      {
+        "option": "shape",
+        "selector": "n-collapsible",
+        "attribute": "shape",
+        "renders": null
+      },
+      {
+        "option": "slots",
+        "selector": "n-collapsible",
+        "attribute": "slots",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-collapsible",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "open",
+        "selector": "n-collapsible",
+        "attribute": "open",
+        "renders": null
+      },
+      {
+        "option": "disabled",
+        "selector": "n-collapsible",
+        "attribute": "disabled",
+        "renders": null
+      },
+      {
+        "option": "emphasis",
+        "selector": "n-collapsible",
+        "attribute": "emphasis",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Collapsible: Disclosure control for one labelled region.",
+        "signals": [
+          "collapsible",
+          "disclosure",
+          "expander",
+          "show-more"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "The default button uses aria-labelledby to reference the visible label. A custom trigger keeps its own accessible name and receives aria-expanded from Collapsible.",
+        "when": null
+      },
+      {
+        "check": "Trigger aria-controls points to the panel id.",
+        "when": null
+      },
+      {
+        "check": "Panel uses role='region' and is named by the visible label or the Collapsible label in custom-trigger mode.",
+        "when": null
+      },
+      {
+        "check": "Keyboard trigger.Enter, trigger.Space behave as documented.",
+        "when": null
+      },
+      {
+        "check": "Interactive targets meet {target-size.semantic.32}.",
+        "when": null
+      },
+      {
+        "check": "n-collapsible matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "collapsible"
+    ]
+  }
+}

@@ -1,0 +1,1084 @@
+<section class="content-layout__section" id="overview">
+  <h2>Accessibility as architecture</h2>
+  <p class="content-layout__intent">
+    nanaOS treats accessibility as a system property carried through tokens,
+    rules, capabilities, component contracts, patterns, generated packages, and
+    verification—not as a checklist applied after the UI is finished.
+  </p>
+  <p>
+    The result is a product-ready foundation with traceable decisions and
+    reusable behavior. Every shipped component carries the required
+    accessibility schema; {{count:keyboard-components}} interactive components
+    document {{count:keyboard-entries}} named keyboard-map entries; and shared rules make focus, target size, theme
+    adaptation, and motion comfort consistent across products.
+  </p>
+
+  <n-card-grid
+    class="content-layout__breakout"
+    data-lane="full"
+    label="Accessibility inventory"
+  >
+    <n-card role="listitem">
+      <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+        <strong class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" data-composition-foreground="default">{{count:accessibility-schemas}} / {{count:component-contracts}}</strong>
+        <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Component contracts with the required accessibility schema present.</span>
+        <span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><n-tag size="14">schema presence</n-tag></span>
+      </div>
+    </n-card>
+    <n-card role="listitem">
+      <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+        <strong class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" data-composition-foreground="default">{{count:aria-requirements}}</strong>
+        <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Explicit ARIA requirement entries distributed through generated contracts.</span>
+        <span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><n-tag size="14">machine-readable</n-tag></span>
+      </div>
+    </n-card>
+    <n-card role="listitem">
+      <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+        <strong class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" data-composition-foreground="default">{{count:keyboard-entries}}</strong>
+        <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Named keyboard-map entries across {{count:keyboard-components}} interactive components.</span>
+        <span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><n-tag size="14">interaction model</n-tag></span>
+      </div>
+    </n-card>
+    <n-card role="listitem">
+      <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+        <strong class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" data-composition-foreground="default">{{count:motion-intents}}</strong>
+        <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Motion timing intents collapse to 0ms; press and hover scale reset to 1.</span>
+        <span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row"><n-tag size="14">reduced motion</n-tag></span>
+      </div>
+    </n-card>
+  </n-card-grid>
+
+  <p class="content-layout__note">
+    Inventory snapshot: 28 July 2026. Counts come from the current
+    recipe-generated component contracts and accessibility semantics.
+  </p>
+
+  <n-callout role="note">
+    <span slot="icon" class="callout__icon icon" aria-hidden="true">info</span>
+    <h3 slot="heading" class="callout__title">Product-ready safeguards, not a blanket certification</h3>
+    <p slot="description" class="callout__description">
+      nanaOS encodes reusable WCAG 2.2-informed safeguards and documents their
+      limits. Final product conformance still depends on content, composition,
+      platform testing, and assistive-technology validation.
+      See the <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 standard</a>
+      and <a href="https://www.w3.org/WAI/tips/designing/">W3C design guidance</a>.
+    </p>
+    <n-tag slot="meta" size="14">scope</n-tag>
+  </n-callout>
+</section>
+
+<section class="content-layout__section" id="proof-lab">
+  <h2>Interactive proof lab</h2>
+  <p class="content-layout__intent">
+    These specimens use shipped nanaOS components and public APIs. Try them
+    with a mouse, keyboard, theme changes, and a screen reader.
+  </p>
+
+  <n-card-grid
+    class="content-layout__breakout"
+    data-lane="full"
+    label="Interactive accessibility proofs"
+  >
+    <n-card role="listitem" size="18">
+      <div class="a11y-proof">
+        <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:16/tag:14">
+          <h3 class="typography-title-16" data-composition-role="title" data-composition-slot="title">Keyboard-only focus ring</h3>
+          <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">
+            Click a control, then use Tab or Shift+Tab. Pointer focus stays
+            quiet; keyboard navigation receives the semantic focus ring.
+          </span>
+          <span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row">
+            <n-tag size="14">focus-source</n-tag>
+            <n-tag size="14">no-JS fallback</n-tag>
+          </span>
+        </div>
+        <div class="a11y-proof__controls">
+          <n-button size="14" surface="outlined">Focusable action</n-button>
+          <n-input
+            class="a11y-proof__field"
+            label="Focusable text field"
+            placeholder="Click, then Tab away and back"
+          ></n-input>
+        </div>
+        <p class="a11y-proof__readout" role="status" aria-live="polite">
+          <n-tag id="a11y-focus-source-readout" size="14">Focus source: native fallback</n-tag>
+        </p>
+      </div>
+    </n-card>
+
+    <n-card role="listitem" size="18">
+      <div class="a11y-proof">
+        <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:16/tag:14">
+          <h3 class="typography-title-16" data-composition-role="title" data-composition-slot="title">32px and 44px targets</h3>
+          <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">
+            Button keeps the shared 32px floor. Open the Drawer to inspect its
+            enhanced 44px close control and focus lifecycle.
+          </span>
+          <span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row">
+            <n-tag size="14">WCAG 2.5.8</n-tag>
+            <n-tag size="14">enhanced target</n-tag>
+          </span>
+        </div>
+        <div class="a11y-proof__controls">
+          <n-button size="14" surface="outlined">32px system floor</n-button>
+          <n-button
+            id="a11y-target-drawer-open"
+            size="14"
+            shape="rectangle"
+          >Open 44px close target</n-button>
+        </div>
+        <p class="a11y-proof__readout">
+          <n-tag size="14">--target-size-32</n-tag>
+          <n-tag size="14">--target-size-44</n-tag>
+        </p>
+        <n-drawer
+          id="a11y-target-drawer"
+          heading="Enhanced target proof"
+          description="The close control is a native button with an accessible label and an exact 44 by 44 pixel target."
+        >
+          Tab stays inside the modal, Escape dismisses it, and focus returns to
+          the opener. These behaviors come from shared overlay capabilities.
+          <n-button
+            slot="actions"
+            surface="outlined"
+            data-drawer-close
+          >Close drawer</n-button>
+        </n-drawer>
+      </div>
+    </n-card>
+
+    <n-card role="listitem" size="18">
+      <div class="a11y-proof">
+        <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:16/tag:14">
+          <h3 class="typography-title-16" data-composition-role="title" data-composition-slot="title">Theme-aware contrast and type</h3>
+          <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">
+            Toggle this isolated comparison. Semantic colors flip as one
+            system, while the headline and body mirror the
+            weight-and-tracking correction for dark-theme irradiation.
+          </span>
+          <span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row">
+            <n-tag size="14">light-dark()</n-tag>
+            <n-tag size="14"></n-tag>
+          </span>
+        </div>
+        <n-switch id="a11y-theme-switch" label="Use dark specimen">Use dark specimen</n-switch>
+        <n-card
+          id="a11y-theme-specimen"
+          class="a11y-theme-specimen"
+          data-theme="light"
+          size="18"
+          surface="filled"
+        >
+          <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+            <strong class="typography-headline-16 a11y-theme-specimen__headline" data-composition-role="headline" data-composition-slot="headline" data-composition-foreground="default">Readable in context</strong>
+            <span class="typography-body-16 a11y-theme-specimen__body" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">
+              This proof mirrors semantic foreground, surface, headline, and
+              body roles with source tokens. Product components consume shared
+              semantic type styles and mixins instead of repeating these declarations.
+            </span>
+            <span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row">
+              <n-tag size="14">foreground-default</n-tag>
+              <n-tag size="14">background-dim1</n-tag>
+            </span>
+          </div>
+        </n-card>
+        <p class="a11y-proof__readout" role="status" aria-live="polite">
+          <n-tag id="a11y-theme-readout" size="14">Light: headline 600, tracking 0</n-tag>
+        </p>
+      </div>
+    </n-card>
+
+    <n-card role="listitem" size="18">
+      <div class="a11y-proof">
+        <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:16/tag:14">
+          <h3 class="typography-title-16" data-composition-role="title" data-composition-slot="title">Reduced-motion simulation</h3>
+          <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">
+            Toggle the local simulation, then click the Collapsible repeatedly.
+            The production rule follows the operating-system preference automatically.
+          </span>
+          <span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row">
+            <n-tag size="14">prefers-reduced-motion</n-tag>
+            <n-tag size="14">semantic intents</n-tag>
+          </span>
+        </div>
+        <n-switch id="a11y-motion-switch" label="Simulate reduced motion">Simulate reduced motion</n-switch>
+        <div id="a11y-motion-specimen" data-a11y-motion="full">
+          <n-collapsible label="Deployment checks">
+            Motion timing may disappear, but content, state, focus order, and
+            the disclosure relationship remain intact.
+          </n-collapsible>
+        </div>
+        <p class="a11y-proof__readout" role="status" aria-live="polite">
+          <n-tag id="a11y-motion-readout" size="14">Full specimen: panel intent motion is active</n-tag>
+        </p>
+      </div>
+    </n-card>
+
+    <n-card role="listitem" size="18">
+      <div class="a11y-proof">
+        <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:16/tag:14">
+          <h3 class="typography-title-16" data-composition-role="title" data-composition-slot="title">Live feedback beyond color</h3>
+          <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">
+            Trigger a success or error. Toast combines explicit copy, an icon,
+            semantic tone, focusable actions, and one polite live region.
+          </span>
+          <span class="typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag-row">
+            <n-tag size="14">aria-live=polite</n-tag>
+            <n-tag size="14">not color alone</n-tag>
+          </span>
+        </div>
+        <div class="a11y-proof__controls">
+          <n-button id="a11y-live-success" size="14">Announce success</n-button>
+          <n-button
+            id="a11y-live-danger"
+            size="14"
+            surface="outlined"
+          >Announce error</n-button>
+        </div>
+        <n-toast
+          id="a11y-live-toast"
+          container-label="Accessibility proof notifications"
+          close-label="Dismiss notification"
+          close-button
+          rich-colors
+          hotkey=""
+          portal="false"
+        ></n-toast>
+        <p class="a11y-proof__readout">
+          <n-tag size="14">one polite live region</n-tag>
+          <n-tag size="14">text + icon + tone</n-tag>
+        </p>
+      </div>
+    </n-card>
+  </n-card-grid>
+</section>
+
+<section class="content-layout__section" id="architecture">
+  <h2>Six-layer accessibility chain</h2>
+  <p class="content-layout__intent">
+    Accessibility moves through the canonical nanaOS architecture. Each layer
+    consumes upstream intent and carries it forward, so products inherit the
+    system instead of rebuilding it.
+  </p>
+  <n-table class="content-layout__breakout" data-lane="1200">
+    <table class="data-table" aria-label="Six-layer accessibility chain">
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Accessibility responsibility</th>
+          <th>Concrete evidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Base</th>
+          <td>Establishes font loading, reset behavior, root variables, and browser-normalized defaults.</td>
+          <td>Variable Geist fonts, scalable root assumptions, and native-control normalization.</td>
+        </tr>
+        <tr>
+          <th scope="row">Primitives</th>
+          <td>Supplies raw type, color, size, space, and motion materials without product intent.</td>
+          <td>rem type sizes, unitless line heights, perceptual color ramps, and a true zero duration.</td>
+        </tr>
+        <tr>
+          <th scope="row">Semantics</th>
+          <td>Expresses target, focus, color, status, typography, and motion by intent.</td>
+          <td><code>--target-size-*</code>, <code>--focus-ring-*</code>, theme pairs, reduced-motion rebinding.</td>
+        </tr>
+        <tr>
+          <th scope="row">Rules ∥ capabilities</th>
+          <td>Applies the non-optional rules and reusable interaction behavior.</td>
+          <td>Visible focus, target floor, focus trap, dismiss, scroll lock, modality tracking, live reorder announcements.</td>
+        </tr>
+        <tr>
+          <th scope="row">Components</th>
+          <td>Defines name, role, value, keyboard model, target, focus, and assistive-technology behavior.</td>
+          <td>Required typed accessibility metadata in every one of {{count:component-contracts}} component contracts.</td>
+        </tr>
+        <tr>
+          <th scope="row">Patterns</th>
+          <td>Composes public component APIs into accessible workflows without overriding internals.</td>
+          <td>Search Dialog and Worksheet guidance.</td>
+        </tr>
+      </tbody>
+    </table>
+  </n-table>
+  <p class="content-layout__note">
+    Distribution sits after—not inside—the six-layer model. Recipe builds
+    serialize accessibility metadata into contracts and catalog documentation;
+    Web Components implement the behavior, while React wrappers inherit the
+    semantics of those underlying custom elements.
+  </p>
+</section>
+
+<section class="content-layout__section" id="adaptive-foundations">
+  <h2>Adaptive foundations</h2>
+  <p class="content-layout__intent">
+    Inclusive behavior begins below the component layer: in semantic color,
+    optical typography, interaction geometry, and user-preference adaptation.
+  </p>
+
+  <h3 class="content-layout__subheading">Target and focus tokens</h3>
+  <n-table class="content-layout__breakout" data-lane="1200">
+    <table class="data-table data-table--tokens" aria-label="Target and focus tokens">
+      <thead>
+        <tr>
+          <th>Token or family</th>
+          <th>Value</th>
+          <th>System intent</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>--target-size-32</code></td>
+          <td>32px</td>
+          <td>Shared interactive floor, above the 24px WCAG 2.5.8 AA minimum.</td>
+        </tr>
+        <tr>
+          <td><code>--target-size-44</code></td>
+          <td>44px</td>
+          <td>Enhanced activation area used by Dialog and Drawer close controls.</td>
+        </tr>
+        <tr>
+          <td><code>--state-focus</code></td>
+          <td>blue-63 / blue-79</td>
+          <td>Theme-aware focus color for light and dark surfaces.</td>
+        </tr>
+        <tr>
+          <td><code>--focus-ring-width</code></td>
+          <td>2px</td>
+          <td>Shared visible-focus geometry.</td>
+        </tr>
+        <tr>
+          <td><code>--focus-ring-offset-0 / -2</code></td>
+          <td>0px / 2px</td>
+          <td>Flush or separated ring placement without component-local values.</td>
+        </tr>
+        <tr>
+          <td><code>--focus-ring-pulse-*</code></td>
+          <td>color, width, offset, size</td>
+          <td>Optional emphasis ring; timing is owned by a motion intent and collapses under reduced motion.</td>
+        </tr>
+        <tr>
+          <td><code>--focus-ring-move-*</code></td>
+          <td>color, width, padding</td>
+          <td>Shared moving-ring geometry for composite interaction.</td>
+        </tr>
+      </tbody>
+    </table>
+  </n-table>
+
+  <h3 class="content-layout__subheading">Theme-aware color semantics</h3>
+  <p>
+    The default path keeps theme decisions in semantic color roles. Adaptive
+    roles declare light and dark values with <code>light-dark()</code>; the
+    color-scheme rule follows the OS by default and lets an explicit user
+    choice win. Theme-constant and component-scoped exceptions remain explicit.
+  </p>
+  <n-table class="content-layout__breakout" data-lane="1200">
+    <table class="data-table data-table--tokens" aria-label="Theme-aware color semantics">
+      <thead>
+        <tr>
+          <th>Intent</th>
+          <th>Light</th>
+          <th>Dark</th>
+          <th>Guardrail</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>--foreground-default</code></td>
+          <td>black</td>
+          <td>neutral-90</td>
+          <td>Primary readable ink.</td>
+        </tr>
+        <tr>
+          <td><code>--background-default</code></td>
+          <td>white</td>
+          <td>neutral-20</td>
+          <td>Root surface; eligible <code>data-surface</code> containers use the monotonic dim ladder under the documented theme rules.</td>
+        </tr>
+        <tr>
+          <td><code>--status-success</code></td>
+          <td>green-52</td>
+          <td>green-80</td>
+          <td>Status must also include copy, icon, role, or geometry.</td>
+        </tr>
+        <tr>
+          <td><code>--status-warning</code></td>
+          <td>yellow-58</td>
+          <td>yellow-80</td>
+          <td>Reads as text at the Content tier on the default, dim1, and dim2 surfaces; its container and the text highlight keep the bright yellow.</td>
+        </tr>
+        <tr>
+          <td><code>--status-error</code></td>
+          <td>red-53</td>
+          <td>red-80</td>
+          <td>Separate status and destructive-action intents share color without sharing meaning.</td>
+        </tr>
+        <tr>
+          <td><code>--state-disabled-*</code></td>
+          <td colspan="2">semantic foreground + background</td>
+          <td>Disabled styling is centralized and paired with native or ARIA state.</td>
+        </tr>
+      </tbody>
+    </table>
+  </n-table>
+  <p class="content-layout__note">
+    Each foreground rung is gated at the APCA use-case tier it serves:
+    default and dim1 carry body copy, dim2 carries a reading lane's body on
+    background-default and dim1, dim3 carries secondary content text,
+    dim4 is disabled text, and lower rungs are non-text. Lower-emphasis inks
+    are bounded by use case, not treated as universally readable.
+  </p>
+  <h4 class="content-layout__subheading">Measured surface envelope — </h4>
+  <n-table class="content-layout__breakout" data-lane="1200">
+    <table class="data-table" aria-label="Measured surface contrast envelope">
+      <thead>
+        <tr>
+          <th>Foreground role</th>
+          <th>Recorded worst case</th>
+          <th>Authoring boundary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><code>default</code></th>
+          <td>Light <code>dim3</code>: APCA Lc 94.2 / WCAG 17.61:1</td>
+          <td>Body tier (Lc 75): any text, including body copy.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>dim1</code></th>
+          <td>Dark <code>dim3</code>: APCA Lc 79.8 / WCAG 10.82:1</td>
+          <td>Body tier (Lc 75): any text, including body copy.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>dim2</code></th>
+          <td>Dark <code>dim1</code>: APCA Lc 74.6 / WCAG 10.41:1 on its reading surfaces; Dark <code>dim3</code>: APCA Lc 70.8 / WCAG 8.02:1</td>
+          <td>Body tier (Lc 75) on <code>background-default</code> and <code>dim1</code>: article body in a reading lane. Content tier (Lc 60) below.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>dim3</code></th>
+          <td>Dark <code>dim3</code>: APCA Lc 60.8 / WCAG 7.76:1</td>
+          <td>Content tier (Lc 60): secondary text, captions, placeholders; not body copy.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>dim4</code></th>
+          <td>Dark <code>dim3</code>: APCA Lc 32.0 / WCAG 3.94:1</td>
+          <td>Spot tier (Lc 30): disabled text only.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>dim5…8</code></th>
+          <td><code>dim5</code> light <code>dim3</code>: APCA Lc 14.6</td>
+          <td><code>dim5</code> is Discernible (Lc 15) non-text; <code>dim6…8</code> are decoration.</td>
+        </tr>
+      </tbody>
+    </table>
+  </n-table>
+  <p class="content-layout__note">
+    Worst case on <code>background-default</code> through <code>dim3</code>
+    in both themes, measured on 28 September 2026 (the <code>dim2</code> row on 28 October 2026). WCAG 2.2 ratios are reference only.
+    Contextual product verification is still required.
+  </p>
+
+  <h3 class="content-layout__subheading">Dark-theme optical typography</h3>
+  <p>
+    Dark backgrounds make bright glyphs appear heavier. Every semantic type
+    role adds <code>0.012em</code> tracking in explicit dark theme; strong
+    roles also reduce weight by one step. Body and title roles retain their
+    authored weight.
+  </p>
+  <n-table class="content-layout__breakout" data-lane="1200">
+    <table class="data-table" aria-label="Dark-theme optical typography">
+      <thead>
+        <tr>
+          <th>Semantic roles</th>
+          <th>Light weight</th>
+          <th>Dark weight</th>
+          <th>Dark tracking</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Display 64 / 56 / 48</th>
+          <td>700</td>
+          <td>600</td>
+          <td>0.012em</td>
+        </tr>
+        <tr>
+          <th scope="row">Headline 36 / 28 / 24 / 20 / 16</th>
+          <td>600</td>
+          <td>500</td>
+          <td>0.012em</td>
+        </tr>
+        <tr>
+          <th scope="row">Title roles</th>
+          <td>500</td>
+          <td>500</td>
+          <td>0.012em</td>
+        </tr>
+        <tr>
+          <th scope="row">Body roles</th>
+          <td>400</td>
+          <td>400</td>
+          <td>0.012em</td>
+        </tr>
+        <tr>
+          <th scope="row">Label 24 / 20 / 18 / 16 / 14 / 12</th>
+          <td>500</td>
+          <td>400</td>
+          <td>0.012em</td>
+        </tr>
+        <tr>
+          <th scope="row">Mono 12 / Mono 12 strong</th>
+          <td>500 / 600</td>
+          <td>400 / 500</td>
+          <td>0.012em</td>
+        </tr>
+      </tbody>
+    </table>
+  </n-table>
+  <n-callout role="note">
+    <span slot="icon" class="callout__icon icon" aria-hidden="true">public</span>
+    <h4 slot="heading" class="callout__title">Complex scripts are part of the contrast discussion</h4>
+    <p slot="description" class="callout__description">
+      The contrast rule records that Korean glyph complexity may
+      require a higher perceived-contrast target than the Latin baseline. This
+      is a research direction, not a completed conformance claim.
+    </p>
+    <n-tag slot="meta" size="14">Korean typography</n-tag>
+  </n-callout>
+</section>
+
+<section class="content-layout__section" id="interaction-rules">
+  <h2>Rules and reusable behavior</h2>
+  <p class="content-layout__intent">
+    Rule files define rules that cut across every component. Capabilities implement interaction
+    behavior once so every overlay, composite widget, and sortable surface does
+    not invent its own accessibility lifecycle.
+  </p>
+
+  <n-card-grid
+    class="content-layout__breakout"
+    data-lane="1600"
+    label="Accessibility rules"
+  >
+    <n-card role="listitem">
+      <h3>Visible focus</h3>
+      <p>Every interactive component keeps a keyboard-visible ring routed through semantic geometry and color.</p>
+    </n-card>
+    <n-card role="listitem">
+      <h3>Target size</h3>
+      <p>32px is the honest shared floor; 44px is an intentional enhanced target rather than a compact exception.</p>
+    </n-card>
+    <n-card role="listitem">
+      <h3>Reduced motion</h3>
+      <p>{{count:motion-intents}} timing intents resolve to 0ms and press scale becomes 1; local guards stop infinite loops entirely.</p>
+    </n-card>
+    <n-card role="listitem">
+      <h3>Color scheme</h3>
+      <p>OS preference and explicit user choice resolve the same semantic foreground, background, border, action, and status system.</p>
+    </n-card>
+    <n-card role="listitem">
+      <h3>Contrast policy</h3>
+      <p>APCA use-case tiers are the enforced gate after translucent colors are composed: body copy Lc 75, content text Lc 60, spot text Lc 30. WCAG 2.2 ratios are reported as reference.</p>
+    </n-card>
+  </n-card-grid>
+
+  <h3 class="content-layout__subheading">Behavior capabilities</h3>
+  <n-table class="content-layout__breakout" data-lane="1200">
+    <table class="data-table" aria-label="Shared accessibility behavior capabilities">
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th>Shared behavior</th>
+          <th>Why it matters</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>interaction/focus-source</code></td>
+          <td>Tracks pointer versus keyboard navigation without treating typing or shortcuts as focus movement.</td>
+          <td>No-JS preserves native <code>:focus-visible</code>; enhancement never reduces the platform baseline.</td>
+        </tr>
+        <tr>
+          <td><code>overlay/focus-trap</code></td>
+          <td>Finds visible focusables, moves initial focus, cycles Tab/Shift+Tab, and restores final focus.</td>
+          <td>Dialog, Drawer, and mobile Sidebar share one tested lifecycle.</td>
+        </tr>
+        <tr>
+          <td><code>overlay/dismiss</code></td>
+          <td>Standardizes Escape and outside-press dismissal with explicit reasons.</td>
+          <td>Keyboard and pointer exit paths stay predictable.</td>
+        </tr>
+        <tr>
+          <td><code>overlay/scroll-lock</code></td>
+          <td>Reference-counted body lock with scrollbar compensation.</td>
+          <td>Nested modals remain stable without layout shift.</td>
+        </tr>
+        <tr>
+          <td><code>interaction/reorder-handle</code></td>
+          <td>Pointer and arrow-key reorder, position semantics, focus retention, and polite move announcements.</td>
+          <td>Sortable List, Table, and Worksheet surfaces share one behavior source.</td>
+        </tr>
+        <tr>
+          <td><code>motion/reduced-motion</code></td>
+          <td>Detects the user preference for runtime animation decisions.</td>
+          <td>JavaScript-driven presence behavior agrees with CSS semantic timing.</td>
+        </tr>
+      </tbody>
+    </table>
+  </n-table>
+</section>
+
+<section class="content-layout__section" id="component-contracts">
+  <h2>Accessibility is part of every component API</h2>
+  <p class="content-layout__intent">
+    The recipe type and validator require an accessibility block and an
+    <code>ariaRequirements</code> array. Every current component fills that
+    array, while human and browser review still judge its completeness.
+  </p>
+  <p>
+    The same source renders catalog documentation, serializes the component
+    contract, implements the Web Component, and gives agents a machine-readable
+    keyboard and semantics model. React wrappers delegate to the underlying Web
+    Components and inherit their implemented semantics. This turns accessibility
+    knowledge into a maintained product interface.
+  </p>
+
+  <n-table class="content-layout__breakout" data-lane="1200">
+    <table class="data-table" aria-label="Component accessibility families">
+      <thead>
+        <tr>
+          <th>Family</th>
+          <th>Representative components</th>
+          <th>Built-in guarantees</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Forms and choice</th>
+          <td>Field, Input, Textarea, Checkbox, Radio Group, Switch, Select, Combobox</td>
+          <td>Visible or preserved labels, described help/error text, invalid state, native controls, single-tab-stop and roving-focus models.</td>
+        </tr>
+        <tr>
+          <th scope="row">Navigation and composite widgets</th>
+          <td>Tabs, Accordion, Dropdown Menu, Breadcrumb, Table of Contents, Sidebar</td>
+          <td>Current state, labelled landmarks, orientation, roving focus, type-ahead, Escape, Home/End, and direction-aware arrows.</td>
+        </tr>
+        <tr>
+          <th scope="row">Overlays</th>
+          <td>Dialog, Drawer, Popover, Hover Card, Tooltip</td>
+          <td>Named popup roles, initial/final focus, focus trap where modal, Escape/outside dismissal, portal, and scroll lock.</td>
+        </tr>
+        <tr>
+          <th scope="row">Feedback and loading</th>
+          <td>Callout, Toast, Progress, Spinner, Skeleton</td>
+          <td>Live-region policy, explicit labels, determinate values, decorative hiding, loading alternatives, and reduced motion.</td>
+        </tr>
+        <tr>
+          <th scope="row">Actions, content, and data</th>
+          <td>Button, Toggle, Chip, Icon, Card, List, Table, Calendar</td>
+          <td>Native action/link semantics, icon labels, target floor, selection state, captions/scopes, date grid navigation, and reorder announcements.</td>
+        </tr>
+      </tbody>
+    </table>
+  </n-table>
+
+  <h3 class="content-layout__subheading">Forms preserve relationships, not just styling</h3>
+  <n-card-grid
+    class="content-layout__breakout"
+    data-lane="1600"
+    label="Form relationship contracts"
+  >
+    <n-card role="listitem">
+      <h4>Input</h4>
+      <p>A native input keeps its label even when <code>show-label="false"</code>; placeholder and decorative icons never replace it. The <code>supporting</code> prop emits <code>aria-describedby</code>, while slot-content linkage and accessible-name isolation remain hardening items.</p>
+    </n-card>
+    <n-card role="listitem">
+      <h4>Form controls</h4>
+      <p>Input, Select, Textarea, Checkbox, Radio, and Switch keep their native semantics, labels, supporting copy, and explicit invalid-state relationships. Form patterns group the controls and preserve those relationships.</p>
+    </n-card>
+    <n-card role="listitem">
+      <h4>Choice controls</h4>
+      <p>Checkbox, Radio Group, and Switch retain native controls or truthful ARIA state while their visual geometry remains a secondary signal.</p>
+    </n-card>
+  </n-card-grid>
+
+  <h3 class="content-layout__subheading">Direction, reflow, and non-text alternatives</h3>
+  <n-card-grid
+    class="content-layout__breakout"
+    data-lane="1600"
+    label="Direction, reflow, and alternatives"
+  >
+    <n-card role="listitem">
+      <h4>LTR and RTL</h4>
+      <p>Direction scopes a real <code>dir="ltr|rtl"</code> attribute so browser layout and assistive technology receive the same state; component CSS favors logical properties and direction-aware keys.</p>
+    </n-card>
+    <n-card role="listitem">
+      <h4>Zoom and reflow foundations</h4>
+      <p>rem type and unitless line height provide a scalable foundation, and logical properties support reflow where component contracts allow it. There is no central reflow gate, so products verify high zoom and narrow viewports.</p>
+    </n-card>
+    <n-card role="listitem">
+      <h4>Images and icons</h4>
+      <p>Avatar uses native image alt text plus visible fallback text. Decorative icons are hidden; meaningful icons use <code>role="img"</code> and a label, while interactive icons live inside labelled buttons.</p>
+    </n-card>
+  </n-card-grid>
+
+  <h3 class="content-layout__subheading">Semantic reference order</h3>
+  <n-table class="content-layout__breakout" data-lane="1200">
+    <table class="data-table" aria-label="Semantic reference order">
+      <thead>
+        <tr>
+          <th>Reference</th>
+          <th>Rule</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">nanaOS recipe first</th>
+          <td>Use the component recipe for anatomy, behavior, ARIA, keyboard, and state vocabulary.</td>
+        </tr>
+        <tr>
+          <th scope="row">W3C APG fallback</th>
+          <td>When no nanaOS primitive exists, use the matching APG pattern and record the decision.</td>
+        </tr>
+        <tr>
+          <th scope="row">Truthful surface boundaries</th>
+          <td>Tooltip is non-interactive. Hover Card stays supplemental and may contain a non-required link; required actions or interactive workflows belong in Popover. One exception: an <code>interactive</code> Hover Card may hold further choices as a submenu of a row in an open interactive overlay. The row reports <code>aria-expanded</code>, Escape closes the card before the overlay, and focus returns to the row.</td>
+        </tr>
+      </tbody>
+    </table>
+  </n-table>
+
+  <h3 class="content-layout__subheading">Representative depth</h3>
+  <ul class="doc-a11y doc-callout-list">
+    <li class="doc-callout-list__item">
+      <n-callout message-tone="success" role="note" class="doc-callout-list__callout">
+        <span slot="icon" class="callout__icon icon" aria-hidden="true">edit_square</span>
+        <h4 slot="heading" class="callout__title">Field and Input encode relationship policy—and expose the remaining boundary</h4>
+        <p slot="description" class="callout__description">
+          Placeholder-only naming is rejected. Field's fallback input and
+          Input's <code>supporting</code> prop emit the core relationships.
+          Slotted Field controls, combined description/error output, and clean
+          Input supporting-name isolation remain explicit backlog.
+        </p>
+        <n-tag slot="meta" size="14">label + description + error</n-tag>
+      </n-callout>
+    </li>
+    <li class="doc-callout-list__item">
+      <n-callout message-tone="success" role="note" class="doc-callout-list__callout">
+        <span slot="icon" class="callout__icon icon" aria-hidden="true">search</span>
+        <h4 slot="heading" class="callout__title">Combobox is one tab stop with a complete listbox model</h4>
+        <p slot="description" class="callout__description">
+          Stable <code>aria-controls</code>, labelled listbox, option selection,
+          <code>aria-activedescendant</code>, debounced result count,
+          selection/removal announcements, invalid state, and eight named keys.
+        </p>
+        <n-tag slot="meta" size="14">14 ARIA requirements</n-tag>
+      </n-callout>
+    </li>
+    <li class="doc-callout-list__item">
+      <n-callout message-tone="success" role="note" class="doc-callout-list__callout">
+        <span slot="icon" class="callout__icon icon" aria-hidden="true">preview</span>
+        <h4 slot="heading" class="callout__title">Dialog distinguishes ordinary and urgent interruption</h4>
+        <p slot="description" class="callout__description">
+          <code>dialog</code> versus <code>alertdialog</code> is an explicit
+          public policy. Both keep title/description relationships, focus trap,
+          return focus, labelled close control, and the 44px enhanced target.
+        </p>
+        <n-tag slot="meta" size="14">role-mode</n-tag>
+      </n-callout>
+    </li>
+    <li class="doc-callout-list__item">
+      <n-callout message-tone="success" role="note" class="doc-callout-list__callout">
+        <span slot="icon" class="callout__icon icon" aria-hidden="true">calendar_month</span>
+        <h4 slot="heading" class="callout__title">Calendar encodes grid navigation and programmatic marker meaning</h4>
+        <p slot="description" class="callout__description">
+          A named grid, live month heading, full weekday abbreviations,
+          selected/current date semantics, one roving tab stop, and marker text
+          in the accessible name accompany visual date markers.
+        </p>
+        <n-tag slot="meta" size="14">roving focus</n-tag>
+      </n-callout>
+    </li>
+    <li class="doc-callout-list__item">
+      <n-callout message-tone="success" role="note" class="doc-callout-list__callout">
+        <span slot="icon" class="callout__icon icon" aria-hidden="true">inbox</span>
+        <h4 slot="heading" class="callout__title">Toast avoids duplicate announcements</h4>
+        <p slot="description" class="callout__description">
+          The viewport owns one polite live region rather than giving every
+          item a live role. Toast items and native close/action controls remain
+          focusable, while timers pause for hover, focus, swipe, and hidden documents.
+        </p>
+        <n-tag slot="meta" size="14">live region</n-tag>
+      </n-callout>
+    </li>
+    <li class="doc-callout-list__item">
+      <n-callout message-tone="success" role="note" class="doc-callout-list__callout">
+        <span slot="icon" class="callout__icon icon" aria-hidden="true">drag_indicator</span>
+        <h4 slot="heading" class="callout__title">Reorder remains operable without dragging</h4>
+        <p slot="description" class="callout__description">
+          Arrow keys move rows, editing controls keep their own arrows,
+          <code>aria-posinset</code> and <code>aria-setsize</code> stay current,
+          focus is retained, and every move is announced politely.
+        </p>
+        <n-tag slot="meta" size="14">WCAG 2.5.7 intent</n-tag>
+      </n-callout>
+    </li>
+  </ul>
+</section>
+
+<section class="content-layout__section" id="meaning-beyond-color">
+  <h2>Meaning beyond color—plus documented exceptions</h2>
+  <p class="content-layout__intent">
+    Actionable states generally pair color with structure, copy, geometry,
+    iconography, or programmatic state. Remaining color-only visual distinctions
+    are named instead of hidden.
+  </p>
+  <n-card-grid
+    class="content-layout__breakout"
+    data-lane="1600"
+    label="Non-color meaning"
+  >
+    <n-card role="listitem">
+      <h3>Validation</h3>
+      <p>Field pairs status color with error text, border/outline treatment, <code>aria-invalid</code>, and <code>aria-describedby</code>.</p>
+    </n-card>
+    <n-card role="listitem">
+      <h3>Selection</h3>
+      <p>Checkbox, Radio, Switch, Tabs, and current navigation combine geometry or weight with native/ARIA state.</p>
+    </n-card>
+    <n-card role="listitem">
+      <h3>Status</h3>
+      <p>Callout and Toast combine explicit copy, an icon, semantic tone, and the appropriate announcement behavior.</p>
+    </n-card>
+    <n-card role="listitem">
+      <h3>Icons</h3>
+      <p>Decorative glyphs are hidden; meaningful glyphs require a label; interactive icons live inside Button.</p>
+    </n-card>
+    <n-card role="listitem">
+      <h3>Loading</h3>
+      <p>Progress exposes values, Spinner exposes a concise status, and Skeleton is hidden and cannot be the only loading signal.</p>
+    </n-card>
+    <n-card role="listitem">
+      <h3>Current location</h3>
+      <p>Breadcrumb and Table of Contents pair visual treatment with <code>aria-current</code> and meaningful link text.</p>
+    </n-card>
+  </n-card-grid>
+  <n-callout message-tone="warning" role="note">
+    <span slot="icon" class="callout__icon icon" aria-hidden="true">warning</span>
+    <h3 slot="heading" class="callout__title">Known visual exception</h3>
+    <p slot="description" class="callout__description">
+      Calendar success, warning, and error markers
+      currently share the same dot geometry and differ visually by color.
+      Calendar includes marker text in each date's accessible name, but a
+      non-color visual distinction for color-vision users remains future work.
+    </p>
+    <n-tag slot="meta" size="14">transparent limit</n-tag>
+  </n-callout>
+</section>
+
+<section class="content-layout__section" id="product-judgment">
+  <h2>Product judgment includes restraint</h2>
+  <p class="content-layout__intent">
+    Product readiness is also knowing when a richer role would promise behavior
+    the system does not yet provide.
+  </p>
+  <n-table class="content-layout__breakout" data-lane="1200">
+    <table class="data-table" aria-label="Intentional accessibility restraint">
+      <thead>
+        <tr>
+          <th>Surface</th>
+          <th>Intentional restraint</th>
+          <th>Accessible outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Worksheet</th>
+          <td>Do not add <code>role="grid"</code> before the full keyboard, selection, copy/paste, and announcement model exists.</td>
+          <td>Native table and form semantics remain truthful.</td>
+        </tr>
+        <tr>
+          <th scope="row">Filter</th>
+          <td>Do not claim a menu role without implementing menu keyboard behavior.</td>
+          <td>Controls keep the semantics they actually support.</td>
+        </tr>
+        <tr>
+          <th scope="row">Tooltip / Hover Card</th>
+          <td>Tooltip stays non-interactive. Hover Card stays supplemental; required actions and workflows use Popover. Only an <code>interactive</code> Hover Card opened from a row of an open interactive overlay may hold choices: the row reports <code>aria-expanded</code>, Escape closes the card first, and focus returns to the row.</td>
+          <td>Essential meaning and required actions remain available through an explicit interaction model.</td>
+        </tr>
+        <tr>
+          <th scope="row">Card Grid</th>
+          <td>Avoid a dense grid role when visual order may diverge from DOM and keyboard order.</td>
+          <td>Reading and focus order stay predictable.</td>
+        </tr>
+        <tr>
+          <th scope="row">Glass surfaces</th>
+          <td>Do not ship general glass semantics before composed contrast envelopes are defined.</td>
+          <td>Visual novelty cannot bypass readability evidence.</td>
+        </tr>
+      </tbody>
+    </table>
+  </n-table>
+</section>
+
+<section class="content-layout__section" id="decision-trail">
+  <h2>Decision trail</h2>
+  <p class="content-layout__intent">
+    Accessibility has evolved through explicit decisions, experiments, audits,
+    and component migrations rather than isolated fixes.
+  </p>
+  <n-table class="content-layout__breakout" data-lane="1200">
+    <table class="data-table" aria-label="Accessibility decision trail">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Decision</th>
+          <th>System impact</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2026-04-21</td>
+          <td>Geist and dark-theme optical compensation</td>
+          <td>Theme adaptation expands beyond color into weight, tracking, and Korean readability research.</td>
+        </tr>
+        <tr>
+          <td>2026-04-21</td>
+          <td>APCA migration proposal</td>
+          <td>WCAG 2 ratios and APCA were measured together for the recorded surface matrix; APCA thresholds and continuous enforcement remain proposed.</td>
+        </tr>
+        <tr>
+          <td>2026-05</td>
+          <td>/ capability and overlay layers</td>
+          <td>Focus trap, dismiss, portal, positioning, and scroll lock become reusable infrastructure.</td>
+        </tr>
+        <tr>
+          <td>2026-05</td>
+          <td>/ Combobox anatomy and ARIA alignment</td>
+          <td>The visible input becomes the truthful query, focus, and listbox-control source.</td>
+        </tr>
+        <tr>
+          <td>2026-05-25</td>
+          <td>motion physics system</td>
+          <td>Component motion moves to semantic intent tokens with automated drift detection and reduced-motion rebinding.</td>
+        </tr>
+        <tr>
+          <td>2026-06-12</td>
+          <td>keyboard-only focus ring</td>
+          <td>Input modality tracking removes noisy pointer rings while preserving the native no-JS baseline.</td>
+        </tr>
+        <tr>
+          <td>2026-07-27</td>
+          <td>Target-size policy synchronized</td>
+          <td>32px becomes the honest shared floor; 44px remains a deliberate enhanced target.</td>
+        </tr>
+        <tr>
+          <td>2026-09-28</td>
+          <td>/ APCA gate and use-case tiers</td>
+          <td>APCA Lc becomes the enforced contrast gate by use case; WCAG 2.2 ratios become reference.</td>
+        </tr>
+      </tbody>
+    </table>
+  </n-table>
+</section>
+
+<section class="content-layout__section" id="verification">
+  <h2>Verification evidence and limits</h2>
+  <p class="content-layout__intent">
+    Evidence is separated by strength so policy, static enforcement, browser
+    checks, and future work are not conflated.
+  </p>
+  <div class="content-layout__flow" data-lane="720">
+    <n-callout message-tone="success" role="note">
+      <span slot="icon" class="callout__icon icon" aria-hidden="true">verified</span>
+      <h3 slot="heading" class="callout__title">Implemented</h3>
+      <p slot="description" class="callout__description">
+        Typed accessibility metadata is required for all component recipes.
+        Target, focus, theme, and reduced-motion sources are shared. Overlay and
+        reorder behavior are centralized. Component contracts record ARIA and
+        keyboard expectations.
+      </p>
+      <n-tag slot="meta" size="14">source of truth</n-tag>
+    </n-callout>
+    <n-callout message-tone="success" role="note">
+      <span slot="icon" class="callout__icon icon" aria-hidden="true">check_circle_outline</span>
+      <h3 slot="heading" class="callout__title">Machine-guarded</h3>
+      <p slot="description" class="callout__description">
+        Static gates reject missing recipe contracts, hardcoded design values,
+        primitive component colors, direct <code>light-dark()</code> calls in
+        component SCSS, legacy or hardcoded motion, bare radios, reorder drift,
+        invalid catalog API use, and generated contract drift.
+      </p>
+      <n-tag slot="meta" size="14">npm run check / ship</n-tag>
+    </n-callout>
+    <n-callout message-tone="warning" role="note">
+      <span slot="icon" class="callout__icon icon" aria-hidden="true">clock_loader_60</span>
+      <h3 slot="heading" class="callout__title">In progress</h3>
+      <p slot="description" class="callout__description">
+        Closing the APCA Bronze gaps recorded (content text under
+        16px at dim3, dark dividers), broad forced-colors coverage, non-color differentiation for every
+        status dot, axe in CI, and real screen-reader coverage remain future
+        work. Toast's optional stack hotkey also needs to move focus to a
+        visibly focused toast item; this proof disables that option.
+        Input supporting copy needs complete slot linkage and isolation from the
+        control name; Field needs stronger slotted-control and combined
+        description/error relationships.
+        APCA is nanaOS policy with recorded gaps, so this page does not claim
+        WCAG 2.2 AA or WCAG 3 conformance.
+      </p>
+      <n-tag slot="meta" size="14">transparent limits</n-tag>
+    </n-callout>
+  </div>
+</section>
+
+<section class="content-layout__section" id="source">
+  <h2>Traceability and source index</h2>
+  <p class="content-layout__intent">
+    Start with editable source. Generated catalog pages and contracts are
+    derivatives and must not be hand-edited.
+  </p>
+
+  <n-card-grid
+    class="content-layout__breakout"
+    data-lane="full"
+    label="Accessibility source index"
+  >
+    <n-card role="listitem">
+      <h3>Foundations</h3>
+      <ul class="compact-bulleted-list">
+        <li><span class="content-block__text"><code>src/foundations/semantics/target-size/</code></span></li>
+        <li><span class="content-block__text"><code>src/foundations/semantics/interaction/_focus.scss</code></span></li>
+        <li><span class="content-block__text"><code>src/foundations/semantics/accessibility/_reduced-motion.scss</code></span></li>
+        <li><span class="content-block__text"><code>src/foundations/semantics/color/</code></span></li>
+        <li><span class="content-block__text"><code>src/foundations/semantics/typography/_default.scss</code></span></li>
+      </ul>
+    </n-card>
+    <n-card role="listitem">
+      <h3>Rules and capabilities</h3>
+      <ul class="compact-bulleted-list">
+        <li><span class="content-block__text"><code>src/rules/</code></span></li>
+        <li><span class="content-block__text"><code>src/capabilities/interaction/</code></span></li>
+        <li><span class="content-block__text"><code>src/capabilities/overlay/</code></span></li>
+        <li><span class="content-block__text"><code>src/capabilities/motion/</code></span></li>
+      </ul>
+    </n-card>
+    <n-card role="listitem">
+      <h3>Contracts and validation</h3>
+      <ul class="compact-bulleted-list">
+        <li><span class="content-block__text"><code>src/capabilities/recipe.ts</code></span></li>
+        <li><span class="content-block__text"><code>src/components/*/*.recipe.ts</code></span></li>
+        <li><span class="content-block__text"><code>scripts/build-recipes.mjs</code></span></li>
+      </ul>
+    </n-card>
+  </n-card-grid>
+
+  <h3 class="content-layout__subheading">Detailed catalog references</h3>
+  <ul class="compact-bulleted-list">
+    <li><span class="content-block__text"><a href="./typography.html">Typography foundation</a></span></li>
+    <li><span class="content-block__text"><a href="./color-semantics.html">Color Semantics foundation</a></span></li>
+  </ul>
+</section>

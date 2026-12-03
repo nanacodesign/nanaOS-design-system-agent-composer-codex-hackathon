@@ -1,0 +1,30 @@
+// =============================================================================
+// Shared shadow semantics — a floating shadow, a raised shadow, or none.
+//
+// The public semantic is named by intent. Shadow geometry belongs here and its
+// color comes from the semantic black scrim alpha tokens.
+//
+// One broad key layer and one contact layer, with no negative spread, so the
+// shadow reads as a soft pool instead of a dark band under the edge.
+// Light uses a12 / a08. Dark raises them to a32 / a20: the floating hairline
+// and the Dark raised rung carry the edge, so the shadow only adds a halo.
+// Each color resolves with light-dark() at the painted element, so a nested
+// theme scope casts its own scheme's shadow.
+//
+// Borders/rings, radius, padding, Surface background levels, and stacking are
+// independent. Surfaces resolve through standard `--background-*` tokens;
+// shadow never owns surface colour.
+// =============================================================================
+
+:root {
+  --shadow-floating:
+    0 8px 24px 0 light-dark(var(--background-scrim-a12), var(--background-scrim-a32)),
+    0 2px 6px 0 light-dark(var(--background-scrim-a08), var(--background-scrim-a20));
+
+  // Raised: a small object sitting on its surface (Material 3 elevation level
+  // 1, the Slider handle=dot knob). One tight key layer and one short ambient
+  // layer; Dark raises the alphas like the floating shadow does.
+  --shadow-raised:
+    0 1px 2px 0 light-dark(var(--background-scrim-a32), var(--background-scrim-a40)),
+    0 1px 3px 1px light-dark(var(--background-scrim-a12), var(--background-scrim-a20));
+}

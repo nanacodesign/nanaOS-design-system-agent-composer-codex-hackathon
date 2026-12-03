@@ -1,0 +1,69 @@
+// =============================================================================
+// Icon Component
+// Passive local Google Material Symbols font glyph. Interactive icons belong inside Button.
+// =============================================================================
+
+@use "icon-glyph";
+
+.icon {
+  @include icon-glyph.glyph;
+
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
+  overflow: hidden;
+  color: currentColor;
+  fill: currentColor;
+  font-size: 1em;
+  vertical-align: -0.125em;
+}
+
+.icon--fill {
+  --icon-fill: var(--icon-fill-true);
+}
+
+.icon--16 {
+  font-size: var(--dimension-16);
+}
+
+.icon--20 {
+  font-size: var(--dimension-20);
+}
+
+.icon--24 {
+  font-size: var(--dimension-24);
+}
+
+.icon--32 {
+  font-size: var(--dimension-32);
+}
+
+.icon--48 {
+  font-size: var(--dimension-48);
+}
+
+// Icon is a badge anchor. A composed <n-badge> child pins to the
+// icon's corner via the --badge-* contract (geometry lives in _badge.scss).
+// `overflow` is relaxed and `position` set only when a badge is present, so the
+// badge can overhang; no name collision with the existing --icon-* properties.
+// `--badge-offset-*` stay at the 0 default — the badge corner meets the icon
+// corner; anchors size the dot down for small icons.
+.icon:has(> .badge) {
+  position: relative;
+  overflow: visible;
+}
+
+.icon > .badge {
+  --badge-size-dot: var(--dimension-6);
+  --badge-size-pill: var(--dimension-16);
+}
+
+.icon--24 > .badge,
+.icon--32 > .badge {
+  --badge-size-dot: var(--dimension-8);
+}
+
+.icon--48 > .badge {
+  --badge-size-dot: var(--dimension-10);
+}

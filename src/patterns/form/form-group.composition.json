@@ -1,0 +1,33 @@
+{
+  "id": "g14/label:14/body:14:dim1",
+  "name": "Form group label and help",
+  "description": "A shared label and help text for a related group of controls. The consumer connects the label and help IDs to a native fieldset or the public control group without replacing each control's own label.",
+  "category": "label",
+  "purpose": ["form group", "checkbox group", "radio group", "input group"],
+  "gap": "14",
+  "slots": [
+    {
+      "id": "label",
+      "kind": "typography",
+      "role": "label",
+      "size": "14",
+      "foreground": "default",
+      "element": "span",
+      "contentKey": "label"
+    },
+    {
+      "id": "body",
+      "kind": "typography",
+      "role": "body",
+      "size": "14",
+      "foreground": "dim1",
+      "element": "span",
+      "contentKey": "body"
+    }
+  ],
+  "copy": {
+    "label": "Email topics",
+    "body": "Choose the updates you want to receive."
+  },
+  "keywords": ["form", "group", "label", "help", "checkbox", "radio", "input", "body"]
+}

@@ -1,0 +1,163 @@
+// =============================================================================
+// Scroll Area Component
+// Native scroll viewport translated from shadcn Scroll Area.
+// =============================================================================
+
+@use "../../capabilities/surface/container-style" as container-style;
+@use "../../capabilities/interaction/scroll-edge" as scroll-edge;
+@use "../../rules/focus-visible.rules" as *;
+@use "../../capabilities/interaction/scroll-axis" as scroll-axis;
+
+n-scroll-area {
+  display: block;
+  inline-size: var(--container-full);
+  min-inline-size: 0;
+}
+
+.scroll-area {
+  position: relative;
+  @include scroll-axis.block;
+  inline-size: var(--container-full);
+  max-block-size: var(--container-240);
+  border-radius: var(--border-radius-8);
+  color: var(--foreground-default);
+  scrollbar-color: var(--border-a20) transparent;
+  scrollbar-width: thin;
+
+  @include enforce-focus-visible;
+
+  @include container-style.container("transparent");
+}
+
+.scroll-area[data-orientation="horizontal"] {
+  @include scroll-axis.inline;
+  max-block-size: none;
+}
+
+// Only the orientation the consumer picks scrolls: vertical never
+// pans sideways, and both opens the two axes on purpose.
+.scroll-area[data-orientation="both"] {
+  @include scroll-axis.both;
+}
+
+.scroll-area[data-max-block="320"] {
+  max-block-size: var(--container-320);
+}
+
+.scroll-area[data-max-block="400"] {
+  max-block-size: var(--container-400);
+}
+
+.scroll-area[data-max-block="480"] {
+  max-block-size: var(--container-480);
+}
+
+.scroll-area[data-max-block="600"] {
+  max-block-size: var(--container-600);
+}
+
+.scroll-area[data-max-block="none"] {
+  max-block-size: none;
+}
+
+// The stationary surface owns paint and focus; the child owns native scrolling.
+// Keep the direct-content CSS shape usable by existing plain-HTML consumers.
+.scroll-area:has(> .scroll-area__scrollport) {
+  display: grid;
+  grid-template-rows: minmax(0, var(--track-1fr));
+  overflow: visible;
+  overscroll-behavior: inherit;
+
+  @include focus-ring-when-keyboard {
+    &:has(> .scroll-area__scrollport:focus-visible) {
+      outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset-2);
+    }
+  }
+}
+
+.scroll-area__scrollport {
+  min-inline-size: 0;
+  min-block-size: 0;
+  @include scroll-axis.block;
+  border-radius: inherit;
+  overscroll-behavior: inherit;
+  scrollbar-color: var(--border-a20) transparent;
+  scrollbar-width: thin;
+  // Documented seam: a host that pins content to the block start,
+  // such as sticky group titles, reserves focus clearance below it.
+  scroll-padding-block-start: var(--scroll-area-scroll-padding-block-start, auto);
+
+  // a11y-focus: delegated to .scroll-area:has(> .scroll-area__scrollport:focus-visible), outside the mask.
+  &:focus-visible { outline: none; }
+}
+
+.scroll-area[data-orientation="horizontal"] > .scroll-area__scrollport {
+  @include scroll-axis.inline;
+}
+
+.scroll-area[data-orientation="both"] > .scroll-area__scrollport {
+  @include scroll-axis.both;
+}
+
+.scroll-area[data-edge-fade] > .scroll-area__scrollport {
+  @include scroll-edge.mask;
+
+  // The seam widens focus clearance only; the top fade keeps its own extent.
+  scroll-padding-block-start: var(--scroll-area-scroll-padding-block-start, var(--scroll-edge-extent-top));
+}
+
+// Zero padding stays flush; other paddings retain the focus safety gutter.
+.scroll-area[data-edge-fade]:not([data-padding="0"]) > .scroll-area__scrollport {
+  padding: var(--spacing-4);
+}
+
+.scroll-area__viewport {
+  display: grid;
+  gap: var(--spacing-8);
+  min-inline-size: var(--container-full);
+  padding-top: var(--spacing-16);
+  padding-right: var(--spacing-16);
+  padding-bottom: var(--spacing-16);
+  padding-left: var(--spacing-16);
+}
+
+.scroll-area[data-padding="0"] .scroll-area__viewport {
+  padding-top: var(--spacing-0);
+  padding-right: var(--spacing-0);
+  padding-bottom: var(--spacing-0);
+  padding-left: var(--spacing-0);
+}
+
+.scroll-area[data-padding="10"] .scroll-area__viewport {
+  padding-top: var(--spacing-10);
+  padding-right: var(--spacing-10);
+  padding-bottom: var(--spacing-10);
+  padding-left: var(--spacing-10);
+}
+
+.scroll-area[data-orientation="horizontal"] .scroll-area__viewport {
+  display: flex;
+  min-inline-size: max-content;
+}
+
+@supports not (scrollbar-color: auto) {
+  .scroll-area::-webkit-scrollbar,
+  .scroll-area__scrollport::-webkit-scrollbar {
+    inline-size: var(--dimension-10);
+    block-size: var(--dimension-10);
+  }
+
+  .scroll-area::-webkit-scrollbar-thumb,
+  .scroll-area__scrollport::-webkit-scrollbar-thumb {
+    border: var(--border-width-1) solid transparent;
+    border-radius: var(--border-radius-circular);
+    background: var(--border-a20);
+    background-clip: content-box;
+  }
+
+  .scroll-area::-webkit-scrollbar-track,
+  .scroll-area__scrollport::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

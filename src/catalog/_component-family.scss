@@ -1,0 +1,152 @@
+.content-layout > .catalog-family__panel {
+  max-inline-size: var(--container-full);
+}
+
+.catalog-family__panel[hidden],
+.catalog-family__toc-link[hidden] {
+  display: none;
+}
+
+.catalog-family__panel .recipe-playground-preview,
+.catalog-family__playground-panel .recipe-playground-preview {
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-720);
+  justify-items: stretch;
+}
+
+// Playground appearance — viewport, stage, configuration, and outputs — is
+// owned by the Playground pattern (src/patterns/playground/_index.scss), and
+// control surfaces are owned by their components. The catalog only supplies
+// the family frame and tab chrome below. Do not reintroduce catalog-only
+// Playground overrides here.
+
+.field-compositions-library,
+.field-compositions-library .field-compositions-catalog,
+.field-compositions-library .field-composition-library {
+  display: grid;
+  gap: var(--spacing-24);
+  min-inline-size: var(--dimension-0);
+  inline-size: var(--container-full);
+}
+
+.field-compositions-library .field-composition-editor__configuration,
+.field-compositions-library .field-composition-editor__fields {
+  display: contents;
+}
+
+.field-compositions-library [data-fc-stage] {
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-600);
+  min-inline-size: var(--dimension-0);
+}
+
+.field-compositions-library .field-composition-editor__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--track-200), var(--track-full)), var(--track-1fr)));
+  gap: var(--spacing-20);
+  align-items: start;
+}
+
+.field-compositions-library .field-composition-editor__grid > *,
+.field-compositions-library .field-composition-library n-table {
+  min-inline-size: var(--dimension-0);
+}
+
+.field-compositions-library .field-composition-editor__field {
+  display: block;
+  min-inline-size: var(--dimension-0);
+}
+
+.field-compositions-library .field-composition-editor__heading,
+.field-compositions-library .field-composition-editor__actions,
+.field-compositions-library .field-composition-editor__load {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.field-compositions-library .field-composition-editor__heading {
+  justify-content: space-between;
+}
+
+.field-compositions-library .field-composition-editor__load {
+  align-items: end;
+}
+
+.field-compositions-library .field-composition-editor__load n-input {
+  flex: 1;
+  min-inline-size: min(var(--container-320), var(--container-full));
+}
+
+.field-compositions-library .field-composition-editor__options,
+.field-compositions-library .field-composition-library__identity,
+.field-compositions-library .field-composition-library__actions {
+  display: grid;
+  gap: var(--spacing-8);
+  justify-items: start;
+}
+
+.field-compositions-library .field-composition-editor__options {
+  margin-block-start: var(--spacing-32);
+  justify-items: stretch;
+}
+
+.field-compositions-library .field-composition-editor__status {
+  color: var(--foreground-dim1);
+}
+
+.field-compositions-library .field-composition-editor__status:empty {
+  display: none;
+}
+
+.field-compositions-library .field-composition-library__table {
+  inline-size: var(--container-full);
+}
+
+.field-compositions-library .field-composition-library__table :is(th, td) {
+  vertical-align: top;
+}
+
+.field-compositions-library .field-composition-library__table tr[hidden],
+.field-compositions-library .field-composition-library [data-fc-empty][hidden] {
+  display: none;
+}
+
+.field-compositions-library .field-composition-library__identity code {
+  overflow-wrap: anywhere;
+}
+
+.field-compositions-library .field-composition-library__preview {
+  min-inline-size: var(--container-320);
+  padding: var(--spacing-16);
+}
+
+// Each panel keeps the Playground pattern's boundary. Family navigation
+// lives at the top-left inside the active panel's viewport.
+.catalog-family__playground-frame {
+  display: grid;
+  gap: var(--spacing-12);
+  min-inline-size: var(--dimension-0);
+}
+
+.catalog-family__playground-tabs {
+  display: block;
+  justify-self: start;
+  align-self: flex-start;
+}
+
+.catalog-family__playground-tabs > n-tabs,
+.catalog-family__playground-tabs > n-tabs > .tabs,
+.catalog-family__playground-tabs > n-tabs > .tabs > .tab-group {
+  background: transparent;
+}
+
+.catalog-family__playground-panels,
+.catalog-family__playground-panel {
+  min-inline-size: var(--dimension-0);
+}
+
+.catalog-family__playground-panel[hidden] {
+  display: none;
+}

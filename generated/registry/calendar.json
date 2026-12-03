@@ -1,0 +1,436 @@
+{
+  "_generated": "Generated from src/components/calendar/calendar.recipe.ts. Do not edit by hand.",
+  "name": "Calendar",
+  "slug": "calendar",
+  "reconciliation": {
+    "signals": [
+      "calendar",
+      "month-grid",
+      "month-view"
+    ]
+  },
+  "tag": "n-calendar",
+  "description": "Month-view date grid for choosing a single day.",
+  "version": "2.0.0",
+  "source": "src/components/calendar/calendar.recipe.ts",
+  "summary": "Month grid with date selection, markers, and keyboard navigation.",
+  "props": [
+    {
+      "name": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "default": "neutral",
+      "description": "neutral uses System dates; brand uses Brand action colors for selected dates and Brand surfaces. Focus and disabled paint remain System-owned."
+    },
+    {
+      "name": "fixedWeeks",
+      "type": "boolean",
+      "default": false,
+      "description": "Always render six weeks so changing months does not move the picker settings."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "default": "en-AU",
+      "description": "Locale for month headings, weekday names and accessible date labels."
+    },
+    {
+      "name": "min",
+      "type": "string",
+      "default": "",
+      "description": "Earliest selectable ISO date."
+    },
+    {
+      "name": "max",
+      "type": "string",
+      "default": "",
+      "description": "Latest selectable ISO date."
+    },
+    {
+      "name": "today",
+      "type": "string",
+      "default": "",
+      "description": "Optional current date in the consuming product's time zone."
+    },
+    {
+      "name": "rangeStart",
+      "type": "string",
+      "default": "",
+      "description": "Inclusive start of a consumer-owned date range."
+    },
+    {
+      "name": "rangeEnd",
+      "type": "string",
+      "default": "",
+      "description": "Inclusive end of a consumer-owned date range."
+    },
+    {
+      "name": "surface",
+      "type": [
+        "outlined",
+        "transparent"
+      ],
+      "default": "outlined",
+      "description": "Use transparent when a parent picker panel already supplies the surface."
+    },
+    {
+      "name": "headerLayout",
+      "type": [
+        "centered",
+        "split"
+      ],
+      "default": "centered",
+      "description": "split places the heading first and navigation actions at the end."
+    },
+    {
+      "name": "numberOfMonths",
+      "type": [
+        "1",
+        "2"
+      ],
+      "default": "1",
+      "description": "Months rendered side by side. Use 2 for a date-range picker."
+    },
+    {
+      "name": "captionLayout",
+      "type": [
+        "label",
+        "dropdown"
+      ],
+      "default": "label",
+      "description": "label shows the month heading; dropdown adds month and year selects for distant dates such as a date of birth."
+    },
+    {
+      "name": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "14",
+      "description": "Date-grid text, day target size, and rectangular corner radius: sizes 14/16/18 use semantic radii 6/8/8. An omitted size follows the nearest size context, else 14."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "description": "Selected date as ISO YYYY-MM-DD. Empty string means no selection."
+    },
+    {
+      "name": "month",
+      "type": "string",
+      "default": "",
+      "description": "Displayed month as ISO YYYY-MM. Defaults to the selected date's month, else the current month."
+    },
+    {
+      "name": "weekStartsOn",
+      "type": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "default": "0",
+      "description": "First day of the week. 0 is Sunday, 1 is Monday, through 6 for Saturday."
+    },
+    {
+      "name": "showOutsideDays",
+      "type": "boolean",
+      "default": true,
+      "description": "Render leading/trailing days of adjacent months."
+    },
+    {
+      "name": "dayMarkers",
+      "type": "string",
+      "default": "",
+      "description": "Marked days as comma-separated YYYY-MM-DD entries with optional :success, :warning, or :error status; JSON arrays/objects with date/status are also accepted."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Calendar",
+      "description": "Accessible name for the calendar group."
+    },
+    {
+      "name": "previousLabel",
+      "type": "string",
+      "default": "Previous month",
+      "description": "Accessible label for the previous-month button."
+    },
+    {
+      "name": "nextLabel",
+      "type": "string",
+      "default": "Next month",
+      "description": "Accessible label for the next-month button."
+    }
+  ],
+  "variants": {
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "surface": [
+      "outlined",
+      "transparent"
+    ],
+    "headerLayout": [
+      "centered",
+      "split"
+    ],
+    "numberOfMonths": [
+      "1",
+      "2"
+    ],
+    "captionLayout": [
+      "label",
+      "dropdown"
+    ],
+    "weekStartsOn": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ]
+  },
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "dayTypography",
+    "relations": {
+      "dayTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        },
+        "note": "Weekday headers stay body-12 at 14 and take the day typography at 16 and 18."
+      },
+      "dayTarget": {
+        "kind": "semantic-token",
+        "family": "target-size/dimension",
+        "progression": "strict",
+        "values": {
+          "14": "--target-size-32",
+          "16": "--dimension-40",
+          "18": "--target-size-44"
+        },
+        "note": "Day and weekday cells keep the 32 target floor and grow to the size's frame; their inline size also tracks the container."
+      },
+      "cornerRadius": {
+        "kind": "semantic-token",
+        "family": "border-radius",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--border-radius-6",
+          "16": "--border-radius-8",
+          "18": "--border-radius-8"
+        },
+        "note": "The outlined exterior, date cells, navigation and caption controls, and exposed range ends share the control radius, which is 8 at both 16 and 18."
+      }
+    },
+    "invariants": {
+      "activationTarget": "--target-size-32"
+    },
+    "context": {
+      "participates": true,
+      "fallback": "14",
+      "governs": "the calendar: date grid text, day targets, corner radii and the header action slot",
+      "markers": [
+        ".calendar[data-size=\"{size}\"]"
+      ]
+    }
+  },
+  "defaults": {
+    "appearance": "neutral",
+    "size": "14",
+    "value": "",
+    "month": "",
+    "weekStartsOn": "0",
+    "numberOfMonths": "1",
+    "captionLayout": "label",
+    "showOutsideDays": "true",
+    "dayMarkers": "",
+    "label": "Calendar",
+    "previousLabel": "Previous month",
+    "nextLabel": "Next month"
+  },
+  "slots": [
+    {
+      "name": "header-action",
+      "description": "Optional consumer action such as Today or Now, placed beside month navigation.",
+      "element": "span",
+      "className": "calendar__header-action"
+    }
+  ],
+  "tokens": {},
+  "states": [
+    "default",
+    "hover",
+    "active",
+    "selected",
+    "range-start",
+    "range-middle",
+    "range-end",
+    "today",
+    "outside-month",
+    "marked",
+    "marker-success",
+    "marker-warning",
+    "marker-error",
+    "focus-visible"
+  ],
+  "capabilities": {
+    "surface": {
+      "surfaceState": {
+        "source": "src/capabilities/surface/state/_index.scss",
+        "states": [
+          "hover",
+          "pressing"
+        ],
+        "selection": "date keeps action-primary palette and today marker"
+      }
+    },
+    "interaction": {
+      "nativeControl": "button",
+      "keyboard": [
+        "grid.ArrowLeft",
+        "grid.ArrowRight",
+        "grid.ArrowUp",
+        "grid.ArrowDown",
+        "grid.Home",
+        "grid.End",
+        "grid.PageUp",
+        "grid.Shift+PageUp",
+        "grid.PageDown",
+        "grid.Shift+PageDown",
+        "grid.Enter",
+        "grid.Space"
+      ],
+      "event": "calendar-change",
+      "stateSync": [
+        "data-selected",
+        "data-range-start",
+        "data-range-middle",
+        "data-range-end",
+        "data-today",
+        "data-outside-month",
+        "data-marker",
+        "data-marker-status",
+        "aria-selected",
+        "aria-current",
+        "aria-label",
+        "tabindex"
+      ]
+    }
+  },
+  "accessibility": {
+    "ariaRequirements": [
+      "Root is a role='group' with an accessible name.",
+      "The month grid is a table with role='grid' labelled by the live month heading (aria-live='polite').",
+      "Weekday column headers carry the full day name in the abbr attribute.",
+      "Only the selected day's gridcell carries aria-selected='true'.",
+      "Today's button carries aria-current='date'.",
+      "Day buttons use a roving tabindex: exactly one button is in the Tab sequence.",
+      "Marked days expose the date label plus activity status in aria-label; the visual marker also changes shape so status never relies on color alone.",
+      "Previous/next month controls are native buttons with explicit accessible labels."
+    ],
+    "minTargetSize": "{target-size.semantic.32}",
+    "requiresFocusVisible": true
+  },
+  "packageTypes": [
+    "CalendarChangeDetail",
+    "CalendarWeekStartsOn",
+    "CalendarMarkerStatus",
+    "CalendarSize"
+  ],
+  "constraints": [
+    "appearance defaults to neutral. neutral uses System dates; brand uses Brand action colors for selected dates and Brand surfaces. Focus and disabled paint remain System-owned.",
+    "Calendar semantics follow the W3C APG date-picker grid pattern.",
+    "The outlined exterior, date cells, navigation controls, and caption controls use semantic corner radii 6/8/8 for sizes 14/16/18. Range interiors stay flat; exposed range ends follow size. Day-marker shapes retain their status semantics.",
+    "Calendar emits one chosen date. The consumer owns range endpoints; rangeStart and rangeEnd render a range without changing that event contract. min/max prevent unavailable selections.",
+    "Date Picker (input + popover + calendar) is a composition and belongs in catalog/patterns, not in this component.",
+    "numberOfMonths='2' renders consecutive months with previous navigation on the first month and next navigation on the last; outside days stay out of the roving tab order.",
+    "captionLayout='dropdown' renders native month and year selects. The year list spans min/max years, else 100 years back to 10 years ahead of today. The month heading stays as the grid's visually hidden accessible name.",
+    "weekStartsOn rotates weekday headers, grid leading days, and Home/End keyboard movement together; use week-starts-on='1' for Monday-first calendars.",
+    "dayMarkers is a lightweight activity-indicator hook for composition consumers. It renders a marker and data-marker-status, but product-specific task counts, labels, and summaries stay outside Calendar.",
+    "Marker status colors reuse existing status semantics only: --status-success, --status-warning, and --status-error. Warning uses a diamond and error a square in addition to color; unknown or info-like markers fall back to the neutral circular marker. Do not add calendar-only color tokens.",
+    "Chevron glyphs are the registered chevron_left / chevron_right Material Symbols, rendered through .icon.",
+    "Components reference semantic tokens only — never primitives."
+  ],
+  "events": [
+    {
+      "name": "calendar-change",
+      "detail": "{ value: string }",
+      "description": "Fires when the selected date changes."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "title": "Default",
+      "group": "Calendar",
+      "props": {
+        "value": "2026-06-15",
+        "month": "2026-06",
+        "label": "Event date"
+      },
+      "html": "<div class=\"calendar\" role=\"group\" aria-label=\"Event date\"><div class=\"calendar__header\"><button class=\"calendar__nav\" type=\"button\" aria-label=\"Previous month\"><span class=\"icon\" aria-hidden=\"true\">chevron_left</span></button><div class=\"calendar__heading\" id=\"calendar-heading-default\" aria-live=\"polite\">June 2026</div><button class=\"calendar__nav\" type=\"button\" aria-label=\"Next month\"><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></button></div><table class=\"calendar__grid\" role=\"grid\" aria-labelledby=\"calendar-heading-default\"><thead><tr><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Sunday\">Su</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Monday\">Mo</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Tuesday\">Tu</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Wednesday\">We</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Thursday\">Th</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Friday\">Fr</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Saturday\">Sa</th></tr></thead><tbody><tr><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" data-outside-month tabindex=\"-1\">31</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">1</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">2</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">3</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">4</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">5</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">6</button></td></tr><tr><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">7</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">8</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">9</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">10</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" data-today aria-current=\"date\" tabindex=\"-1\">11</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">12</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">13</button></td></tr><tr><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">14</button></td><td class=\"calendar__cell\" aria-selected=\"true\"><button class=\"calendar__day\" type=\"button\" data-selected tabindex=\"0\">15</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">16</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">17</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">18</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">19</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">20</button></td></tr><tr><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">21</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">22</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">23</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">24</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">25</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">26</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">27</button></td></tr><tr><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">28</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">29</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">30</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" data-outside-month tabindex=\"-1\">1</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" data-outside-month tabindex=\"-1\">2</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" data-outside-month tabindex=\"-1\">3</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" data-outside-month tabindex=\"-1\">4</button></td></tr></tbody></table></div>",
+      "webComponentHtml": "<n-calendar value=\"2026-06-15\" month=\"2026-06\" label=\"Event date\"></n-calendar>"
+    },
+    {
+      "id": "without-outside-days",
+      "title": "Without outside days",
+      "previewLabel": "show-outside-days=false",
+      "group": "Calendar",
+      "props": {
+        "month": "2026-06",
+        "showOutsideDays": "false",
+        "label": "Booking month"
+      },
+      "html": "<div class=\"calendar\" role=\"group\" aria-label=\"Booking month\"><div class=\"calendar__header\"><button class=\"calendar__nav\" type=\"button\" aria-label=\"Previous month\"><span class=\"icon\" aria-hidden=\"true\">chevron_left</span></button><div class=\"calendar__heading\" id=\"calendar-heading-no-outside\" aria-live=\"polite\">June 2026</div><button class=\"calendar__nav\" type=\"button\" aria-label=\"Next month\"><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></button></div><table class=\"calendar__grid\" role=\"grid\" aria-labelledby=\"calendar-heading-no-outside\"><thead><tr><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Sunday\">Su</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Monday\">Mo</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Tuesday\">Tu</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Wednesday\">We</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Thursday\">Th</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Friday\">Fr</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Saturday\">Sa</th></tr></thead><tbody><tr><td class=\"calendar__cell\" data-empty></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"0\">1</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">2</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">3</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">4</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">5</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">6</button></td></tr><tr><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">7</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">8</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">9</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">10</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">11</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">12</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">13</button></td></tr><tr><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">14</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">15</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">16</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">17</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">18</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">19</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">20</button></td></tr><tr><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">21</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">22</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">23</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">24</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">25</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">26</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">27</button></td></tr><tr><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">28</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">29</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">30</button></td><td class=\"calendar__cell\" data-empty></td><td class=\"calendar__cell\" data-empty></td><td class=\"calendar__cell\" data-empty></td><td class=\"calendar__cell\" data-empty></td></tr></tbody></table></div>",
+      "webComponentHtml": "<n-calendar month=\"2026-06\" show-outside-days=\"false\" label=\"Booking month\"></n-calendar>"
+    },
+    {
+      "id": "monday-markers",
+      "title": "Monday first with markers",
+      "previewLabel": "week-starts-on=1",
+      "group": "Calendar",
+      "props": {
+        "value": "2026-06-15",
+        "month": "2026-06",
+        "weekStartsOn": "1",
+        "dayMarkers": "2026-06-03,2026-06-12:success,2026-06-18:warning,2026-06-25:error",
+        "label": "Task activity"
+      },
+      "html": "<div class=\"calendar\" role=\"group\" aria-label=\"Task activity\"><div class=\"calendar__header\"><button class=\"calendar__nav\" type=\"button\" aria-label=\"Previous month\"><span class=\"icon\" aria-hidden=\"true\">chevron_left</span></button><div class=\"calendar__heading\" id=\"calendar-heading-markers\" aria-live=\"polite\">June 2026</div><button class=\"calendar__nav\" type=\"button\" aria-label=\"Next month\"><span class=\"icon\" aria-hidden=\"true\">chevron_right</span></button></div><table class=\"calendar__grid\" role=\"grid\" aria-labelledby=\"calendar-heading-markers\"><thead><tr><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Monday\">Mo</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Tuesday\">Tu</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Wednesday\">We</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Thursday\">Th</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Friday\">Fr</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Saturday\">Sa</th><th class=\"calendar__weekday\" scope=\"col\" abbr=\"Sunday\">Su</th></tr></thead><tbody><tr><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">1</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">2</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" data-marker data-marker-status=\"default\" tabindex=\"-1\"><span class=\"calendar__day-number\">3</span><span class=\"calendar__day-marker\" aria-hidden=\"true\"></span></button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">4</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">5</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">6</button></td><td class=\"calendar__cell\"><button class=\"calendar__day\" type=\"button\" tabindex=\"-1\">7</button></td></tr></tbody></table></div>",
+      "webComponentHtml": "<n-calendar value=\"2026-06-15\" month=\"2026-06\" week-starts-on=\"1\" day-markers=\"2026-06-03,2026-06-12:success,2026-06-18:warning,2026-06-25:error\" label=\"Task activity\"></n-calendar>"
+    },
+    {
+      "id": "brand-appearance",
+      "title": "brand",
+      "group": "Appearance",
+      "props": {
+        "appearance": "brand",
+        "value": "2026-09-18",
+        "month": "2026-09"
+      },
+      "html": "<n-calendar appearance=\"brand\" value=\"2026-09-18\" month=\"2026-09\"></n-calendar>",
+      "webComponentHtml": "<n-calendar appearance=\"brand\" value=\"2026-09-18\" month=\"2026-09\"></n-calendar>"
+    }
+  ]
+}

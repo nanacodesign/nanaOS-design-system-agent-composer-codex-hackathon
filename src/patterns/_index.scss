@@ -1,0 +1,27 @@
+// =============================================================================
+// Patterns — the top CSS layer of the 7-layer architecture
+// (base → primitives → semantics → rules ∥ capabilities → components → patterns → templates)
+//
+// Patterns compose components + capabilities into reusable compositions. This
+// barrel feeds both the dev/catalog bundle and the published patterns layer.
+// =============================================================================
+
+@forward "appearance";
+@forward "elements";
+@forward "configuration/index";
+@forward "playground/index";
+@forward "form/index";
+@forward "worksheet/index";
+@forward "selection-list/index";
+@forward "search/index";
+@forward "search-dialog/index";
+@forward "lightbox/index";
+@forward "carousel/index";
+@forward "content-blocks/index";
+@forward "content-layout/index";
+@forward "header/index";
+@forward "footer/index";
+@forward "subscribe/index";
+@forward "sidebar/index";
+
+@forward "gallery/index";

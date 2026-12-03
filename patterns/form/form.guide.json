@@ -1,0 +1,358 @@
+{
+  "name": "Form Pattern",
+  "description": "Complete input workflows composed from Field, Field Set, existing controls, scheduling patterns, and native form actions.",
+  "enforcement": false,
+  "scope": "product forms, profile settings, contact workflows, event scheduling, and preference screens",
+  "intent": "Compose independent Field-family components and consumer-owned patterns into profile, checkout, scheduling, and settings workflows while applications own data, validation rules, and submission.",
+  "references": [
+    "https://ui.shadcn.com/docs/components/base/field",
+    "https://ui.shadcn.com/docs/forms/react-hook-form",
+    "src/patterns/form/_index.scss",
+    "src/patterns/form/form.runtime.mjs",
+    "src/patterns/text-composition/text-composition.mjs"
+  ],
+  "guidelines": {
+    "field-compositions": "Reuse an independent Field or Field Set arrangement by its Field Composition address. The Field family catalog owns the address editor and library; applications may place rendered compositions inside complete Form workflows.",
+    "classification": {
+      "layer": "Pattern. A native form coordinates independent Field-family components and controls. Never nest a form inside another form.",
+      "source": "The shadcn Base Field family supplies the anatomy reference. nanaOS supplies semantic tokens, existing controls, and a native form composition.",
+      "ownership": "Controls own their entry surface, value, interaction, and any label they render. Field owns its supplied external label, descriptions, required indicators, layout, and error associations. Field Set owns native fieldset/legend grouping and local spacing for related Fields or controls. Form owns task width, the ordered Field and Field Set collection, topic sections, actions, optional validation coordination, first-error focus, and an optional consumer-authored error summary. Default forms use local Field feedback. Field Set and Form do not manage individual focus styling. Applications own schemas, persistence, and business rules."
+    },
+    "anatomy": {
+      "root": "form.form-pattern[data-form-pattern][data-layout][data-gap][data-divider-style] is the native form. Name it through its title or aria-label.",
+      "header": ".form-pattern__header contains the title and optional description as g16/headline:24/body:16:dim3. Keep the visible heading id in aria-labelledby and add aria-describedby only while the description is rendered.",
+      "section": "A topic is an n-field-set in .form-pattern__inputs: its legend names the topic and its optional description introduces it.",
+      "group": "n-field-set renders a native fieldset and legend for related inputs with a shared meaning. The Field Set title maps to the legend prop and it can directly contain Fields or supported existing controls.",
+      "inputs": ".form-pattern__inputs orders directly labeled Fields and meaningful Field Sets. Use a Field Set when related controls need one shared legend; use a Field for a single control that owns its own label.",
+      "item": "n-field[data-form-item] wraps one existing control. Keep a control-owned label by leaving Field label empty, or supply an external Field label and hide the child visible label with its existing API. The control retains its entry surface, name, value, constraints, and interaction.",
+      "options": "Checkbox choices retain their individual labels inside Field Set. Radio Group retains selection and arrow-key behavior; semantic grouping depends on the shared question, not the number of submitted values.",
+      "separator": "n-divider.form-pattern__separator separates topics without replacing section or group names.",
+      "footer": ".form-pattern__footer groups the action row and form result.",
+      "actions": ".form-pattern__actions contains n-button actions with explicit type=reset or type=submit. Auxiliary actions use type=button.",
+      "status": "[data-form-status] is a polite live region for the form result. Failed submission marks it with data-status=error; edits, reset, and local success clear that marker. Local validation success is not server-save confirmation.",
+      "summary": "Optional consumer-authored [data-form-error-summary] contains [data-form-error-list]. The adapter supports showing failing inputs after submission and links that focus the associated control. Default Form examples omit this region and use local Field feedback. Static summary: div.form-pattern__error-summary[data-form-error-summary][role=group][aria-labelledby][tabindex=-1] first in the form, holding a title (.form-pattern__error-summary-title, any heading level) and ul[data-form-error-list] whose li > a[href=\"#control-id\"] reads Label: message."
+    },
+    "layout": {
+      "stacked": "data-layout=stacked keeps all controls in one column.",
+      "paired": "data-layout=paired gives designated .form-pattern__row divs two columns; stacked uses one. Rows collapse in narrow containers without reordering DOM or focus.",
+      "measure": "The Pattern uses the existing --container-600 measure within the available parent width. The parent owns outer surface and padding.",
+      "rhythm": "Form gap controls spacing between task regions and ordered Field Composition roots. Each Field Set keeps the internal gap encoded by its own address or its size-related default of 20/24/32; Form gap is never passed into Field Set. Form gaps are 32, 40, and 48."
+    },
+    "controls": {
+      "input": "n-input owns text entry, native constraints, adornments, and explicit control state. Keep its label, or use label=\"\" and show-label=false when Field supplies an external label.",
+      "textarea": "n-textarea owns multiline entry and resize behavior. Keep its label, or use label=\"\" and show-label=false for an external Field label; place shared help on Field description.",
+      "select": "n-select owns the trigger, listbox, selected value, and keyboard interaction. In Field compositions, use label=\"\" and leave supporting-text empty.",
+      "checkbox": "Multiple n-checkbox choices share a native fieldset and legend. Every checkbox keeps its own label; array membership remains product state.",
+      "radio": "n-radio-group owns value coordination and arrow-key navigation across n-radio children. Name the group and each option. kind=card presents the same radio controls in bordered option cards with a title and optional description.",
+      "switch": "n-switch owns the Boolean value, switch semantics, and change event. A horizontal Field supplies the surrounding label and description; the Switch uses label=\"\".",
+      "control-size": "Form examples use the common 32px activation target, a 16px Checkbox and Radio mark, and the compact Switch track so single-choice and Boolean controls align with the same field rhythm.",
+      "data": "The input data slot is the component entry/selection surface, not an extra Form-root slot. Each control keeps its own name, value, checked, disabled, and read-only API.",
+      "payment": "Card workflows use one card number Input with autocomplete=cc-number, one cardholder Input with autocomplete=cc-name, numeric CVC Input with autocomplete=cc-csc, and paired numeric Month/Year Select controls."
+    },
+    "validation": {
+      "optional-runtime": "bindFormPattern(form, { onSubmit }) is an opt-in adapter for marked controls. Before submit, untouched controls and cleared blank values stay neutral. Edited nonempty values validate when committed; Email, URL, Telephone, Date Input, and Time Input drafts return to neutral while typing. Submit validates every marked control, including required blanks, and later changes revalidate submitted inputs. Controls retain their own native constraint behavior without this adapter.",
+      "feedback": "For n-field descendants the adapter updates Field error/invalid props and Field owns ARIA wiring and the single associated error message. Component-owned inline feedback yields to an active Field error. Native markup without n-field keeps its message in the item's data-form-error-message element; the adapter fills it and connects it to the control. Consumer-supplied errors are preserved during client validation and cleanup.",
+      "rules": "Forward supported native constraints through component APIs. data-form-required declares required choices on custom controls. data-form-error supplies product-authored error copy. Complex schemas and server rules belong to the application.",
+      "submit": "Invalid submit focuses the first failing control. Valid submit creates FormData, emits cancelable form-pattern-submit, and invokes optional onSubmit unless canceled. The Pattern makes no network request.",
+      "reset": "The adapter restores initial values captured at mount, including custom selections and checked states, clears its feedback, and resets edit and submission history. An untouched blur after reset stays neutral. Consumer-authored errors remain preserved. Form previews start empty and reset to their empty values/placeholders. Form-library consumers instead reset through their library defaults.",
+      "library-adapter": "React Hook Form can consume the same anatomy without bindFormPattern. Map string value and native input/change events for text, detail.value for Select/Radio Group, and detail.checked for Checkbox/Switch. Connect blur and an actual focusable control ref. Map library errors to explicit component state and associated text. Keep one submit and validation owner.",
+      "server": "A page a server writes after a failed submit reads right with no script when it is static markup: the summary first, linking to each failing control by id, then each Field in class markup (.field[data-form-item]) with its native control marked aria-invalid=true and aria-describedby naming a .field__error[data-form-error-message] that holds the message; the status line may carry data-status=error and its sentence. Mark controls data-form-control and give them data-form-error copy. Without script the links move to the controls, the form posts natively and the browser keeps its constraint checks. When bindFormPattern runs it adopts that page instead of duplicating it: a shown summary with items, a shown message whose control is marked invalid, and an n-field error beside such a summary become its own messages; the form counts as submitted, summary links focus their control, and a message and its summary item leave once the input is valid.",
+      "pending": "The application owns submission progress. While its request is pending, set aria-busy=true on the native form, disable its submit action, and write an honest progress or result message to data-form-status. The Pattern does not make network requests."
+    },
+    "text-composition": {
+      "form-introduction": "g16/headline:24/body:16:dim3",
+      "section-introduction": "g16/headline:16/body:14:dim1",
+      "field-set-introduction": "g14/title:18/body:16:dim3",
+      "description": "The Form title and description are a shared header composition. Pass a description string to render its body; false or an empty string removes that body and the Form aria-describedby reference. A scenario example keeps its own description when the option is omitted.",
+      "reuse": "Each address is a shared Text Composition record. Consumers own copy, heading level, ids, and associations. Do not create Form-specific typography aliases."
+    },
+    "accessibility": {
+      "names": "Every control retains a visible label or explicit accessible name. Placeholder copy never replaces a label. The Form title stays visible and names the form; its optional description is referenced only when present, and every native Field Set keeps its legend and optional description associations.",
+      "required": "Explain required inputs in visible copy and apply the matching required semantics on the active control.",
+      "feedback": "Associate help/errors with their controls, expose invalid state on the focusable input/trigger, and announce the form outcome once through a polite live region.",
+      "keyboard": "Native Tab order follows authored sequence. Keep component-owned arrow keys, Space/Enter behavior, popup dismissal, focus visibility, and Select typeahead for numeric or textual choices.",
+      "autofill": "Supply appropriate name, type, and autocomplete values through public APIs. Preserve typed values when validation fails.",
+      "clear": "Set clearable on editable Inputs that benefit from quick deletion. The labelled close action clears the current value and restores focus to the input."
+    },
+    "repeated-inputs": "Products may repeat .form-pattern__item inside a named group for lists such as contact emails. The product or useFieldArray owns stable ids, add/remove limits, array validation, and focus after insertion/removal. Add/remove Buttons use type=button.",
+    "content-selection": "Header, sections, groups, separators, inputs, actions, and result are named composition regions. Component content selectors such as Input slots=label supporting remain on the child; they do not become a Form-root slots axis.",
+    "integration": {
+      "existing-controls": "Standalone controls keep their current label/supporting APIs. Suppress these only when a Field is the presentation owner. Field never creates a fallback input.",
+      "anatomy-hooks": "The Form's markup hooks are .form-pattern__inputs, __group, __row, and __item, and the data-form-* runtime hooks: data-form-item names an item, data-form-error-message holds its message in native markup without n-field, data-form-control marks a control, and data-form-error carries its error copy. Shared Field-family mixins draw the wrappers.",
+      "example-renderer": "Without fieldsets, renderFormExample renders a complete task scenario: profile (the default), checkout, settings, or scheduling, with autocomplete tokens, input modes, constraints, and error copy. The layout, gap, divider style, and validation options apply to every example. The catalog Playground passes ordered Field and Field Set composition items instead.",
+      "composition": "The Form input region accepts ordered Field and Field Set Composition addresses. Field Set items preserve native legend grouping; Field items keep their component-owned label. The configurable renderFormExample fieldsets collection preserves input order, and repeated addresses receive separate preview IDs and names. Pass a unique id option when rendering multiple Forms in one document."
+    },
+    "interaction-feedback": {
+      "states": "Hover emphasizes only the control boundary. Active is a transient press. Actual focus keeps the control boundary emphasized after release or pointer exit. Focus-visible provides the independent keyboard ring.",
+      "ownership": "Labels and legends use --foreground-default in every usable state. Actual focus is shown on the control boundary; focus never changes a Field label, Radio Group legend, or Field Set legend. Form titles, section titles, option labels, and control-owned labels remain steady. Disabled and validation colors keep their existing priority.",
+      "automatic": "Public controls and supported CSS anatomy use actual browser focus. Consumers need no focus handlers, extra CSS, or focused prop.",
+      "priority": "Disabled labels and validation boundaries retain their state colors. Readonly remains focusable. Neutral focus wins hover. Bare Textarea delegates its boundary and keyboard ring to its composing pattern.",
+      "fieldset-question-and-section": "Every Field Set is a section by default: its legend is a section title that never tracks focus, an optional description follows 14px below, and the content sits one Field Set gap below the header, whether the content is Fields or direct Checkbox and Switch options. Sibling Field Sets in a Form therefore share one header style. Use kind=\"question\" only for a compact choice question, such as a question nested in a section. Legends and option labels stay --foreground-default while focus is shown on the choice boundary."
+    },
+    "unsaved-changes": {
+      "changes": "A change is a value that differs from the one last saved. The submitted values count as saved once the product has them: when onSubmit returns, or when the promise it returns resolves. A rejected promise, or a canceled form-pattern-submit, leaves them unsaved.",
+      "in-a-sheet": "In a Drawer or Dialog, a form with changes never loses them to a dismissal. A press beside the sheet or a swipe closes it without a question and keeps the changes: nothing is saved, a Toast says \"Your changes aren't saved yet.\" (the page's unnamed Toast stack; the form adds one when the page has none), and when the sheet opens again the changes are in its inputs. Escape, the close button, or a close action (data-drawer-close) asks first, in an alert dialog: Keep editing, which takes the focus, and Discard. Escape or a press beside the question keeps editing. Discard puts back the values last saved and closes the sheet as the product would (open=false), and the focus returns to the control that opened the sheet. Back and the product's own open=false are never refused; the changes stay in the form. A submit button never carries data-drawer-close: the product closes the sheet after it saves.",
+      "draft": "With draftKey (a name for the record, such as author:42) the form keeps its changes as a draft while the person types, and puts them back into its inputs when it is bound again: after Back, a reload, or a product that renders the sheet's content again on every open. Nothing is shown or announced: the person sees their own values, and Cancel or Escape asks before they are discarded. The runtime moves no focus. The draft is gone once the changes are saved, discarded or reset.",
+      "draft-store": "The draft lives in sessionStorage by default: this tab, until the tab closes, so a shared computer does not keep it. A product that keeps drafts on its server passes draftStore, an object with getItem, setItem and removeItem. Passwords, card numbers (autocomplete cc-*) and one-time codes are never kept. A draft holds only the values that changed, so an input someone else saved meanwhile keeps the saved value.",
+      "words": "keptMessage, discardQuestion, discardDescription, keepEditingLabel and discardLabel replace the English defaults."
+    }
+  },
+  "components-used": [
+    "field",
+    "field-set",
+    "input",
+    "date-input",
+    "time-input",
+    "textarea",
+    "select",
+    "checkbox",
+    "radio-group",
+    "radio",
+    "switch",
+    "button",
+    "divider",
+    "tabs",
+    "calendar",
+    "popover",
+    "collapsible",
+    "media"
+  ],
+  "compositionRefs": [
+    {
+      "id": "g16/headline:24/body:16:dim3",
+      "slot": "form-introduction"
+    }
+  ],
+  "compositionTrees": [
+    {
+      "name": "Form",
+      "description": "Field and Field Set compose the ordered inputs beneath one native form; an optional Divider separates them from the action footer.",
+      "lines": [
+        "form.form-pattern[data-form-pattern]",
+        "├─ .form-pattern__header → g16/headline:24/body:16:dim3",
+        "├─ div.form-pattern__inputs",
+        "│  └─ ordered Field Composition roots",
+        "│     ├─ native legend + optional group description",
+        "│     └─ Fields or supported controls",
+        "├─ n-divider.form-pattern__separator",
+        "└─ .form-pattern__footer",
+        "   ├─ .form-pattern__actions → reset / submit Buttons",
+        "   └─ [data-form-status][role=status]"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "Stacked",
+      "description": "One column for every control and group."
+    },
+    {
+      "name": "Paired",
+      "description": "Related .form-pattern__row elements share width and return to one column in narrow containers."
+    },
+    {
+      "name": "Invalid",
+      "description": "Explicit invalid presentation with connected error text, preserving the selected layout."
+    },
+    {
+      "name": "Card options",
+      "description": "Use n-radio-group kind=card for selectable payment methods or plan options. Each n-radio keeps the same keyboard semantics and can add a description below its title."
+    },
+    {
+      "name": "Spacing",
+      "description": "Form gap=32 is compact, gap=40 is the default, and gap=48 is spacious. A visible Divider splits the selected gap evenly across its two sides; none keeps the full gap between adjacent items. Field Set keeps its independent internal gap."
+    },
+    {
+      "name": "Divider",
+      "description": "divider-style=none is the default and hides section separators while retaining the selected gap. Solid and dashed draw continuous or segmented rules and split that gap evenly above and below each rule."
+    }
+  ],
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "data-appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "owner": "pattern",
+      "default": "neutral",
+      "systemIndex": true,
+      "description": "Selects System neutral or Brand colors. Forward the same appearance to composed public components; an explicitly authored child appearance remains independent.",
+      "binding": "attribute"
+    },
+    {
+      "name": "layout",
+      "attribute": "data-layout",
+      "type": [
+        "stacked",
+        "paired"
+      ],
+      "default": "paired",
+      "owner": "pattern",
+      "description": "Controls Form-level row layout. Stacked overrides paired Field Composition rows; paired keeps each address's own paired or stacked layout.",
+      "systemIndex": true,
+      "binding": "attribute"
+    },
+    {
+      "name": "gap",
+      "attribute": "data-gap",
+      "type": [
+        "32",
+        "40",
+        "48"
+      ],
+      "default": "40",
+      "owner": "pattern",
+      "description": "Sets spacing between major Form regions and ordered Field Composition roots. A visible Divider splits the selected gap across its two sides; this does not change a Field Set's internal gap. Inside an overlay body (Dialog, Drawer, Popover) the Form takes the body's gap instead, so it never opens wider than the overlay's head → body.",
+      "systemIndex": true,
+      "binding": "attribute"
+    },
+    {
+      "name": "dividerStyle",
+      "attribute": "data-divider-style",
+      "type": [
+        "none",
+        "solid",
+        "dashed"
+      ],
+      "default": "none",
+      "owner": "pattern",
+      "description": "Controls the shared Divider line treatment between sections. Visible rules split the selected Form gap evenly across both sides; none hides the rules and keeps the full gap between adjacent items.",
+      "systemIndex": true,
+      "binding": "attribute"
+    },
+    {
+      "name": "fieldsets",
+      "type": "Array<{ address: string; copy?: FieldCompositionCopy; id?: string }>",
+      "default": "[]",
+      "owner": "preview",
+      "description": "Renders Field and Field Set Composition addresses in order. Repeated addresses are supported and receive unique slot ids and namespaced control names while same-name checkbox members within one composition remain grouped. Preview entry values and checked states start empty; checkbox/radio option values keep their identity. Field Set gaps come from each address. Pass a unique renderFormExample id option when multiple Forms share a document."
+    },
+    {
+      "name": "description",
+      "type": "string | false",
+      "default": false,
+      "owner": "preview",
+      "description": "Optional Form description. Field Composition forms default to no description; pass a string to show it, or false/an empty string to remove the body and aria-describedby. A scenario example keeps its own description when omitted."
+    },
+    {
+      "name": "options",
+      "type": "Record<string, unknown> | string",
+      "default": "",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "options",
+      "systemIndex": true,
+      "description": "Runtime options as an object property or a JSON object attribute. Explicit scalar properties take precedence."
+    }
+  ],
+  "adoption": {
+    "reconciliation": {
+      "capabilities": {
+        "supported": [
+          "form-layout",
+          "field-validation"
+        ],
+        "excluded": []
+      },
+      "overlap": [
+        {
+          "description": "A local form layout that arranges its own labels, help, errors, and field groups.",
+          "signals": [
+            "form-layout",
+            "formlayout",
+            "checkout-form",
+            "profile-form",
+            "settings-form",
+            "signup-form"
+          ],
+          "requires": [
+            "form"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "check": "Every control sits in a Field or Field Set with a visible label and associated error text.",
+          "when": null
+        },
+        {
+          "check": "Group gap is twice the Field gap and submission reports invalid fields.",
+          "when": null
+        }
+      ]
+    },
+    "intents": [
+      "form-layout",
+      "settings-form",
+      "contact-form",
+      "field-set-form",
+      "form-validation"
+    ],
+    "recommendation": {
+      "use": "Use Form to compose the independent Field family, existing controls, task introductions, and actions.",
+      "avoid": "Avoid duplicate visible labels, mandatory wrapper chains, nested forms, and implementing input or selection behavior in Field or Form.",
+      "a11y": "Name the form/groups, associate errors with focusable controls, preserve keyboard behavior, and announce results."
+    },
+    "composition": {
+      "root": "form.form-pattern",
+      "requiredAnatomy": [
+        {
+          "selector": "form.form-pattern",
+          "description": "Native form root with the public Pattern class."
+        },
+        {
+          "selector": ".form-pattern__inputs",
+          "description": "Ordered region containing Field Sets and optional directly labeled Fields."
+        },
+        {
+          "selector": ".form-pattern__actions",
+          "description": "Product-owned submit and optional reset/secondary actions."
+        }
+      ],
+      "conditions": [
+        {
+          "when": "[data-form-pattern]",
+          "required": [
+            "[data-form-status]"
+          ]
+        }
+      ]
+    },
+    "runtime": {
+      "import": "nanaos/patterns/form",
+      "export": "bindFormPattern",
+      "setup": "After the native form exists and its Web Components are registered and hydrated, call bindFormPattern(form, { onSubmit, draftKey }). Give draftKey when the form edits a record whose changes should survive Back or a reload. onSubmit receives { form, formData, submitter }.",
+      "cleanup": "Retain the returned idempotent disposer and call it before removing the form. React consumers can return it from an effect.",
+      "ownership": "The optional adapter owns edited-entry and submit validation timing, Field feedback updates or data-form-error-message associations, first-error focus, optional consumer-authored error summary support, FormData delivery, and reset. Default Form examples show local Field errors. It also tracks unsaved changes, keeps an optional draft of them, and guards the Drawer or Dialog that holds the form. Applications own persistence, schemas, and pending requests. External form libraries reuse the same anatomy without the adapter.",
+      "requiredWhen": [
+        "[data-form-pattern]"
+      ]
+    },
+    "productOwnedSlots": [
+      {
+        "name": "introduction",
+        "selector": ".form-pattern__header",
+        "required": false,
+        "description": "Supply title, description, semantic heading level, and accessible ids."
+      },
+      {
+        "name": "inputs",
+        "selector": ".form-pattern__inputs",
+        "required": true,
+        "description": "Compose Field or Field Set items in reading order, then supply their names, values, help, constraints, and any repeated product-owned groups."
+      },
+      {
+        "name": "actions",
+        "selector": ".form-pattern__actions",
+        "required": true,
+        "description": "Supply action labels, submission commands, persistence state, and result copy."
+      }
+    ]
+  },
+  "note": "Field and Field Set remain independent Components. Form remains generic. A Picker Pattern is not a Field control. No new design tokens are introduced.",
+  "defaults": {
+    "appearance": "neutral"
+  }
+}

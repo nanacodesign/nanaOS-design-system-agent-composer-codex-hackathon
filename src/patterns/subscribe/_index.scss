@@ -1,0 +1,197 @@
+// =============================================================================
+// Subscribe pattern
+//
+// The pattern owns the outer conversion rhythm. Typography Composition owns
+// its headline, body, and consent gaps, while Input, Checkbox, and Button keep their
+// public APIs. The data-size ladder below mirrors the authored Size Relations
+// metadata: pattern-owned peer gaps scale here; child geometry scales through
+// public component props (and Input's explicit density selection). The width
+// axis caps the form at Layout 480 and centres it, or lets it fill its
+// container, a reading lane for one. The surface axis leaves the form on its
+// container (transparent) or paints it as a Container style filled panel whose
+// email field and consent box share one fill (filled). Button owns loading/success feedback; one
+// compact status line confirms success without replacing or moving controls.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../capabilities/size-context" as size-context;
+@use "../../capabilities/surface/container-style" as container-style;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../foundations/base/mixins";
+@use "../../rules/focus-visible.rules" as focus;
+
+.subscribe-pattern {
+  display: grid;
+  inline-size: min(var(--container-full), var(--container-480));
+  min-inline-size: var(--dimension-0);
+  margin-inline: auto;
+}
+
+.subscribe-pattern[data-width="full"] {
+  inline-size: var(--container-full);
+}
+
+// surface paints the form through Container style's fixed treatments:
+// transparent paints nothing, and filled is Card and Callout's
+// filled, the Surface background with a transparent 1px border and no
+// shadow. The two values are not one owner set, so each names its treatment.
+// The filled form carries data-surface, so the Surface rule paints its rung
+// and gives its fields their candidate. The panel keeps the 16 block radius;
+// the width axis still measures it, so switching surface never moves what sits
+// around it, and the size ladder below sets the inset, Sign In's 24 / 32 / 40.
+.subscribe-pattern[data-container-surface="transparent"] {
+  @include container-style.treatment("transparent");
+}
+
+.subscribe-pattern[data-container-surface="filled"] {
+  border-radius: var(--border-radius-16);
+
+  @include container-style.treatment("filled");
+}
+
+// The email Input keeps its own outlined frame on the panel: the a20 hairline
+// and the field candidate fill. The consent box takes the same fill, so the
+// two controls read as one set in Light and Dark, each with the same a20
+// edge. Checkbox leaves an empty box transparent; only that box is filled here.
+// Checked, mixed, invalid-checked and disabled boxes keep Checkbox's own fill.
+// The consent Checkbox says once that its box is empty, as a value on itself,
+// and the box reads it through a style query.
+.subscribe-pattern[data-container-surface="filled"] n-checkbox[name="newsletter-consent"] .checkbox:not([data-disabled], :has(> .checkbox__native:is(:checked, :indeterminate, [aria-checked="mixed"], :disabled))) {
+  --_subscribe-consent-box: empty;
+}
+
+@container style(--_subscribe-consent-box: empty) {
+  .subscribe-pattern[data-container-surface="filled"] n-checkbox[name="newsletter-consent"] .checkbox > .checkbox__box {
+    background: var(--nanaos-internal-field-background, transparent);
+  }
+}
+
+.subscribe-pattern__status {
+  @include mixins.visually-hidden;
+}
+
+.subscribe-pattern__supporting {
+  min-inline-size: var(--dimension-0);
+  color: var(--foreground-dim2);
+}
+
+.subscribe-pattern__supporting > * {
+  margin: var(--spacing-0);
+}
+
+.subscribe-pattern__supporting :where(a[href]) {
+  @include focus.enforce-focus-visible;
+}
+
+.subscribe-pattern__controls {
+  display: grid;
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  align-items: start;
+  min-inline-size: var(--dimension-0);
+}
+
+.subscribe-pattern__done {
+  min-inline-size: var(--dimension-0);
+  margin: var(--spacing-0);
+  color: var(--foreground-dim2);
+}
+
+.subscribe-pattern__submit {
+  display: grid;
+  inline-size: var(--container-full);
+  justify-self: stretch;
+}
+
+.subscribe-pattern[data-layout="inline"] .subscribe-pattern__controls {
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr)) max-content;
+  column-gap: var(--spacing-0);
+}
+
+.subscribe-pattern__consent,
+.subscribe-pattern [data-composition-slot="consent"] {
+  min-inline-size: var(--dimension-0);
+}
+
+.subscribe-pattern > .typography-composition > .typography-composition__line[hidden],
+.subscribe-pattern [data-composition-slot="consent"][hidden] {
+  display: none;
+}
+
+// Copy-only content gets the pattern's own consent row. Consent compositions
+// store the shared size and foreground in their record. A disabled consent
+// keeps the Checkbox's unavailable ink. The consent field says once that it is
+// enabled, as a value on itself, and its label reads it.
+.subscribe-pattern__consent .checkbox-field:not(:has(input:disabled)) {
+  --_subscribe-consent: enabled;
+}
+
+@container style(--_subscribe-consent: enabled) {
+  .subscribe-pattern__consent .checkbox-field .checkbox-label {
+    color: var(--foreground-dim2);
+  }
+}
+
+// Inline Button is a connected input/action seam. The public component hosts
+// keep their APIs; this scoped composition override only removes the two inner
+// corners that meet at the seam.
+.subscribe-pattern[data-layout="inline"] .subscribe-pattern__controls > n-input .input {
+  border-start-end-radius: var(--border-radius-0);
+  border-end-end-radius: var(--border-radius-0);
+}
+
+.subscribe-pattern[data-layout="inline"] .subscribe-pattern__submit {
+  inline-size: max-content;
+  justify-self: end;
+}
+
+.subscribe-pattern[data-layout="inline"] .subscribe-pattern__controls > n-button .button {
+  border-start-start-radius: var(--border-radius-0);
+  border-end-start-radius: var(--border-radius-0);
+}
+
+.subscribe-pattern[data-layout="inline-icon"] .subscribe-pattern__controls {
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr)) max-content;
+}
+
+.subscribe-pattern[data-layout="inline-icon"] .subscribe-pattern__submit {
+  inline-size: auto;
+  min-inline-size: var(--target-size-32);
+  justify-self: end;
+}
+
+// ── Sizes ─────────────────────────────────────────────────────
+// Size-owned pattern rhythm and the secondary text rungs. One map, three
+// branches: explicit `[data-size="N"]`, the omitted default 16 (the base that
+// also paints where style queries are missing), and
+// `@container style(--size-context: N)` for an omitted form in a context.
+// The form's size is the context of its omitted Input, Button and Checkbox.
+// The inline text action keeps its connected seam; only its wrapped row gap
+// follows the size.
+$subscribe-sizes: (
+  "14": (gap: var(--spacing-12), icon-gap: var(--spacing-4), inset: var(--spacing-24), aside: "body-14"),
+  "16": (gap: var(--spacing-16), icon-gap: var(--spacing-8), inset: var(--spacing-32), aside: "body-14"),
+  "18": (gap: var(--spacing-20), icon-gap: var(--spacing-12), inset: var(--spacing-40), aside: "body-16"),
+);
+
+.subscribe-pattern {
+  @include size-context.branches($default: "16") using ($size) {
+    $values: map.get($subscribe-sizes, $size);
+
+    gap: map.get($values, gap);
+
+    &[data-container-surface="filled"] {
+      padding-block: map.get($values, inset);
+      padding-inline-start: map.get($values, inset);
+      padding-inline-end: map.get($values, inset);
+    }
+
+    .subscribe-pattern__controls { gap: map.get($values, gap); }
+    &[data-layout="inline"] .subscribe-pattern__controls { column-gap: var(--spacing-0); }
+    &[data-layout="inline-icon"] .subscribe-pattern__controls { gap: map.get($values, icon-gap); }
+    :is(.subscribe-pattern__supporting, .subscribe-pattern__done) {
+      @include meta.apply(meta.get-mixin("#{map.get($values, aside)}-style", "typography"));
+    }
+    .subscribe-pattern__consent .checkbox-label { @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography")); }
+  }
+}

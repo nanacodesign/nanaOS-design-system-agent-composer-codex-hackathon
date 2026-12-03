@@ -1,0 +1,434 @@
+// =============================================================================
+// Tabs Component
+// Compact tab strip with orientation, icon, and grouped rail layouts.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../foundations/base/mixins" as mixins;
+@use "../../rules/focus-visible.rules" as *;
+@use "../axes/selection-control" as selection;
+@use "../axes/selection-group" as group;
+@use "../../capabilities/surface/state" as state;
+@use "../../capabilities/control-size" as control-size;
+@use "../../capabilities/size-context" as size-context;
+
+n-tabs {
+  display: block;
+  min-inline-size: var(--dimension-0);
+  max-inline-size: var(--container-full);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-16);
+  background: transparent;
+}
+
+.tabs[data-orientation="vertical"] {
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
+
+.tabs[data-layout="grouped"] {
+  gap: var(--spacing-8);
+  justify-content: center;
+}
+
+.tabs__toolbar {
+  display: contents;
+}
+
+@include group.rail(".tab-group", ".tab", $round: true, $size-context: true);
+
+.tab-group {
+  min-inline-size: var(--dimension-0);
+  max-inline-size: var(--container-full);
+}
+
+.tab-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  margin-left: auto;
+}
+
+.tab-action {
+  @include typography.label-16-style;
+
+  appearance: none;
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-6);
+  background: var(--background-default);
+  color: var(--foreground-dim1);
+  padding-inline-start: var(--spacing-10);
+  padding-inline-end: var(--spacing-10);
+  padding-top: var(--spacing-6);
+  padding-bottom: var(--spacing-6);
+  cursor: pointer;
+  transition:
+    background-color var(--enter-200),
+    color var(--enter-200),
+    box-shadow var(--enter-200),
+    border-color var(--enter-200);
+
+  @include enforce-focus-visible;
+}
+
+// A resting tab label sits at dim3; hover and selection lift it to default.
+.tab {
+  @include selection.frame;
+
+  min-inline-size: var(--dimension-0);
+  min-block-size: var(--target-size-32);
+  color: var(--foreground-dim3);
+}
+
+.tab::before {
+  @include selection.hit-area;
+}
+
+.tab:has(> .tab__icon),
+.tab:has(> .tab__number) {
+  @include mixins.mark-edge-inline-padding("16", ("start"));
+}
+
+.tab__icon {
+  @include selection.mark;
+
+  font-size: inherit;
+}
+
+.tab__label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab__count {
+  @include selection.mark;
+
+  font-variant-numeric: tabular-nums;
+}
+
+// A start number is the tab's position in a currentColor ring, so it follows
+// every label color (selected, hover, brand, disabled) without paint of its own.
+.tab__number {
+  @include selection.mark;
+  @include typography.label-12-style;
+
+  inline-size: var(--dimension-20);
+  block-size: var(--dimension-20);
+  border: var(--border-width-1) solid currentColor;
+  border-radius: var(--border-radius-800);
+  font-variant-numeric: tabular-nums;
+}
+
+.tab[aria-selected="true"] {
+  @include state.selected;
+
+  color: var(--foreground-default);
+}
+
+@media (hover: hover) {
+  :is(.tab, .tab-action):is(:hover, .is-hover):not(:where(:disabled, [data-disabled], [aria-disabled="true"])) {
+    @include state.hover;
+
+    color: var(--foreground-default);
+  }
+}
+
+:is(.tab, .tab-action):active:not(:where(:disabled, [data-disabled], [aria-disabled="true"])) {
+  @include state.pressing;
+}
+
+:is(.tab, .tab-action):is(:disabled, [data-disabled], [aria-disabled="true"]) {
+  @include state.disabled;
+}
+
+@include group.grouped-selection(
+  $container: ".tab-group",
+  $item: ".tab",
+  $active: '[aria-selected="true"]'
+);
+
+.tabs__panel {
+  display: block;
+  margin-top: var(--spacing-8);
+}
+
+// Author display beats the user agent's [hidden] rule, so a static panel
+// that is not the selected tab's needs its own.
+.tabs__panel[hidden] {
+  display: none;
+}
+
+.tabs > .tabs__panel {
+  flex-basis: var(--track-full);
+}
+
+.tabs[data-orientation="vertical"] > .tabs__panel {
+  flex: 1 1 auto;
+  flex-basis: auto;
+  min-width: 0;
+}
+
+.tabs[data-layout="grouped"] > .tabs__panel {
+  margin-top: var(--spacing-0);
+}
+
+.tabs[data-orientation="vertical"] > .tabs__panel {
+  margin-top: var(--spacing-0);
+}
+
+// A panel the Tabs made a Tab stop (controls) spans its pane, so a
+// ring drawn outside it is clipped by the scrolling pane and covered by a
+// pinned Bar above it. A tabpanel that takes the keyboard focus draws the
+// system ring inside its edge, as List rows and Table headers do; the class
+// markup a server writes gets the same ring. Pointer focus draws none.
+[role="tabpanel"] {
+  @include focus-ring-when-keyboard {
+    &:focus-visible {
+      outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+      outline-offset: calc(var(--focus-ring-width) * -1);
+    }
+  }
+}
+
+@include group.standalone-selection(
+  $container: '.tab-group:not([data-layout="grouped"]):not(.tab-group--transparent):not([data-indicator="line"])',
+  $item: ".tab",
+  $active: '[aria-selected="true"]',
+  $scope: "--tab-target",
+  $round: true,
+  $selection-glide: true,
+  $size-context: true,
+);
+
+// ── Sizes ─────────────────────────────────────────────────────
+// One map, three branches on the root and the tablist: explicit
+// `[data-size="N"]`, the omitted default 16 (also the paint where style
+// queries are missing), and `@container style(--size-context: N)` for an
+// omitted Tabs in a context. The 16 start number keeps its base 20.
+$tabs-sizes: (
+  "14": (space: var(--spacing-6), inline: var(--spacing-12), number: var(--dimension-18)),
+  "16": (space: var(--spacing-8), inline: var(--spacing-16), number: null),
+  "18": (space: var(--spacing-10), inline: var(--spacing-20), number: var(--dimension-24)),
+);
+
+.tabs, .tab-group {
+  @include size-context.branches($default: "16", $explicit: '[data-size="{size}"]', $omitted: ":not([data-size])") using ($size) {
+    $values: map.get($tabs-sizes, $size);
+    $space: map.get($values, space);
+
+    gap: $space;
+
+    // A composition may set a tab's height, inline and block padding and
+    // corner through --tabs-tab-block-size, --tabs-tab-padding-inline,
+    // --tabs-tab-padding-block and --tabs-tab-border-radius, and its label's
+    // weight and line through --tabs-tab-font-weight and
+    // --tabs-tab-line-height (the Image Block's add popover, Notion's
+    // measured 28 tall tab with 8 before its words, a 6 corner and a 14 / 16.8
+    // label at 400 in both themes); unset, the size's frame and the
+    // label role stay (500 in Light, 400 in Dark, on a 1.0 line).
+    .tab {
+      @include meta.apply(meta.get-mixin("label-#{$size}-style", "typography"));
+      @include control-size.frame($size);
+      @include control-size.rectangle-radius($size);
+
+      font-weight: var(--tabs-tab-font-weight, #{mixins.scheme-pair(var(--font-weight-500), var(--font-weight-400))});
+      line-height: var(--tabs-tab-line-height, var(--line-height-10));
+
+      min-block-size: var(--tabs-tab-block-size, #{control-size.value($size, frame)});
+      border-radius: var(--tabs-tab-border-radius, #{control-size.value($size, radius)});
+      padding-inline: var(--tabs-tab-padding-inline, #{map.get($values, inline)});
+      padding-block: var(--tabs-tab-padding-block, #{$space});
+      gap: $space;
+    }
+
+    .tab__number {
+      inline-size: map.get($values, number);
+      block-size: map.get($values, number);
+    }
+  }
+}
+
+// The size axis spaces standalone tabs; a grouped rail keeps its cells joined
+// at every size, requested or contextual, so this follows the size branches.
+.tab-group[data-layout="grouped"] {
+  gap: var(--spacing-0);
+}
+
+// The shared rail and selection marker (axes/selection-group) write the
+// explicit per size radius on [data-size]; an omitted strip takes the same
+// radius from the nearest context here, at the same specificity.
+.tab-group[data-layout="grouped"]:not([data-shape="round"]) {
+  @include size-context.omitted($default: "16", $omitted: ":not([data-size])") using ($size) {
+    $radius: var(--selection-group-radius, #{control-size.value($size, radius)});
+
+    border-radius: $radius;
+
+    @include group.rail-corners('&:not([data-orientation="vertical"])', '&[data-orientation="vertical"]', ".tab", $radius);
+  }
+}
+
+.tab-group:not([data-layout="grouped"]):not(.tab-group--transparent):not([data-indicator="line"]):not([data-shape="round"]) {
+  @include size-context.omitted($default: "16", $omitted: ":not([data-size])") using ($size) {
+    &::before,
+    &::after {
+      @include control-size.rectangle-radius($size);
+    }
+  }
+}
+
+// A standalone tab remains an independent target; round its frame and the
+// moving selected/hover fills together when shape=round is requested.
+.tab-group:not([data-layout="grouped"])[data-shape="round"] .tab {
+  border-radius: var(--border-radius-800);
+}
+
+// A strip never scrolls. n-tabs keeps every horizontal tab at its
+// own width and, while that strip is wider than its line, shows the Select
+// stand-in it renders after the tablist instead. Class markup has no runtime
+// to swap, so its tabs shrink and end their labels with an ellipsis.
+n-tabs .tab-group[data-orientation="horizontal"] > .tab {
+  flex-shrink: 0;
+}
+
+.tabs__stand-in,
+.tabs[data-overflow] > .tab-group {
+  display: none;
+}
+
+.tabs[data-overflow] > .tabs__stand-in {
+  display: block;
+  min-inline-size: var(--dimension-0);
+}
+
+.tabs.tabs--transparent .tab-group {
+  inline-size: var(--container-full);
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: var(--spacing-12);
+}
+
+.tabs.tabs--transparent > .tabs__panel {
+  min-inline-size: var(--dimension-0);
+}
+
+.tabs.tabs--transparent .tab:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  // The transparent surface removes painted padding; the shared size frame remains
+  // the activation area at every text size.
+  padding: var(--spacing-0);
+  border-color: transparent;
+  border-radius: var(--border-radius-0);
+  background: transparent;
+  color: var(--foreground-dim3);
+  font-weight: var(--font-weight-600);
+  white-space: nowrap;
+}
+
+.tabs.tabs--transparent .tab[aria-selected="true"]:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  background: transparent;
+  color: var(--foreground-default);
+}
+
+@media (hover: hover) {
+  .tabs.tabs--transparent .tab:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    background: transparent;
+    color: var(--foreground-default);
+  }
+}
+
+.tabs.tabs--transparent .tab:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  background: transparent;
+  color: var(--foreground-default);
+}
+
+// indicator="line": the tab-bar form. The group ends in a hairline rail and
+// the selected tab carries a 2px line in its label color on that rail; no
+// selection fill or glide paints, so page tabs never share a shape with a
+// Toggle Group. The line sits inside the tab box, right above the rail.
+.tab-group[data-indicator="line"] {
+  border-block-end: var(--border-width-1) solid var(--border-a20);
+}
+
+// A tab bar's row: a composition may set its width, its padding and the gap
+// between its tabs through --tabs-inline-size, --tabs-padding-inline,
+// --tabs-padding-block-start, --tabs-padding-block-end and --tabs-gap, and
+// where the selected line sits through --tabs-line-inset-inline (from the
+// tab's edges: under its words) and --tabs-line-inset-block-end (below the
+// tab: on the row's hairline). The Image Block's add popover sets Notion's
+// measured row: 40 tall (6, the 28 tab, 5, the 1 hairline), 8 at each end,
+// the tabs from the start, the line under the words on the hairline.
+// Unset, the line form stays as it was.
+.tab-group[data-indicator="line"] {
+  box-sizing: border-box;
+  justify-content: flex-start;
+  inline-size: var(--tabs-inline-size, auto);
+  padding-block-start: var(--tabs-padding-block-start, var(--spacing-0));
+  padding-block-end: var(--tabs-padding-block-end, var(--spacing-0));
+  padding-inline-start: var(--tabs-padding-inline, var(--spacing-0));
+  padding-inline-end: var(--tabs-padding-inline, var(--spacing-0));
+}
+
+.tabs .tab-group[data-indicator="line"],
+.tab-group[data-indicator="line"] {
+  @include size-context.branches($default: "16", $explicit: '[data-size="{size}"]', $omitted: ":not([data-size])") using ($size) {
+    gap: var(--tabs-gap, #{map.get(map.get($tabs-sizes, $size), space)});
+  }
+}
+
+.tab-group[data-indicator="line"] > .tab {
+  position: relative;
+}
+
+.tab-group[data-indicator="line"] > .tab[aria-selected="true"]:not(:where(:disabled, [data-disabled], [aria-disabled="true"])) {
+  background: transparent;
+  color: var(--foreground-default);
+}
+
+.tab-group[data-indicator="line"] > .tab[aria-selected="true"]:not(:where(:disabled, [data-disabled], [aria-disabled="true"]))::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--tabs-line-inset-inline, var(--spacing-0));
+  inset-block-end: var(--tabs-line-inset-block-end, var(--spacing-0));
+  block-size: var(--border-width-2);
+  background: currentcolor;
+  pointer-events: none;
+}
+
+.tab-group[data-indicator="line"][data-appearance="brand"] > .tab[aria-selected="true"]:not(:where(:disabled, [data-disabled], [aria-disabled="true"])) {
+  background: transparent;
+  color: var(--brand-color-primary);
+}
+
+// Static and Web Component rails share the same opt-in selection paint.
+$brand-tab-rail: '.tab-group[data-appearance="brand"], .tabs[data-appearance="brand"] > .tab-group';
+
+#{$brand-tab-rail} {
+  > .tab[aria-selected="true"]:not(:where(:disabled, [data-disabled], [aria-disabled="true"])) {
+    color: var(--foreground-inverse);
+    background: var(--brand-color-primary);
+  }
+
+  &:has(> .tab[aria-selected="true"]:not(:disabled, [data-disabled], [aria-disabled="true"]))::before {
+    background: var(--brand-color-primary);
+  }
+
+  &.tab-group--transparent > .tab[aria-selected="true"]:not(:where(:disabled, [data-disabled], [aria-disabled="true"])) {
+    background: transparent;
+    color: var(--brand-color-primary);
+  }
+}
+
+@supports ((anchor-name: --tab-target) and (anchor-scope: all) and (position-anchor: --tab-target) and (left: anchor(left)) and (width: anchor-size(width))) {
+  #{$brand-tab-rail} {
+    &:not([data-layout="grouped"], .tab-group--transparent) > .tab[aria-selected="true"]:not(:where(:disabled, [data-disabled], [aria-disabled="true"])) {
+      background: transparent;
+    }
+  }
+}

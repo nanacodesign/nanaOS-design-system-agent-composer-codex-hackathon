@@ -1,0 +1,173 @@
+// =============================================================================
+// Anchored surface capability — shared fixed-positioner and popup presentation.
+// Activation and semantic roles remain owned by each consuming component.
+//
+// Right to left: sides stay physical. On the top and bottom sides
+// start and end follow the reading direction, as the anchored overlay places
+// them; on the right and left sides the gap stays between the anchor and the
+// popup. A component that sets its own gap writes it for both directions.
+// =============================================================================
+
+@mixin fixed-positioner {
+  position: fixed;
+  inset: auto;
+  z-index: var(--z-overlay);
+  block-size: max-content;
+  display: none;
+
+  &[data-open] {
+    display: block;
+  }
+
+  // A positioner promoted with popover="manual" drops the UA popover frame
+  // (margin, border, Canvas background and color, scrolling that would clip
+  // the safe triangle) so only its popup paints.
+  &[popover] {
+    margin: var(--spacing-0);
+    border: none;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+  }
+
+  // It renders only from the top layer. An in-flow box before showPopover()
+  // makes WebKit keep the transformed ancestor's offset, and one left after
+  // hidePopover() would flash inside the ancestor's scroll area.
+  &[popover]:not(:popover-open) {
+    display: none;
+  }
+
+  &,
+  &[data-side="bottom"] {
+    padding-top: var(--spacing-8);
+    padding-bottom: 0;
+    padding-inline: 0;
+    translate: -50% 0;
+  }
+
+  &[data-side="top"] {
+    padding-top: 0;
+    padding-bottom: var(--spacing-8);
+    padding-inline: 0;
+    translate: -50% -100%;
+  }
+
+  &[data-side="right"] {
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-inline-start: var(--spacing-8);
+    padding-inline-end: 0;
+    translate: 0 -50%;
+  }
+
+  &[data-side="left"] {
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-inline-start: 0;
+    padding-inline-end: var(--spacing-8);
+    translate: -100% -50%;
+  }
+
+  // Right to left, the gap on a side still faces the anchor.
+  &[data-side="right"]:dir(rtl) {
+    padding-inline-start: 0;
+    padding-inline-end: var(--spacing-8);
+  }
+
+  &[data-side="left"]:dir(rtl) {
+    padding-inline-start: var(--spacing-8);
+    padding-inline-end: 0;
+  }
+
+  &[data-side="bottom"][data-align="start"] {
+    translate: 0 0;
+  }
+
+  &[data-side="bottom"][data-align="end"] {
+    translate: -100% 0;
+  }
+
+  &[data-side="top"][data-align="start"] {
+    translate: 0 -100%;
+  }
+
+  &[data-side="top"][data-align="end"] {
+    translate: -100% -100%;
+  }
+
+  // Right to left, start is the anchor's right edge and end its left edge.
+  &[data-side="bottom"][data-align="start"]:dir(rtl) {
+    translate: -100% 0;
+  }
+
+  &[data-side="bottom"][data-align="end"]:dir(rtl) {
+    translate: 0 0;
+  }
+
+  &[data-side="top"][data-align="start"]:dir(rtl) {
+    translate: -100% -100%;
+  }
+
+  &[data-side="top"][data-align="end"]:dir(rtl) {
+    translate: 0 -100%;
+  }
+
+  &[data-side="right"][data-align="start"] {
+    translate: 0 0;
+  }
+
+  &[data-side="right"][data-align="end"] {
+    translate: 0 -100%;
+  }
+
+  &[data-side="left"][data-align="start"] {
+    translate: -100% 0;
+  }
+
+  &[data-side="left"][data-align="end"] {
+    translate: -100% -100%;
+  }
+}
+
+@mixin popup-frame {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--spacing-8);
+  border-radius: var(--border-radius-8);
+  color: var(--foreground-default);
+  overflow-wrap: anywhere;
+  opacity: 1;
+  transform: translate(0, 0);
+  transition:
+    opacity var(--overlay-enter-150),
+    transform var(--overlay-enter-150);
+}
+
+@mixin popup-presence {
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: var(--overlay-presence-fade);
+    transform: translateY(var(--overlay-presence-offset));
+  }
+
+  &[data-side="top"][data-starting-style],
+  &[data-side="top"][data-ending-style] {
+    transform: translateY(calc(var(--overlay-presence-offset) * -1));
+  }
+
+  &[data-side="right"][data-starting-style],
+  &[data-side="right"][data-ending-style] {
+    transform: translateX(var(--overlay-presence-offset));
+  }
+
+  &[data-side="left"][data-starting-style],
+  &[data-side="left"][data-ending-style] {
+    transform: translateX(calc(var(--overlay-presence-offset) * -1));
+  }
+
+  &[data-ending-style] {
+    transition:
+      opacity var(--overlay-exit-150),
+      transform var(--overlay-exit-150);
+  }
+}

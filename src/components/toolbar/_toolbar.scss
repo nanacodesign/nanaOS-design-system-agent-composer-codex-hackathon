@@ -1,0 +1,170 @@
+// =============================================================================
+// Toolbar Component
+// A row of controls for an editor: one tab stop, arrow keys between the
+// controls, groups that stand apart. The controls are existing hosts (Button,
+// Toggle, Toggle Group, Dropdown Menu); several that belong together stand in
+// the consumer's div role=group. Toolbar only arranges them.
+// A horizontal toolbar wider than its line never scrolls, wraps or squeezes:
+// the groups that do not fit move, whole, into a Popover behind a More button.
+//
+//   n-toolbar > div.toolbar[role=toolbar]
+//     > div[role=group] | n-toggle-group | n-button | n-toggle | n-dropdown-menu …
+//     > n-popover.toolbar__more
+//         > n-button[slot=trigger]                    (More)
+//         > div.toolbar__overflow[role=toolbar]       (the groups that left, a row each)
+//   n-toolbar > div.toolbar__ruler                    (asks for the whole width)
+// =============================================================================
+
+@use "sass:map";
+@use "../../capabilities/size-context" as size-context;
+
+// gap: between controls. group: added to the gap where a group meets what is
+// beside it (8, 16 and 16 in all).
+$toolbar-sizes: (
+  "14": (gap: var(--spacing-2), group: var(--spacing-6)),
+  "16": (gap: var(--spacing-4), group: var(--spacing-12)),
+  "18": (gap: var(--spacing-4), group: var(--spacing-12)),
+);
+
+// A group stands apart from what is beside it: the consumer's div role=group,
+// a Toggle Group (a group of its own), or a Toggle Group's class markup.
+$toolbar-group: ':is([role="group"], n-toggle-group)';
+
+n-toolbar {
+  display: block;
+  min-inline-size: var(--dimension-0);
+  max-inline-size: var(--container-full);
+}
+
+// A vertical toolbar is a rail as wide as its controls.
+n-toolbar[orientation="vertical"] {
+  inline-size: max-content;
+}
+
+// The row wraps only as its measure: a wrapping row asks for no more than its
+// widest control and for all of them at most. n-toolbar moves what does not
+// fit behind More before a second row shows; class markup with no script
+// wraps.
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-inline-size: var(--dimension-0);
+}
+
+.toolbar[data-orientation="vertical"] {
+  flex-direction: column;
+}
+
+// The consumer's group: its controls in a row, or down a vertical rail. No
+// specificity, so a component whose root is a group (a Toggle Group's class
+// markup) keeps its own layout.
+:where(.toolbar, .toolbar__overflow) > :where([role="group"]) {
+  display: flex;
+  align-items: center;
+}
+
+:where(.toolbar[data-orientation="vertical"]) > :where([role="group"]) {
+  flex-direction: column;
+}
+
+// Every control keeps its own width: nothing in a toolbar is squeezed.
+.toolbar > *,
+.toolbar__overflow > *,
+:where(.toolbar, .toolbar__overflow) > :where([role="group"]) > * {
+  flex: 0 0 auto;
+}
+
+// The line answers its own overflow with More, so a Toggle Group on it is
+// never capped at the line (its own overflow answer): n-toolbar reads
+// the whole group's width.
+.toolbar > n-toggle-group {
+  max-inline-size: none;
+}
+
+// A Button's host holds its control as a flex line, so no text line box adds
+// to the control's height: the box is the control's, whatever height it has.
+.toolbar > n-button,
+.toolbar__overflow > n-button,
+:where(.toolbar, .toolbar__overflow) > :where([role="group"]) > n-button {
+  display: flex;
+}
+
+// The More button sits at the end of the line, after the controls that fit.
+.toolbar > .toolbar__more {
+  margin-inline-start: auto;
+}
+
+// The overflow panel: the groups that left the line, one row each, so a group
+// is never split between rows; the panel is as wide as its widest row. Its
+// inset is Popover's documented input.
+.toolbar__more {
+  --popover-padding: var(--spacing-8);
+}
+
+.toolbar__overflow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+// A group wider than the panel wraps inside its own row.
+.toolbar__overflow > :where([role="group"]) {
+  flex-wrap: wrap;
+  max-inline-size: var(--container-full);
+}
+
+// A wrapping row of no height with one box per unit, each as wide as its unit
+// (n-toolbar writes the measured width inline). It asks for what the whole
+// toolbar asks for, so the host's own width never depends on how many units
+// have left the line: in a row that hugs its content the toolbar still takes
+// its full width, and gives it up as the row narrows.
+.toolbar__ruler {
+  display: flex;
+  flex-wrap: wrap;
+  block-size: var(--dimension-0);
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.toolbar__ruler > span {
+  flex: 0 0 auto;
+}
+
+// ── Sizes ───────────────────────────────────────────────────────────────────
+// The explicit marker, the omitted default 16, and an omitted Toolbar in a
+// size context. The controls read the same context; Toolbar sizes only its
+// gaps and the space between its groups.
+:where(.toolbar) {
+  @include size-context.branches($default: "16") using ($size) {
+    $values: map.get($toolbar-sizes, $size);
+
+    // --toolbar-gap: a composition's own space between controls (a notes
+    // app's selection menu spreads five controls across its width).
+    gap: var(--toolbar-gap, #{map.get($values, gap)});
+
+    > :where([role="group"]),
+    .toolbar__overflow,
+    .toolbar__overflow > :where([role="group"]),
+    + .toolbar__ruler {
+      gap: var(--toolbar-gap, #{map.get($values, gap)});
+    }
+
+    // A group and what follows a group stand the group space further along
+    // the line (never More, which takes the rest of the line).
+    &[data-orientation="horizontal"] > #{$toolbar-group}:not(:first-child),
+    &[data-orientation="horizontal"] > #{$toolbar-group} + :not(.toolbar__more) {
+      margin-inline-start: map.get($values, group);
+    }
+
+    &[data-orientation="vertical"] > #{$toolbar-group}:not(:first-child),
+    &[data-orientation="vertical"] > #{$toolbar-group} + * {
+      margin-block-start: map.get($values, group);
+    }
+
+    // The panel's rows stand the group space apart.
+    .toolbar__overflow > * + * {
+      margin-block-start: map.get($values, group);
+    }
+  }
+}

@@ -1,0 +1,25 @@
+// =============================================================================
+// Sidebar component-private tokens
+//
+// Width tokens are a load-bearing runtime API: app shells can override them on
+// an individual n-sidebar or .sidebar-shell without changing global layout
+// semantics. Color, spacing, borders, and state values stay direct semantics.
+// =============================================================================
+
+:root {
+  --sidebar-width: min(var(--container-100vw), var(--container-280));
+  --sidebar-mobile-width: min(var(--container-full), var(--container-320));
+  // A plain length, so the resize metrics resolve it without a probe.
+  --sidebar-icon-width: var(--container-56);
+
+  // Peek-mode floating-card insets: shell-relative placement of the hover
+  // preview card (the panel is contained by .sidebar-shell, not the top layer —
+  //). block-start is the fallback drop below the trigger when CSS
+  // anchor positioning is unavailable; block-end is the breathing-room margin the
+  // card keeps from the shell's bottom edge so a tall list never runs off the
+  // frame (it scrolls inside instead); inline is the start-edge inset. Same
+  // runtime-API category as the width tokens — app shells tune them per instance.
+  --sidebar-peek-block-start: var(--container-72);
+  --sidebar-peek-block-end: var(--dimension-40);
+  --sidebar-peek-inline: var(--spacing-12);
+}

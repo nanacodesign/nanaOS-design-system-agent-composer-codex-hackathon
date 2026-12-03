@@ -1,0 +1,44 @@
+// =============================================================================
+// Functions — Pure SCSS functions. No CSS output.
+// =============================================================================
+
+@use "sass:math";
+@use "sass:map";
+@use "variables" as *;
+
+/// Convert px to rem (base 16px)
+/// @param {Number} $px - Pixel value (unitless)
+/// @return {Number} - Rem value
+/// @example px-to-rem(12) -> 0.75rem
+/// @note Intentionally not named rem() — CSS Values Lv4 has rem(a, b) as a remainder function
+@function px-to-rem($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+/// Convert px to em
+/// @param {Number} $px - Pixel value
+/// @param {Number} $base - Base font size (default 16)
+/// @return {Number} - Em value
+@function to-em($px, $base: 16) {
+  @return calc($px / $base) * 1em;
+}
+
+/// Get breakpoint value from map
+/// @param {String} $name - Breakpoint name
+/// @return {Number} - Breakpoint value
+@function breakpoint($name) {
+  @if map.has-key($breakpoints, $name) {
+    @return map.get($breakpoints, $name);
+  }
+  @error "Unknown breakpoint: #{$name}";
+}
+
+/// Get z-index value from scale
+/// @param {String} $layer - Layer name
+/// @return {Number} - Z-index value
+@function z($layer) {
+  @if map.has-key($z-index-scale, $layer) {
+    @return map.get($z-index-scale, $layer);
+  }
+  @error "Unknown z-index layer: #{$layer}";
+}

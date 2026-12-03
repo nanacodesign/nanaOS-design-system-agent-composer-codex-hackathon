@@ -1,0 +1,55 @@
+{
+  "default": "elevated",
+  "styles": {
+    "outlined": {
+      "border": "var(--border-width-1) solid var(--border-a20)",
+      "shadow": "none"
+    },
+    "elevated": {
+      "border": "var(--border-width-1) solid var(--border-a10)",
+      "shadow": "var(--shadow-floating)"
+    },
+    "plain": {
+      "border": "var(--dimension-0) solid transparent",
+      "shadow": "none"
+    },
+    "transparent": {
+      "border": "var(--dimension-0) solid transparent",
+      "shadow": "none"
+    },
+    "filled": {
+      "border": "var(--border-width-1) solid transparent",
+      "shadow": "none"
+    },
+    "filled-hairline": {
+      "border": "var(--border-width-1) solid var(--border-a10)",
+      "shadow": "none"
+    }
+  },
+  "notes": {
+    "outlined": "outlined uses a border",
+    "elevated": "elevated uses a quiet border and soft shadow",
+    "plain": "plain paints the surface with no border and no shadow",
+    "transparent": "transparent removes background, border, and shadow",
+    "filled": "filled paints the surface with a transparent border of the same width and no shadow",
+    "filled-hairline": "filled-hairline floats the surface in Dark with the quiet border and no shadow"
+  },
+  "sets": {
+    "transparent": [
+      "outlined",
+      "elevated",
+      "transparent"
+    ],
+    "plain": [
+      "outlined",
+      "elevated",
+      "plain"
+    ],
+    "filled": [
+      "outlined",
+      "elevated",
+      "filled",
+      "filled-hairline"
+    ]
+  }
+}

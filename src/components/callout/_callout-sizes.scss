@@ -1,0 +1,21 @@
+// =============================================================================
+// Callout sizes and tones
+// What a size gives a Callout (its padding, its gaps, its icon's glyph and the
+// gap before an action) and the ink each message tone gives its edge and its
+// icon. .callout paints them; the Rich Text Editor paints a callout an engine
+// writes in its text with the same values, so the writing screen reads like
+// the published page. Emits no CSS.
+// =============================================================================
+
+$callout-sizes: (
+  "14": (padding: var(--spacing-12), row-gap: var(--spacing-6), column-gap: var(--spacing-12), icon: var(--dimension-16), action-gap: var(--spacing-6), meta-context: 14),
+  "16": (padding: var(--spacing-16), row-gap: var(--spacing-8), column-gap: var(--spacing-16), icon: var(--dimension-20), action-gap: var(--spacing-8), meta-context: 14),
+  "18": (padding: var(--spacing-20), row-gap: var(--spacing-10), column-gap: var(--spacing-20), icon: var(--dimension-24), action-gap: var(--spacing-10), meta-context: 16),
+);
+
+// The note tone has no Status colour: its edge and icon stay neutral.
+$callout-tone-inks: (
+  "success": var(--status-success),
+  "warning": var(--status-warning),
+  "danger": var(--status-error),
+);

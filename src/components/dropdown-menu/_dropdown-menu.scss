@@ -1,0 +1,555 @@
+// =============================================================================
+// Dropdown Menu Component
+// Anatomy mirrors shadcn: trigger + positioner + popup → item / label /
+// separator / shortcut / item-indicator + sub-trigger / sub-content. Base UI
+// presence attrs ([data-popup-open], [data-open], [data-highlighted]).
+// Visual rhythm uses existing nanaOS tokens.
+// =============================================================================
+
+@use "../../capabilities/interaction/scroll-edge" as scroll-edge;
+@use "../../capabilities/overlay/anchored-surface" as anchored;
+@use "../../capabilities/surface/container-style" as container-style;
+@use "../../capabilities/surface/state" as surface-state;
+@use "sass:meta";
+@use "../../capabilities/control-size" as control-size;
+@use "../../capabilities/size-context" as size-context;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../rules/focus-visible.rules" as *;
+
+n-dropdown-menu {
+  display: inline-block;
+  max-inline-size: var(--container-full);
+}
+
+.dropdown-menu {
+  position: relative;
+  display: inline-block;
+  max-inline-size: var(--container-full);
+}
+
+// An authored trigger (slot="trigger") keeps its own box in its author's
+// layout: a Navigation List row fills its item and shrinks to its avatar in
+// the icon rail. The host and the root step out of the layout; the positioner
+// is fixed in the top layer and needs no box around it.
+// The first selector holds the same layout before the host renders.
+n-dropdown-menu:has(> [slot="trigger"]),
+n-dropdown-menu:has(> .dropdown-menu[data-trigger="slot"]),
+.dropdown-menu[data-trigger="slot"] {
+  display: contents;
+}
+
+// layout inline: the options stand where the menu stands, as wide as their
+// line, with no popup surface, no height cap and no scroll of their own; the
+// composition around them is the panel and scrolls.
+n-dropdown-menu[layout="inline"],
+.dropdown-menu[data-layout="inline"] {
+  display: block;
+}
+
+.dropdown-menu__popup[data-layout="inline"] {
+  max-block-size: none;
+  overflow: visible;
+}
+
+// anchorRect: the menu anchors to a rectangle and the host has no trigger, so
+// it takes no box where it stands (beside an editor).
+n-dropdown-menu:has(> .dropdown-menu[data-trigger="rect"]),
+.dropdown-menu[data-trigger="rect"] {
+  display: contents;
+}
+
+// icon: the trigger is an icon-only Button. The root is a flex line, so the
+// 32px Button is the whole box and a Table's actions cell keeps its row height.
+n-dropdown-menu:has(> .dropdown-menu[data-trigger="icon"]),
+.dropdown-menu[data-trigger="icon"] {
+  display: inline-flex;
+}
+
+// The labelled trigger follows the nearest size context as Select's trigger
+// does: its frame, text inset, corner and Label words at 14, 16 or 18, else
+// 16, so it stands as tall as the Buttons and Toggle Groups beside it.
+.dropdown-menu__trigger {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  padding-inline-end: var(--spacing-0);
+  border: var(--border-width-1) solid var(--border-a20);
+  appearance: none;
+  background: transparent;
+  color: var(--foreground-default);
+  cursor: pointer;
+  text-align: start;
+  transition:
+    background-color var(--enter-150),
+    border-color var(--enter-150),
+    color var(--enter-150);
+
+  @include enforce-focus-visible;
+  @include size-context.branches($default: "16") using ($size) {
+    @include meta.apply(meta.get-mixin("label-#{$size}-style-400", "typography"));
+    @include control-size.frame($size);
+    @include control-size.rectangle-radius($size);
+
+    padding-inline-start: control-size.value($size, text-inset);
+  }
+}
+
+@media (hover: hover) {
+  .dropdown-menu__trigger:hover:not([data-disabled]) {
+    border-color: var(--border-a40);
+  }
+}
+
+.dropdown-menu__trigger[data-popup-open]:not([data-disabled]) {
+  border-color: var(--border-a60);
+}
+
+.dropdown-menu__trigger[data-disabled] {
+  color: var(--state-disabled-foreground);
+  background: var(--state-disabled-background);
+  cursor: not-allowed;
+}
+
+.dropdown-menu__trigger-label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdown-menu__indicator {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--target-size-32);
+  block-size: var(--target-size-32);
+  border-radius: var(--border-radius-6);
+  color: var(--foreground-dim1);
+  font-size: var(--dimension-16);
+  transform: rotate(90deg);
+  transition: transform var(--enter-150);
+}
+
+.dropdown-menu__trigger[data-disabled] .dropdown-menu__indicator {
+  color: var(--state-disabled-foreground);
+}
+
+.dropdown-menu__trigger[data-popup-open] .dropdown-menu__indicator {
+  transform: rotate(270deg);
+}
+
+.dropdown-menu__positioner {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  z-index: var(--z-overlay);
+  min-inline-size: var(--container-200);
+  padding-top: var(--spacing-6);
+  padding-bottom: var(--spacing-0);
+  padding-inline-start: var(--spacing-0);
+  padding-inline-end: var(--spacing-0);
+  display: none;
+  translate: 0 0;
+}
+
+// The element: a fixed positioner the anchored-overlay capability places,
+// flips and promotes to the top layer. The menu keeps its own 6px offset.
+n-dropdown-menu .dropdown-menu__positioner {
+  @include anchored.fixed-positioner;
+
+  &,
+  &[data-side="bottom"] {
+    padding-top: var(--dropdown-menu-offset, var(--spacing-6));
+  }
+
+  &[data-side="top"] {
+    padding-bottom: var(--dropdown-menu-offset, var(--spacing-6));
+  }
+
+  &[data-side="right"] {
+    padding-inline-start: var(--dropdown-menu-offset, var(--spacing-6));
+  }
+
+  &[data-side="left"] {
+    padding-inline-end: var(--dropdown-menu-offset, var(--spacing-6));
+  }
+
+  // Right to left, the gap still faces the anchor.
+  &[data-side="right"]:dir(rtl) {
+    padding-inline-start: 0;
+    padding-inline-end: var(--dropdown-menu-offset, var(--spacing-6));
+  }
+
+  &[data-side="left"]:dir(rtl) {
+    padding-inline-start: var(--dropdown-menu-offset, var(--spacing-6));
+    padding-inline-end: 0;
+  }
+}
+
+.dropdown-menu__positioner[data-open] {
+  display: block;
+}
+
+.dropdown-menu__positioner[data-side="top"] {
+  inset-block-start: auto;
+  inset-block-end: 100%;
+  inset-inline-start: 0;
+  padding-top: var(--spacing-0);
+  padding-bottom: var(--spacing-6);
+}
+
+.dropdown-menu__positioner[data-side="right"] {
+  inset-block-start: 50%;
+  inset-inline-start: 100%;
+  padding-top: var(--spacing-0);
+  padding-inline-start: var(--spacing-6);
+  translate: 0 -50%;
+}
+
+.dropdown-menu__positioner[data-side="left"] {
+  inset-block-start: 50%;
+  inset-inline: auto 100%;
+  padding-top: var(--spacing-0);
+  padding-inline-end: var(--spacing-6);
+  translate: 0 -50%;
+}
+
+n-dropdown-menu .dropdown-menu__positioner[data-side] {
+  inset: auto;
+}
+
+.dropdown-menu__popup {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--dropdown-menu-gap, var(--spacing-2));
+  max-block-size: var(--dropdown-menu-max-block-size, var(--container-320));
+  padding: var(--dropdown-menu-padding, var(--spacing-6));
+  border-radius: var(--dropdown-menu-border-radius, var(--border-radius-8));
+  // Resting surface background owned by the data-surface rule.
+  color: var(--foreground-default);
+  // A flat list longer than the popup scrolls (wheel, touch, keys); focus
+  // brings the active item into view. A list with groups or a footer scrolls
+  // in its own list below.
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 1;
+  transition: opacity var(--enter-150);
+
+  @include container-style.container("transparent");
+}
+
+// A numeric width: one width whatever the options, so a menu filtered while
+// it is open neither grows nor shrinks; long labels end in their ellipsis. It
+// stops the collision inset (spacing-8) short of each viewport edge.
+@each $width in (190, 220, 324) {
+  .dropdown-menu__popup[data-width="#{$width}"] {
+    inline-size: var(--container-#{$width});
+    max-inline-size: calc(var(--container-100vw) - var(--spacing-16));
+  }
+}
+
+// Presence: the anchored-overlay capability sets the attributes while the
+// popup enters and leaves, and the popup fades on the menu's 150 rung.
+n-dropdown-menu .dropdown-menu__popup:is([data-starting-style], [data-ending-style]) {
+  opacity: var(--overlay-presence-fade);
+}
+
+n-dropdown-menu .dropdown-menu__popup[data-ending-style] {
+  transition: opacity var(--exit-150);
+}
+
+.dropdown-menu__item-label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ── Groups and the footer ─────────────────────────────────────────────────
+// A popup with an option that has a group or a footer holds a scrolling list
+// and, below it, the footer. The popup keeps its height cap and lends its
+// padding to both, so the separator between them meets its edges; the list
+// scrolls, fades where it has more, and the footer stays in view.
+.dropdown-menu__popup[data-sections] {
+  grid-template-rows: minmax(var(--dimension-0), var(--track-1fr));
+  gap: var(--spacing-0);
+  padding: var(--spacing-0);
+}
+
+.dropdown-menu__list {
+  @include scroll-edge.mask;
+
+  display: grid;
+  gap: var(--dropdown-menu-section-gap, var(--dropdown-menu-gap, var(--spacing-2)));
+  align-content: start;
+  min-block-size: var(--dimension-0);
+  padding: var(--dropdown-menu-padding, var(--spacing-6));
+  padding-block-start: var(--dropdown-menu-list-padding-block-start, var(--dropdown-menu-padding, var(--spacing-6)));
+  padding-block-end: var(--dropdown-menu-list-padding-block-end, var(--dropdown-menu-padding, var(--spacing-6)));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dropdown-menu__group,
+.dropdown-menu__footer {
+  display: grid;
+  gap: var(--dropdown-menu-gap, var(--spacing-2));
+}
+
+.dropdown-menu__footer {
+  padding: var(--dropdown-menu-padding, var(--spacing-6));
+  padding-block-start: var(--dropdown-menu-footer-padding-block-start, var(--dropdown-menu-padding, var(--spacing-6)));
+}
+
+// Between two groups the separator keeps the rows' own inset and a breath
+// above and below; between the list and the footer it meets the popup's edges.
+.dropdown-menu__list > .dropdown-menu__separator {
+  margin-block-start: var(--dropdown-menu-separator-margin-block-start, var(--spacing-4));
+  margin-block-end: var(--dropdown-menu-separator-margin-block-end, var(--spacing-4));
+  margin-inline-start: var(--dropdown-menu-separator-margin-inline, var(--spacing-0));
+  margin-inline-end: var(--dropdown-menu-separator-margin-inline, var(--spacing-0));
+}
+
+.dropdown-menu__label {
+  @include typography.body-12-style;
+
+  padding-inline-start: var(--dropdown-menu-label-padding-inline, var(--spacing-12));
+  padding-inline-end: var(--dropdown-menu-label-padding-inline, var(--spacing-12));
+  padding-top: var(--dropdown-menu-label-padding-block-start, var(--spacing-8));
+  padding-bottom: var(--dropdown-menu-label-padding-block-end, var(--spacing-4));
+  margin-block-start: var(--dropdown-menu-label-margin-block-start, var(--spacing-0));
+  margin-block-end: var(--dropdown-menu-label-margin-block-end, var(--spacing-0));
+  color: var(--foreground-dim1);
+  font-weight: var(--font-weight-500);
+  line-height: var(--dropdown-menu-label-line-height, var(--line-height-15));
+}
+
+.dropdown-menu__separator {
+  block-size: var(--border-width-1);
+  margin-inline: var(--spacing-0);
+  margin-top: var(--spacing-0);
+  margin-bottom: var(--spacing-0);
+  border: 0;
+  border-block-start: var(--border-width-1) solid var(--border-a20);
+}
+
+.dropdown-menu__shortcut {
+  margin-inline-start: auto;
+}
+
+// shortcutSurface transparent: the hint as plain text at the row's end, with
+// no fill and no padding, 12 on a 1.4 line in the placeholder ink, as a notes
+// app draws it (12 / 16.8, as measured in Notion's menus). On a hovered, highlighted or selected row it lifts one rung to
+// dim1, as a row's supporting copy does on its feedback plane; on the pressed
+// plane, the strongest, it takes the row's own ink (dim1 measures 3.81:1 on
+// Dark's pressed plane). Every state keeps 4.5:1 in both themes (WCAG 1.4.3).
+// A disabled row's hint takes its unavailable ink.
+.dropdown-menu__shortcut--transparent {
+  @include typography.body-12-style;
+
+  flex-shrink: 0;
+  line-height: var(--line-height-14);
+  color: var(--foreground-dim3);
+  white-space: nowrap;
+}
+
+.dropdown-menu__item:where(:hover, [data-highlighted], [data-selected]) .dropdown-menu__shortcut--transparent {
+  color: var(--foreground-dim1);
+}
+
+.dropdown-menu__item:where(:active) .dropdown-menu__shortcut--transparent {
+  color: inherit;
+}
+
+.dropdown-menu__item:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"]) .dropdown-menu__shortcut--transparent {
+  color: inherit;
+}
+
+.dropdown-menu__item {
+  @include typography.body-16-style;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-block-size: var(--dropdown-menu-item-min-block-size, var(--target-size-32));
+  padding-inline-start: var(--dropdown-menu-item-inset, var(--spacing-12));
+  padding-inline-end: var(--dropdown-menu-item-padding-inline-end, var(--spacing-40));
+  padding-top: var(--dropdown-menu-item-padding-block, var(--spacing-8));
+  padding-bottom: var(--dropdown-menu-item-padding-block, var(--spacing-8));
+  font-size: var(--dropdown-menu-item-font-size, var(--font-size-16));
+  line-height: var(--dropdown-menu-item-line-height, var(--line-height-15));
+  border: 0;
+  border-radius: var(--border-radius-6);
+  appearance: none;
+  background: transparent;
+  color: var(--foreground-default);
+  cursor: pointer;
+  text-align: start;
+  // A link item (a[href]) reads as a command, not as underlined text.
+  text-decoration: none;
+  user-select: none;
+
+  @include enforce-focus-visible;
+}
+
+.dropdown-menu__item > span:first-child {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdown-menu__item-label {
+  flex: 1 1 auto;
+}
+
+.dropdown-menu__item-content {
+  display: grid;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  gap: var(--spacing-4);
+}
+
+.dropdown-menu__item-description {
+  @include typography.body-14-style;
+
+  color: var(--foreground-dim1);
+}
+
+.dropdown-menu__start-icon {
+  flex: 0 0 auto;
+}
+
+// The colour an option names stands where the start icon goes. The option
+// gives its colour (--dropdown-menu-swatch-color) and the swatch fills with
+// it; with swatchText it draws those characters in the colour on no fill, a
+// text colour's sample. Its inset edge keeps a pale colour in view on the
+// popup: the hairline, or with swatchEdge a third of that stronger shade of
+// its hue. The label names the colour (WCAG 1.4.1). Size and corner
+// are inputs a composition sets (the Rich Text Editor's 26 and 6).
+.dropdown-menu__swatch {
+  @include typography.label-16-style;
+
+  box-sizing: border-box;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  inline-size: var(--dropdown-menu-swatch-size, var(--dimension-16));
+  block-size: var(--dropdown-menu-swatch-size, var(--dimension-16));
+  border-radius: var(--dropdown-menu-swatch-border-radius, var(--border-radius-4));
+  background: var(--dropdown-menu-swatch-color);
+  box-shadow: inset 0 0 0 var(--border-width-1) var(--border-a20);
+}
+
+.dropdown-menu__swatch[data-swatch-text] {
+  background: transparent;
+  color: var(--dropdown-menu-swatch-color);
+}
+
+.dropdown-menu__swatch[data-swatch-edge] {
+  box-shadow: inset 0 0 0 var(--border-width-1) color-mix(in oklab, var(--dropdown-menu-swatch-edge-color) var(--opacity-32), transparent);
+}
+
+// ── columns 5 ─────────────────────────────────────────────────────────────
+// The options in a grid of five equal tracks, each group a block of rows
+// under its heading, the rows and tracks the row gap apart. Each option is a
+// square as tall as a row holding its swatch or icon alone; its label stays
+// its accessible name (aria-label) and is not drawn. With no room for the
+// check, the chosen option's swatch takes a 2px inset edge at full strength
+// (aria-checked says it too, WCAG 1.4.1 and 4.1.2).
+.dropdown-menu__popup[data-columns="5"]:not([data-sections]),
+.dropdown-menu__popup[data-columns="5"] :is(.dropdown-menu__group, .dropdown-menu__footer) {
+  grid-template-columns: repeat(5, minmax(var(--dimension-0), var(--track-1fr)));
+}
+
+.dropdown-menu__popup[data-columns="5"] .dropdown-menu__label {
+  grid-column: 1 / -1;
+}
+
+.dropdown-menu__popup[data-columns="5"] .dropdown-menu__item {
+  justify-content: center;
+  justify-self: start;
+  inline-size: var(--dropdown-menu-item-min-block-size, var(--target-size-32));
+  block-size: var(--dropdown-menu-item-min-block-size, var(--target-size-32));
+  padding-inline-start: var(--dropdown-menu-item-padding-block, var(--spacing-8));
+  padding-inline-end: var(--dropdown-menu-item-padding-block, var(--spacing-8));
+}
+
+.dropdown-menu__popup[data-columns="5"] .dropdown-menu__item > :not(.dropdown-menu__swatch, .dropdown-menu__start-icon) {
+  display: none;
+}
+
+.dropdown-menu__popup[data-columns="5"] .dropdown-menu__item[data-selected] .dropdown-menu__swatch {
+  box-shadow: inset 0 0 0 var(--border-width-2) var(--dropdown-menu-swatch-edge-color, var(--border-a80));
+}
+
+// The edge marks the chosen square, so it takes no selected plane at rest,
+// as a notes app's panel draws it; the pointer and keys still light it.
+.dropdown-menu__popup[data-columns="5"] .dropdown-menu__item:where([data-selected]):not(:where(:hover, [data-highlighted], :active)) {
+  background: transparent;
+}
+
+.dropdown-menu__item .icon {
+  font-size: var(--dimension-16);
+}
+
+// The start icon's size is an input; the check and an end icon keep 16.
+.dropdown-menu__item .dropdown-menu__start-icon {
+  font-size: var(--dropdown-menu-icon-size, var(--dimension-16));
+}
+
+.dropdown-menu__end-icon {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  color: var(--foreground-dim1);
+}
+
+// A field drives the list (anchorRect, inline): focus stays in the field, so
+// the option the keys reach shows the ring a focused item shows (WCAG
+// 2.4.7), whichever way the field took focus: typing in it is keyboard use.
+// The pointer's highlight (data-pointer) keeps the plane alone.
+.dropdown-menu__popup[role="listbox"]:not([data-pointer]) .dropdown-menu__item[data-highlighted] {
+  outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset-2);
+}
+
+.dropdown-menu__item:where([data-selected]):not(:where([data-variant="destructive"])) {
+  @include surface-state.selected-fill;
+}
+
+.dropdown-menu__item:where(:hover, [data-highlighted]):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"])) {
+  @include surface-state.hover;
+}
+
+.dropdown-menu__item:where(:active):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"])) {
+  @include surface-state.pressing;
+}
+
+.dropdown-menu__item:where([data-variant="destructive"]) {
+  color: var(--status-error);
+}
+
+.dropdown-menu__item:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"]) {
+  @include surface-state.disabled-fill;
+  @include surface-state.disabled-foreground;
+
+  cursor: not-allowed;
+}
+
+.dropdown-menu__item[data-inset] {
+  padding-inline-start: var(--spacing-32);
+}
+
+.dropdown-menu__item-indicator {
+  position: absolute;
+  inset-inline-end: var(--dropdown-menu-item-inset, var(--spacing-12));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--dimension-16);
+}

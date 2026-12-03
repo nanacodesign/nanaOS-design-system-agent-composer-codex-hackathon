@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/patterns/worksheet/worksheet.guide.json. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Worksheet - nanaOS</title>
+  <meta name="description" content="Structured writing surface for editable rows, checklists, time boxes, and note sections through the registered n-worksheet pattern host.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <script type="module" src="../../src/patterns/worksheet/worksheet.preview-runtime.js"></script>
+</head>
+<body data-page="patterns-worksheet" data-catalog-group="Patterns" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Patterns</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Worksheet</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Worksheet</h1>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Keep Worksheet as a pattern because the stored fields, row labels, note labels, schedule range, and review language are product-specific while Textarea, Checkbox, Form, Table, and Button already own the reusable interaction parts.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="worksheet" data-pattern-live-preview-pattern="worksheet" data-pattern-live-preview-label="Worksheet">
+          <h2>Playground</h2>
+          <p class="content-layout__intent">Check section kinds to compare Time Box, Priority, Brain Dump, and Daily Review in one preview, then tune the shared row surface and column rule.</p>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Worksheet preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="worksheet-pattern-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="authored-pattern-section" data-playground-source="generated pattern guide" data-pattern-playground-source="inline" aria-label="Worksheet playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage><n-worksheet data-pattern-adopt>
+          <form class="worksheet" data-size="16" data-border-radius="16" data-divider-style="solid" data-rule="grid" aria-label="Daily planning worksheet">
+            <section class="worksheet-section" data-kind="schedule" data-reorder-handle="auto-hide" data-reorder-anchor="content" aria-labelledby="worksheet-schedule-title" style="--worksheet-schedule-block-size: var(--container-240);">
+              <div class="worksheet-section__title"><h3 class="worksheet-section__heading" id="worksheet-schedule-title">Time Box</h3></div>
+              <div class="worksheet-section__body">
+                <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>9</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 9 o’clock block">drag_indicator</button><n-textarea size="16" label="9 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-09" value="Deep work: catalog fixes"></n-textarea></div></div>
+                <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>10</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 10 o’clock block">drag_indicator</button><n-textarea size="16" label="10 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-10" value="Design review"></n-textarea></div></div>
+                <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>11</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 11 o’clock block">drag_indicator</button><n-textarea size="16" label="11 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-11"></n-textarea></div></div>
+                <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>12</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 12 o’clock block">drag_indicator</button><n-textarea size="16" label="12 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-12" value="Lunch"></n-textarea></div></div>
+                <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>13</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 13 o’clock block">drag_indicator</button><n-textarea size="16" label="13 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-13"></n-textarea></div></div>
+                <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>14</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 14 o’clock block">drag_indicator</button><n-textarea size="16" label="14 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-14" value="Ship release notes"></n-textarea></div></div>
+              </div>
+            </section>
+            <section class="worksheet-section" data-kind="priority" data-reorder-handle="auto-hide" data-reorder-anchor="content" aria-labelledby="worksheet-priority-title">
+              <div class="worksheet-section__title"><h3 class="worksheet-section__heading" id="worksheet-priority-title">Priority</h3></div>
+              <div class="worksheet-section__body">
+                <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>1.</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder priority 1">drag_indicator</button><n-textarea size="16" label="Priority 1" show-label="false" bare rows="1" resize-handle="none" name="priority-1" value="Publish catalog pages"></n-textarea></div></div>
+                <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>2.</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder priority 2">drag_indicator</button><n-textarea size="16" label="Priority 2" show-label="false" bare rows="1" resize-handle="none" name="priority-2" value="Review Foundation direction"></n-textarea></div></div>
+                <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>3.</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder priority 3">drag_indicator</button><n-textarea size="16" label="Priority 3" show-label="false" bare rows="1" resize-handle="none" name="priority-3"></n-textarea></div></div>
+              </div>
+            </section>
+            <section class="worksheet-section" data-kind="checklist" data-reorder-handle="auto-hide" aria-labelledby="worksheet-checklist-title">
+              <div class="worksheet-section__title"><h3 class="worksheet-section__heading" id="worksheet-checklist-title">Brain Dump</h3></div>
+              <div class="worksheet-section__body">
+                <div class="worksheet-row"><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder brain dump row 1">drag_indicator</button><n-checkbox size="16" label="Brain dump 1 complete" show-label="false" name="brain-dump-1-done"></n-checkbox><n-textarea size="16" label="Brain dump 1" show-label="false" bare rows="1" resize-handle="none" name="brain-dump-1" value="Capture release note"></n-textarea></div></div>
+                <div class="worksheet-row"><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder brain dump row 2">drag_indicator</button><n-checkbox size="16" label="Brain dump 2 complete" show-label="false" name="brain-dump-2-done"></n-checkbox><n-textarea size="16" label="Brain dump 2" show-label="false" bare rows="1" resize-handle="none" name="brain-dump-2" value="Rename token draft"></n-textarea></div></div>
+                <div class="worksheet-row"><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder brain dump row 3">drag_indicator</button><n-checkbox size="16" label="Brain dump 3 complete" show-label="false" name="brain-dump-3-done"></n-checkbox><n-textarea size="16" label="Brain dump 3" show-label="false" bare rows="1" resize-handle="none" name="brain-dump-3"></n-textarea></div></div>
+              </div>
+            </section>
+            <section class="worksheet-section" data-kind="note" aria-labelledby="worksheet-note-title">
+              <div class="worksheet-section__title"><h3 class="worksheet-section__heading" id="worksheet-note-title">Daily Review</h3><div class="worksheet-mood" role="radiogroup" aria-label="Daily mood"><button type="button" class="worksheet-mood__option icon icon--symbol" role="radio" aria-checked="false" data-mood="dissatisfied" aria-label="Dissatisfied">sentiment_dissatisfied</button><button type="button" class="worksheet-mood__option icon icon--symbol" role="radio" aria-checked="false" data-mood="satisfied" aria-label="Satisfied">sentiment_satisfied</button><button type="button" class="worksheet-mood__option icon icon--symbol" role="radio" aria-checked="true" data-mood="excited" aria-label="Excited">sentiment_excited</button></div></div>
+              <div class="worksheet-section__body">
+                <div class="worksheet-row"><span class="worksheet-row__slot worksheet-row__slot--note">Keep.</span><div class="worksheet-row__content"><n-textarea size="16" label="Keep — what to keep doing" show-label="false" bare rows="1" resize-handle="none" name="review-keep" value="Short daily notes"></n-textarea></div></div>
+                <div class="worksheet-row"><span class="worksheet-row__slot worksheet-row__slot--note">Problem.</span><div class="worksheet-row__content"><n-textarea size="16" label="Problem — what got in the way" show-label="false" bare rows="1" resize-handle="none" name="review-problem" value="Too many context switches"></n-textarea></div></div>
+                <div class="worksheet-row"><span class="worksheet-row__slot worksheet-row__slot--note">Try.</span><div class="worksheet-row__content"><n-textarea size="16" label="Try — what to try next" show-label="false" bare rows="1" resize-handle="none" name="review-try"></n-textarea></div></div>
+              </div>
+            </section>
+          </form>
+          </n-worksheet></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <n-field-set class="configuration__field-set" kind="question" description="Section kinds stacked in the worksheet, in this order. schedule: Time Box. priority: Priority. checklist: Brain Dump. note: Daily Review." description-placement="tooltip" data-pattern-playground-control="sections">
+                    <span slot="legend" class="configuration__legend">sections</span>
+                    <div class="field-set configuration__options" data-layout="inline">
+                  <span class="configuration__option"><n-checkbox size="14" data-prop="sections" data-value="schedule" value="schedule" label="schedule" checked></n-checkbox></span>
+                  <span class="configuration__option"><n-checkbox size="14" data-prop="sections" data-value="priority" value="priority" label="priority" checked></n-checkbox></span>
+                  <span class="configuration__option"><n-checkbox size="14" data-prop="sections" data-value="checklist" value="checklist" label="checklist" checked></n-checkbox></span>
+                  <span class="configuration__option"><n-checkbox size="14" data-prop="sections" data-value="note" value="note" label="note" checked></n-checkbox></span>
+                    </div>
+                  </n-field-set>
+                  <n-field class="configuration__field" label="size" data-pattern-playground-control="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="size"></n-toggle-group>
+                  </n-field>
+                  <n-field class="configuration__field" label="borderRadius" data-pattern-playground-control="borderRadius">
+                    <span slot="label" class="configuration__label">borderRadius</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="0:0|8:8|16:16|24:24" value="16" default-value="16" data-prop="borderRadius"></n-toggle-group>
+                  </n-field>
+                  <n-field class="configuration__field" label="dividerStyle" data-pattern-playground-control="dividerStyle">
+                    <span slot="label" class="configuration__label">dividerStyle</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="solid:solid|dashed:dashed|none:none" value="solid" default-value="solid" data-prop="dividerStyle"></n-toggle-group>
+                  </n-field>
+                  <n-field class="configuration__field" label="rule" description="rows draws horizontal dividers only; grid adds the vertical rule between the leading slot and the content." description-placement="tooltip" data-pattern-playground-control="rule">
+                    <span slot="label" class="configuration__label">rule</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="rows:rows|grid:grid" value="grid" default-value="rows" data-prop="rule"></n-toggle-group>
+                  </n-field>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Worksheet AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build the nanaOS Worksheet Pattern with its default configuration.</n-code>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Worksheet pattern code" copy-label="Copy code" copy-feedback="confetti" data-code-for="worksheet-pattern-playground">&lt;n-worksheet data-pattern-adopt&gt;
+              &lt;form class=&quot;worksheet&quot; data-size=&quot;16&quot; data-border-radius=&quot;16&quot; data-divider-style=&quot;solid&quot; data-rule=&quot;grid&quot; aria-label=&quot;Daily planning worksheet&quot;&gt;
+                &lt;section class=&quot;worksheet-section&quot; data-kind=&quot;schedule&quot; data-reorder-handle=&quot;auto-hide&quot; data-reorder-anchor=&quot;content&quot; aria-labelledby=&quot;worksheet-schedule-title&quot; style=&quot;--worksheet-schedule-block-size: var(--container-240);&quot;&gt;
+                  &lt;div class=&quot;worksheet-section__title&quot;&gt;&lt;h3 class=&quot;worksheet-section__heading&quot; id=&quot;worksheet-schedule-title&quot;&gt;Time Box&lt;/h3&gt;&lt;/div&gt;
+                  &lt;div class=&quot;worksheet-section__body&quot;&gt;
+                    &lt;div class=&quot;worksheet-row&quot;&gt;&lt;span class=&quot;worksheet-row__slot&quot; data-reorder-fixed-slot&gt;9&lt;/span&gt;&lt;div class=&quot;worksheet-row__content&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;worksheet-row__reorder-handle icon&quot; aria-label=&quot;Reorder 9 o’clock block&quot;&gt;drag_indicator&lt;/button&gt;&lt;n-textarea size=&quot;16&quot; label=&quot;9 o’clock time box&quot; show-label=&quot;false&quot; bare rows=&quot;1&quot; resize-handle=&quot;none&quot; name=&quot;time-09&quot; value=&quot;Deep work: catalog fixes&quot;&gt;&lt;/n-textarea&gt;&lt;/div&gt;&lt;/div&gt;
+                    &lt;div class=&quot;worksheet-row&quot;&gt;&lt;span class=&quot;worksheet-row__slot&quot; data-reorder-fixed-slot&gt;10&lt;/span&gt;&lt;div class=&quot;worksheet-row__content&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;worksheet-row__reorder-handle icon&quot; aria-label=&quot;Reorder 10 o’clock block&quot;&gt;drag_indicator&lt;/button&gt;&lt;n-textarea size=&quot;16&quot; label=&quot;10 o’clock time box&quot; show-label=&quot;false&quot; bare rows=&quot;1&quot; resize-handle=&quot;none&quot; name=&quot;time-10&quot; value=&quot;Design review&quot;&gt;&lt;/n-textarea&gt;&lt;/div&gt;&lt;/div&gt;
+                    &lt;div class=&quot;worksheet-row&quot;&gt;&lt;span class=&quot;worksheet-row__slot&quot; data-reorder-fixed-slot&gt;11&lt;/span&gt;&lt;div class=&quot;worksheet-row__content&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;worksheet-row__reorder-handle icon&quot; aria-label=&quot;Reorder 11 o’clock block&quot;&gt;drag_indicator&lt;/button&gt;&lt;n-textarea size=&quot;16&quot; label=&quot;11 o’clock time box&quot; show-label=&quot;false&quot; bare rows=&quot;1&quot; resize-handle=&quot;none&quot; name=&quot;time-11&quot;&gt;&lt;/n-textarea&gt;&lt;/div&gt;&lt;/div&gt;
+                    &lt;div class=&quot;worksheet-row&quot;&gt;&lt;span class=&quot;worksheet-row__slot&quot; data-reorder-fixed-slot&gt;12&lt;/span&gt;&lt;div class=&quot;worksheet-row__content&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;worksheet-row__reorder-handle icon&quot; aria-label=&quot;Reorder 12 o’clock block&quot;&gt;drag_indicator&lt;/button&gt;&lt;n-textarea size=&quot;16&quot; label=&quot;12 o’clock time box&quot; show-label=&quot;false&quot; bare rows=&quot;1&quot; resize-handle=&quot;none&quot; name=&quot;time-12&quot; value=&quot;Lunch&quot;&gt;&lt;/n-textarea&gt;&lt;/div&gt;&lt;/div&gt;
+                    &lt;div class=&quot;worksheet-row&quot;&gt;&lt;span class=&quot;worksheet-row__slot&quot; data-reorder-fixed-slot&gt;13&lt;/span&gt;&lt;div class=&quot;worksheet-row__content&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;worksheet-row__reorder-handle icon&quot; aria-label=&quot;Reorder 13 o’clock block&quot;&gt;drag_indicator&lt;/button&gt;&lt;n-textarea size=&quot;16&quot; label=&quot;13 o’clock time box&quot; show-label=&quot;false&quot; bare rows=&quot;1&quot; resize-handle=&quot;none&quot; name=&quot;time-13&quot;&gt;&lt;/n-textarea&gt;&lt;/div&gt;&lt;/div&gt;
+                    &lt;div class=&quot;worksheet-row&quot;&gt;&lt;span class=&quot;worksheet-row__slot&quot; data-reorder-fixed-slot&gt;14&lt;/span&gt;&lt;div class=&quot;worksheet-row__content&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;worksheet-row__reorder-handle icon&quot; aria-label=&quot;Reorder 14 o’clock block&quot;&gt;drag_indicator&lt;/button&gt;&lt;n-textarea size=&quot;16&quot; label=&quot;14 o’clock time box&quot; show-label=&quot;false&quot; bare rows=&quot;1&quot; resize-handle=&quot;none&quot; name=&quot;time-14&quot; value=&quot;Ship release notes&quot;&gt;&lt;/n-textarea&gt;&lt;/div&gt;&lt;/div&gt;
+                  &lt;/div&gt;
+                &lt;/section&gt;
+                &lt;section class=&quot;worksheet-section&quot; data-kind=&quot;priority&quot; data-reorder-handle=&quot;auto-hide&quot; data-reorder-anchor=&quot;content&quot; aria-labelledby=&quot;worksheet-priority-title&quot;&gt;
+                  &lt;div class=&quot;worksheet-section__title&quot;&gt;&lt;h3 class=&quot;worksheet-section__heading&quot; id=&quot;worksheet-priority-title&quot;&gt;Priority&lt;/h3&gt;&lt;/div&gt;
+                  &lt;div class=&quot;worksheet-section__body&quot;&gt;
+                    &lt;div class=&quot;worksheet-row&quot;&gt;&lt;span class=&quot;worksheet-row__slot&quot; data-reorder-fixed-slot&gt;1.&lt;/span&gt;&lt;div class=&quot;worksheet-row__content&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;worksheet-row__reorder-handle icon&quot; aria-label=&quot;Reorder priority 1&quot;&gt;drag_indicator&lt;/button&gt;&lt;n-textarea size=&quot;16&quot; label=&quot;Priority 1&quot; show-label=&quot;false&quot; bare rows=&quot;1&quot; resize-handle=&quot;none&quot; name=&quot;priority-1&quot; value=&quot;Publish catalog pages&quot;&gt;&lt;/n-textarea&gt;&lt;/div&gt;&lt;/div&gt;
+                    &lt;div class=&quot;worksheet-row&quot;&gt;&lt;span class=&quot;worksheet-row__slot&quot; data-reorder-fixed-slot&gt;2.&lt;/span&gt;&lt;div class=&quot;worksheet-row__content&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;worksheet-row__reorder-handle icon&quot; aria-label=&quot;Reorder priority 2&quot;&gt;drag_indicator&lt;/button&gt;&lt;n-textarea size=&quot;16&quot; label=&quot;Priority 2&quot; show-label=&quot;false&quot; bare rows=&quot;1&quot; resize-handle=&quot;none&quot; name=&quot;priority-2&quot; value=&quot;Review Foundation direction&quot;&gt;&lt;/n-textarea&gt;&lt;/div&gt;&lt;/div&gt;
+                    &lt;div class=&quot;worksheet-row&quot;&gt;&lt;span class=&quot;worksheet-row__slot&quot; data-reorder-fixed-slot&gt;3.&lt;/span&gt;&lt;div class=&quot;worksheet-row__content&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;worksheet-row__reorder-handle icon&quot; aria-label=&quot;Reorder priority 3&quot;&gt;drag_indicator&lt;/button&gt;&lt;n-textarea size=&quot;16&quot; label=&quot;Priority 3&quot; show-label=&quot;false&quot; bare rows=&quot;1&quot; resize-handle=&quot;none&quot; name=&quot;priority-3&quot;&gt;&lt;/n-textarea&gt;&lt;/div&gt;&lt;/div&gt;
+                  &lt;/div&gt;
+                &lt;/section&gt;
+                &lt;section class=&quot;worksheet-section&quot; data-kind=&quot;checklist&quot; data-reorder-handle=&quot;auto-hide&quot; aria-labelledby=&quot;worksheet-checklist-title&quot;&gt;
+                  &lt;div class=&quot;worksheet-section__title&quot;&gt;&lt;h3 class=&quot;worksheet-section__heading&quot; id=&quot;worksheet-checklist-title&quot;&gt;Brain Dump&lt;/h3&gt;&lt;/div&gt;
+                  &lt;div class=&quot;worksheet-section__body&quot;&gt;
+                    &lt;div class=&quot;worksheet-row&quot;&gt;&lt;div class=&quot;worksheet-row__content&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;worksheet-row__reorder-handle icon&quot; aria-label=&quot;Reorder brain dump row 1&quot;&gt;drag_indicator&lt;/button&gt;&lt;n-checkbox size=&quot;16&quot; label=&quot;Brain dump 1 complete&quot; show-label=&quot;false&quot; name=&quot;brain-dump-1-done&quot;&gt;&lt;/n-checkbox&gt;&lt;n-textarea size=&quot;16&quot; label=&quot;Brain dump 1&quot; show-label=&quot;false&quot; bare rows=&quot;1&quot; resize-handle=&quot;none&quot; name=&quot;brain-dump-1&quot; value=&quot;Capture release note&quot;&gt;&lt;/n-textarea&gt;&lt;/div&gt;&lt;/div&gt;
+                    &lt;div class=&quot;worksheet-row&quot;&gt;&lt;div class=&quot;worksheet-row__content&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;worksheet-row__reorder-handle icon&quot; aria-label=&quot;Reorder brain dump row 2&quot;&gt;drag_indicator&lt;/button&gt;&lt;n-checkbox size=&quot;16&quot; label=&quot;Brain dump 2 complete&quot; show-label=&quot;false&quot; name=&quot;brain-dump-2-done&quot;&gt;&lt;/n-checkbox&gt;&lt;n-textarea size=&quot;16&quot; label=&quot;Brain dump 2&quot; show-label=&quot;false&quot; bare rows=&quot;1&quot; resize-handle=&quot;none&quot; name=&quot;brain-dump-2&quot; value=&quot;Rename token draft&quot;&gt;&lt;/n-textarea&gt;&lt;/div&gt;&lt;/div&gt;
+                    &lt;div class=&quot;worksheet-row&quot;&gt;&lt;div class=&quot;worksheet-row__content&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;worksheet-row__reorder-handle icon&quot; aria-label=&quot;Reorder brain dump row 3&quot;&gt;drag_indicator&lt;/button&gt;&lt;n-checkbox size=&quot;16&quot; label=&quot;Brain dump 3 complete&quot; show-label=&quot;false&quot; name=&quot;brain-dump-3-done&quot;&gt;&lt;/n-checkbox&gt;&lt;n-textarea size=&quot;16&quot; label=&quot;Brain dump 3&quot; show-label=&quot;false&quot; bare rows=&quot;1&quot; resize-handle=&quot;none&quot; name=&quot;brain-dump-3&quot;&gt;&lt;/n-textarea&gt;&lt;/div&gt;&lt;/div&gt;
+                  &lt;/div&gt;
+                &lt;/section&gt;
+                &lt;section class=&quot;worksheet-section&quot; data-kind=&quot;note&quot; aria-labelledby=&quot;worksheet-note-title&quot;&gt;
+                  &lt;div class=&quot;worksheet-section__title&quot;&gt;&lt;h3 class=&quot;worksheet-section__heading&quot; id=&quot;worksheet-note-title&quot;&gt;Daily Review&lt;/h3&gt;&lt;div class=&quot;worksheet-mood&quot; role=&quot;radiogroup&quot; aria-label=&quot;Daily mood&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;worksheet-mood__option icon icon--symbol&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; data-mood=&quot;dissatisfied&quot; aria-label=&quot;Dissatisfied&quot;&gt;sentiment_dissatisfied&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;worksheet-mood__option icon icon--symbol&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; data-mood=&quot;satisfied&quot; aria-label=&quot;Satisfied&quot;&gt;sentiment_satisfied&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;worksheet-mood__option icon icon--symbol&quot; role=&quot;radio&quot; aria-checked=&quot;true&quot; data-mood=&quot;excited&quot; aria-label=&quot;Excited&quot;&gt;sentiment_excited&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+                  &lt;div class=&quot;worksheet-section__body&quot;&gt;
+                    &lt;div class=&quot;worksheet-row&quot;&gt;&lt;span class=&quot;worksheet-row__slot worksheet-row__slot--note&quot;&gt;Keep.&lt;/span&gt;&lt;div class=&quot;worksheet-row__content&quot;&gt;&lt;n-textarea size=&quot;16&quot; label=&quot;Keep — what to keep doing&quot; show-label=&quot;false&quot; bare rows=&quot;1&quot; resize-handle=&quot;none&quot; name=&quot;review-keep&quot; value=&quot;Short daily notes&quot;&gt;&lt;/n-textarea&gt;&lt;/div&gt;&lt;/div&gt;
+                    &lt;div class=&quot;worksheet-row&quot;&gt;&lt;span class=&quot;worksheet-row__slot worksheet-row__slot--note&quot;&gt;Problem.&lt;/span&gt;&lt;div class=&quot;worksheet-row__content&quot;&gt;&lt;n-textarea size=&quot;16&quot; label=&quot;Problem — what got in the way&quot; show-label=&quot;false&quot; bare rows=&quot;1&quot; resize-handle=&quot;none&quot; name=&quot;review-problem&quot; value=&quot;Too many context switches&quot;&gt;&lt;/n-textarea&gt;&lt;/div&gt;&lt;/div&gt;
+                    &lt;div class=&quot;worksheet-row&quot;&gt;&lt;span class=&quot;worksheet-row__slot worksheet-row__slot--note&quot;&gt;Try.&lt;/span&gt;&lt;div class=&quot;worksheet-row__content&quot;&gt;&lt;n-textarea size=&quot;16&quot; label=&quot;Try — what to try next&quot; show-label=&quot;false&quot; bare rows=&quot;1&quot; resize-handle=&quot;none&quot; name=&quot;review-try&quot;&gt;&lt;/n-textarea&gt;&lt;/div&gt;&lt;/div&gt;
+                  &lt;/div&gt;
+                &lt;/section&gt;
+              &lt;/form&gt;
+              &lt;/n-worksheet&gt;</n-code>
+              </section>
+            </div>
+          <script type="text/plain" data-format="html">
+<n-worksheet data-pattern-adopt>
+<form class="worksheet" data-size="{{size}}" data-border-radius="{{borderRadius}}" data-divider-style="{{dividerStyle}}" data-rule="{{rule}}" aria-label="Daily planning worksheet">
+  {{#sectionsSchedule}}<section class="worksheet-section" data-kind="schedule" data-reorder-handle="auto-hide" data-reorder-anchor="content" aria-labelledby="worksheet-schedule-title" style="--worksheet-schedule-block-size: var(--container-240);">
+    <div class="worksheet-section__title"><h3 class="worksheet-section__heading" id="worksheet-schedule-title">Time Box</h3></div>
+    <div class="worksheet-section__body">
+      <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>9</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 9 o’clock block">drag_indicator</button><n-textarea size="{{size}}" label="9 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-09" value="Deep work: catalog fixes"></n-textarea></div></div>
+      <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>10</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 10 o’clock block">drag_indicator</button><n-textarea size="{{size}}" label="10 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-10" value="Design review"></n-textarea></div></div>
+      <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>11</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 11 o’clock block">drag_indicator</button><n-textarea size="{{size}}" label="11 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-11"></n-textarea></div></div>
+      <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>12</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 12 o’clock block">drag_indicator</button><n-textarea size="{{size}}" label="12 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-12" value="Lunch"></n-textarea></div></div>
+      <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>13</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 13 o’clock block">drag_indicator</button><n-textarea size="{{size}}" label="13 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-13"></n-textarea></div></div>
+      <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>14</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 14 o’clock block">drag_indicator</button><n-textarea size="{{size}}" label="14 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-14" value="Ship release notes"></n-textarea></div></div>
+    </div>
+  </section>{{/sectionsSchedule}}
+  {{#sectionsPriority}}<section class="worksheet-section" data-kind="priority" data-reorder-handle="auto-hide" data-reorder-anchor="content" aria-labelledby="worksheet-priority-title">
+    <div class="worksheet-section__title"><h3 class="worksheet-section__heading" id="worksheet-priority-title">Priority</h3></div>
+    <div class="worksheet-section__body">
+      <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>1.</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder priority 1">drag_indicator</button><n-textarea size="{{size}}" label="Priority 1" show-label="false" bare rows="1" resize-handle="none" name="priority-1" value="Publish catalog pages"></n-textarea></div></div>
+      <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>2.</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder priority 2">drag_indicator</button><n-textarea size="{{size}}" label="Priority 2" show-label="false" bare rows="1" resize-handle="none" name="priority-2" value="Review Foundation direction"></n-textarea></div></div>
+      <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>3.</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder priority 3">drag_indicator</button><n-textarea size="{{size}}" label="Priority 3" show-label="false" bare rows="1" resize-handle="none" name="priority-3"></n-textarea></div></div>
+    </div>
+  </section>{{/sectionsPriority}}
+  {{#sectionsChecklist}}<section class="worksheet-section" data-kind="checklist" data-reorder-handle="auto-hide" aria-labelledby="worksheet-checklist-title">
+    <div class="worksheet-section__title"><h3 class="worksheet-section__heading" id="worksheet-checklist-title">Brain Dump</h3></div>
+    <div class="worksheet-section__body">
+      <div class="worksheet-row"><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder brain dump row 1">drag_indicator</button><n-checkbox size="{{size}}" label="Brain dump 1 complete" show-label="false" name="brain-dump-1-done"></n-checkbox><n-textarea size="{{size}}" label="Brain dump 1" show-label="false" bare rows="1" resize-handle="none" name="brain-dump-1" value="Capture release note"></n-textarea></div></div>
+      <div class="worksheet-row"><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder brain dump row 2">drag_indicator</button><n-checkbox size="{{size}}" label="Brain dump 2 complete" show-label="false" name="brain-dump-2-done"></n-checkbox><n-textarea size="{{size}}" label="Brain dump 2" show-label="false" bare rows="1" resize-handle="none" name="brain-dump-2" value="Rename token draft"></n-textarea></div></div>
+      <div class="worksheet-row"><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder brain dump row 3">drag_indicator</button><n-checkbox size="{{size}}" label="Brain dump 3 complete" show-label="false" name="brain-dump-3-done"></n-checkbox><n-textarea size="{{size}}" label="Brain dump 3" show-label="false" bare rows="1" resize-handle="none" name="brain-dump-3"></n-textarea></div></div>
+    </div>
+  </section>{{/sectionsChecklist}}
+  {{#sectionsNote}}<section class="worksheet-section" data-kind="note" aria-labelledby="worksheet-note-title">
+    <div class="worksheet-section__title"><h3 class="worksheet-section__heading" id="worksheet-note-title">Daily Review</h3><div class="worksheet-mood" role="radiogroup" aria-label="Daily mood"><button type="button" class="worksheet-mood__option icon icon--symbol" role="radio" aria-checked="false" data-mood="dissatisfied" aria-label="Dissatisfied">sentiment_dissatisfied</button><button type="button" class="worksheet-mood__option icon icon--symbol" role="radio" aria-checked="false" data-mood="satisfied" aria-label="Satisfied">sentiment_satisfied</button><button type="button" class="worksheet-mood__option icon icon--symbol" role="radio" aria-checked="true" data-mood="excited" aria-label="Excited">sentiment_excited</button></div></div>
+    <div class="worksheet-section__body">
+      <div class="worksheet-row"><span class="worksheet-row__slot worksheet-row__slot--note">Keep.</span><div class="worksheet-row__content"><n-textarea size="{{size}}" label="Keep — what to keep doing" show-label="false" bare rows="1" resize-handle="none" name="review-keep" value="Short daily notes"></n-textarea></div></div>
+      <div class="worksheet-row"><span class="worksheet-row__slot worksheet-row__slot--note">Problem.</span><div class="worksheet-row__content"><n-textarea size="{{size}}" label="Problem — what got in the way" show-label="false" bare rows="1" resize-handle="none" name="review-problem" value="Too many context switches"></n-textarea></div></div>
+      <div class="worksheet-row"><span class="worksheet-row__slot worksheet-row__slot--note">Try.</span><div class="worksheet-row__content"><n-textarea size="{{size}}" label="Try — what to try next" show-label="false" bare rows="1" resize-handle="none" name="review-try"></n-textarea></div></div>
+    </div>
+  </section>{{/sectionsNote}}
+</form>
+</n-worksheet>
+</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Worksheet</code> Pattern:</p>
+              <div class="content-layout__composition-tree">
+                <n-code mode="read" actions="copy" language="Plain Text" label="Worksheet composition tree" copy-label="Copy Worksheet composition tree">Worksheet Pattern&#10;├─ Component: Textarea&#10;├─ Component: Checkbox&#10;├─ Component: Icon&#10;├─ Component: Button&#10;├─ Capability: focus-visible&#10;├─ Capability: keyboard-navigation&#10;├─ Capability: form-validation&#10;├─ Capability: interaction/reorder-handle&#10;├─ Capability: surface/row-surface&#10;└─ Capability: surface/state</n-code>
+              </div>
+            </div>
+            <div class="content-layout__composition-block content-layout__flow">
+              <div class="content-layout__flow" data-pattern-composition-detail="variants">
+                <h3 class="content-layout__subheading">Variants</h3>
+                <p class="content-layout__intent">Named variants from the pattern guide.</p>
+                <div class="doc-overview-grid">
+                  <div class="doc-overview-card">
+                    <h3>Time Box</h3>
+                    <p>kind=schedule. Fixed-slot rows with pinned hour labels and editable task cells; the body is a height-capped scroll window.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>Priority</h3>
+                    <p>kind=priority. Fixed-slot rows with pinned rank numbers; the editable content reorders while the numbers stay.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>Brain Dump</h3>
+                    <p>kind=checklist. Whole-row reorder with a checkbox mark plus editable free-text rows.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>Daily Review</h3>
+                    <p>kind=note. Two-column rows — a persistent prompt label (Keep, Problem, Try) plus an n-textarea answer — with an interactive sentiment mood scale in the header; no reorder.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>Planner Worksheet</h3>
+                    <p>A product-level composition that stacks the section kinds into one planning surface with a user-selectable border rule (rows or grid).</p>
+
+
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Worksheet preview examples">
+            <section class="preview-table" aria-labelledby="worksheet-default-preview-title">
+              <h4 id="worksheet-default-preview-title" class="typography-title-16 preview-table__heading">Default composition</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Worksheet default composition preview">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Preview</th>
+                      <td><div class="data-table__preview-items">
+                        <n-worksheet data-pattern-adopt>
+                        <form class="worksheet" data-size="16" data-border-radius="16" data-divider-style="solid" data-rule="grid" aria-label="Daily planning worksheet">
+                          <section class="worksheet-section" data-kind="schedule" data-reorder-handle="auto-hide" data-reorder-anchor="content" aria-labelledby="worksheet-schedule-title-worksheet-preview" style="--worksheet-schedule-block-size: var(--container-240);">
+                            <div class="worksheet-section__title"><h3 class="worksheet-section__heading" id="worksheet-schedule-title-worksheet-preview">Time Box</h3></div>
+                            <div class="worksheet-section__body">
+                              <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>9</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 9 o’clock block">drag_indicator</button><n-textarea size="16" label="9 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-09" value="Deep work: catalog fixes"></n-textarea></div></div>
+                              <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>10</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 10 o’clock block">drag_indicator</button><n-textarea size="16" label="10 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-10" value="Design review"></n-textarea></div></div>
+                              <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>11</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 11 o’clock block">drag_indicator</button><n-textarea size="16" label="11 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-11"></n-textarea></div></div>
+                              <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>12</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 12 o’clock block">drag_indicator</button><n-textarea size="16" label="12 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-12" value="Lunch"></n-textarea></div></div>
+                              <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>13</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 13 o’clock block">drag_indicator</button><n-textarea size="16" label="13 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-13"></n-textarea></div></div>
+                              <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>14</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder 14 o’clock block">drag_indicator</button><n-textarea size="16" label="14 o’clock time box" show-label="false" bare rows="1" resize-handle="none" name="time-14" value="Ship release notes"></n-textarea></div></div>
+                            </div>
+                          </section>
+                          <section class="worksheet-section" data-kind="priority" data-reorder-handle="auto-hide" data-reorder-anchor="content" aria-labelledby="worksheet-priority-title-worksheet-preview">
+                            <div class="worksheet-section__title"><h3 class="worksheet-section__heading" id="worksheet-priority-title-worksheet-preview">Priority</h3></div>
+                            <div class="worksheet-section__body">
+                              <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>1.</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder priority 1">drag_indicator</button><n-textarea size="16" label="Priority 1" show-label="false" bare rows="1" resize-handle="none" name="priority-1" value="Publish catalog pages"></n-textarea></div></div>
+                              <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>2.</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder priority 2">drag_indicator</button><n-textarea size="16" label="Priority 2" show-label="false" bare rows="1" resize-handle="none" name="priority-2" value="Review Foundation direction"></n-textarea></div></div>
+                              <div class="worksheet-row"><span class="worksheet-row__slot" data-reorder-fixed-slot>3.</span><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder priority 3">drag_indicator</button><n-textarea size="16" label="Priority 3" show-label="false" bare rows="1" resize-handle="none" name="priority-3"></n-textarea></div></div>
+                            </div>
+                          </section>
+                          <section class="worksheet-section" data-kind="checklist" data-reorder-handle="auto-hide" aria-labelledby="worksheet-checklist-title-worksheet-preview">
+                            <div class="worksheet-section__title"><h3 class="worksheet-section__heading" id="worksheet-checklist-title-worksheet-preview">Brain Dump</h3></div>
+                            <div class="worksheet-section__body">
+                              <div class="worksheet-row"><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder brain dump row 1">drag_indicator</button><n-checkbox size="16" label="Brain dump 1 complete" show-label="false" name="brain-dump-1-done"></n-checkbox><n-textarea size="16" label="Brain dump 1" show-label="false" bare rows="1" resize-handle="none" name="brain-dump-1" value="Capture release note"></n-textarea></div></div>
+                              <div class="worksheet-row"><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder brain dump row 2">drag_indicator</button><n-checkbox size="16" label="Brain dump 2 complete" show-label="false" name="brain-dump-2-done"></n-checkbox><n-textarea size="16" label="Brain dump 2" show-label="false" bare rows="1" resize-handle="none" name="brain-dump-2" value="Rename token draft"></n-textarea></div></div>
+                              <div class="worksheet-row"><div class="worksheet-row__content"><button type="button" class="worksheet-row__reorder-handle icon" aria-label="Reorder brain dump row 3">drag_indicator</button><n-checkbox size="16" label="Brain dump 3 complete" show-label="false" name="brain-dump-3-done"></n-checkbox><n-textarea size="16" label="Brain dump 3" show-label="false" bare rows="1" resize-handle="none" name="brain-dump-3"></n-textarea></div></div>
+                            </div>
+                          </section>
+                          <section class="worksheet-section" data-kind="note" aria-labelledby="worksheet-note-title-worksheet-preview">
+                            <div class="worksheet-section__title"><h3 class="worksheet-section__heading" id="worksheet-note-title-worksheet-preview">Daily Review</h3><div class="worksheet-mood" role="radiogroup" aria-label="Daily mood"><button type="button" class="worksheet-mood__option icon icon--symbol" role="radio" aria-checked="false" data-mood="dissatisfied" aria-label="Dissatisfied">sentiment_dissatisfied</button><button type="button" class="worksheet-mood__option icon icon--symbol" role="radio" aria-checked="false" data-mood="satisfied" aria-label="Satisfied">sentiment_satisfied</button><button type="button" class="worksheet-mood__option icon icon--symbol" role="radio" aria-checked="true" data-mood="excited" aria-label="Excited">sentiment_excited</button></div></div>
+                            <div class="worksheet-section__body">
+                              <div class="worksheet-row"><span class="worksheet-row__slot worksheet-row__slot--note">Keep.</span><div class="worksheet-row__content"><n-textarea size="16" label="Keep — what to keep doing" show-label="false" bare rows="1" resize-handle="none" name="review-keep" value="Short daily notes"></n-textarea></div></div>
+                              <div class="worksheet-row"><span class="worksheet-row__slot worksheet-row__slot--note">Problem.</span><div class="worksheet-row__content"><n-textarea size="16" label="Problem — what got in the way" show-label="false" bare rows="1" resize-handle="none" name="review-problem" value="Too many context switches"></n-textarea></div></div>
+                              <div class="worksheet-row"><span class="worksheet-row__slot worksheet-row__slot--note">Try.</span><div class="worksheet-row__content"><n-textarea size="16" label="Try — what to try next" show-label="false" bare rows="1" resize-handle="none" name="review-try"></n-textarea></div></div>
+                            </div>
+                          </section>
+                        </form>
+                        </n-worksheet>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Properties</th>
+                      <td>
+                        <dl class="data-table__preview-props" aria-label="Worksheet default pattern properties">
+                              <div><dt>sections=</dt><dd>schedule,priority,checklist,note</dd></div>
+                              <div><dt>size=</dt><dd>16</dd></div>
+                              <div><dt>borderRadius=</dt><dd>16</dd></div>
+                              <div><dt>dividerStyle=</dt><dd>solid</dd></div>
+                              <div><dt>rule=</dt><dd>grid</dd></div>
+                            </dl>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Worksheet relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Built with</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Worksheet built with references">
+                      <a href="../components/textarea.html"><n-tag>Textarea</n-tag></a>
+                      <a href="../components/checkbox.html"><n-tag>Checkbox</n-tag></a>
+                      <a href="../components/icon.html"><n-tag>Icon</n-tag></a>
+                      <a href="../components/button.html"><n-tag>Button</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Related patterns</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Worksheet related patterns references">
+                      <n-tag>Form</n-tag>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="worksheet-pattern-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <strong id="worksheet-pattern-api-title" class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Worksheet Pattern</strong>
+              <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Pattern API describes composition and product-owned configuration. It does not introduce a custom element.</span>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+              <table class="data-table recipe-api__table" aria-label="Worksheet Pattern API reference">
+                <colgroup>
+                  <col data-width="content">
+                  <col data-width="fill">
+                  <col data-width="fill">
+                </colgroup>
+                <thead>
+                  <tr><th scope="col">API</th><th scope="col">Type / value</th><th scope="col">Responsibility</th></tr>
+                </thead>
+                <tbody>
+                <tr>
+                  <td><code>sections</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value"><code>schedule</code></span> <span class="recipe-api__value"><code>priority</code></span> <span class="recipe-api__value"><code>checklist</code></span> <span class="recipe-api__value"><code>note</code></span></td>
+                  <td>Ordered list of section kinds the worksheet stacks (one .worksheet-section per kind, each carrying data-kind). The Playground exposes it as a multi-select so every kind can be compared in one preview.</td>
+                </tr>
+                <tr>
+                  <td><code>size</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                  <td>Size 14, 16, or 18 anchors the base text and coordinates padding, internal spacing, and related anatomy. An omitted size follows the nearest size context, else 16, and is the context of the omitted Textarea and Checkbox in its rows.</td>
+                </tr>
+                <tr>
+                  <td><code>borderRadius</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value"><code>0</code></span> <span class="recipe-api__value"><code>8</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>24</code></span></td>
+                  <td>Shared section frame border radius. The default is 16 and the class API is data-border-radius on .worksheet.</td>
+                </tr>
+                <tr>
+                  <td><code>dividerStyle</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>solid</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>dashed</code></span> <span class="recipe-api__value"><code>none</code></span></td>
+                  <td>Shared internal separator style. The default is solid and the class API is data-divider-style on .worksheet.</td>
+                </tr>
+                <tr>
+                  <td><code>rule</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>rows</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>grid</code></span></td>
+                  <td>User-selectable border on the .worksheet surface (data-rule). Both keep the outer frame and horizontal row dividers (--border-a40 / --border-a20); grid adds the vertical column rule between the leading slot and the content, rows omits it.</td>
+                </tr>
+                <tr>
+                  <td><code>label</code></td>
+                  <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Worksheet</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Pattern-owned. Accessible name for the whole worksheet form or section.</td>
+                </tr>
+                <tr>
+                  <td><code>layout</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>stacked</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>columns</code></span></td>
+                  <td>Pattern-owned. Arrangement of sections. Use stacked on narrow surfaces and columns when scan width allows it.</td>
+                </tr>
+                <tr>
+                  <td><code>kind</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value"><code>priority</code></span> <span class="recipe-api__value"><code>checklist</code></span> <span class="recipe-api__value"><code>schedule</code></span> <span class="recipe-api__value"><code>note</code></span></td>
+                  <td>Section-owned. Structural section kind; it selects the row anatomy.</td>
+                </tr>
+                <tr>
+                  <td><code>rows</code></td>
+                  <td class="recipe-api__values"><code>number</code></td>
+                  <td>Section-owned. Fixed row count for static worksheets.</td>
+                </tr>
+                <tr>
+                  <td><code>labels</code></td>
+                  <td class="recipe-api__values"><code>string[]</code></td>
+                  <td>Section-owned. Visible start labels for kind=note.</td>
+                </tr>
+                <tr>
+                  <td><code>startTime / endTime / step</code></td>
+                  <td class="recipe-api__values"><code>string</code></td>
+                  <td>Section-owned. Schedule labels for kind=schedule. Time math remains product-owned.</td>
+                </tr>
+                <tr>
+                  <td><code>reorderHandle</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value"><code>none</code></span> <span class="recipe-api__value"><code>invisible</code></span> <span class="recipe-api__value"><code>auto-hide</code></span> <span class="recipe-api__value"><code>visible</code></span></td>
+                  <td>Section-owned. Set data-reorder-handle on the section. None fixes the order. Invisible allows dragging the row. Auto-hide reveals the handle on hover or keyboard focus, and visible keeps it drawn.</td>
+                </tr>
+                <tr>
+                  <td><code>reorderStyle</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>live</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>indicator</code></span></td>
+                  <td>Section-owned. Set data-reorder-style on the same section. Live moves the row during a drag. Indicator marks the proposed destination until release.</td>
+                </tr>
+                <tr>
+                  <td><code>dropDot</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>start</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>both</code></span> <span class="recipe-api__value"><code>none</code></span></td>
+                  <td>Section-owned. Set data-drop-dot on the same section. The dots of the line that shows where a held row in it will land, with reorder-style indicator: start, a dot at the line's start that names the level it lands at (the default); both, a dot at each end; none, the line alone. It is the Drop place line.</td>
+                </tr>
+                <tr>
+                  <td><code>slots</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value"><code>section-label</code></span> <span class="recipe-api__value"><code>section-actions</code></span> <span class="recipe-api__value"><code>slot</code></span> <span class="recipe-api__value"><code>reorder-handle</code></span> <span class="recipe-api__value"><code>content</code></span></td>
+                  <td>Pattern-owned. Named insertion points for composing product-owned worksheet sections inside the registered n-worksheet pattern host.</td>
+                </tr>
+                </tbody>
+              </table>
+            </n-table>
+          </section>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="worksheet-pattern-slots-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <strong id="worksheet-pattern-slots-title" class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Slots</strong>
+              <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Where the product's elements go, each with slot=&quot;name&quot;. A region shows only when its slot has content.</span>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+              <table class="data-table recipe-api__table" aria-label="Worksheet Pattern slots">
+                <colgroup>
+                  <col data-width="content">
+                  <col data-width="content">
+                  <col data-width="fill">
+                </colgroup>
+                <thead>
+                  <tr><th scope="col">Slot</th><th scope="col">Region</th><th scope="col">Responsibility</th></tr>
+                </thead>
+                <tbody>
+                <tr>
+                  <td><code>default</code></td>
+                  <td><code>div.worksheet__content</code></td>
+                  <td>Existing public components and product-owned content.</td>
+                </tr>
+                </tbody>
+              </table>
+            </n-table>
+          </section>
+        <section class="recipe-api__block content-layout__flow size-relations size-relations--pattern" data-size-relations data-size-relations-kind="pattern" aria-labelledby="worksheet-size-relations-title">
+            <div class="size-relations__heading">
+              <div>
+                <h3 id="worksheet-size-relations-title">Size Relations</h3>
+                <p class="content-layout__intent">Pattern-owned geometry and forwarded child-component sizes are shown separately. Relation names are metadata, not public props.</p>
+              </div>
+              <div class="size-relations__legend" aria-label="Size Relations ownership legend">
+                <n-tag size="14" data-size-relations-legend="owned">Pattern-owned</n-tag>
+                <n-tag size="14" data-size-relations-legend="forwarded">Forwarded child</n-tag>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+              <table class="data-table recipe-api__table size-relations__table" aria-label="Worksheet pattern Size Relations">
+                <colgroup>
+                  <col data-width="content">
+                  <col data-width="fill">
+                  <col data-width="fill">
+                  <col data-width="fill">
+                  <col data-width="fill">
+                </colgroup>
+                <thead>
+                  <tr><th scope="col">Public size</th><th scope="col">Anchor</th><th scope="col">Pattern-owned geometry</th><th scope="col">Forwarded child sizes</th><th scope="col">Invariants</th></tr>
+                </thead>
+                <tbody>
+            <tr data-size-relations-row data-size="14">
+             <th scope="row"><code>14</code></th>
+             <td><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="textTypography">
+            <code>textTypography</code>
+            <code>body-14-style</code>
+            <span class="size-relations__family">body · strict</span>
+
+          </div></td>
+             <td data-size-relations-column="owned"><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="padding">
+            <code>padding</code>
+            <code>--spacing-12</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div></td>
+             <td data-size-relations-column="forwarded"><span class="size-relations__empty">None.</span></td>
+              <td rowspan="3" class="size-relations__invariants"><div class="size-relations__invariant"><code>activationTarget</code><code>--target-size-32</code></div></td>
+           </tr>
+        <tr data-size-relations-row data-size="16">
+             <th scope="row"><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></th>
+             <td><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="textTypography">
+            <code>textTypography</code>
+            <code>body-16-style</code>
+            <span class="size-relations__family">body · strict</span>
+
+          </div></td>
+             <td data-size-relations-column="owned"><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="padding">
+            <code>padding</code>
+            <code>--spacing-16</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div></td>
+             <td data-size-relations-column="forwarded"><span class="size-relations__empty">None.</span></td>
+
+           </tr>
+        <tr data-size-relations-row data-size="18">
+             <th scope="row"><code>18</code></th>
+             <td><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="textTypography">
+            <code>textTypography</code>
+            <code>body-18-style</code>
+            <span class="size-relations__family">body · strict</span>
+
+          </div></td>
+             <td data-size-relations-column="owned"><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="padding">
+            <code>padding</code>
+            <code>--spacing-20</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div></td>
+             <td data-size-relations-column="forwarded"><span class="size-relations__empty">None.</span></td>
+
+           </tr>
+                </tbody>
+              </table>
+            </n-table>
+          </section>
+
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

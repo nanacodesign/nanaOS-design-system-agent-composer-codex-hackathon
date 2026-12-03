@@ -1,0 +1,329 @@
+{
+  "_generated": "Generated from src/components/progress/progress.recipe.ts. Do not edit by hand.",
+  "name": "Progress",
+  "tag": "n-progress",
+  "description": "Progress bar or ring for determinate and indeterminate task status.",
+  "version": "1.1.0",
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "default": "neutral",
+      "description": "neutral keeps the System indicator and track; brand uses Brand primary on the recessed surface."
+    },
+    {
+      "name": "value",
+      "attribute": "value",
+      "type": "string",
+      "default": "0",
+      "description": "Current numeric value. Empty string renders the indeterminate state."
+    },
+    {
+      "name": "min",
+      "attribute": "min",
+      "type": "string",
+      "default": "0",
+      "description": "Minimum value."
+    },
+    {
+      "name": "max",
+      "attribute": "max",
+      "type": "string",
+      "default": "100",
+      "description": "Maximum value."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "Progress",
+      "description": "Progress label. Visible above the bar; with circular it stays the accessible name but is visually hidden."
+    },
+    {
+      "name": "showValue",
+      "attribute": "show-value",
+      "type": "boolean",
+      "default": true,
+      "description": "Show the formatted percentage value: above the bar, or beside the ring with circular."
+    },
+    {
+      "name": "circular",
+      "attribute": "circular",
+      "type": "boolean",
+      "default": false,
+      "description": "Draws a compact ring at the Spinner 16 geometry instead of the bar, for toolbars and other tight rows."
+    },
+    {
+      "name": "ringSize",
+      "attribute": "ring-size",
+      "type": [
+        "16",
+        "40"
+      ],
+      "default": "16",
+      "description": "Diameter of the circular ring in pixels. 16 sits in a toolbar row with the value beside it; 40 stands over a picture being uploaded, with the value inside the ring. Applies with circular."
+    },
+    {
+      "name": "width",
+      "attribute": "width",
+      "type": [
+        "bounded",
+        "full"
+      ],
+      "default": "bounded",
+      "description": "bounded keeps the bar within its 320 toolbar width; full stretches it across the available space, for a result list or a reading lane."
+    }
+  ],
+  "slots": {},
+  "tokens": {},
+  "states": [
+    "progressing",
+    "complete",
+    "indeterminate",
+    "reduced-motion"
+  ],
+  "variants": {
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "width": [
+      "bounded",
+      "full"
+    ],
+    "ringSize": [
+      "16",
+      "40"
+    ],
+    "state": [
+      "progressing",
+      "complete",
+      "indeterminate"
+    ]
+  },
+  "defaults": {
+    "appearance": "neutral",
+    "value": "0",
+    "min": "0",
+    "max": "100",
+    "label": "Progress",
+    "showValue": "true",
+    "circular": "false",
+    "ringSize": "16",
+    "width": "bounded"
+  },
+  "capabilities": {
+    "interaction": {
+      "nativeControl": "progressbar",
+      "stateSync": [
+        "data-progressing",
+        "data-complete",
+        "data-indeterminate",
+        "aria-valuenow",
+        "aria-valuemin",
+        "aria-valuemax"
+      ]
+    },
+    "motion": {
+      "loop": {
+        "hook": "keyframe-loop",
+        "semantic": "loop-pulse-1500"
+      },
+      "reducedMotion": "instant"
+    }
+  },
+  "examples": {
+    "brand-appearance": {
+      "title": "brand",
+      "html": "<n-progress appearance=\"brand\" label=\"Upload progress\" value=\"56\"></n-progress>",
+      "webComponentHtml": "<n-progress appearance=\"brand\" label=\"Upload progress\" value=\"56\"></n-progress>"
+    },
+    "width-bounded": {
+      "title": "width=bounded",
+      "html": "<n-progress width=\"bounded\" label=\"Use the colour the machine recommends\" value=\"68\"></n-progress>",
+      "webComponentHtml": "<n-progress width=\"bounded\" label=\"Use the colour the machine recommends\" value=\"68\"></n-progress>"
+    },
+    "width-full": {
+      "title": "width=full",
+      "html": "<n-progress width=\"full\" label=\"Use the colour the machine recommends\" value=\"68\"></n-progress>",
+      "webComponentHtml": "<n-progress width=\"full\" label=\"Use the colour the machine recommends\" value=\"68\"></n-progress>"
+    },
+    "circular": {
+      "title": "circular",
+      "html": "<n-progress circular label=\"Context usage\" value=\"24\"></n-progress>",
+      "webComponentHtml": "<n-progress circular label=\"Context usage\" value=\"24\"></n-progress>"
+    },
+    "circular-40": {
+      "title": "ring-size 40",
+      "html": "<n-progress circular ring-size=\"40\" label=\"Uploading\" value=\"56\"></n-progress>",
+      "webComponentHtml": "<n-progress circular ring-size=\"40\" label=\"Uploading\" value=\"56\"></n-progress>"
+    },
+    "default": {
+      "title": "Label",
+      "html": "<n-progress label=\"Upload progress\" value=\"56\"></n-progress>",
+      "webComponentHtml": "<n-progress label=\"Upload progress\" value=\"56\"></n-progress>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Root uses role='progressbar'.",
+      "Determinate progress exposes aria-valuenow, aria-valuemin, and aria-valuemax.",
+      "Indeterminate progress omits aria-valuenow and uses [data-indeterminate].",
+      "Visible label text identifies the task represented by the bar; circular keeps the label only as the progressbar's accessible name."
+    ]
+  },
+  "constraints": [
+    "appearance=brand changes only the indicator to --brand-color-primary and the bar track to --background-dim2; the circular ring track keeps the Spinner's --border-a20. Labels and values retain System foregrounds. The omitted or neutral appearance preserves existing paint.",
+    "width=bounded keeps the bar at most --container-320 wide, the toolbar measure; width=full lets it fill its container, so a list of results or a bar in a reading lane reads across the whole line. The ring ignores width.",
+    "Use Progress when task progress is known or can be represented as indeterminate; use Spinner for compact unknown loading, and Slider when the user sets the value.",
+    "Expose boolean status through presence attributes.",
+    "Determinate fill transitions inline-size with the --enter-200 intent; the indeterminate sweep uses the --loop-pulse-1500 repeating intent and inherits the app loop pace independently.",
+    "Reduced motion removes transition timing and indeterminate travel.",
+    "circular replaces the track with a 16px ring and a 2px stroke, the Spinner 16 geometry, filling clockwise from the top. The label stays the progressbar's accessible name but is visually hidden; showValue sets the percentage beside the ring. Indeterminate rings pulse with the shared Loading pulse (--loop-pulse-1500), the pulse Skeleton uses, instead of travelling.",
+    "Inside another control, such as an icon-only Button, set aria-hidden on a circular Progress and give the control an accessible name that carries the value.",
+    "Components reference semantic tokens only — never primitives."
+  ],
+  "semantics": {
+    "root": {
+      "element": "div",
+      "class": "progress",
+      "requiredAttributes": [
+        "role='progressbar'",
+        "aria-valuemin",
+        "aria-valuemax",
+        "aria-valuenow when determinate"
+      ]
+    },
+    "label": {
+      "element": "span",
+      "class": "progress__label"
+    },
+    "value": {
+      "element": "span",
+      "class": "progress__value"
+    },
+    "track": {
+      "element": "div",
+      "class": "progress__track"
+    },
+    "indicator": {
+      "element": "div",
+      "class": "progress__indicator"
+    },
+    "ring": {
+      "element": "svg",
+      "class": "progress__ring",
+      "requiredAttributes": [
+        "aria-hidden='true'"
+      ]
+    }
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "progress"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-progress"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "appearance",
+        "selector": "n-progress",
+        "attribute": "appearance",
+        "renders": null
+      },
+      {
+        "option": "value",
+        "selector": "n-progress",
+        "attribute": "value",
+        "renders": null
+      },
+      {
+        "option": "min",
+        "selector": "n-progress",
+        "attribute": "min",
+        "renders": null
+      },
+      {
+        "option": "max",
+        "selector": "n-progress",
+        "attribute": "max",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-progress",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "showValue",
+        "selector": "n-progress",
+        "attribute": "show-value",
+        "renders": null
+      },
+      {
+        "option": "circular",
+        "selector": "n-progress",
+        "attribute": "circular",
+        "renders": null
+      },
+      {
+        "option": "ringSize",
+        "selector": "n-progress",
+        "attribute": "ring-size",
+        "renders": null
+      },
+      {
+        "option": "width",
+        "selector": "n-progress",
+        "attribute": "width",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Progress: The consumer controls the value; Progress exposes determinate and indeterminate status as a bar or, with circular, as a compact ring.",
+        "signals": [
+          "progress",
+          "progress-bar",
+          "progressbar",
+          "loading-bar"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Root uses role='progressbar'.",
+        "when": null
+      },
+      {
+        "check": "Determinate progress exposes aria-valuenow, aria-valuemin, and aria-valuemax.",
+        "when": null
+      },
+      {
+        "check": "Indeterminate progress omits aria-valuenow and uses [data-indeterminate].",
+        "when": null
+      },
+      {
+        "check": "n-progress matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "progress"
+    ]
+  }
+}

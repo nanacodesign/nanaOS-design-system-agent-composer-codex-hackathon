@@ -1,0 +1,106 @@
+<!-- The Footer Preview. The first table is the default composition the
+     pattern page generated before this file existed, kept as it was; the
+     second holds a baseline with a menu as plain markup a product can copy. -->
+<section class="content-layout__section" id="examples">
+  <h2>Preview</h2>
+  <div class="content-layout__examples recipe-preview-examples" aria-label="Footer preview examples">
+  <section class="preview-table" aria-labelledby="footer-default-preview-title">
+    <h4 id="footer-default-preview-title" class="typography-title-16 preview-table__heading">Default composition</h4>
+    <n-table class="content-layout__breakout" data-lane="1200">
+      <table class="data-table data-table--preview" aria-label="Footer default composition preview">
+        <tbody>
+          <tr>
+            <th scope="row">Preview</th>
+            <td><div class="data-table__preview-items">
+              <n-footer data-pattern-adopt>
+              <footer class="footer" data-regions="directory,baseline" data-baseline-layout="center" data-directory-list-height="320" aria-label="Product footer" data-appearance="neutral">
+
+
+                  </footer>
+              </n-footer>
+            </div></td>
+          </tr>
+          <tr>
+            <th scope="row">Properties</th>
+            <td>
+              <dl class="data-table__preview-props" aria-label="Footer default pattern properties">
+                    <div><dt>appearance=</dt><dd>neutral</dd></div>
+                    <div><dt>regions=</dt><dd>directory,baseline</dd></div>
+                    <div><dt>baseline-layout=</dt><dd>center</dd></div>
+                    <div><dt>baselineSlotCount=</dt><dd>3</dd></div>
+                    <div><dt>directoryColumnCount=</dt><dd>3</dd></div>
+                    <div><dt>directoryColumnSize=</dt><dd>content</dd></div>
+                    <div><dt>directoryListHeight=</dt><dd>320</dd></div>
+                    <div><dt>directoryColumnItemCount=</dt><dd>1</dd></div>
+                    <div><dt>leading-divider=</dt><dd>false</dd></div>
+                    <div><dt>background=</dt><dd>false</dd></div>
+                  </dl>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </n-table>
+    </section>
+    <section class="preview-table footer-baseline-menu" aria-labelledby="footer-baseline-menu-preview-title">
+      <h4 id="footer-baseline-menu-preview-title" class="typography-title-16 preview-table__heading">A baseline with a menu</h4>
+      <p class="preview-table__note">The baseline region alone: a text slot with the copyright line and a link slot that is the footer menu. The menu is a <code>nav</code> with its own name, and its links are Button links at size 14. It is plain markup, so nothing waits for a script: the frames hold only nanaos.css and this markup. Copy it from <code>patterns/footer/examples/footer.html</code>, or <code>footer.tsx</code> for React, where <code>SiteFooter</code> writes the same markup from props with no client boundary and no adapter.</p>
+      <n-table class="content-layout__breakout" data-lane="1200">
+        <table class="data-table data-table--preview" aria-label="Footer baseline with a menu examples">
+          <tbody>
+            <tr><th scope="row">On the page</th><td><div data-footer-baseline-menu-example>
+<footer class="footer" data-appearance="neutral" data-regions="baseline" data-baseline-layout="space-between" data-leading-divider="true">
+  <div class="footer__baseline">
+    <div class="footer__baseline-slot" data-slot-type="text">
+      <div class="footer__baseline-items">
+        <span class="footer__baseline-item typography-label-14">© 2026 Your product</span>
+      </div>
+    </div>
+    <nav class="footer__baseline-slot" data-slot-type="link" aria-label="Footer, on the page">
+      <div class="footer__baseline-items">
+        <a class="button button--link button--14 button--rectangle" href="#privacy"><span class="button__label">Privacy</span></a>
+        <a class="button button--link button--14 button--rectangle" href="#terms"><span class="button__label">Terms</span></a>
+        <a class="button button--link button--14 button--rectangle" href="#contact"><span class="button__label">Contact</span></a>
+      </div>
+    </nav>
+  </div>
+</footer>
+            </div></td></tr>
+            <tr><th scope="row">Without script</th><td><div data-no-script-frames data-title="Footer, a baseline with a menu" data-columns="1" data-padding="0">
+              <template id="footer-baseline-menu-static">
+<footer class="footer" data-appearance="neutral" data-regions="baseline" data-baseline-layout="space-between" data-leading-divider="true">
+  <div class="footer__baseline">
+    <div class="footer__baseline-slot" data-slot-type="text">
+      <div class="footer__baseline-items">
+        <span class="footer__baseline-item typography-label-14">© 2026 Your product</span>
+      </div>
+    </div>
+    <nav class="footer__baseline-slot" data-slot-type="link" aria-label="Footer">
+      <div class="footer__baseline-items">
+        <a class="button button--link button--14 button--rectangle" href="#privacy"><span class="button__label">Privacy</span></a>
+        <a class="button button--link button--14 button--rectangle" href="#terms"><span class="button__label">Terms</span></a>
+        <a class="button button--link button--14 button--rectangle" href="#contact"><span class="button__label">Contact</span></a>
+      </div>
+    </nav>
+  </div>
+</footer>
+              </template>
+              <pre><code data-no-script-code></code></pre>
+            </div></td></tr>
+            <tr><th scope="row">360px window</th><td><div data-no-script-frames data-template="#footer-baseline-menu-static" data-title="Footer, a baseline with a menu, 360px window" data-inline-size="360" data-padding="0"></div></td></tr>
+            <tr><th scope="row">React</th><td><pre><code>import { SiteFooter } from "./footer";
+
+&lt;SiteFooter
+  copyright="© 2026 Your product"
+  menu={[
+    { href: "/privacy", label: "Privacy" },
+    { href: "/terms", label: "Terms" },
+    { href: "/contact", label: "Contact" },
+  ]}
+  menuLabel="Footer"
+/&gt;</code></pre></td></tr>
+          </tbody>
+        </table>
+      </n-table>
+    </section>
+  </div>
+</section>

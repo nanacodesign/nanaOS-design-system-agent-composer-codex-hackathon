@@ -1,0 +1,44 @@
+name: Feature request
+description: Propose a new component, pattern or token, or a change to an existing one.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the idea. Agreeing on the shape of a change here first saves work on the pull request.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - A component
+        - A pattern
+        - Tokens or foundations
+        - The catalog
+        - The package or its tools
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you are trying to build, and what stops you today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Your proposal
+      description: How the change would work, for example its props, markup or tokens.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: Examples from other design systems, sketches or screenshots.

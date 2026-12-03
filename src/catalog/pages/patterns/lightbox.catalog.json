@@ -1,0 +1,55 @@
+{
+  "kind": "pattern",
+  "group": "patterns",
+  "slug": "lightbox",
+  "title": "Lightbox",
+  "description": "Image and video inspection, captions, and gallery navigation composed with Dialog.",
+  "heroLede": "Open an image or video, browse its gallery, and return to the reading flow.",
+  "dataPage": "patterns-lightbox",
+  "output": "catalog/patterns/lightbox.html",
+  "source": [
+    "src/patterns/lightbox/lightbox.guide.json",
+    "src/patterns/lightbox/lightbox.mjs",
+    "src/patterns/lightbox/lightbox-example.mjs",
+    "src/patterns/lightbox/lightbox-example.css",
+    "catalog/preview/live-preview-adapters/lightbox.js"
+  ],
+  "metaTags": [
+    "id: patterns-lightbox",
+    "src/patterns/lightbox/"
+  ],
+  "preview": {
+    "section": "examples",
+    "chrome": "playground",
+    "source": [
+      "src/patterns/lightbox/lightbox-example.mjs",
+      "catalog/preview/live-preview-adapters/lightbox.js"
+    ],
+    "livePreview": {
+      "adapter": "lightbox"
+    },
+    "controls": [
+      {
+        "name": "paginationKind",
+        "label": "paginationKind",
+        "type": "radio",
+        "default": "counter",
+        "options": [
+          {
+            "value": "counter",
+            "label": "counter"
+          },
+          {
+            "value": "numbered",
+            "label": "numbered"
+          }
+        ]
+      }
+    ]
+  },
+  "sections": {
+    "source": "src/catalog/pages/patterns/lightbox.sections.html",
+    "head": "src/catalog/pages/patterns/lightbox.head.html"
+  },
+  "toc": "auto"
+}

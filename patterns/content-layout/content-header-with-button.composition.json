@@ -1,0 +1,88 @@
+{
+  "id": "g32/display:fluid-28-64/tag:14/body:16/button:14",
+  "name": "Design system profile overview",
+  "description": "A fluid Display profile header with topic tags, a publication date, and a Button.",
+  "category": "display",
+  "purpose": [
+    "design system profile",
+    "profile overview",
+    "content header"
+  ],
+  "gap": "32",
+  "slots": [
+    {
+      "id": "composition-item-1",
+      "line": 0,
+      "kind": "typography",
+      "role": "display",
+      "scale": "fluid-28-64",
+      "foreground": "default",
+      "element": "strong",
+      "contentKey": "display"
+    },
+    {
+      "id": "composition-item-2",
+      "line": 1,
+      "kind": "component",
+      "role": "tag",
+      "size": "14",
+      "props": {
+        "count": "3",
+        "surface": "filled",
+        "emphasis": "dim1",
+        "shape": "round",
+        "size": "14",
+        "startIcon": "none",
+        "endIcon": "none"
+      },
+      "contentKey": "tag"
+    },
+    {
+      "id": "composition-item-3",
+      "line": 2,
+      "kind": "typography",
+      "role": "body",
+      "size": "16",
+      "foreground": "default",
+      "element": "span",
+      "contentKey": "body"
+    },
+    {
+      "id": "composition-item-4",
+      "line": 3,
+      "kind": "component",
+      "role": "button",
+      "size": "14",
+      "props": {
+        "as": "button",
+        "type": "button",
+        "href": "#how-to-use-text-composition",
+        "surface": "outlined",
+        "shape": "rectangle",
+        "size": "14",
+        "slots": "label end-icon",
+        "icon": "arrow_forward",
+        "startIcon": "arrow_forward",
+        "endIcon": "arrow_outward",
+        "destructive": false,
+        "disabled": false
+      },
+      "contentKey": "button"
+    }
+  ],
+  "copy": {
+    "display": "Design system profile overview",
+    "tag": "Systems · Components · Patterns",
+    "body": "Published 2026-04-30",
+    "button": "Linkedin"
+  },
+  "keywords": [
+    "design system profile",
+    "profile overview",
+    "fluid Display",
+    "fluid-28-64",
+    "tag-14",
+    "body-16",
+    "button-14"
+  ]
+}

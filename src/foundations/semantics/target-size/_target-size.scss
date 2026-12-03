@@ -1,0 +1,12 @@
+// =============================================================================
+// Target Size Semantics — interactive target anchors
+// These define INTENT. Rules/ layer ENFORCES them.
+// =============================================================================
+
+:root {
+  // Default system floor (above WCAG 2.5.8 AA's 24px minimum).
+  --target-size-32: var(--size-32);
+
+  // Enhanced activation area for controls that intentionally need more room.
+  --target-size-44: var(--size-44);
+}

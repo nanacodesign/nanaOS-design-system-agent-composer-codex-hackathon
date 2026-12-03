@@ -1,0 +1,83 @@
+// =============================================================================
+// Background Semantic Tokens — Surface colors only
+//
+// dim scale numbers represent hierarchy/order, NOT literal lightness values.
+// dim1–dim10 form a monotonic recession ladder. Each rung is 2% L further
+// from `--background-default` in Light and 4% L further in Dark, so one rung
+// reads with about the same strength in both themes and a consumer names a
+// single rung for both. set the ladder's length.
+// Interactive emphasis surfaces (primary action, destructive action) live in
+// _action.scss — this file is surfaces only.
+//
+// light-dark() pairs: (light, dark) — resolved via color-scheme.
+//
+// Brand scopes never repaint this ladder; canvases and planes stay System.
+// Seed-tinted dim tones are opt-in product paint.
+// =============================================================================
+
+:root {
+  --background-default:      light-dark(var(--white),      var(--neutral-20));
+  --background-inverse:      light-dark(var(--black),      var(--neutral-90));
+  --background-inverse-dim1: light-dark(var(--neutral-30), var(--neutral-90));
+  --background-inverse-dim2: light-dark(var(--neutral-40), var(--neutral-80));
+
+  --background-dim1:         light-dark(var(--neutral-98), var(--neutral-24));
+  --background-dim2:         light-dark(var(--neutral-96), var(--neutral-28));
+  --background-dim3:         light-dark(var(--neutral-94), var(--neutral-32));
+  --background-dim4:         light-dark(var(--neutral-92), var(--neutral-36));
+  --background-dim5:         light-dark(var(--neutral-90), var(--neutral-40));
+  --background-dim6:         light-dark(var(--neutral-88), var(--neutral-44));
+  --background-dim7:         light-dark(var(--neutral-86), var(--neutral-48));
+  --background-dim8:         light-dark(var(--neutral-84), var(--neutral-52));
+  --background-dim9:         light-dark(var(--neutral-82), var(--neutral-56));
+  --background-dim10:        light-dark(var(--neutral-80), var(--neutral-60));
+
+  // Text highlight — the plane under `mark`. A translucent tint of the bright
+  // yellow (L 74 Light, L 80 Dark), so it stays legible on cards and fills
+  // as well as on the canvas. The same yellow in every appearance: there is
+  // no Brand role.
+  --background-highlight:    light-dark(var(--yellow-74-a28), var(--yellow-80-a16));
+
+  // Highlight steps for annotated text. current is the highlight the reader is
+  // on (the same yellow, stronger); locked is text the author has locked
+  // (purple); conflict is a highlight that overlaps locked text (red).
+  // --foreground-default stays at the Body tier (Lc 75) on each of the four
+  // over background-default and dim1. Hue alone never carries the kind: the
+  // consumer adds a second cue (a line, an icon, or words).
+  --background-highlight-current:   light-dark(var(--yellow-74-a48), var(--yellow-80-a36));
+  --background-highlight-locked:    light-dark(var(--purple-56-a14), var(--purple-81-a20));
+  --background-highlight-conflict:  light-dark(var(--red-53-a20),    var(--red-80-a30));
+
+  // Control handle — the sliding knob of a switch (and future slider). Like
+  // the scrim it does NOT use light-dark(): the handle must stay white in
+  // both themes so it reads as a physical object riding ON the track surface
+  // rather than a surface that flips with the page. Track colors carry the
+  // theme; the handle stays constant. See.
+  --background-thumb:        var(--white);
+
+  // Overlay scrim — the dimming veil painted by the backdrop capability
+  // (dialog / drawer / mobile sidebar). Unlike the tokens above it does NOT
+  // use light-dark(): the scrim must stay the same dark veil in both themes so
+  // it always recedes the page rather than washing a dark page toward gray.
+  // The blur is preserved; dim intensity is the scrim ALPHA, carried by the
+  // pre-composed level tokens below, not by element opacity. See.
+  --background-scrim:        var(--black);
+
+  // Scrim intensity levels — opaque scrim color mixed down to its alpha share
+  // so the blur or floating shadow shows through. Number mirrors the alpha.
+  --background-scrim-a08: color-mix(in oklab, var(--background-scrim) var(--opacity-8), transparent);
+  --background-scrim-a10: color-mix(in oklab, var(--background-scrim) var(--opacity-10), transparent);
+  --background-scrim-a12: color-mix(in oklab, var(--background-scrim) var(--opacity-12), transparent);
+  --background-scrim-a20: color-mix(in oklab, var(--background-scrim) var(--opacity-20), transparent);
+  --background-scrim-a32: color-mix(in oklab, var(--background-scrim) var(--opacity-32), transparent);
+  --background-scrim-a40: color-mix(in oklab, var(--background-scrim) var(--opacity-40), transparent);
+  --background-scrim-a64: color-mix(in oklab, var(--background-scrim) var(--opacity-64), transparent);
+  --background-scrim-a80: color-mix(in oklab, var(--background-scrim) var(--opacity-80), transparent);
+
+  // The base background, translucent: --background-default at 80% in both
+  // themes, for a surface that lets what is behind it read through while its
+  // own content stays opaque (Dialog's glass popup over its blurred scrim, the
+  // copy Tree carries while a row is dragged). The number is the alpha, as in
+  // the scrim and border alphas; only 80 exists.
+  --background-a80: color-mix(in oklab, var(--background-default) var(--opacity-80), transparent);
+}

@@ -1,0 +1,229 @@
+// =============================================================================
+// Breadcrumb Component
+// Hierarchical navigation with animated background hover states.
+// =============================================================================
+
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/interaction/scroll-edge" as scroll-edge;
+@use "../../rules/focus-visible.rules" as focus;
+@use "../../rules/target-size.rules" as target;
+
+.breadcrumb {
+  @include typography.label-16-style;
+
+  --breadcrumb-truncate-item-max-inline-size: 14ch;
+
+  // A composition may set the trail's type and rhythm through
+  // --breadcrumb-font-size, --breadcrumb-line-height and --breadcrumb-gap,
+  // and its items' box through --breadcrumb-item-min-block-size,
+  // --breadcrumb-item-padding-block, --breadcrumb-item-padding-inline-start,
+  // --breadcrumb-item-padding-inline-end and --breadcrumb-separator-font-size
+  // (Top Bar: a notes app's 14 text, 24 items, 6 inside their ends and a 13
+  // separator); unset, the label-16 trail stays.
+  font-size: var(--breadcrumb-font-size, var(--font-size-16));
+  line-height: var(--breadcrumb-line-height, var(--line-height-10));
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--breadcrumb-gap, var(--spacing-4));
+  min-width: 0;
+  position: relative;
+  color: var(--foreground-dim1);
+  isolation: isolate;
+}
+
+.breadcrumb::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: var(--spacing-0);
+  inset-block-start: var(--spacing-0);
+  width: var(--breadcrumb-indicator-width, var(--dimension-0));
+  height: var(--breadcrumb-indicator-height, var(--dimension-0));
+  border-radius: var(--border-radius-6);
+  background: var(--state-hover-background);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(
+    var(--breadcrumb-indicator-x, var(--dimension-0)),
+    var(--breadcrumb-indicator-y, var(--dimension-0)),
+    0
+  );
+  transition:
+    transform var(--enter-200),
+    width var(--enter-200),
+    height var(--enter-200),
+    opacity var(--enter-200);
+  z-index: 0;
+}
+
+.breadcrumb[data-indicator-active]::before {
+  opacity: 1;
+}
+
+// truncate (ellipsis or fade) keeps the trail on one line: the labels shrink
+// to their cap and the trail clips what still cannot fit. The clip reaches
+// --spacing-4 (the keyboard ring's 2px width plus its 2px offset) past the
+// trail's box, so a focused link or overflow trigger shows its whole ring, the
+// first link's start edge included, and a clip never scrolls the trail to a
+// focused item.
+.breadcrumb:is([data-truncate="ellipsis"], [data-truncate="fade"]) {
+  flex-wrap: nowrap;
+  max-inline-size: var(--container-full);
+  overflow: clip;
+  overflow-clip-margin: var(--spacing-4);
+}
+
+.breadcrumb:is([data-truncate="ellipsis"], [data-truncate="fade"]) > :where(a, span:not(.breadcrumb__separator, .breadcrumb__overflow)) {
+  display: block;
+  flex: 0 1 auto;
+  justify-content: flex-start;
+  max-inline-size: var(--breadcrumb-truncate-item-max-inline-size);
+}
+
+// A capped label ends in an ellipsis, or fades its end where n-breadcrumb
+// marks it as running past its cap (Scroll Edge text edge).
+.breadcrumb[data-truncate="ellipsis"] > :where(a, span:not(.breadcrumb__separator, .breadcrumb__overflow)) {
+  @include scroll-edge.text-ellipsis;
+}
+
+.breadcrumb[data-truncate="fade"] > :where(a, span:not(.breadcrumb__separator, .breadcrumb__overflow)) {
+  @include scroll-edge.text-fade;
+}
+
+// A mask also hides the item's focus ring, which paints outside its box, so a
+// focused item drops its fade while the ring shows (WCAG 2.4.7).
+.breadcrumb[data-truncate="fade"] > :where(a, span:not(.breadcrumb__separator, .breadcrumb__overflow)):focus-visible {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.breadcrumb:is([data-truncate="ellipsis"], [data-truncate="fade"]) > :first-child {
+  flex-shrink: 0;
+  max-inline-size: none;
+}
+
+.breadcrumb:is([data-truncate="ellipsis"], [data-truncate="fade"]) > .breadcrumb__separator {
+  flex-shrink: 0;
+}
+
+.breadcrumb > :where(a, span:not(.breadcrumb__separator, .breadcrumb__overflow)),
+.breadcrumb__overflow-trigger {
+  @include focus.enforce-focus-visible;
+  @include target.enforce-target-size;
+
+  display: inline-flex;
+  align-items: center;
+  // A truncated item is a block (its label ends in an ellipsis or a fade):
+  // its line still stands in the middle of a taller item (Top Bar's 24).
+  align-content: center;
+  justify-content: center;
+  min-block-size: var(--breadcrumb-item-min-block-size, auto);
+  padding-block: var(--breadcrumb-item-padding-block, var(--spacing-4));
+  padding-inline-start: var(--breadcrumb-item-padding-inline-start, var(--spacing-8));
+  padding-inline-end: var(--breadcrumb-item-padding-inline-end, var(--spacing-8));
+  border-radius: var(--border-radius-6);
+  color: inherit;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition:
+    background-color var(--enter-200),
+    color var(--enter-200),
+    box-shadow var(--enter-200),
+    border-color var(--enter-200);
+  position: relative;
+  z-index: 1;
+}
+
+.breadcrumb > a,
+.breadcrumb__overflow-trigger {
+  cursor: pointer;
+}
+
+.breadcrumb > a:hover,
+.breadcrumb > a:focus-visible,
+.breadcrumb__overflow-trigger:hover,
+.breadcrumb__overflow-trigger:focus-visible {
+  background: var(--state-hover-background);
+  color: var(--foreground-default);
+}
+
+.breadcrumb[data-indicator-active] > a:hover,
+.breadcrumb[data-indicator-active] > a:focus-visible,
+.breadcrumb[data-indicator-active] .breadcrumb__overflow-trigger:hover,
+.breadcrumb[data-indicator-active] .breadcrumb__overflow-trigger:focus-visible {
+  background: transparent;
+  box-shadow: none;
+}
+
+.breadcrumb--underline > a:hover,
+.breadcrumb--underline > a:focus-visible,
+.breadcrumb--underline .breadcrumb__overflow-trigger:hover,
+.breadcrumb--underline .breadcrumb__overflow-trigger:focus-visible {
+  text-decoration-line: underline;
+  text-underline-offset: 0.16em;
+}
+
+.breadcrumb > [aria-current="page"],
+.breadcrumb__item[aria-current="page"] {
+  color: var(--foreground-default);
+  font-weight: var(--font-weight-500);
+}
+
+.breadcrumb__separator {
+  // a11y-contrast: decorative separator; aria-hidden in the component contract.
+  color: var(--foreground-dim6);
+  font-size: var(--breadcrumb-separator-font-size, inherit);
+  position: relative;
+  z-index: 1;
+}
+
+.breadcrumb__overflow {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.breadcrumb__overflow-trigger {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+.breadcrumb__overflow-count {
+  @include typography.label-14-style;
+
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 50%;
+  margin-block-end: var(--spacing-4);
+  padding-block: var(--spacing-6);
+  padding-inline-start: var(--spacing-10);
+  padding-inline-end: var(--spacing-10);
+  border-radius: var(--border-radius-6);
+  background: var(--background-dim3);
+  color: var(--foreground-default);
+  box-shadow: var(--shadow-floating);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(var(--spacing-1));
+  transition:
+    opacity var(--enter-200),
+    transform var(--enter-200);
+  white-space: nowrap;
+  z-index: 3;
+}
+
+.breadcrumb__overflow:hover .breadcrumb__overflow-count,
+.breadcrumb__overflow:focus-within .breadcrumb__overflow-count,
+.breadcrumb__overflow-trigger:hover + .breadcrumb__overflow-count,
+.breadcrumb__overflow-trigger:focus-visible + .breadcrumb__overflow-count {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

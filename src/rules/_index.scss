@@ -1,0 +1,18 @@
+// =============================================================================
+// Rules — the system's non-optional rules. All components MUST comply.
+//
+// Most rules expose mixins only (no direct CSS output); components @include
+// them. The exceptions emit at load: color-scheme maps :root[data-theme] to
+// the `color-scheme` property globally, surface-elevation emits data-surface
+// levels and focus-modality emits the pointer-modality suppressor. The
+// focus-modality rule is deliberately not forwarded here; only the rules entries
+// load it, so it never re-emits in a later layer.
+// =============================================================================
+
+@forward "target-size.rules";
+@forward "text-entry-size.rules";
+@forward "contrast.rules";
+@forward "focus-visible.rules";
+@forward "reduced-motion.rules";
+@forward "color-scheme.rules";
+@forward "surface-elevation.rules";

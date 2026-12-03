@@ -1,0 +1,198 @@
+// =============================================================================
+// Resize Frame Component
+// One subject in a dashed frame a person resizes, by pointer or keys, to see
+// how the subject answers a narrower, wider, shorter or taller room.
+// orientation says what moves: the width, the height or both. handle says
+// what a person drags: the browser's own resize grip in the body's end
+// corner, as the catalog frames had before Resize Frame and as Textarea has,
+// or a pill grip on each edge it moves, drawn by the resize handle
+// capability as Split View's separator and Sidebar's resize bar
+// are. The corner is the default: a frame draws it unless
+// data-handle="edge", so a host before it upgrades draws it too.
+//
+//   n-resize-frame[orientation][handle]
+//     > div.resize-frame[data-orientation][data-handle][data-padding][data-dragging]
+//         > div.resize-frame__body        (the subject; scrolls, an inline-size container)
+//         > div.resize-frame__handle[role=separator][data-axis=x]   (edge: the end edge)
+//             > span.resize-frame__grip
+//         > div.resize-frame__handle[role=separator][data-axis=y]   (edge: the bottom edge)
+//             > span.resize-frame__grip
+//         > div.resize-frame__handle[role=separator][data-axis]     (corner: the keys' focus stop)
+// =============================================================================
+
+@use "../../capabilities/interaction/resize-handle" as resize-handle;
+@use "../../rules/focus-visible.rules" as focus;
+
+// The padding steps the padding input offers.
+$resize-frame-paddings: (0, 8, 16, 24);
+
+// The host takes its line. The corner's grip stands inside the frame and
+// needs no room. An edge grip's strip stands half outside the frame, so a
+// host with handle="edge" keeps half the strip (6 of 12, 16 of the coarse
+// pointer's 32) free after the frame's end edge and below its bottom edge,
+// and the strip stays inside the host, even at its widest.
+n-resize-frame {
+  display: block;
+  box-sizing: border-box;
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+}
+
+n-resize-frame[handle="edge"]:not([orientation="vertical"]) {
+  padding-inline-end: var(--spacing-6);
+}
+
+n-resize-frame[handle="edge"]:is([orientation="vertical"], [orientation="both"]) {
+  padding-block-end: var(--spacing-6);
+}
+
+// The frame: its width is the element's, never wider than its line.
+.resize-frame {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: var(--resize-frame-width, var(--container-full));
+  max-inline-size: var(--container-full);
+}
+
+// The body: the dashed edge shows where the frame ends. It scrolls what does
+// not fit, and a subject's container queries answer its width. Its height is
+// the frame's when one is set, else its subject's.
+.resize-frame__body {
+  box-sizing: border-box;
+  container-type: inline-size;
+  min-inline-size: var(--dimension-0);
+  block-size: var(--resize-frame-height, auto);
+  overflow: auto;
+  padding: var(--spacing-16);
+  border: var(--border-width-1) dashed var(--border-a40);
+  border-radius: var(--border-radius-8);
+}
+
+// While the height resizes, the frame never stands under min-height.
+.resize-frame:is([data-orientation="vertical"], [data-orientation="both"]) > .resize-frame__body {
+  min-block-size: var(--resize-frame-min-height, auto);
+}
+
+// border=false: no dashed edge, for a subject with its own edge or one that
+// stands for a screen; the grips still mark the frame's edges.
+.resize-frame[data-border="false"] > .resize-frame__body {
+  border-style: none;
+}
+
+@each $padding in $resize-frame-paddings {
+  .resize-frame[data-padding="#{$padding}"] > .resize-frame__body {
+    padding: var(--spacing-#{$padding});
+  }
+}
+
+// ── Edge grips ──────────────────────────────────────────────────────────────
+// The resize handle capability draws them: the pill, its states and keyboard
+// focus. The dashed edge already marks where the frame ends, so the strip
+// draws its line only for keyboard focus. Each strip stands on its edge, half
+// outside it, as Sidebar's resize bar stands on its panel's edge. Right to
+// left, the end edge is on the left.
+@include resize-handle.handle(".resize-frame__handle", ".resize-frame__grip", $line-shows: focus);
+
+.resize-frame[data-handle="edge"] > .resize-frame__handle {
+  position: absolute;
+}
+
+.resize-frame[data-handle="edge"] > .resize-frame__handle[data-axis="x"] {
+  inset-block: var(--spacing-0);
+  inset-inline-end: var(--spacing-0);
+  inline-size: var(--spacing-12);
+  translate: 50% 0;
+}
+
+.resize-frame[data-handle="edge"] > .resize-frame__handle[data-axis="x"]:dir(rtl) {
+  translate: -50% 0;
+}
+
+.resize-frame[data-handle="edge"] > .resize-frame__handle[data-axis="y"] {
+  inset-inline: var(--spacing-0);
+  inset-block-end: var(--spacing-0);
+  block-size: var(--spacing-12);
+  translate: 0 50%;
+}
+
+// A touch needs the 32px target, as Split View's separator gets.
+@media (pointer: coarse) {
+  n-resize-frame[handle="edge"]:not([orientation="vertical"]) {
+    padding-inline-end: var(--spacing-16);
+  }
+
+  n-resize-frame[handle="edge"]:is([orientation="vertical"], [orientation="both"]) {
+    padding-block-end: var(--spacing-16);
+  }
+
+  .resize-frame[data-handle="edge"] > .resize-frame__handle[data-axis="x"] {
+    inline-size: var(--target-size-32);
+  }
+
+  .resize-frame[data-handle="edge"] > .resize-frame__handle[data-axis="y"] {
+    block-size: var(--target-size-32);
+  }
+}
+
+// While an edge is held the frame keeps its resize cursor, text is not
+// selected, and the subject (a preview frame) cannot take the pointer.
+.resize-frame[data-dragging] {
+  user-select: none;
+}
+
+.resize-frame[data-dragging="x"] {
+  cursor: col-resize;
+}
+
+.resize-frame[data-dragging="y"] {
+  cursor: row-resize;
+}
+
+.resize-frame[data-dragging] > .resize-frame__body {
+  pointer-events: none;
+}
+
+// ── Corner ──────────────────────────────────────────────────────────────────
+// The browser draws its own resize grip in the body's end corner and moves
+// it; n-resize-frame takes each size it asks for. The axis follows
+// orientation. Every frame but handle="edge" draws it: the default.
+.resize-frame:not([data-handle="edge"]) > .resize-frame__body {
+  resize: horizontal;
+}
+
+.resize-frame[data-orientation="vertical"]:not([data-handle="edge"]) > .resize-frame__body {
+  resize: vertical;
+}
+
+.resize-frame[data-orientation="both"]:not([data-handle="edge"]) > .resize-frame__body {
+  resize: both;
+}
+
+// The corner's focus stop lies over the grip and lets the pointer through to
+// it. It draws nothing but the keyboard ring around the corner.
+.resize-frame:not([data-handle="edge"]) > .resize-frame__handle {
+  position: absolute;
+  inset-block-end: var(--spacing-0);
+  inset-inline-end: var(--spacing-0);
+  inline-size: var(--dimension-16);
+  block-size: var(--dimension-16);
+  pointer-events: none;
+}
+
+.resize-frame:not([data-handle="edge"]) > .resize-frame__handle::before {
+  content: none;
+}
+
+.resize-frame:not([data-handle="edge"]) > .resize-frame__handle[role="separator"] {
+  @include focus.enforce-focus-visible;
+}
+
+@media (forced-colors: active) {
+  .resize-frame:not([data-handle="edge"]) > .resize-frame__handle[role="separator"] {
+    @include focus.focus-ring-when-keyboard {
+      &:focus-visible {
+        outline-color: Highlight;
+      }
+    }
+  }
+}

@@ -1,0 +1,663 @@
+// =============================================================================
+// Drawer Component
+// shadcn/Base UI anatomy translated to nanaOS:
+// viewport + backdrop + popup → optional swipe handle + content.
+// The viewport is portaled; the n-drawer host remains beside its trigger.
+// =============================================================================
+
+@use "../../capabilities/surface/container-style" as container-style;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../foundations/base/mixins" as mixins;
+@use "../../foundations/base/functions" as foundation;
+@use "../../capabilities/overlay/backdrop" as overlayBackdrop;
+@use "../../capabilities/overlay/content";
+@use "../../rules/focus-visible.rules" as *;
+@use "../../capabilities/interaction/scroll-axis" as scroll-axis;
+@use "../../capabilities/motion/edge-slide" as edge-slide;
+
+n-drawer {
+  display: contents;
+}
+
+// Until the host renders (before its tag is defined, or while it defers
+// hydration), its light DOM would show in the page's flow. The open markup a
+// server writes is the exception: the open host holding the Drawer's own class
+// markup (.drawer-viewport, its backdrop and its popup, each with data-open).
+// With the stylesheet alone it draws the open Drawer: the sheet at its side and
+// size, and the scrim over the page, which takes the page's presses.
+n-drawer:is(:not(:defined), [defer-hydration]) {
+  display: none;
+}
+
+n-drawer[open]:is(:not(:defined), [defer-hydration]):has(> .drawer-viewport) {
+  display: contents;
+}
+
+n-drawer[open]:is(:not(:defined), [defer-hydration]) > :not(.drawer-viewport) {
+  display: none;
+}
+
+.drawer-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: none;
+  pointer-events: none;
+}
+
+.drawer-viewport[data-open],
+.drawer-viewport[data-ending-style] {
+  display: block;
+}
+
+.drawer-viewport[data-modal][data-open] {
+  pointer-events: auto;
+}
+
+.drawer-viewport[data-ending-style] {
+  pointer-events: none;
+}
+
+.drawer-backdrop {
+  @include overlayBackdrop.base;
+}
+
+.drawer-backdrop[data-open] {
+  @include overlayBackdrop.open;
+}
+
+.drawer-backdrop[data-starting-style] {
+  @include overlayBackdrop.starting-open;
+}
+
+.drawer-backdrop[data-ending-style] {
+  @include overlayBackdrop.closing;
+}
+
+.drawer-backdrop[data-swiping] {
+  transition: none;
+}
+
+.drawer-popup {
+  --drawer-swipe-offset: 0px;
+
+  position: fixed;
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  min-inline-size: var(--dimension-0);
+  min-block-size: var(--dimension-0);
+  color: var(--foreground-default);
+  overflow: hidden;
+  pointer-events: auto;
+  will-change: transform;
+
+  // The sheet's slide is the shared Edge Slide: its own size from its edge,
+  // in on --enter-300 (or --enter-500), out on --exit-200.
+  @include edge-slide.exit;
+
+  @include enforce-focus-visible;
+
+  @include container-style.container("plain");
+}
+
+.drawer-popup[data-swipe-direction="right"] {
+  inset-block: 0;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  inline-size: var(--drawer-side-width);
+  border-top-left-radius: var(--border-radius-16);
+  border-bottom-left-radius: var(--border-radius-16);
+
+  @include edge-slide.away("right");
+}
+
+.drawer-popup[data-swipe-direction="left"] {
+  inset-block: 0;
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  inline-size: var(--drawer-side-width);
+  border-top-right-radius: var(--border-radius-16);
+  border-bottom-right-radius: var(--border-radius-16);
+
+  @include edge-slide.away("left");
+}
+
+:dir(rtl) .drawer-popup[data-swipe-direction="right"] {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+
+:dir(rtl) .drawer-popup[data-swipe-direction="left"] {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.drawer-popup[data-floating][data-swipe-direction="right"] {
+  inset-block: var(--spacing-8);
+  inset-inline-end: var(--spacing-8);
+  border-radius: var(--border-radius-16);
+}
+
+.drawer-popup[data-floating][data-swipe-direction="left"] {
+  inset-block: var(--spacing-8);
+  inset-inline-start: var(--spacing-8);
+  border-radius: var(--border-radius-16);
+}
+
+// size="fluid-90" sets the sheet's bound to 90% of the window, so
+// every side and floating rule below reads it through the same variables and
+// the page stays in view beside or above the sheet.
+.drawer-popup[data-size="fluid-90"] {
+  --drawer-side-width: var(--drawer-side-width-fluid-90);
+  --drawer-bottom-height: var(--drawer-bottom-height-fluid-90);
+}
+
+// size="720" is the bound for editing a related record: inside the sheet's
+// 24 insets a Form keeps the 600 its two columns of fields need, and the page
+// stays in view beside the sheet. The same variables, so every side and
+// floating rule below reads it.
+.drawer-popup[data-size="720"] {
+  --drawer-side-width: min(var(--container-full), var(--container-720));
+  --drawer-bottom-height: min(var(--container-full), var(--container-720));
+}
+
+// A Drawer opened from inside a 720 sheet keeps its own bound. Custom
+// properties inherit, so the nested host takes the default bound back before
+// its runtime copies the value to its portaled viewport; its own size rule
+// and an authored value on it still win.
+.drawer-popup[data-size="720"] n-drawer {
+  --drawer-side-width: min(var(--container-full), var(--container-400));
+  --drawer-bottom-height: min(var(--container-full), var(--container-400));
+}
+
+// A floating sheet sits 8 in from its own edge, so on a window narrower than
+// the side width plus two insets it takes the window minus both insets: the
+// far edge keeps its 8 too, instead of the sheet crossing it. Before the
+// fullscreen rules, whose auto size wins at the same weight.
+.drawer-popup[data-floating]:is([data-swipe-direction="right"], [data-swipe-direction="left"]) {
+  inline-size: min(var(--drawer-side-width), var(--container-full) - 2 * var(--spacing-8));
+}
+
+:dir(rtl) .drawer-popup[data-floating][data-swipe-direction="right"] {
+  inset-inline-start: var(--spacing-8);
+  inset-inline-end: auto;
+}
+
+:dir(rtl) .drawer-popup[data-floating][data-swipe-direction="left"] {
+  inset-inline-start: auto;
+  inset-inline-end: var(--spacing-8);
+}
+
+.drawer-popup[data-swipe-direction="bottom"] {
+  inset-inline: 0;
+  inset-block-end: 0;
+  max-block-size: var(--drawer-bottom-height);
+  block-size: var(--drawer-snap-size, auto);
+  border-start-start-radius: var(--border-radius-16);
+  border-start-end-radius: var(--border-radius-16);
+
+  @include edge-slide.away("bottom");
+}
+
+.drawer-popup[data-swipe-direction="top"] {
+  inset-inline: 0;
+  inset-block-start: 0;
+  max-block-size: var(--drawer-bottom-height);
+  block-size: var(--drawer-snap-size, auto);
+  border-end-start-radius: var(--border-radius-16);
+  border-end-end-radius: var(--border-radius-16);
+
+  @include edge-slide.away("top");
+}
+
+.drawer-popup[data-floating][data-swipe-direction="bottom"] {
+  inset-inline: var(--spacing-8);
+  inset-block-end: var(--spacing-8);
+  border-radius: var(--border-radius-16);
+}
+
+.drawer-popup[data-floating][data-swipe-direction="top"] {
+  inset-inline: var(--spacing-8);
+  inset-block-start: var(--spacing-8);
+  border-radius: var(--border-radius-16);
+}
+
+.drawer-popup[data-snap-points] {
+  max-block-size: var(--container-full);
+}
+
+// The same for a bottom or top sheet on a short window, and for its tallest
+// snap point, which asks for the whole window height.
+.drawer-popup[data-floating]:is([data-swipe-direction="bottom"], [data-swipe-direction="top"]) {
+  max-block-size: min(var(--drawer-bottom-height), var(--container-full) - 2 * var(--spacing-8));
+}
+
+.drawer-popup[data-floating][data-snap-points] {
+  max-block-size: calc(var(--container-full) - 2 * var(--spacing-8));
+}
+
+// Fullscreen: the sheet is the page. It reaches from the edge it opens at to
+// the opposite edge, with square corners; floating keeps the 8 inset on every
+// side and its rounded corners. Snap points still size a bottom or top sheet,
+// so a snapping sheet keeps its leading corners.
+.drawer-popup[data-size="fullscreen"]:is([data-swipe-direction="right"], [data-swipe-direction="left"]) {
+  inset-inline: var(--spacing-0);
+  inline-size: auto;
+  border-radius: var(--border-radius-0);
+}
+
+.drawer-popup[data-size="fullscreen"]:is([data-swipe-direction="bottom"], [data-swipe-direction="top"]):not([data-snap-points]) {
+  inset-block: var(--spacing-0);
+  max-block-size: none;
+  border-radius: var(--border-radius-0);
+}
+
+.drawer-popup[data-size="fullscreen"][data-floating]:is([data-swipe-direction="right"], [data-swipe-direction="left"]) {
+  inset-inline: var(--spacing-8);
+  border-radius: var(--border-radius-16);
+}
+
+.drawer-popup[data-size="fullscreen"][data-floating]:is([data-swipe-direction="bottom"], [data-swipe-direction="top"]):not([data-snap-points]) {
+  inset-block: var(--spacing-8);
+  border-radius: var(--border-radius-16);
+}
+
+// A 720 sheet is the page where the window cannot show the page beside it:
+// under the 1200 breakpoint less than 480 of the page would be left, so a left
+// or right sheet reaches both edges with square corners, as a fullscreen sheet
+// does (amended). Floating keeps its 8 insets and its corners.
+@media (width < #{foundation.breakpoint("1200")}) {
+  .drawer-popup[data-size="720"]:not([data-floating]):is([data-swipe-direction="right"], [data-swipe-direction="left"]) {
+    inset-inline: var(--spacing-0);
+    inline-size: auto;
+    border-radius: var(--border-radius-0);
+  }
+}
+
+// A phone's keyboard meets a side sheet at the window's bottom edge.
+// A browser that keeps the page above its keyboard (Chrome for iOS) shortens
+// the window while the keyboard is up and gives the height back only after it
+// has lowered, so the sheet draws no edge there: square bottom corners, no
+// bottom keyline, and a floating sheet reaches the edge. The sheet reads as
+// running on under the keyboard, and growing back to full height moves no
+// edge. After the fullscreen rules, whose corners it overrides.
+.drawer-popup[data-soft-keyboard][data-swipe-axis="x"]:is([data-swipe-direction="left"], [data-swipe-direction="right"]) {
+  border-bottom-color: transparent;
+  border-bottom-left-radius: var(--border-radius-0);
+  border-bottom-right-radius: var(--border-radius-0);
+}
+
+.drawer-popup[data-soft-keyboard][data-floating][data-swipe-axis="x"] {
+  inset-block-end: var(--spacing-0);
+}
+
+.drawer-popup[data-open] {
+  @include edge-slide.enter;
+}
+
+// A fullscreen sheet crosses the whole window and a fluid-90 sheet 90% of it,
+// so both enter on the longer presence step and leave on the drawer's
+// --exit-200. A swipe, the closing state and a snap-point
+// settle keep their own transitions.
+.drawer-popup[data-open]:is([data-size="fullscreen"], [data-size="fluid-90"]):not([data-swiping], [data-ending-style], [data-snap-points]) {
+  @include edge-slide.enter("slow");
+}
+
+.drawer-popup[data-open][data-snap-points] {
+  will-change: transform, block-size;
+  transition:
+    transform var(--enter-300),
+    block-size var(--panel-expand-500);
+}
+
+.drawer-popup[data-open][data-snap-points][data-snap-transition="collapse"] {
+  transition:
+    transform var(--enter-300),
+    block-size var(--panel-collapse-500);
+}
+
+.drawer-popup[data-open][data-swipe-direction="right"],
+.drawer-popup[data-open][data-swipe-direction="left"] {
+  transform: translateX(var(--drawer-swipe-offset));
+}
+
+.drawer-popup[data-open][data-swipe-direction="bottom"],
+.drawer-popup[data-open][data-swipe-direction="top"] {
+  transform: translateY(var(--drawer-swipe-offset));
+}
+
+.drawer-popup[data-starting-style][data-swipe-direction="right"],
+.drawer-popup[data-ending-style][data-swipe-direction="right"] {
+  @include edge-slide.away("right");
+}
+
+.drawer-popup[data-starting-style][data-swipe-direction="left"],
+.drawer-popup[data-ending-style][data-swipe-direction="left"] {
+  @include edge-slide.away("left");
+}
+
+.drawer-popup[data-starting-style][data-swipe-direction="bottom"],
+.drawer-popup[data-ending-style][data-swipe-direction="bottom"] {
+  @include edge-slide.away("bottom");
+}
+
+.drawer-popup[data-starting-style][data-swipe-direction="top"],
+.drawer-popup[data-ending-style][data-swipe-direction="top"] {
+  @include edge-slide.away("top");
+}
+
+.drawer-popup[data-floating][data-starting-style][data-swipe-direction="right"],
+.drawer-popup[data-floating][data-ending-style][data-swipe-direction="right"] {
+  transform: translateX(100dvw);
+}
+
+.drawer-popup[data-floating][data-starting-style][data-swipe-direction="left"],
+.drawer-popup[data-floating][data-ending-style][data-swipe-direction="left"] {
+  transform: translateX(-100dvw);
+}
+
+.drawer-popup[data-floating][data-starting-style][data-swipe-direction="bottom"],
+.drawer-popup[data-floating][data-ending-style][data-swipe-direction="bottom"] {
+  transform: translateY(100dvh);
+}
+
+.drawer-popup[data-floating][data-starting-style][data-swipe-direction="top"],
+.drawer-popup[data-floating][data-ending-style][data-swipe-direction="top"] {
+  transform: translateY(-100dvh);
+}
+
+.drawer-popup[data-ending-style] {
+  transition: transform var(--exit-200);
+}
+
+.drawer-popup[data-swiping],
+.drawer-popup[data-open][data-snap-points][data-swiping] {
+  user-select: none;
+  transition: none;
+}
+
+.drawer-content {
+  // The spacious overlay content regions, as Dialog.
+  @include content.regions(column, spacious);
+
+  flex: 1 1 auto;
+  min-inline-size: var(--dimension-0);
+  min-block-size: var(--dimension-0);
+  padding: var(--spacing-24);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+}
+
+.drawer-swipe-handle {
+  position: relative;
+  z-index: var(--z-raised);
+  flex: 0 0 auto;
+  align-self: center;
+  inline-size: var(--dimension-40);
+  block-size: var(--spacing-4);
+  margin-block-start: var(--spacing-12);
+  border-radius: var(--border-radius-800);
+  background: var(--background-dim4);
+  cursor: grab;
+  touch-action: none;
+}
+
+.drawer-swipe-handle:active {
+  cursor: grabbing;
+}
+
+.drawer-popup[data-swipe-direction="top"] .drawer-content,
+.drawer-popup[data-swipe-direction="left"] .drawer-content {
+  order: 1;
+}
+
+.drawer-popup[data-swipe-direction="top"] .drawer-swipe-handle {
+  order: 2;
+  margin-block-start: var(--spacing-0);
+  margin-block-end: var(--spacing-12);
+}
+
+.drawer-popup[data-swipe-direction="right"],
+.drawer-popup[data-swipe-direction="left"] {
+  flex-direction: row;
+}
+
+.drawer-popup[data-swipe-direction="right"] .drawer-swipe-handle,
+.drawer-popup[data-swipe-direction="left"] .drawer-swipe-handle {
+  align-self: center;
+  inline-size: var(--spacing-4);
+  block-size: var(--dimension-40);
+  margin-block-start: var(--spacing-0);
+  margin-inline-start: var(--spacing-12);
+}
+
+.drawer-popup[data-swipe-direction="left"] .drawer-swipe-handle {
+  order: 2;
+  margin-inline-start: var(--spacing-0);
+  margin-inline-end: var(--spacing-12);
+}
+
+// Header grid: the .drawer-heading Text Composition (title and description)
+// takes column 1, and the close button sits in a 24px second column on row 1
+// so its glyph lands on the content inset and centers on the title line.
+// Positioned, the header is the box the close button centers in.
+.drawer-header {
+  // Whether the header holds a heading, said once on the header and read by
+  // the close through a style query. Every header says it.
+  --_drawer-header-heading: none;
+
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, var(--track-1fr));
+  column-gap: var(--spacing-16);
+  row-gap: var(--spacing-0);
+  align-items: start;
+
+  @include content.head(spacious);
+}
+
+.drawer-header:has(> .drawer-heading) {
+  --_drawer-header-heading: present;
+}
+
+.drawer-header:has(> .drawer-close) {
+  grid-template-columns: minmax(0, var(--track-1fr)) var(--dimension-24);
+}
+
+.drawer-header > * {
+  grid-column: 1;
+}
+
+// A title with a description lends the header its two rows, so row 1 is the
+// title's ink alone and the close button centers on that line. The header
+// takes the head's 14 as its row gap, so the subgrid adds no margin.
+.drawer-header:has(> .drawer-heading > .drawer-title:not(.drawer-title--visually-hidden) + .drawer-description) {
+  row-gap: var(--spacing-14);
+}
+
+.drawer-header > .drawer-heading:has(> .drawer-title:not(.drawer-title--visually-hidden) + .drawer-description) {
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+
+.drawer-title {
+  @include typography.title-16-style;
+
+  margin: 0;
+  color: var(--foreground-default);
+}
+
+.drawer-description {
+  @include typography.body-14-style;
+
+  margin: 0;
+  color: var(--foreground-dim1);
+}
+
+// A Drawer that is a size region titles itself for its rows: with
+// data-size-context="16" on the host the title is Title 20 over a 16
+// description, with "18" Title 22 over 18, so a sheet of size-18 rows opens
+// under a title one rung larger than its rows. The host's attribute rides to
+// the portaled viewport, which is what these rules read; an ambient region
+// around the Drawer never resizes its head. No region keeps Title 16 over 14.
+// The head is a Text Composition whose roles carry .typography-* classes; the
+// selector outranks them wherever the utilities are emitted.
+.drawer-viewport[data-size-context="16"] .drawer-heading > .drawer-title {
+  @include typography.title-20-style;
+}
+
+.drawer-viewport[data-size-context="18"] .drawer-heading > .drawer-title {
+  @include typography.title-22-style;
+}
+
+.drawer-viewport[data-size-context="16"] .drawer-heading > .drawer-description {
+  @include typography.body-16-style;
+}
+
+.drawer-viewport[data-size-context="18"] .drawer-heading > .drawer-description {
+  @include typography.body-18-style;
+}
+
+// show-heading="false": the title leaves the layout and keeps naming the popup.
+.drawer-title--visually-hidden,
+.drawer-heading > .drawer-title--visually-hidden[data-composition-role] {
+  @include mixins.visually-hidden;
+}
+
+// The body is as tall as its content, so the actions sit right under it, as in
+// a Dialog, where a person finishing a short form looks for them. A body taller
+// than the sheet shrinks to it and scrolls, and the actions stay at the sheet's
+// bottom edge.
+.drawer-body {
+  @include typography.body-14-style;
+  // Its items sit 16 apart, and a Form pattern inside takes the same gap.
+  @include content.body(spacious);
+
+  flex: 0 1 auto;
+  min-block-size: var(--dimension-0);
+  color: var(--foreground-default);
+  @include scroll-axis.block;
+  overscroll-behavior: contain;
+}
+
+// Dismissive or secondary actions first, primary last.
+.drawer-actions {
+  @include content.actions(spacious);
+
+  flex: 0 0 auto;
+  margin: var(--spacing-0);
+}
+
+// A fullscreen body fills the sheet and is a column a single child can fill,
+// as a fluid-height Dialog's, so a list inside it scrolls under a fixed row;
+// its actions stay at the bottom edge.
+.drawer-popup[data-size="fullscreen"] .drawer-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+// A fullscreen sheet is the page on a narrow window, so at or under the 600
+// breakpoint its content insets 16, as a fullscreen Dialog. A Pane
+// is the sheet's whole content and keeps its own insets, so it stays edge to
+// edge.
+@media (width <= #{foundation.breakpoint("600")}) {
+  .drawer-popup[data-size="fullscreen"] .drawer-content:not([data-pane]) {
+    padding: var(--spacing-16);
+  }
+
+  // A left or right 720 sheet is the page there too.
+  .drawer-popup[data-size="720"]:is([data-swipe-direction="right"], [data-swipe-direction="left"]) .drawer-content:not([data-pane]) {
+    padding: var(--spacing-16);
+  }
+}
+
+// An unused footer adds no gap. The Web Component flags data-empty (it also
+// catches whitespace and hidden-only children); :empty covers static markup.
+.drawer-content .drawer-actions:empty,
+.drawer-content .drawer-actions[data-empty] {
+  display: none;
+}
+
+.drawer-close {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--target-size-44);
+  block-size: var(--target-size-44);
+  // The 44px target overlaps the inset and the 24px glyph lands on the
+  // content edge. Alone in the header, the 28px margin box is row 1.
+  margin: var(--spacing-negative-8);
+  padding: var(--spacing-0);
+  border: 0;
+  border-radius: var(--border-radius-8);
+  appearance: none;
+  background: transparent;
+  color: var(--foreground-dim1);
+  // A server's open markup may write the close as a link (a.drawer-close).
+  text-decoration: none;
+  cursor: pointer;
+
+  @include enforce-focus-visible;
+}
+
+// Beside a heading the close button sits on its line the way the Sidebar's
+// toggle sits on its heading's: centered on row 1 (the title's ink) and out of
+// flow, so it never sizes the row and the head keeps its 14, as Dialog.
+@container style(--_drawer-header-heading: present) {
+  .drawer-header > .drawer-close {
+    position: absolute;
+    inset: var(--spacing-0);
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    align-self: unsafe center;
+    justify-self: unsafe center;
+    margin: var(--spacing-0);
+  }
+}
+
+.drawer-close > .icon {
+  font-size: var(--dimension-24);
+}
+
+@media (hover: hover) {
+  .drawer-close:hover {
+    background: var(--state-hover-background);
+    color: var(--foreground-default);
+  }
+}
+
+.drawer-close:active {
+  background: var(--state-active-background);
+  color: var(--foreground-default);
+}
+
+// A Drawer holding a Pane: the Pane is the sheet's whole content,
+// so the regions' inset and gaps step aside and the Pane's own body scrolls.
+.drawer-content[data-pane] {
+  gap: var(--spacing-0);
+  padding: var(--spacing-0);
+}
+
+.drawer-content[data-pane] > .drawer-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-0);
+  overflow: hidden;
+}
+
+// A Drawer holding a Pane places this close in the Pane's close region, on the
+// head row's 32px line, so it reads as the panel's own control.
+.drawer-close[slot="close"] {
+  inline-size: var(--target-size-32);
+  block-size: var(--target-size-32);
+  margin: var(--spacing-0);
+}

@@ -1,0 +1,491 @@
+// =============================================================================
+// Code Component
+// Notion-style code surface with hover/focus actions, a contained searchable
+// language picker, clipboard feedback, and keyboard-scrollable content.
+// =============================================================================
+
+@use "../../foundations/base/mixins" as mixins;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../rules/focus-visible.rules" as focus-visible;
+@use "../../capabilities/interaction/scroll-axis" as scroll-axis;
+
+n-code {
+  display: block;
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  border-radius: var(--border-radius-16);
+}
+
+// Before the element renders (not defined yet, or waiting through
+// defer-hydration), its authored source is the block: the rendered read
+// surface's frame, padding, Mono 14 type and whitespace, on the same surface
+// rung the host already paints. The code reads as code at once, and nothing
+// moves when the script renders the toolbar and the highlighting. An edit
+// block keeps its lines unwrapped; a collapsible block takes its collapsed
+// height and scrolls, so it stays readable until its View code Button arrives.
+n-code:is(:not(:defined), [defer-hydration]) {
+  @include typography.mono-14-style;
+
+  box-sizing: border-box;
+  padding-block-start: var(--spacing-36);
+  padding-block-end: var(--spacing-36);
+  padding-inline-start: var(--spacing-24);
+  padding-inline-end: var(--spacing-24);
+  border: var(--border-width-1) solid var(--border-a10);
+  color: var(--foreground-default);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+n-code[mode="edit"]:is(:not(:defined), [defer-hydration]) {
+  overflow-x: auto;
+  overflow-wrap: normal;
+  white-space: pre;
+}
+
+n-code[collapsible]:not([collapsible="false"], [mode="edit"]):is(:not(:defined), [defer-hydration]) {
+  box-sizing: content-box;
+  block-size: var(--code-collapsed-block-size);
+  padding-block-start: var(--spacing-0);
+  padding-block-end: var(--spacing-0);
+  overflow-y: auto;
+}
+
+// The collapsed panel's block-start padding, inside the scrolling box.
+n-code[collapsible]:not([collapsible="false"], [mode="edit"]):is(:not(:defined), [defer-hydration])::before {
+  content: "";
+  display: block;
+  block-size: var(--spacing-36);
+}
+
+.code {
+  box-sizing: border-box;
+  position: relative;
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  // The a10 hairline keeps the block's shape where its automatic rung matches
+  // the page tone, as Light pages do; Dark separates by fill and keeps it quiet.
+  border: var(--border-width-1) solid var(--border-a10);
+  border-radius: var(--border-radius-16);
+  // Resting surface background is owned by the data-surface auto-leveling rule
+  //. Code carries data-surface in its rendered root so nested code
+  // blocks advance through the semantic surface ladder in both themes.
+  color: var(--foreground-default);
+}
+
+n-code[data-surface] > .code {
+  background: transparent;
+}
+
+.code__edit-surface {
+  position: relative;
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  border-radius: inherit;
+}
+
+.code[data-mode="read"] .code__scroll,
+.code[data-mode="edit"]
+  > .code__edit-surface
+  > :is(.code__edit-highlight, .code__editor) {
+  @include typography.mono-14-style;
+
+  box-sizing: border-box;
+  display: block;
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  margin: var(--spacing-0);
+  padding-block-start: var(--spacing-36);
+  padding-block-end: var(--spacing-36);
+  padding-inline-start: var(--spacing-24);
+  padding-inline-end: var(--spacing-24);
+  @include scroll-axis.both;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+
+.code[data-mode="read"] .code__scroll {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.code[data-mode="edit"]
+  > .code__edit-surface
+  > :is(.code__edit-highlight, .code__editor) {
+  white-space: pre;
+}
+
+.code[data-mode="read"] .code__scroll,
+.code[data-mode="edit"] > .code__edit-surface > .code__edit-highlight {
+  color: inherit;
+}
+
+.code[data-mode="read"] .code__scroll,
+.code[data-mode="edit"] > .code__edit-surface > .code__editor {
+  @include focus-visible.enforce-focus-visible;
+
+  @include scroll-axis.both;
+}
+
+.code__collapse-panel {
+  @include typography.mono-14-style;
+
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.code[data-collapsible] .code__collapse-panel {
+  block-size: var(--code-collapsed-block-size);
+  transition: block-size var(--panel-collapse-500);
+}
+
+.code[data-collapsible][data-expanded] .code__collapse-panel {
+  block-size: var(--panel-height);
+  transition: block-size var(--panel-expand-500);
+}
+
+.code[data-keyboard-activation] .code__collapse-panel {
+  transition: none;
+}
+
+.code__collapse-actions {
+  position: absolute;
+  inset-inline: var(--spacing-0);
+  inset-block-end: var(--spacing-0);
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding-block-start: var(--spacing-12);
+  padding-block-end: var(--spacing-12);
+  pointer-events: none;
+}
+
+.code[data-collapsible]:not([data-expanded]) .code__collapse-actions {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--background-default) 60%
+  );
+}
+
+.code__collapse-trigger {
+  background: var(--background-default);
+  pointer-events: auto;
+}
+
+.code__collapse-trigger:where(:hover, .is-hover) {
+  background: var(--state-hover-background);
+}
+
+.code__collapse-trigger:active {
+  background: var(--state-active-background);
+}
+
+.code__collapse-trigger:disabled {
+  background: transparent;
+}
+
+.code__edit-highlight {
+  position: absolute;
+  inset: var(--spacing-0);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.code[data-mode="edit"] > .code__edit-surface > .code__editor {
+  position: relative;
+  z-index: 1;
+  field-sizing: content;
+  color: transparent;
+  caret-color: var(--foreground-default);
+  resize: vertical;
+  -webkit-text-fill-color: transparent;
+}
+
+.code__content {
+  padding: var(--spacing-0);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+.code__highlight {
+  color: var(--syntax-foreground);
+}
+
+.code__highlight :is(.hljs-comment, .hljs-quote) {
+  color: var(--syntax-comment);
+}
+
+.code__highlight
+  :is(
+    .hljs-keyword,
+    .hljs-literal,
+    .hljs-deletion
+  ) {
+  color: var(--syntax-keyword);
+}
+
+.code__highlight :is(.hljs-string, .hljs-regexp, .hljs-addition),
+.code__highlight .hljs-meta .hljs-string {
+  color: var(--syntax-string);
+}
+
+.code__highlight :is(.hljs-number, .hljs-symbol, .hljs-bullet) {
+  color: var(--syntax-number);
+}
+
+.code__highlight
+  :is(
+    .hljs-title,
+    .hljs-function,
+    [class~="hljs-built_in"]
+  ) {
+  color: var(--syntax-function);
+}
+
+.code__highlight
+  :is(
+    .hljs-name,
+    .hljs-type,
+    .hljs-section,
+    [class~="hljs-title"][class~="class_"],
+    .hljs-selector-tag
+  ) {
+  color: var(--syntax-type);
+}
+
+.code__highlight
+  :is(
+    .hljs-selector-id,
+    .hljs-selector-class,
+    .hljs-attr,
+    .hljs-attribute,
+    .hljs-variable,
+    .hljs-template-variable,
+    .hljs-meta,
+    .hljs-doctag
+  ) {
+  color: var(--syntax-variable);
+}
+
+.code__toolbar {
+  position: absolute;
+  inset-block-start: var(--spacing-8);
+  inset-inline-end: var(--spacing-8);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding-block-start: var(--spacing-2);
+  padding-block-end: var(--spacing-2);
+  padding-inline-start: var(--spacing-2);
+  padding-inline-end: var(--spacing-2);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-8);
+  background: var(--background-default);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--enter-150), visibility var(--enter-150);
+}
+
+.code[data-actions="copy"] > .code__toolbar {
+  gap: var(--spacing-0);
+  padding: var(--spacing-0);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.code:hover > .code__toolbar,
+.code:focus-within > .code__toolbar,
+.code[data-open] > .code__toolbar {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.code__language-trigger {
+  max-inline-size: var(--container-240);
+  color: var(--foreground-dim1);
+}
+
+.code__language-trigger .button__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.code__language-indicator {
+  transform: rotate(90deg);
+  transition: transform var(--enter-150);
+}
+
+.code__language-trigger[data-popup-open] .code__language-indicator {
+  transform: rotate(270deg);
+}
+
+.code__toolbar-divider {
+  flex: 0 0 auto;
+  inline-size: var(--border-width-1);
+  block-size: var(--dimension-24);
+  border: 0;
+  border-inline-start: var(--border-width-1) solid var(--border-a20);
+}
+
+.code__copy {
+  color: var(--foreground-dim1);
+}
+
+.code[data-actions="copy"] .code__copy {
+  color: var(--foreground-default);
+}
+
+.code[data-copied] .code__copy {
+  color: var(--foreground-default);
+}
+
+// copy-feedback="confetti": the copied label rises in beside the check while
+// the burst plays; the status region still carries the announcement.
+.code__copied {
+  @include typography.label-14-style-400;
+
+  padding-inline-start: var(--spacing-8);
+  padding-inline-end: var(--spacing-4);
+  color: var(--foreground-dim1);
+  white-space: nowrap;
+  transition:
+    opacity var(--enter-150),
+    translate var(--enter-150);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 var(--spacing-4);
+  }
+}
+
+.code__language-positioner {
+  position: absolute;
+  inset-block-start: var(--spacing-48);
+  inset-inline-end: var(--spacing-8);
+  z-index: var(--z-overlay);
+  inline-size: var(--container-320);
+  max-inline-size: var(--container-full);
+}
+
+.code__language-popup {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--spacing-8);
+  inline-size: var(--container-full);
+  max-block-size: var(--container-400);
+  padding-block-start: var(--spacing-8);
+  padding-block-end: var(--spacing-8);
+  padding-inline-start: var(--spacing-8);
+  padding-inline-end: var(--spacing-8);
+  overflow: hidden;
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-8);
+  background: var(--background-default);
+  color: var(--foreground-default);
+  box-shadow: var(--shadow-floating);
+}
+
+.code__language-search {
+  flex: 0 0 auto;
+}
+
+.code__language-listbox {
+  display: grid;
+  gap: var(--spacing-2);
+  max-block-size: var(--container-320);
+  @include scroll-axis.block;
+}
+
+.code__language-option {
+  @include typography.label-14-style-400;
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  inline-size: var(--container-full);
+  min-block-size: var(--target-size-32);
+  padding-block-start: var(--spacing-6);
+  padding-block-end: var(--spacing-6);
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-12);
+  border: 0;
+  border-radius: var(--border-radius-6);
+  appearance: none;
+  background: transparent;
+  color: var(--foreground-default);
+  text-align: start;
+  cursor: pointer;
+}
+
+.code__language-option:hover,
+.code__language-option[data-highlighted] {
+  background: var(--state-hover-background);
+}
+
+.code__language-option-label {
+  min-inline-size: var(--dimension-0);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.code__language-check {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  font-size: var(--dimension-20);
+}
+
+.code__language-empty {
+  @include typography.body-14-style;
+
+  margin: var(--spacing-0);
+  padding-block-start: var(--spacing-16);
+  padding-block-end: var(--spacing-16);
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-12);
+  color: var(--foreground-dim1);
+  text-align: center;
+}
+
+.code__status {
+  @include mixins.visually-hidden;
+}
+
+@media (hover: none) {
+  .code > .code__toolbar {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .code__edit-highlight {
+    display: none;
+  }
+
+  .code[data-mode="edit"] > .code__edit-surface > .code__editor {
+    color: var(--foreground-default);
+    -webkit-text-fill-color: currentColor;
+  }
+}

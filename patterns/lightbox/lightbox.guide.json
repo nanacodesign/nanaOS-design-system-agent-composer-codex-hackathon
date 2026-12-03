@@ -1,0 +1,437 @@
+{
+  "name": "Lightbox Pattern",
+  "description": "Dialog-backed image, video and live-element viewer for focused inspection of product-owned gallery media and diagrams.",
+  "enforcement": false,
+  "scope": "article galleries, portfolios, documentation, and product media collections",
+  "intent": "Open selected media in the existing Dialog, provide bounded previous and next navigation, and return to its originating trigger.",
+  "references": [
+    "src/components/dialog/dialog.recipe.ts",
+    "src/components/pagination/pagination.recipe.ts",
+    "src/capabilities/overlay/focus-trap.ts",
+    "src/capabilities/overlay/dismiss.ts",
+    "src/capabilities/overlay/scroll-lock.ts",
+    "src/patterns/content-layout/content-layout.guide.json"
+  ],
+  "guidelines": {
+    "classification": {
+      "layer": "Pattern, composed with the public Dialog component.",
+      "reason": "Media selection, captioning, navigation, video playback lifecycle, and image thumbnail transitions are reusable composition behavior. Dialog owns the modal surface, focus management, dismissal, and body scroll lock.",
+      "boundary": "Lightbox owns the selected image, video or element, native video controls and playback cleanup, element fit and scheme, captions, Pagination composition, and thumbnail transitions. The consumer owns Dialog placement, gallery layout and order, media URLs, posters, element render functions and their content, accessible descriptions, WebVTT tracks, captions, and Pagination kind."
+    },
+    "anatomy": {
+      "dialog": "Render one public n-dialog with heading=\"Media viewer\", show-heading=\"false\", close-label=\"Close media\", initial-focus=\"close\", size=\"fullscreen\", surface=\"transparent\", and a strong backdrop such as backdrop-blur=\"8\" with backdrop-scrim=\"80\". The Dialog heading remains the accessible name while visually hidden.",
+      "root": "Place an empty .lightbox element in the Dialog's default body slot. mountLightbox owns its descendants and clears them when destroyed.",
+      "items": "Pass a non-empty ordered items array. Each item has an alt string with optional caption. Omit type or use image for images and video for native video URLs; both take src, and video takes optional poster, tracks, and its width and height in pixels so the stage fits the player before metadata loads. Use element for live HTML such as a diagram or board, with render, width and height. Media assets, rendered content and their accessible descriptions remain product-owned.",
+      "triggers": "Pass explicit trigger element and itemIndex pairs. Keep thumbnail buttons and their layout in the consuming gallery; each trigger opens its paired item.",
+      "navigation": "Compose public Pagination inside the viewer. Its numbered and counter kinds navigate the mixed media list, stopping at the first and last item. Left and Right Arrow keys browse unless focus is on a video player or an editable control.",
+      "placement": "Mount the pattern inside Dialog. Keep the thumbnails and surrounding article or portfolio flow outside the Dialog and in their product-owned layout."
+    },
+    "api": {
+      "mount": "Import mountLightbox from nanaos/patterns/lightbox and call mountLightbox(root, { dialog, items, triggers, paginationKind }) after the authored n-dialog is defined. mountLightbox registers the n-pagination host it creates; do not import web-components/elements.js to supply it. paginationKind accepts numbered or counter and defaults to counter.",
+      "item": "items is a readonly LightboxItem[]: { type?: \"image\" | \"video\", src, alt, caption?, poster?, width?, height?, tracks? } or { type: \"element\", render, width, height, alt, caption? }. Omitted type means image. Video tracks use { src, kind: \"captions\" | \"subtitles\", srclang, label, default? }. alt names the video player or the element frame; WebVTT tracks provide time-based captions or translations. render(document) returns a fresh Element; width and height are its logical size in CSS pixels. A video's width and height are its intrinsic pixel size, read before metadata to shape the stage; without them the decoded poster's size is used.",
+      "trigger": "triggers is a readonly list of { element: HTMLElement, itemIndex: number } pairs. Each element must belong to the Dialog's owner document and each index must address an item.",
+      "controller": "The returned controller exposes open(index), close(), next(), previous(), and destroy(). Call destroy() when the consumer unmounts the viewer."
+    },
+    "behavior": {
+      "open": "A trigger opens its paired image, video or element in the existing Dialog and identifies the trigger as the return-focus target. Videos open with native controls, playsinline, and preload=metadata, start playing inside the press that opened them (a trigger or open()) before the transition's frames, so one press opens and plays with sound, and morph from a visible trigger the way an image does, with the poster as the new snapshot until frames arrive. A browser that refuses playback leaves the native Play control in charge.",
+      "close": "Dialog's close button, Escape, and presses on empty viewer space close the viewer. Lightbox takes these inputs before Dialog acts (Escape through defaultPrevented, which the dismiss capability honors), runs the shared image transition back to the visible trigger, closes the Dialog, and emits dialog-change with the matching reason. dismissOnEscape and dismissOnOutsidePress stay honored. Dialog keeps focus return and scroll lock.",
+      "selection": "Changing items pauses and releases the previous video, removes the previous element, updates the active image, video or element, caption, and Pagination without reopening Dialog. Browsing to a video selects it paused. Reopening a video starts from the beginning; each selection of an element renders it again. Adjacent preloading applies only to images.",
+      "presentation": "Lightbox presents the Dialog as a transparent fullscreen surface: it sets the public size to fullscreen, surface to transparent, and data-theme to dark; a fullscreen Dialog fades without the scale, so the media's morph supplies the movement and lands on a still popup. The dark scope is there so the close control, Body 14 / foreground-dim3 caption, and Pagination stay legible over the scrim. The authored values return on destroy. The close control sits at the top inline end. The caption and Pagination form one group --spacing-5dvh above the viewport bottom. The image centers on the viewport itself: its stage mirrors that group's measured block size above and below, so top and bottom space stay equal and the group never shifts the image.",
+      "image": "The image is contained in its stage at its natural aspect ratio, scaling up or down, and carries a subtle border so it separates from the backdrop. The image, its border, and the transition clip use --border-radius-16; during the morph the clip radius travels between the radius the trigger paints and 16: a round disc opens from 50%, an oversized radius clamps to the half side it paints, so the clip never stays a pill until the last frames. When the full image is not yet loaded, the viewer opens from the visible trigger's decoded pixels and swaps in the full image once it arrives. Adjacent items are preloaded.",
+      "cleanup": "Destroying the controller pauses and releases video resources, closes Dialog, removes viewer markup and listeners, and restores trigger attributes and the authored Dialog presentation.",
+      "video": "Video uses the same contained, centered stage as images and fits its intrinsic aspect ratio from the item's width and height, else the decoded poster, else once metadata loads. poster is optional. tracks supplies native WebVTT captions or subtitles; serve tracks from the same origin as the page. Video controls retain their keyboard shortcuts. Close pauses playback, external Dialog closure also pauses, and changing items or destroying the controller releases the video source. A video opened from a visible trigger morphs from it like an image, keeps playing under the morph, and morphs back to the trigger as the frame it paused on.",
+      "element": "Element items present live HTML, such as a diagram or a board, at a fixed logical width and height. render(document) builds a fresh element each time the item is shown; never return a node already in the document, and drop duplicate ids. Lightbox fits the rectangle to the stage like an image and scales it as one unit, so the element keeps its own layout, frame and type; Lightbox adds no border or radius around it. The frame takes the scheme its trigger renders in (data-theme), because the viewer chrome is dark. A visible trigger morphs into the frame through the same named transition."
+    },
+    "accessibility": {
+      "dialog-name": "Keep a meaningful Dialog heading even when show-heading=false hides it visually.",
+      "images": "Supply accurate alt text for every item. Use caption for additional context; do not repeat the alt text solely to create a visible caption.",
+      "triggers": "Use native buttons with accessible names that identify the media they open. The runtime adds aria-haspopup, aria-controls, and aria-expanded, then restores their original values on destroy.",
+      "focus": "Dialog owns the focus trap and focus restoration. Set initial-focus=close so the Close media control receives initial focus.",
+      "keyboard": "Escape closes the viewer, except when native fullscreen consumes it to return to the inline video. Left and Right Arrow keys browse outside the video player and editable controls. Pagination announces the current media count when its kind is counter.",
+      "videos": "Supply a meaningful alt value as the video player accessible name. Provide captions tracks for speech and relevant audio, or subtitles tracks for translations; a visible figure caption is not a replacement for timed captions.",
+      "elements": "Supply a meaningful alt value as the element frame's accessible name; the rendered content keeps its own headings, text and semantics."
+    },
+    "motion": {
+      "transition": "Use the View Transitions API to pair the selected visible trigger image with the viewer image through a temporary unique view-transition-name and the lightbox-media view-transition-class. Render the Dialog first with the viewer image held back, then start the transition with a synchronous update that only swaps the name and reveals the image; never await a frame inside the update callback, because rendering is suppressed until it settles. Both snapshots cover the morphing box, so the cropped thumbnail uncrops into the full image. The morph is a shared transform, the gesture a card makes becoming its page: open and close run on the --shared-transform-300 intent, and the runtime measures how far the picture travels between the trigger and the viewer, ramps the intent's floor by that travel up to the --shared-transform-750 ceiling (sharedTransformTiming), and writes the run's duration to --_lightbox-transition-duration for the pattern stylesheet, read on the settled page before the update. Dialog keeps its own presence motion for the scrim and controls. Opening shows the viewer's picture alone from the first frame (the thumbnail snapshot is hidden), because a thumbnail that is a crop or another picture of the same subject would read as a double exposure in a cross-fade; closing keeps the cross-fade back to the visible trigger. A video plays live under the morph; only the thumbnail is a snapshot.",
+      "reduced-motion": "Respect the system and app reduced-motion preferences. Skip View Transitions when motion is reduced or the API is unavailable, then open or close the Dialog directly."
+    },
+    "content-selection": "Lightbox has no serialized HTML attributes or custom element. Its public properties are typed mountLightbox runtime arguments; paginationKind selects the public Pagination component's numbered or counter kind. Configure Dialog through its own public markup and props.",
+    "runtime": {
+      "ownership": "Dialog owns modal lifecycle and focus. Lightbox owns media selection, video playback cleanup, captions, trigger state, and the shared transitions of images, videos and elements; public Pagination navigates the selected media index.",
+      "cleanup": "Store the returned controller in the consumer lifecycle and destroy it when the gallery or Dialog is removed.",
+      "registration": "The consumer registers the n-dialog it authors. Lightbox registers the n-pagination host it creates before creating it; the definition is idempotent and selective. A root in another window document needs n-pagination registered in that window; the runtime logs an error instead of leaving empty navigation."
+    }
+  },
+  "components-used": [
+    "dialog",
+    "pagination"
+  ],
+  "capabilities-used": [
+    "focus-trap",
+    "dismiss",
+    "scroll-lock",
+    "motion",
+    "keyboard-navigation"
+  ],
+  "compositionTrees": [
+    {
+      "name": "Dialog-backed media viewer",
+      "description": "Product-owned gallery triggers open a Lightbox viewer inside an existing Dialog.",
+      "lines": [
+        "Consumer gallery layout and trigger buttons",
+        "└─ Public n-dialog",
+        "   ├─ Empty .lightbox runtime root",
+        "   │  ├─ Selected image or video and caption",
+        "   │  └─ Public n-pagination (numbered or counter kind)",
+        "   └─ Dialog-owned close, focus, dismissal, and scroll lock"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "name": "root",
+      "type": "HTMLElement | null | undefined",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": true,
+      "description": "Empty element inside the existing Dialog body. The runtime fills and clears this root."
+    },
+    {
+      "name": "dialog",
+      "type": "LightboxDialogElement",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": true,
+      "description": "Public n-dialog instance that owns modal state, focus, dismissal, and scroll locking."
+    },
+    {
+      "name": "items",
+      "type": "readonly LightboxItem[]",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": true,
+      "description": "Non-empty image, video and element collection in navigation order."
+    },
+    {
+      "name": "items[].src",
+      "type": "string",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": false,
+      "description": "Image URL or native video URL for one consumer-owned image or video item; embedded player pages are not media URLs. Element items take render instead."
+    },
+    {
+      "name": "items[].alt",
+      "type": "string",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": true,
+      "description": "Alternative text for an image, the accessible name of a video player, or the accessible name of an element frame."
+    },
+    {
+      "name": "items[].caption",
+      "type": "string | undefined",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": false,
+      "description": "Optional visible figure caption; does not replace timed video captions."
+    },
+    {
+      "name": "items[].type",
+      "type": [
+        "image",
+        "video",
+        "element"
+      ],
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": false,
+      "description": "image: displays an image with the shared thumbnail transition. video: displays a native video player. element: displays live HTML from render at its logical size. Omit for existing image items.",
+      "default": "image"
+    },
+    {
+      "name": "items[].poster",
+      "type": "string | undefined",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": false,
+      "description": "Optional image URL shown before video playback."
+    },
+    {
+      "name": "items[].tracks",
+      "type": "readonly LightboxTrack[] | undefined",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": false,
+      "description": "Optional native WebVTT tracks for video. Same-origin track URLs require no cross-origin player configuration."
+    },
+    {
+      "name": "items[].render",
+      "type": "((document: Document) => Element) | undefined",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": false,
+      "description": "Element items only: returns a fresh Element each time the item is shown."
+    },
+    {
+      "name": "items[].width",
+      "type": "number | undefined",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": false,
+      "description": "Element items only: logical width in CSS pixels."
+    },
+    {
+      "name": "items[].height",
+      "type": "number | undefined",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": false,
+      "description": "Element items only: logical height in CSS pixels."
+    },
+    {
+      "name": "items[].tracks[].src",
+      "type": "string",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": true,
+      "description": "WebVTT track URL."
+    },
+    {
+      "name": "items[].tracks[].kind",
+      "type": [
+        "captions",
+        "subtitles"
+      ],
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": true,
+      "description": "captions: transcribes speech and meaningful sounds. subtitles: translates dialogue."
+    },
+    {
+      "name": "items[].tracks[].srclang",
+      "type": "string",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": true,
+      "description": "Language tag of the track, such as en or ko."
+    },
+    {
+      "name": "items[].tracks[].label",
+      "type": "string",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": true,
+      "description": "Readable language or track name in the native captions menu."
+    },
+    {
+      "name": "items[].tracks[].default",
+      "type": "boolean",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": false,
+      "description": "Whether the track is selected by default, subject to browser preferences.",
+      "default": false
+    },
+    {
+      "name": "triggers",
+      "type": "readonly LightboxTrigger[]",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": false,
+      "description": "Optional explicit thumbnail-to-item mapping."
+    },
+    {
+      "name": "triggers[].element",
+      "type": "HTMLElement",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": true,
+      "description": "Consumer-owned trigger element for one media item."
+    },
+    {
+      "name": "triggers[].itemIndex",
+      "type": "number",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": true,
+      "description": "Integer index of the media opened by the paired trigger."
+    },
+    {
+      "name": "paginationKind",
+      "type": [
+        "numbered",
+        "counter"
+      ],
+      "default": "counter",
+      "owner": "pattern",
+      "binding": "attribute",
+      "systemIndex": true,
+      "required": false,
+      "description": "Pagination kind passed to the composed Pagination component: numbered page links or circular arrows with a current-item counter.",
+      "attribute": "pagination-kind"
+    },
+    {
+      "name": "options",
+      "type": "Record<string, unknown> | string",
+      "default": "",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "options",
+      "systemIndex": true,
+      "description": "Runtime options as an object property or a JSON object attribute. Explicit scalar properties take precedence."
+    }
+  ],
+  "adoption": {
+    "intents": [
+      "image-viewer",
+      "gallery-inspection",
+      "image-lightbox",
+      "video-viewer",
+      "media-lightbox"
+    ],
+    "composition": {
+      "root": ".lightbox inside n-dialog",
+      "requiredAnatomy": [
+        {
+          "selector": "n-dialog",
+          "description": "Existing public Dialog host with a named heading, close-label, initial-focus=close, size=fullscreen, and surface=transparent."
+        },
+        {
+          "selector": ".lightbox[data-lightbox-root]",
+          "description": "Empty root in the Dialog's default body slot, populated and cleared by mountLightbox."
+        }
+      ],
+      "conditions": [
+        {
+          "when": "mountLightbox is active",
+          "required": [
+            "root and dialog share the same owner document",
+            "items contains at least one item with src and alt",
+            "each trigger itemIndex addresses an item"
+          ]
+        }
+      ],
+      "trees": []
+    },
+    "runtime": {
+      "import": "nanaos/patterns/lightbox",
+      "export": "mountLightbox",
+      "setup": "Register the authored n-dialog (React Dialog adapter or n-dialog defineCustomElement), wait for it to be defined, then call mountLightbox with the empty root, public Dialog instance, consumer-owned items, explicit trigger mappings, and optional paginationKind. mountLightbox registers its own n-pagination host.",
+      "cleanup": "Call the returned controller.destroy() when the gallery or Dialog is removed.",
+      "ownership": "Dialog owns modal lifecycle and focus. Lightbox owns media selection, video playback cleanup, captions, trigger state, and the shared transitions of images, videos and elements; public Pagination navigates the selected media index.",
+      "requiredWhen": [
+        "A product needs image or native video inspection from a gallery or media collection."
+      ]
+    },
+    "examples": [
+      {
+        "name": "React media gallery with Lightbox and effect cleanup",
+        "format": "tsx",
+        "path": "patterns/lightbox/examples/lightbox.tsx"
+      },
+      {
+        "name": "HTML media gallery with selective registration",
+        "format": "html",
+        "path": "patterns/lightbox/examples/lightbox.html"
+      }
+    ],
+    "reconciliation": {
+      "capabilities": {
+        "supported": [
+          "image-inspection",
+          "video-inspection"
+        ],
+        "excluded": [
+          {
+            "capability": "embedded-video-player",
+            "reason": "YouTube, Vimeo, and other player-page URLs require a product-owned embed; use native video URLs with type=video."
+          }
+        ]
+      },
+      "registration": {
+        "consumer": [
+          "n-dialog"
+        ],
+        "pattern": [
+          "n-pagination"
+        ]
+      },
+      "bindings": [],
+      "recommendations": [],
+      "overlap": [
+        {
+          "description": "A local image viewer that opens an enlarged image in a Dialog or overlay with its own navigation, styles, or transitions.",
+          "signals": [
+            "lightbox",
+            "imageviewer",
+            "image-viewer",
+            "image viewer",
+            "photoviewer",
+            "photo-viewer",
+            "mediaviewer",
+            "media-viewer"
+          ],
+          "requires": [
+            "img"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "check": "n-pagination inside the viewer matches :defined and renders a visible counter with previous and next controls.",
+          "when": "two or more items"
+        },
+        {
+          "check": "Next changes both the media and the counter; previous is disabled on the first item and next on the last.",
+          "when": "two or more items"
+        },
+        {
+          "check": "Navigation is hidden.",
+          "when": "exactly one item"
+        },
+        {
+          "check": "Escape and the close button close the viewer and return focus to the originating trigger.",
+          "when": null
+        },
+        {
+          "check": "Reduced motion opens and closes without the image transition; the viewer works at 320px width.",
+          "when": null
+        },
+        {
+          "check": "destroy() on unmount or remount leaves one viewer and no stale trigger listeners.",
+          "when": null
+        },
+        {
+          "check": "One press on a video trigger opens the viewer and plays the video. Video playback pauses on navigation, close, external Dialog closure, and destroy. Native player arrow keys do not navigate the gallery.",
+          "when": "video items"
+        }
+      ],
+      "styleRoots": [
+        "lightbox"
+      ]
+    }
+  },
+  "variants": [],
+  "note": "The pattern has no serialized HTML attributes or custom element. Dialog owns the modal shell; the public Pagination component renders navigation; consumers own content flow, media data, caption text, trigger layout, and the selected paginationKind. Lightbox renders captions in Body 14 and foreground-dim3."
+}

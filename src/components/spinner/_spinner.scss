@@ -1,0 +1,65 @@
+// =============================================================================
+// Spinner Component
+// Loading status indicator translated from shadcn Spinner. The ring and its
+// status are the Spinner's; its turning is the shared Loading spin (Motion →
+// Motion Patterns), and reduced motion stops it through the motion policy.
+// =============================================================================
+
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/motion/transitions/loading-spin";
+
+n-spinner {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  // Standalone indicators inherit document ink; composed indicators follow
+  // the owning control's foreground, including inverse and Brand actions.
+  color: inherit;
+}
+
+.spinner__icon {
+  display: inline-block;
+  inline-size: var(--dimension-16);
+  block-size: var(--dimension-16);
+  border: var(--border-width-2) solid var(--border-a20);
+  border-block-start-color: currentColor;
+  border-radius: var(--border-radius-circular);
+  @include loading-spin.loading-spin;
+}
+
+.spinner[data-size="14"] .spinner__icon {
+  inline-size: var(--dimension-14);
+  block-size: var(--dimension-14);
+}
+
+.spinner[data-size="18"] .spinner__icon {
+  inline-size: var(--dimension-18);
+  block-size: var(--dimension-18);
+}
+
+// 24 stands alone over a picture (Card's media-loading), where 16 reads small.
+.spinner[data-size="24"] .spinner__icon {
+  inline-size: var(--dimension-24);
+  block-size: var(--dimension-24);
+}
+
+.spinner__label {
+  @include typography.label-14-style;
+}
+
+.spinner[data-label-hidden] .spinner__label {
+  position: absolute;
+  width: var(--dimension-1);
+  height: var(--dimension-1);
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

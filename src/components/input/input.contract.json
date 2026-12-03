@@ -1,0 +1,1008 @@
+{
+  "_generated": "Generated from src/components/input/input.recipe.ts. Do not edit by hand.",
+  "name": "Input",
+  "tag": "n-input",
+  "description": "Single-line text-like input with an outlined boundary and transparent interior.",
+  "version": "3.0.0",
+  "props": [
+    {
+      "name": "slots",
+      "attribute": "slots",
+      "type": "string",
+      "default": "",
+      "description": "Visible field composition. The native input always remains. Password inputs show their visibility Button by default; include end-icon to keep it in an explicit composition. Hiding label keeps its accessible name; description is controlled by the description prop."
+    },
+    {
+      "name": "endIcon",
+      "attribute": "end-icon",
+      "type": "string",
+      "default": "mic",
+      "description": "Decorative Material Symbols glyph payload for the end-icon content slot. Password inputs use their owned visibility action in this position."
+    },
+    {
+      "name": "shortcut",
+      "attribute": "shortcut",
+      "type": "string",
+      "default": "⌘K",
+      "description": "Passive keyboard hint payload for end-shortcut. The consumer owns the key binding."
+    },
+    {
+      "name": "shape",
+      "attribute": "shape",
+      "type": [
+        "rectangle",
+        "round"
+      ],
+      "default": "rectangle",
+      "description": "Corner shape axis."
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Base text size in pixels. Padding, internal spacing, and related anatomy follow the selected size. An omitted size follows the nearest size context, else 16."
+    },
+    {
+      "name": "border",
+      "attribute": "border",
+      "type": "boolean",
+      "default": true,
+      "description": "Shows the field boundary. False hides its neutral border without changing geometry or background; keyboard focus and validation feedback remain visible."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "Label",
+      "description": "Visible field label."
+    },
+    {
+      "name": "showLabel",
+      "attribute": "show-label",
+      "type": "boolean",
+      "default": true,
+      "description": "Shows the label visibly. False keeps the label text visually hidden for accessibility."
+    },
+    {
+      "name": "icon",
+      "attribute": "icon",
+      "type": "string",
+      "default": "",
+      "description": "Optional leading Material Symbols glyph rendered inside the field. Leave empty for no icon."
+    },
+    {
+      "name": "endMark",
+      "attribute": "end-mark",
+      "type": [
+        "none",
+        "shortcut",
+        "mic"
+      ],
+      "default": "none",
+      "description": "Optional trailing mark rendered inside the field. Shortcut reuses Tag for a passive Command-K hint; mic uses the approved .icon registry."
+    },
+    {
+      "name": "clearable",
+      "attribute": "clearable",
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a labelled clear action while the editable input has a value. Search inputs are clearable by default."
+    },
+    {
+      "name": "description",
+      "attribute": "description",
+      "type": "string",
+      "default": "",
+      "description": "Optional help that describes the input. Rendered between the label and control and connected as the accessible description, never the accessible name. Blank or whitespace-only values render nothing."
+    },
+    {
+      "name": "supporting",
+      "attribute": "supporting",
+      "type": "string",
+      "default": "",
+      "description": "Message after the control: the validation message while invalid, or the confirmation while success, rendered after description. Outside those states it renders nothing. Use description for help."
+    },
+    {
+      "name": "placeholder",
+      "attribute": "placeholder",
+      "type": "string",
+      "default": "",
+      "description": "Native input placeholder text."
+    },
+    {
+      "name": "type",
+      "attribute": "type",
+      "type": [
+        "text",
+        "email",
+        "search",
+        "password",
+        "url",
+        "tel",
+        "number"
+      ],
+      "default": "text",
+      "description": "Native HTML input type. Email and URL errors appear after blur following an edit or native form validation; typing stays neutral. Enter triggers feedback when it submits a form. Number errors can appear immediately. Default telephone inputs accept digits, one leading +, spaces, hyphens, periods, and parentheses; unsupported input is blocked, and complete format is checked on blur or form validation. Set pattern for a country-specific rule. A scheme-less website host receives https:// on blur or Enter."
+    },
+    {
+      "name": "value",
+      "attribute": "value",
+      "type": "string",
+      "default": "",
+      "description": "Initial input value."
+    },
+    {
+      "name": "name",
+      "attribute": "name",
+      "type": "string",
+      "default": "",
+      "description": "Native input name, forwarded to the inner native input so the field participates in form submission (FormData) and reset."
+    },
+    {
+      "name": "required",
+      "attribute": "required",
+      "type": "boolean",
+      "default": false,
+      "description": "Marks the field required for native constraint validation. Untouched and cleared blank fields stay neutral before native form validation. Nonempty malformed values follow the type's editing/blur timing. Explicit native validation still rejects required blanks. The input remains a native light-DOM form control."
+    },
+    {
+      "name": "readOnly",
+      "attribute": "read-only",
+      "type": "boolean",
+      "default": false,
+      "description": "Makes the native input read-only while retaining readable value, focus, selection/copy, and form submission. It paints state-readonly-background (background-dim1 in Light, background-dim2 in Dark) and the text keeps foreground-default. Nothing invites typing: no caret, no placeholder, no counter, the arrow pointer, and the resting edge through hover and pointer focus. It stays a Tab stop with its keyboard ring, so the value can be reached, read and copied."
+    },
+    {
+      "name": "autoComplete",
+      "attribute": "autocomplete",
+      "type": "string",
+      "default": "",
+      "description": "Native autocomplete token (e.g. email, current-password, off), forwarded to the inner native input to drive browser autofill."
+    },
+    {
+      "name": "inputMode",
+      "attribute": "inputmode",
+      "type": "string",
+      "default": "",
+      "description": "Native inputmode hint (e.g. numeric, email, tel) for on-screen keyboards, forwarded to the inner native input."
+    },
+    {
+      "name": "enterKeyHint",
+      "attribute": "enterkeyhint",
+      "type": "string",
+      "default": "",
+      "description": "Native enterkeyhint (enter, done, go, next, previous, search, send): the action a soft keyboard labels its Enter key with, forwarded to the inner native input. The field's owner sets it to what Enter does there, so the key never promises an action the field does not take."
+    },
+    {
+      "name": "pattern",
+      "attribute": "pattern",
+      "type": "string",
+      "default": "",
+      "description": "Native whole-value format constraint. Telephone inputs use a built-in character rule unless a custom pattern is supplied."
+    },
+    {
+      "name": "minLength",
+      "attribute": "minlength",
+      "type": "number",
+      "default": 0,
+      "description": "Native minlength floor, forwarded to the inner native input for constraint validation; 0 leaves the field with no minimum."
+    },
+    {
+      "name": "maxLength",
+      "attribute": "maxlength",
+      "type": "number",
+      "default": 0,
+      "description": "Native maxlength limit, forwarded to the inner native input; 0 leaves the field unlimited. The counter never reads it; its limit is counterLimit. The HTML attribute is maxlength."
+    },
+    {
+      "name": "counter",
+      "attribute": "counter",
+      "type": "boolean",
+      "default": false,
+      "description": "Draws a character counter after the field, at its end: the count and its limit, counterLimit, after a slash. Without counterLimit, or while the field is read-only and nothing can be typed, the counter draws nothing; maxLength is never its limit. Characters are counted as a person counts them, one per grapheme cluster, so an emoji is one. In the last tenth of the limit the counter reads as near (status-warning ink) and past it as over (status-error ink); the state is also on the host as data-counter-state (near or over). The visible count is hidden from assistive technology, which gets counterLabel instead: as part of the field's description on focus, and from a polite status once typing rests near or past the limit."
+    },
+    {
+      "name": "counterLimit",
+      "attribute": "counter-limit",
+      "type": "number",
+      "default": 0,
+      "description": "Advisory limit the counter measures against, in characters as a person counts them. The text may pass it: nothing is blocked, the counter reads as over and the product decides what that means (a post over a platform's limit can still be edited and saved as a draft). 0, the default, draws no counter. maxLength is a separate hard limit the counter never reads: it stops typing and cuts a paste off, counting UTF-16 units. The HTML attribute is counter-limit."
+    },
+    {
+      "name": "counterLabel",
+      "attribute": "counter-label",
+      "type": "string",
+      "default": "{count} of {limit} characters",
+      "description": "Wording of the count for assistive technology; {count} and {limit} are replaced, written in the number format of the nearest lang. The HTML attribute is counter-label."
+    },
+    {
+      "name": "min",
+      "attribute": "min",
+      "type": "string",
+      "default": "",
+      "description": "Native numeric minimum, forwarded when type=number."
+    },
+    {
+      "name": "max",
+      "attribute": "max",
+      "type": "string",
+      "default": "",
+      "description": "Native numeric maximum, forwarded when type=number."
+    },
+    {
+      "name": "step",
+      "attribute": "step",
+      "type": "string",
+      "default": "",
+      "description": "Native numeric step, forwarded when type=number."
+    },
+    {
+      "name": "inputId",
+      "attribute": "input-id",
+      "type": "string",
+      "default": "",
+      "description": "Optional id for the inner native input. The HTML attribute is input-id."
+    },
+    {
+      "name": "invalid",
+      "attribute": "invalid",
+      "type": "boolean",
+      "default": false,
+      "description": "Marks the internal input invalid for product or Field validation. The explicit message owns this state; otherwise native type constraints can display their own feedback."
+    },
+    {
+      "name": "success",
+      "attribute": "success",
+      "type": "boolean",
+      "default": false,
+      "description": "Marks the internal input as successfully validated."
+    },
+    {
+      "name": "disabled",
+      "attribute": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disables the internal native input."
+    }
+  ],
+  "slots": {
+    "label": "Optional rich label content that replaces the plain label text (e.g. a label with inline formatting or an icon). Falls back to the label prop when empty.",
+    "label-aside": "Optional inline control rendered beside the label in the label row, such as a 'Forgot password?' link. The input is named by aria-labelledby pointing at the label text, so the aside is excluded from the accessible name.",
+    "default": "Optional rich message after the control, shown in place of an omitted supporting prop while invalid or success; accepts arbitrary nodes. The label, optional leading icon, optional trailing end mark, and input are supplied by props. One authored native input element (type text, email, search, password, url, tel or number) as the host's child is not supporting content: give it a name and an aria-label. Before the script runs, and without it, that input is the control: it shows in the field's frame, takes the keyboard, and submits, resets and validates as any native input. Once the host renders, the same element stays the control, in place, with its value, focus and selection, and its type, name, value, placeholder, constraints and autocomplete become the Input's."
+  },
+  "tokens": {},
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "disabled",
+    "invalid",
+    "success",
+    "read-only"
+  ],
+  "variants": {
+    "shape": [
+      "rectangle",
+      "round"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "type": [
+      "text",
+      "email",
+      "search",
+      "password",
+      "url",
+      "tel",
+      "number"
+    ],
+    "endMark": [
+      "none",
+      "shortcut",
+      "mic"
+    ]
+  },
+  "defaults": {
+    "shape": "rectangle",
+    "size": "16",
+    "border": true,
+    "label": "Label",
+    "showLabel": "true",
+    "icon": "",
+    "endMark": "none",
+    "clearable": "false",
+    "description": "",
+    "supporting": "",
+    "placeholder": "",
+    "type": "text",
+    "value": ""
+  },
+  "capabilities": {
+    "interaction": {
+      "nativeControl": "input",
+      "focus": [
+        "focus",
+        "focus-visible"
+      ],
+      "validation": [
+        "native-constraints",
+        "aria-invalid",
+        "data-invalid",
+        "data-success"
+      ],
+      "stateSync": [
+        "data-invalid",
+        "data-success",
+        "data-disabled",
+        "aria-invalid",
+        "aria-describedby"
+      ]
+    },
+    "motion": {
+      "enter": {
+        "hook": "@starting-style",
+        "semantic": "enter-150"
+      },
+      "exit": {
+        "hook": "presence-attr",
+        "semantic": "exit-150"
+      },
+      "reducedMotion": "instant"
+    }
+  },
+  "examples": {
+    "parent-surface": {
+      "title": "Parent-owned field surface",
+      "html": "<div style=\"display:grid;gap:var(--spacing-16);padding:var(--spacing-16);background:var(--background-dim2)\"><n-input label=\"Project\" value=\"nanaOS\"></n-input><n-input type=\"search\" label=\"Search projects\" placeholder=\"Search projects\" border=\"false\" clearable></n-input></div>",
+      "webComponentHtml": "<div style=\"display:grid;gap:var(--spacing-16);padding:var(--spacing-16);background:var(--background-dim2)\"><n-input label=\"Project\" value=\"nanaOS\"></n-input><n-input type=\"search\" label=\"Search projects\" placeholder=\"Search projects\" border=\"false\" clearable></n-input></div>"
+    },
+    "size-14": {
+      "title": "Size 14",
+      "html": "<n-input size=\"14\" label=\"Search\" type=\"search\" icon=\"search\" placeholder=\"Search components\"></n-input>",
+      "webComponentHtml": "<n-input size=\"14\" label=\"Search\" type=\"search\" icon=\"search\" placeholder=\"Search components\"></n-input>"
+    },
+    "size-16": {
+      "title": "Size 16",
+      "html": "<n-input size=\"16\" label=\"Search\" type=\"search\" icon=\"search\" placeholder=\"Search components\"></n-input>",
+      "webComponentHtml": "<n-input size=\"16\" label=\"Search\" type=\"search\" icon=\"search\" placeholder=\"Search components\"></n-input>"
+    },
+    "size-18": {
+      "title": "Size 18",
+      "html": "<n-input size=\"18\" label=\"Search\" type=\"search\" icon=\"search\" placeholder=\"Search components\"></n-input>",
+      "webComponentHtml": "<n-input size=\"18\" label=\"Search\" type=\"search\" icon=\"search\" placeholder=\"Search components\"></n-input>"
+    },
+    "default": {
+      "title": "Default",
+      "html": "<label class=\"input-field\"><span class=\"input-label\">Full name</span><input class=\"input\" data-size=\"16\" type=\"text\" name=\"full-name\" placeholder=\"Alex Morgan\" autocomplete=\"name\" inputmode=\"text\"></label>",
+      "webComponentHtml": "<n-input label=\"Full name\" name=\"full-name\" placeholder=\"Alex Morgan\" autocomplete=\"name\" inputmode=\"text\"></n-input>"
+    },
+    "borderless": {
+      "title": "Borderless Search",
+      "html": "<n-input border=\"false\" shape=\"rectangle\" size=\"16\" type=\"search\" slots=\"start-icon\" label=\"Search\" show-label=\"false\" icon=\"search\" placeholder=\"Search projects\"></n-input>",
+      "webComponentHtml": "<n-input border=\"false\" shape=\"rectangle\" size=\"16\" type=\"search\" slots=\"start-icon\" label=\"Search\" show-label=\"false\" icon=\"search\" placeholder=\"Search projects\"></n-input>"
+    },
+    "value": {
+      "title": "Value",
+      "html": "<label class=\"input-field\"><span class=\"input-label\">Project</span><input class=\"input\" data-size=\"16\" type=\"text\" value=\"nanaOS\"></label>",
+      "webComponentHtml": "<n-input label=\"Project\" value=\"nanaOS\"></n-input>"
+    },
+    "description": {
+      "title": "Label and description",
+      "html": "<label class=\"input-field typography-composition\" data-size=\"16\" data-gap=\"12\" data-composition-id=\"g12/body:16/body:16:dim3\"><span class=\"typography-composition__line\" data-composition-line=\"0\" data-composition-gap-before=\"0\" data-composition-inline-gap=\"12\" data-composition-wrap-gap=\"12\"><span class=\"input-label typography-body-16\" id=\"input-description-label\" data-composition-role=\"body\" data-composition-slot=\"composition-item-1\" data-composition-foreground=\"default\">Email</span></span><span class=\"typography-composition__line\" data-composition-line=\"1\" data-composition-gap-before=\"12\" data-composition-inline-gap=\"12\" data-composition-wrap-gap=\"12\"><span class=\"input-description typography-body-16\" id=\"input-description-description\" data-composition-role=\"body\" data-composition-slot=\"composition-item-2\" data-composition-foreground=\"dim3\">We only use this address for account updates.</span></span><input class=\"input\" data-size=\"16\" type=\"email\" placeholder=\"name@example.com\" aria-labelledby=\"input-description-label\" aria-describedby=\"input-description-description\"></label>",
+      "webComponentHtml": "<n-input type=\"email\" label=\"Email\" placeholder=\"name@example.com\" description=\"We only use this address for account updates.\"></n-input>"
+    },
+    "label-aside": {
+      "title": "Label aside",
+      "html": "<label class=\"input-field\"><div class=\"input-label-row\"><span class=\"input-label\" id=\"input-label-aside-label\">Password</span><a class=\"button button--link button--14\" href=\"#forgot-password\"><span class=\"button__label\">Forgot password?</span></a></div><input class=\"input\" data-size=\"16\" type=\"password\" value=\"secret\" aria-labelledby=\"input-label-aside-label\"></label>",
+      "webComponentHtml": "<n-input type=\"password\" label=\"Password\" value=\"secret\"><n-button slot=\"label-aside\" as=\"a\" surface=\"link\" size=\"14\" href=\"#forgot-password\"><span class=\"button__label\">Forgot password?</span></n-button></n-input>"
+    },
+    "label-visible": {
+      "title": "Label visible",
+      "html": "<label class=\"input-field\"><span class=\"input-label\">Search</span><input class=\"input\" data-size=\"16\" type=\"search\" placeholder=\"Search components\"></label>",
+      "webComponentHtml": "<n-input type=\"search\" label=\"Search\" show-label=\"true\" placeholder=\"Search components\"></n-input>"
+    },
+    "label-hidden": {
+      "title": "Label hidden",
+      "html": "<label class=\"input-field\" data-label-hidden><span class=\"input-label input-label--visually-hidden\">Search</span><input class=\"input\" data-size=\"16\" type=\"search\" placeholder=\"Search components\"></label>",
+      "webComponentHtml": "<n-input type=\"search\" label=\"Search\" show-label=\"false\" placeholder=\"Search components\"></n-input>"
+    },
+    "counter": {
+      "title": "Character counter",
+      "html": "<n-input label=\"Title\" counter counter-limit=\"40\" value=\"Density without clutter\"></n-input>",
+      "webComponentHtml": "<n-input label=\"Title\" counter counter-limit=\"40\" value=\"Density without clutter\"></n-input>"
+    },
+    "icon-none": {
+      "title": "No icon",
+      "html": "<label class=\"input-field\" data-label-hidden><span class=\"input-label input-label--visually-hidden\">Search</span><input class=\"input input--round\" data-size=\"16\" type=\"search\" placeholder=\"Search components\"></label>",
+      "webComponentHtml": "<n-input shape=\"round\" type=\"search\" label=\"Search\" show-label=\"false\" icon=\"\" placeholder=\"Search components\"></n-input>"
+    },
+    "search-icon": {
+      "title": "Search icon",
+      "html": "<label class=\"input-field\" data-label-hidden><span class=\"input-label input-label--visually-hidden\">Search</span><span class=\"input-control\" data-size=\"16\" data-icon=\"search\"><span class=\"input-icon icon\" aria-hidden=\"true\">search</span><input class=\"input input--round\" data-size=\"16\" type=\"search\" placeholder=\"Search components\"></span></label>",
+      "webComponentHtml": "<n-input shape=\"round\" type=\"search\" label=\"Search\" show-label=\"false\" icon=\"search\" placeholder=\"Search components\"></n-input>"
+    },
+    "no-end-mark": {
+      "title": "No end mark",
+      "html": "<label class=\"input-field\" data-label-hidden><span class=\"input-label input-label--visually-hidden\">Search</span><span class=\"input-control\" data-size=\"16\" data-icon=\"search\"><span class=\"input-icon icon\" aria-hidden=\"true\">search</span><input class=\"input input--round\" data-size=\"16\" type=\"search\" placeholder=\"Search components\"></span></label>",
+      "webComponentHtml": "<n-input shape=\"round\" type=\"search\" label=\"Search\" show-label=\"false\" icon=\"search\" end-mark=\"none\" placeholder=\"Search components\"></n-input>"
+    },
+    "shortcut-end-mark": {
+      "title": "Shortcut end mark",
+      "html": "<label class=\"input-field\" data-label-hidden><span class=\"input-label input-label--visually-hidden\">Command search</span><span class=\"input-control\" data-size=\"16\" data-icon=\"search\" data-end-mark=\"shortcut\"><span class=\"input-icon icon\" aria-hidden=\"true\">search</span><input class=\"input input--round\" data-size=\"16\" type=\"search\" placeholder=\"Search commands\"><span class=\"input-end-mark input-end-mark--shortcut\" aria-hidden=\"true\"><n-tag class=\"input-shortcut-tag\" surface=\"filled\" shape=\"rectangle\" size=\"14\">⌘K</n-tag></span></span></label>",
+      "webComponentHtml": "<n-input shape=\"round\" type=\"search\" label=\"Command search\" show-label=\"false\" icon=\"search\" end-mark=\"shortcut\" placeholder=\"Search commands\"></n-input>"
+    },
+    "mic-end-mark": {
+      "title": "Mic end mark",
+      "html": "<label class=\"input-field\" data-label-hidden><span class=\"input-label input-label--visually-hidden\">Voice search</span><span class=\"input-control\" data-size=\"16\" data-icon=\"search\" data-end-mark=\"mic\"><span class=\"input-icon icon\" aria-hidden=\"true\">search</span><input class=\"input input--round\" data-size=\"16\" type=\"search\" placeholder=\"Ask nanaOS\"><span class=\"input-end-mark input-end-mark--icon icon\" aria-hidden=\"true\">mic</span></span></label>",
+      "webComponentHtml": "<n-input shape=\"round\" type=\"search\" label=\"Voice search\" show-label=\"false\" icon=\"search\" end-mark=\"mic\" placeholder=\"Ask nanaOS\"></n-input>"
+    },
+    "rectangle": {
+      "title": "Rectangle",
+      "html": "<label class=\"input-field\"><span class=\"input-label\">Project</span><input class=\"input\" data-size=\"16\" type=\"text\" placeholder=\"nanaOS\"></label>",
+      "webComponentHtml": "<n-input shape=\"rectangle\" label=\"Project\" placeholder=\"nanaOS\"></n-input>"
+    },
+    "round": {
+      "title": "Round",
+      "html": "<label class=\"input-field\"><span class=\"input-label\">Search</span><input class=\"input input--round\" data-size=\"16\" type=\"search\" placeholder=\"Search components\"></label>",
+      "webComponentHtml": "<n-input shape=\"round\" type=\"search\" label=\"Search\" placeholder=\"Search components\"></n-input>"
+    },
+    "text": {
+      "title": "Text",
+      "html": "<label class=\"input-field\"><span class=\"input-label\">Full name</span><input class=\"input\" data-size=\"16\" type=\"text\" name=\"full-name\" placeholder=\"Alex Morgan\" autocomplete=\"name\" inputmode=\"text\"></label>",
+      "webComponentHtml": "<n-input type=\"text\" label=\"Full name\" name=\"full-name\" placeholder=\"Alex Morgan\" autocomplete=\"name\" inputmode=\"text\"></n-input>"
+    },
+    "search": {
+      "title": "Search",
+      "html": "<label class=\"input-field\" data-label-hidden><span class=\"input-label input-label--visually-hidden\">Search</span><span class=\"input-control\" data-size=\"16\" data-icon=\"search\"><span class=\"input-icon icon\" aria-hidden=\"true\">search</span><input class=\"input input--round\" data-size=\"16\" type=\"search\" name=\"search\" placeholder=\"Search components\" autocomplete=\"off\" inputmode=\"search\" enterkeyhint=\"search\"></span></label>",
+      "webComponentHtml": "<n-input shape=\"round\" type=\"search\" label=\"Search\" show-label=\"false\" icon=\"search\" name=\"search\" placeholder=\"Search components\" autocomplete=\"off\" inputmode=\"search\" enterkeyhint=\"search\"></n-input>"
+    },
+    "search-clear": {
+      "title": "Search with clear action",
+      "html": "<label class=\"input-field\" data-label-hidden><span class=\"input-label input-label--visually-hidden\" id=\"input-search-clear-label\">Search</span><span class=\"input-control\" data-size=\"16\" data-icon=\"search\" data-clear><span class=\"input-icon icon\" aria-hidden=\"true\">search</span><input class=\"input input--round\" data-size=\"16\" type=\"search\" value=\"nanaOS\" placeholder=\"Search components\" aria-labelledby=\"input-search-clear-label\"><span class=\"input-actions\"><span class=\"input-clear-presence\" data-clear-visible><n-button class=\"input-clear\" surface=\"transparent\" shape=\"round\" size=\"14\" type=\"button\" aria-label=\"Clear search\" slots=\"icon-only\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon\">close</span></span></n-button></span></span></span></label>",
+      "webComponentHtml": "<n-input shape=\"round\" type=\"search\" label=\"Search\" show-label=\"false\" icon=\"search\" value=\"nanaOS\" placeholder=\"Search components\"></n-input>"
+    },
+    "email": {
+      "title": "Email",
+      "html": "<label class=\"input-field\"><span class=\"input-label\">Email address</span><input class=\"input\" data-size=\"16\" type=\"email\" name=\"email\" placeholder=\"you@example.com\" autocomplete=\"email\" inputmode=\"email\"></label>",
+      "webComponentHtml": "<n-input type=\"email\" label=\"Email address\" name=\"email\" placeholder=\"you@example.com\" autocomplete=\"email\" inputmode=\"email\"></n-input>"
+    },
+    "email-clearable": {
+      "title": "Clearable email",
+      "html": "<label class=\"input-field\"><span class=\"input-label\" id=\"input-email-clearable-label\">Email</span><span class=\"input-control\" data-size=\"16\" data-clear><input class=\"input\" data-size=\"16\" type=\"email\" value=\"nana@example.com\" aria-labelledby=\"input-email-clearable-label\"><span class=\"input-actions\"><span class=\"input-clear-presence\" data-clear-visible><n-button class=\"input-clear\" surface=\"transparent\" shape=\"round\" size=\"14\" type=\"button\" aria-label=\"Clear Email\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon\">close</span></span></n-button></span></span></span></label>",
+      "webComponentHtml": "<n-input type=\"email\" label=\"Email\" clearable value=\"nana@example.com\"></n-input>"
+    },
+    "url": {
+      "title": "URL",
+      "html": "<label class=\"input-field\"><span class=\"input-label\">Website</span><input class=\"input\" data-size=\"16\" type=\"url\" name=\"website\" placeholder=\"example.com\" autocomplete=\"url\" inputmode=\"url\"></label>",
+      "webComponentHtml": "<n-input type=\"url\" label=\"Website\" name=\"website\" placeholder=\"example.com\" autocomplete=\"url\" inputmode=\"url\"></n-input>"
+    },
+    "password": {
+      "title": "Password",
+      "html": "<label class=\"input-field\"><span class=\"input-label\" id=\"input-password-label\">Password</span><span class=\"input-control\" data-size=\"16\" data-icon=\"lock\"><span class=\"input-icon icon\" aria-hidden=\"true\">lock</span><input class=\"input\" data-size=\"16\" type=\"password\" name=\"password\" placeholder=\"Enter your password\" autocomplete=\"current-password\" inputmode=\"text\" aria-labelledby=\"input-password-label\"></span></label>",
+      "webComponentHtml": "<n-input type=\"password\" label=\"Password\" name=\"password\" placeholder=\"Enter your password\" autocomplete=\"current-password\" inputmode=\"text\" icon=\"lock\"></n-input>"
+    },
+    "before-script": {
+      "title": "Password field before its script",
+      "html": "<div class=\"no-script-frames\"><iframe class=\"no-script-frame\" data-block-size=\"320\" title=\"Password field before its script, Light\" srcdoc=\"&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Password field before its script, Light&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../../generated/dist/nanaos.css&quot;&gt;&lt;style&gt;body{margin:0;padding:var(--spacing-24)}form{display:grid;gap:var(--spacing-24);max-inline-size:var(--container-320)}n-button{justify-self:start}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form method=&quot;get&quot; action=&quot;about:blank&quot; target=&quot;input-demo-sink&quot;&gt;&lt;n-input label=&quot;Email&quot;&gt;&lt;input type=&quot;email&quot; name=&quot;email&quot; autocomplete=&quot;username&quot; value=&quot;you@example.com&quot; aria-label=&quot;Email&quot;&gt;&lt;/n-input&gt;&lt;n-input label=&quot;Password&quot;&gt;&lt;input type=&quot;password&quot; name=&quot;password&quot; autocomplete=&quot;current-password&quot; required aria-label=&quot;Password&quot;&gt;&lt;/n-input&gt;&lt;n-button type=&quot;submit&quot;&gt;&lt;button type=&quot;submit&quot;&gt;Sign in&lt;/button&gt;&lt;/n-button&gt;&lt;/form&gt;&lt;iframe name=&quot;input-demo-sink&quot; title=&quot;Where this example sends the form&quot; hidden&gt;&lt;/iframe&gt;&lt;/body&gt;&lt;/html&gt;\"></iframe><iframe class=\"no-script-frame\" data-block-size=\"320\" title=\"Password field before its script, Dark\" srcdoc=\"&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Password field before its script, Dark&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../../generated/dist/nanaos.css&quot;&gt;&lt;style&gt;body{margin:0;padding:var(--spacing-24)}form{display:grid;gap:var(--spacing-24);max-inline-size:var(--container-320)}n-button{justify-self:start}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form method=&quot;get&quot; action=&quot;about:blank&quot; target=&quot;input-demo-sink&quot;&gt;&lt;n-input label=&quot;Email&quot;&gt;&lt;input type=&quot;email&quot; name=&quot;email&quot; autocomplete=&quot;username&quot; value=&quot;you@example.com&quot; aria-label=&quot;Email&quot;&gt;&lt;/n-input&gt;&lt;n-input label=&quot;Password&quot;&gt;&lt;input type=&quot;password&quot; name=&quot;password&quot; autocomplete=&quot;current-password&quot; required aria-label=&quot;Password&quot;&gt;&lt;/n-input&gt;&lt;n-button type=&quot;submit&quot;&gt;&lt;button type=&quot;submit&quot;&gt;Sign in&lt;/button&gt;&lt;/n-button&gt;&lt;/form&gt;&lt;iframe name=&quot;input-demo-sink&quot; title=&quot;Where this example sends the form&quot; hidden&gt;&lt;/iframe&gt;&lt;/body&gt;&lt;/html&gt;\"></iframe></div><form class=\"input-demo-form\" method=\"get\" action=\"#signed-in\" data-input-demo=\"native-form\" data-demo-mask=\"password\"><n-input label=\"Email\"><input type=\"email\" name=\"email\" autocomplete=\"username\" value=\"you@example.com\" aria-label=\"Email\"></n-input><n-input label=\"Password\" defer-hydration><input type=\"password\" name=\"password\" autocomplete=\"current-password\" required aria-label=\"Password\"></n-input><n-button-group gap=\"8\" label=\"Form actions\"><n-button type=\"submit\" size=\"14\" defer-hydration><button type=\"submit\">Sign in</button></n-button><n-button type=\"reset\" size=\"14\" surface=\"outlined\" defer-hydration><button type=\"reset\">Reset</button></n-button><n-button type=\"button\" size=\"14\" surface=\"outlined\" data-demo-upgrade><span class=\"button__label\">Run the script</span></n-button></n-button-group></form>",
+      "webComponentHtml": "<div class=\"no-script-frames\"><iframe class=\"no-script-frame\" data-block-size=\"320\" title=\"Password field before its script, Light\" srcdoc=\"&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Password field before its script, Light&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../../generated/dist/nanaos.css&quot;&gt;&lt;style&gt;body{margin:0;padding:var(--spacing-24)}form{display:grid;gap:var(--spacing-24);max-inline-size:var(--container-320)}n-button{justify-self:start}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form method=&quot;get&quot; action=&quot;about:blank&quot; target=&quot;input-demo-sink&quot;&gt;&lt;n-input label=&quot;Email&quot;&gt;&lt;input type=&quot;email&quot; name=&quot;email&quot; autocomplete=&quot;username&quot; value=&quot;you@example.com&quot; aria-label=&quot;Email&quot;&gt;&lt;/n-input&gt;&lt;n-input label=&quot;Password&quot;&gt;&lt;input type=&quot;password&quot; name=&quot;password&quot; autocomplete=&quot;current-password&quot; required aria-label=&quot;Password&quot;&gt;&lt;/n-input&gt;&lt;n-button type=&quot;submit&quot;&gt;&lt;button type=&quot;submit&quot;&gt;Sign in&lt;/button&gt;&lt;/n-button&gt;&lt;/form&gt;&lt;iframe name=&quot;input-demo-sink&quot; title=&quot;Where this example sends the form&quot; hidden&gt;&lt;/iframe&gt;&lt;/body&gt;&lt;/html&gt;\"></iframe><iframe class=\"no-script-frame\" data-block-size=\"320\" title=\"Password field before its script, Dark\" srcdoc=\"&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Password field before its script, Dark&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../../generated/dist/nanaos.css&quot;&gt;&lt;style&gt;body{margin:0;padding:var(--spacing-24)}form{display:grid;gap:var(--spacing-24);max-inline-size:var(--container-320)}n-button{justify-self:start}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form method=&quot;get&quot; action=&quot;about:blank&quot; target=&quot;input-demo-sink&quot;&gt;&lt;n-input label=&quot;Email&quot;&gt;&lt;input type=&quot;email&quot; name=&quot;email&quot; autocomplete=&quot;username&quot; value=&quot;you@example.com&quot; aria-label=&quot;Email&quot;&gt;&lt;/n-input&gt;&lt;n-input label=&quot;Password&quot;&gt;&lt;input type=&quot;password&quot; name=&quot;password&quot; autocomplete=&quot;current-password&quot; required aria-label=&quot;Password&quot;&gt;&lt;/n-input&gt;&lt;n-button type=&quot;submit&quot;&gt;&lt;button type=&quot;submit&quot;&gt;Sign in&lt;/button&gt;&lt;/n-button&gt;&lt;/form&gt;&lt;iframe name=&quot;input-demo-sink&quot; title=&quot;Where this example sends the form&quot; hidden&gt;&lt;/iframe&gt;&lt;/body&gt;&lt;/html&gt;\"></iframe></div><form class=\"input-demo-form\" method=\"get\" action=\"#signed-in\" data-input-demo=\"native-form\" data-demo-mask=\"password\"><n-input label=\"Email\"><input type=\"email\" name=\"email\" autocomplete=\"username\" value=\"you@example.com\" aria-label=\"Email\"></n-input><n-input label=\"Password\" defer-hydration><input type=\"password\" name=\"password\" autocomplete=\"current-password\" required aria-label=\"Password\"></n-input><n-button-group gap=\"8\" label=\"Form actions\"><n-button type=\"submit\" size=\"14\" defer-hydration><button type=\"submit\">Sign in</button></n-button><n-button type=\"reset\" size=\"14\" surface=\"outlined\" defer-hydration><button type=\"reset\">Reset</button></n-button><n-button type=\"button\" size=\"14\" surface=\"outlined\" data-demo-upgrade><span class=\"button__label\">Run the script</span></n-button></n-button-group></form>"
+    },
+    "tel": {
+      "title": "Telephone",
+      "html": "<label class=\"input-field\"><span class=\"input-label\">Phone number</span><span class=\"input-control\" data-size=\"16\" data-icon=\"call\"><span class=\"input-icon icon\" aria-hidden=\"true\">call</span><input class=\"input\" data-size=\"16\" type=\"tel\" name=\"phone\" placeholder=\"+61 400 000 000\" autocomplete=\"tel\" inputmode=\"tel\"></span></label>",
+      "webComponentHtml": "<n-input type=\"tel\" label=\"Phone number\" name=\"phone\" placeholder=\"+61 400 000 000\" autocomplete=\"tel\" inputmode=\"tel\" icon=\"call\"></n-input>"
+    },
+    "number": {
+      "title": "Number",
+      "html": "<label class=\"input-field\"><span class=\"input-label\">Quantity</span><input class=\"input\" data-size=\"16\" type=\"number\" name=\"quantity\" placeholder=\"0\" autocomplete=\"off\" inputmode=\"numeric\" min=\"0\" max=\"100\" step=\"1\"></label>",
+      "webComponentHtml": "<n-input type=\"number\" label=\"Quantity\" name=\"quantity\" placeholder=\"0\" autocomplete=\"off\" inputmode=\"numeric\" min=\"0\" max=\"100\" step=\"1\"></n-input>"
+    },
+    "invalid": {
+      "title": "Invalid",
+      "html": "<label class=\"input-field\"><span class=\"input-label\" id=\"input-invalid-label\">Email</span><input class=\"input\" data-size=\"16\" type=\"email\" aria-invalid=\"true\" data-invalid value=\"nana\" aria-labelledby=\"input-invalid-label\" aria-describedby=\"input-invalid-supporting\"><span class=\"input-supporting\" id=\"input-invalid-supporting\" role=\"alert\">Use a complete email address.</span></label>",
+      "webComponentHtml": "<n-input type=\"email\" label=\"Email\" value=\"nana\" invalid supporting=\"Use a complete email address.\"></n-input>"
+    },
+    "success": {
+      "title": "Success",
+      "html": "<label class=\"input-field\"><span class=\"input-label\" id=\"input-success-label\">Email</span><input class=\"input\" data-size=\"16\" type=\"email\" data-success value=\"nana@example.com\" aria-labelledby=\"input-success-label\" aria-describedby=\"input-success-supporting\"><span class=\"input-supporting\" id=\"input-success-supporting\" role=\"status\">Email looks good.</span></label>",
+      "webComponentHtml": "<n-input type=\"email\" label=\"Email\" value=\"nana@example.com\" success supporting=\"Email looks good.\"></n-input>"
+    },
+    "description-invalid": {
+      "title": "Description with validation message",
+      "html": "<label class=\"input-field typography-composition\" data-size=\"16\" data-gap=\"12\" data-composition-id=\"g12/body:16/body:16:dim3\"><span class=\"typography-composition__line\" data-composition-line=\"0\" data-composition-gap-before=\"0\" data-composition-inline-gap=\"12\" data-composition-wrap-gap=\"12\"><span class=\"input-label typography-body-16\" id=\"input-description-invalid-label\" data-composition-role=\"body\" data-composition-slot=\"composition-item-1\" data-composition-foreground=\"default\">Email</span></span><span class=\"typography-composition__line\" data-composition-line=\"1\" data-composition-gap-before=\"12\" data-composition-inline-gap=\"12\" data-composition-wrap-gap=\"12\"><span class=\"input-description typography-body-16\" id=\"input-description-invalid-description\" data-composition-role=\"body\" data-composition-slot=\"composition-item-2\" data-composition-foreground=\"dim3\">We only use this address for account updates.</span></span><input class=\"input\" data-size=\"16\" type=\"email\" aria-invalid=\"true\" data-invalid value=\"nana\" aria-labelledby=\"input-description-invalid-label\" aria-describedby=\"input-description-invalid-description input-description-invalid-supporting\"><span class=\"input-supporting\" id=\"input-description-invalid-supporting\" role=\"alert\">Use a complete email address.</span></label>",
+      "webComponentHtml": "<n-input type=\"email\" label=\"Email\" value=\"nana\" invalid description=\"We only use this address for account updates.\" supporting=\"Use a complete email address.\"></n-input>"
+    },
+    "disabled": {
+      "title": "Disabled",
+      "html": "<label class=\"input-field\"><span class=\"input-label\">Archived owner</span><input class=\"input\" data-size=\"16\" type=\"text\" value=\"nana\" disabled data-disabled></label>",
+      "webComponentHtml": "<n-input label=\"Archived owner\" value=\"nana\" disabled></n-input>"
+    },
+    "disabled-shortcut-end-mark": {
+      "title": "Disabled shortcut end mark",
+      "html": "<label class=\"input-field\" data-label-hidden><span class=\"input-label input-label--visually-hidden\">Command search</span><span class=\"input-control\" data-size=\"16\" data-icon=\"search\" data-end-mark=\"shortcut\" data-disabled><span class=\"input-icon icon\" aria-hidden=\"true\">search</span><input class=\"input input--round\" data-size=\"16\" type=\"search\" placeholder=\"Search commands\" disabled data-disabled><span class=\"input-end-mark input-end-mark--shortcut\" aria-hidden=\"true\"><n-tag class=\"input-shortcut-tag\" surface=\"filled\" shape=\"rectangle\" size=\"14\">⌘K</n-tag></span></span></label>",
+      "webComponentHtml": "<n-input shape=\"round\" type=\"search\" label=\"Command search\" show-label=\"false\" icon=\"search\" end-mark=\"shortcut\" placeholder=\"Search commands\" disabled></n-input>"
+    },
+    "slots-search": {
+      "title": "Content slots",
+      "html": "<n-input slots=\"label start-icon end-shortcut\" label=\"Search\" icon=\"search\" description=\"Search by title or keyword\" placeholder=\"Search the catalog\"></n-input>",
+      "webComponentHtml": "<n-input slots=\"label start-icon end-shortcut\" label=\"Search\" icon=\"search\" description=\"Search by title or keyword\" placeholder=\"Search the catalog\"></n-input>"
+    },
+    "focus-label-owners": {
+      "title": "Focus follows the input · click or Tab",
+      "html": "<div class=\"field-group\"><n-input label=\"Email\" type=\"email\" placeholder=\"Click or Tab here\"></n-input><n-field label=\"Alternate email\"><n-input label=\"\" show-label=\"false\" type=\"email\" placeholder=\"Then move here\"></n-input></n-field></div>",
+      "webComponentHtml": "<div class=\"field-group\"><n-input label=\"Email\" type=\"email\" placeholder=\"Click or Tab here\"></n-input><n-field label=\"Alternate email\"><n-input label=\"\" show-label=\"false\" type=\"email\" placeholder=\"Then move here\"></n-input></n-field></div>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Actual focus emphasizes the control boundary independently of focus-visible when border=true. border=false retains the keyboard focus-visible ring and explicit validation boundaries. Label color stays --foreground-default in every usable state; disabled label colors and explicit validation boundaries keep their existing priority. External Field labels retain their Field association.",
+      "Internal native input is associated with a label; showLabel=true renders it visibly by default.",
+      "counter: the visible count is aria-hidden; the input's aria-describedby names a visually hidden sentence (counterLabel) that always holds the current count, and a polite status repeats that sentence only after typing has rested for a second while the count is in the last tenth of the limit or past it. A field that loads near its limit says nothing until the person types.",
+      "When showLabel=false, label text remains visually hidden so the control does not rely on placeholder alone.",
+      "required: the label ends in an aria-hidden * (Field's marker); the native required attribute carries the semantics, so the name never includes the mark.",
+      "Leading icons are decorative, aria-hidden, and must not replace the label.",
+      "End marks are decorative, aria-hidden, and must not replace the label, placeholder, or supporting text.",
+      "Password inputs expose a labelled Button in the end-icon position. It uses visibility_off while masked and visibility while revealed, and its action preserves the native input value. The element renders it, so before the script runs, and in static markup, no Button that does nothing is shown or read.",
+      "An authored native input before its script is named by its own aria-label: the host's label attribute shows as text above it, which is not a programmatic label. Once the host renders, the input is named by the rendered label through aria-labelledby.",
+      "A non-empty, editable search input exposes a labelled Button that clears the query and restores focus to the input.",
+      "Clear affordance presence is visual only: its inactive wrapper is immediately inert and aria-hidden while supported browsers finish the exit fade. Clearing updates the native value and input event immediately.",
+      "Native constraint failures set aria-invalid and the existing invalid visual state after input, blur, or an invalid form submission, except email and URL feedback which wait until blur after an edit or native form validation. Default telephone inputs block unsupported insertions and announce the allowed characters; incomplete phone syntax stays neutral while focused and is checked on blur or form validation. Number and custom-pattern telephone validity can appear immediately. Consumer-provided invalid and supporting values remain supported.",
+      "Pair success validation with visible validation text when the status communicates a completed check.",
+      "The input is named by its own label text through aria-labelledby, so content description, validation text, and label-aside actions never join the accessible name.",
+      "Content description and the validation message are connected with aria-describedby in that order. The control adds and removes only its own references and preserves Field or consumer references."
+    ],
+    "min-target-size": "{target-size.semantic.32}",
+    "requires-focus-visible": true
+  },
+  "constraints": [
+    "Geometry inputs a composition sets on the host or an ancestor with a semantic token: --input-block-size (the field's least height), --input-padding-block, --input-padding-inline and --input-border-radius. Unset, each keeps its size's value. The Rich Text Editor's block menu sets them for Notion's measured 28px search field.",
+    "counter is opt-in and drawn by the component (src/capabilities/interaction/character-count.ts): the count and its limit after a slash, after the field at its end, on the line of the supporting message when there is one. Its limit is counterLimit alone; without it, or while the field is read-only, nothing is drawn. It counts grapheme clusters through Intl.Segmenter (code points where that is missing), so an emoji, a flag or a letter with combining marks is one character. counterLimit is advisory: the text may pass it and the counter reads as over; maxLength stays the browser's hard limit, counted in UTF-16 units, and is never the counter's limit. near is the last tenth of the limit, the limit included (status-warning ink); over is past it (status-error ink); the host carries data-counter-state=near|over for the product. The counter never marks the field invalid: validation stays the product's. The numbers carry the state too, so ink is never the only signal.",
+    "Enabled fields paint the Surface field candidate at rest, hover, focus, and validation states (read-only paints state-readonly-background): background-default in Light, one rung (4 L) over the composing rung in Dark. Borderless fields (border=false) stay transparent. Disabled keeps its semantic background. Search and other consumers must not override Input background; the one composed exception is the Filter toolbar Search, which the Surface rule leaves transparent beside the outlined Filter trigger.",
+    "Untouched and cleared blank fields stay neutral before native form validation, including required fields. Explicit native invalid events still expose required failures. Native form reset restores neutral feedback; consumer-provided invalid and supporting stay authoritative.",
+    "Use the Input component for single-line text-like entry only. Select, combobox, textarea, date, and token inputs stay separate form-compatible controls.",
+    "Input has a default outlined boundary and transparent interior. border=false hides the neutral boundary at rest, on hover, and on pointer focus while retaining border width, background, keyboard focus-visible, and explicit validation boundaries. Invalid and success are validation status; disabled and focus-visible are interaction states. None are variants.",
+    "Size 14/16/18 anchors editable text and coordinates padding, feedback spacing, adornments, and the 32/40/44 minimum control frame. The default visible label block-to-control gap remains spacing-14 at every size. Rectangle corners use radius 4 at size 14 and radius 8 at 16/18; round shape uses radius 48. Long or zoomed content may grow beyond the minimum frame.",
+    "showLabel is a presentation prop, not a variant axis; hiding the visible label must keep the accessible label text in the DOM.",
+    "Entered values use --foreground-default; the placeholder uses --foreground-dim3, the lowest text rung, so it never reads as a value.",
+    "The native input type supplies email, URL, required, pattern, and numeric range/step constraints. Input mirrors invalid native constraints in aria-invalid, the existing invalid visual state, and supporting feedback after input, blur, or native form validation. Email and URL feedback is deferred until blur following an edit or native form validation; editing alone stays quiet. Default telephone format feedback is deferred while focused and checked on blur or form validation; number and custom-pattern telephone constraints can appear immediately.",
+    "The feedback for a failed native constraint is the Input's own words, in the page's language (the nearest lang attribute, else English; a language with no words here reads English, marked with its lang), never the browser's message, which follows the browser's language. A message the product set with setCustomValidity, and the product's supporting words on an invalid Input, win. The Input cancels the browser's bubble; after a submission the person made (a press on the form's submit button, or Enter in a field) the first control of the form that fails takes the focus. A script's checkValidity() moves no focus.",
+    "type=tel defaults to digits, one optional leading +, spaces, hyphens, periods, or parentheses. Unsupported characters and misplaced or repeated plus signs are blocked during direct input and rejected on paste, with a polite status message. The complete value is checked on blur or native form validation; it does not validate a country's numbering plan or number assignment. Consumers can supply pattern for a specific format. Empty optional values remain valid.",
+    "type=url accepts a scheme-less website host and adds https:// on blur or Enter; explicit schemes are preserved and relative paths are not rewritten. Invalid feedback appears on blur after an edit or native form validation, not while editing. This syntax normalization does not check reachability.",
+    "Content contract: label names the input; optional description is Content Description help. Blank description renders no node, spacing, or reference. supporting is the message after the control: the validation message while invalid, or the confirmation while success, after the description, so neither replaces the other and no text is rendered twice. Outside those states supporting renders nothing.",
+    "The visible Input label uses body typography for its selected size and --foreground-default. When a visible label and description are both present, they use sizeRelations.compositions.singleContent, based on g12/body:16/body:16:dim3. Sizes 14/16/18 keep 10/12/14 from label to description, while the described label block-to-control boundary is spacing-14 at every size. Without description, the default visible label-to-control gap is also spacing-14. Supporting validation keeps its separate 6/8/10 cadence after the control. Description follows the label and precedes the control. The label remains the accessible name, and a hidden label does not create visible composition spacing. Explicit non-composition data-gap layouts retain their authored spacing.",
+    "icon is a decorative leading affordance, not a replacement for label or supporting text. Use the .icon class and approved Material Symbols names only.",
+    "endMark is a decorative trailing affordance, not an action target. Shortcut hints reuse Tag for the passive visual chip; mic uses the .icon class and approved Material Symbols names only.",
+    "type=password owns a default visibility Button in the end-icon position. An explicit slots composition can retain it with end-icon or hide it with slots=none or slots=label; end-shortcut remains a separate passive hint. The Button is script-only: the element renders it, so it exists only once script can drive it. Static class markup and an authored native input before its script carry no visibility Button, and nothing stands in for one: no CSS reveal, and never a text field in place of a password field.",
+    "An authored native input element as the host's child is that control from the first paint: without script, or before it runs, it is a working native input with the field's frame at the host's size and the host's label attribute shown as text above it; give it an aria-label for that state. On upgrade the host takes it over in place: the same element stays the control, so what was typed, a browser's autofill, focus and the selection are kept and nothing moves; its type, name, value, placeholder, required, disabled, readonly, autocomplete, inputmode, enterkeyhint, pattern, minlength, maxlength, min, max and step become the Input's unless the host sets them, and a form reset returns to the value the author wrote. It applies to every Input type: text, email, search, password, url, tel and number; an input of another type is left as the author wrote it.",
+    "Clear behavior is component-owned: clearable inputs and search inputs suppress browser-native cancel controls and render the approved close Icon through Button so color and interaction do not vary by user agent.",
+    "Use existing semantic background, foreground, border, focus, disabled, state, and status tokens. Do not add input-specific tokens unless justifies component-private state indirection.",
+    "Round shape uses existing semantic radius tokens."
+  ],
+  "contentSlots": {
+    "values": [
+      "label",
+      "start-icon",
+      "end-icon",
+      "end-shortcut",
+      "label-aside"
+    ],
+    "defaults": [
+      "label"
+    ],
+    "allowEmpty": true,
+    "exclusive": [
+      [
+        "end-icon",
+        "end-shortcut"
+      ]
+    ]
+  },
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "textTypography",
+    "compositions": {
+      "singleContent": {
+        "address": "g12/body:16/body:16:dim3",
+        "baseSize": "16",
+        "anchor": "body",
+        "gap": {
+          "14": "10",
+          "16": "12",
+          "18": "14"
+        }
+      }
+    },
+    "relations": {
+      "rectangleRadius": {
+        "kind": "semantic-token",
+        "family": "border-radius",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--border-radius-6",
+          "16": "--border-radius-8",
+          "18": "--border-radius-8"
+        },
+        "note": "Default rectangular corners follow size; explicit radius, round shapes, and joined interior corners retain their own geometry."
+      },
+      "frame": {
+        "kind": "semantic-token",
+        "family": "dimension",
+        "progression": "strict",
+        "values": {
+          "14": "--dimension-32",
+          "16": "--dimension-40",
+          "18": "--dimension-44"
+        }
+      },
+      "textTypography": {
+        "kind": "typography-style",
+        "family": "label",
+        "progression": "strict",
+        "values": {
+          "14": "label-14-style-400",
+          "16": "label-16-style-400",
+          "18": "label-18-style-400"
+        }
+      },
+      "inlinePadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-12",
+          "16": "--spacing-16",
+          "18": "--spacing-20"
+        }
+      },
+      "contentGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-6",
+          "16": "--spacing-8",
+          "18": "--spacing-10"
+        },
+        "note": "Root row rhythm for supporting feedback. The visible label block-to-control boundary uses labelControlGap."
+      },
+      "labelControlGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--spacing-14",
+          "16": "--spacing-14",
+          "18": "--spacing-14"
+        },
+        "note": "The default visible label or label-and-description block sits spacing-14 above the control at every public size; the root row rhythm and supporting feedback remain size-dependent."
+      },
+      "blockPadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--spacing-4",
+          "16": "--spacing-8",
+          "18": "--spacing-8"
+        },
+        "note": "The native input line box includes font metrics beyond the authored label line-height. Block padding caps at spacing-8 for size 18 so the complete line box fits the 44px frame."
+      },
+      "shortcutTag": {
+        "kind": "component-size",
+        "resolution": "map",
+        "family": "tag.size",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "14",
+          "16": "14",
+          "18": "16"
+        },
+        "note": "The shortcut end mark Tag sits one step under the input up to 18. The control writes this value as the Tag's size context on .input-end-mark, so the template passes the Tag no size."
+      },
+      "actionButton": {
+        "kind": "component-size",
+        "resolution": "map",
+        "family": "button.size",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "14",
+          "16": "14",
+          "18": "16"
+        },
+        "note": "Clear and password visibility Buttons read this value as their size context from .input-actions. With both actions shown, the password Button keeps an explicit 14."
+      }
+    },
+    "invariants": {
+      "activationTarget": "--target-size-32"
+    },
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the input: label, description, control frame and text, adornments, supporting text, and the shortcut Tag and action Buttons one step under it",
+      "markers": [
+        ".input-field[data-size=\"{size}\"]",
+        ".input-control[data-size=\"{size}\"]",
+        ".input[data-size=\"{size}\"]"
+      ]
+    },
+    "resolvedCompositions": {
+      "singleContent": {
+        "14": "g10/body:14/body:14:dim3",
+        "16": "g12/body:16/body:16:dim3",
+        "18": "g14/body:18/body:18:dim3"
+      }
+    }
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "input"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-input"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "slots",
+        "selector": "n-input",
+        "attribute": "slots",
+        "renders": null
+      },
+      {
+        "option": "endIcon",
+        "selector": "n-input",
+        "attribute": "end-icon",
+        "renders": null
+      },
+      {
+        "option": "shortcut",
+        "selector": "n-input",
+        "attribute": "shortcut",
+        "renders": null
+      },
+      {
+        "option": "shape",
+        "selector": "n-input",
+        "attribute": "shape",
+        "renders": null
+      },
+      {
+        "option": "size",
+        "selector": "n-input",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "border",
+        "selector": "n-input",
+        "attribute": "border",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-input",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "showLabel",
+        "selector": "n-input",
+        "attribute": "show-label",
+        "renders": null
+      },
+      {
+        "option": "icon",
+        "selector": "n-input",
+        "attribute": "icon",
+        "renders": null
+      },
+      {
+        "option": "endMark",
+        "selector": "n-input",
+        "attribute": "end-mark",
+        "renders": null
+      },
+      {
+        "option": "clearable",
+        "selector": "n-input",
+        "attribute": "clearable",
+        "renders": null
+      },
+      {
+        "option": "description",
+        "selector": "n-input",
+        "attribute": "description",
+        "renders": null
+      },
+      {
+        "option": "supporting",
+        "selector": "n-input",
+        "attribute": "supporting",
+        "renders": null
+      },
+      {
+        "option": "placeholder",
+        "selector": "n-input",
+        "attribute": "placeholder",
+        "renders": null
+      },
+      {
+        "option": "type",
+        "selector": "n-input",
+        "attribute": "type",
+        "renders": null
+      },
+      {
+        "option": "value",
+        "selector": "n-input",
+        "attribute": "value",
+        "renders": null
+      },
+      {
+        "option": "name",
+        "selector": "n-input",
+        "attribute": "name",
+        "renders": null
+      },
+      {
+        "option": "required",
+        "selector": "n-input",
+        "attribute": "required",
+        "renders": null
+      },
+      {
+        "option": "readOnly",
+        "selector": "n-input",
+        "attribute": "read-only",
+        "renders": null
+      },
+      {
+        "option": "autoComplete",
+        "selector": "n-input",
+        "attribute": "autocomplete",
+        "renders": null
+      },
+      {
+        "option": "inputMode",
+        "selector": "n-input",
+        "attribute": "inputmode",
+        "renders": null
+      },
+      {
+        "option": "enterKeyHint",
+        "selector": "n-input",
+        "attribute": "enterkeyhint",
+        "renders": null
+      },
+      {
+        "option": "pattern",
+        "selector": "n-input",
+        "attribute": "pattern",
+        "renders": null
+      },
+      {
+        "option": "minLength",
+        "selector": "n-input",
+        "attribute": "minlength",
+        "renders": null
+      },
+      {
+        "option": "maxLength",
+        "selector": "n-input",
+        "attribute": "maxlength",
+        "renders": null
+      },
+      {
+        "option": "counter",
+        "selector": "n-input",
+        "attribute": "counter",
+        "renders": null
+      },
+      {
+        "option": "counterLimit",
+        "selector": "n-input",
+        "attribute": "counter-limit",
+        "renders": null
+      },
+      {
+        "option": "counterLabel",
+        "selector": "n-input",
+        "attribute": "counter-label",
+        "renders": null
+      },
+      {
+        "option": "min",
+        "selector": "n-input",
+        "attribute": "min",
+        "renders": null
+      },
+      {
+        "option": "max",
+        "selector": "n-input",
+        "attribute": "max",
+        "renders": null
+      },
+      {
+        "option": "step",
+        "selector": "n-input",
+        "attribute": "step",
+        "renders": null
+      },
+      {
+        "option": "inputId",
+        "selector": "n-input",
+        "attribute": "input-id",
+        "renders": null
+      },
+      {
+        "option": "invalid",
+        "selector": "n-input",
+        "attribute": "invalid",
+        "renders": null
+      },
+      {
+        "option": "success",
+        "selector": "n-input",
+        "attribute": "success",
+        "renders": null
+      },
+      {
+        "option": "disabled",
+        "selector": "n-input",
+        "attribute": "disabled",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Input: Single-line input with label, content description, leading icon, and trailing affordance.",
+        "signals": [
+          "text-input",
+          "textinput",
+          "textfield",
+          "text-field",
+          "input"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Actual focus emphasizes the control boundary independently of focus-visible when border=true. border=false retains the keyboard focus-visible ring and explicit validation boundaries. Label color stays --foreground-default in every usable state; disabled label colors and explicit validation boundaries keep their existing priority. External Field labels retain their Field association.",
+        "when": null
+      },
+      {
+        "check": "Internal native input is associated with a label; showLabel=true renders it visibly by default.",
+        "when": null
+      },
+      {
+        "check": "counter: the visible count is aria-hidden; the input's aria-describedby names a visually hidden sentence (counterLabel) that always holds the current count, and a polite status repeats that sentence only after typing has rested for a second while the count is in the last tenth of the limit or past it. A field that loads near its limit says nothing until the person types.",
+        "when": null
+      },
+      {
+        "check": "Interactive targets meet {target-size.semantic.32}.",
+        "when": null
+      },
+      {
+        "check": "n-input matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "input-field"
+    ]
+  }
+}

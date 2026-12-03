@@ -1,0 +1,367 @@
+{
+  "name": "Search Pattern",
+  "description": "Inline search that can remain a field or expand from a circular icon into a pill, composed from public Input and Button.",
+  "scope": "inline search in result lists and toolbars",
+  "intent": "Reveal a local query field in place while preserving query, focus, clear behavior, and responsive layout.",
+  "references": [
+    "src/components/input/input.recipe.ts",
+    "src/components/button/button.recipe.ts"
+  ],
+  "components-used": [
+    "input",
+    "button"
+  ],
+  "props": [
+    {
+      "name": "expandable",
+      "type": "boolean",
+      "default": false,
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "data-expandable",
+      "systemIndex": true,
+      "description": "Reveals the round Input from a transparent round Search Button; omitted keeps the Input visible."
+    },
+    {
+      "name": "border",
+      "type": "boolean",
+      "default": true,
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "data-border",
+      "systemIndex": true,
+      "description": "Shows the public Input border by default. False removes the decorative boundary for Search embedded in lists while preserving size, clear behavior, and keyboard focus."
+    },
+    {
+      "name": "shape",
+      "type": [
+        "rectangle",
+        "round"
+      ],
+      "default": "round",
+      "owner": "input",
+      "binding": "attribute",
+      "attribute": "shape",
+      "systemIndex": true,
+      "description": "Forwards the public Input corner shape. Expandable Search always uses round to preserve its circular Button-to-Input disclosure."
+    },
+    {
+      "name": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "owner": "pattern",
+      "systemIndex": true,
+      "description": "Shared public size of the Search Input and Search Button. The Search root carries it as the size context, so neither control carries its own size. An omitted size follows the nearest size context, else 16.",
+      "binding": "attribute",
+      "attribute": "size"
+    },
+    {
+      "name": "slots",
+      "type": "string",
+      "default": "start-icon",
+      "owner": "input",
+      "binding": "attribute",
+      "attribute": "slots",
+      "systemIndex": true,
+      "description": "Forwards the public Input slots string: label, start-icon, end-icon, end-shortcut, and label-aside. renderSearch also accepts a string array and joins it into the canonical attribute. Omitted uses start-icon; an empty string or array renders slots=none and hides all optional content. The query input and accessible label remain. Input resolves end-icon and end-shortcut as mutually exclusive."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Search",
+      "owner": "input",
+      "binding": "attribute",
+      "attribute": "label",
+      "systemIndex": true,
+      "description": "Forwards the public Input label and names the Search landmark and disclosure Button. The default composition hides the visible label; include the label content slot to show it."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Search",
+      "owner": "input",
+      "binding": "attribute",
+      "attribute": "placeholder",
+      "systemIndex": true,
+      "description": "Forwards the native search placeholder to the public Input."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "owner": "input",
+      "binding": "attribute",
+      "attribute": "value",
+      "systemIndex": true,
+      "description": "Forwards the initial query to the public Input. A nonempty value starts expandable Search open."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "",
+      "owner": "input",
+      "binding": "attribute",
+      "attribute": "description",
+      "systemIndex": true,
+      "description": "Forwards public Input help, rendered between its label and control and connected as the accessible description. Blank values render no help."
+    },
+    {
+      "name": "supporting",
+      "type": "string",
+      "default": "",
+      "owner": "input",
+      "binding": "attribute",
+      "attribute": "supporting",
+      "systemIndex": true,
+      "description": "Forwards the public Input supporting message: the message after the field, the validation message while invalid or the confirmation while success. Outside those states it renders nothing. Use description for help."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "owner": "input",
+      "binding": "attribute",
+      "attribute": "disabled",
+      "systemIndex": true,
+      "description": "Disables the public Input and its Search disclosure Button so a disabled expandable Search cannot be opened. Input owns disabled paint and availability."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "owner": "input",
+      "binding": "attribute",
+      "attribute": "invalid",
+      "systemIndex": true,
+      "description": "Forwards public Input invalid state. Use supporting for the product-owned validation message; Input owns its accessible feedback and visual treatment."
+    },
+    {
+      "name": "success",
+      "type": "boolean",
+      "default": false,
+      "owner": "input",
+      "binding": "attribute",
+      "attribute": "success",
+      "systemIndex": true,
+      "description": "Forwards public Input success state and optional supporting feedback. Input gives invalid and disabled states precedence."
+    },
+    {
+      "name": "options",
+      "type": "Record<string, unknown> | string",
+      "default": "",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "options",
+      "systemIndex": true,
+      "description": "Runtime options as an object property or a JSON object attribute. Explicit scalar properties take precedence."
+    }
+  ],
+  "guidelines": {
+    "classification": "Pattern, not component. Search composes one public Input and one public Button; no n-search element or alternate native input.",
+    "anatomy": {
+      "root": ".search-pattern[data-search-pattern] carries data-expandable when expandable and data-border=false when its Input border is hidden.",
+      "trigger": "Use n-button[data-search-trigger] with surface=transparent, shape=round, slots=icon-only, icon=search, and an accessible Search name. Existing Button hover paints the circular feedback without opening. Forward disabled to both Input and this Button.",
+      "field": "Use .search-pattern__field[data-search-field] holding one n-input type=search clearable with an accessible label and dim Search placeholder. Shape defaults to round and accepts rectangle while Search is a visible field; expandable Search always retains round. Slots default to start-icon; forward public Input content slots, description, supporting, disabled, invalid, and success to configure the field. Forward border=false for an embedded Search. Input owns the transparent enabled interior, border, disabled paint, keyboard focus, default foreground value, and inline clear Button. Search uses these defaults without overriding Input background.",
+      "geometry": "The same wrapper expands from the shared control dimension (32/40/44 for size 14/16/18) to a definite --container-320 preferred width, capped separately by max-inline-size=--container-full. Empty, typed, and cleared states keep the same frame inside intrinsic Filter layouts. Input stays mounted; no text scaling or overlay is introduced."
+    },
+    "behavior": {
+      "open": "Click, Enter, or Space activates the public Button and focuses the native input with preventScroll. Hover and trigger focus alone never open Search.",
+      "clear": "Input clear empties the query and emits one native input event immediately; it keeps the field expanded and focused.",
+      "escape": "Escape with text clears the public Input value and emits exactly one native input event; Escape with an empty value collapses and returns focus to Search. Ignore Escape during IME composition.",
+      "blur": "Collapse an empty field when focus leaves the entire Search. Keep a nonempty query visible. Moving focus to Input clear does not close the field.",
+      "collapsed": "Mark the field inert and aria-hidden while closed, removing its Input from focus and accessibility trees."
+    },
+    "motion": {
+      "expand": "Use --enter-300 and --exit-300 on wrapper inline-size for smooth expansion and collapse without overshoot, plus --enter-150 and --exit-150 on composition opacity.",
+      "reduced": "Existing application/OS motion policy rebinds the same semantic intents to instant transitions."
+    }
+  },
+  "note": "renderSearch(options) returns the complete public composition. Call mountSearch(root), which selectively registers Input and Button, and dispose on unmount. Importing the module is inert. Product filtering listens to the existing native input event. Search remains inline and uses disclosure aria-expanded/aria-controls; it has no dialog popup.",
+  "adoption": {
+    "intents": [
+      "inline-search",
+      "expanding-search"
+    ],
+    "composition": {
+      "root": ".search-pattern",
+      "requiredAnatomy": [
+        {
+          "selector": "[data-search-field] n-input[type=\"search\"]",
+          "description": "One public query Input."
+        }
+      ],
+      "conditions": [
+        {
+          "when": "[data-expandable]",
+          "required": [
+            "n-button[data-search-trigger]"
+          ]
+        }
+      ]
+    },
+    "runtime": {
+      "import": "nanaos/patterns/search",
+      "export": "mountSearch",
+      "setup": "Render with renderSearch(options), then call mountSearch(root); mounting selectively registers Input and Button.",
+      "cleanup": "Call the idempotent disposer before removing the root.",
+      "ownership": "Search owns disclosure geometry, focus handoff, empty blur collapse, and Escape. Input owns query value, placeholder, content slots, description, validation, disabled paint, and clear Button.",
+      "requiredWhen": [
+        "[data-expandable]"
+      ]
+    },
+    "reconciliation": {
+      "capabilities": {
+        "supported": [
+          "inline-search",
+          "expanding-search"
+        ],
+        "excluded": []
+      },
+      "verification": [
+        {
+          "check": "Search expands in place, focuses the field, clears once, and collapses only while empty.",
+          "when": "[data-expandable]"
+        }
+      ],
+      "registration": {
+        "consumer": [],
+        "pattern": [
+          "n-input",
+          "n-button"
+        ]
+      },
+      "bindings": [
+        {
+          "option": "expandable",
+          "selector": ".search-pattern",
+          "attribute": "data-expandable",
+          "renders": null
+        },
+        {
+          "option": "border",
+          "selector": ".search-pattern",
+          "attribute": "data-border",
+          "renders": null
+        },
+        {
+          "option": "size",
+          "selector": ".search-pattern",
+          "attribute": "data-size",
+          "renders": null
+        },
+        {
+          "option": "shape",
+          "selector": "[data-search-field] n-input",
+          "attribute": "shape",
+          "renders": null
+        },
+        {
+          "option": "slots",
+          "selector": "[data-search-field] n-input",
+          "attribute": "slots",
+          "renders": null
+        },
+        {
+          "option": "label",
+          "selector": "[data-search-field] n-input",
+          "attribute": "label",
+          "renders": null
+        },
+        {
+          "option": "placeholder",
+          "selector": "[data-search-field] n-input",
+          "attribute": "placeholder",
+          "renders": null
+        },
+        {
+          "option": "value",
+          "selector": "[data-search-field] n-input",
+          "attribute": "value",
+          "renders": null
+        },
+        {
+          "option": "description",
+          "selector": "[data-search-field] n-input",
+          "attribute": "description",
+          "renders": null
+        },
+        {
+          "option": "supporting",
+          "selector": "[data-search-field] n-input",
+          "attribute": "supporting",
+          "renders": null
+        },
+        {
+          "option": "disabled",
+          "selector": "[data-search-field] n-input, n-button[data-search-trigger]",
+          "attribute": "disabled",
+          "renders": null
+        },
+        {
+          "option": "invalid",
+          "selector": "[data-search-field] n-input",
+          "attribute": "invalid",
+          "renders": null
+        },
+        {
+          "option": "success",
+          "selector": "[data-search-field] n-input",
+          "attribute": "success",
+          "renders": null
+        }
+      ],
+      "overlap": [
+        {
+          "description": "A local Search icon revealing one inline query field.",
+          "signals": [
+            "inline-search",
+            "expandable-search",
+            "expanding-search",
+            "search-disclosure"
+          ],
+          "requires": []
+        }
+      ]
+    }
+  },
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "inputForward",
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the inline Search: its Input, its Search Button and the collapsed disclosure frame",
+      "markers": [
+        ".search-pattern[data-size=\"{size}\"]"
+      ]
+    },
+    "relations": {
+      "inputForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "input.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        }
+      },
+      "buttonForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "button.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        }
+      }
+    }
+  }
+}

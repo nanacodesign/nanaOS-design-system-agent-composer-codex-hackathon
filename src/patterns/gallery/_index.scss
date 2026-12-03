@@ -1,0 +1,135 @@
+@use "../../foundations/base/functions" as foundation;
+@use "../../foundations/semantics/typography/default" as typography;
+
+.gallery {
+  display: grid;
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  gap: var(--spacing-12);
+}
+
+.gallery__items {
+  display: grid;
+  min-inline-size: var(--dimension-0);
+  gap: var(--spacing-16);
+  align-items: stretch;
+}
+
+.gallery__item {
+  min-inline-size: var(--dimension-0);
+  max-inline-size: var(--container-full);
+}
+
+// The element interface projects Media itself as the item. The data renderer
+// keeps its existing wrapper; both use the same collection rules below.
+.gallery__items > n-media.gallery__item {
+  margin-inline-start: var(--spacing-0);
+  margin-inline-end: var(--spacing-0);
+}
+
+.gallery[data-layout="equal-width"] > .gallery__items > n-media.gallery__item {
+  inline-size: var(--container-full);
+}
+
+.gallery:is([data-layout="equal-width"], [data-layout="shared-row"])[data-align-items="stretch"] > .gallery__items > .gallery__item {
+  display: grid;
+}
+
+// One row, shared out. Each item grows from nothing by its share
+// (--gallery-item-share, a number; one share when it is absent), so the widths
+// keep the authored proportions at every gap. The collection is its own
+// inline-size container: a row measures the width it really has, in any lane.
+// The container is declared with this layout only, because inline-size
+// containment would change how the other layouts size inside a shrinking
+// parent.
+.gallery[data-layout="shared-row"] {
+  container: gallery / inline-size;
+}
+
+.gallery[data-layout="shared-row"] > .gallery__items {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.gallery[data-layout="shared-row"] > .gallery__items > .gallery__item {
+  flex: var(--gallery-item-share, 1) 1 var(--dimension-0);
+}
+
+@each $gap in (8, 12, 16, 24, 32) {
+  .gallery[data-gap="#{$gap}"] > .gallery__items { gap: var(--spacing-#{$gap}); }
+  @each $columns in (1, 2, 3, 4, 5) {
+    // Track arithmetic caps the column count; it does not synthesize spacing.
+    .gallery[data-layout="equal-width"][data-columns="#{$columns}"][data-gap="#{$gap}"] > .gallery__items {
+      grid-template-columns: repeat(auto-fill, minmax(min(var(--track-full), max(var(--track-240), calc((var(--track-full) - #{$columns - 1} * var(--spacing-#{$gap})) / #{$columns}))), var(--track-1fr)));
+    }
+  }
+}
+
+.gallery[data-layout="equal-height"] > .gallery__items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.gallery[data-layout="equal-height"] > .gallery__items > .gallery__item {
+  flex: 0 1 auto;
+  inline-size: max-content;
+}
+
+// Gallery owns item placement through a private geometry value; Media retains
+// its public width sizing, original frame proportions, and caption structure.
+.gallery[data-layout="equal-height"][data-row-sizing="fill"] > .gallery__items > .gallery__item {
+  flex: 0 0 var(--gallery-item-inline-size, var(--track-full));
+  inline-size: var(--gallery-item-inline-size, var(--container-full));
+}
+@each $align in (start, center, end) {
+  .gallery[data-align-items="#{$align}"] > .gallery__items { align-items: $align; }
+  .gallery[data-justify-content="#{$align}"][data-layout="equal-height"] > .gallery__items { justify-content: $align; }
+}
+
+.gallery[data-align-items="stretch"] > .gallery__items { align-items: stretch; }
+
+// At 600px and narrower a share of the row is too little to read: the items
+// stack in source order and each takes the full width, as equal-width tracks
+// do when they fall to one column. Declared after the alignment rules: in a
+// column the cross axis is the inline one, so alignItems must not narrow an item.
+@container gallery (inline-size <= #{foundation.breakpoint("600")}) {
+  .gallery[data-layout="shared-row"] > .gallery__items {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gallery[data-layout="shared-row"] > .gallery__items > .gallery__item {
+    flex: none;
+  }
+}
+
+// Media tone: grayscale frames rest grey, so the collection reads as one set,
+// and an item regains its colour while hovered, focused within, or playing its
+// preview. grayscale(0) keeps the same filter, so the colour fades in instead
+// of snapping (the Card mediaTone rule, on each item's Media frame).
+.gallery[data-media-tone="grayscale"] > .gallery__items > .gallery__item .media__frame {
+  filter: grayscale(var(--interaction-media-rest-grayscale));
+  transition: filter var(--exit-200);
+}
+
+.gallery[data-media-tone="grayscale"] > .gallery__items > .gallery__item:is(:focus-within, [data-media-playing]) .media__frame {
+  filter: grayscale(0);
+  transition: filter var(--enter-200);
+}
+
+@media (hover: hover) {
+  .gallery[data-media-tone="grayscale"] > .gallery__items > .gallery__item:hover .media__frame {
+    filter: grayscale(0);
+    transition: filter var(--enter-200);
+  }
+}
+
+.gallery__description {
+  @include typography.body-14-style;
+
+  color: var(--foreground-dim3);
+  text-align: center;
+  margin: var(--spacing-0);
+  overflow-wrap: anywhere;
+}

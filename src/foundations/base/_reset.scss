@@ -1,0 +1,95 @@
+// =============================================================================
+// Reset — Minimal CSS reset for nanaOS
+// Non-emitting when imported. Outputs CSS only when @included.
+// =============================================================================
+
+@mixin reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    // Press feedback comes from each control's own :active state; the
+    // platform tap flash would paint over it on phones.
+    -webkit-tap-highlight-color: transparent;
+    tab-size: 4;
+    // The page scrolls up and down only. Anything wider than the
+    // screen is clipped at its edge instead of letting the whole page slide
+    // sideways under a finger; content meant to scroll sideways scrolls in
+    // its own inline region. clip, unlike hidden, makes no scroll container,
+    // so position: sticky inside the page keeps working.
+    overflow-x: clip;
+  }
+
+  body {
+    line-height: 1.6;
+    font-family: var(--font-family-geist);
+    color: var(--foreground-default);
+    background-color: var(--background-default);
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: var(--container-full);
+  }
+
+  // The hidden attribute keeps its meaning on the media the reset makes block:
+  // a picture a component has not placed in a slot stays out of view.
+  [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-variant: inherit;
+    font-weight: inherit;
+    font-stretch: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  // Remove default list styles
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  // Prevent text overflow
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+  }
+}

@@ -1,0 +1,136 @@
+// Scroll Edge is an alpha mask, not a painted surface. Black/transparent are
+// mask-channel geometry; theme colors remain owned by the content and surface.
+
+// Capability-private fade extents. Registered lengths compute to
+// resolved pixels, so the runtime reads fade depth here, not from scroll-padding.
+// Not inherited: each masked scrollport declares its own extents.
+@property --scroll-edge-extent-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --scroll-edge-extent-right {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --scroll-edge-extent-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --scroll-edge-extent-left {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@mixin mask {
+  // Vertical lists keep a compact exit edge above and a full-row continuation
+  // cue below.
+  --scroll-edge-extent-top: var(--spacing-8);
+  --scroll-edge-extent-right: var(--dimension-24);
+  --scroll-edge-extent-bottom: var(--spacing-40);
+  --scroll-edge-extent-left: var(--dimension-24);
+  // scroll-padding is focus clearance only. It defaults to the fade extents; a
+  // consumer may widen one edge, such as under a pinned title, without
+  // changing the fade.
+  scroll-padding: var(--scroll-edge-extent-top) var(--scroll-edge-extent-right) var(--scroll-edge-extent-bottom) var(--scroll-edge-extent-left);
+  scroll-behavior: auto;
+
+  &:where([data-scroll-edge-top], [data-scroll-edge-right], [data-scroll-edge-bottom], [data-scroll-edge-left]) {
+    // Bottom layers intersect the two axes; top layers restore native scrollbars.
+    -webkit-mask-image:
+      linear-gradient(black, black),
+      linear-gradient(black, black),
+      linear-gradient(to bottom, transparent, black var(--scroll-edge-top), black calc(100% - var(--scroll-edge-bottom)), transparent),
+      linear-gradient(to right, transparent, black var(--scroll-edge-left), black calc(100% - var(--scroll-edge-right)), transparent);
+    mask-image:
+      linear-gradient(black, black),
+      linear-gradient(black, black),
+      linear-gradient(to bottom, transparent, black var(--scroll-edge-top), black calc(100% - var(--scroll-edge-bottom)), transparent),
+      linear-gradient(to right, transparent, black var(--scroll-edge-left), black calc(100% - var(--scroll-edge-right)), transparent);
+    -webkit-mask-size:
+      var(--scroll-edge-scrollbar-width) 100%,
+      100% var(--scroll-edge-scrollbar-height),
+      var(--scroll-edge-content-width) var(--scroll-edge-content-height),
+      var(--scroll-edge-content-width) var(--scroll-edge-content-height);
+    mask-size:
+      var(--scroll-edge-scrollbar-width) 100%,
+      100% var(--scroll-edge-scrollbar-height),
+      var(--scroll-edge-content-width) var(--scroll-edge-content-height),
+      var(--scroll-edge-content-width) var(--scroll-edge-content-height);
+    -webkit-mask-position: var(--scroll-edge-scrollbar-x) top, left bottom, var(--scroll-edge-content-x) top, var(--scroll-edge-content-x) top;
+    mask-position: var(--scroll-edge-scrollbar-x) top, left bottom, var(--scroll-edge-content-x) top, var(--scroll-edge-content-x) top;
+    // Tile each gradient along its uniform axis so fractional edges stay opaque.
+    -webkit-mask-repeat: no-repeat, no-repeat, repeat-x, repeat-y;
+    mask-repeat: no-repeat, no-repeat, repeat-x, repeat-y;
+    -webkit-mask-composite: source-over, source-over, source-in, source-over;
+    mask-composite: add, add, intersect, add;
+    mask-mode: alpha;
+  }
+
+  @media (forced-colors: active) {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+// Text edge: one line of text that runs past its own box fades out at its
+// inline end over the same horizontal extent, instead of ending in an
+// ellipsis (truncate="fade"). installTextEdges marks an overflowing text with
+// data-scroll-edge-right (left to right) or data-scroll-edge-left (right to
+// left); a text that fits carries neither and shows every letter. Without the
+// runtime the text is clipped. The clip margin keeps ascenders and descenders.
+@mixin text-fade {
+  --scroll-edge-extent-right: var(--dimension-24);
+  --scroll-edge-extent-left: var(--dimension-24);
+  min-inline-size: var(--dimension-0);
+  overflow: clip;
+  overflow-clip-margin: var(--spacing-4);
+  overflow-wrap: normal;
+  text-overflow: clip;
+  white-space: nowrap;
+
+  // A mask paints only inside the border box, and a trimmed line box puts
+  // ascenders and descenders outside it. The faded text takes the clip
+  // margin as block padding and gives it back as negative margin, so the mask
+  // covers every glyph and the layout does not move. The attribute outranks a
+  // Text Composition role's own zero margin.
+  &[data-scroll-edge-right],
+  &[data-scroll-edge-left] {
+    padding-block-start: var(--spacing-4);
+    padding-block-end: var(--spacing-4);
+    margin-block-start: var(--spacing-negative-4);
+    margin-block-end: var(--spacing-negative-4);
+  }
+
+  &[data-scroll-edge-right] {
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - var(--scroll-edge-extent-right)), transparent);
+    mask-image: linear-gradient(to right, black calc(100% - var(--scroll-edge-extent-right)), transparent);
+  }
+
+  &[data-scroll-edge-left] {
+    -webkit-mask-image: linear-gradient(to left, black calc(100% - var(--scroll-edge-extent-left)), transparent);
+    mask-image: linear-gradient(to left, black calc(100% - var(--scroll-edge-extent-left)), transparent);
+  }
+
+  @media (forced-colors: active) {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+// Text edge with an ellipsis (truncate="ellipsis"): one line, the overflow
+// cut with an ellipsis. No runtime.
+@mixin text-ellipsis {
+  min-inline-size: var(--dimension-0);
+  overflow: clip;
+  overflow-clip-margin: var(--spacing-4);
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

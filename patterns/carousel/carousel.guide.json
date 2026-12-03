@@ -1,0 +1,232 @@
+{
+  "name": "Carousel Pattern",
+  "description": "An ordered slide collection navigated by public Pagination links or Tabs, with one-slide or adjacent-slide views.",
+  "enforcement": false,
+  "scope": "ordered media and content collections",
+  "intent": "Move through consumer-owned slides with numbered or counter Pagination, or labeled Tabs.",
+  "references": [
+    "src/components/pagination/pagination.recipe.ts",
+    "src/components/tabs/tabs.recipe.ts",
+    "src/components/media/media.recipe.ts"
+  ],
+  "guidelines": {
+    "classification": {
+      "layer": "Pattern, composed with the public Pagination or Tabs component.",
+      "reason": "The ordered slide track and its selected-slide state form a reusable composition around existing consumer content.",
+      "boundary": "Carousel owns slide movement and navigation. Media owns frame and caption presentation for media slides."
+    },
+    "anatomy": {
+      "root": "Use a .carousel root with data-carousel, data-navigation='pagination' or 'tabs', optional data-slide-view='single' or 'peek', optional data-slide-size='fixed' or 'fill', role=region, aria-roledescription=carousel, and an accessible aria-label. navigation defaults to pagination, slideView defaults to peek, and slideSize defaults to fixed.",
+      "viewport": "With navigation='pagination', place one direct child .carousel__viewport with data-carousel-viewport and tabindex=0 inside the root. With navigation='tabs', place that viewport in the active panel slot of n-tabs.",
+      "slides": "Add each ordered slide as a direct child of the viewport with class=carousel__slide and data-carousel-slide. Give each slide role=group, aria-roledescription=slide, and an ordinal aria-label.",
+      "pagination": "With navigation='pagination', place one n-pagination inside a direct child .carousel__pagination with data-carousel-pagination. The runtime derives page-count, synchronizes page, and assigns matching slide-anchor links.",
+      "tabs": "With navigation='tabs', place one n-tabs inside .carousel__navigation with data-carousel-navigation. Give it one item and unique stable value per slide, and a panel slot containing the viewport. Use value to disambiguate repeated labels. Set layout='standalone' for independent tabs or layout='grouped' shape='round' for a connected rounded rail. The Carousel Playground exposes both layouts."
+    },
+    "api": {
+      "mount": "Import mountCarousel from nanaos/patterns/carousel and call mountCarousel(root, options?) after its slides and selected navigation component are in the DOM. CarouselOptions accepts arrows?: boolean; an explicit true or false overrides data-arrows. When omitted, arrows follows the presence attribute and defaults to false. The runtime selectively registers the public n-button component for its internally created arrows; a different window must register n-button in its own custom-element registry. Remount to change this option.",
+      "controller": "The returned controller exposes goTo(page), previous(), next(), and destroy(). Page numbers are one-based."
+    },
+    "behavior": {
+      "navigation": "navigation='pagination' uses the selected public Pagination kind with a horizontally scrollable, snapping viewport. Numbered links select a matching slide; counter arrows move one slide. navigation='tabs' selects a slide by its label and centers the active slide.",
+      "slideView": "slideView='single' shows only the active slide. slideView='peek' shows part of the previous and next slides with either Pagination or Tabs. Both use a centered two-thirds container lane capped at 480px, a 16px slide gap, and 20% preview opacity that rises to 35% on hover; Pagination keeps a scrollable snap track. The default is peek.",
+      "slideSize": "slideSize='fixed' keeps the 480px Tabs lane. slideSize='fill' gives each slide the container's full inline size in single view with Tabs, for a slide that is a whole stage rather than one picture (a walkthrough of screens, a step of a flow). Pagination single view already fills; peek keeps its lane in either navigation.",
+      "synchronization": "Pagination mode updates n-pagination page from viewport scrolling and derives page-count from the direct slides. Tabs mode updates n-tabs active when the controller selects a slide; tabs-change updates the active slide and its adjacent positions.",
+      "fallback": "Give each authored slide a unique ID and point Pagination href at the matching slide anchors. In Pagination mode, the runtime assigns matching IDs and href while mounted, then restores authored values on destroy.",
+      "arrows": "Optional arrows adds public n-button controls with surface=outlined, slots=icon-only, and chevron_left/chevron_right icon glyphs at the carousel container's left and right edges in either navigation mode. Controls stay vertically centered in the slide viewport, independent of the active media's width and height. Each button moves exactly one slide and centers it. The first slide hides the previous button and the last slide hides the next button; both are visible between the bounds and both are hidden for a single slide. The remaining button keeps its fixed container-edge position. Set mountCarousel(root, { arrows: true }) or add data-arrows; an explicit arrows option overrides the attribute. The default is false. Enable arrows in the Playground to preview the controls.",
+      "slideClick": "Click a visible inactive slide to select and center that slide directly, even when it is several pages away. The active slide has no invisible previous/next click zones. Clicks on links, buttons, video controls, and other interactive descendants keep their own behavior without navigating the slide. Pagination keeps native trackpad horizontal scrolling and touch swipe."
+    },
+    "accessibility": {
+      "name": "Give the region a concise aria-label that describes this slide collection.",
+      "slides": "Name every slide with its ordinal, such as 1 of 3, and keep slide content in source order. Pagination keeps every slide in its scrollable viewport. Tabs marks hidden slides inert and aria-hidden; visible inactive peek slides remain accessible and accept slide-selection clicks while their nested controls keep their own interactions.",
+      "keyboard": "Pagination mode keeps the viewport focusable for native horizontal scrolling and uses native Pagination links. Tabs mode uses the public Tabs component's tablist, tab, tabpanel, and keyboard behavior. Optional arrows use public n-button components that render native buttons with aria-label='Previous slide' and aria-label='Next slide', keyboard activation, and at least 44 by 44 pixel click/touch targets.",
+      "motion": "The pattern does not autoplay. Tabs uses the shared --move-300 intent for slide transitions. Pagination uses native smooth scrolling and --move-300 for slide opacity; app and OS reduced-motion settings make page changes instant. Initial positioning is always instant."
+    },
+    "runtime": {
+      "ownership": "The consumer authors slide markup and mounts the controller. Carousel coordinates viewport position with Pagination or the Tabs active property and selection event.",
+      "cleanup": "Call controller.destroy() when removing the root or replacing its slide markup. The runtime restores authored IDs, Pagination attributes, Tabs active value, and slide state attributes. Generated arrow controls and their geometry observer are removed on destroy."
+    },
+    "mediaOwnership": {
+      "single": "Image and Video compose the Media component.",
+      "gallery": "Gallery is the reusable Media collection pattern.",
+      "carousel": "Media can be slide content; Carousel also accepts other authoritative consumer content."
+    }
+  },
+  "components-used": [
+    "pagination",
+    "tabs",
+    "media",
+    "button"
+  ],
+  "capabilities-used": [],
+  "compositionTrees": [
+    {
+      "name": "Scrollable slides with Pagination",
+      "description": "Consumer-owned slides sit in a snap-scrolling viewport controlled by public Pagination links.",
+      "lines": [
+        "Carousel region",
+        "├─ Focusable horizontal viewport",
+        "│  └─ Ordered consumer-owned slides",
+        "└─ Public n-pagination"
+      ]
+    },
+    {
+      "name": "Slides with Tabs navigation",
+      "description": "Public Tabs selects a consumer-owned slide while the neighboring slides remain as visual previews.",
+      "lines": [
+        "Carousel region",
+        "├─ Public n-tabs",
+        "│  ├─ Company or view labels",
+        "│  └─ Active tabpanel",
+        "│     └─ Ordered consumer-owned slides",
+        "└─ Accessible clickable adjacent slide previews"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "name": "root",
+      "type": "HTMLElement | null | undefined",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "required": true,
+      "description": "Authored .carousel root containing ordered slides, the public navigation selected by data-navigation, and the slide presentation selected by data-slide-view."
+    },
+    {
+      "name": "navigation",
+      "type": [
+        "pagination",
+        "tabs"
+      ],
+      "default": "pagination",
+      "owner": "pattern",
+      "systemIndex": true,
+      "valueLabels": {
+        "pagination": "pagination",
+        "tabs": "tabs"
+      },
+      "description": "Selects numbered Pagination links or labeled Tabs as the navigation for the slides.",
+      "binding": "attribute",
+      "attribute": "navigation"
+    },
+    {
+      "name": "slideView",
+      "type": [
+        "single",
+        "peek"
+      ],
+      "default": "peek",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "data-slide-view",
+      "systemIndex": true,
+      "valueLabels": {
+        "single": "single",
+        "peek": "peek"
+      },
+      "description": "Selects whether the active slide appears alone or with partial previews of its previous and next slides."
+    },
+    {
+      "name": "slideSize",
+      "type": [
+        "fixed",
+        "fill"
+      ],
+      "default": "fixed",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "data-slide-size",
+      "systemIndex": true,
+      "valueLabels": {
+        "fixed": "fixed",
+        "fill": "fill"
+      },
+      "description": "fixed keeps the 480px Tabs lane; fill gives each slide the container's full inline size in single view with Tabs."
+    },
+    {
+      "name": "arrows",
+      "type": "boolean",
+      "default": false,
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "data-arrows",
+      "systemIndex": true,
+      "description": "Adds previous and next buttons that each move one slide. Pass arrows: true or false in mountCarousel options to override data-arrows; when omitted, its presence enables arrows and absence disables them. Remount to change this option."
+    },
+    {
+      "name": "options",
+      "type": "Record<string, unknown> | string",
+      "default": "",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "options",
+      "systemIndex": true,
+      "description": "Runtime options as an object property or a JSON object attribute. Explicit scalar properties take precedence."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Carousel",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "label",
+      "systemIndex": true,
+      "description": "Accessible name for the slide collection."
+    }
+  ],
+  "variants": [],
+  "note": "Carousel composes consumer-authored slides with Pagination or Tabs. It owns slide movement and navigation synchronization, but not image assets, slide copy, captions, autoplay, or page layout.",
+  "adoption": {
+    "reconciliation": {
+      "capabilities": {
+        "supported": [
+          "slide-navigation",
+          "media-slides"
+        ],
+        "excluded": [
+          {
+            "capability": "autoplay",
+            "reason": "Slides advance from explicit navigation or native scrolling; keep any timed rotation product-owned."
+          }
+        ]
+      },
+      "overlap": [
+        {
+          "description": "A local slider or carousel with its own track, arrows, dots, or swipe handling.",
+          "signals": [
+            "carousel",
+            "slider",
+            "slideshow",
+            "swiper",
+            "splide",
+            "embla",
+            "keen-slider"
+          ],
+          "requires": []
+        }
+      ],
+      "verification": [
+        {
+          "check": "Navigation shows the selected slide and updates Pagination or Tabs; first and last bounds are respected.",
+          "when": null
+        },
+        {
+          "check": "Keyboard users can reach every slide control; reduced motion removes slide animation.",
+          "when": null
+        },
+        {
+          "check": "Visible inactive slide clicks center the selected slide directly; active slide clicks and nested interactive content do not trigger slide navigation.",
+          "when": null
+        },
+        {
+          "check": "Optional arrows move exactly one slide, hide Previous on the first slide and Next on the last slide without moving the other button, have the Previous slide and Next slide accessible names, and provide 44 by 44 pixel click/touch targets.",
+          "when": "arrows is enabled"
+        },
+        {
+          "check": "The peek slide view shows the adjacent slide edge.",
+          "when": "slideView is not overridden"
+        }
+      ]
+    }
+  }
+}

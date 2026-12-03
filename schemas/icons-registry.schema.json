@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$description": "Schema for nanaOS's Material Symbols icon registry: the glyphs nanaOS's own components and catalog draw, and the pinned upstream font every subset is cut from. AI agents: every UI icon used in src/ or catalog/ must appear in `categories`. A product's own glyphs go in its icons.json (schemas/icons.schema.json), never here.",
+  "type": "object",
+  "required": ["source", "categories"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string" },
+    "source": {
+      "type": "object",
+      "description": "The upstream commit of google/material-design-icons the full fonts come from, with each file's size and SHA-256. Written by `npm run icons:source -- <commit>`; every copy of a full font is checked against it before use.",
+      "required": ["repository", "commit", "date", "license", "files"],
+      "additionalProperties": false,
+      "properties": {
+        "repository": { "const": "google/material-design-icons" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "date": { "type": "string", "format": "date" },
+        "license": { "const": "Apache-2.0" },
+        "files": {
+          "type": "object",
+          "required": ["outlined", "rounded", "sharp", "codepoints"],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^(outlined|rounded|sharp|codepoints)$": {
+              "type": "object",
+              "required": ["path", "bytes", "sha256"],
+              "additionalProperties": false,
+              "properties": {
+                "path": { "type": "string", "description": "Path in the upstream repository at the commit." },
+                "bytes": { "type": "integer", "minimum": 1 },
+                "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "categories": {
+      "type": "object",
+      "description": "Approved icons grouped by intent. Categories are display-only; the union of all values is nanaOS's subset.",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$",
+          "description": "snake_case Material Symbols token name from https://fonts.google.com/icons"
+        },
+        "uniqueItems": true
+      }
+    }
+  }
+}

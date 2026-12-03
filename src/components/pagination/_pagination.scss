@@ -1,0 +1,207 @@
+// =============================================================================
+// Pagination Component
+// Pagination navigation translated from shadcn Pagination.
+// =============================================================================
+
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/surface/state" as surface-state;
+@use "../../capabilities/control-size" as control-size;
+@use "../../capabilities/motion/selection-glide" as glide;
+@use "../../rules/focus-visible.rules" as *;
+
+n-pagination {
+  display: block;
+  inline-size: var(--container-full);
+}
+
+.pagination {
+  display: flex;
+  inline-size: var(--container-full);
+  justify-content: center;
+}
+
+.pagination__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagination[data-kind="counter"] .pagination__content {
+  gap: var(--spacing-20);
+}
+
+.pagination__item {
+  display: flex;
+}
+
+.pagination__link,
+.pagination__ellipsis {
+  @include typography.label-14-style;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4);
+  min-inline-size: var(--target-size-32);
+  min-block-size: var(--target-size-32);
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-12);
+  border: var(--border-width-1) solid transparent;
+  border-radius: var(--border-radius-8);
+  color: var(--foreground-default);
+  text-decoration: none;
+}
+
+.pagination__link {
+  cursor: pointer;
+
+  @include enforce-focus-visible;
+}
+
+.pagination__link:where([aria-current="page"]) {
+  @include surface-state.selected-fill;
+}
+
+.pagination__content .pagination__link:where(:hover):not(:where([aria-disabled="true"], [data-disabled])) {
+  @include surface-state.hover;
+}
+
+.pagination__content .pagination__link:where(:active):not(:where([aria-disabled="true"], [data-disabled])) {
+  @include surface-state.pressing;
+}
+
+.pagination__content .pagination__link:where([aria-disabled="true"], [data-disabled]) {
+  @include surface-state.disabled-fill;
+  @include surface-state.disabled-foreground;
+
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+// Boundary steps are unavailable, not selected or hovered. Keep their
+// disabled ink without a filled surface so the current page remains the only
+// painted pagination item at either edge.
+.pagination__content :is(.pagination__link--previous, .pagination__link--next):where([aria-disabled="true"], [data-disabled]) {
+  background: transparent;
+}
+
+// The selected page supplies geometry; both moving tracks reuse Surface State.
+// Browsers without scoped anchor positioning retain the current-page fill above.
+@include glide.selection-glide(
+  $container: ".pagination__content",
+  $item: ".pagination__link--page",
+  $active: ':where([aria-current="page"])',
+  $scope: "--pagination-selected"
+) {
+  border-radius: var(--border-radius-8);
+}
+
+.pagination__link--page {
+  padding-inline-start: var(--spacing-8);
+  padding-inline-end: var(--spacing-8);
+}
+
+// Brand paints the current page through the scope-swapped selected state
+// token; only its ink changes here.
+.pagination[data-appearance="brand"] .pagination__link:where([aria-current="page"]):not(:where([aria-disabled="true"], [data-disabled])) {
+  color: var(--brand-color-ink);
+}
+
+.pagination__link--previous {
+  padding-inline-start: var(--spacing-8);
+}
+
+.pagination__link--next {
+  padding-inline-end: var(--spacing-8);
+}
+
+.pagination[data-kind="counter"] :is(.pagination__link--previous, .pagination__link--next) {
+  @include control-size.icon-only("16");
+
+  border-radius: var(--border-radius-circular);
+}
+
+.pagination__counter {
+  @include typography.label-14-style;
+
+  color: var(--foreground-dim1);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pagination__ellipsis {
+  color: var(--foreground-dim1);
+}
+
+// Range text and page-size choice (server-paged lists). With either one the
+// row spreads: range at the start, page links between, page size at the end.
+// The two side parts share the free width, so with both present the links
+// stand in the middle; in a narrow frame the parts wrap onto further lines.
+// Without them the links stay centered by the rule above.
+.pagination:has(> .pagination__range, > .pagination__size) {
+  // Said once on the pagination, read by its links below.
+  --_pagination-sides: present;
+
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12) var(--spacing-24);
+}
+
+// On a line of their own the links stand at the end, under the range text
+// and over the page-size choice, like the two-line wrap. Beside a side part
+// there is no free width left, so the margin does nothing.
+@container style(--_pagination-sides: present) {
+  .pagination > .pagination__content {
+    margin-inline-start: auto;
+  }
+}
+
+.pagination__range,
+.pagination__size {
+  @include typography.label-14-style;
+
+  flex: 1 1 var(--dimension-0);
+  margin: 0;
+  color: var(--foreground-dim1);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pagination__size {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-12);
+}
+
+// Width of the page-size Select: placement of the host, the Select keeps its
+// own anatomy. It holds a four-digit size beside the indicator.
+.pagination__size > .pagination__size-select {
+  flex: 0 0 auto;
+  inline-size: var(--container-96);
+}
+
+.pagination .icon {
+  font-size: var(--dimension-20);
+}
+
+.pagination[data-kind="counter"] .icon {
+  @include control-size.icon-only-glyph("16");
+}
+
+.pagination__sr-only {
+  position: absolute;
+  overflow: hidden;
+  inline-size: 1px;
+  block-size: 1px;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/binary-selector/binary-selector.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Binary Selector - nanaOS</title>
+  <meta name="description" content="A single action that switches between two named values.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <style data-component-preview-style="binary-selector">
+      [data-playground-id="binary-selector-playground"] .playground__viewport {
+        background: var(--background-default);
+        color: var(--foreground-default);
+      }
+
+      .binary-selector-pattern-example {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--spacing-12);
+      }
+
+      .binary-selector-pattern-example__prompt {
+        color: var(--foreground-dim1);
+      }
+    </style>
+</head>
+<body data-page="components-binary-selector" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Binary Selector</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Binary Selector</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">A single action that switches between two named values.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="binary-selector" data-pattern-live-preview-label="Binary Selector">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Binary Selector preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="binary-selector-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="recipe-playground-stage" data-playground-source="src/components/binary-selector/binary-selector.recipe.ts#playgroundStage" aria-label="Binary Selector playground configuration">
+            <div class="playground__viewport" data-theme="light" role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-binary-selector label="Language" value="en" surface="outlined" shape="round" options='[{"value":"en","label":"EN","lang":"en","icon":"language"},{"value":"ko","label":"한글","lang":"ko","icon":"language"}]'></n-binary-selector></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <input type="hidden" data-prop="options" value="[{&quot;value&quot;:&quot;light&quot;,&quot;label&quot;:&quot;Light&quot;,&quot;icon&quot;:&quot;light_mode&quot;},{&quot;value&quot;:&quot;dark&quot;,&quot;label&quot;:&quot;Dark&quot;,&quot;icon&quot;:&quot;dark_mode&quot;}]">
+
+                  <input type="hidden" data-prop="label" value="Theme">
+
+                  <input type="hidden" data-prop="value" value="light">
+
+                  <n-field class="configuration__field" label="surface">
+                    <span slot="label" class="configuration__label">surface</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="outlined:outlined|filled:filled|transparent:transparent" value="outlined" default-value="outlined" data-prop="surface"></n-toggle-group>
+                  </n-field>
+
+                  <n-field-set class="configuration__field-set" kind="question" data-content-slot-rules="{&quot;values&quot;:[&quot;label&quot;,&quot;start-icon&quot;],&quot;defaults&quot;:[&quot;label&quot;,&quot;start-icon&quot;],&quot;singleWhenLabelHidden&quot;:true}" data-content-slot-owner="binary-selector" data-content-slot-trailing="trailing">
+                    <span slot="legend" class="configuration__legend">slots</span>
+                    <div class="field-set configuration__options" data-layout="inline">
+                    <n-checkbox size="14" data-prop="slots" data-value="label" data-separator=" " value="label" label="label" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="start-icon" data-separator=" " value="start-icon" label="start-icon" checked></n-checkbox>
+                    </div>
+                  </n-field-set>
+
+                  <n-field class="configuration__field" label="display-value">
+                    <span slot="label" class="configuration__label">display-value</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="current:current|next:next" value="current" default-value="current" data-prop="displayValue"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="size"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="shape">
+                    <span slot="label" class="configuration__label">shape</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="rectangle:rectangle|round:round" value="round" default-value="round" data-prop="shape"></n-toggle-group>
+                  </n-field>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Binary Selector AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Binary Selector with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Binary Selector","tag":"n-binary-selector","hasSlot":false,"props":[{"name":"label","attribute":"label","description":"Accessible concept label for the selector.","default":"Theme","boolean":false},{"name":"value","attribute":"value","description":"Current option value.","default":"light","boolean":false},{"name":"options","attribute":"options","description":"Exactly two named options.","default":"[{\"value\":\"light\",\"label\":\"Light\",\"icon\":\"light_mode\"},{\"value\":\"dark\",\"label\":\"Dark\",\"icon\":\"dark_mode\"}]","boolean":false},{"name":"surface","attribute":"surface","description":"Surface treatment.","default":"outlined","boolean":false},{"name":"slots","attribute":"slots","description":"Space-separated visible content: label and start-icon.","default":"label start-icon","boolean":false},{"name":"displayValue","attribute":"display-value","description":"Visible option value.","default":"current","boolean":false},{"name":"size","attribute":"size","description":"Typography-anchored size axis with minimum frames 32/40/44 and icon-only glyphs 20/20/24.","default":"16","boolean":false},{"name":"shape","attribute":"shape","description":"Shape of the selector frame.","default":"round","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Binary Selector playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="binary-selector-playground">&lt;n-binary-selector label=&quot;Theme&quot; value=&quot;light&quot; options='[{&quot;value&quot;:&quot;light&quot;,&quot;label&quot;:&quot;Light&quot;,&quot;icon&quot;:&quot;light_mode&quot;},{&quot;value&quot;:&quot;dark&quot;,&quot;label&quot;:&quot;Dark&quot;,&quot;icon&quot;:&quot;dark_mode&quot;}]' surface=&quot;outlined&quot; slots=&quot;label start-icon&quot; display-value=&quot;current&quot; size=&quot;16&quot; shape=&quot;round&quot;&gt;&lt;/n-binary-selector&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html"><n-binary-selector label="{{label}}" value="{{value}}" options='[{"value":"light","label":"Light","icon":"light_mode"},{"value":"dark","label":"Dark","icon":"dark_mode"}]' surface="{{surface}}" slots="{{slots}}" display-value="{{displayValue}}" size="{{size}}" shape="{{shape}}"></n-binary-selector></script>
+            <script type="text/plain" data-format="scss">@use "src/components/binary-selector/binary-selector.tokens";
+@use "src/components/binary-selector/binary-selector";
+
+.binary-selector-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{
+  "component": "Binary Selector",
+  "properties": {
+    "label": "{{label}}",
+    "value": "{{value}}",
+    "options": "{{options}}",
+    "surface": "{{surface}}",
+    "slots": "{{slots}}",
+    "display-value": "{{displayValue}}",
+    "size": "{{size}}",
+    "shape": "{{shape}}"
+  }
+}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Choose the right control</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <h3 class="content-layout__subheading">Binary Selector, Toggle, or Switch?</h3>
+              <p class="content-layout__intent">Choose by the meaning of the state, not by the visual shape.</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Binary Selector, Toggle, or Switch? composition tree" copy-label="Copy Binary Selector, Toggle, or Switch? composition tree">Binary Selector → value + exactly two named options&#10;Toggle → pressed + aria-pressed&#10;Switch → checked + aria-checked</n-code>
+            </div>
+              <dl class="content-layout__composition-list">
+                <div>
+                  <dt><a href="binary-selector.html"><code>Binary Selector</code></a> <span>named value</span></dt>
+                  <dd>Use when one action switches between exactly two named values, such as EN / 한글 or Light / Dark. The current value lives in value and the two labels live in options.</dd>
+                </div>
+                <div>
+                  <dt><a href="toggle.html"><code>Toggle</code></a> <span>pressed state</span></dt>
+                  <dd>Use for a button action that can be pressed or released, such as Bold or Bookmark. The boolean state is pressed and aria-pressed.</dd>
+                </div>
+                <div>
+                  <dt><a href="switch.html"><code>Switch</code></a> <span>setting state</span></dt>
+                  <dd>Use for a setting that is enabled or disabled, such as Notifications. The boolean state is checked and aria-checked.</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="content-layout__composition-block">
+              <h3 class="content-layout__subheading">Prompted Audience Switcher</h3>
+              <p class="content-layout__intent">Pattern example pairing a state-dependent prompt with a next-displaying Binary Selector.</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Prompted Audience Switcher composition tree" copy-label="Copy Prompted Audience Switcher composition tree">AudienceSwitcher&#10;├─ prompt (derived from current audience)&#10;└─ Binary Selector[display-value='next']</n-code>
+            </div>
+              <dl class="content-layout__composition-list">
+                <div>
+                  <dt><a href="../patterns/header.html"><code>Header</code></a> <span>pattern example</span></dt>
+                  <dd>See the Header pattern's optional prompted AudienceSwitcher, which asks Are you human? or Are you an agent? and shows the next named audience value.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Binary Selector preview examples">
+            <section class="preview-table" aria-labelledby="binary-selector-default-style-title">
+              <h4 id="binary-selector-default-style-title" class="typography-title-16 preview-table__heading">Language</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Binary Selector language preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Language" value="en" surface="outlined" shape="round" options='[{"value":"en","label":"EN","lang":"en","icon":"language"},{"value":"ko","label":"한글","lang":"ko","icon":"language"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Binary Selector language properties">
+                    <div><dt>label=</dt><dd>Language</dd></div>
+                    <div><dt>value=</dt><dd>en</dd></div>
+                    <div><dt>surface=</dt><dd>outlined</dd></div>
+                    <div><dt>size=</dt><dd>16</dd></div>
+                    <div><dt>shape=</dt><dd>round</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="values" aria-labelledby="binary-selector-values-preview-title">
+              <h4 id="binary-selector-values-preview-title" class="typography-title-16 preview-table__heading">Values</h4>
+              <p class="preview-table__note">Binary Selector owns exactly two named values. current shows the value that is currently selected; next shows the value that will be selected when the Binary Selector is activated. Use visible labels such as EN, 한글, or 中文; the option payload, not a separate icon state prop, is the source of truth.</p>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Binary Selector values preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*value=en</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Language" value="en" surface="outlined" shape="round" options='[{"value":"en","label":"EN","lang":"en","icon":"language"},{"value":"ko","label":"한글","lang":"ko","icon":"language"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">value=ko</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Language" value="ko" surface="outlined" shape="round" options='[{"value":"en","label":"EN","lang":"en","icon":"language"},{"value":"ko","label":"한글","lang":"ko","icon":"language"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">value=en</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Language" value="en" surface="outlined" shape="round" options='[{"value":"en","label":"EN","lang":"en","icon":"language"},{"value":"zh","label":"中文","lang":"zh","icon":"language"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">value=light</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Theme" value="light" surface="outlined" shape="round" options='[{"value":"light","label":"Light","icon":"light_mode"},{"value":"dark","label":"Dark","icon":"dark_mode"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">value=off</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Volume" value="off" surface="outlined" slots="start-icon" shape="round" options='[{"value":"off","label":"Volume Off","icon":"volume_off"},{"value":"up","label":"Volume Up","icon":"volume_up"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">value=agent</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Audience" value="agent" surface="outlined" shape="round" options='[{"value":"agent","label":"Agent","icon":"smart_toy"},{"value":"human","label":"Human","icon":"face"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Prompt for AI — English ↔ Korean language</th>
+                    <td><div class="data-table__preview-items"><n-code mode="read" actions="copy" language="Plain Text" label="Values English ↔ Korean language AI prompt" copy-label="Copy prompt">Build a nanaOS Binary Selector for English ↔ Korean. Use &lt;n-binary-selector label=&quot;Language&quot; value=&quot;en&quot; options='[{&quot;value&quot;:&quot;en&quot;,&quot;label&quot;:&quot;EN&quot;,&quot;lang&quot;:&quot;en&quot;,&quot;icon&quot;:&quot;language&quot;},{&quot;value&quot;:&quot;ko&quot;,&quot;label&quot;:&quot;한글&quot;,&quot;lang&quot;:&quot;ko&quot;,&quot;icon&quot;:&quot;language&quot;}]'&gt;&lt;/n-binary-selector&gt;. Keep the two named values in one options model and emit binary-selector-change when the value changes.</n-code></div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Prompt for AI — English ↔ Chinese language</th>
+                    <td><div class="data-table__preview-items"><n-code mode="read" actions="copy" language="Plain Text" label="Values English ↔ Chinese language AI prompt" copy-label="Copy prompt">Build a nanaOS Binary Selector for English ↔ Chinese. Use native visible labels EN and 中文, a registered language icon, and exactly two options. Keep the current value in value and emit binary-selector-change when the button switches to the other language.</n-code></div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="icon" aria-labelledby="binary-selector-icon-preview-title">
+              <h4 id="binary-selector-icon-preview-title" class="typography-title-16 preview-table__heading">Icon</h4>
+              <p class="preview-table__note">slots selects the visible label and option icon. slots=start-icon hides the label and requires an icon on both options.</p>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Binary Selector icon preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">slots=label</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Language" value="en" slots="label" surface="outlined" shape="round" options='[{"value":"en","label":"EN","lang":"en","icon":"language"},{"value":"ko","label":"한글","lang":"ko","icon":"language"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">slots=label start-icon</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Language" value="en" slots="label start-icon" surface="outlined" shape="round" options='[{"value":"en","label":"EN","lang":"en","icon":"language"},{"value":"ko","label":"한글","lang":"ko","icon":"language"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">slots=start-icon</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Language" value="en" slots="start-icon" surface="outlined" shape="round" options='[{"value":"en","label":"EN","lang":"en","icon":"language"},{"value":"ko","label":"한글","lang":"ko","icon":"language"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="pattern-example" aria-labelledby="binary-selector-pattern-example-preview-title">
+              <h4 id="binary-selector-pattern-example-preview-title" class="typography-title-16 preview-table__heading">Pattern example</h4>
+              <p class="preview-table__note">Prompted Audience Switcher composes a state-dependent prompt with display-value=next. The current value remains in value, and activation still selects the other named option.</p>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Binary Selector pattern example preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">display-value=next</th>
+                    <td><div class="data-table__preview-items">
+                      <div class="binary-selector-pattern-example"><span class="binary-selector-pattern-example__prompt typography-label-16">Are you human?</span><n-binary-selector label="Audience" value="agent" display-value="next" surface="transparent" shape="round" options='[{"value":"agent","label":"Agent","icon":"smart_toy"},{"value":"human","label":"Human","icon":"face"}]'></n-binary-selector><n-button as="a" surface="link" size="14" href="../patterns/header.html" aria-label="Open Header pattern"><span class="button__label">Header pattern</span></n-button></div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="surface" aria-labelledby="binary-selector-surface-preview-title">
+              <h4 id="binary-selector-surface-preview-title" class="typography-title-16 preview-table__heading">Surface</h4>
+              <p class="preview-table__note">Surface owns the visual treatment. Combine surface=outlined with slots=start-icon for a bordered icon-only selector, or surface=transparent with slots=start-icon when no border should be painted.</p>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Binary Selector surface preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">surface=filled</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Theme" value="dark" surface="filled" shape="rectangle" options='[{"value":"light","label":"Light","icon":"light_mode"},{"value":"dark","label":"Dark","icon":"dark_mode"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">surface=transparent</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Audience" value="human" surface="transparent" shape="round" options='[{"value":"agent","label":"Agent","icon":"smart_toy"},{"value":"human","label":"Human","icon":"face"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">surface=outlined slots=start-icon</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Language" value="en" surface="outlined" slots="start-icon" shape="round" options='[{"value":"en","label":"EN","lang":"en","icon":"language"},{"value":"ko","label":"한글","lang":"ko","icon":"language"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">surface=transparent slots=start-icon</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Language" value="en" surface="transparent" slots="start-icon" shape="round" options='[{"value":"en","label":"EN","lang":"en","icon":"language"},{"value":"ko","label":"한글","lang":"ko","icon":"language"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="size" aria-labelledby="binary-selector-size-preview-title">
+              <h4 id="binary-selector-size-preview-title" class="typography-title-16 preview-table__heading">Size</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Binary Selector size preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">size=14</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Language" value="en" size="14" surface="outlined" shape="round" options='[{"value":"en","label":"EN","lang":"en","icon":"language"},{"value":"ko","label":"한글","lang":"ko","icon":"language"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">size=18</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Language" value="ko" size="18" surface="outlined" shape="round" options='[{"value":"en","label":"EN","lang":"en","icon":"language"},{"value":"ko","label":"한글","lang":"ko","icon":"language"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="shape" aria-labelledby="binary-selector-shape-preview-title">
+              <h4 id="binary-selector-shape-preview-title" class="typography-title-16 preview-table__heading">Shape</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Binary Selector shape preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">shape=rectangle</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector label="Language" value="en" shape="rectangle" surface="outlined" options='[{"value":"en","label":"EN","lang":"en","icon":"language"},{"value":"ko","label":"한글","lang":"ko","icon":"language"}]'></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="slots" aria-labelledby="binary-selector-slots-preview-title">
+              <h4 id="binary-selector-slots-preview-title" class="typography-title-16 preview-table__heading">Slots</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Binary Selector slots preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Label and start icon</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector slots="label start-icon" label="Language" value="en"></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Start icon only</th>
+                    <td><div class="data-table__preview-items">
+                      <n-binary-selector slots="start-icon" label="Language" value="en"></n-binary-selector>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Binary Selector relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Binary Selector used in references">
+                      <a href="../patterns/header.html"><n-tag>Header</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="binary-selector-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="binary-selector-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Binary Selector</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Named two-value selector with a current-value source of truth, optional next-value display, and a structured value API.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Binary Selector API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Language</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>value</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>en</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>options</code></td>
+                      <td class="recipe-api__values"><code>Array&lt;{ value: string; label: string; icon?: string; iconFill?: boolean; lang?: string }&gt;</code> <span class="recipe-api__value" data-default><code>[{&quot;value&quot;:&quot;en&quot;,&quot;label&quot;:&quot;EN&quot;,&quot;lang&quot;:&quot;en&quot;,&quot;icon&quot;:&quot;language&quot;},{&quot;value&quot;:&quot;ko&quot;,&quot;label&quot;:&quot;한글&quot;,&quot;lang&quot;:&quot;ko&quot;,&quot;icon&quot;:&quot;language&quot;}]</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>surface</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>outlined</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>filled</code></span> <span class="recipe-api__value"><code>transparent</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>slots</code></td>
+                      <td class="recipe-api__values"><span>Space-separated selection:</span> <span class="recipe-api__value"><code>label</code></span> <span class="recipe-api__value"><code>start-icon</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>display-value</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>current</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>next</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>shape</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>rectangle</code></span> <span class="recipe-api__value" data-default><code>round</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Choose the right control</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+  <script type="module">
+      /**
+   * Capture author-owned light DOM before the first render, before slot
+   * projection moves the authored nodes into the rendered tree.
+   */
+  function snapshotAuthoredChildNodes(host) {
+      const NodeType = host.ownerDocument?.defaultView?.Node;
+      const getter = NodeType && host instanceof NodeType
+          ? Object.getOwnPropertyDescriptor(NodeType.prototype, "childNodes")?.get
+          : undefined;
+      return Array.from(getter ? getter.call(host) : host.childNodes);
+  }
+  /** Returns null for a blank or missing selection; each component decides what null shows. */
+  function resolveContentSlots(value, rules) {
+      if (value == null || !value.trim())
+          return null;
+      if (value.trim() === "none" && rules.allowEmpty)
+          return [];
+      const incoming = value.trim().split(/[\s,]+/);
+      const unsupported = incoming.filter((slot) => !rules.values.includes(slot));
+      if (unsupported.length) {
+          throw new RangeError(`Unsupported content slots: ${unsupported.join(", ")}. Expected ${rules.values.join(", ")}.`);
+      }
+      const selected = new Set(incoming);
+      for (const slot of rules.standalone ?? []) {
+          if (selected.has(slot) && selected.size > 1) {
+              throw new RangeError(`Content slot "${slot}" must be used alone.`);
+          }
+      }
+      for (const group of rules.exclusive ?? []) {
+          const winner = incoming.filter((slot) => group.includes(slot)).pop();
+          if (winner)
+              for (const slot of group)
+                  if (slot !== winner)
+                      selected.delete(slot);
+      }
+      for (const slot of rules.required ?? [])
+          selected.add(slot);
+      if (rules.singleWhenLabelHidden && !selected.has("label") && selected.size > 1) {
+          const winner = incoming.filter((slot) => selected.has(slot)).pop();
+          selected.clear();
+          if (winner)
+              selected.add(winner);
+      }
+      return rules.values.filter((slot) => selected.has(slot));
+  }
+
+      const contentSlotsRoot = document.querySelector('[data-playground-id="binary-selector-playground"]');
+      const savedContentSelections = new WeakMap();
+      function syncContentSlotControls(event) {
+        if (!contentSlotsRoot || (event && !contentSlotsRoot.contains(event.target))) return;
+        contentSlotsRoot.querySelectorAll('[data-content-slot-rules]').forEach((fieldset) => {
+          const rules = JSON.parse(fieldset.dataset.contentSlotRules);
+          const owner = fieldset.dataset.contentSlotOwner;
+          const inputs = Array.from(fieldset.querySelectorAll('n-checkbox[data-value]'));
+          const changed = event?.composedPath?.().find((node) => node?.matches?.('n-checkbox[data-value]'))
+            || event?.target?.closest?.('n-checkbox[data-value]');
+          const target = inputs.includes(changed) ? changed : null;
+          let selected = inputs.filter((input) => input.checked === undefined ? input.hasAttribute("checked") : Boolean(input.checked)).map((input) => input.dataset.value);
+          if (target?.checked) selected = [...selected.filter((value) => value !== target.dataset.value), target.dataset.value];
+          const standalone = rules.standalone || [];
+          if (target && standalone.includes(target.dataset.value) && !target.checked) {
+            selected = savedContentSelections.get(fieldset) || selected;
+            savedContentSelections.delete(fieldset);
+          }
+          const trailingControl = contentSlotsRoot.querySelector('[data-playground-controls] [data-prop="' + fieldset.dataset.contentSlotTrailing + '"]');
+          const trailing = String(trailingControl?.value ?? trailingControl?.getAttribute("value") ?? "") || "none";
+          if (owner === "chip" && trailing !== "none") selected = selected.filter((value) => value !== "end-icon");
+          const solo = selected.find((value) => standalone.includes(value));
+          if (solo) {
+            const previous = selected.filter((value) => !standalone.includes(value));
+            if (previous.length) savedContentSelections.set(fieldset, previous);
+            selected = [solo];
+          } else if (owner === "button" && !selected.includes("label")) {
+            selected.unshift("label");
+          }
+          const normalized = !selected.length && rules.allowEmpty
+            ? []
+            : resolveContentSlots((selected.length ? selected : rules.defaults).join(" "), rules) || rules.defaults;
+          inputs.forEach((input) => {
+            const checked = normalized.includes(input.dataset.value);
+            const disabled = (rules.required || []).includes(input.dataset.value) || (solo && input.dataset.value !== solo) || (owner === "button" && !solo && input.dataset.value === "label") || (owner === "chip" && trailing !== "none" && input.dataset.value === "end-icon");
+            input.checked = checked;
+            input.toggleAttribute("checked", checked);
+            input.disabled = disabled;
+            input.toggleAttribute("disabled", disabled);
+          });
+        });
+      }
+      document.addEventListener("input", syncContentSlotControls, { capture: true });
+      document.addEventListener("change", syncContentSlotControls, { capture: true });
+      document.addEventListener("checkbox-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("toggle-group-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("select-change", syncContentSlotControls, { capture: true });
+      syncContentSlotControls();
+    </script>
+  <script type="module">
+      document.addEventListener("binary-selector-change", (event) => {
+        const selector = event.target instanceof Element
+          ? event.target.closest("n-binary-selector")
+          : null;
+        const playground = selector?.closest('[data-playground-id="binary-selector-playground"]');
+        if (!playground) return;
+        const value = String(
+          event.detail?.value ?? selector.value ?? selector.getAttribute("value") ?? ""
+        ).trim();
+        if (value !== "light" && value !== "dark") return;
+        playground.querySelector(".playground__viewport")?.setAttribute("data-theme", value);
+        const control = playground.querySelector('input[data-prop="value"]');
+        if (!(control instanceof HTMLInputElement) || control.value === value) return;
+        control.value = value;
+        control.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    </script>
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

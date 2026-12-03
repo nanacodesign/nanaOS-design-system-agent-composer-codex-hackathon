@@ -1,0 +1,551 @@
+{
+  "name": "Search Dialog Pattern",
+  "description": "Recommended modal search composition for catalog search, workspace search, and future ask/search hybrids.",
+  "enforcement": false,
+  "scope": "system-wide",
+  "intent": "Give users a focused search surface without inventing lookalike controls outside the component layer.",
+  "references": [],
+  "guidelines": {
+    "layering": {
+      "classification": "Pattern, not component. Search Dialog composes existing components and overlay capabilities.",
+      "dependency-rule": "The pattern consumes component styling unchanged through documented public props, attributes, slots, states, and variants. Pattern CSS must not target component internals or override component-owned visual properties.",
+      "backdrop": "Use Dialog or overlay backdrop anatomy. Do not promote Backdrop to a public component for this pattern."
+    },
+    "anatomy": {
+      "trigger": "Entry affordance, exposed as the `trigger` axis (`field` | `icon-only`). Both values open the same dialog and share the same keyboard model; only the resting shape changes. See the `trigger` block for each value.",
+      "kind": "Exposed as the `kind` axis (`popup` | `full-page`). popup is the floating composition described here, in the Dialog; full-page is the search as the page on a narrow window, in the Drawer: a sheet at the host's size (fullscreen, or fluid-90 over the page) holding the query row (Input, and a close arrow toward the Drawer's side unless Back closes it) and the result List, nothing else. See the `kind` block.",
+      "surface": "The surface follows the kind. popup: Dialog size=fluid-80 height=fluid-80, centered by the default placement, with a focus trap, dismiss, and scroll lock. full-page: Drawer at the host's size (fullscreen fills the window; fluid-90 keeps the page in view beside it), its heading hidden (the title stays for assistive technology) and its own close off; the query row's close arrow dismisses, or, with dismiss-on-back, the browser's Back. The Drawer brings the same trap, dismiss and lock, and slides in from the edge its side names.",
+      "search-field": "Input containing a search icon, search input, and placeholder text.",
+      "filters": "Use the Filter Pattern: Chip Group for visible quick filters, plus Select or Dropdown Menu for scoped filtering when the option set needs a popup.",
+      "results": "Scroll Area with edge-fade containing List directly. The Scroll Area fills the result column, so its own scrollport scrolls and the Scroll Edge fade follows the list as it passes under the query row and above the window edge. Its rows author the g16/title:16+body:14:dim3/body:14:dim3 Text Composition. Configure List with size=18, slots=label start-icon, surface=transparent, divider-style=none, and truncate=ellipsis; keep every other visual property at its default, so every row takes the List default corner (8 at size 18) on hover. Pattern-level group labels may separate recent/result groups, but pattern CSS must not restyle List internals.",
+      "result-line": "Each result row places the title and dimmed path on one line, followed by an optional dimmed snippet line.",
+      "result-snippet": "Optional one-line context below result-line. Add .search-dialog-result--snippet to the row and place .search-dialog-result__snippet after result-line; use semantic <mark> for matched terms.",
+      "preview": "Independent highlight pane with static Skeleton media, active result metadata, and Button navigation. Use Pane Trigger with side=right and synchronize open with actual preview visibility. The filled column communicates an open pane even without hover.",
+      "footer": "Native <kbd> shortcut hints styled with Tag and secondary actions such as open in new tab, copy link, or mode switch."
+    },
+    "trigger": {
+      "axis": "data-trigger",
+      "field": "Default. Button or Input carrying the search icon, placeholder text, and a native <kbd> shortcut hint styled with Tag. The resting state advertises what the dialog does, so use it wherever the host has room.",
+      "icon-only": "Button with shape=round and slots=icon-only carrying the search icon and nothing else. For hosts too dense for a field - a Header actions cluster, a toolbar, a narrow breakpoint. It costs discoverability, so pair it with a registered Command-K/Ctrl-K shortcut.",
+      "accessible-name": "icon-only has no visible label, so the control needs an explicit accessible name (\"Search\"). field takes its name from the Input label or the Button label slot.",
+      "state": "Whichever value the host renders, the trigger carries aria-haspopup=\"dialog\", aria-controls pointing at the dialog, and aria-expanded reflecting open state.",
+      "one-per-host": "A host renders one trigger, not both. Swapping shapes across a breakpoint must move a single control, never maintain two independently.",
+      "why-not-a-surface-axis": "`surface` is reserved for visual treatment (R6) and this axis changes anatomy, not treatment. `variant` is reserved outright R4."
+    },
+    "kind": {
+      "axis": "data-kind",
+      "popup": "Default. The floating Dialog at fluid-80 with the toolbar toggles, filters, result toolbar, results and highlight pane. Use it wherever the window has room beside the results.",
+      "full-page": "The search becomes the page, in the Drawer: a sheet that slides in from the host's side at the host's size, heading hidden, Drawer close off. size=fullscreen fills the window; size=fluid-90 takes 90% of it, so the page stays in view beside the sheet and a press on it closes the search. The toolbar holds the query Input and a close Button (slots=icon-only surface=transparent shape=round) that closes the Drawer; the query carries no shortcut mark. The close is an arrow toward the edge the Drawer leaves through, at the end of the row nearest that edge: side=left puts arrow_back before the Input; right, top and bottom put arrow_forward, arrow_upward and arrow_downward after it (a right-to-left row swaps left and right). It is never a cross, because the clearable query's clear is a cross at the field's end, and two crosses side by side read as one action twice. The runtime sets the arrow and moves the close when the side changes; a host that renders the row itself authors it in place, and then nothing moves. With dismiss-on-back on the Drawer, the host may leave the close out: the browser's Back closes the search, and an arrow right under the browser's own back arrow reads as a second Back; Escape, a swipe toward the side and, beside a fluid-90 sheet, a press on the page still close it. Under the toolbar sits the result List, scrolling inside the sheet. Filters, the result toolbar (count, sort), the toolbar toggles, the highlight pane and the footer are absent. An empty query shows the recommended rows; typing filters them. resultSlots, grouped, match and suggest keep their meaning. For a window too narrow to hold results beside anything else: a phone, or a desktop window narrowed past the host's header compact tier.",
+      "switching": "The host picks the kind: the kind changes at the width where the host's header collapses (the Header pattern's compact tier is 700px), never two searches. The pattern has no auto value because it cannot know the host's breakpoint. A host that authors both surfaces lets the runtime move the content to the surface of the new kind, closing one and opening the other while the search is open; a renderer that mounts one surface at a time (React) renders the matching one and mounts the runtime on it.",
+      "parts": "Row parts are a row choice, not a kind choice: resultSlots names the parts of each row (start-icon title path snippet) in both kinds.",
+      "why-not-size": "Dialog size=fullscreen is a dimension. full-page drops the heading, moves the close into the query row as an arrow, removes regions and changes the surface, which is anatomy, so it is a kind. The Drawer is the full-page surface because a page that arrives from an edge says where it goes back to; its size is the Drawer's own axis, 400, fluid-90 or fullscreen in Dialog's words, so a sheet over the page and the whole page are one kind at two sizes, never a third kind. popup is Dialog's own word for its floating box, and dialog would only name the element.",
+      "surface": "The surface follows the kind: popup is n-dialog.search-dialog, full-page is n-drawer.search-dialog, and one [data-search-dialog-controlled] content lives in the surface of its kind. The runtime owns the Drawer's full-page anatomy (show-heading=\"false\", show-close=\"false\"); every other Drawer prop is the host's: size (fullscreen or fluid-90; the Drawer's default 400 is a side panel, not a page), dismiss-on-back (Back closes the search), side (bottom by default) picks the edge it slides in from and is dismissed toward, floating insets it 8 from every window edge as a rounded card, swipe-handle, snap-points (bottom and top only), non-modal, swipe-to-dismiss, disable-pointer-dismissal, dismiss-on-escape and surface keep their Drawer meaning."
+    },
+    "textComposition": {
+      "results": "g12/title:16+body:14:dim3/body:14:dim3, authored in each List row",
+      "preview": "g16/title:16/body:16/tag:14 in the composed Card preview"
+    },
+    "behavior": {
+      "open": "Open from either trigger value or Command-K/Ctrl-K. The trigger opens the surface of the current kind. Move focus into the search input after the surface enters.",
+      "close": "Escape, close button, outside press, or successful navigation closes the surface and returns focus. In kind=full-page the close button is the query row's arrow toward the Drawer's side, and a swipe toward that side dismisses it once the List rests at its edge.",
+      "navigation": "Arrow Down and Arrow Up move the active result. Enter follows submit: open-result opens the active result; show-results lets the field go, so a soft keyboard lowers and the List shows with its first row active, nothing opens, and a row is chosen by touch or a press. Omitted, submit follows the kind (popup opens, full-page shows). A finger that drags the results lowers the keyboard.",
+      "query": "Typing filters and ranks results immediately through the match mode, fuzzy by default. Empty query shows recommended or recent targets when available.",
+      "snippet": "When a result did not match primarily by title, show a snippet that explains the match and highlight only the matching terms inside the snippet.",
+      "empty": "Empty state uses Empty component, not custom copy-only markup.",
+      "loading": "Slow search or remote search uses Skeleton or Spinner depending on duration and known layout.",
+      "preview-sync": "Highlight pane follows keyboard, focus, and pointer selection. On narrow viewports it stacks beneath the results with independent scrolling."
+    },
+    "matching": {
+      "modes": "fuzzy (default) suits site and command search; prefix suits search-as-you-type over names where skipped letters would mislead; exact suits identifiers and lookups that must never guess.",
+      "words": "Words match in any order and in any field, and every word must match. When no result matches every word, fuzzy returns the results that match the most words and reports partial.",
+      "letters": "fuzzy also matches the title's letters in order: the first letter starts a word, and later letters continue it, skip inside it, or start a later word (hc and hovcard find Hover Card, cr finds Card).",
+      "typos": "A word of 4 or more letters tolerates one typo and 8 or more two; a swapped pair counts as one. Typos run only when the word as typed reaches nothing, so card never brings in cart.",
+      "phrases": "Quoted text matches as an exact phrase in every mode.",
+      "ranking": "More matched words lead. Then the tier: a title equal to the query, a title starting with it, every word in the title, then the latest field in ranking order that any word needed, so a row whose keywords hold every word outranks one whose title holds one word and whose snippet holds the rest. Within a tier an exact word outranks a word form, a prefix, letters in order, a part of a word, and a typo; then the match nearer the start of its field leads, then the shorter title, then authored order.",
+      "keywords": "data-keywords on a row lists the aliases it answers to; they rank just below the title.",
+      "suggestion": "The Did you mean query replaces each word that reaches nothing with the closest indexed word, preferring title words; exact also completes a partial word. An optional [data-search-suggestion] List button row shows it: the query in its [data-search-suggestion-query] title, Suggested search as its dim path.",
+      "highlight": "Marks follow the match: a prefix marks the typed letters, a word form or typo marks the word, and letters in order mark each matched title letter. A mark is the system search hit (inline-highlight-style): the --background-highlight plane with the text keeping its color, and no inline padding, so the text never moves while the query changes. In appearance=brand (or a data-brand-color=brand scope) the mark is the primary action fill, --action-primary, with --foreground-inverse text on it, the pair a primary Button's label is measured on, so a match reads as a small chip in the product's colour.",
+      "headless": "A host that renders its own rows imports createSearchIndex from nanaos/patterns/search-dialog/match, lists fields in ranking order (the name field, then keywords or tags, then descriptive text), and renders search() results, suggestion, and highlight() ranges. The catalog search uses the same index."
+    },
+    "motion": {
+      "header-focus": "When the pattern is open in the catalog shell, the page header may soften or hide to reduce competition.",
+      "backdrop": "Backdrop fades and blurs with --enter-300 and --exit-300 so the page veil changes softly behind the dialog.",
+      "surface": "Popup enters with --enter-150 and exits with --exit-150 so the search surface feels immediately available without abrupt replacement. full-page slides in with the Drawer's --enter-300 and out with --exit-200 from its side, so the page arrives from the edge it goes back to.",
+      "reduced-motion": "Motion semantics resolve to instant behavior through the reduced-motion semantic layer."
+    },
+    "component-readiness": {
+      "ready-now": [
+        "dialog",
+        "button",
+        "icon",
+        "card"
+      ],
+      "must-finish-before-production-pattern": [
+        "input",
+        "list",
+        "scroll-area"
+      ],
+      "needed-for-full-notion-like-pattern": [
+        "chip",
+        "chip-group",
+        "filter pattern",
+        "select",
+        "dropdown-menu",
+        "empty",
+        "skeleton",
+        "spinner",
+        "tooltip",
+        "toast",
+        "toggle-group",
+        "tag",
+        "breadcrumb",
+        "avatar"
+      ]
+    },
+    "implementation-plan": {
+      "phase-1": "Publish this guide as the pattern source of truth and keep the working preview thin.",
+      "phase-2": "Harden Input, List, and Scroll Area, then wire them into the pattern.",
+      "phase-3": "Add filters, result grouping, empty/loading states, and preview panel behavior.",
+      "phase-4": "Replace the catalog shell search with the Search Dialog Pattern once the required components are complete."
+    },
+    "acceptance-criteria": {
+      "accessibility": "Dialog has role dialog, aria-modal when modal, labelled title, focus trap, dismiss behavior, and focus return.",
+      "keyboard": "Command-K/Ctrl-K opens, Escape closes, arrows move active result, Enter activates the active result in submit=open-result and commits the query in submit=show-results. The query carries inputmode=search and the enterkeyhint of its submit (go | search).",
+      "composition": "Markup uses named nanaOS components and public anatomy only.",
+      "tokens": "No new tokens. Use existing semantic tokens and Motion physics intent tokens.",
+      "responsive": "List remains usable on mobile; preview panel must not hide the result list or trap overflow. A host sets kind=full-page where its header collapses; full-page shows the query row and the List only, with the List scrolling inside the Drawer. At or under the 600 breakpoint a fullscreen Drawer insets 16, as a fullscreen Dialog.",
+      "axis": "data-trigger values avoid the reserved axis vocabulary (R4); variant, type, state, status, theme, and direction are not available as axis names, and `default` is never a public value (R2) - the default selection is recorded here."
+    },
+    "content-selection": "Search field Inputs use slots=start-icon end-shortcut; query Inputs use start-icon, and both retain the accessible Search label. The compact trigger uses Button slots=icon-only with icon=search; the full-page close uses Button slots=icon-only with the arrow that points at the Drawer's side (arrow_back, arrow_forward, arrow_upward or arrow_downward), never close. List results use resultSlots (start-icon title path snippet): the runtime forwards start-icon to the List slots axis and hides the other parts, without changing their exact text-composition address. Trigger shape, kind, filters, results, preview, and keyboard behavior remain pattern-owned.",
+    "result-configuration": {
+      "kind": "popup | full-page; see kind. full-page opens the Drawer surface, hides filters, the result toolbar, the toolbar toggles and the highlight pane whatever their booleans say, and shows the close Button.",
+      "submit": "open-result | show-results; what Enter does on the query. Omitted, popup is open-result and full-page is show-results. The runtime writes the query's inputmode (search) and enterkeyhint (go | search) to match.",
+      "resultSlots": "Space-separated subset of start-icon title path snippet, all four by default, none for none. start-icon is forwarded to the result List's slots axis; title, path and snippet are hidden by the runtime. Titles only is start-icon title.",
+      "grouped": "Boolean independent of information density. Categories have Divider and spacing-24 separation.",
+      "preview": "Boolean independent of compact and grouped.",
+      "filters": "Boolean toolbar visibility; does not clear active filters.",
+      "sort": "best-match | edited-desc | edited-asc | created-desc | created-asc. Missing dates sort last. Fixture dates are sample data.",
+      "match": "fuzzy | prefix | exact; see matching.",
+      "suggest": "Boolean, true by default; computes the Did you mean query and shows the optional suggestion row."
+    }
+  },
+  "components-used": [
+    "dialog",
+    "drawer",
+    "button",
+    "icon",
+    "input",
+    "list",
+    "scroll-area",
+    "chip",
+    "chip-group",
+    "select",
+    "dropdown-menu",
+    "card",
+    "empty",
+    "skeleton",
+    "spinner",
+    "tooltip",
+    "toast",
+    "toggle-group",
+    "tag",
+    "breadcrumb",
+    "avatar",
+    "toggle",
+    "pane-trigger",
+    "radio",
+    "switch",
+    "divider"
+  ],
+  "capabilities-used": [
+    "overlay",
+    "focus-trap",
+    "dismiss",
+    "scroll-lock",
+    "motion",
+    "keyboard-navigation"
+  ],
+  "variants": [
+    {
+      "name": "Catalog search",
+      "description": "Searches local catalog pages, components, foundations, rules, and patterns."
+    },
+    {
+      "name": "Workspace search",
+      "description": "Searches pages, databases, docs, or project entities with optional preview metadata."
+    },
+    {
+      "name": "Ask/search hybrid",
+      "description": "Future variant that can switch between exact search and AI-assisted query mode once that capability exists."
+    }
+  ],
+  "motion": {
+    "dialog": {
+      "enter": "--enter-150",
+      "exit": "--exit-150"
+    },
+    "backdrop": {
+      "enter": "--enter-300",
+      "exit": "--exit-300"
+    },
+    "header-focus": {
+      "enter": "--overlay-enter-150",
+      "exit": "--overlay-exit-150"
+    },
+    "reducedMotion": "instant",
+    "drawer": {
+      "enter": "--enter-300",
+      "exit": "--exit-200"
+    }
+  },
+  "note": "Mount mountSearchDialog after authored markup and component registration. It connects triggers and optional data-search-dialog-controlled markup, holds the content in the surface of its kind (Dialog for popup, Drawer for full-page), matches and ranks authored rows, sorts sample metadata, offers a Did you mean query, and synchronizes preview. The host owns real results, dates, destinations, and image assets; a host that renders its own rows ranks them with createSearchIndex. Dispose on unmount.",
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "data-appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "owner": "pattern",
+      "default": "neutral",
+      "systemIndex": true,
+      "description": "Selects System neutral or Brand colors. The public mount helper owns the appearance of supported composed children, including reflected defaults; a nested native data-appearance or data-brand-color scope remains independent. Generated markup forwards appearance through public component APIs. brand also paints the result hit marks with the primary action fill and inverse text instead of the system search hit plane.",
+      "binding": "attribute"
+    },
+    {
+      "name": "grouped",
+      "type": "boolean",
+      "default": false,
+      "description": "Separate result categories with headings, spacing, and Divider.",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "grouped"
+    },
+    {
+      "name": "preview",
+      "type": "boolean",
+      "default": true,
+      "description": "Independent highlight pane with a static gray Skeleton image placeholder.",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "preview"
+    },
+    {
+      "name": "filters",
+      "type": "boolean",
+      "default": true,
+      "description": "Visibility of the quick filter toolbar; hidden filters retain their selection.",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "filters"
+    },
+    {
+      "name": "match",
+      "type": [
+        "fuzzy",
+        "prefix",
+        "exact"
+      ],
+      "owner": "pattern",
+      "default": "fuzzy",
+      "systemIndex": true,
+      "description": "How query words meet result words. fuzzy matches word starts, title letters in order (hc finds Hover Card), parts of words, and typos by word length; prefix matches word starts and plural or tense endings; exact matches whole words only. Quoted text is an exact phrase in every mode.",
+      "binding": "attribute",
+      "attribute": "match"
+    },
+    {
+      "name": "suggest",
+      "type": "boolean",
+      "default": true,
+      "owner": "pattern",
+      "systemIndex": true,
+      "description": "Offers a Did you mean query when a word matches nothing as typed. Selecting the suggestion row, or Enter with no results, runs it.",
+      "binding": "attribute",
+      "attribute": "suggest"
+    },
+    {
+      "name": "kind",
+      "type": [
+        "popup",
+        "full-page"
+      ],
+      "owner": "pattern",
+      "default": "popup",
+      "systemIndex": true,
+      "description": "Which search renders, and in which surface. popup floats a fluid-80 Dialog with toolbar toggles, filters, result toolbar, results and highlight pane. full-page is the search as the page: a Drawer at the host's size (fullscreen, or fluid-90 over the page) that slides in from its side, holding the query row (Input, and a close arrow toward that side unless Back closes it) and the result List only, for a window too narrow to hold results beside anything else. The host sets it where its header collapses.",
+      "binding": "attribute",
+      "attribute": "data-kind"
+    },
+    {
+      "name": "submit",
+      "type": [
+        "open-result",
+        "show-results"
+      ],
+      "owner": "pattern",
+      "default": "open-result",
+      "systemIndex": true,
+      "description": "What Enter does on the query. open-result opens the active result, as a palette does: the List is in view beside the keys, so the first result is already chosen. show-results commits the query: the field lets focus go, a soft keyboard lowers, and the List it covered fills the sheet with its first row active, to be chosen by touch. Omitted, it follows the kind: popup is open-result, full-page is show-results. The runtime labels the soft keyboard's Enter key to match (enterkeyhint go for open-result, search for show-results) and asks for the search keyboard (inputmode search) in both kinds; a finger that drags the results lowers the keyboard too.",
+      "binding": "attribute",
+      "attribute": "data-submit"
+    },
+    {
+      "name": "resultSlots",
+      "type": "string",
+      "owner": "pattern",
+      "default": "start-icon title path snippet",
+      "systemIndex": true,
+      "description": "Which parts of each result row render: a space-separated subset of start-icon, title, path, snippet. Omitted or blank shows all four; none shows none. start-icon is forwarded to the List slots axis; the other parts are hidden by the runtime. A row choice that applies in both kinds.",
+      "binding": "attribute",
+      "attribute": "data-result-slots"
+    },
+    {
+      "name": "size",
+      "type": [
+        "fluid-80"
+      ],
+      "default": "fluid-80",
+      "description": "Dialog width in kind=popup: --dialog-popup-width-fluid-80 = min(100%, 80vw). kind=full-page opens the Drawer instead, at the host's size.",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "size"
+    },
+    {
+      "name": "height",
+      "type": [
+        "fluid-80"
+      ],
+      "default": "fluid-80",
+      "description": "Dialog height in kind=popup: --dialog-popup-height-fluid-80 = 80dvh. Results scroll within the popup. kind=full-page opens the Drawer instead, at the host's size: fullscreen fills the viewport, fluid-90 takes 90% of it.",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "height"
+    },
+    {
+      "name": "placement",
+      "type": [
+        "center"
+      ],
+      "default": "center",
+      "description": "Use the default centered Dialog placement.",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "placement"
+    },
+    {
+      "name": "options",
+      "type": "Record<string, unknown> | string",
+      "default": "",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "options",
+      "systemIndex": true,
+      "description": "Runtime options as an object property or a JSON object attribute. Explicit scalar properties take precedence."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Search",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "label",
+      "systemIndex": true,
+      "description": "Accessible name for the search trigger and query."
+    }
+  ],
+  "adoption": {
+    "intents": [
+      "site-search",
+      "command-palette",
+      "search-dialog"
+    ],
+    "composition": {
+      "root": "n-dialog.search-dialog",
+      "requiredAnatomy": [
+        {
+          "selector": "n-dialog.search-dialog",
+          "description": "Public Dialog host with the search-dialog class, size and height fluid-80, and default center placement: the kind=popup surface."
+        },
+        {
+          "selector": "[data-search-dialog-controlled]",
+          "description": "Controlled content root carrying data-kind, data-result-slots, data-grouped, data-preview, data-filters, data-match, and data-suggest; omitted attributes inherit the pattern defaults."
+        },
+        {
+          "selector": "[data-search-dialog-trigger]",
+          "description": "Consumer trigger mapped to the Dialog through data-search-dialog-id on the mount root."
+        }
+      ],
+      "conditions": [
+        {
+          "when": "filters is true (default)",
+          "required": [
+            "[data-search-filters] quick filter toolbar is present inside the controlled root"
+          ]
+        },
+        {
+          "when": "preview is true (default)",
+          "required": [
+            "[data-search-dialog-playground-preview] highlight pane is present inside the controlled root"
+          ]
+        },
+        {
+          "when": "kind is full-page",
+          "required": [
+            "[data-search-dialog-close] close Button is present in the .search-dialog-dialog__toolbar query row: before the Input with arrow_back for a left Drawer, after it with arrow_forward, arrow_upward or arrow_downward for right, top or bottom"
+          ]
+        },
+        {
+          "when": "kind is full-page",
+          "required": [
+            "n-drawer.search-dialog Drawer host holds the controlled content, or sits in the mount root beside the Dialog so the runtime can move it there; its side, floating and gesture props are the host's choice"
+          ]
+        }
+      ]
+    },
+    "runtime": {
+      "import": "nanaos/patterns/search-dialog",
+      "export": "mountSearchDialog",
+      "setup": "Register the n-dialog and n-drawer surfaces, and the n-input and n-button hosts you author (plus any optional n-list, n-toggle, n-pane-trigger, n-chip-group, n-dropdown-menu), then call mountSearchDialog(root) on the element holding the triggers and data-search-dialog-id. A renderer that mounts one surface at a time passes it as options.dialog and mounts again when the kind swaps it.",
+      "cleanup": "Call the returned dispose function when the trigger root or Dialog is removed.",
+      "ownership": "Dialog and Drawer own modal lifecycle, motion and focus. Search Dialog owns trigger state, kind (which surface holds the content, the Drawer's full-page anatomy, and the visible regions), query focus, result matching and ranking, grouping, preview, suggestion, and filter visibility.",
+      "requiredWhen": [
+        "A product offers site or command search in a modal dialog."
+      ]
+    },
+    "reconciliation": {
+      "capabilities": {
+        "supported": [
+          "site-search",
+          "result-preview",
+          "result-filters",
+          "result-grouping",
+          "result-matching",
+          "result-suggestion"
+        ],
+        "excluded": []
+      },
+      "registration": {
+        "consumer": [
+          "n-dialog",
+          "n-drawer",
+          "n-input",
+          "n-button"
+        ],
+        "pattern": []
+      },
+      "bindings": [
+        {
+          "option": "kind",
+          "selector": "[data-search-dialog-controlled]",
+          "attribute": "data-kind",
+          "renders": "n-drawer.search-dialog"
+        },
+        {
+          "option": "resultSlots",
+          "selector": "[data-search-dialog-controlled]",
+          "attribute": "data-result-slots",
+          "renders": null
+        },
+        {
+          "option": "grouped",
+          "selector": "[data-search-dialog-controlled]",
+          "attribute": "data-grouped",
+          "renders": null
+        },
+        {
+          "option": "preview",
+          "selector": "[data-search-dialog-controlled]",
+          "attribute": "data-preview",
+          "renders": "data-search-dialog-playground-preview"
+        },
+        {
+          "option": "filters",
+          "selector": "[data-search-dialog-controlled]",
+          "attribute": "data-filters",
+          "renders": "data-search-filters"
+        },
+        {
+          "option": "match",
+          "selector": "[data-search-dialog-controlled]",
+          "attribute": "data-match",
+          "renders": null
+        },
+        {
+          "option": "suggest",
+          "selector": "[data-search-dialog-controlled]",
+          "attribute": "data-suggest",
+          "renders": "data-search-suggestion"
+        },
+        {
+          "option": "size",
+          "selector": "n-dialog.search-dialog",
+          "attribute": "size",
+          "renders": null
+        },
+        {
+          "option": "height",
+          "selector": "n-dialog.search-dialog",
+          "attribute": "height",
+          "renders": null
+        },
+        {
+          "option": "placement",
+          "selector": "n-dialog.search-dialog",
+          "attribute": "placement",
+          "renders": null
+        }
+      ],
+      "recommendations": [],
+      "overlap": [
+        {
+          "description": "A local search or command palette rendered in a modal dialog.",
+          "signals": [
+            "searchdialog",
+            "search-dialog",
+            "search dialog",
+            "commandpalette",
+            "command palette",
+            "command-palette",
+            "cmdk"
+          ],
+          "requires": [
+            "dialog"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "check": "The Dialog renders centered at fluid-80 width and height, not fullscreen.",
+          "when": "kind is popup (default)"
+        },
+        {
+          "check": "The Drawer slides in from its side and fills the viewport with no visible heading; the query row's close is an arrow toward the Drawer's side, at the row's end nearest it; filters, the result toolbar, the toolbar toggles and the highlight pane are absent; the List scrolls inside the Drawer.",
+          "when": "kind is full-page"
+        },
+        {
+          "check": "The quick filter toolbar is visible and filters results.",
+          "when": "filters is not overridden"
+        },
+        {
+          "check": "The highlight pane shows the active result.",
+          "when": "preview is not overridden"
+        },
+        {
+          "check": "Rows show their icon, title, path and matching content.",
+          "when": "resultSlots is not overridden"
+        },
+        {
+          "check": "Every authored n-* host inside the surfaces matches :defined; the runtime logs an error when registration is missing.",
+          "when": null
+        }
+      ],
+      "styleRoots": [
+        "search-dialog"
+      ]
+    }
+  },
+  "defaults": {
+    "appearance": "neutral"
+  }
+}

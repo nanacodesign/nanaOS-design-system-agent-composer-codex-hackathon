@@ -1,0 +1,380 @@
+{
+  "_generated": "Generated from src/components/avatar/avatar.recipe.ts. Do not edit by hand.",
+  "name": "Avatar",
+  "tag": "n-avatar",
+  "description": "Circular user representation with image, fallback, and composed status badges.",
+  "version": "2.0.0",
+  "props": [
+    {
+      "name": "src",
+      "attribute": "src",
+      "type": "string",
+      "default": "",
+      "description": "Image URL passed to AvatarImage."
+    },
+    {
+      "name": "alt",
+      "attribute": "alt",
+      "type": "string",
+      "default": "",
+      "description": "Accessible image text passed to AvatarImage. Use the represented account/person name, or leave empty only when adjacent text names it."
+    },
+    {
+      "name": "fallback",
+      "attribute": "fallback",
+      "type": "string",
+      "default": "NA",
+      "description": "Initials or short fallback text rendered by AvatarFallback while the image is unavailable."
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "16",
+        "24",
+        "32",
+        "44",
+        "72",
+        "80"
+      ],
+      "default": "32",
+      "description": "Avatar size in px. An omitted size follows the nearest size context through the dimension map, 24 at 14, 32 at 16 and 44 at 18, else 32."
+    },
+    {
+      "name": "fallbackDelay",
+      "attribute": "fallback-delay",
+      "type": "string",
+      "default": "0",
+      "description": "Milliseconds to wait before showing AvatarFallback while AvatarImage is still loading. Exposed as the fallback-delay attribute."
+    }
+  ],
+  "slots": {
+    "image": "Optional custom AvatarImage markup. Use an img.avatar__image.",
+    "fallback": "Optional custom AvatarFallback markup. Use span.avatar__fallback."
+  },
+  "tokens": {},
+  "states": [
+    "default",
+    "starting-style"
+  ],
+  "variants": {
+    "size": [
+      "16",
+      "24",
+      "32",
+      "44",
+      "72",
+      "80"
+    ],
+    "feature": [
+      "basic",
+      "badge",
+      "avatar-group",
+      "avatar-group-count",
+      "avatar-group-add",
+      "sizes",
+      "dropdown",
+      "rtl"
+    ]
+  },
+  "defaults": {
+    "size": "32",
+    "fallback": "NA"
+  },
+  "capabilities": {
+    "media": {
+      "kind": "image",
+      "fallback": "text",
+      "loadingStatus": [
+        "idle",
+        "loading",
+        "loaded",
+        "error"
+      ]
+    },
+    "motion": {
+      "enter": {
+        "hook": "presence-attr",
+        "semantic": "enter-150"
+      },
+      "reducedMotion": "instant"
+    }
+  },
+  "examples": {
+    "default": {
+      "title": "Basic",
+      "html": "<span class=\"avatar\" data-size=\"32\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/green.png\" alt=\"Green avatar\" data-starting-style><span class=\"avatar__fallback\" hidden>GA</span></span>",
+      "webComponentHtml": "<n-avatar src=\"/assets/placeholders/avatars/green.png\" alt=\"Green avatar\" fallback=\"GA\"></n-avatar>"
+    },
+    "fallback": {
+      "title": "Fallback",
+      "html": "<span class=\"avatar\" data-size=\"32\" data-image-status=\"idle\"><span class=\"avatar__fallback\">GA</span></span>",
+      "webComponentHtml": "<n-avatar fallback=\"GA\" alt=\"Green avatar\"></n-avatar>"
+    },
+    "badge": {
+      "title": "Badge",
+      "html": "<span class=\"avatar\" data-size=\"32\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/pink.png\" alt=\"Pink avatar\"><span class=\"avatar__fallback\" hidden>PA</span><span class=\"badge badge--available badge--border\" data-kind=\"dot\" data-tone=\"available\" data-placement=\"bottom-end\" data-border=\"true\" aria-label=\"Online\"></span></span>",
+      "webComponentHtml": "<n-avatar src=\"/assets/placeholders/avatars/pink.png\" alt=\"Pink avatar\" fallback=\"PA\"><n-badge kind=\"dot\" tone=\"available\" placement=\"bottom-end\" label=\"Online\" border></n-badge></n-avatar>"
+    },
+    "badge-icon": {
+      "title": "Badge with Icon",
+      "html": "<span class=\"avatar\" data-size=\"72\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/yellow.png\" alt=\"Yellow avatar\"><span class=\"avatar__fallback\" hidden>YA</span><span class=\"badge badge--primary badge--border\" data-kind=\"icon\" data-tone=\"primary\" data-placement=\"bottom-end\" data-border=\"true\" aria-label=\"Add collaborator\"><span class=\"icon\" aria-hidden=\"true\">add</span></span></span>",
+      "webComponentHtml": "<n-avatar size=\"72\" src=\"/assets/placeholders/avatars/yellow.png\" alt=\"Yellow avatar\" fallback=\"YA\"><n-badge kind=\"icon\" icon=\"add\" tone=\"primary\" placement=\"bottom-end\" label=\"Add collaborator\" border></n-badge></n-avatar>"
+    },
+    "avatar-group": {
+      "title": "Avatar Group",
+      "html": "<div class=\"avatar-group\" aria-label=\"Team members\"><span class=\"avatar\" data-size=\"32\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/chloe.png\" alt=\"Chloe\"><span class=\"avatar__fallback\" hidden>Chloe</span></span><span class=\"avatar\" data-size=\"32\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/sarang.png\" alt=\"Sarang\"><span class=\"avatar__fallback\" hidden>Sarang</span></span><span class=\"avatar\" data-size=\"32\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/sarang.png\" alt=\"Sarang\"><span class=\"avatar__fallback\" hidden>Sarang</span></span></div>",
+      "webComponentHtml": "<n-avatar-group label=\"Team members\" src=\"/assets/placeholders/avatars/nana.png,/assets/placeholders/avatars/chloe.png,/assets/placeholders/avatars/sarang.png\" alt=\"Nana,Chloe,Sarang\" items=\"Nana,Chloe,Sarang\"></n-avatar-group>"
+    },
+    "avatar-group-count": {
+      "title": "Avatar Group Count",
+      "html": "<div class=\"avatar-group\" aria-label=\"Team members\"><span class=\"avatar\" data-size=\"32\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/chloe.png\" alt=\"Chloe\"><span class=\"avatar__fallback\" hidden>Chloe</span></span><span class=\"avatar\" data-size=\"32\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/sarang.png\" alt=\"Sarang\"><span class=\"avatar__fallback\" hidden>Sarang</span></span><span class=\"avatar\" data-size=\"32\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/sarang.png\" alt=\"Sarang\"><span class=\"avatar__fallback\" hidden>Sarang</span></span><span class=\"avatar-group__count\" aria-label=\"3 additional people\">+3</span></div>",
+      "webComponentHtml": "<n-avatar-group label=\"Team members\" src=\"/assets/placeholders/avatars/nana.png,/assets/placeholders/avatars/chloe.png,/assets/placeholders/avatars/sarang.png\" alt=\"Nana,Chloe,Sarang\" items=\"Nana,Chloe,Sarang\" count=\"+3\" count-label=\"3 additional people\"></n-avatar-group>"
+    },
+    "avatar-group-add": {
+      "title": "Avatar Group Add",
+      "html": "<div class=\"avatar-group\" aria-label=\"Team members\"><span class=\"avatar\" data-size=\"32\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/chloe.png\" alt=\"Chloe\"><span class=\"avatar__fallback\" hidden>Chloe</span></span><span class=\"avatar\" data-size=\"32\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/sarang.png\" alt=\"Sarang\"><span class=\"avatar__fallback\" hidden>Sarang</span></span><span class=\"avatar\" data-size=\"32\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/sarang.png\" alt=\"Sarang\"><span class=\"avatar__fallback\" hidden>Sarang</span></span><span class=\"avatar-group__count\" aria-label=\"Add team member\"><span class=\"icon\" aria-hidden=\"true\">add</span></span></div>",
+      "webComponentHtml": "<n-avatar-group label=\"Team members\" src=\"/assets/placeholders/avatars/nana.png,/assets/placeholders/avatars/chloe.png,/assets/placeholders/avatars/sarang.png\" alt=\"Nana,Chloe,Sarang\" items=\"Nana,Chloe,Sarang\" count-label=\"Add team member\" icon=\"add\"></n-avatar-group>"
+    },
+    "sizes": {
+      "title": "Sizes",
+      "html": "<div class=\"avatar-example__row\"><span class=\"avatar\" data-size=\"16\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/green.png\" alt=\"Green avatar\"><span class=\"avatar__fallback\" hidden>GA</span></span><span class=\"avatar\" data-size=\"24\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/green.png\" alt=\"Green avatar\"><span class=\"avatar__fallback\" hidden>GA</span></span><span class=\"avatar\" data-size=\"32\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/green.png\" alt=\"Green avatar\"><span class=\"avatar__fallback\" hidden>GA</span></span><span class=\"avatar\" data-size=\"44\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/green.png\" alt=\"Green avatar\"><span class=\"avatar__fallback\" hidden>GA</span></span><span class=\"avatar\" data-size=\"72\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/green.png\" alt=\"Green avatar\"><span class=\"avatar__fallback\" hidden>GA</span></span><span class=\"avatar\" data-size=\"80\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/green.png\" alt=\"Green avatar\"><span class=\"avatar__fallback\" hidden>GA</span></span></div>",
+      "webComponentHtml": "<div class=\"avatar-example__row\"><n-avatar size=\"16\" src=\"/assets/placeholders/avatars/green.png\" alt=\"Green avatar\" fallback=\"GA\"></n-avatar><n-avatar size=\"24\" src=\"/assets/placeholders/avatars/green.png\" alt=\"Green avatar\" fallback=\"GA\"></n-avatar><n-avatar size=\"32\" src=\"/assets/placeholders/avatars/green.png\" alt=\"Green avatar\" fallback=\"GA\"></n-avatar><n-avatar size=\"44\" src=\"/assets/placeholders/avatars/green.png\" alt=\"Green avatar\" fallback=\"GA\"></n-avatar><n-avatar size=\"72\" src=\"/assets/placeholders/avatars/green.png\" alt=\"Green avatar\" fallback=\"GA\"></n-avatar><n-avatar size=\"80\" src=\"/assets/placeholders/avatars/green.png\" alt=\"Green avatar\" fallback=\"GA\"></n-avatar></div>"
+    },
+    "dropdown": {
+      "title": "Dropdown",
+      "html": "<button class=\"avatar avatar--trigger\" data-size=\"32\" data-image-status=\"loaded\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Open user menu\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/green.png\" alt=\"\"><span class=\"avatar__fallback\" hidden>GA</span></button>",
+      "webComponentHtml": "<button class=\"avatar avatar--trigger\" data-size=\"32\" data-image-status=\"loaded\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Open user menu\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/green.png\" alt=\"\"><span class=\"avatar__fallback\" hidden>GA</span></button>"
+    },
+    "rtl": {
+      "title": "RTL",
+      "html": "<div dir=\"rtl\"><span class=\"avatar\" data-size=\"44\" data-image-status=\"loaded\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/green.png\" alt=\"Green avatar\"><span class=\"avatar__fallback\" hidden>GA</span><span class=\"badge badge--available\" data-kind=\"dot\" data-tone=\"available\" data-placement=\"bottom-end\" aria-label=\"Online\"></span></span></div>",
+      "webComponentHtml": "<div dir=\"rtl\"><n-avatar size=\"44\" src=\"/assets/placeholders/avatars/green.png\" alt=\"Green avatar\" fallback=\"GA\"><n-badge kind=\"dot\" tone=\"available\" placement=\"bottom-end\" label=\"Online\"></n-badge></n-avatar></div>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "AvatarImage renders as a native <img>; alt must name the represented person/account or be empty only when nearby text supplies the name.",
+      "AvatarFallback remains visible text while the image is unavailable. Use surrounding labels when initials alone are ambiguous.",
+      "A composed n-badge carries its own accessibility: set its label prop for meaningful status, leave it empty for decorative dots (n-badge then renders aria-hidden).",
+      "Avatar used as a dropdown trigger must be a native button or be placed inside a native trigger from Dropdown Menu."
+    ]
+  },
+  "constraints": [
+    "Use .avatar for the root, .avatar__image for the image, and .avatar__fallback for fallback content.",
+    "Boolean transition state must use a presence attribute on .avatar__image: data-starting-style, held for the whole loading step so the image appears once, fading in, when it has loaded. A failed image was never visible and leaves with no exit. Loading status is non-boolean and therefore uses data-image-status='idle|loading|loaded|error'.",
+    "Avatar does not expose a badge or status prop. Status dots, counts, and icon badges are composed with n-badge; the avatar supplies the --badge-* anchor contract per size.",
+    "Do not introduce Avatar-only semantic tokens. Use existing dimension, background, foreground, action, shape, spacing, and motion semantics.",
+    "Reduced motion collapses Avatar image transition duration to 0ms."
+  ],
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "avatarDimension",
+    "relations": {
+      "avatarDimension": {
+        "kind": "semantic-token",
+        "family": "dimension",
+        "progression": "strict",
+        "values": {
+          "16": "--dimension-16",
+          "24": "--dimension-24",
+          "32": "--dimension-32",
+          "44": "--dimension-44",
+          "72": "--dimension-72",
+          "80": "--dimension-80"
+        }
+      },
+      "fallbackTypography": {
+        "kind": "typography-style",
+        "family": "label",
+        "progression": "nondecreasing",
+        "values": {
+          "16": "label-12-style",
+          "24": "label-12-style",
+          "32": "label-14-style",
+          "44": "label-16-style",
+          "72": "label-24-style",
+          "80": "label-24-style"
+        },
+        "note": "Avatar fallback typography intentionally shares the label-12 tier at 16/24 and the label-24 tier at 72/80."
+      },
+      "badgeDot": {
+        "kind": "semantic-token",
+        "family": "dimension",
+        "progression": "strict",
+        "values": {
+          "16": "--dimension-6",
+          "24": "--dimension-8",
+          "32": "--dimension-10",
+          "44": "--dimension-12",
+          "72": "--dimension-16",
+          "80": "--dimension-20"
+        },
+        "note": "Avatar supplies the direct Badge dot geometry; non-dot composed badges are hidden at size 16 rather than assigned a zero-size relation."
+      }
+    },
+    "context": {
+      "participates": true,
+      "fallback": "32",
+      "governs": "the avatar frame, its fallback initials and the badge dot geometry",
+      "markers": [
+        ".avatar[data-size=\"{size}\"]"
+      ],
+      "boundary": "none",
+      "map": {
+        "14": "24",
+        "16": "32",
+        "18": "44"
+      }
+    }
+  },
+  "semantics": {
+    "root": {
+      "element": "span or n-avatar",
+      "class": "avatar",
+      "requiredAttributes": [
+        "data-image-status"
+      ]
+    },
+    "image": {
+      "element": "img",
+      "class": "avatar__image",
+      "requiredAttributes": [
+        "src",
+        "alt"
+      ]
+    },
+    "fallback": {
+      "element": "span",
+      "class": "avatar__fallback"
+    }
+  },
+  "externalSource": {
+    "shadcn": "https://ui.shadcn.com/docs/components/base/avatar",
+    "baseUi": "https://base-ui.com/react/components/avatar",
+    "registry": "https://ui.shadcn.com/r/styles/base-nova/avatar.json"
+  },
+  "markup": {
+    "composition": [
+      "Avatar (.avatar)",
+      "AvatarImage (.avatar__image)",
+      "AvatarFallback (.avatar__fallback)",
+      "Badge — compose <n-badge> as a child of the avatar; the avatar supplies the --badge-* anchor contract.",
+      "AvatarGroup is implemented by the Avatar Group recipe and shares the .avatar-group class API.",
+      "AvatarGroupCount maps to .avatar-group__count."
+    ],
+    "compositionTrees": [
+      {
+        "name": "Avatar",
+        "lines": [
+          "Avatar",
+          "├── AvatarImage",
+          "├── AvatarFallback",
+          "└── Badge (composed n-badge)"
+        ]
+      },
+      {
+        "name": "AvatarGroup",
+        "lines": [
+          "AvatarGroup",
+          "├── Avatar",
+          "│   ├── AvatarImage",
+          "│   └── AvatarFallback",
+          "├── Avatar",
+          "│   ├── AvatarImage",
+          "│   └── AvatarFallback",
+          "└── AvatarGroupCount"
+        ]
+      }
+    ],
+    "featureCoverage": [
+      "basic",
+      "badge",
+      "avatar-group",
+      "avatar-group-count",
+      "avatar-group-add",
+      "sizes",
+      "dropdown",
+      "rtl"
+    ]
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "avatar"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-avatar"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "src",
+        "selector": "n-avatar",
+        "attribute": "src",
+        "renders": null
+      },
+      {
+        "option": "alt",
+        "selector": "n-avatar",
+        "attribute": "alt",
+        "renders": null
+      },
+      {
+        "option": "fallback",
+        "selector": "n-avatar",
+        "attribute": "fallback",
+        "renders": null
+      },
+      {
+        "option": "size",
+        "selector": "n-avatar",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "fallbackDelay",
+        "selector": "n-avatar",
+        "attribute": "fallback-delay",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Avatar: User image with fallback content and composed status badges.",
+        "signals": [
+          "avatar",
+          "profile-image",
+          "user-photo"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "AvatarImage renders as a native <img>; alt must name the represented person/account or be empty only when nearby text supplies the name.",
+        "when": null
+      },
+      {
+        "check": "AvatarFallback remains visible text while the image is unavailable. Use surrounding labels when initials alone are ambiguous.",
+        "when": null
+      },
+      {
+        "check": "A composed n-badge carries its own accessibility: set its label prop for meaningful status, leave it empty for decorative dots (n-badge then renders aria-hidden).",
+        "when": null
+      },
+      {
+        "check": "n-avatar matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "avatar"
+    ]
+  }
+}

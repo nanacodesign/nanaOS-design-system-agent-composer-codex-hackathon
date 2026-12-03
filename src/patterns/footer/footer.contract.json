@@ -1,0 +1,158 @@
+{
+  "_generated": "Generated from src/patterns/footer/footer.recipe.ts. Do not edit by hand.",
+  "owner": "pattern",
+  "source": "src/patterns/footer/footer.recipe.ts",
+  "name": "Footer",
+  "tag": "n-footer",
+  "description": "The official Web Component interface for the Footer pattern.",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "appearance",
+      "binding": "attribute",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "default": "neutral",
+      "description": "Selects System neutral or Brand colors. Forward the same appearance to composed public components; an explicitly authored child appearance remains independent."
+    },
+    {
+      "name": "regions",
+      "attribute": "regions",
+      "binding": "attribute",
+      "type": "string",
+      "default": "directory baseline",
+      "description": "Lists the authored Footer regions, separated by spaces: directory renders the brand and destination structure, wordmark renders the product's outline SVG as one oversized lit outline, and baseline renders the one-line legal or utility closure. They render in that order."
+    },
+    {
+      "name": "baselineLayout",
+      "attribute": "baseline-layout",
+      "binding": "attribute",
+      "type": [
+        "start",
+        "end",
+        "center",
+        "space-between"
+      ],
+      "default": "center",
+      "description": "Aligns the authored baseline region."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "binding": "attribute",
+      "type": "object",
+      "description": "Structured pattern content and runtime options. Scalar host properties take precedence when supplied."
+    }
+  ],
+  "slots": {
+    "default": "Existing public components and authored pattern regions."
+  },
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "variants": {
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "baselineLayout": [
+      "start",
+      "end",
+      "center",
+      "space-between"
+    ]
+  },
+  "defaults": {
+    "appearance": "neutral",
+    "regions": "directory baseline",
+    "baselineLayout": "center"
+  },
+  "capabilities": {},
+  "examples": {
+    "composition": {
+      "title": "Footer",
+      "html": "<n-footer regions=\"baseline\"><div class=\"footer__baseline\"><p>Copyright</p></div></n-footer>",
+      "webComponentHtml": "<n-footer regions=\"baseline\"><div class=\"footer__baseline\"><p>Copyright</p></div></n-footer>"
+    },
+    "wordmark": {
+      "title": "Footer with a wordmark",
+      "html": "<n-footer regions=\"wordmark baseline\"><div class=\"footer__wordmark\" aria-hidden=\"true\"><svg viewBox=\"0 0 120 24\"><path d=\"M0 0H120V24H0Z\"/></svg></div><div class=\"footer__baseline\"><p>Copyright</p></div></n-footer>",
+      "webComponentHtml": "<n-footer regions=\"wordmark baseline\"><div class=\"footer__wordmark\" aria-hidden=\"true\"><svg viewBox=\"0 0 120 24\"><path d=\"M0 0H120V24H0Z\"/></svg></div><div class=\"footer__baseline\"><p>Copyright</p></div></n-footer>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Preserve the accessible names and semantics of composed content."
+    ]
+  },
+  "constraints": [
+    "The pattern owns composition; child components retain their public APIs and interaction ownership."
+  ],
+  "semantics": {
+    "root": {
+      "element": "n-footer",
+      "class": "footer"
+    }
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "footer"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-footer"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "appearance",
+        "selector": "n-footer",
+        "attribute": "appearance",
+        "renders": null
+      },
+      {
+        "option": "regions",
+        "selector": "n-footer",
+        "attribute": "regions",
+        "renders": null
+      },
+      {
+        "option": "baselineLayout",
+        "selector": "n-footer",
+        "attribute": "baseline-layout",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Footer: Compose existing public components through the Footer pattern.",
+        "signals": [
+          "footer"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Preserve the accessible names and semantics of composed content.",
+        "when": null
+      },
+      {
+        "check": "n-footer matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "footer"
+    ]
+  }
+}

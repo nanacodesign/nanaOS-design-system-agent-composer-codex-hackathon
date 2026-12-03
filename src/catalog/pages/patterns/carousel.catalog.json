@@ -1,0 +1,136 @@
+{
+  "kind": "pattern",
+  "group": "patterns",
+  "slug": "carousel",
+  "title": "Carousel",
+  "description": "Browse ordered slide content with numbered or counter Pagination, or labeled Tabs.",
+  "heroLede": "Choose numbered or counter Pagination, or labeled Tabs, to move through consumer-owned slides.",
+  "dataPage": "patterns-carousel",
+  "output": "catalog/patterns/carousel.html",
+  "source": [
+    "src/patterns/carousel/carousel.guide.json",
+    "src/patterns/carousel/carousel.mjs",
+    "src/patterns/carousel/carousel.d.ts",
+    "src/patterns/carousel/_index.scss"
+  ],
+  "metaTags": [
+    "id: patterns-carousel",
+    "src/patterns/carousel/",
+    "components: Pagination, Tabs"
+  ],
+  "preview": {
+    "section": "playground",
+    "chrome": "playground",
+    "groupedProps": true,
+    "controls": [
+      {
+        "name": "navigation",
+        "label": "navigation",
+        "type": "radio",
+        "default": "pagination",
+        "group": "Carousel Props",
+        "options": [
+          {
+            "value": "pagination",
+            "label": "pagination"
+          },
+          {
+            "value": "tabs",
+            "label": "tabs"
+          }
+        ]
+      },
+      {
+        "name": "arrows",
+        "label": "arrows",
+        "type": "boolean",
+        "default": false,
+        "infoNote": "Shows previous and next buttons that each move exactly one slide. Visible inactive slide clicks select that slide; active slide content keeps its own interactions.",
+        "group": "Carousel Props"
+      },
+      {
+        "name": "slideView",
+        "label": "slideView",
+        "type": "radio",
+        "default": "peek",
+        "infoNote": "Shows only the active slide or previews the neighboring slides at both sides.",
+        "group": "Carousel Props",
+        "options": [
+          {
+            "value": "single",
+            "label": "single"
+          },
+          {
+            "value": "peek",
+            "label": "peek"
+          }
+        ]
+      },
+      {
+        "name": "slideSize",
+        "label": "slideSize",
+        "type": "radio",
+        "default": "fixed",
+        "visibleWhen": "navigation:tabs",
+        "infoNote": "fixed keeps the 480px Tabs lane. fill gives a single-view slide the container's full width, for a slide that is a whole stage.",
+        "group": "Carousel Props",
+        "options": [
+          {
+            "value": "fixed",
+            "label": "fixed"
+          },
+          {
+            "value": "fill",
+            "label": "fill"
+          }
+        ]
+      },
+      {
+        "name": "layout",
+        "label": "layout",
+        "type": "radio",
+        "default": "standalone",
+        "visibleWhen": "navigation:tabs",
+        "infoNote": "Sets the nested n-tabs layout; grouped joins the tabs into one rail and uses shape=round.",
+        "group": "Tabs Props",
+        "options": [
+          {
+            "value": "standalone",
+            "label": "standalone"
+          },
+          {
+            "value": "grouped",
+            "label": "grouped"
+          }
+        ]
+      },
+      {
+        "name": "kind",
+        "label": "kind",
+        "type": "radio",
+        "default": "numbered",
+        "visibleWhen": "navigation:pagination",
+        "infoNote": "Sets the nested n-pagination kind; available when navigation is pagination.",
+        "group": "Pagination Props",
+        "options": [
+          {
+            "value": "numbered",
+            "label": "numbered"
+          },
+          {
+            "value": "counter",
+            "label": "counter"
+          }
+        ]
+      }
+    ],
+    "livePreview": {
+      "adapter": "carousel"
+    }
+  },
+  "sections": {
+    "source": "src/catalog/pages/patterns/carousel.sections.html",
+    "head": "src/catalog/pages/patterns/carousel.head.html"
+  },
+  "toc": "auto"
+}

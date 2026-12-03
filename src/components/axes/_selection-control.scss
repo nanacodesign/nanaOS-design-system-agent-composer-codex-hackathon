@@ -1,0 +1,54 @@
+// Shared presentation for Toggle and Tabs. Consumers retain their own roles,
+// state attributes, events, and panel/selection behavior.
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../rules/focus-visible.rules" as *;
+@use "../../capabilities/control-size" as control-size;
+
+@mixin frame {
+  @include typography.label-16-style;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  @include control-size.frame("16");
+
+  padding-block: var(--spacing-8);
+  padding-inline-start: var(--spacing-16);
+  padding-inline-end: var(--spacing-16);
+  border: var(--border-width-1) solid transparent;
+  @include control-size.rectangle-radius("16");
+
+  background: transparent;
+  color: var(--foreground-default);
+  cursor: pointer;
+  appearance: none;
+  box-sizing: border-box;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--enter-150),
+    border-color var(--enter-150),
+    color var(--enter-150);
+
+  @include enforce-focus-visible;
+}
+
+@mixin hit-area {
+  content: "";
+  position: absolute;
+  // The visible frame already owns a minimum 32px target. Stay inside it so
+  // adjacent controls cannot acquire overlapping invisible activation areas.
+  inset: var(--spacing-0);
+  border-radius: inherit;
+}
+
+@mixin mark {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  pointer-events: none;
+}

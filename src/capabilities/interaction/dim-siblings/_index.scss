@@ -1,0 +1,97 @@
+// Shared Dim Siblings capability. Collection roots select data-dim-siblings
+// 50 / 30 (opacity percentages); omission leaves items at full strength.
+// Consumers own transitions and may style the live item with using ($live).
+//
+// The root says once that an owned item holds keyboard focus
+// (--_dim-siblings-focus: visible) or an enabled hover
+// (--_dim-siblings-hover: present), and the items read it through a style
+// query: a :has() on the root that styled the items made every element added
+// to or removed from the collection a restyle of all of it. A
+// consumer that styles a sibling of the live item reads the same two values.
+
+@use "sass:list";
+
+$enabled: ':where(a[href], button):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"]))';
+$hover: '#{$enabled}:hover';
+
+@mixin -rule($root, $items, $pointer, $mode) {
+  $focus-triggers: ();
+  $hover-triggers: ();
+  $pointer-triggers: ();
+  $live: ':focus-visible, :has(:focus-visible)';
+  @if $mode == within {
+    // Ask for a descendant of the hovered row, not just a hovered link.
+    // This includes padding and marker travel without nesting :has().
+    $live: ':has(:focus-visible)';
+    @if $pointer {
+      $live: ':hover:has(#{$enabled}), #{$live}';
+    }
+  } @else if $pointer {
+    $live: '#{$hover}, #{$live}';
+  }
+  // An owning collection may have direct items and explicitly wrapped items.
+  // Combine their triggers before selecting siblings, so every owned item
+  // participates without reaching into a nested collection.
+  @each $item in $items {
+    $focus-triggers: list.append($focus-triggers, '#{$item} :focus-visible', comma);
+    @if $mode == self {
+      $focus-triggers: list.append($focus-triggers, '#{$item}:focus-visible', comma);
+      @if $pointer { $hover-triggers: list.append($hover-triggers, '#{$item}#{$hover}', comma); }
+    } @else if $pointer {
+      $hover-triggers: list.append($hover-triggers, '#{$item}:hover #{$enabled}', comma);
+      $pointer-triggers: list.append($pointer-triggers, '#{$item}:hover', comma);
+    }
+  }
+  #{$root}:has(#{$focus-triggers}) {
+    --_dim-siblings-focus: visible;
+  }
+  @if $pointer {
+    #{$root}:has(#{$hover-triggers}) {
+      --_dim-siblings-hover: present;
+    }
+  }
+  // WebKit does not restyle the root when the pointer moves onto an item for
+  // the within rule above, whose :hover stands before a descendant in its
+  // :has(), so a hovered item dimmed nothing in Safari. A :has() that ends on
+  // the hovered item makes it restyle the root. Nothing reads this value, and
+  // Chromium and Firefox draw the same with it as without it.
+  @if $mode == within and $pointer {
+    #{$root}:has(#{$pointer-triggers}) {
+      --_dim-siblings-pointer: over;
+    }
+  }
+  @container style(--_dim-siblings-focus: visible) or style(--_dim-siblings-hover: present) {
+    @each $item in $items {
+      #{$root} #{$item}:not(:is(#{$live})) {
+        opacity: var(--_dim-siblings-opacity);
+      }
+    }
+  }
+  @content(':is(#{$live})');
+}
+
+// self: the item is the link/button. within: the item holds a link/button.
+// $item accepts one relative selector or a Sass list of owned item selectors.
+@mixin dim($root, $item, $mode: self) {
+  @if $mode != self and $mode != within {
+    @error "dim-siblings mode must be self or within, got #{$mode}";
+  }
+
+  // Always establish a local value so nested collections never inherit a
+  // level, or the outer collection's focus and hover.
+  #{$root} {
+    --_dim-siblings-opacity: var(--interaction-dim-opacity);
+    --_dim-siblings-focus: none;
+    --_dim-siblings-hover: none;
+  }
+  #{$root}[data-dim-siblings="50"] {
+    --_dim-siblings-opacity: var(--interaction-dim-opacity-50);
+  }
+
+  @media (hover: hover) {
+    @include -rule($root, $item, true, $mode) using ($live) { @content($live); }
+  }
+  @media (hover: none) {
+    @include -rule($root, $item, false, $mode) using ($live) { @content($live); }
+  }
+}

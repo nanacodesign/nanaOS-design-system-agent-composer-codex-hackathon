@@ -1,0 +1,31 @@
+// =============================================================================
+// Dialog component-private tokens
+//
+// Component-private composites/literals with no direct semantic equivalent.
+// allows these when the relationship would otherwise be repeated in
+// authored component CSS.
+// =============================================================================
+
+// Redeclared at [data-brand-color] boundaries so a composite follows the
+// tokens of the scope it stands in (custom properties resolve var() where
+// declared).
+:root,
+[data-brand-color],
+[data-appearance] {
+  --dialog-popup-border-color: color-mix(in oklab, var(--border-a40) 70%, transparent);
+  --dialog-popup-width-320: min(var(--container-full), var(--container-320));
+  --dialog-popup-width-600: min(var(--container-full), var(--container-600));
+  // The "60" suffix comes from the percentage target: 60% of the viewport width.
+  --dialog-popup-width-fluid-60: min(var(--container-full), max(var(--container-320), var(--container-60vw)));
+  // Requested viewport proportions; no existing semantic expresses this ratio.
+  --dialog-popup-width-fluid-80: min(var(--container-full), var(--container-80vw));
+  --dialog-popup-width-fluid-90: min(var(--container-full), var(--container-90vw));
+  // Fluid sizes keep content-fit height within their matching viewport budget.
+  --dialog-popup-max-height-fluid-60: min(var(--container-full), var(--container-60dvh));
+  --dialog-popup-max-height-fluid-80: min(var(--container-full), var(--dialog-popup-height-fluid-80));
+  --dialog-popup-max-height-fluid-90: min(var(--container-full), var(--dialog-popup-height-fluid-90));
+  --dialog-popup-height-fluid-80: var(--container-80dvh);
+  --dialog-popup-height-fluid-90: var(--container-90dvh);
+  --dialog-popup-width: min(var(--container-full), var(--container-480));
+  --dialog-motion-scale-start: 0.96;
+}

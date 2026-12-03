@@ -1,0 +1,12 @@
+// =============================================================================
+// Code — Component-level tokens
+//
+// The collapsed block height is a component-specific composite: five visible
+// code lines plus Code's block-start padding. The clipped block restores its
+// full symmetric padding when expanded; this keeps the visual line limit
+// consistent in static and live renders.
+// =============================================================================
+
+:root {
+  --code-collapsed-block-size: calc(5lh + var(--spacing-36));
+}

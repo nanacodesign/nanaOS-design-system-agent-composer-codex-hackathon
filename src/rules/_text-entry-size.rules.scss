@@ -1,0 +1,21 @@
+// =============================================================================
+// Rule: Text Entry Size — a phone never zooms the page on focus
+//
+// iOS zooms the whole page in when a field whose text is smaller than 16px
+// takes focus, and keeps the page zoomed after the keyboard closes, so every
+// later scroll slides the page sideways. On a coarse pointer, text
+// entry therefore types at 16px or more; a fine pointer keeps the size the
+// component chose. The page stays zoomable: pinch zoom is the reader's tool
+// (WCAG 1.4.4), so never set user-scalable=no or a maximum-scale, and never
+// block pinch with touch-action.
+//
+// AI agents: this is a constraint. Every selector that gives a text-entry
+// element (an input that takes typing, a select, a textarea or its mirror, a
+// contenteditable) type under 16px MUST include this mixin in the same rule.
+// =============================================================================
+
+@mixin enforce-text-entry-size {
+  @media (pointer: coarse) {
+    font-size: var(--font-size-16);
+  }
+}

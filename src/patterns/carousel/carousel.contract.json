@@ -1,0 +1,195 @@
+{
+  "_generated": "Generated from src/patterns/carousel/carousel.recipe.ts. Do not edit by hand.",
+  "owner": "pattern",
+  "source": "src/patterns/carousel/carousel.recipe.ts",
+  "name": "Carousel",
+  "tag": "n-carousel",
+  "description": "The official Web Component interface for the Carousel pattern.",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "navigation",
+      "attribute": "navigation",
+      "binding": "attribute",
+      "type": [
+        "pagination",
+        "tabs"
+      ],
+      "default": "pagination",
+      "description": "Selects numbered Pagination links or labeled Tabs as the navigation for the slides."
+    },
+    {
+      "name": "slideView",
+      "attribute": "slide-view",
+      "binding": "attribute",
+      "type": [
+        "single",
+        "peek"
+      ],
+      "default": "peek",
+      "description": "Selects whether the active slide appears alone or with partial previews of its previous and next slides."
+    },
+    {
+      "name": "slideSize",
+      "attribute": "slide-size",
+      "binding": "attribute",
+      "type": [
+        "fixed",
+        "fill"
+      ],
+      "default": "fixed",
+      "description": "fixed keeps the 480px Tabs lane; fill gives each slide the container's full inline size in single view with Tabs."
+    },
+    {
+      "name": "arrows",
+      "attribute": "arrows",
+      "binding": "attribute",
+      "type": "boolean",
+      "default": false,
+      "description": "Adds previous and next buttons that each move one slide. Pass arrows: true or false in mountCarousel options to override data-arrows; when omitted, its presence enables arrows and absence disables them. Remount to change this option."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "binding": "attribute",
+      "type": "Record<string, unknown> | string",
+      "default": "",
+      "description": "Runtime options as an object property or a JSON object attribute. Explicit scalar properties take precedence."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "binding": "attribute",
+      "type": "string",
+      "default": "Carousel",
+      "description": "Accessible name for the slide collection."
+    }
+  ],
+  "slots": {
+    "default": "Product-owned content or existing pattern anatomy. Authored nodes retain their identity."
+  },
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "variants": {
+    "navigation": [
+      "pagination",
+      "tabs"
+    ],
+    "slideView": [
+      "single",
+      "peek"
+    ],
+    "slideSize": [
+      "fixed",
+      "fill"
+    ]
+  },
+  "defaults": {
+    "navigation": "pagination",
+    "slideView": "peek",
+    "slideSize": "fixed",
+    "arrows": false,
+    "options": "",
+    "label": "Carousel"
+  },
+  "capabilities": {},
+  "examples": {
+    "host": {
+      "title": "Carousel",
+      "html": "<div class=\"carousel\"></div>",
+      "webComponentHtml": "<n-carousel></n-carousel>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Composed public controls retain their accessible names and keyboard behavior."
+    ]
+  },
+  "constraints": [
+    "The host remains a pattern and delegates behavior to its existing runtime.",
+    "Object properties carry product data and callbacks; no product data is invented."
+  ],
+  "semantics": {
+    "root": {
+      "element": "n-carousel",
+      "class": "carousel"
+    }
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "carousel"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-carousel"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "navigation",
+        "selector": "n-carousel",
+        "attribute": "navigation",
+        "renders": null
+      },
+      {
+        "option": "slideView",
+        "selector": "n-carousel",
+        "attribute": "slide-view",
+        "renders": null
+      },
+      {
+        "option": "slideSize",
+        "selector": "n-carousel",
+        "attribute": "slide-size",
+        "renders": null
+      },
+      {
+        "option": "arrows",
+        "selector": "n-carousel",
+        "attribute": "arrows",
+        "renders": null
+      },
+      {
+        "option": "options",
+        "selector": "n-carousel",
+        "attribute": "options",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-carousel",
+        "attribute": "label",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Carousel: Compose public components through the shared Carousel runtime.",
+        "signals": [
+          "carousel"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Composed public controls retain their accessible names and keyboard behavior.",
+        "when": null
+      },
+      {
+        "check": "n-carousel matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "carousel"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+// View Transition motion applies the `--view-transition-300` intent to the
+// browser-generated View Transition pseudo-elements. The browser owns
+// their keyframes (the group's geometry morph and the old/new cross-fade), and
+// an `animation` shorthand would erase those names. The motion policy therefore
+// publishes private duration/easing parts for this intent, and only this
+// capability reads them. Component and pattern CSS includes the mixin instead of
+// writing timing.
+//
+// The pseudo-element tree inherits from the document element, so root motion
+// policy (speed, preference) applies; nested motion scopes do not reach it.
+// Reduced motion resolves the parts to 0ms, and the accessibility layer removes
+// the animations.
+
+/// Time every View Transition pseudo-element that matches `$target`, a
+/// `<pt-name-selector>`: `*.class` for a `view-transition-class`, a single
+/// `view-transition-name`, or `*` for every captured element. Include at the
+/// stylesheet root. `$intent` names another longhand intent of the policy
+/// (the Page Transition's shared parts time on `shared-transform-300`), and
+/// `$duration` names a custom property a runtime may set per run, read ahead
+/// of the intent's duration (a travel-ramped morph), while the intent's curve
+/// and its reduced-motion zeroing still apply.
+@mixin timing($target, $root: "", $intent: "view-transition-300", $duration: null) {
+  #{$root}::view-transition-group(#{$target}),
+  #{$root}::view-transition-image-pair(#{$target}),
+  #{$root}::view-transition-old(#{$target}),
+  #{$root}::view-transition-new(#{$target}) {
+    @if $duration {
+      animation-duration: var(#{$duration}, var(--_motion-#{$intent}-duration));
+    } @else {
+      animation-duration: var(--_motion-#{$intent}-duration);
+    }
+    animation-timing-function: var(--_motion-#{$intent}-easing);
+  }
+}

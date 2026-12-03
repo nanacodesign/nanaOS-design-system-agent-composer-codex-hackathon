@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/select/select.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Select - nanaOS</title>
+  <meta name="description" content="Button-triggered listbox for selecting one predefined value.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+
+</head>
+<body data-page="components-select" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Select</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Select</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Button-triggered listbox for selecting one predefined value.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="select" data-pattern-live-preview-label="Select">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Select preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="select-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="recipe-generated-template" data-playground-source="src/components/select/select.recipe.ts" aria-label="Select playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-select label="Choose a fruit" items="Apple:apple|Banana:banana|Orange:orange|Mango:mango"></n-select></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <n-field class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="size"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="surface" data-playground-info="• outlined: frames the listbox with a border.
+                  • elevated: adds the floating shadow and a quiet edge.">
+                    <span slot="label" class="configuration__label">surface</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="outlined:outlined|elevated:elevated" value="outlined" default-value="outlined" data-prop="surface"></n-toggle-group>
+                  </n-field>
+
+                  <input type="hidden" data-prop="label" value="Choose a fruit">
+
+                  <input type="hidden" data-prop="ariaLabel" value="">
+
+                  <input type="hidden" data-prop="items" value="Apple:apple|Banana:banana|Orange:orange|Mango:mango">
+
+                  <input type="hidden" data-prop="placeholder" value="Select an option">
+
+                  <input type="hidden" data-prop="value" value="">
+
+                  <input type="hidden" data-prop="defaultValue" value="">
+
+                  <input type="hidden" data-prop="name" value="">
+
+                  <n-field class="configuration__field" label="required" orientation="horizontal">
+                    <span slot="label" class="configuration__label">required</span>
+                  <n-switch size="14" data-prop="required" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="description" orientation="horizontal"  data-playground-info="Turn on to include this component's optional Description text. The checkbox includes the example copy; the public API value remains a string.">
+                    <span slot="label" class="configuration__label">description</span>
+                  <n-switch size="14" data-prop="descriptionEnabled" label=""></n-switch>
+                  </n-field>
+
+                  <input type="hidden" data-prop="description" value="Used on invoices and reports.">
+
+                  <input type="hidden" data-prop="supporting" value="">
+
+                  <input type="hidden" data-prop="disabledItems" value="">
+
+                  <input type="checkbox" hidden data-prop="invalid">
+
+                  <input type="checkbox" hidden data-prop="disabled">
+
+                  <n-field class="configuration__field" label="read-only" orientation="horizontal">
+                    <span slot="label" class="configuration__label">read-only</span>
+                  <n-switch size="14" data-prop="readOnly" label=""></n-switch>
+                  </n-field>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Select AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Select with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Select","tag":"n-select","hasSlot":true,"props":[{"name":"size","attribute":"size","description":"Base text size; padding and internal spacing grow with the selected size.","default":"16","boolean":false},{"name":"surface","attribute":"surface","description":"Listbox surface.","default":"outlined","boolean":false},{"name":"label","attribute":"label","description":"Visible field label.","default":"Choose a fruit","boolean":false},{"name":"ariaLabel","attribute":"aria-label","description":"Accessible name for the trigger and listbox when the visible label is blank.","default":"","boolean":false},{"name":"items","attribute":"items","description":"Pipe-separated label:value items.","default":"Apple:apple|Banana:banana|Orange:orange|Mango:mango","boolean":false},{"name":"options","attribute":"options","description":"Structured options for framework consumers — React passes an array, HTML can pass a JSON string.","default":"","boolean":false},{"name":"placeholder","attribute":"placeholder","description":"Placeholder text when no value is selected.","default":"Select an option","boolean":false},{"name":"value","attribute":"value","description":"Selected item value.","default":"","boolean":false},{"name":"defaultValue","attribute":"default-value","description":"Initial selected value or label.","default":"","boolean":false},{"name":"name","attribute":"name","description":"Form field name.","default":"","boolean":false},{"name":"required","attribute":"required","description":"Require a choice before the form submits.","default":"false","boolean":true},{"name":"description","attribute":"description","description":"Optional help that describes the choice.","default":"","boolean":false},{"name":"supporting","attribute":"supporting","description":"Optional supporting text.","default":"","boolean":false},{"name":"disabledItems","attribute":"disabled-items","description":"Comma-separated disabled item values.","default":"","boolean":false},{"name":"readOnly","attribute":"read-only","description":"Shows and submits the value while the listbox does not open: the trigger stays focusable, is announced as read-only (aria-readonly) and takes no click, key or typeahead change.","default":"false","boolean":true}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Select playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="select-playground">&lt;n-select label=&quot;Choose a fruit&quot; items=&quot;Apple:apple|Banana:banana|Orange:orange|Mango:mango&quot;&gt;&lt;/n-select&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html"><n-select size="{{size}}" surface="{{surface}}"{{#label}} label="{{label}}"{{/label}}{{#ariaLabel}} aria-label="{{ariaLabel}}"{{/ariaLabel}}{{#items}} items="{{items}}"{{/items}}{{#options}} options="{{options}}"{{/options}}{{#placeholder}} placeholder="{{placeholder}}"{{/placeholder}}{{#value}} value="{{value}}"{{/value}}{{#defaultValue}} default-value="{{defaultValue}}"{{/defaultValue}}{{#name}} name="{{name}}"{{/name}}{{#required}} required{{/required}}{{#descriptionEnabled}} description="{{description}}"{{/descriptionEnabled}}{{#supporting}} supporting="{{supporting}}"{{/supporting}}{{#disabledItems}} disabled-items="{{disabledItems}}"{{/disabledItems}}{{#invalid}} invalid{{/invalid}}{{#disabled}} disabled{{/disabled}}{{#readOnly}} read-only{{/readOnly}}></n-select></script>
+            <script type="text/plain" data-format="scss">@use "src/components/select/select.tokens";
+@use "src/components/select/select";
+
+.select-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{
+  "component": "Select",
+  "properties": {
+    "size": "{{size}}",
+    "surface": "{{surface}}",
+    "label": "{{label}}",
+    "aria-label": "{{ariaLabel}}",
+    "items": "{{items}}",
+    "options": "{{options}}",
+    "placeholder": "{{placeholder}}",
+    "value": "{{value}}",
+    "default-value": "{{defaultValue}}",
+    "name": "{{name}}",
+    "required": "{{required}}",
+    "description": "{{#descriptionEnabled}}{{description}}{{/descriptionEnabled}}",
+    "supporting": "{{supporting}}",
+    "disabled-items": "{{disabledItems}}",
+    "open": "{{open}}",
+    "invalid": "{{invalid}}",
+    "disabled": "{{disabled}}",
+    "read-only": "{{readOnly}}"
+  }
+}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Select</code>:</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Select composition tree" copy-label="Copy Select composition tree">Select&#10;├─ default slot&#10;├─ item&#10;├─ label&#10;└─ separator</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Select preview examples">
+            <section class="preview-table" aria-labelledby="select-default-style-title">
+              <h4 id="select-default-style-title" class="typography-title-16 preview-table__heading">Default style</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Select default style preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-select label="Choose a fruit" items="Apple:apple|Banana:banana|Orange:orange|Mango:mango"></n-select>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Select default style properties">
+                      <div><dt>state=</dt><dd>default</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="select" aria-labelledby="select-select-preview-title">
+              <h4 id="select-select-preview-title" class="typography-title-16 preview-table__heading">Select</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Select select preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Default</th>
+                    <td><div class="data-table__preview-items">
+                      <n-select label="Choose a fruit" items="Apple:apple|Banana:banana|Orange:orange|Mango:mango"></n-select>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Label and description</th>
+                    <td><div class="data-table__preview-items">
+                      <n-select label="Team" items="Design:design|Engineering:engineering|Product:product" description="Used to route requests to the right people."></n-select>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="interaction" aria-labelledby="select-interaction-preview-title">
+              <h4 id="select-interaction-preview-title" class="typography-title-16 preview-table__heading">Interaction</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Select interaction preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Focus follows the input · click or Tab</th>
+                    <td><div class="data-table__preview-items">
+                      <div class="field-group"><n-select label="Team" items="Design:design|Engineering:engineering|Product:product"></n-select><n-field label="Department"><n-select label="" items="Design:design|Engineering:engineering|Product:product"></n-select></n-field></div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="states" aria-labelledby="select-states-preview-title">
+              <h4 id="select-states-preview-title" class="typography-title-16 preview-table__heading">States</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Select states preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Open</th>
+                    <td><div class="data-table__preview-items">
+                      <n-select open label="Choose a fruit" value="banana" items="Apple:apple|Banana:banana|Orange:orange|Mango:mango"></n-select>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Read only</th>
+                    <td><div class="data-table__preview-items">
+                      <n-select read-only label="Choose a fruit" value="banana" items="Apple:apple|Banana:banana|Orange:orange|Mango:mango"></n-select>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Invalid</th>
+                    <td><div class="data-table__preview-items">
+                      <n-select label="Project" placeholder="Select a project" invalid supporting="Choose a value before continuing."></n-select>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="composition" aria-labelledby="select-composition-preview-title">
+              <h4 id="select-composition-preview-title" class="typography-title-16 preview-table__heading">Composition</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Select composition preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Grouped anatomy</th>
+                    <td><div class="data-table__preview-items">
+                      <n-select label="Timezone" placeholder="Select timezone" items="Pacific:pacific|Eastern:eastern|London:london|Berlin:berlin" disabled-items="berlin" open></n-select>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="form" aria-labelledby="select-form-preview-title">
+              <h4 id="select-form-preview-title" class="typography-title-16 preview-table__heading">Form</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Select form preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">form method=get</th>
+                    <td><div class="data-table__preview-items">
+                      <form class="select-demo-form" method="get" action="#filtered" data-select-demo="native-form"><n-select label="Status" defer-hydration><select name="status" aria-label="Status"><option value="">Any status</option><option value="draft" selected>Draft</option><option value="published">Published</option><option value="archived" disabled>Archived</option></select></n-select><n-select label="Section" name="section" required placeholder="Choose a section" items="Guides:guides|Notes:notes|News:news"></n-select><n-button-group gap="8" label="Form actions"><n-button type="submit" size="14" defer-hydration><button type="submit">Filter</button></n-button><n-button type="reset" size="14" surface="outlined" defer-hydration><button type="reset">Reset</button></n-button><n-button type="button" size="14" surface="outlined" data-demo-upgrade><span class="button__label">Run the script</span></n-button></n-button-group></form>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Select relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Select used in references">
+                      <n-tag>Configuration</n-tag>
+                      <n-tag>Form</n-tag>
+                      <n-tag>Playground</n-tag>
+                      <a href="../patterns/search-dialog.html"><n-tag>Search Dialog</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="select-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="select-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Select</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Trigger and listbox for keyboard-accessible single-option selection. Hover and focus emphasize the control boundary. The label keeps a steady color whether the control supplies it or Field supplies it.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Select API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>surface</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>outlined</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>elevated</code></span> <span class="recipe-api__value"><code>transparent</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Choose a fruit</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>aria-label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>items</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Apple:apple|Banana:banana|Orange:orange|Mango:mango</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>options</code></td>
+                      <td class="recipe-api__values"><code>Array&lt;{ label: string; value?: string; disabled?: boolean }&gt;</code> <span class="recipe-api__value" data-default><code></code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>placeholder</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Select an option</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>value</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>default-value</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>name</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>required</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>description</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>supporting</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>disabled-items</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>open</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>invalid</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>disabled</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>read-only</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+  <script type="module">
+      const initNativeForm = (form) => {
+        if (form.dataset.demoReady) return;
+        form.dataset.demoReady = "";
+        const status = document.createElement("p");
+        status.className = "preview-table__note";
+        status.setAttribute("role", "status");
+        form.after(status);
+        const masked = (form.dataset.demoMask || "").split(" ").filter(Boolean);
+        const query = (submitter) => Array.from(new FormData(form, submitter), ([name, value]) => masked.includes(name)
+          ? name + "=" + "•".repeat(String(value).length)
+          : new URLSearchParams([[name, String(value)]]).toString()).join("&");
+        const waiting = () => form.querySelectorAll("[defer-hydration]").length;
+        const say = (lead, submitter) => { status.textContent = lead + " The form holds: " + (query(submitter) || "nothing") + "."; };
+        // A rendered host adds its form controls on its first render: print
+        // once the element is defined and has drawn.
+        customElements.whenDefined("n-select").then(() => requestAnimationFrame(() => say(waiting() ? "The first field and the Filter and Reset buttons wait for their script, so the native control inside each is the control." : "Every field has rendered.")));
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          say("Submitted (this page stopped the navigation).", event.submitter);
+        });
+        form.addEventListener("reset", () => setTimeout(() => say("Reset."), 50));
+        form.addEventListener("invalid", () => setTimeout(() => { status.textContent = "The form's own validation stopped the submission."; }, 50), true);
+        form.querySelector("[data-demo-upgrade]")?.addEventListener("click", () => {
+          form.querySelectorAll("[defer-hydration]").forEach((host) => host.removeAttribute("defer-hydration"));
+          setTimeout(() => say("The script ran: each native control was upgraded in place."), 100);
+        });
+      };
+      const initNativeForms = () => document.querySelectorAll('#examples form[data-select-demo="native-form"]').forEach(initNativeForm);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initNativeForms, { once: true });
+      } else {
+        initNativeForms();
+      }
+    </script>
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

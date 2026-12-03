@@ -1,0 +1,38 @@
+import * as React from "react";
+export type MediaSizing = "width" | "height" | "stretch";
+export type MediaWidth = "full" | "240" | "320" | "480" | "720";
+export type MediaHeight = "240" | "320" | "480";
+export type MediaRatio = "auto" | "16-9" | "3-2" | "1-1";
+export type MediaFit = "contain" | "cover";
+export type MediaObjectPosition = "center" | "top" | "bottom" | "left" | "right";
+export type MediaAlign = "start" | "center" | "end";
+export type MediaBorderRadius = "0" | "4" | "8" | "12" | "16" | "24" | "32" | "64";
+export type MediaCaptionAlign = "start" | "center" | "end";
+export type MediaProps = React.HTMLAttributes<HTMLElement> & {
+    sizing?: MediaSizing;
+    width?: MediaWidth;
+    height?: MediaHeight;
+    ratio?: MediaRatio;
+    fit?: MediaFit;
+    objectPosition?: MediaObjectPosition;
+    align?: MediaAlign;
+    borderRadius?: MediaBorderRadius;
+    captionAlign?: MediaCaptionAlign;
+    hairline?: boolean;
+    progress?: string;
+    progressLabel?: string;
+};
+export declare const Media: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLElement> & {
+    sizing?: MediaSizing;
+    width?: MediaWidth;
+    height?: MediaHeight;
+    ratio?: MediaRatio;
+    fit?: MediaFit;
+    objectPosition?: MediaObjectPosition;
+    align?: MediaAlign;
+    borderRadius?: MediaBorderRadius;
+    captionAlign?: MediaCaptionAlign;
+    hairline?: boolean;
+    progress?: string;
+    progressLabel?: string;
+} & React.RefAttributes<HTMLElement>>;

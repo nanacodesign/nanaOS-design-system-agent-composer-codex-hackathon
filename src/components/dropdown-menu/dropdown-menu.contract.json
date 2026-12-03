@@ -1,0 +1,680 @@
+{
+  "_generated": "Generated from src/components/dropdown-menu/dropdown-menu.recipe.ts. Do not edit by hand.",
+  "name": "Dropdown Menu",
+  "tag": "n-dropdown-menu",
+  "description": "Button-triggered menu for grouped actions and selections.",
+  "version": "2.0.0",
+  "props": [
+    {
+      "name": "slots",
+      "attribute": "slots",
+      "type": "string",
+      "default": "",
+      "description": "Visible content inside every menu item; this does not configure the trigger. Labels are required and selection indicators remain system-owned. Omitted or blank shows every payload an item has."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "type": "Array<{ value?: string; label: string; href?: string; startIcon?: string; endIcon?: string; shortcut?: string; description?: string; disabled?: boolean; destructive?: boolean; group?: string; footer?: boolean; separator?: boolean; swatch?: string; swatchText?: string; swatchEdge?: string }>",
+      "default": [],
+      "description": "Structured menu commands; React accepts an array and HTML a JSON string. Valid non-empty options take precedence over items. Values are stable command identifiers; duplicate values keep the first option. An option with href is a link: it renders as an anchor, Enter and a click follow the address (Cmd or Ctrl opens a new tab), and it is never a choice. group names the group an option stands in: options in a row with the same group stand under its heading, a group of the menu (role=group named by the heading), and a separator stands between groups. An option with footer stands below the list, after a separator, and stays in view while the list scrolls; the arrow keys reach it after the last option. With a group or a footer the list scrolls inside the popup, fades at the edge that has more, and keeps the highlighted option in view. swatch names a colour (a CSS colour or a token reference such as var(--spectrum-mint)) shown as a square where the start icon goes, filled with it; with swatchText the square shows those characters in the colour on no fill instead (a text colour's sample, such as A); swatchEdge colours the square's edge with a stronger shade of its hue (1px at --opacity-32 of it, and 2px at full strength on the chosen option of a grid), else the edge is the --border-a20 hairline. The label still names the colour (WCAG 1.4.1). separator: a separator stands before the option, which starts a section of its own, with or without a group heading."
+    },
+    {
+      "name": "surface",
+      "attribute": "surface",
+      "type": [
+        "outlined",
+        "elevated",
+        "transparent"
+      ],
+      "default": "elevated",
+      "description": "Shared container surface: outlined uses a border, elevated uses a quiet border and soft shadow, and transparent removes background, border, and shadow. Placement and item styling are independent."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "Open menu",
+      "description": "Trigger label and accessible name. With icon it is the accessible name of the icon-only trigger; an authored trigger names itself."
+    },
+    {
+      "name": "icon",
+      "attribute": "icon",
+      "type": "string",
+      "default": "",
+      "description": "Material Symbols name. A non-empty value replaces the labelled trigger with an icon-only Button (surface transparent, size 14: a 32px target) that shows this glyph and is named by label, for a row menu in a Table's actions cell. Empty keeps the labelled trigger. Ignored while an element sits in the trigger slot."
+    },
+    {
+      "name": "compactIcon",
+      "attribute": "compact-icon",
+      "type": "string",
+      "default": "",
+      "description": "Material Symbols name the labelled trigger shows alone where its words have no room: in a vertical Toolbar, the trigger is an icon-only Button (surface transparent, shape rectangle) sized by the Toolbar's size context, showing this glyph and named by label, and the menu opens beside the rail. Elsewhere the labelled trigger keeps its words. Empty keeps the words everywhere."
+    },
+    {
+      "name": "openOn",
+      "attribute": "open-on",
+      "type": [
+        "press",
+        "hover"
+      ],
+      "default": "press",
+      "description": "press (default): a press, Enter, Space and the arrow keys open the menu. hover: the pointer resting on the trigger for 300ms opens it too, without moving focus; it stays open while the pointer is over the trigger or the menu and closes 300ms after the pointer leaves both; Escape closes it; a press on the trigger keeps it open until the person closes it (WCAG 1.4.13). A touch opens it with a press only. Ignored with anchorRect and layout inline."
+    },
+    {
+      "name": "items",
+      "attribute": "items",
+      "type": "string",
+      "default": "Profile,Settings,Sign out",
+      "description": "Comma-separated menu item labels."
+    },
+    {
+      "name": "selection",
+      "attribute": "selection",
+      "type": [
+        "none",
+        "single"
+      ],
+      "default": "none",
+      "description": "none (default): the items are commands; choosing one fires dropdown-menu-select and leaves no check. single: the items are one choice (role menuitemradio with aria-checked); choosing one sets selected and the chosen item keeps its check. A link item is never a choice."
+    },
+    {
+      "name": "selected",
+      "attribute": "selected",
+      "type": "string",
+      "default": "",
+      "description": "Value of the chosen item while selection is single. With none no item shows a check."
+    },
+    {
+      "name": "width",
+      "attribute": "width",
+      "type": [
+        "content",
+        "190",
+        "220",
+        "324"
+      ],
+      "default": "content",
+      "description": "The popup's width. content (default): as wide as its options, at least 200. A number is that --container-* width whatever the options: 324 keeps a menu that filters as the person types at one width and place, as the Rich Text Editor's command menu does (Notion's measured width); 220 is the Rich Text Editor's block type list and Color list, and 190 its colour panel, Notion's measured widths. A long label ends in an ellipsis. Each stops short of the viewport's edges."
+    },
+    {
+      "name": "columns",
+      "attribute": "columns",
+      "type": [
+        "1",
+        "5"
+      ],
+      "default": "1",
+      "description": "How the options stand. 1 (default): in a list, one option a row. 5: in a grid of five equal tracks, each group starting a row of its own under its heading; each option shows its swatch or start icon alone, a square as tall as a row, and its label stays its accessible name (aria-label), as a notes app's colour panel draws its colours. The arrow keys move in two dimensions: ArrowRight and ArrowLeft to the next and previous option in reading order (mirrored right to left), ArrowDown and ArrowUp to the option in the same column one row below or above, across groups; Home and End to the first and last. The chosen option of a selection single menu shows a 2px inset edge on its swatch, since no check fits; aria-checked says it too."
+    },
+    {
+      "name": "side",
+      "attribute": "side",
+      "type": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ],
+      "default": "bottom",
+      "description": "Preferred side of the trigger. A menu at the right or left side opens as a submenu does: its top at its trigger's top (shifted to stay in the viewport), with the arrow key toward that side, and the opposite arrow closes it back to its trigger."
+    },
+    {
+      "name": "anchorRect",
+      "attribute": "anchor-rect",
+      "type": "{ x: number; y: number; width?: number; height?: number }",
+      "default": "",
+      "description": "Rectangle in viewport coordinates (x, y, width, height, as getBoundingClientRect() reports them) the menu anchors to instead of a trigger: the caret inside an editor, for a slash-command menu. Set it as a property (a DOMRect works) or as JSON in the anchor-rect attribute, and set it again while the menu is open when the text scrolls or the caret moves. While it is set no trigger renders: the consumer sets open, and dropdown-menu-change reports a dismissal. Focus stays in the text: ArrowDown and ArrowUp move the highlight, Enter chooses it, Escape and Tab close the menu, and every other key still reaches the text. The popup is then a listbox of options, and the text points at it and at the highlighted option (aria-controls, aria-activedescendant) while it is open, so a screen reader reads each option as it is highlighted. side, flipping and the top layer work as they do with a trigger."
+    },
+    {
+      "name": "layout",
+      "attribute": "layout",
+      "type": [
+        "popover",
+        "inline"
+      ],
+      "default": "popover",
+      "description": "Where the options stand. popover (default): in a popup that opens from the trigger or at anchorRect. inline: in place, where the menu stands, with no trigger and no popup, as a listbox a field drives: while open is set, the field that has focus names the listbox (aria-controls) and its highlighted option (aria-activedescendant), ArrowDown and ArrowUp move the highlight and keep it in view, Enter chooses it, and every other key stays the field's, so typing still filters. The first option is highlighted when the list opens and when its options change. Choosing an option fires dropdown-menu-select and leaves the list open; the composition decides what follows."
+    },
+    {
+      "name": "shortcutSurface",
+      "attribute": "shortcut-surface",
+      "type": [
+        "filled",
+        "transparent"
+      ],
+      "default": "filled",
+      "description": "How each option's shortcut hint is drawn. filled (default): a filled Tag chip at size 12, as Input and Button draw a shortcut. transparent: plain text at the row's end with no fill, no padding and no border, 12 on a 1.4 line in --foreground-dim3, lifted to --foreground-dim1 on a hovered, highlighted or selected row and to the row's own ink on a pressed one, so it keeps 4.5:1 in every state in both themes (WCAG 1.4.3); the Rich Text Editor's command and block menus draw their hints so, as Notion does. The hint is aria-hidden either way; the HTML attribute is shortcut-surface."
+    },
+    {
+      "name": "open",
+      "attribute": "open",
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the popup is open. With layout inline: whether the list takes the field's keys."
+    },
+    {
+      "name": "disabled",
+      "attribute": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the trigger: the menu does not open while it is set. An authored trigger that is disabled itself does not open the menu either."
+    }
+  ],
+  "slots": {
+    "trigger": "Optional authored trigger that replaces the built-in one: put slot=\"trigger\" on a focusable, button-like element, such as a Button. The menu anchors to it, wires aria-haspopup, aria-expanded and aria-controls, and opens on click, Enter, Space, ArrowDown and ArrowUp. The element keeps its own box: the host adds no box around it.",
+    "item": "Menu item text is generated from the items prop in the Web Component; static markup can use .dropdown-menu__item directly, on a button for a command or on an a with href for a link. Apply [data-variant='destructive'] for destructive actions and [data-inset] when aligning items that follow a checked sibling.",
+    "list": "The scrolling list of options while an option has a group or a footer: .dropdown-menu__list, role=presentation. It takes the Scroll Edge fade and keeps the highlighted option in view.",
+    "group": "Options in a row with the same group: .dropdown-menu__group, role=group named by its heading (aria-labelledby). Rendered from options[].group.",
+    "label": "Group heading rendered inside .dropdown-menu__label: the first child of a group, and its name.",
+    "separator": "Visual divider between groups, and between the list and the footer, using .dropdown-menu__separator. Decorative (aria-hidden): the groups carry the structure.",
+    "footer": "The options with footer: .dropdown-menu__footer, role=presentation, below the list and its separator. It does not scroll.",
+    "swatch": "The colour an option names, from options[].swatch: a square where the start icon goes, filled with the colour, or with swatchText the characters in the colour on no fill; its inset edge is the --border-a20 hairline, or with swatchEdge that colour at --opacity-32 (2px at full strength on a grid's chosen option). It carries the colours as --dropdown-menu-swatch-color and --dropdown-menu-swatch-edge-color. Decorative (aria-hidden): the label names the colour.",
+    "shortcut": "Trailing keyboard hint inside an item: a Tag chip, or with shortcutSurface transparent the menu's own plain text (.dropdown-menu__shortcut--transparent). .dropdown-menu__shortcut provides trailing alignment. Decorative; the actual key binding belongs in the menu item handler.",
+    "item-indicator": "Selected-state marker inside an item using .dropdown-menu__item-indicator. The Web Component renders it for the chosen item while selection is single.",
+    "item-label": "Ellipsis-safe text wrapper inside icon-bearing menu items. Static markup only.",
+    "end-icon": "Trailing icon inside a menu item, such as a chevron or external-link marker. Static markup only."
+  },
+  "tokens": {},
+  "states": [
+    "closed",
+    "open",
+    "highlighted",
+    "selected",
+    "focus-visible",
+    "disabled",
+    "destructive",
+    "inset"
+  ],
+  "variants": {
+    "surface": [
+      "outlined",
+      "elevated",
+      "transparent"
+    ],
+    "state": [
+      "closed",
+      "open"
+    ],
+    "side": [
+      "top",
+      "right",
+      "bottom",
+      "left"
+    ],
+    "selection": [
+      "none",
+      "single"
+    ],
+    "width": [
+      "content",
+      "190",
+      "220",
+      "324"
+    ],
+    "columns": [
+      "1",
+      "5"
+    ],
+    "layout": [
+      "popover",
+      "inline"
+    ],
+    "shortcutSurface": [
+      "filled",
+      "transparent"
+    ]
+  },
+  "defaults": {
+    "surface": "elevated",
+    "label": "Open menu",
+    "items": "Profile,Settings,Sign out",
+    "side": "bottom",
+    "selection": "none",
+    "width": "content",
+    "columns": "1",
+    "layout": "popover",
+    "shortcutSurface": "filled",
+    "openOn": "press",
+    "open": "false"
+  },
+  "capabilities": {
+    "surface": {
+      "containerStyle": {
+        "source": "src/capabilities/surface/container-style/_index.scss",
+        "tokenSource": "src/foundations/semantics/surface/container-style.json",
+        "attribute": "data-container-surface",
+        "values": [
+          "outlined",
+          "elevated",
+          "transparent"
+        ],
+        "default": "elevated",
+        "tokens": {
+          "outlined": [
+            "--container-outlined-border",
+            "--container-outlined-shadow"
+          ],
+          "elevated": [
+            "--container-elevated-border",
+            "--container-elevated-shadow"
+          ],
+          "transparent": [
+            "--container-transparent-border",
+            "--container-transparent-shadow"
+          ]
+        }
+      },
+      "surfaceState": {
+        "source": "src/capabilities/surface/state/_index.scss",
+        "states": [
+          "selected-fill",
+          "highlighted",
+          "hover",
+          "pressing",
+          "disabled"
+        ],
+        "selection": "selection=single: the chosen item keeps its check (menuitemradio, aria-checked); commands and links keep none"
+      }
+    },
+    "interaction": {
+      "nativeControl": "button",
+      "roles": [
+        "menu",
+        "menuitem",
+        "menuitemradio",
+        "listbox",
+        "option"
+      ],
+      "keyboard": [
+        "Enter",
+        "Space",
+        "ArrowDown",
+        "ArrowUp",
+        "Home",
+        "End",
+        "Escape"
+      ],
+      "event": "dropdown-menu-select",
+      "events": [
+        "dropdown-menu-select",
+        "dropdown-menu-change"
+      ],
+      "stateSync": [
+        "data-popup-open",
+        "data-open",
+        "data-side",
+        "data-starting-style",
+        "data-ending-style",
+        "data-highlighted",
+        "data-selected",
+        "data-disabled",
+        "data-sections",
+        "aria-expanded",
+        "aria-checked"
+      ],
+      "scrollEdge": {
+        "runtime": "interaction/scroll-edge",
+        "enabledBy": "options[].group or options[].footer: the list scrolls inside the popup"
+      }
+    },
+    "overlay": {
+      "positioning": {
+        "strategy": "fixed",
+        "anchor": "trigger",
+        "placement": "bottom-start",
+        "matchWidth": false,
+        "firstFrame": "measure-before-open"
+      },
+      "dismiss": {
+        "escapeKey": true,
+        "outsidePress": true
+      },
+      "modal": false
+    },
+    "motion": {
+      "enter": {
+        "hook": "presence-attr",
+        "semantic": "enter-150"
+      },
+      "exit": {
+        "hook": "presence-attr",
+        "semantic": "exit-150"
+      },
+      "reducedMotion": "instant"
+    }
+  },
+  "examples": {
+    "default": {
+      "title": "Default",
+      "html": "<div class=\"dropdown-menu\"><button class=\"dropdown-menu__trigger\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"false\"><span>Account</span><span class=\"icon dropdown-menu__indicator\" aria-hidden=\"true\">chevron_right</span></button></div>",
+      "webComponentHtml": "<n-dropdown-menu label=\"Account\" items=\"Profile,Settings,Sign out\"></n-dropdown-menu>"
+    },
+    "open": {
+      "title": "Open",
+      "html": "<div class=\"dropdown-menu\" data-open><button class=\"dropdown-menu__trigger\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"true\" data-popup-open><span>View</span><span class=\"icon dropdown-menu__indicator\" aria-hidden=\"true\">chevron_right</span></button><div class=\"dropdown-menu__positioner\" data-open><div class=\"dropdown-menu__popup\" role=\"menu\"><button class=\"dropdown-menu__item\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" tabindex=\"-1\">List</button><button class=\"dropdown-menu__item\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" tabindex=\"-1\" data-selected>Grid<span class=\"icon dropdown-menu__item-indicator\" aria-hidden=\"true\">check</span></button><button class=\"dropdown-menu__item\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" tabindex=\"-1\">Density</button></div></div></div>",
+      "webComponentHtml": "<n-dropdown-menu label=\"View\" items=\"List,Grid,Density\" selection=\"single\" selected=\"grid\" open></n-dropdown-menu>"
+    },
+    "side-top": {
+      "title": "Side: top",
+      "html": "<div class=\"dropdown-menu\" data-open><button class=\"dropdown-menu__trigger\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"true\" data-popup-open><span>More</span><span class=\"icon dropdown-menu__indicator\" aria-hidden=\"true\">chevron_right</span></button><div class=\"dropdown-menu__positioner\" data-open data-side=\"top\"><div class=\"dropdown-menu__popup\" role=\"menu\"><button class=\"dropdown-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\">Rename</button><button class=\"dropdown-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\" data-highlighted>Duplicate</button><button class=\"dropdown-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\">Archive</button></div></div></div>",
+      "webComponentHtml": "<n-dropdown-menu label=\"More\" items=\"Rename,Duplicate,Archive\" side=\"top\" open></n-dropdown-menu>"
+    },
+    "icon-trigger": {
+      "title": "Icon-only trigger in a Table's actions cell",
+      "html": "<n-table size=\"14\"><table class=\"data-table\" aria-label=\"Articles\"><colgroup><col data-column=\"title\"><col data-column=\"status\" data-width=\"content\"><col data-column=\"actions\" data-width=\"content\"></colgroup><thead><tr><th scope=\"col\">Title</th><th scope=\"col\">Status</th><th class=\"data-table__actions\" scope=\"col\" aria-label=\"Actions\"></th></tr></thead><tbody><tr><th scope=\"row\">Color tokens, start to finish</th><td>Published</td><td class=\"data-table__actions\"><n-dropdown-menu icon=\"more_horiz\" options='[{\"value\":\"edit\",\"label\":\"Edit\"},{\"value\":\"duplicate\",\"label\":\"Duplicate\"},{\"value\":\"delete\",\"label\":\"Delete\",\"destructive\":true}]' label=\"Actions for Color tokens, start to finish\"></n-dropdown-menu></td></tr><tr><th scope=\"row\">Density without clutter</th><td>Draft</td><td class=\"data-table__actions\"><n-dropdown-menu icon=\"more_horiz\" options='[{\"value\":\"edit\",\"label\":\"Edit\"},{\"value\":\"duplicate\",\"label\":\"Duplicate\"},{\"value\":\"delete\",\"label\":\"Delete\",\"destructive\":true}]' label=\"Actions for Density without clutter\"></n-dropdown-menu></td></tr><tr><th scope=\"row\">Motion that explains</th><td>Review</td><td class=\"data-table__actions\"><n-dropdown-menu icon=\"more_horiz\" options='[{\"value\":\"edit\",\"label\":\"Edit\"},{\"value\":\"duplicate\",\"label\":\"Duplicate\"},{\"value\":\"delete\",\"label\":\"Delete\",\"destructive\":true}]' label=\"Actions for Motion that explains\"></n-dropdown-menu></td></tr></tbody></table></n-table>",
+      "webComponentHtml": "<n-table size=\"14\"><table class=\"data-table\" aria-label=\"Articles\"><colgroup><col data-column=\"title\"><col data-column=\"status\" data-width=\"content\"><col data-column=\"actions\" data-width=\"content\"></colgroup><thead><tr><th scope=\"col\">Title</th><th scope=\"col\">Status</th><th class=\"data-table__actions\" scope=\"col\" aria-label=\"Actions\"></th></tr></thead><tbody><tr><th scope=\"row\">Color tokens, start to finish</th><td>Published</td><td class=\"data-table__actions\"><n-dropdown-menu icon=\"more_horiz\" options='[{\"value\":\"edit\",\"label\":\"Edit\"},{\"value\":\"duplicate\",\"label\":\"Duplicate\"},{\"value\":\"delete\",\"label\":\"Delete\",\"destructive\":true}]' label=\"Actions for Color tokens, start to finish\"></n-dropdown-menu></td></tr><tr><th scope=\"row\">Density without clutter</th><td>Draft</td><td class=\"data-table__actions\"><n-dropdown-menu icon=\"more_horiz\" options='[{\"value\":\"edit\",\"label\":\"Edit\"},{\"value\":\"duplicate\",\"label\":\"Duplicate\"},{\"value\":\"delete\",\"label\":\"Delete\",\"destructive\":true}]' label=\"Actions for Density without clutter\"></n-dropdown-menu></td></tr><tr><th scope=\"row\">Motion that explains</th><td>Review</td><td class=\"data-table__actions\"><n-dropdown-menu icon=\"more_horiz\" options='[{\"value\":\"edit\",\"label\":\"Edit\"},{\"value\":\"duplicate\",\"label\":\"Duplicate\"},{\"value\":\"delete\",\"label\":\"Delete\",\"destructive\":true}]' label=\"Actions for Motion that explains\"></n-dropdown-menu></td></tr></tbody></table></n-table>"
+    },
+    "anchor-rect-caret": {
+      "title": "Slash menu at the caret (anchorRect)",
+      "html": "<div class=\"dropdown-menu-demo-editor\" data-dropdown-menu-demo=\"caret\"><n-prompt-input label=\"Article body\" placeholder=\"Type / to choose a block\"></n-prompt-input><n-dropdown-menu label=\"Blocks\" slots=\"label start-icon\" anchor-rect='{\"x\":0,\"y\":0,\"width\":0,\"height\":0}' options='[{\"value\":\"heading-2\",\"label\":\"Heading 2\",\"startIcon\":\"format_h2\"},{\"value\":\"bulleted-list\",\"label\":\"Bulleted list\",\"startIcon\":\"format_list_bulleted\"},{\"value\":\"quote\",\"label\":\"Quote\",\"startIcon\":\"format_quote\"}]'></n-dropdown-menu></div>",
+      "webComponentHtml": "<div class=\"dropdown-menu-demo-editor\" data-dropdown-menu-demo=\"caret\"><n-prompt-input label=\"Article body\" placeholder=\"Type / to choose a block\"></n-prompt-input><n-dropdown-menu label=\"Blocks\" slots=\"label start-icon\" anchor-rect='{\"x\":0,\"y\":0,\"width\":0,\"height\":0}' options='[{\"value\":\"heading-2\",\"label\":\"Heading 2\",\"startIcon\":\"format_h2\"},{\"value\":\"bulleted-list\",\"label\":\"Bulleted list\",\"startIcon\":\"format_list_bulleted\"},{\"value\":\"quote\",\"label\":\"Quote\",\"startIcon\":\"format_quote\"}]'></n-dropdown-menu></div>"
+    },
+    "groups-footer": {
+      "title": "Groups and a footer",
+      "html": "<n-dropdown-menu label=\"Move to\" slots=\"label start-icon\" open options='[{\"value\":\"design-notes\",\"label\":\"Design notes\",\"startIcon\":\"description\",\"group\":\"Recent\"},{\"value\":\"roadmap\",\"label\":\"Roadmap\",\"startIcon\":\"description\",\"group\":\"Recent\"},{\"value\":\"drafts\",\"label\":\"Drafts\",\"startIcon\":\"folder\",\"group\":\"All pages\"},{\"value\":\"archive\",\"label\":\"Archive\",\"startIcon\":\"folder\",\"group\":\"All pages\"},{\"value\":\"handbook\",\"label\":\"Handbook\",\"startIcon\":\"folder\",\"group\":\"All pages\"},{\"value\":\"meeting-notes\",\"label\":\"Meeting notes\",\"startIcon\":\"folder\",\"group\":\"All pages\"},{\"value\":\"research\",\"label\":\"Research\",\"startIcon\":\"folder\",\"group\":\"All pages\"},{\"value\":\"releases\",\"label\":\"Releases\",\"startIcon\":\"folder\",\"group\":\"All pages\"},{\"value\":\"new-page\",\"label\":\"New page\",\"startIcon\":\"add\",\"footer\":true}]'></n-dropdown-menu>",
+      "webComponentHtml": "<n-dropdown-menu label=\"Move to\" slots=\"label start-icon\" open options='[{\"value\":\"design-notes\",\"label\":\"Design notes\",\"startIcon\":\"description\",\"group\":\"Recent\"},{\"value\":\"roadmap\",\"label\":\"Roadmap\",\"startIcon\":\"description\",\"group\":\"Recent\"},{\"value\":\"drafts\",\"label\":\"Drafts\",\"startIcon\":\"folder\",\"group\":\"All pages\"},{\"value\":\"archive\",\"label\":\"Archive\",\"startIcon\":\"folder\",\"group\":\"All pages\"},{\"value\":\"handbook\",\"label\":\"Handbook\",\"startIcon\":\"folder\",\"group\":\"All pages\"},{\"value\":\"meeting-notes\",\"label\":\"Meeting notes\",\"startIcon\":\"folder\",\"group\":\"All pages\"},{\"value\":\"research\",\"label\":\"Research\",\"startIcon\":\"folder\",\"group\":\"All pages\"},{\"value\":\"releases\",\"label\":\"Releases\",\"startIcon\":\"folder\",\"group\":\"All pages\"},{\"value\":\"new-page\",\"label\":\"New page\",\"startIcon\":\"add\",\"footer\":true}]'></n-dropdown-menu>"
+    },
+    "swatch": {
+      "title": "Colours to choose from",
+      "html": "<n-dropdown-menu label=\"Label color\" selection=\"single\" selected=\"mint\" open options='[{\"value\":\"rose\",\"label\":\"Rose\",\"swatch\":\"var(--spectrum-rose)\"},{\"value\":\"butter\",\"label\":\"Butter\",\"swatch\":\"var(--spectrum-butter)\"},{\"value\":\"mint\",\"label\":\"Mint\",\"swatch\":\"var(--spectrum-mint)\"},{\"value\":\"sky\",\"label\":\"Sky\",\"swatch\":\"var(--spectrum-sky)\"},{\"value\":\"lilac\",\"label\":\"Lilac\",\"swatch\":\"var(--spectrum-lilac)\"}]'></n-dropdown-menu>",
+      "webComponentHtml": "<n-dropdown-menu label=\"Label color\" selection=\"single\" selected=\"mint\" open options='[{\"value\":\"rose\",\"label\":\"Rose\",\"swatch\":\"var(--spectrum-rose)\"},{\"value\":\"butter\",\"label\":\"Butter\",\"swatch\":\"var(--spectrum-butter)\"},{\"value\":\"mint\",\"label\":\"Mint\",\"swatch\":\"var(--spectrum-mint)\"},{\"value\":\"sky\",\"label\":\"Sky\",\"swatch\":\"var(--spectrum-sky)\"},{\"value\":\"lilac\",\"label\":\"Lilac\",\"swatch\":\"var(--spectrum-lilac)\"}]'></n-dropdown-menu>"
+    },
+    "columns-5": {
+      "title": "5: a colour panel",
+      "html": "<n-dropdown-menu label=\"Color\" columns=\"5\" width=\"190\" selection=\"single\" selected=\"blue\" open options='[{\"value\":\"gray\",\"label\":\"Gray text\",\"swatch\":\"var(--writing-gray)\",\"swatchText\":\"A\",\"swatchEdge\":\"var(--writing-gray)\",\"group\":\"Text color\"},{\"value\":\"blue\",\"label\":\"Blue text\",\"swatch\":\"var(--writing-blue)\",\"swatchText\":\"A\",\"swatchEdge\":\"var(--writing-blue)\",\"group\":\"Text color\"},{\"value\":\"green\",\"label\":\"Green text\",\"swatch\":\"var(--writing-green)\",\"swatchText\":\"A\",\"swatchEdge\":\"var(--writing-green)\",\"group\":\"Text color\"},{\"value\":\"orange\",\"label\":\"Orange text\",\"swatch\":\"var(--writing-orange)\",\"swatchText\":\"A\",\"swatchEdge\":\"var(--writing-orange)\",\"group\":\"Text color\"},{\"value\":\"red\",\"label\":\"Red text\",\"swatch\":\"var(--writing-red)\",\"swatchText\":\"A\",\"swatchEdge\":\"var(--writing-red)\",\"group\":\"Text color\"},{\"value\":\"gray-background\",\"label\":\"Gray background\",\"swatch\":\"var(--writing-gray-container)\",\"swatchEdge\":\"var(--writing-gray)\",\"group\":\"Background color\"},{\"value\":\"blue-background\",\"label\":\"Blue background\",\"swatch\":\"var(--writing-blue-container)\",\"swatchEdge\":\"var(--writing-blue)\",\"group\":\"Background color\"},{\"value\":\"green-background\",\"label\":\"Green background\",\"swatch\":\"var(--writing-green-container)\",\"swatchEdge\":\"var(--writing-green)\",\"group\":\"Background color\"}]'></n-dropdown-menu>",
+      "webComponentHtml": "<n-dropdown-menu label=\"Color\" columns=\"5\" width=\"190\" selection=\"single\" selected=\"blue\" open options='[{\"value\":\"gray\",\"label\":\"Gray text\",\"swatch\":\"var(--writing-gray)\",\"swatchText\":\"A\",\"swatchEdge\":\"var(--writing-gray)\",\"group\":\"Text color\"},{\"value\":\"blue\",\"label\":\"Blue text\",\"swatch\":\"var(--writing-blue)\",\"swatchText\":\"A\",\"swatchEdge\":\"var(--writing-blue)\",\"group\":\"Text color\"},{\"value\":\"green\",\"label\":\"Green text\",\"swatch\":\"var(--writing-green)\",\"swatchText\":\"A\",\"swatchEdge\":\"var(--writing-green)\",\"group\":\"Text color\"},{\"value\":\"orange\",\"label\":\"Orange text\",\"swatch\":\"var(--writing-orange)\",\"swatchText\":\"A\",\"swatchEdge\":\"var(--writing-orange)\",\"group\":\"Text color\"},{\"value\":\"red\",\"label\":\"Red text\",\"swatch\":\"var(--writing-red)\",\"swatchText\":\"A\",\"swatchEdge\":\"var(--writing-red)\",\"group\":\"Text color\"},{\"value\":\"gray-background\",\"label\":\"Gray background\",\"swatch\":\"var(--writing-gray-container)\",\"swatchEdge\":\"var(--writing-gray)\",\"group\":\"Background color\"},{\"value\":\"blue-background\",\"label\":\"Blue background\",\"swatch\":\"var(--writing-blue-container)\",\"swatchEdge\":\"var(--writing-blue)\",\"group\":\"Background color\"},{\"value\":\"green-background\",\"label\":\"Green background\",\"swatch\":\"var(--writing-green-container)\",\"swatchEdge\":\"var(--writing-green)\",\"group\":\"Background color\"}]'></n-dropdown-menu>"
+    },
+    "width-content": {
+      "title": "content",
+      "html": "<n-dropdown-menu label=\"Blocks\" slots=\"label start-icon end-shortcut\" open options='[{\"value\":\"heading-2\",\"label\":\"Heading 2\",\"startIcon\":\"format_h2\",\"shortcut\":\"##\"},{\"value\":\"bulleted-list\",\"label\":\"Bulleted list\",\"startIcon\":\"format_list_bulleted\",\"shortcut\":\"-\"}]'></n-dropdown-menu>",
+      "webComponentHtml": "<n-dropdown-menu label=\"Blocks\" slots=\"label start-icon end-shortcut\" open options='[{\"value\":\"heading-2\",\"label\":\"Heading 2\",\"startIcon\":\"format_h2\",\"shortcut\":\"##\"},{\"value\":\"bulleted-list\",\"label\":\"Bulleted list\",\"startIcon\":\"format_list_bulleted\",\"shortcut\":\"-\"}]'></n-dropdown-menu>"
+    },
+    "width-324": {
+      "title": "324",
+      "html": "<n-dropdown-menu label=\"Blocks\" slots=\"label start-icon end-shortcut\" width=\"324\" open options='[{\"value\":\"heading-2\",\"label\":\"Heading 2\",\"startIcon\":\"format_h2\",\"shortcut\":\"##\"},{\"value\":\"bulleted-list\",\"label\":\"Bulleted list\",\"startIcon\":\"format_list_bulleted\",\"shortcut\":\"-\"}]'></n-dropdown-menu>",
+      "webComponentHtml": "<n-dropdown-menu label=\"Blocks\" slots=\"label start-icon end-shortcut\" width=\"324\" open options='[{\"value\":\"heading-2\",\"label\":\"Heading 2\",\"startIcon\":\"format_h2\",\"shortcut\":\"##\"},{\"value\":\"bulleted-list\",\"label\":\"Bulleted list\",\"startIcon\":\"format_list_bulleted\",\"shortcut\":\"-\"}]'></n-dropdown-menu>"
+    },
+    "shortcut-surface-filled": {
+      "title": "filled",
+      "html": "<n-dropdown-menu label=\"Blocks\" slots=\"label start-icon end-shortcut\" open options='[{\"value\":\"heading-2\",\"label\":\"Heading 2\",\"startIcon\":\"format_h2\",\"shortcut\":\"##\"},{\"value\":\"bulleted-list\",\"label\":\"Bulleted list\",\"startIcon\":\"format_list_bulleted\",\"shortcut\":\"-\"}]'></n-dropdown-menu>",
+      "webComponentHtml": "<n-dropdown-menu label=\"Blocks\" slots=\"label start-icon end-shortcut\" open options='[{\"value\":\"heading-2\",\"label\":\"Heading 2\",\"startIcon\":\"format_h2\",\"shortcut\":\"##\"},{\"value\":\"bulleted-list\",\"label\":\"Bulleted list\",\"startIcon\":\"format_list_bulleted\",\"shortcut\":\"-\"}]'></n-dropdown-menu>"
+    },
+    "shortcut-surface-transparent": {
+      "title": "transparent",
+      "html": "<n-dropdown-menu label=\"Blocks\" slots=\"label start-icon end-shortcut\" shortcut-surface=\"transparent\" open options='[{\"value\":\"heading-2\",\"label\":\"Heading 2\",\"startIcon\":\"format_h2\",\"shortcut\":\"##\"},{\"value\":\"bulleted-list\",\"label\":\"Bulleted list\",\"startIcon\":\"format_list_bulleted\",\"shortcut\":\"-\"}]'></n-dropdown-menu>",
+      "webComponentHtml": "<n-dropdown-menu label=\"Blocks\" slots=\"label start-icon end-shortcut\" shortcut-surface=\"transparent\" open options='[{\"value\":\"heading-2\",\"label\":\"Heading 2\",\"startIcon\":\"format_h2\",\"shortcut\":\"##\"},{\"value\":\"bulleted-list\",\"label\":\"Bulleted list\",\"startIcon\":\"format_list_bulleted\",\"shortcut\":\"-\"}]'></n-dropdown-menu>"
+    },
+    "slots-item-content": {
+      "title": "Content slots",
+      "html": "<n-dropdown-menu slots=\"label start-icon end-shortcut description\" label=\"Commands\" open options='[{\"value\":\"profile\",\"label\":\"Profile\",\"startIcon\":\"person\",\"shortcut\":\"⌘P\",\"description\":\"Manage your account\"},{\"value\":\"sign-out\",\"label\":\"Sign out\",\"startIcon\":\"logout\",\"description\":\"End this session\",\"destructive\":true}]'></n-dropdown-menu>",
+      "webComponentHtml": "<n-dropdown-menu slots=\"label start-icon end-shortcut description\" label=\"Commands\" open options='[{\"value\":\"profile\",\"label\":\"Profile\",\"startIcon\":\"person\",\"shortcut\":\"⌘P\",\"description\":\"Manage your account\"},{\"value\":\"sign-out\",\"label\":\"Sign out\",\"startIcon\":\"logout\",\"description\":\"End this session\",\"destructive\":true}]'></n-dropdown-menu>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Trigger is a native button with aria-haspopup='menu' and aria-expanded mirroring [data-popup-open].",
+      "An icon-only trigger is named by label: the Button keeps it as visually hidden text, so the glyph is never the name.",
+      "With open-on hover the menu that the resting pointer opens meets WCAG 1.4.13: Escape dismisses it without moving the pointer, the pointer can move from the trigger onto the menu and it stays, and it stays until the pointer leaves both, focus moves into it, or the person closes it. Focus stays where it was; Enter, Space or an arrow key on the trigger moves it into the menu. A press and the keys still open it (WCAG 2.1.1).",
+      "An authored trigger is a focusable, button-like element that names itself; the menu writes aria-haspopup='menu', aria-expanded and aria-controls on it.",
+      "Anchored to a rectangle (anchorRect) the menu has no trigger and takes no focus, the way a combobox's list takes none: the popup is role='listbox' named by label, its items are role='option' with aria-selected='true' on the highlighted one, and while it is open the element that kept focus (the text) carries aria-controls naming the listbox and aria-activedescendant naming the highlighted option, so a screen reader reads each option as ArrowDown and ArrowUp reach it (WCAG 4.1.2). The menu puts back the two attributes the text had when it closes, and focus returns to the text when the menu closes with focus inside it.",
+      "Popup uses role='menu' (role='listbox' when anchored to a rectangle).",
+      "Items use role='menuitem' and roving tabindex. With selection='single' they use role='menuitemradio' and aria-checked, so the check a sighted person sees is also announced. Driven by a field (a listbox, where aria-selected marks the highlighted option), the chosen option carries aria-current='true' instead, so the check is announced there too (WCAG 4.1.2).",
+      "An option with href is an a element with role='menuitem': Enter and a click follow the address natively, so Cmd or Ctrl opens it in a new tab, and Space activates it. A disabled link renders without href.",
+      "Disabled items use aria-disabled='true' and [data-disabled].",
+      "Options with a group stand in role='group' named by its heading (aria-labelledby), a group a menu and a listbox both allow, so a screen reader names the group as the highlight enters it. The separators are decorative (aria-hidden), since a listbox allows no separator. Footer options are options of the same menu or listbox, last in the arrow order.",
+      "While the list scrolls, the highlighted option is kept clear of the faded edges: focus scrolls a focused item into view, and with anchorRect, where no item takes focus, the menu scrolls the highlighted option into view as the arrows move it (WCAG 2.4.11)."
+    ],
+    "min-target-size": "{target-size.semantic.32}",
+    "requires-focus-visible": true,
+    "keyboard": {
+      "trigger.Enter": "Open the menu and focus the first item.",
+      "trigger.Space": "Open the menu and focus the first item.",
+      "trigger.ArrowDown": "Open the menu and focus the first item.",
+      "trigger.ArrowUp": "Open the menu and focus the last item.",
+      "trigger.ArrowRight / ArrowLeft": "With side right (ArrowRight) or left (ArrowLeft): open the menu and focus the first item, as a submenu opens.",
+      "menu.ArrowDown": "Move to the next enabled item.",
+      "menu.ArrowUp": "Move to the previous enabled item.",
+      "menu.Home": "Move to the first enabled item.",
+      "menu.End": "Move to the last enabled item.",
+      "menu.Enter": "Execute the highlighted item; a link item follows its address.",
+      "menu.Space": "Execute the highlighted item; a link item follows its address.",
+      "menu.Escape": "Close the menu and return focus to the trigger.",
+      "grid.ArrowRight / ArrowLeft": "With columns 5: move to the next or previous enabled option in reading order (mirrored right to left).",
+      "grid.ArrowDown / ArrowUp": "With columns 5: move to the option in the same column one row below or above, across groups; at the last or first row the highlight stays.",
+      "menu.ArrowLeft / ArrowRight": "With side right (ArrowLeft) or left (ArrowRight): close the menu and return focus to the trigger.",
+      "anchorRect.ArrowDown": "Highlight the next enabled item; focus stays in the text. Only while focus is in the text that had it when the menu opened.",
+      "anchorRect.ArrowUp": "Highlight the previous enabled item; focus stays in the text.",
+      "anchorRect.Enter": "Execute the highlighted item.",
+      "anchorRect.Escape": "Close the menu.",
+      "anchorRect.Tab": "Close the menu and move on."
+    }
+  },
+  "constraints": [
+    "The default outlined trigger is transparent at rest, hover, focus, and while open. Disabled keeps its semantic fill; the floating menu retains its own surface.",
+    "The labelled trigger follows the nearest size context as Select's trigger does: a 32, 40 or 44 frame, its text inset and corner, and Label words at 14, 16 or 18, else 16, so it stands as tall as the Buttons and Toggle Groups beside it in a Toolbar.",
+    "Menu item fill reuses Surface State without adding row borders; highlighted is transient navigation. Items are commands by default (selection none): choosing one fires dropdown-menu-select and leaves no check. selection='single' makes the items one choice: role='menuitemradio' with aria-checked, and the chosen item keeps its check through highlight and pressing. A link item (href) is a command and never a choice. Use Select for a field value.",
+    "Expose boolean state through presence attributes, not is-* classes.",
+    "Dropdown Menu owns command/menu navigation: trigger activation, roving focus, disabled menu items, an optional single choice (selection), link items, and item select events.",
+    "Use Dropdown Menu for actions or menu-like choices. Use Select when the control is a field value, Combobox when typing filters predefined options, and Popover when the panel contains arbitrary controls.",
+    "Dropdown Menu shares the picker visual family with Combobox, Select, and Popover, but keeps menu/menuitem semantics.",
+    "The fixed popup measures its trigger and commits side-specific top/left before exposing [data-open], matching Combobox first-frame positioning without matching trigger width.",
+    "Geometry, viewport collision correction, dismissal and presence consume the shared anchored-overlay capability, as Popover does: side is the preferred side, the popup flips to the opposite side only when its side has no room, and shifts along the trigger to stay inside the viewport less an 8px collision inset (spacing-8, the inset of a Sidebar row, so a row at the viewport edge and its menu share one edge).",
+    "While visible, the positioner (popover=\"manual\") is promoted to the native top layer, so a menu inside a clipping, transformed or scrolling ancestor (a Sidebar's panel, a Pane, a Table's scroll frame, a Drawer) anchors in viewport coordinates and is not clipped. It stays in place in the DOM, so events, focus order, outside-press containment and inherited tokens are unchanged; z-index does not apply there.",
+    "icon turns the built-in trigger into the icon-only transparent Button at size 14 and label into its accessible name. Name a row menu for its row, for example Actions for Color tokens.",
+    "An authored trigger replaces the built-in one through slot='trigger'. The host and its root step out of the layout (display: contents), so a Navigation List row used as the trigger keeps its row box, its ink and its collapsed form: in a Sidebar collapsed to the icon rail the row shrinks to its avatar and the menu opens beside it. A Navigation List treats a row with aria-haspopup as a menu trigger, never as a disclosure row.",
+    "anchorRect anchors the menu to a rectangle the consumer supplies in viewport coordinates, for a slash-command menu at the caret. The rectangle stands in for the trigger in the anchored-overlay capability, so side, flipping, the viewport inset and the top layer are the same. The menu does not watch the text: the consumer sets the rectangle again when the caret moves or the text scrolls, sets open and options, and listens for dropdown-menu-select and dropdown-menu-change. Focus stays in the text while the menu is open, so typing can narrow options; the menu takes ArrowDown, ArrowUp, Enter, Escape and Tab from the document before the text sees them, never during text composition (IME, including the key that ends it, which Safari reports with keyCode 229) and never with a modifier key. The host takes no box while it has no trigger.",
+    "Trigger indicator uses the Material Symbols 'chevron_right' ligature through .icon and rotates with CSS.",
+    "Selected item indicator uses the Material Symbols 'check' ligature through .icon.",
+    "Destructive items keep the neutral hover surface and tint only the foreground; a tinted destructive background is not part of the menu.",
+    "Inset items pad the inline-start gutter with --spacing-32 so they align with checked / item-indicator siblings.",
+    "A swatch is data, as a group is: options[].swatch shows the colour the option names in the start icon's place, a square with an edge so a pale colour shows on the popup, and the label names it (WCAG 1.4.1). swatchText makes it a text colour's sample (the characters in the colour, label-16 type, on no fill); swatchEdge gives the edge its hue. Its size and corner are inputs: --dropdown-menu-swatch-size (--dimension-16) and --dropdown-menu-swatch-border-radius (--border-radius-4).",
+    "columns 5 lays the options in a grid of five equal tracks for options that are their swatch or icon alone (a colour panel): each option is a square --dropdown-menu-item-min-block-size wide and tall, a group's heading spans the row, and the rows and tracks are --dropdown-menu-gap apart. The label stays the option's accessible name and is not drawn; the check gives way to a 2px inset edge on the chosen option's swatch, with aria-checked. Use it only where the swatch or icon says the option plainly; a list (columns 1) shows the names.",
+    "Groups and the footer are data, not slots: options in a row with the same group form one group under a .dropdown-menu__label heading, a separator stands between groups, and footer options stand below the list. A menu without either keeps the flat popup; with either, the popup holds a scrolling .dropdown-menu__list and an optional .dropdown-menu__footer, and its 320 height cap is unchanged. Group headings scroll with their options.",
+    "The scrolling list adopts the Scroll Edge capability directly (its mask and runtime, not a copy): the edge that has more fades, and scroll-padding keeps the highlighted option clear of the fade.",
+    "With anchorRect the menu takes ArrowDown, ArrowUp, Enter and Tab only while focus is in the element that had it when the menu opened, so two menus open at once never answer the same key.",
+    "A numeric width keeps the popup at that --container-* width whatever its options, for a menu whose options change while it is open, such as a command menu filtered by what the person types: it neither grows nor shrinks, so it never jumps. Labels end in an ellipsis; shortcuts stay at the end of the row. The popup stops the collision inset short of each viewport edge. content (default) keeps the popup as wide as its options.",
+    "A composition that draws its own menu geometry sets the documented inputs on the host or an ancestor, each with a semantic token: --dropdown-menu-offset (between the trigger and the popup, --spacing-6 by default), --dropdown-menu-viewport-inset (the least distance from the viewport's edges, --spacing-8), --dropdown-menu-max-block-size (the popup's most height, --container-320; a longer flat list scrolls), --dropdown-menu-border-radius (the popup's corner, --border-radius-8), --dropdown-menu-padding (the popup's inset, and its list's and footer's, --spacing-6), --dropdown-menu-gap (between rows, --spacing-2), --dropdown-menu-item-min-block-size (a row's least height, --target-size-32), --dropdown-menu-item-padding-block (--spacing-8), --dropdown-menu-item-inset (a row's inline-start padding and the check's distance from its end, --spacing-12), --dropdown-menu-item-padding-inline-end (the room a row keeps at its end for the check, --spacing-40), --dropdown-menu-item-font-size and --dropdown-menu-item-line-height (the label's type, --font-size-16 and --line-height-15) and --dropdown-menu-icon-size (the start icon, --dimension-16; the check and an end icon keep 16), and for a list in sections --dropdown-menu-section-gap (between sections and separators, the row gap by default), --dropdown-menu-list-padding-block-start and --dropdown-menu-list-padding-block-end (the list's top and bottom inset, the padding by default), --dropdown-menu-separator-margin-block-start, --dropdown-menu-separator-margin-block-end (--spacing-4 each) and --dropdown-menu-separator-margin-inline (--spacing-0), --dropdown-menu-label-padding-block-start (--spacing-8), --dropdown-menu-label-padding-block-end (--spacing-4), --dropdown-menu-label-padding-inline (--spacing-12), --dropdown-menu-label-margin-block-start and --dropdown-menu-label-margin-block-end (--spacing-0), --dropdown-menu-label-line-height (--line-height-15) and --dropdown-menu-footer-padding-block-start (the padding by default). An option with separator: true starts a section of its own after a separator, with or without a group heading. Their defaults stay as var() fallbacks on the consuming declarations, so a menu that sets none is unchanged. The Rich Text Editor sets them to draw its menus as Notion's.",
+    "layout inline draws the options where the menu stands, with no trigger and no popup, for a list a field drives (a block menu's search): the same listbox, highlight and keys as anchorRect, one source. The field that has focus when open is set names the listbox and its highlighted option; ArrowDown, ArrowUp and Enter act on the list while focus stays in the field; the highlight follows the pointer and comes back to the first option when the options change; choosing fires dropdown-menu-select and leaves the list open. Of the lists one field drives, the one opened last answers (a submenu at anchorRect over an inline list). Each option carries its value in data-value, so a composition can tell which option the field names. The highlighted option shows the focus ring a focused item shows (WCAG 2.4.7), since focus is in a field the person types in, except while the pointer moved the highlight last (data-pointer), in either layout.",
+    "Components reference semantic tokens only — never primitives, no synthetic spacing calc()."
+  ],
+  "contentSlots": {
+    "values": [
+      "label",
+      "start-icon",
+      "end-icon",
+      "end-shortcut",
+      "description"
+    ],
+    "defaults": [
+      "label"
+    ],
+    "required": [
+      "label"
+    ],
+    "exclusive": [
+      [
+        "end-icon",
+        "end-shortcut"
+      ]
+    ]
+  },
+  "events": [
+    {
+      "name": "dropdown-menu-select",
+      "detail": "{ value: string; label: string }",
+      "description": "Fires when the person chooses an item. A link item fires it as the browser follows the address."
+    },
+    {
+      "name": "dropdown-menu-change",
+      "detail": "{ open: boolean }",
+      "description": "Fires when the person opens or closes the menu: through its trigger, the pointer resting on it or leaving it (open-on hover), Escape, Tab, an outside press, or by choosing an item. Setting open from outside fires nothing."
+    }
+  ],
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "dropdown-menu"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-dropdown-menu"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "slots",
+        "selector": "n-dropdown-menu",
+        "attribute": "slots",
+        "renders": null
+      },
+      {
+        "option": "options",
+        "selector": "n-dropdown-menu",
+        "attribute": "options",
+        "renders": null
+      },
+      {
+        "option": "surface",
+        "selector": "n-dropdown-menu",
+        "attribute": "surface",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-dropdown-menu",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "icon",
+        "selector": "n-dropdown-menu",
+        "attribute": "icon",
+        "renders": null
+      },
+      {
+        "option": "compactIcon",
+        "selector": "n-dropdown-menu",
+        "attribute": "compact-icon",
+        "renders": null
+      },
+      {
+        "option": "openOn",
+        "selector": "n-dropdown-menu",
+        "attribute": "open-on",
+        "renders": null
+      },
+      {
+        "option": "items",
+        "selector": "n-dropdown-menu",
+        "attribute": "items",
+        "renders": null
+      },
+      {
+        "option": "selection",
+        "selector": "n-dropdown-menu",
+        "attribute": "selection",
+        "renders": null
+      },
+      {
+        "option": "selected",
+        "selector": "n-dropdown-menu",
+        "attribute": "selected",
+        "renders": null
+      },
+      {
+        "option": "width",
+        "selector": "n-dropdown-menu",
+        "attribute": "width",
+        "renders": null
+      },
+      {
+        "option": "columns",
+        "selector": "n-dropdown-menu",
+        "attribute": "columns",
+        "renders": null
+      },
+      {
+        "option": "side",
+        "selector": "n-dropdown-menu",
+        "attribute": "side",
+        "renders": null
+      },
+      {
+        "option": "anchorRect",
+        "selector": "n-dropdown-menu",
+        "attribute": "anchor-rect",
+        "renders": null
+      },
+      {
+        "option": "layout",
+        "selector": "n-dropdown-menu",
+        "attribute": "layout",
+        "renders": null
+      },
+      {
+        "option": "shortcutSurface",
+        "selector": "n-dropdown-menu",
+        "attribute": "shortcut-surface",
+        "renders": null
+      },
+      {
+        "option": "open",
+        "selector": "n-dropdown-menu",
+        "attribute": "open",
+        "renders": null
+      },
+      {
+        "option": "disabled",
+        "selector": "n-dropdown-menu",
+        "attribute": "disabled",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Dropdown Menu: Trigger menu with keyboard navigation and dismissal.",
+        "signals": [
+          "dropdown",
+          "menu-button",
+          "action-menu",
+          "kebab-menu"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Trigger is a native button with aria-haspopup='menu' and aria-expanded mirroring [data-popup-open].",
+        "when": null
+      },
+      {
+        "check": "An icon-only trigger is named by label: the Button keeps it as visually hidden text, so the glyph is never the name.",
+        "when": null
+      },
+      {
+        "check": "With open-on hover the menu that the resting pointer opens meets WCAG 1.4.13: Escape dismisses it without moving the pointer, the pointer can move from the trigger onto the menu and it stays, and it stays until the pointer leaves both, focus moves into it, or the person closes it. Focus stays where it was; Enter, Space or an arrow key on the trigger moves it into the menu. A press and the keys still open it (WCAG 2.1.1).",
+        "when": null
+      },
+      {
+        "check": "Keyboard trigger.Enter, trigger.Space, trigger.ArrowDown, trigger.ArrowUp, trigger.ArrowRight / ArrowLeft, menu.ArrowDown, menu.ArrowUp, menu.Home, menu.End, menu.Enter, menu.Space, menu.Escape, grid.ArrowRight / ArrowLeft, grid.ArrowDown / ArrowUp, menu.ArrowLeft / ArrowRight, anchorRect.ArrowDown, anchorRect.ArrowUp, anchorRect.Enter, anchorRect.Escape, anchorRect.Tab behave as documented.",
+        "when": null
+      },
+      {
+        "check": "Interactive targets meet {target-size.semantic.32}.",
+        "when": null
+      },
+      {
+        "check": "n-dropdown-menu matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "dropdown-menu"
+    ]
+  }
+}

@@ -1,0 +1,628 @@
+{
+  "_generated": "Generated from src/components/hover-card/hover-card.recipe.ts. Do not edit by hand.",
+  "name": "Hover Card",
+  "slug": "hover-card",
+  "reconciliation": {
+    "signals": [
+      "hover-card",
+      "hovercard",
+      "preview-card",
+      "profile-preview"
+    ]
+  },
+  "tag": "n-hover-card",
+  "description": "Preview popup for links and compact references, opened on hover or focus.",
+  "version": "3.0.0",
+  "source": "src/components/hover-card/hover-card.recipe.ts",
+  "summary": "Supplemental hover or focus content with delayed opening and anchored positioning. The documented --hover-card-inline-size, --hover-card-padding, and --hover-card-offset runtime custom properties configure popup geometry without overriding component selectors.",
+  "props": [
+    {
+      "name": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "default": "neutral",
+      "description": "neutral uses System trigger links and popup surfaces; brand uses Brand links and surfaces. Focus and popup behavior are unchanged."
+    },
+    {
+      "name": "surface",
+      "attribute": "surface",
+      "type": [
+        "outlined",
+        "elevated",
+        "transparent"
+      ],
+      "default": "elevated",
+      "description": "Shared container surface: outlined uses a border, elevated uses a quiet border and soft shadow, and transparent removes background, border, and shadow. Placement and item styling are independent."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Typography",
+      "description": "Visible trigger link text."
+    },
+    {
+      "name": "triggerSurface",
+      "type": [
+        "link",
+        "outlined"
+      ],
+      "default": "link",
+      "description": "Trigger treatment. link renders an anchor; outlined renders a native outlined button."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "default": "",
+      "description": "Trigger link destination. The built-in card goes there too when pressed."
+    },
+    {
+      "name": "slots",
+      "type": "string",
+      "default": "",
+      "description": "Space-separated parts of the built-in card: image, heading, description, tag, in any combination (description alone is a plain note). Blank keeps every part that has a payload: image and tag when set, heading and description always."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "default": "",
+      "description": "Title of the card's overlay head (slots=heading). Empty draws no title, so a card holding only body content gets no head."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "",
+      "description": "Description of the card's overlay head, dim1 under the title (slots=description)."
+    },
+    {
+      "name": "image",
+      "type": "string",
+      "default": "",
+      "description": "Picture payload for slots=image: for a link preview, the destination's Open Graph image (og:image) saved with the product. It draws above the heading in n-media at ratio 16-9 with cover. Authored slot=\"image\" content takes precedence."
+    },
+    {
+      "name": "imageAlt",
+      "attribute": "image-alt",
+      "type": "string",
+      "default": "",
+      "description": "Alt text for image. Empty marks the picture decorative, because the heading and description already name the destination."
+    },
+    {
+      "name": "tag",
+      "type": "string",
+      "default": "",
+      "description": "Short label payload for slots=tag, drawn under the description as a Tag: for a link preview, the destination's site name."
+    },
+    {
+      "name": "side",
+      "type": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ],
+      "default": "bottom",
+      "description": "Preferred popup side."
+    },
+    {
+      "name": "align",
+      "type": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "center",
+      "description": "Alignment along the trigger edge."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the popup is open."
+    },
+    {
+      "name": "borderRadius",
+      "attribute": "border-radius",
+      "type": [
+        "8",
+        "12",
+        "16",
+        "20",
+        "24"
+      ],
+      "default": "16",
+      "description": "Popup corner radius from semantic border-radius tokens. 16 matches Popover, Dialog, and Drawer, so every overlay surface shares one corner. The trigger keeps its own shape."
+    },
+    {
+      "name": "inline",
+      "type": "boolean",
+      "default": false,
+      "description": "Draws only the card, in place and always visible: no trigger, no hover or focus opening and no overlay. For documentation and static previews that show what the card looks like; a page that links to something keeps the default."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": false,
+      "description": "The popup holds further choices, like a submenu opened from a row of an open overlay. Hover or a press opens it, focus alone does not; the trigger reports aria-expanded and aria-controls instead of aria-describedby; focus inside keeps it open; Escape closes only the card and returns focus to the trigger."
+    },
+    {
+      "name": "delay",
+      "type": "string",
+      "default": "600",
+      "description": "Delay before opening on hover or focus in milliseconds."
+    },
+    {
+      "name": "closeDelay",
+      "type": "string",
+      "default": "300",
+      "description": "Delay before closing after hover leaves in milliseconds."
+    },
+    {
+      "name": "truncate",
+      "typeName": "HoverCardTruncate",
+      "type": [
+        "none",
+        "ellipsis",
+        "fade"
+      ],
+      "default": "none",
+      "description": "How the heading ends when it is longer than the card. none wraps it. ellipsis keeps it to one line and cuts it with an ellipsis before it would wrap. fade keeps it to one line and fades its end out over --dimension-24 when it runs past the card. The description still wraps. The full heading stays in the text, so assistive technology reads all of it."
+    }
+  ],
+  "variants": {
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "surface": [
+      "outlined",
+      "elevated",
+      "transparent"
+    ],
+    "triggerSurface": [
+      "link",
+      "outlined"
+    ],
+    "state": [
+      "closed",
+      "open"
+    ],
+    "side": [
+      "top",
+      "right",
+      "bottom",
+      "left"
+    ],
+    "align": [
+      "start",
+      "center",
+      "end"
+    ],
+    "borderRadius": [
+      "8",
+      "12",
+      "16",
+      "20",
+      "24"
+    ],
+    "truncate": [
+      "none",
+      "ellipsis",
+      "fade"
+    ]
+  },
+  "contentSlots": {
+    "values": [
+      "image",
+      "heading",
+      "description",
+      "tag"
+    ],
+    "defaults": [
+      "heading",
+      "description"
+    ]
+  },
+  "playgroundDefaults": {
+    "surface": "elevated",
+    "triggerSurface": "outlined",
+    "heading": "Typography",
+    "description": "Supplemental details help readers decide whether to open the full reference."
+  },
+  "defaults": {
+    "appearance": "neutral",
+    "surface": "elevated",
+    "label": "Typography",
+    "triggerSurface": "link",
+    "href": "",
+    "slots": "",
+    "heading": "",
+    "description": "",
+    "image": "",
+    "imageAlt": "",
+    "tag": "",
+    "side": "bottom",
+    "align": "center",
+    "borderRadius": "16",
+    "open": "false",
+    "inline": "false",
+    "truncate": "none"
+  },
+  "slots": [
+    {
+      "name": "trigger",
+      "description": "Optional custom focusable trigger replacing the built-in link or button. The hover card anchors to it and opens on hover or focus; an interactive card opens on hover or a press.",
+      "className": "",
+      "element": "a"
+    },
+    {
+      "name": "image",
+      "description": "Optional authored picture for slots=image, an img or picture. It replaces the image payload inside the same 16-9 cover frame.",
+      "className": "",
+      "element": "img"
+    },
+    {
+      "name": "default",
+      "description": "Body region under the head: what the person reads or, on an interactive card, sets (a list of choices). Image, heading, description and tag still draw above it when they carry copy.",
+      "className": "hover-card__body",
+      "element": "span"
+    },
+    {
+      "name": "actions",
+      "description": "Commands that finish the card, one n-button each, dismissive first and primary last. Drawn only on an interactive or inline card: a hover preview cannot take focus, so its actions would be out of keyboard reach.",
+      "className": "hover-card__actions",
+      "element": "n-button"
+    }
+  ],
+  "tokens": {},
+  "states": [
+    "closed",
+    "open",
+    "hover",
+    "focus-visible",
+    "starting",
+    "ending"
+  ],
+  "capabilities": {
+    "surface": {
+      "containerStyle": {
+        "source": "src/capabilities/surface/container-style/_index.scss",
+        "tokenSource": "src/foundations/semantics/surface/container-style.json",
+        "attribute": "data-container-surface",
+        "values": [
+          "outlined",
+          "elevated",
+          "transparent"
+        ],
+        "default": "elevated",
+        "tokens": {
+          "outlined": [
+            "--container-outlined-border",
+            "--container-outlined-shadow"
+          ],
+          "elevated": [
+            "--container-elevated-border",
+            "--container-elevated-shadow"
+          ],
+          "transparent": [
+            "--container-transparent-border",
+            "--container-transparent-shadow"
+          ]
+        }
+      }
+    },
+    "interaction": {
+      "nativeControl": "anchor",
+      "keyboard": [
+        "Tab",
+        "Escape",
+        "Enter",
+        "Space"
+      ],
+      "event": "hover-card-change",
+      "scrollEdge": {
+        "runtime": "interaction/scroll-edge",
+        "enabledBy": "truncate=fade: installTextEdges marks the heading when it runs past the card"
+      },
+      "stateSync": [
+        "data-popup-open",
+        "data-open",
+        "data-side",
+        "data-align",
+        "data-starting-style",
+        "data-ending-style",
+        "aria-describedby",
+        "aria-expanded",
+        "aria-controls"
+      ]
+    },
+    "overlay": {
+      "positioning": {
+        "strategy": "fixed",
+        "anchor": "trigger",
+        "placement": "bottom-center",
+        "matchWidth": false,
+        "firstFrame": "measure-before-open"
+      },
+      "dismiss": {
+        "escapeKey": true,
+        "outsidePress": true
+      },
+      "modal": false
+    },
+    "motion": {
+      "enter": {
+        "hook": "presence-attr",
+        "semantic": "overlay-presence"
+      },
+      "exit": {
+        "hook": "presence-attr",
+        "semantic": "overlay-presence"
+      },
+      "reducedMotion": "instant"
+    }
+  },
+  "accessibility": {
+    "ariaRequirements": [
+      "Trigger defaults to an anchor and keeps its navigation href; outlined treatment renders a native button for non-navigation previews.",
+      "A custom trigger remains author-owned and receives aria-describedby only while the preview is visible.",
+      "When open, trigger aria-describedby points to the popup id.",
+      "Popup content is supplemental; essential information must remain outside the hover card.",
+      "inline renders no trigger and no overlay: the card is ordinary page content with no aria-describedby link, so it suits documentation and previews, never a link that needs its preview.",
+      "interactive: the trigger reports aria-expanded, and aria-controls while open, instead of aria-describedby; focus alone never opens the card; closing with focus inside returns focus to the trigger.",
+      "A built-in card whose trigger is a link carries one more link to the same destination, for the pointer only: tabindex=-1 and aria-hidden, with no text, so the tab order and the trigger's description name the destination once, through the trigger."
+    ],
+    "requiresFocusVisible": true,
+    "keyboard": {
+      "trigger.Tab": "Focus opens the preview after delay (not when interactive).",
+      "trigger.Escape": "Close the preview.",
+      "interactive.Escape": "Inside the card or on its trigger, close only the card and return focus to the trigger; the overlay around it stays open.",
+      "interactive.Tab": "Focus on the trigger does not open the card; focus inside keeps it open.",
+      "interactive.Enter": "A press on the trigger opens the card at once; the built-in link trigger does not navigate.",
+      "interactive.Space": "On a button trigger, a press opens the card at once."
+    }
+  },
+  "packageTypes": [
+    "HoverCardChangeDetail",
+    "HoverCardSide",
+    "HoverCardAlign",
+    "HoverCardTriggerSurface",
+    "HoverCardBorderRadius",
+    "HoverCardTruncate"
+  ],
+  "constraints": [
+    "appearance defaults to neutral. neutral uses System trigger links and popup surfaces; brand uses Brand links and surfaces. Focus and popup behavior are unchanged.",
+    "Expose boolean state through presence attributes, not is-* classes.",
+    "inline draws the popup surface alone, in flow and always visible, at the same width, padding, surface, radius and content as the open card. The catalog Preview shows every card this way; the Playground keeps the trigger so hover and focus can be tried.",
+    "Hover Card is for supplemental previews only; never hide required form or task information inside it. The one exception is interactive: a card opened from a row of an open interactive overlay may hold further choices of that overlay, like a submenu (Composer More models).",
+    "Hover Card and Popover share the anchored-overlay capability for geometry, collision correction, dismissal, and presence motion; their activation and accessibility contracts remain separate.",
+    "While visible, the positioner (popover=\"manual\") is promoted to the native top layer, so a Hover Card inside a transformed or scrolling overlay such as a Popover panel anchors in viewport coordinates and is not clipped. It stays in place in the DOM, so events, focus order, outside-press containment, and inherited tokens are unchanged; z-index does not apply there.",
+    "side is a preferred placement. The shared controller keeps it when space permits, flips to the opposite side when the preferred axis cannot fit, and shifts only along the alignment axis so the popup never covers its trigger.",
+    "align (start | center | end) composes with side and defaults to center.",
+    "A custom trigger replaces the built-in link or button through slot='trigger'; it must remain focusable so keyboard users can reveal the preview.",
+    "The card fills the shared overlay content regions (Overlay Foundation, Content), top to bottom: media (image), head (heading, description, and tag as the shared g14/title:16/body:14:dim1 Text Composition, g14/title:16/body:14:dim1/tag:14 with a tag), body (default slot), actions (slot=\"actions\"). Regions sit --spacing-12 apart and the head adds --spacing-4 below itself, so head → body measures the 16 inset; actions sit --spacing-8 apart, aligned to the end.",
+    "slots selects the parts of the built-in card, top to bottom: image (n-media at ratio 16-9, fit cover), heading, description, tag (a filled dim1 Tag). Any combination is allowed, description alone included; a part with no payload is not drawn, and an empty selection keeps the blank default. Commands go in slot=\"actions\", drawn only on an interactive or inline card: a hover preview cannot take focus, so an action inside it would be out of reach for keyboard and screen reader users.",
+    "A link preview is slots=\"image heading description tag\": the destination's Open Graph image (og:image), title (og:title), description (og:description) and site name. Hover Card never fetches a page; the product reads og:image and saves the picture locally, falling back to a screenshot of the destination when the page has none or only a generic placeholder.",
+    "The card goes where its trigger goes: when the trigger is a link (the built-in link with an href, or a custom a[href] trigger) and the card is the built-in one, pressing anywhere on the card follows the trigger's href, target and rel, and the heading underlines while the pointer is on the card. A real link, so a modified or middle press opens a new tab. An interactive card, a button trigger and authored default-slot content get no card link, because their content may hold choices of its own.",
+    "truncate is none by default: the heading wraps. ellipsis keeps the heading to one line and ends it in an ellipsis instead of wrapping; fade keeps it to one line and, only when it runs past the card, fades its end out over --dimension-24 through the Scroll Edge text edge (installTextEdges). The same word, values and behaviour as List, Radio Group, Selection List and Breadcrumb truncate; any other value, the empty string of a bare truncate attribute included, reads as none. Only the heading: a description cut to one line says nothing, so it keeps wrapping. The popup width is fixed (--hover-card-inline-size, 320 by default), so the ellipsis or the fade lands at the card's inner edge, and the full heading stays in the text for assistive technology; forced colors removes the fade. A link preview whose destinations carry long titles (articles, posts) sets it.",
+    "Hover Card inherits app motion scheme, speed, and preference through shared anchored-overlay presence.",
+    "delay and closeDelay control activation intent, not animation speed; they remain independent of app motion settings.",
+    "Popup width, padding, and the gap to the trigger are consumer-set through the documented --hover-card-inline-size, --hover-card-padding, and --hover-card-offset runtime custom properties on the host; their semantic fallbacks stay on the consuming CSS properties. border-radius maps to --border-radius-{8,12,16,20,24} on the popup and defaults to 16, the one overlay corner. Never override .hover-card__popup or .hover-card__positioner.",
+    "The n-hover-card host and its root are inline, so a link trigger in running text wraps across lines like any link. A consumer that lays the host out as a block (a row trigger in a list) gets a full-width trigger; an inline card keeps an inline-block host.",
+    "align, side and the other placement attributes never align the trigger's text: the host passes its parent's text-align on, because Chromium reads an align attribute on any element as a legacy text-align hint.",
+    "Components reference semantic tokens only — never primitives, no synthetic spacing calc()."
+  ],
+  "previewCss": "\n    .preview-table:has(.hover-card) {\n      overflow: visible;\n    }\n\n    .preview-table:has(.hover-card[data-inline]) .data-table__preview-items {\n      align-items: center;\n      justify-content: center;\n    }\n\n    [data-playground-id=\"hover-card-playground\"] {\n      overflow: visible;\n    }\n\n    [data-playground-id=\"hover-card-playground\"] .playground__stage {\n      min-block-size: var(--container-360);\n      overflow: visible;\n    }\n\n    [data-playground-id=\"hover-card-playground\"] [data-playground-stage] {\n      place-items: center;\n      inline-size: min(var(--container-full), var(--container-480));\n      min-block-size: var(--container-240);\n      overflow: visible;\n    }\n\n  ",
+  "events": [
+    {
+      "name": "hover-card-change",
+      "detail": "{ open: boolean }",
+      "description": "Fires when the hover card shows or hides."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "title": "Search filter preview",
+      "group": "Search",
+      "previewGroup": false,
+      "props": {},
+      "html": "<n-hover-card inline heading=\"Search filters\" description=\"Matches every search term.\"></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline heading=\"Search filters\" description=\"Matches every search term.\"></n-hover-card>"
+    },
+    {
+      "id": "custom-trigger",
+      "title": "Custom trigger",
+      "group": "Composition",
+      "previewGroup": false,
+      "props": {},
+      "html": "<n-hover-card side=\"bottom\" align=\"start\" heading=\"Release notes\" description=\"A supplemental summary of the latest changes.\"><button slot=\"trigger\" class=\"button button--outlined button--16\" type=\"button\"><span class=\"button__label\">Release notes</span></button></n-hover-card>",
+      "webComponentHtml": "<n-hover-card side=\"bottom\" align=\"start\" heading=\"Release notes\" description=\"A supplemental summary of the latest changes.\"><button slot=\"trigger\" class=\"button button--outlined button--16\" type=\"button\"><span class=\"button__label\">Release notes</span></button></n-hover-card>"
+    },
+    {
+      "id": "actions",
+      "title": "Actions",
+      "group": "Composition",
+      "props": {
+        "inline": "true",
+        "heading": "nanaOS team",
+        "description": "Maintains the design system and its catalog."
+      },
+      "html": "<n-hover-card inline heading=\"nanaOS team\" description=\"Maintains the design system and its catalog.\"><n-button slot=\"actions\" size=\"14\" surface=\"outlined\"><span class=\"button__label\">View profile</span></n-button><n-button slot=\"actions\" size=\"14\" surface=\"filled\"><span class=\"button__label\">Follow</span></n-button></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline heading=\"nanaOS team\" description=\"Maintains the design system and its catalog.\"><n-button slot=\"actions\" size=\"14\" surface=\"outlined\"><span class=\"button__label\">View profile</span></n-button><n-button slot=\"actions\" size=\"14\" surface=\"filled\"><span class=\"button__label\">Follow</span></n-button></n-hover-card>"
+    },
+    {
+      "id": "content-heading",
+      "title": "heading",
+      "group": "Slots",
+      "props": {
+        "inline": "true",
+        "slots": "heading"
+      },
+      "html": "<n-hover-card inline slots=\"heading\" heading=\"Typography\"></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline slots=\"heading\" heading=\"Typography\"></n-hover-card>"
+    },
+    {
+      "id": "content-description-only",
+      "title": "description",
+      "group": "Slots",
+      "props": {
+        "inline": "true",
+        "slots": "description"
+      },
+      "html": "<n-hover-card inline slots=\"description\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline slots=\"description\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>"
+    },
+    {
+      "id": "content-description",
+      "title": "heading description",
+      "group": "Slots",
+      "props": {
+        "inline": "true",
+        "slots": "heading description"
+      },
+      "html": "<n-hover-card inline slots=\"heading description\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline slots=\"heading description\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>"
+    },
+    {
+      "id": "content-tag",
+      "title": "heading description tag",
+      "group": "Slots",
+      "props": {
+        "inline": "true",
+        "slots": "heading description tag",
+        "tag": "Foundations"
+      },
+      "html": "<n-hover-card inline slots=\"heading description tag\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\" tag=\"Foundations\"></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline slots=\"heading description tag\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\" tag=\"Foundations\"></n-hover-card>"
+    },
+    {
+      "id": "content-link-preview",
+      "title": "image heading description tag (link preview)",
+      "group": "Slots",
+      "props": {
+        "inline": "true",
+        "slots": "image heading description tag",
+        "image": "/assets/placeholders/media/object-blue-orb.webp",
+        "tag": "nanacodesign.com"
+      },
+      "html": "<n-hover-card inline slots=\"image heading description tag\" heading=\"nanaOS\" description=\"A design system agents can read: tokens, rules, recipes and contracts in one folder.\" image=\"/assets/placeholders/media/object-blue-orb.webp\" image-alt=\"\" tag=\"nanacodesign.com\"></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline slots=\"image heading description tag\" heading=\"nanaOS\" description=\"A design system agents can read: tokens, rules, recipes and contracts in one folder.\" image=\"/assets/placeholders/media/object-blue-orb.webp\" image-alt=\"\" tag=\"nanacodesign.com\"></n-hover-card>"
+    },
+    {
+      "id": "truncate-ellipsis",
+      "title": "ellipsis",
+      "group": "Truncate",
+      "props": {
+        "inline": "true",
+        "slots": "image heading",
+        "image": "/assets/placeholders/media/object-blue-orb.webp",
+        "truncate": "ellipsis"
+      },
+      "html": "<n-hover-card inline truncate=\"ellipsis\" slots=\"image heading\" heading=\"nanaOS: tokens, rules, recipes and contracts agents can read\" image=\"/assets/placeholders/media/object-blue-orb.webp\" image-alt=\"\"></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline truncate=\"ellipsis\" slots=\"image heading\" heading=\"nanaOS: tokens, rules, recipes and contracts agents can read\" image=\"/assets/placeholders/media/object-blue-orb.webp\" image-alt=\"\"></n-hover-card>"
+    },
+    {
+      "id": "truncate-fade",
+      "title": "fade",
+      "group": "Truncate",
+      "props": {
+        "inline": "true",
+        "slots": "image heading",
+        "image": "/assets/placeholders/media/object-blue-orb.webp",
+        "truncate": "fade"
+      },
+      "html": "<n-hover-card inline truncate=\"fade\" slots=\"image heading\" heading=\"nanaOS: tokens, rules, recipes and contracts agents can read\" image=\"/assets/placeholders/media/object-blue-orb.webp\" image-alt=\"\"></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline truncate=\"fade\" slots=\"image heading\" heading=\"nanaOS: tokens, rules, recipes and contracts agents can read\" image=\"/assets/placeholders/media/object-blue-orb.webp\" image-alt=\"\"></n-hover-card>"
+    },
+    {
+      "id": "surface-elevated",
+      "title": "elevated",
+      "group": "Surface",
+      "props": {
+        "inline": "true",
+        "surface": "elevated"
+      },
+      "html": "<n-hover-card inline surface=\"elevated\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline surface=\"elevated\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>"
+    },
+    {
+      "id": "surface-outlined",
+      "title": "outlined",
+      "group": "Surface",
+      "props": {
+        "inline": "true",
+        "surface": "outlined"
+      },
+      "html": "<n-hover-card inline surface=\"outlined\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline surface=\"outlined\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>"
+    },
+    {
+      "id": "surface-transparent",
+      "title": "transparent",
+      "group": "Surface",
+      "props": {
+        "inline": "true",
+        "surface": "transparent"
+      },
+      "html": "<n-hover-card inline surface=\"transparent\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline surface=\"transparent\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>"
+    },
+    {
+      "id": "radius-8",
+      "title": "8",
+      "group": "Border radius",
+      "props": {
+        "inline": "true",
+        "borderRadius": "8"
+      },
+      "html": "<n-hover-card inline border-radius=\"8\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline border-radius=\"8\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>"
+    },
+    {
+      "id": "radius-12",
+      "title": "12",
+      "group": "Border radius",
+      "props": {
+        "inline": "true",
+        "borderRadius": "12"
+      },
+      "html": "<n-hover-card inline border-radius=\"12\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline border-radius=\"12\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>"
+    },
+    {
+      "id": "radius-16",
+      "title": "16",
+      "group": "Border radius",
+      "props": {
+        "inline": "true",
+        "borderRadius": "16"
+      },
+      "html": "<n-hover-card inline border-radius=\"16\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline border-radius=\"16\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>"
+    },
+    {
+      "id": "radius-20",
+      "title": "20",
+      "group": "Border radius",
+      "props": {
+        "inline": "true",
+        "borderRadius": "20"
+      },
+      "html": "<n-hover-card inline border-radius=\"20\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline border-radius=\"20\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>"
+    },
+    {
+      "id": "radius-24",
+      "title": "24",
+      "group": "Border radius",
+      "props": {
+        "inline": "true",
+        "borderRadius": "24"
+      },
+      "html": "<n-hover-card inline border-radius=\"24\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>",
+      "webComponentHtml": "<n-hover-card inline border-radius=\"24\" heading=\"Typography\" description=\"Supplemental details help readers decide whether to open the full reference.\"></n-hover-card>"
+    }
+  ]
+}

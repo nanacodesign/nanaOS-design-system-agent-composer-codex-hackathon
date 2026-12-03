@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/hover-card/hover-card.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Hover Card - nanaOS</title>
+  <meta name="description" content="Preview popup for links and compact references, opened on hover or focus.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <style data-component-preview-style="hover-card">
+      .preview-table:has(.hover-card) {
+            overflow: visible;
+          }
+
+          .preview-table:has(.hover-card[data-inline]) .data-table__preview-items {
+            align-items: center;
+            justify-content: center;
+          }
+
+          [data-playground-id="hover-card-playground"] {
+            overflow: visible;
+          }
+
+          [data-playground-id="hover-card-playground"] .playground__stage {
+            min-block-size: var(--container-360);
+            overflow: visible;
+          }
+
+          [data-playground-id="hover-card-playground"] [data-playground-stage] {
+            place-items: center;
+            inline-size: min(var(--container-full), var(--container-480));
+            min-block-size: var(--container-240);
+            overflow: visible;
+          }
+    </style>
+</head>
+<body data-page="components-hover-card" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Hover Card</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Hover Card</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Preview popup for links and compact references, opened on hover or focus.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="hover-card" data-pattern-live-preview-label="Hover Card">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Hover Card preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="hover-card-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="legacy-build-template" data-playground-source="scripts/catalog/recipe-pages/overlays.mjs#hoverCardPlaygroundHtmlTemplate" aria-label="Hover Card playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-hover-card inline heading="Search filters" description="Matches every search term."></n-hover-card></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <div class="configuration__field-set-group" data-field-gap="24">
+                  <n-field-set class="configuration__field-set" kind="section" data-playground-section="hover-card-props">
+                    <span slot="legend" class="configuration__legend">Hover Card Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field class="configuration__field" label="surface">
+                    <span slot="label" class="configuration__label">surface</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="outlined:outlined|elevated:elevated|transparent:transparent" value="elevated" default-value="elevated" data-prop="surface"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="appearance" data-variant-note="appearance">
+                    <span slot="label" class="configuration__label">appearance</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="appearance"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="trigger-surface" data-playground-info="• link (default): the trigger is an anchor to href, and the built-in card follows it when pressed.
+                  • outlined: a native outlined button, for a preview that goes nowhere.
+                  The Playground starts on outlined: its trigger has no href, so a link here would point at #.">
+                    <span slot="label" class="configuration__label">trigger-surface</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="link:link|outlined:outlined" value="outlined" default-value="link" data-prop="triggerSurface"></n-toggle-group>
+                  </n-field>
+
+                  <n-field-set class="configuration__field-set" kind="question" data-content-slot-rules="{&quot;values&quot;:[&quot;image&quot;,&quot;heading&quot;,&quot;description&quot;,&quot;tag&quot;],&quot;defaults&quot;:[&quot;heading&quot;,&quot;description&quot;]}" data-content-slot-owner="hover-card" data-content-slot-trailing="trailing" data-playground-info="Parts of the built-in card, top to bottom: image (16-9, cover), heading, description, tag, in any combination. image, heading, description and tag make a link preview.">
+                    <span slot="legend" class="configuration__legend">slots</span>
+                    <div class="field-set configuration__options" data-layout="inline">
+                    <n-checkbox size="14" data-prop="slots" data-value="image" data-separator=" " value="image" label="image"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="heading" data-separator=" " value="heading" label="heading" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="description" data-separator=" " value="description" label="description" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="tag" data-separator=" " value="tag" label="tag"></n-checkbox>
+                    </div>
+                  </n-field-set>
+
+                  <n-field class="configuration__field" label="truncate" data-playground-info="none wraps the heading. ellipsis keeps it to one line and cuts it with an ellipsis before it would wrap; fade keeps it to one line and fades out the end of a heading that runs past the card. The description still wraps.">
+                    <span slot="label" class="configuration__label">truncate</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="none:none|ellipsis:ellipsis|fade:fade" value="none" default-value="none" data-prop="truncate"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="border-radius">
+                    <span slot="label" class="configuration__label">border-radius</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="8:8|12:12|16:16|20:20|24:24" value="16" default-value="16" data-prop="borderRadius"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="side">
+                    <span slot="label" class="configuration__label">side</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="top:top|right:right|bottom:bottom|left:left" value="bottom" default-value="bottom" data-prop="side"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="align">
+                    <span slot="label" class="configuration__label">align</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="start:start|center:center|end:end" value="center" default-value="center" data-prop="align"></n-toggle-group>
+                  </n-field>
+
+                  <input type="hidden" data-prop="delay" value="0">
+
+                  <input type="hidden" data-prop="closeDelay" value="0">
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-playground-section="hover-card-capabilities">
+                    <span slot="legend" class="configuration__legend">Capabilities</span>
+                    <div class="field-group configuration__options">
+                  <n-field class="configuration__field" label="interactive" orientation="horizontal"  data-playground-info="The card holds choices of its own, like a submenu: hover or a press on the trigger opens it, focus alone does not, and the trigger reports aria-expanded instead of aria-describedby. Focus inside keeps it open; Escape closes only the card.">
+                    <span slot="label" class="configuration__label">interactive</span>
+                  <n-switch size="14" data-prop="interactive" label=""></n-switch>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  </div>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Hover Card AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Hover Card with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Hover Card","tag":"n-hover-card","hasSlot":true,"props":[{"name":"appearance","attribute":"appearance","description":"neutral uses System trigger links and popup surfaces; brand uses Brand links and surfaces.","default":"neutral","boolean":false},{"name":"surface","attribute":"surface","description":"Shared container surface: outlined uses a border, elevated uses a quiet border and soft shadow, and transparent removes background, border, and shadow.","default":"elevated","boolean":false},{"name":"label","attribute":"label","description":"Visible trigger link text.","default":"Typography","boolean":false},{"name":"triggerSurface","attribute":"trigger-surface","description":"Trigger treatment.","default":"outlined","boolean":false},{"name":"href","attribute":"href","description":"Trigger link destination.","default":"","boolean":false},{"name":"slots","attribute":"slots","description":"Space-separated parts of the built-in card: image, heading, description, tag, in any combination (description alone is a plain note).","default":"heading description","boolean":false},{"name":"heading","attribute":"heading","description":"Title of the card's overlay head (slots=heading).","default":"Typography","boolean":false},{"name":"description","attribute":"description","description":"Description of the card's overlay head, dim1 under the title (slots=description).","default":"Supplemental details help readers decide whether to open the full reference.","boolean":false},{"name":"image","attribute":"image","description":"Picture payload for slots=image: for a link preview, the destination's Open Graph image (og:image) saved with the product.","default":"","boolean":false},{"name":"imageAlt","attribute":"image-alt","description":"Alt text for image.","default":"","boolean":false},{"name":"tag","attribute":"tag","description":"Short label payload for slots=tag, drawn under the description as a Tag: for a link preview, the destination's site name.","default":"","boolean":false},{"name":"side","attribute":"side","description":"Preferred popup side.","default":"bottom","boolean":false},{"name":"align","attribute":"align","description":"Alignment along the trigger edge.","default":"center","boolean":false},{"name":"borderRadius","attribute":"border-radius","description":"Popup corner radius from semantic border-radius tokens.","default":"16","boolean":false},{"name":"inline","attribute":"inline","description":"Draws only the card, in place and always visible: no trigger, no hover or focus opening and no overlay.","default":"false","boolean":true},{"name":"interactive","attribute":"interactive","description":"The popup holds further choices, like a submenu opened from a row of an open overlay.","default":"false","boolean":true},{"name":"delay","attribute":"delay","description":"Delay before opening on hover or focus in milliseconds.","default":"600","boolean":false},{"name":"closeDelay","attribute":"close-delay","description":"Delay before closing after hover leaves in milliseconds.","default":"300","boolean":false},{"name":"truncate","attribute":"truncate","description":"How the heading ends when it is longer than the card.","default":"none","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Hover Card playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="hover-card-playground">&lt;n-hover-card inline heading=&quot;Search filters&quot; description=&quot;Matches every search term.&quot;&gt;&lt;/n-hover-card&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html"><n-hover-card surface="{{surface}}" label="Typography" trigger-surface="{{triggerSurface}}" appearance="{{appearance}}" border-radius="{{borderRadius}}" side="{{side}}" align="{{align}}" slots="{{slots}}" truncate="{{truncate}}"{{#interactive}} interactive{{/interactive}}{{#delay}} delay="{{delay}}"{{/delay}}{{#closeDelay}} close-delay="{{closeDelay}}"{{/closeDelay}}{{#slotsHeading}} heading="Typography"{{/slotsHeading}}{{#slotsDescription}} description="Supplemental details help readers decide whether to open the full reference."{{/slotsDescription}}{{#slotsImage}} image="/assets/placeholders/media/object-blue-orb.webp" image-alt=""{{/slotsImage}}{{#slotsTag}} tag="Foundations"{{/slotsTag}}></n-hover-card></script>
+            <script type="text/plain" data-format="scss">@use "src/components/hover-card/hover-card.tokens";
+@use "src/components/hover-card/hover-card";
+
+.hover-card-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{
+  "component": "Hover Card",
+  "properties": {
+    "surface": "{{surface}}",
+    "appearance": "{{appearance}}",
+    "trigger-surface": "{{triggerSurface}}",
+    "slots": "{{slots}}",
+    "truncate": "{{truncate}}",
+    "interactive": {{interactive}},
+    "border-radius": "{{borderRadius}}",
+    "side": "{{side}}",
+    "align": "{{align}}",
+    "delay": "{{delay}}",
+    "close-delay": "{{closeDelay}}"
+  },
+  "content": {
+    "heading": "{{#slotsHeading}}Typography{{/slotsHeading}}",
+    "description": "{{#slotsDescription}}Supplemental details help readers decide whether to open the full reference.{{/slotsDescription}}",
+    "image": "{{#slotsImage}}/assets/placeholders/media/object-blue-orb.webp{{/slotsImage}}",
+    "tag": "{{#slotsTag}}Foundations{{/slotsTag}}"
+  },
+  "interactive": true
+}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Hover Card</code>:</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Hover Card composition tree" copy-label="Copy Hover Card composition tree">Hover Card&#10;├─ trigger&#10;├─ image&#10;├─ default slot&#10;└─ actions</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Hover Card preview examples">
+            <section class="preview-table" aria-labelledby="hover-card-default-style-title">
+              <h4 id="hover-card-default-style-title" class="typography-title-16 preview-table__heading">Search filter preview</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Hover Card search filter preview preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline heading="Search filters" description="Matches every search term."></n-hover-card>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Hover Card search filter preview properties">
+                      <div><dt>state=</dt><dd>default</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="composition" aria-labelledby="hover-card-composition-preview-title">
+              <h4 id="hover-card-composition-preview-title" class="typography-title-16 preview-table__heading">Composition</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Hover Card composition preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Actions</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline heading="nanaOS team" description="Maintains the design system and its catalog."><n-button slot="actions" size="14" surface="outlined"><span class="button__label">View profile</span></n-button><n-button slot="actions" size="14" surface="filled"><span class="button__label">Follow</span></n-button></n-hover-card>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="slots" aria-labelledby="hover-card-slots-preview-title">
+              <h4 id="hover-card-slots-preview-title" class="typography-title-16 preview-table__heading">Slots</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Hover Card slots preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">heading</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline slots="heading" heading="Typography"></n-hover-card>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">description</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline slots="description" description="Supplemental details help readers decide whether to open the full reference."></n-hover-card>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">heading description</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline slots="heading description" heading="Typography" description="Supplemental details help readers decide whether to open the full reference."></n-hover-card>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">heading description tag</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline slots="heading description tag" heading="Typography" description="Supplemental details help readers decide whether to open the full reference." tag="Foundations"></n-hover-card>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">image heading description tag (link preview)</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline slots="image heading description tag" heading="nanaOS" description="A design system agents can read: tokens, rules, recipes and contracts in one folder." image="/assets/placeholders/media/object-blue-orb.webp" image-alt="" tag="nanacodesign.com"></n-hover-card>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="truncate" aria-labelledby="hover-card-truncate-preview-title">
+              <h4 id="hover-card-truncate-preview-title" class="typography-title-16 preview-table__heading">Truncate</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Hover Card truncate preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">ellipsis</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline truncate="ellipsis" slots="image heading" heading="nanaOS: tokens, rules, recipes and contracts agents can read" image="/assets/placeholders/media/object-blue-orb.webp" image-alt=""></n-hover-card>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">fade</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline truncate="fade" slots="image heading" heading="nanaOS: tokens, rules, recipes and contracts agents can read" image="/assets/placeholders/media/object-blue-orb.webp" image-alt=""></n-hover-card>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="surface" aria-labelledby="hover-card-surface-preview-title">
+              <h4 id="hover-card-surface-preview-title" class="typography-title-16 preview-table__heading">Surface</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Hover Card surface preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">elevated</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline surface="elevated" heading="Typography" description="Supplemental details help readers decide whether to open the full reference."></n-hover-card>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">outlined</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline surface="outlined" heading="Typography" description="Supplemental details help readers decide whether to open the full reference."></n-hover-card>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">transparent</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline surface="transparent" heading="Typography" description="Supplemental details help readers decide whether to open the full reference."></n-hover-card>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="border-radius" aria-labelledby="hover-card-border-radius-preview-title">
+              <h4 id="hover-card-border-radius-preview-title" class="typography-title-16 preview-table__heading">Border radius</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Hover Card border radius preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">8</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline border-radius="8" heading="Typography" description="Supplemental details help readers decide whether to open the full reference."></n-hover-card>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">12</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline border-radius="12" heading="Typography" description="Supplemental details help readers decide whether to open the full reference."></n-hover-card>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">16</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline border-radius="16" heading="Typography" description="Supplemental details help readers decide whether to open the full reference."></n-hover-card>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">20</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline border-radius="20" heading="Typography" description="Supplemental details help readers decide whether to open the full reference."></n-hover-card>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">24</th>
+                    <td><div class="data-table__preview-items">
+                      <n-hover-card inline border-radius="24" heading="Typography" description="Supplemental details help readers decide whether to open the full reference."></n-hover-card>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Hover Card relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Related</th>
+                  <td><span class="content-layout__note">No catalog relationships declared yet.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="hover-card-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="hover-card-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Hover Card</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Supplemental hover or focus content with delayed opening and anchored positioning. The documented --hover-card-inline-size, --hover-card-padding, and --hover-card-offset runtime custom properties configure popup geometry without overriding component selectors.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Hover Card API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>appearance</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>neutral</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>brand</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>surface</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>outlined</code></span> <span class="recipe-api__value" data-default><code>elevated</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>transparent</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Typography</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>trigger-surface</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>link</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>outlined</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>href</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>slots</code></td>
+                      <td class="recipe-api__values"><span>Space-separated selection:</span> <span class="recipe-api__value"><code>image</code></span> <span class="recipe-api__value"><code>heading</code></span> <span class="recipe-api__value"><code>description</code></span> <span class="recipe-api__value"><code>tag</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>heading</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>description</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>image</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>image-alt</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>tag</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>side</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>top</code></span> <span class="recipe-api__value"><code>right</code></span> <span class="recipe-api__value" data-default><code>bottom</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>left</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>align</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>start</code></span> <span class="recipe-api__value" data-default><code>center</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>end</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>open</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>border-radius</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>8</code></span> <span class="recipe-api__value"><code>12</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>20</code></span> <span class="recipe-api__value"><code>24</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>inline</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>interactive</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>delay</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>600</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>close-delay</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>300</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>truncate</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>none</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>ellipsis</code></span> <span class="recipe-api__value"><code>fade</code></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+  <script type="module">
+      /**
+   * Capture author-owned light DOM before the first render, before slot
+   * projection moves the authored nodes into the rendered tree.
+   */
+  function snapshotAuthoredChildNodes(host) {
+      const NodeType = host.ownerDocument?.defaultView?.Node;
+      const getter = NodeType && host instanceof NodeType
+          ? Object.getOwnPropertyDescriptor(NodeType.prototype, "childNodes")?.get
+          : undefined;
+      return Array.from(getter ? getter.call(host) : host.childNodes);
+  }
+  /** Returns null for a blank or missing selection; each component decides what null shows. */
+  function resolveContentSlots(value, rules) {
+      if (value == null || !value.trim())
+          return null;
+      if (value.trim() === "none" && rules.allowEmpty)
+          return [];
+      const incoming = value.trim().split(/[\s,]+/);
+      const unsupported = incoming.filter((slot) => !rules.values.includes(slot));
+      if (unsupported.length) {
+          throw new RangeError(`Unsupported content slots: ${unsupported.join(", ")}. Expected ${rules.values.join(", ")}.`);
+      }
+      const selected = new Set(incoming);
+      for (const slot of rules.standalone ?? []) {
+          if (selected.has(slot) && selected.size > 1) {
+              throw new RangeError(`Content slot "${slot}" must be used alone.`);
+          }
+      }
+      for (const group of rules.exclusive ?? []) {
+          const winner = incoming.filter((slot) => group.includes(slot)).pop();
+          if (winner)
+              for (const slot of group)
+                  if (slot !== winner)
+                      selected.delete(slot);
+      }
+      for (const slot of rules.required ?? [])
+          selected.add(slot);
+      if (rules.singleWhenLabelHidden && !selected.has("label") && selected.size > 1) {
+          const winner = incoming.filter((slot) => selected.has(slot)).pop();
+          selected.clear();
+          if (winner)
+              selected.add(winner);
+      }
+      return rules.values.filter((slot) => selected.has(slot));
+  }
+
+      const contentSlotsRoot = document.querySelector('[data-playground-id="hover-card-playground"]');
+      const savedContentSelections = new WeakMap();
+      function syncContentSlotControls(event) {
+        if (!contentSlotsRoot || (event && !contentSlotsRoot.contains(event.target))) return;
+        contentSlotsRoot.querySelectorAll('[data-content-slot-rules]').forEach((fieldset) => {
+          const rules = JSON.parse(fieldset.dataset.contentSlotRules);
+          const owner = fieldset.dataset.contentSlotOwner;
+          const inputs = Array.from(fieldset.querySelectorAll('n-checkbox[data-value]'));
+          const changed = event?.composedPath?.().find((node) => node?.matches?.('n-checkbox[data-value]'))
+            || event?.target?.closest?.('n-checkbox[data-value]');
+          const target = inputs.includes(changed) ? changed : null;
+          let selected = inputs.filter((input) => input.checked === undefined ? input.hasAttribute("checked") : Boolean(input.checked)).map((input) => input.dataset.value);
+          if (target?.checked) selected = [...selected.filter((value) => value !== target.dataset.value), target.dataset.value];
+          const standalone = rules.standalone || [];
+          if (target && standalone.includes(target.dataset.value) && !target.checked) {
+            selected = savedContentSelections.get(fieldset) || selected;
+            savedContentSelections.delete(fieldset);
+          }
+          const trailingControl = contentSlotsRoot.querySelector('[data-playground-controls] [data-prop="' + fieldset.dataset.contentSlotTrailing + '"]');
+          const trailing = String(trailingControl?.value ?? trailingControl?.getAttribute("value") ?? "") || "none";
+          if (owner === "chip" && trailing !== "none") selected = selected.filter((value) => value !== "end-icon");
+          const solo = selected.find((value) => standalone.includes(value));
+          if (solo) {
+            const previous = selected.filter((value) => !standalone.includes(value));
+            if (previous.length) savedContentSelections.set(fieldset, previous);
+            selected = [solo];
+          } else if (owner === "button" && !selected.includes("label")) {
+            selected.unshift("label");
+          }
+          const normalized = !selected.length && rules.allowEmpty
+            ? []
+            : resolveContentSlots((selected.length ? selected : rules.defaults).join(" "), rules) || rules.defaults;
+          inputs.forEach((input) => {
+            const checked = normalized.includes(input.dataset.value);
+            const disabled = (rules.required || []).includes(input.dataset.value) || (solo && input.dataset.value !== solo) || (owner === "button" && !solo && input.dataset.value === "label") || (owner === "chip" && trailing !== "none" && input.dataset.value === "end-icon");
+            input.checked = checked;
+            input.toggleAttribute("checked", checked);
+            input.disabled = disabled;
+            input.toggleAttribute("disabled", disabled);
+          });
+        });
+      }
+      document.addEventListener("input", syncContentSlotControls, { capture: true });
+      document.addEventListener("change", syncContentSlotControls, { capture: true });
+      document.addEventListener("checkbox-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("toggle-group-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("select-change", syncContentSlotControls, { capture: true });
+      syncContentSlotControls();
+    </script>
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

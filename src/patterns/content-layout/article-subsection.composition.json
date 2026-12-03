@@ -1,0 +1,49 @@
+{
+  "id": "g16/headline:20/body:16:dim1",
+  "name": "Article subsection",
+  "description": "The smallest heading a reading lane uses, bound tightly to its paragraph. The 16 gap is the point: a subsection heading and its first sentence read as one unit, so the space between them must stay visibly smaller than the space between two paragraphs. Foregrounds follow the reading-lane pairing — default heading over dim1 body.",
+  "category": "heading",
+  "purpose": [
+    "editorial",
+    "long-form content",
+    "reading lane"
+  ],
+  "gap": "16",
+  "slots": [
+    {
+      "id": "headline",
+      "kind": "typography",
+      "role": "headline",
+      "size": "20",
+      "foreground": "default",
+      "element": "strong",
+      "contentKey": "headline"
+    },
+    {
+      "id": "body",
+      "kind": "typography",
+      "role": "body",
+      "size": "16",
+      "foreground": "dim1",
+      "element": "span",
+      "contentKey": "body"
+    }
+  ],
+  "copy": {
+    "headline": "Clamping to gamut",
+    "body": "Not every lightness and chroma pair names a colour a screen can show. Ask for more chroma than the display holds and the browser clips it, so a ramp needs a chroma ceiling that follows lightness."
+  },
+  "keywords": [
+    "article",
+    "subsection",
+    "editorial",
+    "long-form",
+    "reading",
+    "heading",
+    "headline",
+    "paragraph",
+    "prose",
+    "flow",
+    "content-layout"
+  ]
+}

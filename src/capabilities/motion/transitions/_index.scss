@@ -1,0 +1,11 @@
+@use "../view-transition";
+@use "rolling-text";
+@use "scroll-step";
+@use "pointer-light";
+@use "spectrum-cycle";
+@use "loading-pulse";
+@use "loading-spin";
+
+// Only the reusable runtime opts in; unrelated product View Transitions keep
+// their own styling. Never replace browser-owned shared geometry keyframes.
+@include view-transition.timing("*", ":root[data-nanaos-transition-view]");

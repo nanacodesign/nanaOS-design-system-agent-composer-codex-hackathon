@@ -1,0 +1,46 @@
+<section class="content-layout__section" id="product-card">
+  <h2>Product card</h2>
+  <p class="content-layout__intent">A product card is a Card composition, not a component of its own: the product's picture as <code>.card__media</code>, its name and one sentence as a Text Composition (<code>g16/title:16/body:14</code>) followed by a Price inside <code>.card__content</code>, and the product's own buy form in <code>.card__footer</code>.</p>
+  <p>The card itself is not a link, because a form cannot sit inside a link. Link the name to the product's page when it has one. The footer belongs to the product: a <code>&lt;form method="post"&gt;</code> whose <code>action</code> is its own checkout, with one submit Button, so the card buys with no script. The name is a heading at the rank the page needs (<code>h3</code> here), and the picture keeps its <code>width</code>, <code>height</code> and alternative text. An omitted Price takes the Card's size: 16 by default, 14 or 18 when the Card sets <code>size</code>.</p>
+  <p>The live example is in Preview, under Content patterns: <code>product-card</code>.</p>
+  <h3>Static markup, without script</h3>
+  <p>A page a server renders writes Card, the Text Composition, Price and Button as class markup. The frames below hold only <code>nanaos.css</code> and this markup.</p>
+  <div data-no-script-frames data-title="Card, a product card" data-block-size="600">
+    <template id="card-product-static">
+  <article data-surface class="card" data-container-surface="outlined" data-media-placement="top" data-media-ratio="1-1" data-media-border="auto" data-action-placement="footer" data-action-preset="button">
+    <img class="card__media" src="/assets/placeholders/media/object-blue-orb.webp" alt="Luminous cobalt-blue orb against a pale blue background." width="1774" height="887">
+    <div class="card__content">
+      <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14">
+        <h3 class="typography-title-16" data-composition-role="title" data-composition-slot="title">Blue orb</h3>
+        <p class="typography-body-14" data-composition-role="body" data-composition-slot="body">A glass paperweight, blown by hand in small batches.</p>
+      </div>
+      <div class="price"><data class="price__amount" value="148.00">$148.00</data><span class="price__note">Test mode</span></div>
+    </div>
+    <div class="card__footer">
+      <form method="post" action="#buy"><input type="hidden" name="product" value="blue-orb"><button class="button button--filled button--14 button--round" type="submit"><span class="button__label">Buy now</span></button></form>
+    </div>
+  </article>
+    </template>
+    <pre><code data-no-script-code></code></pre>
+  </div>
+  <h3>Long content</h3>
+  <p>A long name, a long sentence and a large amount with a period and a note: everything wraps inside the card and the button stays at its foot.</p>
+  <div data-no-script-frames data-title="Card, a product card with long content" data-block-size="720">
+    <template id="card-product-static-long">
+  <article data-surface class="card" data-container-surface="outlined" data-media-placement="top" data-media-ratio="1-1" data-media-border="auto" data-action-placement="footer" data-action-preset="button">
+    <img class="card__media" src="/assets/placeholders/media/object-pink-macaron.webp" alt="Pink macaron on a split pink and pale blue background." width="1448" height="1086">
+    <div class="card__content">
+      <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:14">
+        <h3 class="typography-title-16" data-composition-role="title" data-composition-slot="title">A very long product name that runs over more than one line of the card</h3>
+        <p class="typography-body-14" data-composition-role="body" data-composition-slot="body">A longer sentence about the product shows how the card grows: the words wrap, the price stays under them, and the buy button keeps its place at the foot of the card.</p>
+      </div>
+      <div class="price"><data class="price__amount" value="1234567.00">$1,234,567.00</data> <span class="price__period">per year</span><span class="price__note">Billed once a year, in advance</span></div>
+    </div>
+    <div class="card__footer">
+      <form method="post" action="#buy"><input type="hidden" name="product" value="macaron-club"><button class="button button--filled button--14 button--round" type="submit"><span class="button__label">Subscribe</span></button></form>
+    </div>
+  </article>
+    </template>
+  </div>
+  <script type="module" src="../../src/catalog/pages/no-script-frames.mjs"></script>
+</section>

@@ -1,0 +1,138 @@
+<section class="content-layout__section" id="overview">
+          <h2>Overview</h2>
+          <p class="content-layout__intent">
+            Base contains the non-emitting and global foundation utilities that
+            make the rest of the system predictable: font faces, reset, mixins,
+            functions, and shared variables.
+          </p>
+          <p>
+            Base sits at the bottom of the dependency chain. It can support
+            primitives, semantics, rules, components, and patterns, but it should
+            not depend on them in return.
+          </p>
+        </section>
+
+        <section class="content-layout__section" id="source-files">
+          <h2>Source Files</h2>
+          <p class="content-layout__intent">
+            These files are authored by hand and loaded through the foundation
+            index before higher layers are built.
+          </p>
+          <n-table>
+            <table class="data-table data-table--tokens">
+            <thead><tr><th>File</th><th>Role</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td><code>_font-face.scss</code></td><td>Registers local font assets used by typography semantics.</td><td><code>src/foundations/base/_font-face.scss</code></td></tr>
+              <tr><td><code>_functions.scss</code></td><td>Shared Sass helpers such as unit conversion.</td><td><code>src/foundations/base/_functions.scss</code></td></tr>
+              <tr><td><code>_mixins.scss</code></td><td>Reusable source-level helpers.</td><td><code>src/foundations/base/_mixins.scss</code></td></tr>
+              <tr><td><code>_reset.scss</code></td><td>Global reset and browser normalization.</td><td><code>src/foundations/base/_reset.scss</code></td></tr>
+              <tr><td><code>_variables.scss</code></td><td>Build-time foundation variables.</td><td><code>src/foundations/base/_variables.scss</code></td></tr>
+              <tr><td><code>_index.scss</code></td><td>Base layer entry point.</td><td><code>src/foundations/base/_index.scss</code></td></tr>
+            </tbody>
+
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section" id="shared-mixins">
+          <h2>Shared Mixins</h2>
+          <p class="content-layout__intent">
+            <code>_mixins.scss</code> holds decisions that more than one
+            component has to agree on. A mixin emits nothing until it is
+            included, so a shared value can live in exactly one place without
+            adding weight to the bundle.
+          </p>
+
+          <h3 class="content-layout__subheading">mark-edge-inline-padding</h3>
+          <p>
+            When the content at a control’s inline edge is a self-contained
+            mark rather than plain text, that edge needs less padding than the
+            label edge to read as balanced. A Material Symbols glyph keeps
+            optical whitespace inside its own em box; a tag pill carries its own
+            padding and fill. Frame padding stacked on top of either reads as
+            doubled. Button, Chip, and Toggle had each arrived at the same tight
+            values on their own — which is why the tight half is shared here,
+            while the roomier label-side value stays with each component.
+          </p>
+          <n-table>
+            <table class="data-table data-table--tokens" aria-label="Mark edge inline padding by size axis">
+            <thead><tr><th>Size</th><th>Tight token (mark edge)</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td><code>14</code></td><td><code>--spacing-8</code></td><td>&mdash;</td></tr>
+              <tr><td><code>16</code></td><td><code>--spacing-12</code></td><td>&mdash;</td></tr>
+              <tr><td><code>18</code></td><td><code>--spacing-16</code></td><td>&mdash;</td></tr>
+              <tr><td><code>24</code></td><td><code>--spacing-24</code></td><td>Button owns the only 24 step.</td></tr>
+            </tbody>
+
+            </table>
+          </n-table>
+
+          <p>
+            Pass the size axis name and the edges the mark occupies. Omitting
+            <code>$edges</code> writes both, which is what an icon-only control
+            wants. Never restate the number in a component.
+          </p>
+          <n-code language="SCSS" label="mark-edge-inline-padding usage" copy-label="Copy code">@use "../../foundations/base/mixins" as mixins;&#10;&#10;// Leading mark: the start edge tightens, the label edge keeps the size value.&#10;.toggle:is([data-start-mark="icon"], [data-start-mark="tag"]) {&#10;  @include mixins.mark-edge-inline-padding("16", ("start"));&#10;}&#10;&#10;// Icon-only: both edges tighten.&#10;.toggle--icon-only[data-size="14"] {&#10;  @include mixins.mark-edge-inline-padding("14");&#10;}</n-code>
+
+          <h3 class="content-layout__subheading">Consumers</h3>
+          <n-table>
+            <table class="data-table data-table--tokens" aria-label="Components consuming mark edge inline padding">
+            <thead><tr><th>Component</th><th>Hook</th><th>Roomy label-side padding</th></tr></thead>
+            <tbody>
+              <tr><td>Button</td><td><code>.button--icon-start</code> / <code>--icon-end</code> / <code>--icon-only</code></td><td>12 &middot; 20 &middot; 24 &middot; 32</td></tr>
+              <tr><td>Chip</td><td><code>:has(.chip__icon)</code></td><td>12 &middot; 16 &middot; 20</td></tr>
+              <tr><td>Toggle</td><td><code>data-start-mark</code> / <code>data-end-mark</code> = <code>icon</code> or <code>tag</code></td><td>12 &middot; 16 &middot; 20</td></tr>
+              <tr><td>Toggle Group</td><td>Inherited &mdash; items carry <code>.toggle</code></td><td>Same as Toggle</td></tr>
+            </tbody>
+
+            </table>
+          </n-table>
+
+          <h3 class="content-layout__subheading">Three things that trip people up</h3>
+          <n-card-grid label="mark-edge-inline-padding caveats">
+            <n-card role="listitem">
+              <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:16">
+                <strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Plain text keeps the roomy value</strong>
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Icon and tag marks qualify; Toggle’s number mark does not. A number reads as part of the label rather than a separate object, so tightening it crowds the digits against the frame edge.</span>
+              </div>
+            </n-card>
+            <n-card role="listitem">
+              <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:16">
+                <strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Button 24 breaks the pattern</strong>
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Icon-start and icon-end take the tight <code>--spacing-24</code>, but <code>icon-only</code> keeps <code>--spacing-20</code> locally.</span>
+              </div>
+            </n-card>
+            <n-card role="listitem">
+              <div class="typography-composition" data-gap="16" data-composition-id="g16/title:16/body:16">
+                <strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Grouped items inherit, never restate</strong>
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Restating geometry on a group selector ties specificity with the base component's own axis rules, so bundle order silently decides and new base rules stop reaching grouped items.</span>
+              </div>
+            </n-card>
+          </n-card-grid>
+        </section>
+
+        <section class="content-layout__section" id="rules">
+          <h2>Rules</h2>
+          <p class="content-layout__intent">
+            Base is infrastructure. Keep it small, generic, and independent.
+          </p>
+          <div class="doc-overview-grid">
+            <div class="doc-overview-card"><h3>No component API</h3><p>Base files should not define component classes or consumer-facing variants.</p></div>
+            <div class="doc-overview-card"><h3>No upward references</h3><p>Base cannot depend on primitives, semantics, rules, components, or patterns.</p></div>
+            <div class="doc-overview-card"><h3>Generated output is derived</h3><p>Edit base source files, then rebuild; do not hand-edit generated CSS.</p></div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="source">
+          <h2>Source</h2>
+          <p class="content-layout__intent">
+            Base is part of the foundation source layer described by the
+            architecture reference.
+          </p>
+          <pre class="doc-contract"><code>src/foundations/base/_font-face.scss
+src/foundations/base/_functions.scss
+src/foundations/base/_mixins.scss
+src/foundations/base/_reset.scss
+src/foundations/base/_variables.scss
+src/foundations/base/_index.scss</code></pre>
+        </section>

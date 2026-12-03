@@ -1,0 +1,62 @@
+// =============================================================================
+// Skeleton Component
+// Loading placeholder translated from shadcn Skeleton. It pulses with the
+// shared Loading pulse (Motion → Motion Patterns); reduced motion stops it
+// through the motion policy.
+// =============================================================================
+
+@use "../../capabilities/motion/transitions/loading-pulse";
+
+n-skeleton {
+  display: block;
+  inline-size: var(--container-full);
+}
+
+.skeleton {
+  display: block;
+  // Fluid in BOTH axes: fill the host box (set width/height on the host),
+  // with min-block-size as the unsized floor. Width already followed the host
+  // via inline-size; block-size makes height follow it the same way.
+  inline-size: var(--container-full);
+  block-size: var(--container-full);
+  min-block-size: var(--dimension-20);
+  border-radius: var(--border-radius-8);
+  background: var(--background-dim3);
+  @include loading-pulse.loading-pulse;
+}
+
+.skeleton[data-animated="false"] {
+  animation: none;
+}
+
+.skeleton[data-shape="circle"] {
+  // Aspect-ratio governs the box, so opt out of host-driven block fill.
+  aspect-ratio: 1;
+  inline-size: var(--dimension-40);
+  block-size: auto;
+  min-block-size: var(--dimension-40);
+  border-radius: var(--border-radius-circular);
+}
+
+.skeleton[data-shape="text"] {
+  min-block-size: var(--dimension-16);
+  border-radius: var(--border-radius-4);
+}
+
+.skeleton[data-shape="media"] {
+  // Aspect-ratio governs the box, so opt out of host-driven block fill.
+  aspect-ratio: var(--media-frame-ratio-16-9);
+  block-size: auto;
+  min-block-size: var(--dimension-96);
+  // Stands in for a Media block, so it takes the block radius.
+  border-radius: var(--border-radius-16);
+}
+
+// inherit: the placeholder takes the shape of its host, the size and the
+// corners the place it is put in gives the host, with no floor of its own.
+// It stands in a picture's place while the picture is not there yet: as
+// Card's .card__media, or in Media's frame.
+.skeleton[data-shape="inherit"] {
+  min-block-size: var(--dimension-0);
+  border-radius: inherit;
+}

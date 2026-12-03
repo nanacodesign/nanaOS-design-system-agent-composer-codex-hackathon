@@ -1,0 +1,159 @@
+<!-- Search Dialog example. scripts/search-dialog-match.test.mjs reads these result rows as its ranking fixture. -->
+<div class="search-dialog-playground" data-search-dialog-playground data-search-dialog-root data-appearance="neutral" data-search-dialog-id="search-dialog-pattern-dialog" data-result-slots="start-icon title path snippet" data-grouped="false" data-preview="true" data-filters="true" data-trigger="field">
+  <div class="search-dialog-playground__stage">
+    <div class="search-dialog-sample">
+      <n-input slots="start-icon end-shortcut" id="search-dialog-pattern-trigger" class="search-dialog-trigger" data-trigger="field" shape="round" type="search" label="Search" icon="search" placeholder="Search the design system…" input-id="search-dialog-pattern-trigger-input" data-search-dialog-trigger></n-input>
+      <n-button class="search-dialog-trigger" data-trigger="icon-only" surface="outlined" slots="icon-only" icon="search" aria-label="Search" data-search-dialog-trigger hidden></n-button>
+      <n-dialog id="search-dialog-pattern-dialog" class="search-dialog" heading="Search Dialog" size="fluid-80" height="fluid-80" backdrop-scrim="64" border-radius="32" show-heading="false" show-close="false">
+        <div class="search-dialog-dialog" data-search-dialog-controlled data-kind="popup" data-result-slots="start-icon title path snippet" data-grouped="false" data-preview="true" data-filters="true" data-sort="best-match" data-scope="all" data-title-only="false" data-match="fuzzy" data-suggest="true">
+          <div class="search-dialog-dialog__toolbar">
+            <n-input slots="start-icon" class="search-dialog-dialog__query" shape="round" type="search" label="Search" icon="search" placeholder="Search the design system…" input-id="search-dialog-pattern-query"></n-input>
+            <n-pane-trigger label="Hide highlight pane" side="end" size="48" shape="round" open data-search-toggle="preview" title="Hide highlight pane"></n-pane-trigger>
+            <n-toggle class="search-dialog-dialog__icon-toggle" slots="start-icon" surface="transparent" shape="round" label="Hide filters" start-icon="filter_list" pressed data-search-toggle="filters" title="Hide filters"></n-toggle>
+            <n-button class="search-dialog-dialog__close" slots="icon-only" icon="arrow_downward" surface="transparent" shape="round" label="Close" data-search-dialog-close hidden></n-button>
+          </div>
+          <div class="search-dialog-dialog__filters" data-search-filters>
+            <n-toggle class="search-dialog-dialog__title-toggle" label="Title only" surface="outlined" slots="label start-icon" start-icon="match_case" data-search-toggle="titleOnly"></n-toggle>
+            <n-chip-group label="Search in" selection="single" data-search-scope>
+              <n-chip selectable label="All" data-search-scope-value="all" selected></n-chip>
+              <n-chip selectable label="Components" data-search-scope-value="components"></n-chip>
+              <n-chip selectable label="Patterns" data-search-scope-value="patterns"></n-chip>
+              <n-chip selectable label="Foundations" data-search-scope-value="foundations"></n-chip>
+            </n-chip-group>
+          </div>
+          <div class="search-dialog-playground__layout">
+            <div class="search-dialog-dialog__result-column">
+              <div class="search-dialog-dialog__result-toolbar">
+                <span class="typography-label-14" role="status" aria-live="polite" data-search-result-count>Search results (10)</span>
+                <n-dropdown-menu label="Best matches" selection="single" selected="best-match" options="[{&quot;value&quot;: &quot;best-match&quot;, &quot;label&quot;: &quot;Best matches&quot;}, {&quot;value&quot;: &quot;edited-desc&quot;, &quot;label&quot;: &quot;Last edited: Newest first&quot;}, {&quot;value&quot;: &quot;edited-asc&quot;, &quot;label&quot;: &quot;Last edited: Oldest first&quot;}, {&quot;value&quot;: &quot;created-desc&quot;, &quot;label&quot;: &quot;Created: Newest first&quot;}, {&quot;value&quot;: &quot;created-asc&quot;, &quot;label&quot;: &quot;Created: Oldest first&quot;}]" data-search-sort></n-dropdown-menu>
+              </div>
+              <n-scroll-area class="search-dialog-dialog__results" surface="transparent" max-block="none" edge-fade label="Search results">
+                <n-list label="Search results" size="18" slots="label start-icon" surface="transparent" divider-style="none" truncate="ellipsis" data-search-dialog-playground-results>
+                  <button type="button" class="list__item search-dialog-result search-dialog-result--suggestion" data-search-suggestion hidden>
+                                <span class="list__item-icon icon" aria-hidden="true">manage_search</span>
+                                <span class="list__item-label search-dialog-result__label typography-composition" data-gap="16" data-composition-id="g16/title:16+body:14:dim3">
+                                  <span class="search-dialog-result__line">
+                                    <strong class="search-dialog-result__title typography-title-16" data-composition-role="title" data-composition-slot="title" data-search-suggestion-query></strong>
+                                    <span class="search-dialog-result__separator" aria-hidden="true">-</span>
+                                    <span class="search-dialog-result__path typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">Suggested search</span>
+                                  </span>
+                                </span>
+                              </button>
+                  <div class="search-dialog-result-group search-dialog-playground__group" role="presentation" data-search-dialog-playground-group data-result-group="Components" hidden><n-divider></n-divider><span>Components</span></div><a class="list__item search-dialog-result search-dialog-result--snippet" href="../../../catalog/components/button.html" data-search-dialog-result-snippet data-result-group="Components" data-created="2026-08-01" data-edited="2026-09-16" data-search-dialog-playground-row>
+                                <span class="list__item-icon icon" aria-hidden="true">deployed_code</span>
+                                <span class="list__item-label search-dialog-result__label typography-composition" data-gap="16" data-composition-id="g16/title:16+body:14:dim3/body:14:dim3">
+                                  <span class="search-dialog-result__line">
+                                    <strong class="search-dialog-result__title typography-title-16" data-composition-role="title" data-composition-slot="title">Button</strong>
+                                    <span class="search-dialog-result__separator" aria-hidden="true">-</span>
+                                    <span class="search-dialog-result__path typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">Catalog / Components</span>
+                                  </span>
+                                  <span class="search-dialog-result__snippet typography-body-14" data-composition-role="body" data-composition-slot="body-2" data-composition-foreground="dim3">Action and navigation <mark>button</mark> with native button or anchor semantics.</span>
+                                </span>
+                              </a><a class="list__item search-dialog-result search-dialog-result--snippet" href="../../../catalog/components/toggle.html" data-search-dialog-result-snippet data-result-group="Components" data-created="2026-08-02" data-edited="2026-09-15" data-search-dialog-playground-row>
+                                <span class="list__item-icon icon" aria-hidden="true">deployed_code</span>
+                                <span class="list__item-label search-dialog-result__label typography-composition" data-gap="16" data-composition-id="g16/title:16+body:14:dim3/body:14:dim3">
+                                  <span class="search-dialog-result__line">
+                                    <strong class="search-dialog-result__title typography-title-16" data-composition-role="title" data-composition-slot="title">Toggle</strong>
+                                    <span class="search-dialog-result__separator" aria-hidden="true">-</span>
+                                    <span class="search-dialog-result__path typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">Catalog / Components</span>
+                                  </span>
+                                  <span class="search-dialog-result__snippet typography-body-14" data-composition-role="body" data-composition-slot="body-2" data-composition-foreground="dim3">A pressed <mark>Button</mark> state for one setting that turns on or off.</span>
+                                </span>
+                              </a><a class="list__item search-dialog-result search-dialog-result--snippet" href="../../../catalog/components/calendar.html" data-search-dialog-result-snippet data-result-group="Components" data-created="2026-08-03" data-edited="2026-09-14" data-search-dialog-playground-row>
+                                <span class="list__item-icon icon" aria-hidden="true">deployed_code</span>
+                                <span class="list__item-label search-dialog-result__label typography-composition" data-gap="16" data-composition-id="g16/title:16+body:14:dim3/body:14:dim3">
+                                  <span class="search-dialog-result__line">
+                                    <strong class="search-dialog-result__title typography-title-16" data-composition-role="title" data-composition-slot="title">Calendar</strong>
+                                    <span class="search-dialog-result__separator" aria-hidden="true">-</span>
+                                    <span class="search-dialog-result__path typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">Catalog / Components</span>
+                                  </span>
+                                  <span class="search-dialog-result__snippet typography-body-14" data-composition-role="body" data-composition-slot="body-2" data-composition-foreground="dim3">Month navigation uses previous and next <mark>button</mark> controls.</span>
+                                </span>
+                              </a><a class="list__item search-dialog-result search-dialog-result--snippet" href="../../../catalog/components/drawer.html" data-search-dialog-result-snippet data-result-group="Components" data-created="2026-08-04" data-edited="2026-09-13" data-search-dialog-playground-row>
+                                <span class="list__item-icon icon" aria-hidden="true">deployed_code</span>
+                                <span class="list__item-label search-dialog-result__label typography-composition" data-gap="16" data-composition-id="g16/title:16+body:14:dim3/body:14:dim3">
+                                  <span class="search-dialog-result__line">
+                                    <strong class="search-dialog-result__title typography-title-16" data-composition-role="title" data-composition-slot="title">Drawer</strong>
+                                    <span class="search-dialog-result__separator" aria-hidden="true">-</span>
+                                    <span class="search-dialog-result__path typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">Catalog / Components</span>
+                                  </span>
+                                  <span class="search-dialog-result__snippet typography-body-14" data-composition-role="body" data-composition-slot="body-2" data-composition-foreground="dim3">Slide a panel in from an edge, with an optional close <mark>button</mark>.</span>
+                                </span>
+                              </a><div class="search-dialog-result-group search-dialog-playground__group" role="presentation" data-search-dialog-playground-group data-result-group="Patterns" hidden><n-divider></n-divider><span>Patterns</span></div><a class="list__item search-dialog-result search-dialog-result--snippet" href="../../../catalog/patterns/subscribe.html" data-search-dialog-result-snippet data-result-group="Patterns" data-created="2026-08-05" data-edited="2026-09-12" data-search-dialog-playground-row>
+                                <span class="list__item-icon icon" aria-hidden="true">category</span>
+                                <span class="list__item-label search-dialog-result__label typography-composition" data-gap="16" data-composition-id="g16/title:16+body:14:dim3/body:14:dim3">
+                                  <span class="search-dialog-result__line">
+                                    <strong class="search-dialog-result__title typography-title-16" data-composition-role="title" data-composition-slot="title">Subscribe</strong>
+                                    <span class="search-dialog-result__separator" aria-hidden="true">-</span>
+                                    <span class="search-dialog-result__path typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">Catalog / Patterns</span>
+                                  </span>
+                                  <span class="search-dialog-result__snippet typography-body-14" data-composition-role="body" data-composition-slot="body-2" data-composition-foreground="dim3">Pair Input and <mark>Button</mark> into one newsletter sign-up.</span>
+                                </span>
+                              </a><a class="list__item search-dialog-result search-dialog-result--snippet" href="../../../catalog/patterns/lightbox.html" data-search-dialog-result-snippet data-result-group="Patterns" data-created="2026-08-06" data-edited="2026-09-11" data-search-dialog-playground-row>
+                                <span class="list__item-icon icon" aria-hidden="true">category</span>
+                                <span class="list__item-label search-dialog-result__label typography-composition" data-gap="16" data-composition-id="g16/title:16+body:14:dim3/body:14:dim3">
+                                  <span class="search-dialog-result__line">
+                                    <strong class="search-dialog-result__title typography-title-16" data-composition-role="title" data-composition-slot="title">Lightbox</strong>
+                                    <span class="search-dialog-result__separator" aria-hidden="true">-</span>
+                                    <span class="search-dialog-result__path typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">Catalog / Patterns</span>
+                                  </span>
+                                  <span class="search-dialog-result__snippet typography-body-14" data-composition-role="body" data-composition-slot="body-2" data-composition-foreground="dim3">Open an image in a Dialog with a close <mark>Button</mark> and trigger buttons.</span>
+                                </span>
+                              </a><a class="list__item search-dialog-result search-dialog-result--snippet" href="../../../catalog/patterns/header.html" data-search-dialog-result-snippet data-result-group="Patterns" data-created="2026-08-07" data-edited="2026-09-10" data-search-dialog-playground-row>
+                                <span class="list__item-icon icon" aria-hidden="true">category</span>
+                                <span class="list__item-label search-dialog-result__label typography-composition" data-gap="16" data-composition-id="g16/title:16+body:14:dim3/body:14:dim3">
+                                  <span class="search-dialog-result__line">
+                                    <strong class="search-dialog-result__title typography-title-16" data-composition-role="title" data-composition-slot="title">Header</strong>
+                                    <span class="search-dialog-result__separator" aria-hidden="true">-</span>
+                                    <span class="search-dialog-result__path typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">Catalog / Patterns</span>
+                                  </span>
+                                  <span class="search-dialog-result__snippet typography-body-14" data-composition-role="body" data-composition-slot="body-2" data-composition-foreground="dim3">Place a menu <mark>button</mark> after the primary destinations.</span>
+                                </span>
+                              </a><a class="list__item search-dialog-result search-dialog-result--snippet" href="../../../catalog/patterns/search-dialog.html" data-search-dialog-result-snippet data-keywords="command palette" data-result-group="Patterns" data-created="2026-08-08" data-edited="2026-09-09" data-search-dialog-playground-row>
+                                <span class="list__item-icon icon" aria-hidden="true">category</span>
+                                <span class="list__item-label search-dialog-result__label typography-composition" data-gap="16" data-composition-id="g16/title:16+body:14:dim3/body:14:dim3">
+                                  <span class="search-dialog-result__line">
+                                    <strong class="search-dialog-result__title typography-title-16" data-composition-role="title" data-composition-slot="title">Search Dialog</strong>
+                                    <span class="search-dialog-result__separator" aria-hidden="true">-</span>
+                                    <span class="search-dialog-result__path typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">Catalog / Patterns</span>
+                                  </span>
+                                  <span class="search-dialog-result__snippet typography-body-14" data-composition-role="body" data-composition-slot="body-2" data-composition-foreground="dim3">Assemble Dialog, Input, List, and <mark>Button</mark> into modal search.</span>
+                                </span>
+                              </a><div class="search-dialog-result-group search-dialog-playground__group" role="presentation" data-search-dialog-playground-group data-result-group="Foundations" hidden><n-divider></n-divider><span>Foundations</span></div><a class="list__item search-dialog-result search-dialog-result--snippet" href="../../../catalog/foundations/typography.html" data-search-dialog-result-snippet data-result-group="Foundations" data-created="2026-07-01" data-edited="2026-09-01" data-search-dialog-playground-row>
+                                <span class="list__item-icon icon" aria-hidden="true">token</span>
+                                <span class="list__item-label search-dialog-result__label typography-composition" data-gap="16" data-composition-id="g16/title:16+body:14:dim3/body:14:dim3">
+                                  <span class="search-dialog-result__line">
+                                    <strong class="search-dialog-result__title typography-title-16" data-composition-role="title" data-composition-slot="title">Typography</strong>
+                                    <span class="search-dialog-result__separator" aria-hidden="true">-</span>
+                                    <span class="search-dialog-result__path typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">Catalog / Foundations</span>
+                                  </span>
+                                  <span class="search-dialog-result__snippet typography-body-14" data-composition-role="body" data-composition-slot="body-2" data-composition-foreground="dim3">Type tokens for button labels and readable body text.</span>
+                                </span>
+                              </a><a class="list__item search-dialog-result search-dialog-result--snippet" href="../../../catalog/foundations/color-semantics.html" data-search-dialog-result-snippet data-result-group="Foundations" data-created="2026-07-01" data-edited="2026-09-01" data-search-dialog-playground-row>
+                                <span class="list__item-icon icon" aria-hidden="true">token</span>
+                                <span class="list__item-label search-dialog-result__label typography-composition" data-gap="16" data-composition-id="g16/title:16+body:14:dim3/body:14:dim3">
+                                  <span class="search-dialog-result__line">
+                                    <strong class="search-dialog-result__title typography-title-16" data-composition-role="title" data-composition-slot="title">Color semantics</strong>
+                                    <span class="search-dialog-result__separator" aria-hidden="true">-</span>
+                                    <span class="search-dialog-result__path typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim3">Catalog / Foundations</span>
+                                  </span>
+                                  <span class="search-dialog-result__snippet typography-body-14" data-composition-role="body" data-composition-slot="body-2" data-composition-foreground="dim3">Semantic colors for button surfaces and readable foregrounds.</span>
+                                </span>
+                              </a>
+                </n-list>
+                <n-empty description="Try another search or clear your filters." data-search-empty hidden></n-empty>
+              </n-scroll-area>
+            </div>
+            <aside class="search-dialog-playground__preview" data-search-dialog-playground-preview aria-label="Highlight pane">
+              <n-skeleton shape="media" animated="false" aria-label="Page image placeholder"></n-skeleton>
+              <p data-search-preview-path>Catalog / Components</p>
+              <h3 data-search-preview-title>Button</h3>
+              <p data-search-preview-description>Action and navigation button with native button or anchor semantics.</p>
+              <n-button as="a" href="../../../catalog/components/button.html" size="14" surface="outlined" slots="label start-icon" start-icon="open_in_new" label="Open result"></n-button>
+            </aside>
+          </div>
+        </div>
+      </n-dialog>
+    </div>
+  </div>
+</div>

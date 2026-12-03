@@ -1,0 +1,49 @@
+// =============================================================================
+// Rule: Focus Visible — Keyboard accessibility (WCAG 2.4.7)
+//
+// ALL interactive elements MUST have a visible focus indicator.
+// Use :focus-visible (not :focus) to avoid showing ring on mouse click.
+//
+// Keyboard-only ring (focus-source system): browsers promote ANY focus on a
+// text-entry control (input, textarea, contenteditable) to :focus-visible,
+// so a plain mouse click into a textarea would still draw the ring. The
+// focus-source runtime (src/capabilities/interaction/focus-source.js, bundled
+// into packages/web-components/elements.js) tracks the active input modality
+// on <html data-focus-source="key|pointer">, and every ring in the system is
+// gated on that attribute. Without the runtime the attribute never appears
+// and :focus-visible behaves exactly like the platform default — progressive
+// enhancement, never less accessible.
+//
+// AI agents: When generating any interactive component,
+// ALWAYS include :focus-visible styles using --focus-ring-* tokens
+// (which resolve --state-focus under the hood). Use enforce-focus-visible,
+// or wrap hand-rolled ring declarations in focus-ring-when-keyboard.
+// =============================================================================
+
+// Modality gate. :where() keeps the gate at zero specificity so component
+// overrides (e.g. .textarea[data-bare] removing its local ring) still win,
+// and the no-JS case (attribute absent) keeps the ring rendering.
+@mixin focus-ring-when-keyboard {
+  :where(html:not([data-focus-source="pointer"])) & {
+    @content;
+  }
+}
+
+@mixin enforce-focus-visible {
+  @include focus-ring-when-keyboard {
+    &:focus-visible {
+      outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset-2);
+    }
+  }
+
+  // Remove default outline for mouse users
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+// This module is mixin-only. Components and patterns @use it, and each
+// package layer compiles standalone, so global CSS here would be re-emitted
+// into those later layers. The pointer-modality rule lives in
+// _focus-modality.rules.scss, emitted once by the rules entry.

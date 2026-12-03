@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/input/input.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Input - nanaOS</title>
+  <meta name="description" content="Single-line text-like input with an outlined boundary and transparent interior.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+
+</head>
+<body data-page="components-input" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Input</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Input</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Single-line text field with label and content description.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="input" data-pattern-live-preview-label="Input">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Input preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="input-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="legacy-build-template" data-playground-source="scripts/catalog/recipe-pages/form-controls.mjs#inputPlaygroundHtmlTemplate" aria-label="Input playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-input label="Full name" name="full-name" placeholder="Alex Morgan" autocomplete="name" inputmode="text"></n-input></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <div class="configuration__field-set-group" data-field-gap="24">
+                  <n-field-set class="configuration__field-set" kind="section" data-playground-section="input-props">
+                    <span slot="legend" class="configuration__legend">Input Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field class="configuration__field" label="type" data-playground-control="inputType" data-playground-type-presets="{&quot;text&quot;:{&quot;behaviorLabel&quot;:&quot;free-form text&quot;,&quot;label&quot;:&quot;Full name&quot;,&quot;name&quot;:&quot;full-name&quot;,&quot;placeholder&quot;:&quot;Alex Morgan&quot;,&quot;description&quot;:&quot;Enter your name.&quot;,&quot;descriptionEnabled&quot;:false,&quot;value&quot;:&quot;&quot;,&quot;shape&quot;:&quot;rectangle&quot;,&quot;slots&quot;:[&quot;label&quot;],&quot;icon&quot;:&quot;person&quot;,&quot;autoComplete&quot;:&quot;name&quot;,&quot;inputMode&quot;:&quot;text&quot;,&quot;min&quot;:&quot;&quot;,&quot;max&quot;:&quot;&quot;,&quot;step&quot;:&quot;&quot;,&quot;invalidMessage&quot;:&quot;Enter a value.&quot;,&quot;successMessage&quot;:&quot;Looks good.&quot;},&quot;email&quot;:{&quot;behaviorLabel&quot;:&quot;email format + autofill&quot;,&quot;label&quot;:&quot;Email address&quot;,&quot;name&quot;:&quot;email&quot;,&quot;placeholder&quot;:&quot;you@example.com&quot;,&quot;description&quot;:&quot;Use a complete email address.&quot;,&quot;descriptionEnabled&quot;:false,&quot;value&quot;:&quot;&quot;,&quot;shape&quot;:&quot;rectangle&quot;,&quot;slots&quot;:[&quot;label&quot;],&quot;icon&quot;:&quot;mail&quot;,&quot;autoComplete&quot;:&quot;email&quot;,&quot;inputMode&quot;:&quot;email&quot;,&quot;min&quot;:&quot;&quot;,&quot;max&quot;:&quot;&quot;,&quot;step&quot;:&quot;&quot;,&quot;invalidMessage&quot;:&quot;Use a complete email address.&quot;,&quot;successMessage&quot;:&quot;Email address looks good.&quot;},&quot;search&quot;:{&quot;behaviorLabel&quot;:&quot;search + clear action&quot;,&quot;label&quot;:&quot;Search&quot;,&quot;name&quot;:&quot;search&quot;,&quot;placeholder&quot;:&quot;Search components&quot;,&quot;description&quot;:&quot;Search by title or keyword.&quot;,&quot;descriptionEnabled&quot;:false,&quot;value&quot;:&quot;&quot;,&quot;shape&quot;:&quot;round&quot;,&quot;slots&quot;:[&quot;label&quot;,&quot;start-icon&quot;],&quot;icon&quot;:&quot;search&quot;,&quot;autoComplete&quot;:&quot;off&quot;,&quot;inputMode&quot;:&quot;search&quot;,&quot;min&quot;:&quot;&quot;,&quot;max&quot;:&quot;&quot;,&quot;step&quot;:&quot;&quot;,&quot;invalidMessage&quot;:&quot;Enter a search term.&quot;,&quot;successMessage&quot;:&quot;Search is ready.&quot;},&quot;password&quot;:{&quot;behaviorLabel&quot;:&quot;show/hide + password manager&quot;,&quot;label&quot;:&quot;Password&quot;,&quot;name&quot;:&quot;password&quot;,&quot;placeholder&quot;:&quot;Enter your password&quot;,&quot;description&quot;:&quot;Use the password stored for this account.&quot;,&quot;descriptionEnabled&quot;:false,&quot;value&quot;:&quot;&quot;,&quot;shape&quot;:&quot;rectangle&quot;,&quot;slots&quot;:[&quot;label&quot;,&quot;end-icon&quot;],&quot;icon&quot;:&quot;lock&quot;,&quot;autoComplete&quot;:&quot;current-password&quot;,&quot;inputMode&quot;:&quot;text&quot;,&quot;min&quot;:&quot;&quot;,&quot;max&quot;:&quot;&quot;,&quot;step&quot;:&quot;&quot;,&quot;invalidMessage&quot;:&quot;Enter your password.&quot;,&quot;successMessage&quot;:&quot;Password accepted.&quot;},&quot;url&quot;:{&quot;behaviorLabel&quot;:&quot;website URL; adds https:// if omitted&quot;,&quot;label&quot;:&quot;Website&quot;,&quot;name&quot;:&quot;website&quot;,&quot;placeholder&quot;:&quot;example.com&quot;,&quot;description&quot;:&quot;Enter a website address. If you omit https://, we add it when you leave the field.&quot;,&quot;descriptionEnabled&quot;:false,&quot;value&quot;:&quot;&quot;,&quot;shape&quot;:&quot;rectangle&quot;,&quot;slots&quot;:[&quot;label&quot;],&quot;icon&quot;:&quot;link&quot;,&quot;autoComplete&quot;:&quot;url&quot;,&quot;inputMode&quot;:&quot;url&quot;,&quot;min&quot;:&quot;&quot;,&quot;max&quot;:&quot;&quot;,&quot;step&quot;:&quot;&quot;,&quot;invalidMessage&quot;:&quot;Enter a website address, such as example.com.&quot;,&quot;successMessage&quot;:&quot;Website address looks good.&quot;},&quot;tel&quot;:{&quot;behaviorLabel&quot;:&quot;phone format + autofill&quot;,&quot;label&quot;:&quot;Phone number&quot;,&quot;name&quot;:&quot;phone&quot;,&quot;placeholder&quot;:&quot;+61 400 000 000&quot;,&quot;description&quot;:&quot;Use digits with an optional leading +, spaces, hyphens, periods, or parentheses. Set pattern for country-specific rules.&quot;,&quot;descriptionEnabled&quot;:false,&quot;value&quot;:&quot;&quot;,&quot;shape&quot;:&quot;rectangle&quot;,&quot;slots&quot;:[&quot;label&quot;],&quot;icon&quot;:&quot;call&quot;,&quot;autoComplete&quot;:&quot;tel&quot;,&quot;inputMode&quot;:&quot;tel&quot;,&quot;min&quot;:&quot;&quot;,&quot;max&quot;:&quot;&quot;,&quot;step&quot;:&quot;&quot;,&quot;invalidMessage&quot;:&quot;Use digits with an optional leading +, spaces, hyphens, periods, or parentheses.&quot;,&quot;successMessage&quot;:&quot;Phone number looks good.&quot;},&quot;number&quot;:{&quot;behaviorLabel&quot;:&quot;numeric value + range&quot;,&quot;label&quot;:&quot;Quantity&quot;,&quot;name&quot;:&quot;quantity&quot;,&quot;placeholder&quot;:&quot;0&quot;,&quot;description&quot;:&quot;Enter a number from 0 to 100.&quot;,&quot;descriptionEnabled&quot;:false,&quot;value&quot;:&quot;&quot;,&quot;shape&quot;:&quot;rectangle&quot;,&quot;slots&quot;:[&quot;label&quot;],&quot;icon&quot;:&quot;123&quot;,&quot;autoComplete&quot;:&quot;off&quot;,&quot;inputMode&quot;:&quot;numeric&quot;,&quot;min&quot;:&quot;0&quot;,&quot;max&quot;:&quot;100&quot;,&quot;step&quot;:&quot;1&quot;,&quot;invalidMessage&quot;:&quot;Enter a number from 0 to 100.&quot;,&quot;successMessage&quot;:&quot;Number is in range.&quot;}}"  data-playground-info="text: free-form text. email: email format + autofill. search: search + clear action. password: show/hide + password manager. url: website URL; adds https:// if omitted. tel: phone format + autofill. number: numeric value + range.">
+                    <span slot="label" class="configuration__label">type</span>
+                  <n-select label items="text:text|email:email|search:search|password:password|url:url|tel:tel|number:number" value="text" default-value="text" data-prop="type"></n-select>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="shape">
+                    <span slot="label" class="configuration__label">shape</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="rectangle:rectangle|round:round" value="rectangle" default-value="rectangle" data-prop="shape"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="size"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="border" orientation="horizontal"  data-playground-info="False hides the neutral boundary while retaining keyboard focus and validation feedback.">
+                    <span slot="label" class="configuration__label">border</span>
+                  <n-switch size="14" data-prop="border" label="" checked></n-switch>
+                  </n-field>
+
+                  <n-field-set class="configuration__field-set" kind="question" data-content-slot-rules="{&quot;values&quot;:[&quot;label&quot;,&quot;start-icon&quot;,&quot;end-icon&quot;,&quot;end-shortcut&quot;,&quot;label-aside&quot;],&quot;defaults&quot;:[&quot;label&quot;],&quot;allowEmpty&quot;:true,&quot;exclusive&quot;:[[&quot;end-icon&quot;,&quot;end-shortcut&quot;]]}" data-content-slot-owner="input" data-content-slot-trailing="trailing">
+                    <span slot="legend" class="configuration__legend">slots</span>
+                    <div class="field-set configuration__options" data-layout="inline">
+                    <n-checkbox size="14" data-prop="slots" data-value="label" data-separator=" " data-empty-value="none" value="label" label="label" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="start-icon" data-separator=" " data-empty-value="none" value="start-icon" label="start-icon"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="end-icon" data-separator=" " data-empty-value="none" value="end-icon" label="end-icon"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="end-shortcut" data-separator=" " data-empty-value="none" value="end-shortcut" label="end-shortcut"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="label-aside" data-separator=" " data-empty-value="none" value="label-aside" label="label-aside"></n-checkbox>
+                    </div>
+                  </n-field-set>
+
+                  <n-field class="configuration__field" label="description" orientation="horizontal"  data-playground-info="Description: off keeps the field label only. On adds guidance between the label and control and connects it as the accessible description. The Playground control is boolean; the generated description value remains type-specific help text.">
+                    <span slot="label" class="configuration__label">description</span>
+                  <n-switch size="14" data-prop="descriptionEnabled" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="status" data-playground-info="none keeps the default feedback; success shows successful validation. Invalid and disabled states are shown in Preview.">
+                    <span slot="label" class="configuration__label">status</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="none:none|success:success" value="none" default-value="none" data-prop="inputStatus"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="required" orientation="horizontal">
+                    <span slot="label" class="configuration__label">required</span>
+                  <n-switch size="14" data-prop="required" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="read-only" orientation="horizontal">
+                    <span slot="label" class="configuration__label">read-only</span>
+                  <n-switch size="14" data-prop="readOnly" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="counter" orientation="horizontal"  data-playground-info="Draws the count and its limit after the field, at its end. Here the limit is counter-limit=&quot;500&quot;; a product writes its own. A read-only field draws no counter.">
+                    <span slot="label" class="configuration__label">counter</span>
+                  <n-switch size="14" data-prop="counter" label=""></n-switch>
+                  </n-field>
+
+                  <input type="hidden" data-prop="counterLabel" value="{count} of {limit} characters">
+
+                  <input type="hidden" data-prop="label" value="Full name">
+
+                  <input type="hidden" data-prop="name" value="full-name">
+
+                  <input type="hidden" data-prop="placeholder" value="Alex Morgan">
+
+                  <input type="hidden" data-prop="value" value="">
+
+                  <input type="hidden" data-prop="icon" value="">
+
+                  <input type="hidden" data-prop="endIcon" value="mic">
+
+                  <input type="hidden" data-prop="shortcut" value="⌘K">
+
+                  <input type="hidden" data-prop="autoComplete" value="name">
+
+                  <input type="hidden" data-prop="inputMode" value="text">
+
+                  <input type="hidden" data-prop="description" value="Enter your name.">
+
+                  <input type="hidden" data-prop="min" value="">
+
+                  <input type="hidden" data-prop="max" value="">
+
+                  <input type="hidden" data-prop="step" value="">
+
+                  <input type="hidden" data-prop="successMessage" value="Looks good.">
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-playground-section="input-capabilities">
+                    <span slot="legend" class="configuration__legend">Capabilities</span>
+                    <div class="field-group configuration__options">
+                  <n-field class="configuration__field" label="clearable" orientation="horizontal" data-playground-visible-when="type:text|email|password|url|tel|number"  data-playground-info="Adds a labelled clear Button while the field holds a value. Type in the field to see it. A search input clears without it.">
+                    <span slot="label" class="configuration__label">clearable</span>
+                  <n-switch size="14" data-prop="clearable" label=""></n-switch>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  </div>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Input AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Input with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Input","tag":"n-input","hasSlot":true,"props":[{"name":"slots","attribute":"slots","description":"Visible field composition.","default":"label","boolean":false},{"name":"endIcon","attribute":"end-icon","description":"Decorative Material Symbols glyph payload for the end-icon content slot.","default":"mic","boolean":false},{"name":"shortcut","attribute":"shortcut","description":"Passive keyboard hint payload for end-shortcut.","default":"⌘K","boolean":false},{"name":"shape","attribute":"shape","description":"Corner shape axis.","default":"rectangle","boolean":false},{"name":"size","attribute":"size","description":"Base text size in pixels.","default":"16","boolean":false},{"name":"border","attribute":"border","description":"Shows the field boundary.","default":"true","boolean":true},{"name":"showLabel","attribute":"show-label","description":"Shows the label visibly.","default":"true","boolean":true},{"name":"icon","attribute":"icon","description":"Optional leading Material Symbols glyph rendered inside the field.","default":"","boolean":false},{"name":"endMark","attribute":"end-mark","description":"Optional trailing mark rendered inside the field.","default":"none","boolean":false},{"name":"clearable","attribute":"clearable","description":"Shows a labelled clear action while the editable input has a value.","default":"false","boolean":true},{"name":"description","attribute":"description","description":"Optional help that describes the input.","default":"","boolean":false},{"name":"supporting","attribute":"supporting","description":"Message after the control: the validation message while invalid, or the confirmation while success, rendered after description.","default":"","boolean":false},{"name":"type","attribute":"type","description":"Native HTML input type.","default":"text","boolean":false},{"name":"value","attribute":"value","description":"Initial input value.","default":"","boolean":false},{"name":"name","attribute":"name","description":"Native input name, forwarded to the inner native input so the field participates in form submission (FormData) and reset.","default":"full-name","boolean":false},{"name":"required","attribute":"required","description":"Marks the field required for native constraint validation.","default":"false","boolean":true},{"name":"readOnly","attribute":"read-only","description":"Makes the native input read-only while retaining readable value, focus, selection/copy, and form submission.","default":"false","boolean":true},{"name":"autoComplete","attribute":"auto-complete","description":"Native autocomplete token (e.g.","default":"name","boolean":false},{"name":"inputMode","attribute":"input-mode","description":"Native inputmode hint (e.g.","default":"text","boolean":false},{"name":"enterKeyHint","attribute":"enter-key-hint","description":"Native enterkeyhint (enter, done, go, next, previous, search, send): the action a soft keyboard labels its Enter key with, forwarded to the inner native input.","default":"","boolean":false},{"name":"pattern","attribute":"pattern","description":"Native whole-value format constraint.","default":"","boolean":false},{"name":"minLength","attribute":"min-length","description":"Native minlength floor, forwarded to the inner native input for constraint validation; 0 leaves the field with no minimum.","default":"0","boolean":false},{"name":"maxLength","attribute":"maxlength","description":"Native maxlength limit, forwarded to the inner native input; 0 leaves the field unlimited.","default":"0","boolean":false},{"name":"counter","attribute":"counter","description":"Draws a character counter after the field, at its end: the count and its limit, counterLimit, after a slash.","default":"false","boolean":true},{"name":"counterLimit","attribute":"counter-limit","description":"Advisory limit the counter measures against, in characters as a person counts them.","default":"0","boolean":false},{"name":"counterLabel","attribute":"counter-label","description":"Wording of the count for assistive technology; {count} and {limit} are replaced, written in the number format of the nearest lang.","default":"{count} of {limit} characters","boolean":false},{"name":"min","attribute":"min","description":"Native numeric minimum, forwarded when type=number.","default":"","boolean":false},{"name":"max","attribute":"max","description":"Native numeric maximum, forwarded when type=number.","default":"","boolean":false},{"name":"step","attribute":"step","description":"Native numeric step, forwarded when type=number.","default":"","boolean":false},{"name":"inputId","attribute":"input-id","description":"Optional id for the inner native input.","default":"","boolean":false},{"name":"success","attribute":"success","description":"Marks the internal input as successfully validated.","default":"false","boolean":true}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Input playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="input-playground">&lt;n-input label=&quot;Full name&quot; name=&quot;full-name&quot; placeholder=&quot;Alex Morgan&quot; autocomplete=&quot;name&quot; inputmode=&quot;text&quot;&gt;&lt;/n-input&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html"><n-input slots="{{slots}}" shape="{{shape}}" size="{{size}}" border="{{border}}" type="{{type}}"{{#icon}} icon="{{icon}}"{{/icon}}{{#slotsEndIcon}} end-icon="{{endIcon}}"{{/slotsEndIcon}}{{#slotsEndShortcut}} shortcut="{{shortcut}}"{{/slotsEndShortcut}} label="{{label}}" name="{{name}}"{{#placeholder}} placeholder="{{placeholder}}"{{/placeholder}}{{#value}} value="{{value}}"{{/value}}{{#readOnly}}{{^value}}{{#placeholder}} value="{{placeholder}}"{{/placeholder}}{{/value}}{{/readOnly}}{{#descriptionEnabled}} description="{{description}}"{{/descriptionEnabled}}{{#autoComplete}} autocomplete="{{autoComplete}}"{{/autoComplete}}{{#inputMode}} inputmode="{{inputMode}}"{{/inputMode}}{{#min}} min="{{min}}"{{/min}}{{#max}} max="{{max}}"{{/max}}{{#step}} step="{{step}}"{{/step}}{{#inputStatusSuccess}} success supporting="{{successMessage}}"{{/inputStatusSuccess}}{{#required}} required{{/required}}{{#readOnly}} read-only{{/readOnly}}{{#counter}} counter counter-limit="500"{{#counterLabel}} counter-label="{{counterLabel}}"{{/counterLabel}}{{/counter}}{{#clearable}} clearable{{/clearable}}>{{#slotsLabelAside}}<n-tag slot="label-aside" size="14">Optional</n-tag>{{/slotsLabelAside}}</n-input></script>
+            <script type="text/plain" data-format="scss">@use "src/components/input/input.tokens";
+@use "src/components/input/input";
+
+.input-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{
+  "component": "Input",
+  "properties": {
+    "shape": "{{shape}}",
+    "size": "{{size}}",
+    "border": {{#border}}true{{/border}}{{^border}}false{{/border}},
+    "slots": "{{slots}}",
+    "icon": "{{icon}}",
+    "end-icon": "{{#slotsEndIcon}}{{endIcon}}{{/slotsEndIcon}}",
+    "shortcut": "{{#slotsEndShortcut}}{{shortcut}}{{/slotsEndShortcut}}",
+    "label": "{{label}}",
+    "name": "{{name}}",
+    "placeholder": "{{placeholder}}",
+    "value": "{{value}}",
+    "description": "{{#descriptionEnabled}}{{description}}{{/descriptionEnabled}}",
+    "autocomplete": "{{autoComplete}}",
+    "inputmode": "{{inputMode}}",
+    "min": "{{min}}",
+    "max": "{{max}}",
+    "step": "{{step}}",
+    "status": "{{inputStatus}}",
+    "required": {{#required}}true{{/required}}{{^required}}false{{/required}},
+    "read-only": {{#readOnly}}true{{/readOnly}}{{^readOnly}}false{{/readOnly}},
+{{#counter}}    "counter": true,
+    "counter-limit": "500",
+    "counter-label": "{{counterLabel}}",
+{{/counter}}    "clearable": {{#clearable}}true{{/clearable}}{{^clearable}}false{{/clearable}}
+  }
+}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build an <code>Input</code>:</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Input composition tree" copy-label="Copy Input composition tree">Input&#10;├─ label&#10;├─ label-aside&#10;└─ default slot</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Input preview examples">
+            <section class="preview-table" aria-labelledby="input-default-style-title">
+              <h4 id="input-default-style-title" class="typography-title-16 preview-table__heading">Default style</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Input default style preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input label="Full name" name="full-name" placeholder="Alex Morgan" autocomplete="name" inputmode="text"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Input default style properties">
+                    <div><dt>shape=</dt><dd>rectangle</dd></div>
+                    <div><dt>size=</dt><dd>16</dd></div>
+                    <div><dt>type=</dt><dd>text</dd></div>
+                    <div><dt>label=</dt><dd>Full name</dd></div>
+                    <div><dt>name=</dt><dd>full-name</dd></div>
+                    <div><dt>placeholder=</dt><dd>Alex Morgan</dd></div>
+                    <div><dt>auto-complete=</dt><dd>name</dd></div>
+                    <div><dt>input-mode=</dt><dd>text</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="basics" aria-labelledby="input-basics-preview-title">
+              <h4 id="input-basics-preview-title" class="typography-title-16 preview-table__heading">Basics</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Input basics preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Default</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input label="Full name" name="full-name" placeholder="Alex Morgan" autocomplete="name" inputmode="text"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">border=false</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input border="false" shape="rectangle" size="16" type="search" slots="start-icon" label="Search" show-label="false" icon="search" placeholder="Search projects"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Value</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input label="Project" value="nanaOS"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">description</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input type="email" label="Email" placeholder="name@example.com" description="We only use this address for account updates."></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">slot=label-aside</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input type="password" label="Password" value="secret"><n-button slot="label-aside" as="a" surface="link" size="14" href="#forgot-password"><span class="button__label">Forgot password?</span></n-button></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">showLabel=true</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input type="search" label="Search" show-label="true" placeholder="Search components"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">showLabel=false</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input type="search" label="Search" show-label="false" placeholder="Search components"></n-input>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="interaction" aria-labelledby="input-interaction-preview-title">
+              <h4 id="input-interaction-preview-title" class="typography-title-16 preview-table__heading">Interaction</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Input interaction preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Focus follows the input · click or Tab</th>
+                    <td><div class="data-table__preview-items">
+                      <div class="field-group"><n-input label="Email" type="email" placeholder="Click or Tab here"></n-input><n-field label="Alternate email"><n-input label="" show-label="false" type="email" placeholder="Then move here"></n-input></n-field></div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="icon" aria-labelledby="input-icon-preview-title">
+              <h4 id="input-icon-preview-title" class="typography-title-16 preview-table__heading">Icon</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Input icon preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">icon=''</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input shape="round" type="search" label="Search" show-label="false" icon="" placeholder="Search components"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">icon=search</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input shape="round" type="search" label="Search" show-label="false" icon="search" placeholder="Search components"></n-input>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="end-mark" aria-labelledby="input-end-mark-preview-title">
+              <h4 id="input-end-mark-preview-title" class="typography-title-16 preview-table__heading">End mark</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Input end mark preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">endMark=none</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input shape="round" type="search" label="Search" show-label="false" icon="search" end-mark="none" placeholder="Search components"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">endMark=shortcut</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input shape="round" type="search" label="Command search" show-label="false" icon="search" end-mark="shortcut" placeholder="Search commands"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">endMark=mic</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input shape="round" type="search" label="Voice search" show-label="false" icon="search" end-mark="mic" placeholder="Ask nanaOS"></n-input>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="shapes" aria-labelledby="input-shapes-preview-title">
+              <h4 id="input-shapes-preview-title" class="typography-title-16 preview-table__heading">Shapes</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Input shapes preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">shape=rectangle</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input shape="rectangle" label="Project" placeholder="nanaOS"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">shape=round</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input shape="round" type="search" label="Search" placeholder="Search components"></n-input>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="types" aria-labelledby="input-types-preview-title">
+              <h4 id="input-types-preview-title" class="typography-title-16 preview-table__heading">Types</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Input types preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">type=text</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input type="text" label="Full name" name="full-name" placeholder="Alex Morgan" autocomplete="name" inputmode="text"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">type=search</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input shape="round" type="search" label="Search" show-label="false" icon="search" name="search" placeholder="Search components" autocomplete="off" inputmode="search" enterkeyhint="search"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">clear</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input shape="round" type="search" label="Search" show-label="false" icon="search" value="nanaOS" placeholder="Search components"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">type=email</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input type="email" label="Email address" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">clearable</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input type="email" label="Email" clearable value="nana@example.com"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">type=url</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input type="url" label="Website" name="website" placeholder="example.com" autocomplete="url" inputmode="url"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">type=password</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input type="password" label="Password" name="password" placeholder="Enter your password" autocomplete="current-password" inputmode="text" icon="lock"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">type=tel</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input type="tel" label="Phone number" name="phone" placeholder="+61 400 000 000" autocomplete="tel" inputmode="tel" icon="call"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">type=number</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input type="number" label="Quantity" name="quantity" placeholder="0" autocomplete="off" inputmode="numeric" min="0" max="100" step="1"></n-input>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="status" aria-labelledby="input-status-preview-title">
+              <h4 id="input-status-preview-title" class="typography-title-16 preview-table__heading">Status</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Input status preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">status=invalid</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input type="email" label="Email" value="nana" invalid supporting="Use a complete email address."></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">status=success</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input type="email" label="Email" value="nana@example.com" success supporting="Email looks good."></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">description + invalid</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input type="email" label="Email" value="nana" invalid description="We only use this address for account updates." supporting="Use a complete email address."></n-input>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="state" aria-labelledby="input-state-preview-title">
+              <h4 id="input-state-preview-title" class="typography-title-16 preview-table__heading">State</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Input state preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">state=disabled</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input label="Archived owner" value="nana" disabled></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">state=disabled endMark=shortcut</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input shape="round" type="search" label="Command search" show-label="false" icon="search" end-mark="shortcut" placeholder="Search commands" disabled></n-input>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="before-its-script" aria-labelledby="input-before-its-script-preview-title">
+              <h4 id="input-before-its-script-preview-title" class="typography-title-16 preview-table__heading">Before its script</h4>
+              <p class="preview-table__note">The frames hold only nanaos.css and the markup, so n-input is never defined there: the native input the author wrote inside the host is the control. It takes the field's frame, the keyboard and the browser's autofill, and the form submits, resets and validates by itself (press Sign in with the password empty). No visibility Button stands in the field, because that Button needs the script. Under the frames the same form stands in this page: the Email field has rendered around its authored input, and the Password field waits through defer-hydration. Type in it, then press Run the script: the host takes the same input over in place with what was typed, and the visibility Button appears. The page prints what the form holds, with the password as bullets.</p>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Input before its script preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">an authored native input</th>
+                    <td><div class="data-table__preview-items">
+                      <div class="no-script-frames"><iframe class="no-script-frame" data-block-size="320" title="Password field before its script, Light" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Password field before its script, Light&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../../generated/dist/nanaos.css&quot;&gt;&lt;style&gt;body{margin:0;padding:var(--spacing-24)}form{display:grid;gap:var(--spacing-24);max-inline-size:var(--container-320)}n-button{justify-self:start}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form method=&quot;get&quot; action=&quot;about:blank&quot; target=&quot;input-demo-sink&quot;&gt;&lt;n-input label=&quot;Email&quot;&gt;&lt;input type=&quot;email&quot; name=&quot;email&quot; autocomplete=&quot;username&quot; value=&quot;you@example.com&quot; aria-label=&quot;Email&quot;&gt;&lt;/n-input&gt;&lt;n-input label=&quot;Password&quot;&gt;&lt;input type=&quot;password&quot; name=&quot;password&quot; autocomplete=&quot;current-password&quot; required aria-label=&quot;Password&quot;&gt;&lt;/n-input&gt;&lt;n-button type=&quot;submit&quot;&gt;&lt;button type=&quot;submit&quot;&gt;Sign in&lt;/button&gt;&lt;/n-button&gt;&lt;/form&gt;&lt;iframe name=&quot;input-demo-sink&quot; title=&quot;Where this example sends the form&quot; hidden&gt;&lt;/iframe&gt;&lt;/body&gt;&lt;/html&gt;"></iframe><iframe class="no-script-frame" data-block-size="320" title="Password field before its script, Dark" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Password field before its script, Dark&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../../generated/dist/nanaos.css&quot;&gt;&lt;style&gt;body{margin:0;padding:var(--spacing-24)}form{display:grid;gap:var(--spacing-24);max-inline-size:var(--container-320)}n-button{justify-self:start}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form method=&quot;get&quot; action=&quot;about:blank&quot; target=&quot;input-demo-sink&quot;&gt;&lt;n-input label=&quot;Email&quot;&gt;&lt;input type=&quot;email&quot; name=&quot;email&quot; autocomplete=&quot;username&quot; value=&quot;you@example.com&quot; aria-label=&quot;Email&quot;&gt;&lt;/n-input&gt;&lt;n-input label=&quot;Password&quot;&gt;&lt;input type=&quot;password&quot; name=&quot;password&quot; autocomplete=&quot;current-password&quot; required aria-label=&quot;Password&quot;&gt;&lt;/n-input&gt;&lt;n-button type=&quot;submit&quot;&gt;&lt;button type=&quot;submit&quot;&gt;Sign in&lt;/button&gt;&lt;/n-button&gt;&lt;/form&gt;&lt;iframe name=&quot;input-demo-sink&quot; title=&quot;Where this example sends the form&quot; hidden&gt;&lt;/iframe&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div><form class="input-demo-form" method="get" action="#signed-in" data-input-demo="native-form" data-demo-mask="password"><n-input label="Email"><input type="email" name="email" autocomplete="username" value="you@example.com" aria-label="Email"></n-input><n-input label="Password" defer-hydration><input type="password" name="password" autocomplete="current-password" required aria-label="Password"></n-input><n-button-group gap="8" label="Form actions"><n-button type="submit" size="14" defer-hydration><button type="submit">Sign in</button></n-button><n-button type="reset" size="14" surface="outlined" defer-hydration><button type="reset">Reset</button></n-button><n-button type="button" size="14" surface="outlined" data-demo-upgrade><span class="button__label">Run the script</span></n-button></n-button-group></form>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="composition" aria-labelledby="input-composition-preview-title">
+              <h4 id="input-composition-preview-title" class="typography-title-16 preview-table__heading">Composition</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Input composition preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Parent-owned field surface</th>
+                    <td><div class="data-table__preview-items">
+                      <div style="display:grid;gap:var(--spacing-16);padding:var(--spacing-16);background:var(--background-dim2)"><n-input label="Project" value="nanaOS"></n-input><n-input type="search" label="Search projects" placeholder="Search projects" border="false" clearable></n-input></div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="sizes" aria-labelledby="input-sizes-preview-title">
+              <h4 id="input-sizes-preview-title" class="typography-title-16 preview-table__heading">Sizes</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Input sizes preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">size=14</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input size="14" label="Search" type="search" icon="search" placeholder="Search components"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">size=16</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input size="16" label="Search" type="search" icon="search" placeholder="Search components"></n-input>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">size=18</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input size="18" label="Search" type="search" icon="search" placeholder="Search components"></n-input>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="counter" aria-labelledby="input-counter-preview-title">
+              <h4 id="input-counter-preview-title" class="typography-title-16 preview-table__heading">Counter</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Input counter preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">counter counter-limit=40</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input label="Title" counter counter-limit="40" value="Density without clutter"></n-input>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="slots" aria-labelledby="input-slots-preview-title">
+              <h4 id="input-slots-preview-title" class="typography-title-16 preview-table__heading">Slots</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Input slots preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Content slots</th>
+                    <td><div class="data-table__preview-items">
+                      <n-input slots="label start-icon end-shortcut" label="Search" icon="search" description="Search by title or keyword" placeholder="Search the catalog"></n-input>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Input relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Input used in references">
+                      <n-tag>Configuration</n-tag>
+                      <a href="../patterns/footer.html"><n-tag>Footer</n-tag></a>
+                      <n-tag>Form</n-tag>
+                      <n-tag>Playground</n-tag>
+                      <n-tag>Search</n-tag>
+                      <a href="../patterns/search-dialog.html"><n-tag>Search Dialog</n-tag></a>
+                      <n-tag>Selection List</n-tag>
+                      <a href="../patterns/subscribe.html"><n-tag>Subscribe</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="input-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="input-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Input</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Single-line input with label, content description, leading icon, and trailing affordance. Password inputs include a labelled visibility toggle by default. Hover and focus emphasize the control boundary. The label keeps a steady color whether the control supplies it or Field supplies it.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Input API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>slots</code></td>
+                      <td class="recipe-api__values"><span>Space-separated selection:</span> <span class="recipe-api__value"><code>label</code></span> <span class="recipe-api__value"><code>start-icon</code></span> <span class="recipe-api__value"><code>end-icon</code></span> <span class="recipe-api__value"><code>end-shortcut</code></span> <span class="recipe-api__value"><code>label-aside</code></span><span>Use <code>none</code> to hide all optional content.</span></td>
+                    </tr>
+                    <tr>
+                      <td><code>end-icon</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>mic</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>shortcut</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>⌘K</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>shape</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>rectangle</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>round</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>border</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Label</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>show-label</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>icon</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>end-mark</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>none</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>shortcut</code></span> <span class="recipe-api__value"><code>mic</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>clearable</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>description</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>supporting</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>placeholder</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>type</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>text</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>email</code></span> <span class="recipe-api__value"><code>search</code></span> <span class="recipe-api__value"><code>password</code></span> <span class="recipe-api__value"><code>url</code></span> <span class="recipe-api__value"><code>tel</code></span> <span class="recipe-api__value"><code>number</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>value</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>name</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>required</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>read-only</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>auto-complete</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>input-mode</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>enter-key-hint</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>pattern</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>min-length</code></td>
+                      <td class="recipe-api__values"><code>number</code> <span class="recipe-api__value" data-default><code>0</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>max-length</code></td>
+                      <td class="recipe-api__values"><code>number</code> <span class="recipe-api__value" data-default><code>0</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>counter</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>counter-limit</code></td>
+                      <td class="recipe-api__values"><code>number</code> <span class="recipe-api__value" data-default><code>0</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>counter-label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>{count} of {limit} characters</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>min</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>max</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>step</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>input-id</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>invalid</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>success</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>disabled</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+  <script type="module">
+      /**
+   * Capture author-owned light DOM before the first render, before slot
+   * projection moves the authored nodes into the rendered tree.
+   */
+  function snapshotAuthoredChildNodes(host) {
+      const NodeType = host.ownerDocument?.defaultView?.Node;
+      const getter = NodeType && host instanceof NodeType
+          ? Object.getOwnPropertyDescriptor(NodeType.prototype, "childNodes")?.get
+          : undefined;
+      return Array.from(getter ? getter.call(host) : host.childNodes);
+  }
+  /** Returns null for a blank or missing selection; each component decides what null shows. */
+  function resolveContentSlots(value, rules) {
+      if (value == null || !value.trim())
+          return null;
+      if (value.trim() === "none" && rules.allowEmpty)
+          return [];
+      const incoming = value.trim().split(/[\s,]+/);
+      const unsupported = incoming.filter((slot) => !rules.values.includes(slot));
+      if (unsupported.length) {
+          throw new RangeError(`Unsupported content slots: ${unsupported.join(", ")}. Expected ${rules.values.join(", ")}.`);
+      }
+      const selected = new Set(incoming);
+      for (const slot of rules.standalone ?? []) {
+          if (selected.has(slot) && selected.size > 1) {
+              throw new RangeError(`Content slot "${slot}" must be used alone.`);
+          }
+      }
+      for (const group of rules.exclusive ?? []) {
+          const winner = incoming.filter((slot) => group.includes(slot)).pop();
+          if (winner)
+              for (const slot of group)
+                  if (slot !== winner)
+                      selected.delete(slot);
+      }
+      for (const slot of rules.required ?? [])
+          selected.add(slot);
+      if (rules.singleWhenLabelHidden && !selected.has("label") && selected.size > 1) {
+          const winner = incoming.filter((slot) => selected.has(slot)).pop();
+          selected.clear();
+          if (winner)
+              selected.add(winner);
+      }
+      return rules.values.filter((slot) => selected.has(slot));
+  }
+
+      const contentSlotsRoot = document.querySelector('[data-playground-id="input-playground"]');
+      const savedContentSelections = new WeakMap();
+      function syncContentSlotControls(event) {
+        if (!contentSlotsRoot || (event && !contentSlotsRoot.contains(event.target))) return;
+        contentSlotsRoot.querySelectorAll('[data-content-slot-rules]').forEach((fieldset) => {
+          const rules = JSON.parse(fieldset.dataset.contentSlotRules);
+          const owner = fieldset.dataset.contentSlotOwner;
+          const inputs = Array.from(fieldset.querySelectorAll('n-checkbox[data-value]'));
+          const changed = event?.composedPath?.().find((node) => node?.matches?.('n-checkbox[data-value]'))
+            || event?.target?.closest?.('n-checkbox[data-value]');
+          const target = inputs.includes(changed) ? changed : null;
+          let selected = inputs.filter((input) => input.checked === undefined ? input.hasAttribute("checked") : Boolean(input.checked)).map((input) => input.dataset.value);
+          if (target?.checked) selected = [...selected.filter((value) => value !== target.dataset.value), target.dataset.value];
+          const standalone = rules.standalone || [];
+          if (target && standalone.includes(target.dataset.value) && !target.checked) {
+            selected = savedContentSelections.get(fieldset) || selected;
+            savedContentSelections.delete(fieldset);
+          }
+          const trailingControl = contentSlotsRoot.querySelector('[data-playground-controls] [data-prop="' + fieldset.dataset.contentSlotTrailing + '"]');
+          const trailing = String(trailingControl?.value ?? trailingControl?.getAttribute("value") ?? "") || "none";
+          if (owner === "chip" && trailing !== "none") selected = selected.filter((value) => value !== "end-icon");
+          const solo = selected.find((value) => standalone.includes(value));
+          if (solo) {
+            const previous = selected.filter((value) => !standalone.includes(value));
+            if (previous.length) savedContentSelections.set(fieldset, previous);
+            selected = [solo];
+          } else if (owner === "button" && !selected.includes("label")) {
+            selected.unshift("label");
+          }
+          const normalized = !selected.length && rules.allowEmpty
+            ? []
+            : resolveContentSlots((selected.length ? selected : rules.defaults).join(" "), rules) || rules.defaults;
+          inputs.forEach((input) => {
+            const checked = normalized.includes(input.dataset.value);
+            const disabled = (rules.required || []).includes(input.dataset.value) || (solo && input.dataset.value !== solo) || (owner === "button" && !solo && input.dataset.value === "label") || (owner === "chip" && trailing !== "none" && input.dataset.value === "end-icon");
+            input.checked = checked;
+            input.toggleAttribute("checked", checked);
+            input.disabled = disabled;
+            input.toggleAttribute("disabled", disabled);
+          });
+        });
+      }
+      document.addEventListener("input", syncContentSlotControls, { capture: true });
+      document.addEventListener("change", syncContentSlotControls, { capture: true });
+      document.addEventListener("checkbox-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("toggle-group-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("select-change", syncContentSlotControls, { capture: true });
+      syncContentSlotControls();
+    </script>
+  <script type="module">
+      const initNativeForm = (form) => {
+        if (form.dataset.demoReady) return;
+        form.dataset.demoReady = "";
+        const status = document.createElement("p");
+        status.className = "preview-table__note";
+        status.setAttribute("role", "status");
+        form.after(status);
+        const masked = (form.dataset.demoMask || "").split(" ").filter(Boolean);
+        const query = (submitter) => Array.from(new FormData(form, submitter), ([name, value]) => masked.includes(name)
+          ? name + "=" + "•".repeat(String(value).length)
+          : new URLSearchParams([[name, String(value)]]).toString()).join("&");
+        const waiting = () => form.querySelectorAll("[defer-hydration]").length;
+        const say = (lead, submitter) => { status.textContent = lead + " The form holds: " + (query(submitter) || "nothing") + "."; };
+        // A rendered host adds its form controls on its first render: print
+        // once the element is defined and has drawn.
+        customElements.whenDefined("n-input").then(() => requestAnimationFrame(() => say(waiting() ? "The password field and the Sign in and Reset buttons wait for their script, so the native control inside each is the control." : "Every field has rendered.")));
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          say("Submitted (this page stopped the navigation).", event.submitter);
+        });
+        form.addEventListener("reset", () => setTimeout(() => say("Reset."), 50));
+        form.addEventListener("invalid", () => setTimeout(() => { status.textContent = "The form's own validation stopped the submission."; }, 50), true);
+        form.querySelector("[data-demo-upgrade]")?.addEventListener("click", () => {
+          form.querySelectorAll("[defer-hydration]").forEach((host) => host.removeAttribute("defer-hydration"));
+          setTimeout(() => say("The script ran: each native control was upgraded in place."), 100);
+        });
+      };
+      const initNativeForms = () => document.querySelectorAll('#examples form[data-input-demo="native-form"]').forEach(initNativeForm);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initNativeForms, { once: true });
+      } else {
+        initNativeForms();
+      }
+    </script>
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+{
+  "scroll-snap": {
+    "name": "Scroll Snap",
+    "category": "movement",
+    "status": "guidance",
+    "implementation": "native-css-with-optional-app-assist",
+    "description": "Settle a scroll container at authored content positions. Native CSS owns ordinary snapping for touch and scrollbar input; createScrollStepMotion steps wheel and keyboard input one authored stop per push with the scroll-step intents.",
+    "source": "src/foundations/semantics/motion/motion-behaviors.json",
+    "nativeProperties": {
+      "scroll-snap-type": {
+        "target": "scroll-container",
+        "values": [
+          "none",
+          "x proximity",
+          "y proximity",
+          "block proximity",
+          "inline proximity",
+          "both proximity",
+          "x mandatory",
+          "y mandatory",
+          "block mandatory",
+          "inline mandatory",
+          "both mandatory"
+        ],
+        "recommended": "y proximity",
+        "description": "Prefer proximity for editorial page sections. Use mandatory only when every position and intervening content remain reachable."
+      },
+      "scroll-snap-align": {
+        "target": "snap-target",
+        "values": [
+          "none",
+          "start",
+          "center",
+          "end"
+        ],
+        "recommended": "start",
+        "description": "Align the authored target with the scrollport; two-value block/inline syntax is also available in CSS."
+      },
+      "scroll-snap-stop": {
+        "target": "snap-target",
+        "values": [
+          "normal",
+          "always"
+        ],
+        "recommended": "normal",
+        "description": "Always prevents passing over a snap target in applicable native scrolling. It does not promise one wheel gesture per target or control animation duration."
+      },
+      "scroll-padding-block-start": {
+        "target": "scroll-container",
+        "syntax": "auto | <length-percentage>",
+        "description": "Reserve the app-owned sticky-header offset using an existing layout or spacing token."
+      },
+      "scroll-margin-block-start": {
+        "target": "snap-target",
+        "syntax": "<length>",
+        "description": "Adjust an individual target's landing position using app-owned geometry and existing spacing tokens."
+      }
+    },
+    "gestureAssist": {
+      "default": "off",
+      "owner": "application",
+      "configuration": {
+        "enabled": "Explicit opt-in per scroller: the consumer mounts createScrollStepMotion and releases it when its layout stops offering discrete stops.",
+        "stops": "Ordered app-owned offsets measured from live layout, read fresh on every step; reuse the explicit navigation destinations.",
+        "intents": "step (--scroll-step-420) for a hop within one scrollport and travel (--scroll-step-1000) for a longer journey; names only, resolved by the app motion policy.",
+        "snapping": "Keep native scroll-snap CSS on the container and its stops; the runtime switches it off only while it animates, through data-motion-scroll-step=\"animating\".",
+        "keyboard": "ArrowUp/Down, PageUp/Down, Space and Home/End step the same stops; keys inside controls, editable content and nested scroll areas stay native.",
+        "inline": "For content that travels sideways as the page scrolls: a sideways wheel or trackpad push, Shift+wheel and ArrowLeft/Right step the same stops, rightward forward, only while the scroller rests within its stops. Off by default."
+      },
+      "requirements": [
+        "One push is one step: a wheel gesture steps once, momentum never adds a second step, and nothing queues behind a running step except a reversal, which returns to the stop just left.",
+        "Recognise a new push only by what momentum cannot do: a pause over 100ms (touching the pad ends OS momentum), a reversal, or a windowed speed at least three times the decayed tail's floor and at least 60px.",
+        "Measure wheel speed over a 100ms window by input timestamp, never per sample: browsers merge momentum samples whenever a frame runs long.",
+        "Leave block edges to the browser: at the first or last stop, block input in that direction is not consumed. Hold a sideways edge, which the browser would turn into history navigation.",
+        "Keep touch, scrollbar dragging, modified wheel input, sideways input without inline, form controls, editable content and nested scroll areas native; never move focus or rewrite history while settling.",
+        "Resolve timing from the scroll-step intents only; reduced motion and a reduced or none app preference land each step at once with the same stops.",
+        "Cancel on pointer or touch down, resize, page hide, visibility loss and release; a cancelled step rests where it is and native snapping takes over."
+      ]
+    }
+  }
+}

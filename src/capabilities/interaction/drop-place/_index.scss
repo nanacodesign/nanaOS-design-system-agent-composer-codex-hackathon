@@ -1,0 +1,183 @@
+// Drop place: the one look of where a dragged thing lands, for
+// files dragged in from outside the page (File drop) and for rows a person
+// drags inside a list (Reorder Handle). It is the look only: each behaviour
+// says where the place is, and its owner draws one of three looks there, in
+// the focus ring's colour and width.
+//
+// - around: an edge outside a surface that takes the drop (File Upload's
+//   kind area around Composer's editor or Media Library). A target with a
+//   visible edge of its own (File Upload's drop zone) draws it over that
+//   edge instead (over).
+// - into: an edge just inside a box a thing goes into, over the focus plane
+//   (an empty Image Block's bar, a block of the Rich Text Editor, a Tree row).
+// - between: a 2px line centred on the place between two items, along the
+//   inline axis (rows, blocks) or the block axis (images side by side, a
+//   column's side), with a dot at its start (the default, as a Tree's), a dot
+//   at each end, or no dot.
+//
+// An edge takes the corner of the box it marks: no radius of its own (nana).
+// Its line style is a person's choice, drop-edge dashed (the default) or
+// solid, on every element that draws an edge; the between line is solid, and
+// its dots are a person's choice too, drop-dot start (the default), both or
+// none (nana).
+
+// The line style an around or into edge reads. The owner reflects its
+// drop-edge input as data-drop-edge on the element the selector names, and
+// everything inside it reads the style.
+@mixin edge-style($owner-selector) {
+  #{$owner-selector}[data-drop-edge="dashed"] {
+    --drop-place-edge: dashed;
+  }
+
+  #{$owner-selector}[data-drop-edge="solid"] {
+    --drop-place-edge: solid;
+  }
+}
+
+// An edge outside the box, the focus ring's offset away. The outline follows
+// the box's own corner, grown by the offset.
+@mixin around($offset: var(--focus-ring-offset-2)) {
+  outline: var(--focus-ring-width) var(--drop-place-edge, dashed) var(--focus-ring-color);
+  outline-offset: $offset;
+}
+
+// An edge drawn over the target's own visible edge (File Upload's zones).
+@mixin over {
+  @include around(calc(-1 * var(--focus-ring-width)));
+}
+
+// An edge just inside a box, over the focus plane. Written for an element
+// that stands over the box it marks (an overlay with the box's own corner),
+// so the plane lies over the box's fill.
+@mixin into {
+  box-sizing: border-box;
+  border: var(--focus-ring-width) var(--drop-place-edge, dashed) var(--focus-ring-color);
+  background: var(--state-focus-background);
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: transparent;
+  }
+}
+
+// The dots a between line reads. The owner says it with its drop-dot input,
+// reflected on its host (drop-dot) or written on the element that holds the
+// line (data-drop-dot), and the line inside reads it: start, a dot at the
+// start that names the level a row lands at (the default); both, a dot at
+// each end; none, the line alone. A component that holds another's line
+// (Reorder List's List) passes the value on, since the inner one says start
+// by default.
+@mixin dot-style($owner-selector) {
+  #{$owner-selector}:is([data-drop-dot="start"], [drop-dot="start"]) {
+    --drop-place-dot-start: "";
+    --drop-place-dot-end: none;
+  }
+
+  #{$owner-selector}:is([data-drop-dot="both"], [drop-dot="both"]) {
+    --drop-place-dot-start: "";
+    --drop-place-dot-end: "";
+  }
+
+  #{$owner-selector}:is([data-drop-dot="none"], [drop-dot="none"]) {
+    --drop-place-dot-start: none;
+    --drop-place-dot-end: none;
+  }
+}
+
+// The line between two items: as thick as the focus ring, centred on the
+// place, with the dots dot-style() asks for (a dot at the start unless the
+// owner says otherwise). The owner places the element (start, and its length
+// along $axis).
+@mixin between($selector, $axis: inline) {
+  #{$selector} {
+    background: var(--focus-ring-color);
+
+    @if $axis == inline {
+      block-size: var(--focus-ring-width);
+      translate: 0 -50%;
+    } @else {
+      inline-size: var(--focus-ring-width);
+      translate: -50% 0;
+    }
+  }
+
+  // A dot: a 10 circle with a focus-ring edge, centred on the line's end.
+  #{$selector}::before,
+  #{$selector}::after {
+    position: absolute;
+    box-sizing: border-box;
+    inline-size: var(--dimension-10);
+    block-size: var(--dimension-10);
+    border: var(--focus-ring-width) solid var(--focus-ring-color);
+    border-radius: var(--border-radius-circular);
+    background: var(--background-default);
+  }
+
+  #{$selector}::before {
+    content: var(--drop-place-dot-start, "");
+  }
+
+  #{$selector}::after {
+    content: var(--drop-place-dot-end, none);
+  }
+
+  @if $axis == inline {
+    #{$selector}::before {
+      inset-block-start: 50%;
+      inset-inline-start: var(--spacing-0);
+      translate: -50% -50%;
+    }
+
+    #{$selector}::after {
+      inset-block-start: 50%;
+      inset-inline-end: var(--spacing-0);
+      translate: 50% -50%;
+    }
+
+    // The dots stand at the inline ends, so a right-to-left page moves each
+    // the other way to stay centred on its end.
+    #{$selector}:dir(rtl)::before {
+      translate: 50% -50%;
+    }
+
+    #{$selector}:dir(rtl)::after {
+      translate: -50% -50%;
+    }
+  } @else {
+    #{$selector}::before {
+      inset-block-start: var(--spacing-0);
+      inset-inline-start: 50%;
+      translate: -50% -50%;
+    }
+
+    #{$selector}::after {
+      inset-block-end: var(--spacing-0);
+      inset-inline-start: 50%;
+      translate: -50% 50%;
+    }
+
+    // Centred across the line by its inline start, so a right-to-left page
+    // moves each dot the other way.
+    #{$selector}:dir(rtl)::before {
+      translate: 50% -50%;
+    }
+
+    #{$selector}:dir(rtl)::after {
+      translate: 50% 50%;
+    }
+  }
+
+  @media (forced-colors: active) {
+    #{$selector} {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+
+    #{$selector}::before,
+    #{$selector}::after {
+      border-color: Highlight;
+      background: Canvas;
+    }
+  }
+}

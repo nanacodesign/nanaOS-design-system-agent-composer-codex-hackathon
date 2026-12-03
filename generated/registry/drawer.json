@@ -1,0 +1,608 @@
+{
+  "_generated": "Generated from src/components/drawer/drawer.recipe.ts. Do not edit by hand.",
+  "name": "Drawer",
+  "slug": "drawer",
+  "reconciliation": {
+    "signals": [
+      "drawer",
+      "sheet",
+      "offcanvas",
+      "slide-over",
+      "side-panel"
+    ]
+  },
+  "tag": "n-drawer",
+  "description": "Swipe-aware dialog panel that slides in from a screen edge.",
+  "version": "5.1.0",
+  "source": "src/components/drawer/drawer.recipe.ts",
+  "summary": "Edge-anchored panel that can float as a detached card, with gestures and snap points.",
+  "props": [
+    {
+      "name": "surface",
+      "attribute": "surface",
+      "type": [
+        "outlined",
+        "elevated",
+        "plain"
+      ],
+      "default": "elevated",
+      "description": "Shared container surface: outlined uses a border, elevated uses a quiet border and soft shadow, and plain paints the surface with no border and no shadow. Placement and item styling are independent."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the drawer is shown."
+    },
+    {
+      "name": "side",
+      "type": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "default": "bottom",
+      "description": "Physical viewport edge from which the drawer opens and toward which it is dismissed."
+    },
+    {
+      "name": "floating",
+      "type": "boolean",
+      "default": false,
+      "description": "Float the drawer inside its viewport edge as a detached card, spacing-8 from every window edge it faces, so a phone shows the page around it. Absent keeps the edge-attached sheet."
+    },
+    {
+      "name": "size",
+      "type": [
+        "400",
+        "720",
+        "fluid-90",
+        "fullscreen"
+      ],
+      "default": "400",
+      "description": "The sheet's size along its axis, in the size vocabulary it shares with Dialog: a number names a container token, fluid-N is N% of the window, fullscreen fills it, and each of the two lists only the sizes its uses need. 400: a left or right sheet is at most 400 wide and a bottom or top sheet at most 400 tall, never past the window. 720: at most container-720 along the same axis, the room a related record needs to be edited without leaving the page: a Form inside keeps its two columns of fields and the page stays in view beside the sheet; under the 1200 breakpoint a left or right 720 sheet is the page, edge to edge with square corners, because less than 480 of the page would show beside it; at or under the 600 breakpoint its content insets spacing-16 and the Form is one column. fluid-90: 90% of the window, so the page stays in view beside or above the sheet and a press on it closes the sheet. fullscreen: the sheet reaches from the edge it opens at to the opposite edge, with square corners; floating keeps the spacing-8 inset on every side and its rounded corners. Snap points still size a bottom or top sheet."
+    },
+    {
+      "name": "swipeHandle",
+      "type": "boolean",
+      "default": false,
+      "description": "Render the directional swipe handle. Snap points imply this behavior automatically."
+    },
+    {
+      "name": "nonModal",
+      "type": "boolean",
+      "default": false,
+      "description": "Allow page scroll, focus, and pointer interaction while the drawer remains open."
+    },
+    {
+      "name": "snapPoints",
+      "type": "boolean",
+      "default": false,
+      "description": "Enable vertical snap points using snapPointValues and always render the swipe handle."
+    },
+    {
+      "name": "snapPointValues",
+      "type": "string",
+      "default": "0.35,0.7",
+      "description": "Comma-separated vertical snap point values. Fractions from 0 to 1 use viewport height; numbers above 1 and px/rem lengths use absolute sizes."
+    },
+    {
+      "name": "snapPoint",
+      "type": "string",
+      "default": "",
+      "description": "Active vertical snap point. Defaults to the first valid snap point when omitted."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "default": "Drawer",
+      "description": "Heading text. Ignored while a Pane fills the default slot: the Pane's header is the head and its heading names the Drawer."
+    },
+    {
+      "name": "showHeading",
+      "type": "boolean",
+      "default": true,
+      "description": "Show the heading. false keeps it in the accessibility tree, where it still names the drawer; use it when the content's first control already says what the sheet is, as the Search Dialog query does."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "",
+      "description": "Optional description rendered inside .drawer-header after the title. Ignored while a Pane fills the default slot."
+    },
+    {
+      "name": "showClose",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the icon close in the header's first row. A drawer carries one dismissal: keep the X when the footer has no Cancel, Close, or Done action (content you read or browse, filters you can abandon); set false when a footer action already dismisses."
+    },
+    {
+      "name": "swipeToDismiss",
+      "type": "boolean",
+      "default": true,
+      "description": "Allow a directional pointer gesture to dismiss the drawer."
+    },
+    {
+      "name": "disablePointerDismissal",
+      "type": "boolean",
+      "default": false,
+      "description": "Prevent backdrop or outside presses from closing the drawer."
+    },
+    {
+      "name": "dismissOnEscape",
+      "type": "boolean",
+      "default": true,
+      "description": "Close on Escape when this is the frontmost drawer."
+    },
+    {
+      "name": "dismissOnBack",
+      "type": "boolean",
+      "default": false,
+      "description": "Close on the browser's Back. Opening pushes one history entry at the same address, so Back closes the drawer and the reader stays on the page, scrolled where they were; any other close takes the entry off again. Set it on a sheet a reader takes for a page, such as a fullscreen or fluid-90 sheet on a phone."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "default": "Close",
+      "description": "Close button accessible label."
+    }
+  ],
+  "variants": {
+    "surface": [
+      "outlined",
+      "elevated",
+      "plain"
+    ],
+    "side": [
+      "bottom",
+      "left",
+      "right",
+      "top"
+    ],
+    "size": [
+      "400",
+      "720",
+      "fluid-90",
+      "fullscreen"
+    ]
+  },
+  "playgroundDefaults": {
+    "surface": "elevated"
+  },
+  "defaults": {
+    "surface": "elevated",
+    "open": "false",
+    "side": "bottom",
+    "floating": "false",
+    "size": "400",
+    "swipeHandle": "false",
+    "nonModal": "false",
+    "snapPoints": "false",
+    "snapPointValues": "0.35,0.7",
+    "snapPoint": "",
+    "heading": "Drawer",
+    "showHeading": "true",
+    "description": "",
+    "showClose": "true",
+    "swipeToDismiss": "true",
+    "disablePointerDismissal": "false",
+    "dismissOnEscape": "true",
+    "dismissOnBack": "false",
+    "closeLabel": "Close"
+  },
+  "slots": [
+    {
+      "name": "default",
+      "description": "Scrollable content rendered inside .drawer-body.",
+      "className": "drawer-body",
+      "element": "div"
+    },
+    {
+      "name": "actions",
+      "description": "Action buttons rendered inside .drawer-actions. Add data-drawer-close to an authored action that should dismiss the drawer.",
+      "className": "drawer-actions",
+      "element": "footer"
+    }
+  ],
+  "tokens": {
+    "side-width": "min(var(--container-full), var(--container-400))",
+    "bottom-height": "min(var(--container-full), var(--container-400))",
+    "side-width-fluid-90": "min(var(--container-full), 90vw)",
+    "bottom-height-fluid-90": "min(var(--container-full), 90dvh)"
+  },
+  "states": [
+    "closed",
+    "open",
+    "starting-style",
+    "ending-style",
+    "modal",
+    "non-modal",
+    "swiping",
+    "swipe-dismiss",
+    "snap-points",
+    "expanded",
+    "nested-drawer-open",
+    "focus-visible"
+  ],
+  "capabilities": {
+    "surface": {
+      "containerStyle": {
+        "source": "src/capabilities/surface/container-style/_index.scss",
+        "tokenSource": "src/foundations/semantics/surface/container-style.json",
+        "attribute": "data-container-surface",
+        "values": [
+          "outlined",
+          "elevated",
+          "plain"
+        ],
+        "default": "elevated",
+        "tokens": {
+          "outlined": [
+            "--container-outlined-border",
+            "--container-outlined-shadow"
+          ],
+          "elevated": [
+            "--container-elevated-border",
+            "--container-elevated-shadow"
+          ],
+          "plain": [
+            "--container-plain-border",
+            "--container-plain-shadow"
+          ]
+        }
+      }
+    },
+    "interaction": {
+      "nativeControl": "button",
+      "roles": [
+        "dialog"
+      ],
+      "keyboard": [
+        "Escape",
+        "Tab",
+        "Shift+Tab",
+        "Enter",
+        "Space"
+      ],
+      "event": "drawer-change",
+      "stateSync": [
+        "data-open",
+        "data-closed",
+        "data-starting-style",
+        "data-ending-style",
+        "data-modal",
+        "data-non-modal",
+        "data-swipe-axis",
+        "data-swipe-direction",
+        "data-floating",
+        "data-size",
+        "data-swiping",
+        "data-swipe-dismiss",
+        "data-snap-points",
+        "data-snap-transition",
+        "data-expanded",
+        "data-nested-drawer-open",
+        "data-soft-keyboard",
+        "aria-modal",
+        "aria-labelledby",
+        "aria-describedby"
+      ]
+    },
+    "overlay": {
+      "portal": "body",
+      "focusTrap": true,
+      "initialFocus": "first-tabbable",
+      "returnFocus": true,
+      "dismiss": {
+        "escapeKey": true,
+        "outsidePress": true,
+        "back": true
+      },
+      "scrollLock": true,
+      "modal": true
+    },
+    "motion": {
+      "enter": {
+        "hook": "presence-attr",
+        "semantic": "enter-300"
+      },
+      "exit": {
+        "hook": "presence-attr",
+        "semantic": "exit-200"
+      },
+      "reducedMotion": "instant"
+    }
+  },
+  "previewCustomElement": true,
+  "previewGroupOrder": [
+    "Floating",
+    "Surface",
+    "Size",
+    "Dismiss On Back",
+    "Side",
+    "Swipe Handle",
+    "Non-modal",
+    "Snap Points",
+    "Snap Point Values",
+    "Disable Pointer Dismissal",
+    "Before its script"
+  ],
+  "previewGroupNotes": {
+    "Before its script": "The frames hold only nanaos.css and the open markup a server writes: the open n-drawer holding the Drawer's own class markup. n-drawer is never defined there, yet the sheet draws open at its side and size and its scrim takes every press on the page behind. The close is a link: on a server page its address is the same page without the open markup. Below them the same markup waits for its script (defer-hydration); Run the script adopts it in place, with no second copy and no entry from its edge. Focus stays on Run the script: the frame does not have the focus, so the Drawer moves none. Tab into the frame, or press in it, and focus goes into the Drawer, which closes on Escape, its close button or a swipe."
+  },
+  "previewCss": "\n.drawer-before-script {\n  display: grid;\n  gap: var(--spacing-12);\n  justify-items: start;\n  inline-size: var(--container-full);\n}\n\n.preview-table :is(.data-table__preview-items, .data-table__preview-items) > .drawer-viewport {\n  position: relative;\n  inset: auto;\n  z-index: auto;\n  display: block;\n  inline-size: min(var(--container-full), var(--container-520));\n  min-block-size: var(--container-240);\n  overflow: hidden;\n  isolation: isolate;\n  border-radius: var(--border-radius-8);\n  background: var(--background-dim1);\n}\n\n.preview-table :is(.data-table__preview-items, .data-table__preview-items) > .drawer-viewport > .drawer-backdrop {\n  position: absolute;\n  inset: var(--spacing-0);\n}\n\n.preview-table :is(.data-table__preview-items, .data-table__preview-items) > .drawer-viewport > .drawer-popup {\n  position: absolute;\n  max-inline-size: var(--container-full);\n  max-block-size: var(--container-full);\n}\n\n.preview-table :is(.data-table__preview-items, .data-table__preview-items) > .drawer-viewport > .drawer-popup[data-swipe-direction=\"right\"],\n.preview-table :is(.data-table__preview-items, .data-table__preview-items) > .drawer-viewport > .drawer-popup[data-swipe-direction=\"left\"] {\n  inline-size: min(var(--container-full), var(--container-240));\n}\n",
+  "accessibility": {
+    "ariaRequirements": [
+      "Popup carries role='dialog'; aria-modal is present only while modal behavior is active.",
+      "Popup aria-labelledby points to the rendered drawer title; with show-heading='false' the title stays in the accessibility tree, visually hidden, and keeps naming the popup.",
+      "Popup aria-describedby points to the drawer description when present.",
+      "Close button is a native button with an explicit aria-label.",
+      "Unless non-modal is present, focus is trapped and page scroll is locked until the exit transition completes.",
+      "While a modal Drawer shows (and not held back because its place is not rendered), everything outside it is inert (WCAG 2.2 2.4.3 Focus Order, 1.3.2 Meaningful Sequence, 4.1.2 Name, Role, Value): the page behind, a lower modal and anything added beside it while it shows cannot be focused, pressed or reached by assistive technology. Not inert: the Drawer's portaled viewport with its sheet and scrim, an overlay opened from inside it (a Drawer it opens on top, a Dialog, a Popover), and a document-level announcement layer (a live region at the body, or a host whose own child is one, as Toast's region), which keeps announcing. Closing or being held back gives every element back exactly the inert it had; an inert an author set stays. A non-modal Drawer makes nothing inert, and a server page that writes the open markup has no inert page behind it until the script takes the Drawer over.",
+      "Overlays stack in the order they open, and a Drawer that opens is drawn above every overlay already open. One Escape closes only the topmost: an overlay opened from inside the Drawer (a Dialog, another Drawer, a Select, Combobox, Dropdown Menu, Popover or a shown Tooltip) closes first and the Drawer stays, with focus back on the control that opened it; the next Escape closes the Drawer. A press inside an overlay above the Drawer is never an outside press for it.",
+      "When non-modal is present, aria-modal, the backdrop, focus trap, and scroll lock are omitted so the page remains operable.",
+      "Focus returns to the element that opened the drawer.",
+      "Authored close actions use data-drawer-close so they continue working while the viewport is portaled.",
+      "An open Drawer whose place is not rendered (an ancestor is display: none) is held back and takes no focus; one held back while it shows gives focus back as a close does, with no drawer-change.",
+      "An open Drawer adopted from a server's open markup has the role, the name, aria-modal, the initial focus, the trap and the dismissals of one opened from the property. The page load has no opener, so when it closes focus returns to the document.",
+      "In a framed document the person is not in (its window is a frame and the document does not have the focus), the Drawer moves no focus (WCAG 2.2 3.2.1 On Focus, 3.2.2 On Input, 2.4.3 Focus Order, 2.1.2 No Keyboard Trap): opening makes no initial focus call and the page that embeds the frame keeps the keyboard, while the sheet shows with its role, name, aria-modal, scroll lock and trap. When the person enters the document (Tab into the frame, or a press in it), a modal Drawer keeps focus where the browser placed it inside the sheet, or else takes it on its first control, and on close returns it to where they entered; a non-modal Drawer leaves it where the browser put it. With the rest of the document inert, Tab lands on the sheet's first control and Shift+Tab on its last, and closing puts the focus on the document's first or last tabbable, so one Shift+Tab or one Tab leaves the frame the way the person came in (a single control counts as coming in with Tab; a press records nothing). Closing, or being held back, makes no focus call while the document does not have the focus. A top-level page is unchanged, also while its window is inactive.",
+      "Without script the open markup is drawn only: focus does not move into it and is not trapped, Escape, the scrim and a swipe do nothing, the page behind still takes the keyboard and scrolls, and nothing returns focus. The server page gives it a close that works without script: a link (a.drawer-close with its aria-label, or an action) to the same page without the open markup, or a form whose submission reloads it."
+    ],
+    "minTargetSize": "{target-size.semantic.44}",
+    "requiresFocusVisible": true,
+    "keyboard": {
+      "popup.Escape": "Close only the frontmost drawer when dismiss-on-escape is enabled.",
+      "popup.Tab": "Move focus to the next tabbable element inside a modal drawer.",
+      "popup.Shift+Tab": "Move focus to the previous tabbable element inside a modal drawer.",
+      "close.Enter": "Close the drawer.",
+      "close.Space": "Close the drawer."
+    }
+  },
+  "packageTypes": [
+    "DrawerSide",
+    "DrawerSize",
+    "DrawerReason",
+    "DrawerChangeDetail",
+    "DrawerSnapPointChangeDetail"
+  ],
+  "constraints": [
+    "Expose boolean interaction state through presence attributes, not is-* classes.",
+    "data-size-context on the n-drawer host makes the sheet a size region: the host carries it to the portaled viewport, every participant inside with an omitted size reads it, and the head titles itself one rung over the rows, Title 20 over a 16 description at 16 and Title 22 over 18 at 18. With no region on the host, or 14, the head stays Title 16 over 14; an ambient region around the Drawer never resizes its head. size stays the sheet's dimension and never a text size.",
+    "The side vocabulary is bottom, left, right, or top across the public API, runtime data attributes, styling, gesture calculations, and tests.",
+    "Without floating the drawer stays an edge-attached sheet; floating uses spacing-8 and border-radius-16 to create an inset card that keeps spacing-8 from every window edge it faces: a left or right sheet is never wider than the window minus two spacing-8 insets, and a bottom or top sheet, its tallest snap point included, never taller, so on a phone the page shows around it. surface independently chooses the container border and shadow: outlined, elevated, or plain. plain keeps the sheet's fill, the colour an elevated sheet paints in both themes, and drops the border and the shadow. A Drawer has no transparent: a see-through sheet would put its text over the page's.",
+    "size is one axis along the sheet's own direction, in the size vocabulary it shares with Dialog (the two lists differ, because each holds only the sizes its uses need): 400 is the default bound, 720 is the bound for editing a related record (container-720: inside the sheet's spacing-24 insets a Form keeps the 600 it needs for two columns of fields, and on a desktop window the page stays in view beside the sheet), fluid-90 takes 90% of the window and leaves the page in view (and pressable, to close) beside or above it, and fullscreen fills the viewport and squares the corners; with floating the card keeps spacing-8 from every window edge and border-radius-16 at every size. A fullscreen body is a column a single child can fill, so a list inside it scrolls under a fixed row. At or under the 600 breakpoint its content insets --spacing-16, as a fullscreen Dialog; a Pane filling it keeps its own insets and stays edge to edge. A fullscreen sheet crosses the whole window and a fluid-90 sheet 90% of it, so both enter on --enter-500 and still leave on --exit-200.",
+    "A 720 sheet is the page where the window cannot show the page beside it: under the 1200 breakpoint a left or right sheet reaches both edges with square corners, and at or under the 600 breakpoint its content insets spacing-16, as a fullscreen sheet does, and a Form inside drops to one column by its own container query; floating keeps the spacing-8 insets and its corners. It enters on --enter-300 and leaves on --exit-200 like the 400 sheet. A Drawer opened from inside it (choose a file, add a related record) stacks on top at its own size with its own backdrop; Escape, the backdrop and Back close the frontmost one only, and focus returns to the control that opened it.",
+    "On a touch screen a left or right sheet carries data-soft-keyboard while a text field inside it holds focus, and keeps it through the keyboard's descent until the window gives the height back (installSoftKeyboard). Chrome for iOS shortens the window above its keyboard and restores it only once the keyboard has lowered, and the page cannot paint the strip it gives up, so meanwhile the sheet draws no edge at the window's bottom: square bottom corners, no bottom keyline, and a floating sheet reaches the edge. It reads as running on under the keyboard, and growing back moves no edge.",
+    "A swipe starts on a vertical drawer only once the nearest scroller under the pointer rests at the edge the drawer is dismissed toward, so a list inside the body scrolls first.",
+    "Left and right remain physical viewport edges in both LTR and RTL; logical reading direction does not rename or mirror the swipe gesture.",
+    "swipeHandle, nonModal, and snapPoints are boolean presence props, never true/false variant axes.",
+    "snapPoints=true implies the swipe-handle affordance without mutating the independently controlled swipeHandle prop.",
+    "Snap points apply only to bottom and top drawers; horizontal drawers keep the side-width contract.",
+    "A snap-point drag changes block-size while the selected viewport edge stays anchored; release settles with the panel-expand or panel-collapse motion intent.",
+    "Pointer gestures ignore interactive descendants plus [data-base-ui-swipe-ignore] and [data-drawer-swipe-ignore].",
+    "The fixed viewport, not the n-drawer host, is portaled so sibling triggers remain connected and repeat open/close works.",
+    "An open Drawer shows only while the place that holds it is rendered: the place is where the n-drawer host sits, and it is not rendered while an ancestor is display: none (hidden, or a stylesheet rule such as a template's data-state). Meanwhile the Drawer is held back: no sheet, no scrim, no portal, no focus move, no trap, no scroll lock, no Escape, outside press or swipe; open keeps its value and drawer-change fires only when open itself changes. When the place is rendered again the Drawer opens as it would from the property; when it stops being rendered while the Drawer shows, the sheet leaves at once with no exit motion and gives back focus, the scroll lock, the trap, its listeners and the portal. visibility: hidden and content-visibility do not count. It holds for every open Drawer: one opened by the property or the attribute, one a host renders inside itself (Media Library's detail, Sidebar's and Header's menus), and adopted open markup. A Drawer declared inside a container that is hidden while it should show does not show: declare it outside that container.",
+    "Close button glyph uses the Material Symbols 'close' ligature through .icon.",
+    "Header anatomy follows Dialog: .drawer-header is a grid whose first column holds div.drawer-heading, the g14/title:16/body:14:dim1 Text Composition (h2.drawer-title, then p.drawer-description only when description is non-empty, 14px apart), and whose 24px second column holds the close button on row 1. The 44px close target overlaps the --spacing-24 inset, so its 24px glyph lands on the content edge, and it centers on the title's line, out of flow, as Dialog.",
+    "Header, body, and actions are the spacious overlay content regions (Overlay Foundation, Content): they sit --spacing-32 apart, a step past the inset, and the actions --spacing-12 from each other. The body is a grid whose items sit --spacing-16 apart, and a Form pattern inside it takes that --spacing-16 gap instead of its page gap; running text with links belongs in one <p>. The body is as tall as its content, so the actions sit right under it, as in a Dialog; a body taller than the sheet scrolls and the actions stay at the sheet's bottom edge. A fullscreen body and a Pane fill the sheet, so their actions stay at the bottom edge. .drawer-actions with no visible element and no non-whitespace text is display:none (the Web Component flags it with data-empty; static markup relies on :empty), so an unused footer adds no gap.",
+    "One dismissal per drawer: show-close (default true) renders the X; set show-close=\"false\" when a footer action already dismisses. A drawer never shows both.",
+    "dismiss-on-back pushes one history entry at the same address inside the tap that opens the drawer (browsers skip, on Back, an entry added without the reader's activation). Back closes the frontmost drawer with reason back and holds the page's scroll through the traversal, since Chrome scrolls a same-document traversal to the address's fragment; any other close goes back one entry first, so the next Back leaves the page, and a link that leaves the document from the drawer's entry replaces that entry, so Back from the next page returns to the page with the drawer closed. A sheet with dismiss-on-back may leave out its own close when the reader still has Back, Escape, a swipe and, for a fluid-90 sheet, the page beside it.",
+    "Initial focus lands on the first tabbable element that is not the close button; the X receives focus only when it is the only tabbable element.",
+    "On close, focus returns to the opener only while the drawer still holds it or focus is lost to the page; focus another overlay took meanwhile stays there.",
+    "On a touch screen, when that first focus is a text field, the tap that opens the drawer raises the keyboard: iOS opens it only for a focus made inside the tap, so a stand-in field takes focus then and holds the keyboard while the drawer enters, and the field takes focus once the drawer is on screen. Focus returns to the opener on close.",
+    "Components reference semantic tokens only; runtime swipe and snap CSS variables carry measured geometry.",
+    "Before the element renders (not defined yet, or waiting through defer-hydration) a closed Drawer shows nothing: its light DOM never runs into the page's flow.",
+    "Open before its script: a server writes an open Drawer as the open host holding the Drawer's own class markup, the open markup: div.drawer-viewport with data-open and data-modal, div.drawer-backdrop with data-open and aria-hidden, and div.drawer-popup with data-container-surface and data-surface, its role, aria-modal, aria-labelledby, tabindex -1, data-open, data-modal, data-size, data-swipe-axis and data-swipe-direction (and data-floating when set), holding div.drawer-content with the header, div.drawer-body and footer.drawer-actions. With the stylesheet alone it draws the open sheet at every side, size and floating inset, and its scrim covers the page and takes every press there. Anything else the host holds stays hidden. Write the props on the host too: they say what the element renders.",
+    "When the element renders it adopts the open markup: the body's nodes and the actions become its slots, moved in place (a field keeps what was typed), and the markup leaves in the same task, so nothing is drawn twice. While its place is rendered it renders open without the entry from its edge and from then on is the open Drawer the property opens: focus moves in and is trapped, the page scroll is locked, Escape, its own close button, data-drawer-close and a swipe close it, and drawer-change fires. The authored close is replaced by the element's own; a link among the actions stays a link.",
+    "Without script the open markup is drawn only: focus does not move into it and is not trapped, Escape, the scrim and a swipe do nothing, the page behind still scrolls and takes the keyboard, and there is no opener to return focus to. A server page therefore closes it without script: write the close as a link to the same page without the open markup (a.drawer-close with an aria-label, which takes the close button's look), or put a link or a form whose submission reloads the page among the actions."
+  ],
+  "events": [
+    {
+      "name": "drawer-change",
+      "detail": "{ open: boolean; reason: string }",
+      "description": "Fires when the drawer opens or closes. A dismissal by the person (the close button, an authored close, the backdrop, Escape, a swipe) fires it before the sheet closes: call preventDefault() to keep the sheet open, for example while a form inside has unsaved edits, then tell the person why and offer a way to discard. Back and a change of open by the product cannot be refused."
+    },
+    {
+      "name": "drawer-snap-point-change",
+      "detail": "{ snapPoint: string }",
+      "description": "Fires when a swipe chooses a different snap point."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "title": "Bottom",
+      "group": "Side",
+      "props": {
+        "side": "bottom",
+        "heading": "Notifications",
+        "description": "You are all caught up."
+      },
+      "html": "<div class=\"drawer drawer-viewport\" data-open data-modal><div class=\"drawer-backdrop\" data-open aria-hidden=\"true\"></div><div class=\"drawer-popup\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawer-title\" aria-describedby=\"drawer-desc\" tabindex=\"-1\" data-open data-swipe-axis=\"y\" data-swipe-direction=\"bottom\"><div class=\"drawer-content\"><header class=\"drawer-header\"><div class=\"drawer-heading typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:16/body:14:dim1\"><h2 class=\"drawer-title typography-title-16\" id=\"drawer-title\" data-composition-role=\"title\" data-composition-slot=\"title\">Notifications</h2><p class=\"drawer-description typography-body-14\" id=\"drawer-desc\" data-composition-role=\"body\" data-composition-slot=\"body\" data-composition-foreground=\"dim1\">You are all caught up.</p></div></header><div class=\"drawer-body\">No pending alerts.</div><footer class=\"drawer-actions\"><button class=\"button button--filled button--14\" type=\"button\" data-drawer-close>Done</button></footer></div></div></div>",
+      "webComponentHtml": "<n-button size=\"14\" surface=\"outlined\" shape=\"round\" onclick=\"this.nextElementSibling.open=true\"><span class=\"button__label\">Open bottom drawer</span></n-button><n-drawer side=\"bottom\" heading=\"Notifications\" description=\"You are all caught up.\" show-close=\"false\">No pending alerts.<n-button slot=\"actions\" size=\"14\" data-drawer-close><span class=\"button__label\">Done</span></n-button></n-drawer>"
+    },
+    {
+      "id": "left",
+      "title": "Left",
+      "group": "Side",
+      "props": {
+        "heading": "Reference",
+        "side": "left"
+      },
+      "html": "<div class=\"drawer drawer-viewport\" data-open data-modal><div class=\"drawer-backdrop\" data-open aria-hidden=\"true\"></div><div class=\"drawer-popup\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawer-left-title\" tabindex=\"-1\" data-open data-swipe-axis=\"x\" data-swipe-direction=\"left\"><div class=\"drawer-content\"><header class=\"drawer-header\"><div class=\"drawer-heading typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:16\"><h2 class=\"drawer-title typography-title-16\" id=\"drawer-left-title\" data-composition-role=\"title\" data-composition-slot=\"title\">Reference</h2></div><button class=\"drawer-close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></header><div class=\"drawer-body\">Swipe left to dismiss this drawer.</div></div></div></div>",
+      "webComponentHtml": "<n-button size=\"14\" surface=\"outlined\" shape=\"round\" onclick=\"this.nextElementSibling.open=true\"><span class=\"button__label\">Open left drawer</span></n-button><n-drawer side=\"left\" heading=\"Reference\">Swipe left to dismiss this drawer.</n-drawer>"
+    },
+    {
+      "id": "right",
+      "title": "Right",
+      "group": "Side",
+      "props": {
+        "heading": "Filters",
+        "side": "right"
+      },
+      "html": "<div class=\"drawer drawer-viewport\" data-open data-modal><div class=\"drawer-backdrop\" data-open aria-hidden=\"true\"></div><div class=\"drawer-popup\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawer-filter-title\" tabindex=\"-1\" data-open data-swipe-axis=\"x\" data-swipe-direction=\"right\"><div class=\"drawer-content\"><header class=\"drawer-header\"><div class=\"drawer-heading typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:16\"><h2 class=\"drawer-title typography-title-16\" id=\"drawer-filter-title\" data-composition-role=\"title\" data-composition-slot=\"title\">Filters</h2></div><button class=\"drawer-close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></header><div class=\"drawer-body\">Facet controls belong here.</div></div></div></div>",
+      "webComponentHtml": "<n-button size=\"14\" surface=\"outlined\" shape=\"round\" onclick=\"this.nextElementSibling.open=true\"><span class=\"button__label\">Open right drawer</span></n-button><n-drawer side=\"right\" heading=\"Filters\">Facet controls belong here.</n-drawer>"
+    },
+    {
+      "id": "top",
+      "title": "Top",
+      "group": "Side",
+      "props": {
+        "heading": "Shortcuts",
+        "side": "top"
+      },
+      "html": "<div class=\"drawer drawer-viewport\" data-open data-modal><div class=\"drawer-backdrop\" data-open aria-hidden=\"true\"></div><div class=\"drawer-popup\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawer-top-title\" tabindex=\"-1\" data-open data-swipe-axis=\"y\" data-swipe-direction=\"top\"><div class=\"drawer-content\"><header class=\"drawer-header\"><div class=\"drawer-heading typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:16\"><h2 class=\"drawer-title typography-title-16\" id=\"drawer-top-title\" data-composition-role=\"title\" data-composition-slot=\"title\">Shortcuts</h2></div><button class=\"drawer-close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></header><div class=\"drawer-body\">Swipe upward to dismiss this drawer.</div></div></div></div>",
+      "webComponentHtml": "<n-button size=\"14\" surface=\"outlined\" shape=\"round\" onclick=\"this.nextElementSibling.open=true\"><span class=\"button__label\">Open top drawer</span></n-button><n-drawer side=\"top\" heading=\"Shortcuts\">Swipe upward to dismiss this drawer.</n-drawer>"
+    },
+    {
+      "id": "floating",
+      "title": "True",
+      "group": "Floating",
+      "props": {
+        "floating": "true",
+        "side": "bottom",
+        "heading": "Floating drawer"
+      },
+      "html": "<div class=\"drawer drawer-viewport\" data-open data-modal><div class=\"drawer-backdrop\" data-open aria-hidden=\"true\"></div><div class=\"drawer-popup\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawer-floating-title\" tabindex=\"-1\" data-open data-floating data-swipe-axis=\"y\" data-swipe-direction=\"bottom\"><div class=\"drawer-content\"><header class=\"drawer-header\"><div class=\"drawer-heading typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:16\"><h2 class=\"drawer-title typography-title-16\" id=\"drawer-floating-title\" data-composition-role=\"title\" data-composition-slot=\"title\">Floating drawer</h2></div><button class=\"drawer-close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></header><div class=\"drawer-body\">The panel is inset from the viewport and rounded on every corner.</div></div></div></div>",
+      "webComponentHtml": "<n-button size=\"14\" surface=\"outlined\" shape=\"round\" onclick=\"this.nextElementSibling.open=true\"><span class=\"button__label\">Open floating drawer</span></n-button><n-drawer floating side=\"bottom\" heading=\"Floating drawer\">The panel is inset from the viewport and rounded on every corner.</n-drawer>"
+    },
+    {
+      "id": "surface-plain",
+      "title": "plain",
+      "group": "Surface",
+      "props": {
+        "heading": "Projects",
+        "side": "left",
+        "surface": "plain"
+      },
+      "html": "<div class=\"drawer drawer-viewport\" data-open data-modal><div class=\"drawer-backdrop\" data-open aria-hidden=\"true\"></div><div class=\"drawer-popup\" data-container-surface=\"plain\" data-surface role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawer-plain-title\" tabindex=\"-1\" data-open data-swipe-axis=\"x\" data-swipe-direction=\"left\"><div class=\"drawer-content\"><header class=\"drawer-header\"><div class=\"drawer-heading typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:16\"><h2 class=\"drawer-title typography-title-16\" id=\"drawer-plain-title\" data-composition-role=\"title\" data-composition-slot=\"title\">Projects</h2></div><button class=\"drawer-close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></header><div class=\"drawer-body\">The sheet keeps its fill, the colour an elevated sheet paints, with no border and no shadow.</div></div></div></div>",
+      "webComponentHtml": "<n-button size=\"14\" surface=\"outlined\" shape=\"round\" onclick=\"this.nextElementSibling.open=true\"><span class=\"button__label\">Open plain drawer</span></n-button><n-drawer side=\"left\" surface=\"plain\" heading=\"Projects\">The sheet keeps its fill, the colour an elevated sheet paints, with no border and no shadow.</n-drawer>"
+    },
+    {
+      "id": "size-fullscreen",
+      "title": "fullscreen",
+      "group": "Size",
+      "props": {
+        "size": "fullscreen",
+        "side": "right",
+        "heading": "Reading list"
+      },
+      "html": "<div class=\"drawer drawer-viewport\" data-open data-modal><div class=\"drawer-backdrop\" data-open aria-hidden=\"true\"></div><div class=\"drawer-popup\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawer-fullscreen-title\" tabindex=\"-1\" data-open data-size=\"fullscreen\" data-swipe-axis=\"x\" data-swipe-direction=\"right\"><div class=\"drawer-content\"><header class=\"drawer-header\"><div class=\"drawer-heading typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:16\"><h2 class=\"drawer-title typography-title-16\" id=\"drawer-fullscreen-title\" data-composition-role=\"title\" data-composition-slot=\"title\">Reading list</h2></div><button class=\"drawer-close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></header><div class=\"drawer-body\">The sheet slides in from the right and fills the window.</div></div></div></div>",
+      "webComponentHtml": "<n-button size=\"14\" surface=\"outlined\" shape=\"round\" onclick=\"this.nextElementSibling.open=true\"><span class=\"button__label\">Open fullscreen drawer</span></n-button><n-drawer size=\"fullscreen\" side=\"right\" heading=\"Reading list\">The sheet slides in from the right and fills the window.</n-drawer>"
+    },
+    {
+      "id": "size-720",
+      "title": "720: edit a related record",
+      "group": "Size",
+      "props": {
+        "size": "720",
+        "side": "right",
+        "heading": "Edit author"
+      },
+      "html": "<div class=\"drawer drawer-viewport\" data-open data-modal><div class=\"drawer-backdrop\" data-open aria-hidden=\"true\"></div><div class=\"drawer-popup\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawer-720-title\" aria-describedby=\"drawer-720-desc\" tabindex=\"-1\" data-open data-size=\"720\" data-swipe-axis=\"x\" data-swipe-direction=\"right\"><div class=\"drawer-content\"><header class=\"drawer-header\"><div class=\"drawer-heading typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:16/body:14:dim1\"><h2 class=\"drawer-title typography-title-16\" id=\"drawer-720-title\" data-composition-role=\"title\" data-composition-slot=\"title\">Edit author</h2><p class=\"drawer-description typography-body-14\" id=\"drawer-720-desc\" data-composition-role=\"body\" data-composition-slot=\"body\" data-composition-foreground=\"dim1\">The article stays in view beside this sheet.</p></div></header><div class=\"drawer-body\">A form with two columns of fields.</div><footer class=\"drawer-actions\"><button class=\"button button--outlined button--14 button--round\" type=\"button\"><span class=\"button__label\">Cancel</span></button><button class=\"button button--filled button--14 button--round\" type=\"button\"><span class=\"button__label\">Save author</span></button></footer></div></div></div>",
+      "webComponentHtml": "<n-button size=\"14\" surface=\"outlined\" shape=\"round\" onclick=\"this.nextElementSibling.open=true\"><span class=\"button__label\">Open 720 drawer</span></n-button><n-drawer id=\"drawer-720\" size=\"720\" side=\"right\" heading=\"Edit author\" description=\"The article stays in view beside this sheet.\" show-close=\"false\"><n-form id=\"drawer-720-form\" layout=\"paired\" options='{\"draftKey\":\"drawer-720-author\"}'><div class=\"form-pattern__inputs\"><n-field-set legend=\"Author\"><div class=\"form-pattern__row\"><n-field data-form-item orientation=\"vertical\" label=\"First name\"><n-input data-form-control name=\"first-name\" label=\"\" show-label=\"false\" value=\"Ada\"></n-input></n-field><n-field data-form-item orientation=\"vertical\" label=\"Last name\"><n-input data-form-control name=\"last-name\" label=\"\" show-label=\"false\" value=\"Lovelace\"></n-input></n-field></div><div class=\"form-pattern__row\"><n-field data-form-item orientation=\"vertical\" label=\"Email address\"><n-input data-form-control name=\"email\" type=\"email\" label=\"\" show-label=\"false\" value=\"ada@example.com\"></n-input></n-field><n-field data-form-item orientation=\"vertical\" label=\"Role\"><n-select data-form-control name=\"role\" label=\"\" items=\"Writer:writer|Editor:editor|Guest:guest\" value=\"writer\"></n-select></n-field></div><n-field data-form-item orientation=\"vertical\" label=\"Short bio\" description=\"Shown under every article by this author.\"><n-textarea data-form-control name=\"bio\" label=\"\" show-label=\"false\" rows=\"3\" value=\"Writes about numbers and the machines that work with them.\"></n-textarea></n-field></n-field-set></div></n-form><n-button size=\"14\" surface=\"outlined\" shape=\"round\" onclick=\"this.nextElementSibling.open=true\"><span class=\"button__label\">Choose a portrait</span></n-button><n-drawer side=\"right\" heading=\"Media library\" description=\"This Drawer opened from inside the first one and sits on top of it.\" show-close=\"false\">Escape, the backdrop and Done close this Drawer only. The author form stays open behind it.<n-button slot=\"actions\" size=\"14\" data-drawer-close><span class=\"button__label\">Done</span></n-button></n-drawer><n-button slot=\"actions\" size=\"14\" surface=\"outlined\" data-drawer-close><span class=\"button__label\">Cancel</span></n-button><n-button slot=\"actions\" size=\"14\" onclick=\"const form=document.getElementById('drawer-720-form');form.addEventListener('form-pattern-submit',()=>{document.getElementById('drawer-720').open=false},{once:true});form.requestSubmit()\"><span class=\"button__label\">Save author</span></n-button></n-drawer>"
+    },
+    {
+      "id": "size-fluid-90",
+      "title": "fluid-90",
+      "group": "Size",
+      "props": {
+        "size": "fluid-90",
+        "side": "left",
+        "heading": "Search"
+      },
+      "html": "<div class=\"drawer drawer-viewport\" data-open data-modal><div class=\"drawer-backdrop\" data-open aria-hidden=\"true\"></div><div class=\"drawer-popup\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawer-fluid-title\" tabindex=\"-1\" data-open data-size=\"fluid-90\" data-swipe-axis=\"x\" data-swipe-direction=\"left\"><div class=\"drawer-content\"><header class=\"drawer-header\"><div class=\"drawer-heading typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:16\"><h2 class=\"drawer-title typography-title-16\" id=\"drawer-fluid-title\" data-composition-role=\"title\" data-composition-slot=\"title\">Search</h2></div><button class=\"drawer-close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></header><div class=\"drawer-body\">The sheet takes 90% of the window, and the page stays in view beside it.</div></div></div></div>",
+      "webComponentHtml": "<n-button size=\"14\" surface=\"outlined\" shape=\"round\" onclick=\"this.nextElementSibling.open=true\"><span class=\"button__label\">Open fluid-90 drawer</span></n-button><n-drawer size=\"fluid-90\" side=\"left\" heading=\"Search\">The sheet takes 90% of the window, and the page stays in view beside it. Press the page or swipe left to close it.</n-drawer>"
+    },
+    {
+      "id": "dismiss-on-back",
+      "title": "True",
+      "group": "Dismiss On Back",
+      "props": {
+        "side": "right",
+        "heading": "Back closes me",
+        "dismissOnBack": "true"
+      },
+      "html": "<div class=\"drawer drawer-viewport\" data-open data-modal><div class=\"drawer-backdrop\" data-open aria-hidden=\"true\"></div><div class=\"drawer-popup\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawer-back-title\" tabindex=\"-1\" data-open data-swipe-axis=\"x\" data-swipe-direction=\"right\"><div class=\"drawer-content\"><header class=\"drawer-header\"><div class=\"drawer-heading typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:16\"><h2 class=\"drawer-title typography-title-16\" id=\"drawer-back-title\" data-composition-role=\"title\" data-composition-slot=\"title\">Back closes me</h2></div><button class=\"drawer-close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></header><div class=\"drawer-body\">Press the browser's Back: the drawer closes and this page stays where it was.</div></div></div></div>",
+      "webComponentHtml": "<n-button size=\"14\" surface=\"outlined\" shape=\"round\" onclick=\"this.nextElementSibling.open=true\"><span class=\"button__label\">Open, then press Back</span></n-button><n-drawer side=\"right\" heading=\"Back closes me\" dismiss-on-back>Press the browser's Back: the drawer closes and this page stays where it was. The close button, Escape and a swipe take the history entry off again, so the next Back leaves the page.</n-drawer>"
+    },
+    {
+      "id": "swipe-handle",
+      "title": "True",
+      "group": "Swipe Handle",
+      "props": {
+        "side": "bottom",
+        "heading": "Notifications",
+        "swipeHandle": "true"
+      },
+      "html": "<div class=\"drawer drawer-viewport\" data-open data-modal><div class=\"drawer-backdrop\" data-open aria-hidden=\"true\"></div><div class=\"drawer-popup\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawer-handle-title\" tabindex=\"-1\" data-open data-swipe-axis=\"y\" data-swipe-direction=\"bottom\"><div class=\"drawer-swipe-handle\" aria-hidden=\"true\"></div><div class=\"drawer-content\"><header class=\"drawer-header\"><div class=\"drawer-heading typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:16\"><h2 class=\"drawer-title typography-title-16\" id=\"drawer-handle-title\" data-composition-role=\"title\" data-composition-slot=\"title\">Notifications</h2></div><button class=\"drawer-close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></header><div class=\"drawer-body\">Drag the handle downward to dismiss.</div></div></div></div>",
+      "webComponentHtml": "<n-button size=\"14\" surface=\"outlined\" shape=\"round\" onclick=\"this.nextElementSibling.open=true\"><span class=\"button__label\">Open drawer with handle</span></n-button><n-drawer side=\"bottom\" heading=\"Notifications\" swipe-handle>Drag the handle downward to dismiss.</n-drawer>"
+    },
+    {
+      "id": "snap-points",
+      "title": "True",
+      "group": "Snap Points",
+      "props": {
+        "side": "bottom",
+        "heading": "Snap points",
+        "snapPoints": "true",
+        "snapPointValues": "31rem,1",
+        "snapPoint": "31rem"
+      },
+      "html": "<div class=\"drawer drawer-viewport\" data-open data-modal><div class=\"drawer-backdrop\" data-open aria-hidden=\"true\"></div><div class=\"drawer-popup\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawer-snap-title\" tabindex=\"-1\" data-open data-swipe-axis=\"y\" data-swipe-direction=\"bottom\" data-snap-points data-snap-transition=\"expand\"><div class=\"drawer-swipe-handle\" aria-hidden=\"true\"></div><div class=\"drawer-content\"><header class=\"drawer-header\"><div class=\"drawer-heading typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:16\"><h2 class=\"drawer-title typography-title-16\" id=\"drawer-snap-title\" data-composition-role=\"title\" data-composition-slot=\"title\">Snap points</h2></div></header><div class=\"drawer-body\">Drag the drawer between a compact peek and the full-height view.</div><footer class=\"drawer-actions\"><button class=\"button button--outlined button--14\" type=\"button\" data-drawer-close>Close</button></footer></div></div></div>",
+      "webComponentHtml": "<n-button size=\"14\" surface=\"outlined\" shape=\"round\" onclick=\"this.nextElementSibling.open=true\"><span class=\"button__label\">Open snap drawer</span></n-button><n-drawer side=\"bottom\" heading=\"Snap points\" description=\"Drag the drawer between a compact peek and the full-height view.\" snap-points snap-point-values=\"31rem,1\" snap-point=\"31rem\" show-close=\"false\">Drawer content remains scrollable at either snap point.<n-button slot=\"actions\" size=\"14\" data-drawer-close><span class=\"button__label\">Close</span></n-button></n-drawer>"
+    },
+    {
+      "id": "snap-point-values",
+      "title": "0.25, 0.5, 0.85",
+      "group": "Snap Point Values",
+      "props": {
+        "side": "bottom",
+        "heading": "Custom snap points",
+        "snapPoints": "true",
+        "snapPointValues": "0.25,0.5,0.85",
+        "snapPoint": "0.25"
+      },
+      "html": "<div class=\"drawer drawer-viewport\" data-open data-modal><div class=\"drawer-backdrop\" data-open aria-hidden=\"true\"></div><div class=\"drawer-popup\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawer-custom-snap-title\" tabindex=\"-1\" data-open data-swipe-axis=\"y\" data-swipe-direction=\"bottom\" data-snap-points><div class=\"drawer-swipe-handle\" aria-hidden=\"true\"></div><div class=\"drawer-content\"><header class=\"drawer-header\"><div class=\"drawer-heading typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:16\"><h2 class=\"drawer-title typography-title-16\" id=\"drawer-custom-snap-title\" data-composition-role=\"title\" data-composition-slot=\"title\">Custom snap points</h2></div><button class=\"drawer-close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></header><div class=\"drawer-body\">This drawer starts at 25% and can expand to 50% or 85%.</div></div></div></div>",
+      "webComponentHtml": "<n-button size=\"14\" surface=\"outlined\" shape=\"round\" onclick=\"this.nextElementSibling.open=true\"><span class=\"button__label\">Open custom snap points</span></n-button><n-drawer side=\"bottom\" heading=\"Custom snap points\" snap-points snap-point-values=\"0.25,0.5,0.85\" snap-point=\"0.25\">This drawer starts at 25% and can expand to 50% or 85%.</n-drawer>"
+    },
+    {
+      "id": "non-modal",
+      "title": "True",
+      "group": "Non-modal",
+      "props": {
+        "side": "right",
+        "heading": "Reference",
+        "nonModal": "true"
+      },
+      "html": "<div class=\"drawer drawer-viewport\" data-open data-non-modal><div class=\"drawer-popup\" role=\"dialog\" aria-labelledby=\"drawer-reference-title\" tabindex=\"-1\" data-open data-non-modal data-swipe-axis=\"x\" data-swipe-direction=\"right\"><div class=\"drawer-content\"><header class=\"drawer-header\"><div class=\"drawer-heading typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:16\"><h2 class=\"drawer-title typography-title-16\" id=\"drawer-reference-title\" data-composition-role=\"title\" data-composition-slot=\"title\">Reference</h2></div><button class=\"drawer-close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></header><div class=\"drawer-body\">The page remains interactive.</div></div></div></div>",
+      "webComponentHtml": "<n-button size=\"14\" surface=\"outlined\" shape=\"round\" onclick=\"this.nextElementSibling.open=true\"><span class=\"button__label\">Open non-modal drawer</span></n-button><n-drawer side=\"right\" heading=\"Reference\" non-modal>The page remains interactive while this drawer is open.</n-drawer>"
+    },
+    {
+      "id": "disable-pointer-dismissal",
+      "title": "True",
+      "group": "Disable Pointer Dismissal",
+      "props": {
+        "side": "right",
+        "heading": "Persistent reference",
+        "nonModal": "true",
+        "disablePointerDismissal": "true"
+      },
+      "html": "<div class=\"drawer drawer-viewport\" data-open data-non-modal><div class=\"drawer-popup\" role=\"dialog\" aria-labelledby=\"drawer-persistent-reference-title\" tabindex=\"-1\" data-open data-non-modal data-swipe-axis=\"x\" data-swipe-direction=\"right\"><div class=\"drawer-content\"><header class=\"drawer-header\"><div class=\"drawer-heading typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:16\"><h2 class=\"drawer-title typography-title-16\" id=\"drawer-persistent-reference-title\" data-composition-role=\"title\" data-composition-slot=\"title\">Persistent reference</h2></div><button class=\"drawer-close\" type=\"button\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></button></header><div class=\"drawer-body\">Outside presses do not close this drawer.</div></div></div></div>",
+      "webComponentHtml": "<n-button size=\"14\" surface=\"outlined\" shape=\"round\" onclick=\"this.nextElementSibling.open=true\"><span class=\"button__label\">Open persistent non-modal drawer</span></n-button><n-drawer side=\"right\" heading=\"Persistent reference\" non-modal disable-pointer-dismissal>Outside presses do not close this drawer.</n-drawer>"
+    },
+    {
+      "id": "open-before-script",
+      "title": "Open before its script",
+      "previewLabel": "not defined, then adopted",
+      "group": "Before its script",
+      "props": {
+        "side": "bottom",
+        "heading": "File details",
+        "description": "team.jpg"
+      },
+      "html": "<n-drawer open side=\"bottom\" heading=\"File details\" description=\"team.jpg\"><div class=\"drawer drawer-viewport\" data-open data-modal><div class=\"drawer-backdrop\" data-open aria-hidden=\"true\"></div><div class=\"drawer-popup\" data-container-surface=\"elevated\" data-surface role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"file-details-title\" aria-describedby=\"file-details-desc\" tabindex=\"-1\" data-open data-modal data-size=\"400\" data-swipe-axis=\"y\" data-swipe-direction=\"bottom\"><div class=\"drawer-content\"><header class=\"drawer-header\"><div class=\"drawer-heading typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:16/body:14:dim1\"><h2 class=\"drawer-title\" id=\"file-details-title\" data-composition-role=\"title\" data-composition-slot=\"title\">File details</h2><p class=\"drawer-description\" id=\"file-details-desc\" data-composition-role=\"body\" data-composition-slot=\"body\">team.jpg</p></div><a class=\"drawer-close\" href=\"#media\" aria-label=\"Close\"><span class=\"icon\" aria-hidden=\"true\">close</span></a></header><div class=\"drawer-body\"><p>JPG image, 1.2 MB, 2400 by 1600 pixels, updated 14 Nov 2026.</p></div></div></div></div></n-drawer>",
+      "webComponentHtml": "<div class=\"no-script-frames\"><iframe class=\"no-script-frame\" data-block-size=\"400\" title=\"Drawer open before its script, Light\" srcdoc=\"&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Drawer open before its script, Light&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../../generated/dist/nanaos.css&quot;&gt;&lt;style&gt;body{margin:0;padding:var(--spacing-24)}.before-script-page{display:grid;gap:var(--spacing-12);color:var(--foreground-default)}.before-script-page :is(h1,p){margin:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main class=&quot;before-script-page&quot;&gt;&lt;h1 class=&quot;typography-title-20&quot;&gt;Media&lt;/h1&gt;&lt;p&gt;Twelve files in the library.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;#behind&quot;&gt;Upload&lt;/a&gt;&lt;/p&gt;&lt;/main&gt;&lt;n-drawer open side=&quot;bottom&quot; heading=&quot;File details&quot; description=&quot;team.jpg&quot;&gt;&lt;div class=&quot;drawer drawer-viewport&quot; data-open data-modal&gt;&lt;div class=&quot;drawer-backdrop&quot; data-open aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;drawer-popup&quot; data-container-surface=&quot;elevated&quot; data-surface role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;file-details-title&quot; aria-describedby=&quot;file-details-desc&quot; tabindex=&quot;-1&quot; data-open data-modal data-size=&quot;400&quot; data-swipe-axis=&quot;y&quot; data-swipe-direction=&quot;bottom&quot;&gt;&lt;div class=&quot;drawer-content&quot;&gt;&lt;header class=&quot;drawer-header&quot;&gt;&lt;div class=&quot;drawer-heading typography-composition&quot; data-gap=&quot;14&quot; data-composition-id=&quot;g14/title:16/body:14:dim1&quot;&gt;&lt;h2 class=&quot;drawer-title&quot; id=&quot;file-details-title&quot; data-composition-role=&quot;title&quot; data-composition-slot=&quot;title&quot;&gt;File details&lt;/h2&gt;&lt;p class=&quot;drawer-description&quot; id=&quot;file-details-desc&quot; data-composition-role=&quot;body&quot; data-composition-slot=&quot;body&quot;&gt;team.jpg&lt;/p&gt;&lt;/div&gt;&lt;a class=&quot;drawer-close&quot; href=&quot;#media&quot; aria-label=&quot;Close&quot;&gt;&lt;span class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;close&lt;/span&gt;&lt;/a&gt;&lt;/header&gt;&lt;div class=&quot;drawer-body&quot;&gt;&lt;p&gt;JPG image, 1.2 MB, 2400 by 1600 pixels, updated 14 Nov 2026.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/n-drawer&gt;&lt;/body&gt;&lt;/html&gt;\"></iframe><iframe class=\"no-script-frame\" data-block-size=\"400\" title=\"Drawer open before its script, Dark\" srcdoc=\"&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Drawer open before its script, Dark&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../../generated/dist/nanaos.css&quot;&gt;&lt;style&gt;body{margin:0;padding:var(--spacing-24)}.before-script-page{display:grid;gap:var(--spacing-12);color:var(--foreground-default)}.before-script-page :is(h1,p){margin:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main class=&quot;before-script-page&quot;&gt;&lt;h1 class=&quot;typography-title-20&quot;&gt;Media&lt;/h1&gt;&lt;p&gt;Twelve files in the library.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;#behind&quot;&gt;Upload&lt;/a&gt;&lt;/p&gt;&lt;/main&gt;&lt;n-drawer open side=&quot;bottom&quot; heading=&quot;File details&quot; description=&quot;team.jpg&quot;&gt;&lt;div class=&quot;drawer drawer-viewport&quot; data-open data-modal&gt;&lt;div class=&quot;drawer-backdrop&quot; data-open aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;drawer-popup&quot; data-container-surface=&quot;elevated&quot; data-surface role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;file-details-title&quot; aria-describedby=&quot;file-details-desc&quot; tabindex=&quot;-1&quot; data-open data-modal data-size=&quot;400&quot; data-swipe-axis=&quot;y&quot; data-swipe-direction=&quot;bottom&quot;&gt;&lt;div class=&quot;drawer-content&quot;&gt;&lt;header class=&quot;drawer-header&quot;&gt;&lt;div class=&quot;drawer-heading typography-composition&quot; data-gap=&quot;14&quot; data-composition-id=&quot;g14/title:16/body:14:dim1&quot;&gt;&lt;h2 class=&quot;drawer-title&quot; id=&quot;file-details-title&quot; data-composition-role=&quot;title&quot; data-composition-slot=&quot;title&quot;&gt;File details&lt;/h2&gt;&lt;p class=&quot;drawer-description&quot; id=&quot;file-details-desc&quot; data-composition-role=&quot;body&quot; data-composition-slot=&quot;body&quot;&gt;team.jpg&lt;/p&gt;&lt;/div&gt;&lt;a class=&quot;drawer-close&quot; href=&quot;#media&quot; aria-label=&quot;Close&quot;&gt;&lt;span class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;close&lt;/span&gt;&lt;/a&gt;&lt;/header&gt;&lt;div class=&quot;drawer-body&quot;&gt;&lt;p&gt;JPG image, 1.2 MB, 2400 by 1600 pixels, updated 14 Nov 2026.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/n-drawer&gt;&lt;/body&gt;&lt;/html&gt;\"></iframe></div><div class=\"drawer-before-script\" data-drawer-demo=\"before-script\"><iframe class=\"no-script-frame\" data-block-size=\"400\" title=\"Drawer open, waiting for its script\" srcdoc=\"&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Drawer open, waiting for its script&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../../generated/dist/nanaos.css&quot;&gt;&lt;style&gt;body{margin:0;padding:var(--spacing-24)}.before-script-page{display:grid;gap:var(--spacing-12);color:var(--foreground-default)}.before-script-page :is(h1,p){margin:0}&lt;/style&gt;&lt;script&gt;document.documentElement.dataset.theme = parent.document.documentElement.dataset.theme || &quot;light&quot;;&lt;/script&gt;&lt;script type=&quot;module&quot;&gt;import &quot;../../packages/web-components/elements.js&quot;;&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;main class=&quot;before-script-page&quot;&gt;&lt;h1 class=&quot;typography-title-20&quot;&gt;Media&lt;/h1&gt;&lt;p&gt;Twelve files in the library.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;#behind&quot;&gt;Upload&lt;/a&gt;&lt;/p&gt;&lt;/main&gt;&lt;n-drawer open side=&quot;bottom&quot; heading=&quot;File details&quot; description=&quot;team.jpg&quot; defer-hydration&gt;&lt;div class=&quot;drawer drawer-viewport&quot; data-open data-modal&gt;&lt;div class=&quot;drawer-backdrop&quot; data-open aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;drawer-popup&quot; data-container-surface=&quot;elevated&quot; data-surface role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;file-details-title&quot; aria-describedby=&quot;file-details-desc&quot; tabindex=&quot;-1&quot; data-open data-modal data-size=&quot;400&quot; data-swipe-axis=&quot;y&quot; data-swipe-direction=&quot;bottom&quot;&gt;&lt;div class=&quot;drawer-content&quot;&gt;&lt;header class=&quot;drawer-header&quot;&gt;&lt;div class=&quot;drawer-heading typography-composition&quot; data-gap=&quot;14&quot; data-composition-id=&quot;g14/title:16/body:14:dim1&quot;&gt;&lt;h2 class=&quot;drawer-title&quot; id=&quot;file-details-title&quot; data-composition-role=&quot;title&quot; data-composition-slot=&quot;title&quot;&gt;File details&lt;/h2&gt;&lt;p class=&quot;drawer-description&quot; id=&quot;file-details-desc&quot; data-composition-role=&quot;body&quot; data-composition-slot=&quot;body&quot;&gt;team.jpg&lt;/p&gt;&lt;/div&gt;&lt;a class=&quot;drawer-close&quot; href=&quot;#media&quot; aria-label=&quot;Close&quot;&gt;&lt;span class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;close&lt;/span&gt;&lt;/a&gt;&lt;/header&gt;&lt;div class=&quot;drawer-body&quot;&gt;&lt;p&gt;JPG image, 1.2 MB, 2400 by 1600 pixels, updated 14 Nov 2026.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/n-drawer&gt;&lt;/body&gt;&lt;/html&gt;\"></iframe><n-button surface=\"outlined\" size=\"14\" label=\"Run the script\" data-drawer-demo-upgrade></n-button></div>"
+    }
+  ]
+}

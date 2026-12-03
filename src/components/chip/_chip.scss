@@ -1,0 +1,468 @@
+// =============================================================================
+// Chip Component
+//
+// Capability-based chip: selectable toggles, a trailing remove/menu affordance,
+// and a leading icon or image. Grouped by .chip-group.
+//
+// The chip shell is fixed to the outlined treatment.
+//
+//   size:    14 | 16 (default) | 18 — numeric labels mirror --font-size-{N}.
+//            24 is intentionally out of scope: a chip that big is a button.
+// No intent axis — destructive commit affordances belong on Button/Menu.
+//
+// The base .chip paints the default 16 from $chip-sizes. An explicit size
+// writes .chip--size-14, -16 or -18; an omitted size writes no class and
+// follows the nearest size context, see "Size axis" below.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/base/mixins" as mixins;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../rules/focus-visible.rules" as *;
+@use "../../capabilities/surface/state" as state;
+@use "../../capabilities/control-size" as control-size;
+@use "../../capabilities/size-context" as size-context;
+
+// One per size map. The base rules below read the default entry; the size
+// branches read 14 and 18.
+$chip-sizes: (
+  "14": (inline: var(--spacing-12), block: var(--spacing-4), trailing-end: var(--spacing-8), image: var(--dimension-20)),
+  "16": (inline: var(--spacing-16), block: var(--spacing-6), trailing-end: var(--spacing-12), image: var(--dimension-24)),
+  "18": (inline: var(--spacing-20), block: var(--spacing-8), trailing-end: var(--spacing-16), image: var(--dimension-28)),
+);
+$chip-default: "16";
+
+@function chip-size($size, $key) {
+  @return map.get($chip-sizes, $size, $key);
+}
+
+@mixin chip-label($size) {
+  @include meta.apply(meta.get-mixin("label-#{$size}-style", "typography"));
+}
+
+.chip {
+  @include state.rest;
+  @include control-size.frame($chip-default);
+
+  // A Chip is a choice, so its resting interior is transparent and takes the
+  // paint of whatever it sits on. Selection, feedback, and drag still fill it.
+  background: transparent;
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: stretch;
+  justify-content: center;
+  width: fit-content;
+  // Paint the shell keyline outside layout so each inner native target can
+  // occupy the complete 32/40/44 frame, including a removable chip's action.
+  border-width: 0;
+  border-radius: var(--border-radius-48);
+  box-shadow: none;
+  overflow: hidden;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  transition:
+    background-color var(--enter-150),
+    border-color var(--enter-150),
+    color var(--enter-150);
+}
+
+.chip::before {
+  content: "";
+  position: absolute;
+  inset: var(--spacing-0);
+  z-index: 1;
+  border: var(--border-width-1) solid;
+  border-color: inherit;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+// Plain-HTML chip carries default (size-16) typography and padding directly.
+.chip:not(n-chip) {
+  @include chip-label($chip-default);
+  @include enforce-focus-visible;
+
+  appearance: none;
+  gap: var(--spacing-8);
+  align-items: center;
+  padding-block: chip-size($chip-default, block);
+  padding-inline-start: chip-size($chip-default, inline);
+  padding-inline-end: chip-size($chip-default, inline);
+}
+
+:where(button.chip, a.chip) {
+  cursor: pointer;
+}
+
+n-chip.chip,
+.chip:not(n-chip):has(.chip__action) {
+  padding: var(--spacing-0);
+  gap: var(--spacing-0);
+}
+
+.chip__action,
+.chip__remove {
+  @include chip-label($chip-default);
+  @include enforce-focus-visible;
+  @include control-size.frame($chip-default);
+
+  box-sizing: border-box;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--enter-150),
+    color var(--enter-150);
+}
+
+.chip__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  padding-block: chip-size($chip-default, block);
+  padding-inline-start: chip-size($chip-default, inline);
+  padding-inline-end: chip-size($chip-default, inline);
+}
+
+// chip__remove mirrors the menu trailing-icon's visual position: gap-8 from
+// the label area and end-padding equal to the chip's per-size end padding.
+// The trailing control keeps at least the 32×32px system target and has
+// adequate spacing inside Chip Group (target-size policy update).
+.chip__remove {
+  display: inline-grid;
+  place-items: center;
+  padding-block: var(--spacing-0);
+  padding-inline-start: var(--spacing-8);
+  padding-inline-end: chip-size($chip-default, trailing-end);
+}
+
+.chip[data-trailing="remove"]:is(:not([data-selectable]), [data-selected], [aria-pressed="true"]) .chip__action {
+  padding-inline-end: var(--spacing-0);
+}
+
+.chip[data-trailing="remove"][data-selectable] .chip__selected-icon {
+  display: none;
+}
+
+.chip[data-trailing="remove"][data-selectable]:not(:is([data-selected], [aria-pressed="true"])) > .chip__remove {
+  display: none;
+}
+
+.chip[data-trailing="menu"]:not(n-chip),
+.chip[data-trailing="menu"] .chip__action {
+  padding-inline-end: chip-size($chip-default, trailing-end);
+}
+
+.chip:not(n-chip):has(:where(.chip__icon, .chip__selected-icon)),
+.chip__action:has(:where(.chip__icon, .chip__selected-icon)) {
+  @include mixins.mark-edge-inline-padding($chip-default, ("start"));
+}
+
+.chip__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip :where(.icon, [data-icon]),
+.chip__selected-icon,
+.chip__icon,
+.chip__end-icon {
+  flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
+  font-size: inherit;
+  line-height: 1;
+}
+
+.chip__selected-icon {
+  transform-origin: center;
+  transition:
+    opacity var(--enter-150),
+    transform var(--enter-150);
+}
+
+@starting-style {
+  .chip__selected-icon {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.chip [data-icon="inline-start"] {
+  order: -1;
+}
+
+.chip [data-icon="inline-end"] {
+  order: 1;
+}
+
+// Raw <img>/<svg class="chip__image"> tracks the size axis: 20·24·28.
+// Real <n-avatar slot="image"> uses its own data-size and is not force-resized.
+.chip__image {
+  flex: 0 0 auto;
+  inline-size: chip-size($chip-default, image);
+  block-size: chip-size($chip-default, image);
+  object-fit: cover;
+}
+
+.chip:not(n-chip):has([slot="image"]),
+.chip__action:has([slot="image"]) {
+  padding-inline-start: var(--spacing-8);
+}
+
+.chip[data-body-inert] .chip__action {
+  cursor: default;
+}
+
+// Explicit content slots reuse the shared tight mark edge. A decorative end
+// icon has no interaction; remove/menu keep their existing affordance rules.
+.chip:not(n-chip):has(> .chip__decorative-end-icon),
+.chip__action:has(> .chip__decorative-end-icon) {
+  @include mixins.mark-edge-inline-padding($chip-default, ("end"));
+}
+
+.chip[data-slots]:not([data-slots~="label"], n-chip),
+.chip[data-slots]:not([data-slots~="label"]) > .chip__action {
+  @include mixins.mark-edge-inline-padding($chip-default);
+
+  justify-content: center;
+}
+
+.chip[data-slots][data-trailing="remove"]:is(:not([data-selectable]), [data-selected], [aria-pressed="true"]) > .chip__action {
+  padding-inline-end: var(--spacing-0);
+}
+
+// ---------------------------------------------------------------------------
+// Size axis: size 14 | 16 | 18. Numeric names mirror
+// --font-size-{N}. No new tokens.
+//
+// Three branches from $chip-sizes: the explicit `.chip--size-N` class, the
+// omitted default, and `@container style(--size-context: N)` for an omitted
+// Chip in a context. The default 16 is the base above, so its branches add
+// nothing: a 16 rule at this specificity would override the image inset rule
+// the base lets win. `:where(.chip)` keeps the old single class specificity,
+// and the block stays after the base rules it overrides by order.
+// The shell and every native action share one frame. Existing image dimensions
+// fit the same ladder: 20 + 8 ≤ 32, 24 + 12 ≤ 40, and 28 + 16 = 44.
+// ---------------------------------------------------------------------------
+
+:where(.chip) {
+  @include size-context.branches($default: $chip-default, $explicit: ".chip--size-{size}", $omitted: ":not(.chip--size-14, .chip--size-16, .chip--size-18)") using ($size) {
+    @if $size != $chip-default {
+      $inline: chip-size($size, inline);
+
+      .chip__image {
+        inline-size: chip-size($size, image);
+        block-size: chip-size($size, image);
+      }
+
+      &:not(n-chip),
+      & .chip__action {
+        @include chip-label($size);
+
+        padding-block: chip-size($size, block);
+        padding-inline-start: $inline;
+        padding-inline-end: $inline;
+      }
+
+      &[data-trailing="remove"]:is(:not([data-selectable]), [data-selected], [aria-pressed="true"]) .chip__action {
+        padding-inline-end: var(--spacing-0);
+      }
+
+      &[data-trailing="menu"]:not(n-chip),
+      &[data-trailing="menu"] .chip__action {
+        padding-inline-end: chip-size($size, trailing-end);
+      }
+
+      & .chip__remove {
+        padding-inline-end: chip-size($size, trailing-end);
+      }
+
+      &:not(n-chip):has(:where(.chip__icon, .chip__selected-icon)),
+      & .chip__action:has(:where(.chip__icon, .chip__selected-icon)) {
+        @include mixins.mark-edge-inline-padding($size, ("start"));
+      }
+
+      &:not(n-chip):has(> .chip__decorative-end-icon),
+      & .chip__action:has(> .chip__decorative-end-icon) {
+        @include mixins.mark-edge-inline-padding($size, ("end"));
+      }
+
+      &[data-slots]:not([data-slots~="label"], n-chip),
+      &[data-slots]:not([data-slots~="label"]) > .chip__action {
+        @include mixins.mark-edge-inline-padding($size);
+      }
+
+      &,
+      & .chip__action,
+      & .chip__remove {
+        @include control-size.frame($size);
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// State layer
+// ---------------------------------------------------------------------------
+
+// Protection over busy imagery needs an opaque interior under the shadow. The
+// :where() keeps selection and feedback, declared later, painting over it.
+.chip:where([data-elevated]) {
+  background: var(--background-default);
+}
+
+.chip[data-elevated] {
+  box-shadow: var(--shadow-floating);
+}
+
+// A selectable chip's resting label sits at dim3; hover and selection lift it
+// to default. :where() keeps it under the Brand ink declared below.
+.chip:where([data-selectable]) {
+  color: var(--foreground-dim3);
+}
+
+.chip:where([data-selected], [aria-pressed="true"]) {
+  @include state.selected;
+
+  color: var(--foreground-default);
+}
+
+.chip:where([data-appearance="brand"]):not(:where([data-selected], [aria-pressed="true"], [data-disabled], [data-soft-disabled], [aria-disabled="true"], :disabled, [data-dragged])) {
+  color: var(--brand-color-primary);
+  border-color: var(--brand-color-primary);
+  background: transparent;
+}
+
+.chip[data-appearance="brand"]:where([data-selected], [aria-pressed="true"]):not(:where([data-disabled], [data-soft-disabled], [aria-disabled="true"], :disabled, [data-dragged])) {
+  color: var(--foreground-inverse);
+  background: var(--brand-color-primary);
+  border-color: var(--brand-color-primary);
+}
+
+// A one-target chip paints the shell. Removable chips paint each native target
+// independently; an inert body does not pick up the remove button's feedback.
+@media (hover: hover) {
+  .chip:where(:not([data-disabled], [data-soft-disabled], [aria-disabled="true"], :disabled)):where(
+      button:hover,
+      a:hover,
+      :not([data-trailing="remove"], [data-body-inert]):has(> .chip__action:hover),
+      .is-hover
+    ) {
+    @include state.hover;
+  }
+
+  .chip[data-trailing="remove"]:where(:not([data-disabled], [data-soft-disabled], [aria-disabled="true"], :disabled)) {
+    &:not([data-body-inert]) > .chip__action:hover,
+    > .chip__remove:hover {
+      @include state.hover;
+    }
+  }
+
+  .chip:where([data-selectable]:not([data-appearance="brand"], [data-disabled], [data-soft-disabled], [aria-disabled="true"], :disabled)):where(
+      button:hover,
+      a:hover,
+      :has(> .chip__action:hover),
+      .is-hover
+    ) {
+    color: var(--foreground-default);
+  }
+}
+
+.chip:where(:not([data-disabled], [data-soft-disabled], [aria-disabled="true"], :disabled)):where(
+    button:active,
+    a:active,
+    :not([data-trailing="remove"], [data-body-inert]):has(> .chip__action:active),
+    .is-active
+  ) {
+  @include state.pressing;
+}
+
+.chip[data-trailing="remove"]:where(:not([data-disabled], [data-soft-disabled], [aria-disabled="true"], :disabled)) {
+  &:not([data-body-inert]) > .chip__action:active,
+  > .chip__remove:active {
+    @include state.pressing;
+  }
+}
+
+// Solid Brand selections keep the filled-action foreground on each feedback
+// target, including the independently interactive remove button.
+$brand-selected-chip: '.chip[data-appearance="brand"]:where([data-selected], [aria-pressed="true"]):not(:where([data-disabled], [data-soft-disabled], [aria-disabled="true"], :disabled, [data-dragged]))';
+
+@media (hover: hover) {
+  #{$brand-selected-chip}:where(button:hover, a:hover, :not([data-trailing="remove"], [data-body-inert]):has(> .chip__action:hover), .is-hover) {
+    background: var(--brand-color-primary-hover);
+    border-color: var(--brand-color-primary-hover);
+  }
+
+  #{$brand-selected-chip}[data-trailing="remove"] {
+    &:not([data-body-inert]) > .chip__action:hover,
+    > .chip__remove:hover {
+      color: var(--foreground-inverse);
+      background: var(--brand-color-primary-hover);
+    }
+  }
+}
+
+#{$brand-selected-chip}:where(button:active, a:active, :not([data-trailing="remove"], [data-body-inert]):has(> .chip__action:active), .is-active) {
+  background: var(--brand-color-primary-pressed);
+  border-color: var(--brand-color-primary-pressed);
+}
+
+#{$brand-selected-chip}[data-trailing="remove"] {
+  &:not([data-body-inert]) > .chip__action:active,
+  > .chip__remove:active {
+    color: var(--foreground-inverse);
+    background: var(--brand-color-primary-pressed);
+  }
+}
+
+.chip[data-dragged] {
+  border-color: var(--border-a60);
+  background: var(--background-default);
+  box-shadow: var(--shadow-floating);
+  cursor: grabbing;
+}
+
+.chip[data-dragged] :where(.chip__action, .chip__remove) {
+  cursor: grabbing;
+}
+
+.chip[data-disabled],
+.chip[data-soft-disabled],
+.chip:disabled,
+.chip[aria-disabled="true"] {
+  @include state.disabled;
+}
+
+// Selected chips without a check retain their keyline when disabled.
+.chip:where([data-selected], [aria-pressed="true"]):where(:not(:has(.chip__selected-icon))):is([data-disabled], [data-soft-disabled], :disabled, [aria-disabled="true"]) {
+  border-color: var(--border-a20);
+}
+
+@media (forced-colors: active) {
+  .chip:where([data-selected], [aria-pressed="true"]),
+  .chip[data-appearance]:where([data-selected], [aria-pressed="true"]) {
+    border-color: Highlight;
+  }
+
+  .chip:is([data-disabled], [data-soft-disabled], :disabled, [aria-disabled="true"]) {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+
+.chip[data-disabled] :where(.chip__action, .chip__remove),
+.chip[data-soft-disabled] :where(.chip__action, .chip__remove),
+:where(.chip__action, .chip__remove):disabled,
+:where(.chip__action, .chip__remove)[aria-disabled="true"] {
+  cursor: not-allowed;
+}

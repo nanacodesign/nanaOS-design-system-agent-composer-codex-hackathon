@@ -1,0 +1,271 @@
+@use "sass:map";
+@use "../content-blocks/presentation" as blocks;
+
+// Private composition values, all backed by existing semantic tokens. Values
+// are calibrated to the *visual* distance measured on the reference:
+// headings are cap/alphabetic trimmed here, so a heading edge needs a larger
+// box margin than an untrimmed reference to produce the same visible gap.
+//
+// One rule per relationship:
+//   paragraph   text → text (paragraphs)
+//   hN-before   anything → heading N
+//   hN-after    heading N → anything (the next block's start margin may win)
+//   h3-after-h2 an H3 directly under an H2 (both edges trimmed; see below)
+//   block       text ↔ a list or rich block, and block ↔ block
+//   section     header/section boundary, and the first section
+//   section-break  a section directly after a section, carried as
+//               the end margin of the section before it
+//   cta         a call to action closes its section: section before it, and
+//               the section it closes ends on section, not section-break, so
+//               the section after it opens on section
+//
+// An H2 that opens a section is that section's first child, so its own start
+// margin trims to zero and the section's margin makes the gap. Between two
+// sections that gap is section-break, about twice H3-before at every size;
+// h2-before takes the same value so an H2 in a flow without sections opens on
+// the same break. Below H2, each heading rank steps down by 8 on both edges
+// (size 16: H3/H4 before 64/56, after 32/24), so H3 → H4 is one even step.
+//
+// The narrow ladder responds to the owning Content Layout, not the browser
+// window. It only relaxes the same relationships the reference relaxes on
+// small screens (block, H3-before, H4-before); the major H2/section break
+// and heading-to-body relationships keep their desktop values.
+$rhythm: (
+  "14": (paragraph: 12, h1-before: 64, h1-after: 40, h2-before: 96, h2-after: 32, h3-after-h2: 36, h3-before: 48, h3-after: 24, h4-before: 40, h4-after: 16, block: 24, section: 56, section-break: 96),
+  "16": (paragraph: 16, h1-before: 80, h1-after: 48, h2-before: 120, h2-after: 40, h3-after-h2: 44, h3-before: 64, h3-after: 32, h4-before: 56, h4-after: 24, block: 32, section: 72, section-break: 120),
+  "18": (paragraph: 20, h1-before: 96, h1-after: 56, h2-before: 160, h2-after: 44, h3-after-h2: 48, h3-before: 72, h3-after: 36, h4-before: 64, h4-after: 28, block: 40, section: 80, section-break: 160)
+);
+$narrow-rhythm: (
+  "14": map.merge(map.get($rhythm, "14"), (h3-before: 24, h4-before: 20, block: 20)),
+  "16": map.merge(map.get($rhythm, "16"), (h3-before: 32, h4-before: 24, block: 24)),
+  "18": map.merge(map.get($rhythm, "18"), (h3-before: 40, h4-before: 32, block: 32))
+);
+
+@mixin values($values) {
+  @each $name, $size in $values {
+    --content-layout-margin-#{$name}: var(--spacing-#{$size});
+  }
+}
+
+// The same relation grammar serves renderer leaves and native prose children.
+// Flow roots contain child margins; adjacent sibling margins still collapse,
+// so the larger touching margin always resolves the relationship. A heading
+// after a heading resolves to max(previous heading-after, next heading-before),
+// with one calibrated exception below.
+@mixin relationships {
+  > * {
+    margin-block: var(--content-layout-margin-block);
+    min-inline-size: var(--dimension-0);
+  }
+
+  > :where(p, .content-layout__block[data-content-kind="body"], .content-layout__block[data-content-flow="body"]) {
+    margin-block: var(--spacing-0) var(--content-layout-margin-paragraph);
+  }
+
+  // Lists are distinct document blocks. Their outer margins use the same
+  // relationship as media, tables, and callouts.
+  > :where(.content-layout__block):has(> :is(ul, ol, .to-do-list, .collapsible-list)) {
+    margin-block: var(--content-layout-margin-block);
+  }
+
+  @each $rank in (h1, h2, h3, h4) {
+    > :where(#{$rank}, .content-layout__block[data-content-kind="#{$rank}"], .content-layout__block[data-content-flow="#{$rank}"]) {
+      margin-block: var(--content-layout-margin-#{$rank}-before) var(--content-layout-margin-#{$rank}-after);
+    }
+  }
+
+  // An H3 directly under an H2 has both touching edges trimmed, so its visual
+  // gap equals its box gap. Collapse alone cannot reach the reference's visual
+  // H2 → H3 gap without also widening H2 → body or body → H3, so this one pair
+  // gets its own value. It sits below H3-before, so this one pair stays tight
+  // instead of taking the full ladder step; the H2's end margin can still win.
+  > :where(h2, .content-layout__block[data-content-kind="h2"], .content-layout__block[data-content-flow="h2"]) + :where(h3, .content-layout__block[data-content-kind="h3"], .content-layout__block[data-content-flow="h3"]) {
+    margin-block-start: var(--content-layout-margin-h3-after-h2);
+  }
+
+  // An explicit headingSize retains its calibrated spacing independently of
+  // document rank. Semantic kind/flow markers always match the native heading.
+  @each $heading-size, $rank in (large: h1, medium: h2, small: h3) {
+    > .content-layout__block[data-heading-size="#{$heading-size}"] {
+      margin-block: var(--content-layout-margin-#{$rank}-before) var(--content-layout-margin-#{$rank}-after);
+    }
+  }
+
+  > .content-layout__block[data-heading-size="medium"] + .content-layout__block[data-heading-size="small"] {
+    margin-block-start: var(--content-layout-margin-h3-after-h2);
+  }
+
+  > :where(n-page-header, .page-header, [data-content-kind="header"]) {
+    margin-block: var(--content-layout-margin-section) var(--content-layout-margin-h1-after);
+  }
+
+  > :where(.content-layout__section) {
+    margin-block: var(--content-layout-margin-section);
+  }
+
+  // A section directly after a section opens on the wider break;
+  // the header and the first section keep the section value. The section
+  // before it carries the break, as its own end margin: the two margins
+  // collapse to the same gap, and the section that a call to action closes
+  // can then say so on itself, below (a `:has()` stands on the element its
+  // rule styles, and no rule can read a sibling's fact).
+  > :where(.content-layout__section):has(+ :where(.content-layout__section)) {
+    margin-block-end: var(--content-layout-margin-section-break);
+  }
+
+  // A call to action closes its section: it opens on the section
+  // value, and the section it closes ends on the section value, not the
+  // break, so the section after it opens on the section value too and the
+  // call sits the same distance from the words before it and the heading after.
+  > :where(.content-layout__block[data-content-kind="subscribe"], .content-layout__block[data-content-flow="cta"]) {
+    margin-block: var(--content-layout-margin-section);
+  }
+
+  > :where(.content-layout__section):has(> :where(.content-layout__block[data-content-kind="subscribe"], .content-layout__block[data-content-flow="cta"]):last-child) {
+    margin-block-end: var(--content-layout-margin-section);
+  }
+
+  > :first-child { margin-block-start: var(--spacing-0); }
+  > :last-child { margin-block-end: var(--spacing-0); }
+
+  > .content-layout__block[data-heading-size]:first-child { margin-block-start: var(--spacing-0); }
+  > .content-layout__block[data-heading-size]:last-child { margin-block-end: var(--spacing-0); }
+}
+
+@mixin content-flow {
+  .content-layout {
+    @include values(map.get($rhythm, "16"));
+    @include blocks.list-values;
+
+    // Retain the existing Layout hook while Blocks owns the internal value.
+    --content-layout-margin-list-item: var(--content-block-list-item-gap);
+    // Every root states whether it is a flow root, so a nested root never
+    // reads the value of the root around it (see the flow roots below).
+    --_content-layout-flow: none;
+  }
+
+  .content-layout > .content-layout__section {
+    --_content-layout-flow: none;
+  }
+
+  // The root exports its resolved size; its direct children read it
+  // through a style query and carry the rhythm values for everything under them.
+  @each $size, $values in $rhythm {
+    @container style(--size-context: #{$size}) {
+      .content-layout > * {
+        @include values($values);
+        @include blocks.list-values($size);
+      }
+    }
+  }
+
+  // A document shell, a root or section with no typed child, keeps its grid
+  // and row gaps. Renderer roots, typed sections and .content-layout__flow use
+  // margins. A root that holds a block, a typed section or a columns block,
+  // and a typed section, say once that they are flow roots, as a value on
+  // themselves, and their children read it through a style query: a `:has()`
+  // on the root that styled its children made every element added to or
+  // removed from the page a restyle of the whole page.
+  .content-layout:has(> .content-layout__block, > [data-content-layout-section], > .content-layout__columns),
+  .content-layout > .content-layout__section:is([data-content-layout-section], :has(> .content-layout__block, > .content-layout__columns)) {
+    --_content-layout-flow: present;
+
+    display: flow-root;
+  }
+
+  // The children of a flow root take the relationship margins and, laid out
+  // as blocks rather than grid items, centre in the lane by their inline
+  // margins. The children of a shell take no block margin instead
+  // (_index.scss). Both read the same value on the parent, so they never meet
+  // on one element.
+  @container style(--_content-layout-flow: present) {
+    .content-layout,
+    .content-layout > .content-layout__section {
+      @include relationships;
+
+      > * {
+        margin-inline: auto;
+      }
+    }
+  }
+
+  // A column of a columns block is a flow root of its own: the same
+  // relationships run between its leaves, and its first and last margins trim.
+  // A flow sits inside a Content Layout. Its selector names that root, so the
+  // relationships weigh as much as a block rule such as
+  // `.content-layout .doc-code__panel` and, written after it, set the margins.
+  .content-layout__column,
+  .content-layout .content-layout__flow {
+    display: flow-root;
+    @include relationships;
+  }
+
+  .content-layout > .content-layout__block,
+  .content-layout > .content-layout__section > .content-layout__block,
+  .content-layout__column > .content-layout__block {
+    display: flow-root;
+    padding: var(--spacing-0);
+    margin-inline: auto;
+  }
+
+  // Native body text retains the font's first/last-line space. Text Composition
+  // stacks and component internals keep their independent trim policy.
+  .content-layout > .content-layout__block[data-content-kind="body"] > .content-layout__text,
+  .content-layout > .content-layout__section > .content-layout__block[data-content-kind="body"] > .content-layout__text,
+  .content-layout__column > .content-layout__block[data-content-kind="body"] > .content-layout__text {
+    text-box: normal;
+  }
+
+  // A Bulleted or Numbered List block keeps its own item gaps inside the
+  // layout's prose scope.
+  .content-layout .content-layout__block > .content-block:is([data-kind="bulleted-list"], [data-kind="numbered-list"]) {
+    @include blocks.list-flow;
+  }
+
+  .content-layout__block--prose[data-content-layout-slot="prose"] > .typography-composition[data-composition-format="prose"] {
+    display: flow-root;
+    @include relationships;
+
+    > :is(h1, h2, h3, h4) {
+      @include blocks.text-box(h1);
+
+      overflow-wrap: anywhere;
+    }
+
+    > :is(p, ol, ul) {
+      text-box: normal;
+      overflow-wrap: anywhere;
+    }
+
+    > :is(ol, ul) {
+      @include blocks.list-flow($item-gap: var(--content-layout-margin-list-item));
+    }
+  }
+
+  // Prose is the same body-size contract as native leaves; opaque descendants
+  // (table cells, captions, callout titles, code, chart UI) are never selected.
+  @each $size in blocks.$text-sizes {
+    @container style(--size-context: #{$size}) {
+      .content-layout > .content-layout__block--prose[data-content-layout-slot="prose"] > .typography-composition[data-composition-format="prose"],
+      .content-layout > .content-layout__section > .content-layout__block--prose[data-content-layout-slot="prose"] > .typography-composition[data-composition-format="prose"] {
+        @each $rank in (h1, h2, h3, h4) {
+          > #{$rank} { @include blocks.text($rank, $size); }
+        }
+
+        > :is(p, ol, ul), :is(ol, ul) > li {
+          @include blocks.text(body, $size, $foreground: false);
+        }
+      }
+    }
+  }
+
+  // A narrow layout relaxes block, H3-before and H4-before on the ladder of the
+  // size the root resolved (a size 18 layout resolves 16 here).
+  @container content-layout (width <= 600px) {
+    @each $size, $values in $narrow-rhythm {
+      @container style(--size-context: #{$size}) {
+        .content-layout > * { @include values($values); }
+      }
+    }
+  }
+}

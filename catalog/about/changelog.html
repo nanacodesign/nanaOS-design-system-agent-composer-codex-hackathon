@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/catalog/pages/about/changelog.catalog.json, CHANGELOG.md. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Changelog - nanaOS</title>
+  <meta name="description" content="Every release of the nanaos package, newest first.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+
+</head>
+<body data-page="changelog" data-catalog-group="About">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>About</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Changelog</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Changelog</h1>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Every release of the nanaos package, newest first.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="v1-0-0">
+          <h2>1.0.0</h2>
+          <p class="content-layout__intent">Released on <time datetime="2026-12-04">4 December 2026</time>.</p>
+          <p>The first open-source release of nanaOS, under the MIT License.</p>
+          <h3>Components</h3>
+          <p>33 components, each shipped as a custom element (<code>nanaos/web-components/&lt;tag&gt;</code>) and as a React wrapper (<code>nanaos/react</code>):</p>
+          <ul>
+            <li>Accordion, Binary Selector, Breadcrumb, Button, Calendar, Callout, Card, Card Grid, Checkbox, Chip, Combobox, Drawer, Dropdown Menu, Field, Hover Card, Icon, Input, List, Pagination, Popover, Progress, Radio, Select, Spinner, Switch, Table, Table of Contents, Tabs, Tag, Textarea, Toast, Toggle, Tooltip.</li>
+            <li>Button Group, Chip Group, Field Set, Radio Group and Toggle Group are documented on the page of their member component.</li>
+          </ul>
+          <h3>Patterns</h3>
+          <p>7 patterns that compose components into larger regions:</p>
+          <ul>
+            <li>Carousel, Footer, Header, Lightbox, Search Dialog, Subscribe, Worksheet.</li>
+          </ul>
+          <h3>Foundations</h3>
+          <ul>
+            <li>Accessibility, Base, Color (primitives and semantics) and Typography (primitives and semantics).</li>
+            <li>Design tokens as CSS custom properties (<code>nanaos/css/tokens</code>) and as W3C Design Tokens JSON (<code>nanaos/contracts/tokens</code>).</li>
+          </ul>
+          <h3>Package</h3>
+          <ul>
+            <li>Stylesheets: <code>nanaos/css</code> (every layer, from <code>nanaos.reset</code> to <code>nanaos.patterns</code>), <code>nanaos/css/min</code>, <code>nanaos/css/tokens</code>, <code>nanaos/css/reset</code>, <code>nanaos/css/fonts</code>, <code>nanaos/css/patterns</code> and <code>nanaos/css/media-scrim</code>, plus the SCSS sources under <code>nanaos/scss/*</code>.</li>
+            <li>JSON contracts for tokens, components, patterns, constraints, taxonomy, recommendations, motion and the media scrim (<code>nanaos/contracts/*</code>), with their JSON Schemas (<code>nanaos/schemas/*</code>).</li>
+            <li><code>nanaos/brand</code>: colour parsing and the brand colour engine behind the <code>--brand-color-*</code> tokens.</li>
+            <li>Command-line tools: <code>nanaos-icons</code> builds and checks a project's Material Symbols subset, and <code>nanaos-check-tokens</code> flags product code that paints with colour primitives instead of semantic tokens.</li>
+            <li>The Geist and Geist Mono fonts (<code>nanaos/css/fonts</code>), the Material Symbols Outlined subset the components draw, and placeholder media for examples (<code>nanaos/assets/placeholders/*</code>).</li>
+            <li>The package also ships the elements these components and patterns render internally, such as <code>n-dialog</code> and <code>n-media</code>. They have no catalog page yet.</li>
+          </ul>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#v1-0-0"><span class="list__item-label">1.0.0</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+// =============================================================================
+// Avatar Component
+// shadcn/Base UI anatomy: Root, Image, Fallback, Badge.
+// Parts use nanaOS BEM classes.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+
+.avatar {
+  @include typography.label-14-style;
+
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 auto;
+  grid-template: "stack" var(--track-full) / var(--track-full);
+  place-items: center;
+  width: var(--dimension-32);
+  height: var(--dimension-32);
+  border-radius: var(--border-radius-circular);
+  background: var(--background-default);
+  color: var(--foreground-dim1);
+  vertical-align: middle;
+  user-select: none;
+}
+
+.avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  // border: var(--border-width-1) solid var(--border-a20);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+// ── Sizes ─────────────────────────────────────────────────────
+// One map of the six dimensions. An explicit size keys on its marker; an
+// omitted avatar reads the text context through the dimension map, 24 at 14,
+// 32 at 16 (the base above) and 44 at 18, and never sets a context itself.
+$avatar-sizes: (
+  "16": (dimension: var(--dimension-16), type: "label-12"),
+  "24": (dimension: var(--dimension-24), type: "label-12"),
+  "32": (dimension: var(--dimension-32), type: "label-14"),
+  "44": (dimension: var(--dimension-44), type: "label-16"),
+  "72": (dimension: var(--dimension-72), type: "label-24"),
+  "80": (dimension: var(--dimension-80), type: "label-24"),
+);
+$avatar-context-map: ("14": "24", "18": "44");
+
+@mixin avatar-size($size) {
+  $values: map.get($avatar-sizes, $size);
+
+  @include meta.apply(meta.get-mixin("#{map.get($values, type)}-style", "typography"));
+
+  width: map.get($values, dimension);
+  height: map.get($values, dimension);
+}
+
+@each $size in ("16", "24", "44", "72", "80") {
+  .avatar[data-size="#{$size}"] { @include avatar-size($size); }
+}
+
+@each $context, $size in $avatar-context-map {
+  @container style(--size-context: #{$context}) {
+    .avatar:not([data-size]) { @include avatar-size($size); }
+  }
+}
+
+.avatar__image,
+.avatar__fallback {
+  grid-area: stack;
+  width: var(--container-full);
+  height: var(--container-full);
+  border-radius: inherit;
+}
+
+.avatar__image {
+  display: block;
+  aspect-ratio: 1;
+  object-fit: cover;
+  opacity: 1;
+  transition: opacity var(--enter-150);
+}
+
+// The picture is hidden for its whole loading step (data-starting-style) and
+// appears once when it has loaded, fading in on --enter-150. A picture that
+// fails was never visible, so it leaves with no exit.
+.avatar__image[data-starting-style] {
+  opacity: 0;
+}
+
+.avatar__fallback {
+  @include typography.label-14-style;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  // The root owns the fill; the fallback takes it, so a composing slot such as
+  // Card's leading that tints the root is not covered by a second fill.
+  background: inherit;
+  color: var(--foreground-dim1);
+  text-transform: uppercase;
+}
+
+@each $size in ("16", "24", "44", "72", "80") {
+  .avatar[data-size="#{$size}"] .avatar__fallback {
+    @include meta.apply(meta.get-mixin("#{map.get($avatar-sizes, $size, type)}-style", "typography"));
+  }
+}
+
+@each $context, $size in $avatar-context-map {
+  @container style(--size-context: #{$context}) {
+    .avatar:not([data-size]) .avatar__fallback {
+      @include meta.apply(meta.get-mixin("#{map.get($avatar-sizes, $size, type)}-style", "typography"));
+    }
+  }
+}
+
+.avatar__image[hidden],
+.avatar__fallback[hidden] {
+  display: none;
+}
+
+// Avatar is a badge anchor. It composes <n-badge> as a direct child
+// and supplies the --badge-* contract per size. Geometry and tone live in
+// _badge.scss / _badge.tokens.scss; the avatar only sizes and nudges the badge.
+//
+// data-size="16" is dot-only: it is too small to host an icon/number/text pill,
+// so non-dot composed badges are hidden at that size (open question 7c).
+.avatar > .badge {
+  --badge-size-dot: var(--dimension-10);
+  --badge-size-pill: var(--dimension-16);
+  --badge-content-size: var(--dimension-10);
+}
+
+// The badge contract per size, from the same map as the frame: an explicit
+// size keys on its marker, an omitted avatar takes the mapped context's values
+// (24 at 14, 44 at 18); 32 is the base above.
+$avatar-badge: (
+  "16": (dot: var(--dimension-6)),
+  "24": (dot: var(--dimension-8), pill: var(--dimension-12), content: var(--dimension-8)),
+  "44": (dot: var(--dimension-12), pill: var(--dimension-20), content: var(--dimension-12), offset: var(--dimension-1)),
+  "72": (dot: var(--dimension-16), pill: var(--dimension-24), content: var(--dimension-16), offset: var(--spacing-2)),
+  "80": (dot: var(--dimension-20), pill: var(--dimension-32), content: var(--dimension-20), offset: var(--spacing-2)),
+);
+
+@mixin avatar-badge($size) {
+  $values: map.get($avatar-badge, $size);
+
+  --badge-size-dot: #{map.get($values, dot)};
+  @if map.has-key($values, pill) { --badge-size-pill: #{map.get($values, pill)}; }
+  @if map.has-key($values, content) { --badge-content-size: #{map.get($values, content)}; }
+  @if map.has-key($values, offset) {
+    --badge-offset-x: #{map.get($values, offset)};
+    --badge-offset-y: #{map.get($values, offset)};
+  }
+}
+
+@each $size in ("16", "24", "44", "72", "80") {
+  .avatar[data-size="#{$size}"] > .badge { @include avatar-badge($size); }
+}
+
+@each $context, $size in $avatar-context-map {
+  @container style(--size-context: #{$context}) {
+    .avatar:not([data-size]) > .badge { @include avatar-badge($size); }
+  }
+}
+
+.avatar[data-size="16"] > .badge:not([data-kind="dot"]) {
+  display: none;
+}
+
+.avatar[data-size="24"] > .badge:not([data-kind="dot"]),
+.avatar[data-size="32"] > .badge:not([data-kind="dot"]),
+.avatar[data-size="44"] > .badge:not([data-kind="dot"]),
+.avatar[data-size="72"] > .badge:not([data-kind="dot"]),
+.avatar[data-size="80"] > .badge:not([data-kind="dot"]),
+.avatar:not([data-size]) > .badge:not([data-kind="dot"]) {
+  --badge-offset-x: var(--spacing-negative-1);
+  --badge-offset-y: var(--spacing-negative-1);
+}
+
+.avatar--trigger,
+button.avatar {
+  padding: var(--spacing-0);
+  border: 0;
+  appearance: none;
+  cursor: pointer;
+}
+
+.avatar--trigger:focus-visible,
+button.avatar:focus-visible {
+  outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset-2);
+}

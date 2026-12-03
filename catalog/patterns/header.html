@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/catalog/pages/patterns/header.catalog.json, src/catalog/pages/patterns/header.sections.html, src/catalog/pages/patterns/header.head.html. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Header - nanaOS</title>
+  <meta name="description" content="Top-level site landmark composing brand, destinations, and actions with shared 14 / 16 / 18 size scales and explicit responsive slot routing.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <style>
+    [data-page="patterns-header"] .recipe-playground-preview {
+      justify-self: stretch;
+      inline-size: var(--container-full);
+      max-inline-size: var(--container-full);
+      min-inline-size: var(--container-full);
+    }
+
+    [data-page="patterns-header"] .header-stage {
+      inline-size: var(--container-full);
+      min-inline-size: var(--dimension-0);
+    }
+
+    [data-page="patterns-header"] .header-playground__slot {
+      align-items: start;
+    }
+
+    [data-page="patterns-header"] .header-playground__slot-editor {
+      display: grid;
+      grid-template-columns:
+        minmax(var(--dimension-0), 1fr)
+        var(--dimension-0)
+        var(--dimension-48);
+      grid-template-areas:
+        "controls label trigger"
+        "panel panel panel";
+      min-inline-size: var(--dimension-0);
+    }
+
+    [data-page="patterns-header"] .header-playground__slot-editor > .header-playground__slot-disclosure,
+    [data-page="patterns-header"] .header-playground__slot-editor > .header-playground__slot-disclosure > .collapsible {
+      display: contents;
+    }
+
+    /* A Toggle Group keeps its intrinsic width, and Field's inline-size
+       containment hides that width from the grid, so the track minimum must
+       already fit the widest slot choice (Position). A narrower row collapses
+       to one full-width column. */
+    [data-page="patterns-header"] .header-playground__slot-editor > .header-playground__slot-controls {
+      grid-area: controls;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(var(--track-200), var(--track-full)), 1fr));
+      gap: var(--spacing-20);
+      inline-size: 100%;
+      min-inline-size: var(--dimension-0);
+    }
+
+    [data-page="patterns-header"] .header-playground__slot-editor > .header-playground__slot-disclosure > .collapsible > n-button.collapsible__trigger {
+      grid-area: trigger;
+      align-self: center;
+    }
+
+    [data-page="patterns-header"] .header-playground__slot-editor > .header-playground__slot-disclosure > .collapsible > .collapsible__panel {
+      grid-area: panel;
+      min-inline-size: var(--dimension-0);
+    }
+
+    [data-page="patterns-header"] .header-playground__slot-editor .collapsible[data-open] > .collapsible__panel {
+      margin-block-start: var(--spacing-20);
+    }
+
+    [data-page="patterns-header"] .header-playground__slot-editor > .header-playground__slot-disclosure > .collapsible > .collapsible__panel > .collapsible__content {
+      padding-inline-start: var(--spacing-0);
+      padding-inline-end: var(--spacing-0);
+    }
+
+    [data-page="patterns-header"] .header-playground__slot-editor .collapsible[data-open] .header-playground__slot-summary {
+      display: none;
+    }
+
+    [data-page="patterns-header"] .header-playground__variant-fields {
+      display: grid;
+      gap: var(--spacing-20);
+      min-inline-size: var(--dimension-0);
+    }
+
+  </style>
+  <script type="module">
+    import {
+      HEADER_PREVIEW_STATE_VERSION,
+      headerPreviewPrompt,
+      mountHeaderPreview,
+      renderHeaderPreviewMarkup,
+    } from "../../src/patterns/header/header.preview-runtime.js";
+
+    import {
+      normalizePatternChildSlots,
+      renderPatternContentSlotsControl,
+      syncPatternContentSlotsControl,
+    } from "../../src/patterns/content-slot-controls.mjs";
+    import { renderPlaygroundPropGroups } from "../../src/patterns/playground/playground.mjs";
+    import {
+      renderConfigurationBoolean,
+      renderConfigurationChoice,
+      renderConfigurationField,
+      renderConfigurationFieldSet,
+    } from "../../src/patterns/configuration/configuration.mjs";
+
+    const HEADER_PLAYGROUND_SELECTOR =
+      '[data-playground-id="header-pattern-playground"]';
+
+    const slotTypes = {
+      logo: "Logo",
+      "menu-list": "Menu list",
+      button: "Button",
+      search: "Search",
+      "audience-selector": "Audience selector",
+      "theme-selector": "Theme selector",
+      "volume-selector": "Volume selector",
+    };
+
+    const positions = {
+      left: "Left",
+      center: "Center",
+      right: "Right",
+    };
+
+    const binarySelectorVariants = [
+      {
+        key: "surface",
+        label: "Surface",
+        value: "transparent",
+        items: "Outlined:outlined|Transparent:transparent",
+      },
+      {
+        key: "slots",
+        label: "slots",
+        value: "start-icon",
+        control: "content-slots",
+      },
+      {
+        key: "size",
+        label: "Size",
+        value: "14",
+        items: "14:14|16:16|18:18",
+      },
+      {
+        key: "shape",
+        label: "Shape",
+        value: "round",
+        items: "Round:round|Rectangle:rectangle",
+      },
+    ];
+
+    const audienceSelectorVariants = [
+      ...binarySelectorVariants,
+      {
+        key: "prompt",
+        label: "Prompt",
+        value: "none",
+        items: "Question:question|None:none",
+      },
+    ];
+
+    const variantDefinitions = {
+      logo: [
+        {
+          key: "logoStyle",
+          label: "Logo style",
+          value: "wordmark",
+          items: "Wordmark:wordmark|Mark only:mark",
+        },
+      ],
+      "menu-list": [
+        {
+          key: "surface",
+          label: "Surface",
+          value: "transparent",
+          items: "Filled:filled|Outlined:outlined|Transparent:transparent",
+        },
+        {
+          key: "size",
+          label: "Size",
+          value: "14",
+          items: "14:14|16:16",
+        },
+        {
+          key: "shape",
+          label: "Shape",
+          value: "round",
+          items: "Round:round|Rectangle:rectangle",
+        },
+        {
+          key: "selectionIndicator",
+          label: "Selection indicator",
+          value: "line",
+          items: "Line:line|Block:block|Brand primary:brand-primary",
+        },
+      ],
+      button: [
+        {
+          key: "surface",
+          label: "Surface",
+          value: "outlined",
+          items: "Filled:filled|Outlined:outlined|Transparent:transparent",
+        },
+        {
+          key: "size",
+          label: "Size",
+          value: "14",
+          items: "14:14|16:16|18:18",
+        },
+        {
+          key: "shape",
+          label: "Shape",
+          value: "round",
+          items: "Round:round|Rectangle:rectangle",
+        },
+        {
+          key: "slots",
+          label: "slots",
+          value: "label",
+          control: "content-slots",
+        },
+        {
+          key: "label",
+          label: "Label",
+          value: "Get started",
+          control: "textarea",
+        },
+        ...["startIcon", "endIcon", "icon"].map((key) => ({ key, label: key === "icon" ? "icon" : key === "startIcon" ? "start-icon" : "end-icon", value: "arrow_forward", control: "textarea" })),
+      ],
+      search: [
+        {
+          key: "surface",
+          label: "Surface",
+          value: "transparent",
+          items: "Filled:filled|Outlined:outlined|Transparent:transparent",
+        },
+        {
+          key: "size",
+          label: "Size",
+          value: "14",
+          items: "14:14|16:16",
+        },
+        {
+          key: "shape",
+          label: "Shape",
+          value: "round",
+          items: "Round:round",
+        },
+      ],
+      "audience-selector": audienceSelectorVariants,
+      "theme-selector": binarySelectorVariants,
+      "volume-selector": binarySelectorVariants,
+    };
+
+    const mobilePlacements = {
+      header: "Header",
+      menu: "Menu",
+    };
+
+    const headerSizeItems = "14:14|16:16|18:18";
+    const headerSizes = new Set(["14", "16", "18"]);
+    const normalizeHeaderSize = (value) =>
+      headerSizes.has(String(value)) ? String(value) : "14";
+    const sizeForSlotType = (type, size) =>
+      size === "18" && (type === "menu-list" || type === "search") ? "16" : size;
+
+    const mobilePlacementItems = "Header:header|Menu:menu";
+
+    const defaultMobilePlacementFor = (type) =>
+      type === "logo" || type === "button" ? "header" : "menu";
+
+    const normalizeMobilePlacement = (type, value) => {
+      if (type === "logo") return "header";
+      return mobilePlacements[value] ? value : defaultMobilePlacementFor(type);
+    };
+
+    const defaultSlots = [
+      {
+        key: "slot-1",
+        type: "logo",
+        position: "left",
+        mobilePlacement: "header",
+        variants: { logoStyle: "wordmark" },
+      },
+      {
+        key: "slot-2",
+        type: "menu-list",
+        position: "center",
+        mobilePlacement: "menu",
+        variants: { surface: "transparent", size: "14", shape: "round", selectionIndicator: "line" },
+      },
+      {
+        key: "slot-3",
+        type: "search",
+        position: "right",
+        mobilePlacement: "menu",
+        variants: { surface: "transparent", size: "14", shape: "round" },
+      },
+      {
+        key: "slot-4",
+        type: "audience-selector",
+        position: "right",
+        mobilePlacement: "menu",
+        variants: { surface: "transparent", slots: "start-icon", prompt: "none", size: "14", shape: "round" },
+      },
+      {
+        key: "slot-5",
+        type: "theme-selector",
+        position: "right",
+        mobilePlacement: "menu",
+        variants: { surface: "transparent", slots: "start-icon", size: "14", shape: "round" },
+      },
+      {
+        key: "slot-6",
+        type: "button",
+        position: "right",
+        mobilePlacement: "menu",
+        variants: { surface: "transparent", size: "14", shape: "round", slots: "label" },
+      },
+      {
+        key: "slot-7",
+        type: "button",
+        position: "right",
+        mobilePlacement: "header",
+        variants: { surface: "outlined", size: "14", shape: "round", slots: "label" },
+      },
+      {
+        key: "slot-8",
+        type: "button",
+        position: "right",
+        mobilePlacement: "menu",
+        variants: { surface: "filled", size: "14", shape: "round", slots: "label start-icon" },
+      },
+    ];
+
+    const contentItems = [
+      "Logo:logo",
+      "Menu list:menu-list",
+      "Button:button",
+      "Search:search",
+      "Audience selector:audience-selector",
+      "Theme selector:theme-selector",
+      "Volume selector:volume-selector",
+    ].join("|");
+
+    const positionItems = "Left:left|Center:center|Right:right";
+
+    // Configuration choices show the literal value each item submits.
+    const choiceValues = (items) => items.split("|").map((item) => item.slice(item.lastIndexOf(":") + 1));
+
+    const readSelectValue = (control, fallback = "") => {
+      const value = control?.value;
+      if (value !== undefined && value !== null && String(value).trim()) {
+        return String(value);
+      }
+      return control?.getAttribute("value") || fallback;
+    };
+
+    const readFieldValue = (control, fallback = "") => {
+      if (control?.matches?.("[data-pattern-content-slots]")) return syncPatternContentSlotsControl(control);
+      if (control?.matches?.('input[type="checkbox"]')) return control.checked ? "true" : "false";
+      if (control?.matches?.("n-textarea")) {
+        const textarea = control.querySelector("textarea");
+        if (textarea) return textarea.value;
+      }
+      return readSelectValue(control, fallback);
+    };
+
+    const escapeHtml = (value) =>
+      String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[character]);
+
+    const replaceCodeText = (surface, text) => {
+      if (!surface) return;
+      const replacement = document.createElement("n-code");
+      [...surface.attributes].forEach(({ name, value }) => {
+        if (name !== "class" || !value.includes("hydrated")) {
+          replacement.setAttribute(name, value);
+          return;
+        }
+        const classes = value
+          .split(/\s+/)
+          .filter((className) => className && className !== "hydrated");
+        if (classes.length) replacement.className = classes.join(" ");
+      });
+      replacement.appendChild(document.createTextNode(text));
+      surface.replaceWith(replacement);
+    };
+
+    const defaultsFor = (type) =>
+      Object.fromEntries(
+        (variantDefinitions[type] || []).map(({ key, value }) => [key, value]),
+      );
+
+    const valuesFor = (row, type, reset = false) => {
+      if (reset) return defaultsFor(type);
+      try {
+        const saved = row.dataset.variantValues ? JSON.parse(row.dataset.variantValues) : {};
+        const values = { ...defaultsFor(type), ...saved };
+        if (type === "button" || type.endsWith("-selector")) {
+          values.slots = normalizePatternChildSlots(type === "button" ? "button" : "binary-selector", values.slots);
+        }
+        return values;
+      } catch (_) {
+        return defaultsFor(type);
+      }
+    };
+
+    const renderVariantFields = (row, type, reset = false) => {
+      const target = row.querySelector("[data-slot-variant-fields]");
+      if (!target) return;
+      const definitions = variantDefinitions[type] || [];
+      const values = valuesFor(row, type, reset);
+      const title = `${slotTypes[type] || "Slot"} props`;
+      row.dataset.variantValues = JSON.stringify(values);
+      // The row's disclosure names the slot, so its own props form one section
+      // titled by the content type, which changes with Content.
+      target.innerHTML = renderConfigurationFieldSet({
+        legend: title,
+        kind: "section",
+        layout: "stack",
+        content: definitions
+          .map(({ key, items, control }) => {
+            const value = values[key] ?? "";
+            if (control === "content-slots") {
+              return renderPatternContentSlotsControl(type === "button" ? "button" : "binary-selector", value);
+            }
+            if (control === "textarea") {
+              return renderConfigurationField({ label: key, content: `<n-textarea size="14" label="" show-label="false" rows="1" resize-handle="none" value="${escapeHtml(value)}" data-slot-variant="${key}"></n-textarea>` });
+            }
+            // A choice narrower than its Field wraps its cells.
+            return renderConfigurationField({
+              label: key,
+              content: renderConfigurationChoice({ options: choiceValues(items), value, attributes: { "data-slot-variant": key } }),
+            });
+          })
+          .join("\n"),
+      });
+    };
+
+    const renderSlotRow = (slot, index) => {
+      const row = document.createElement("div");
+      row.className = "list__item header-playground__slot";
+      row.dataset.reorderItem = "";
+      row.dataset.slotRow = "";
+      row.dataset.slotKey = slot.key;
+      const mobilePlacement = normalizeMobilePlacement(
+        slot.type,
+        slot.mobilePlacement,
+      );
+      // The Logo always stays in the mobile header, so its Mobile choice is disabled.
+      const mobilePlacementDisabled = slot.type === "logo";
+      row.innerHTML = `
+        <button type="button" class="list__reorder-handle icon" aria-label="Reorder Slot ${index + 1}">drag_indicator</button>
+        <div class="header-playground__slot-editor">
+          <div class="header-playground__slot-controls">
+            ${renderConfigurationField({ label: "Content", content: renderConfigurationChoice({ options: choiceValues(contentItems), value: slot.type, attributes: { "data-slot-type": true } }) })}
+            ${renderConfigurationField({ label: "Position", content: renderConfigurationChoice({ options: choiceValues(positionItems), value: slot.position, attributes: { "data-slot-position": true } }) })}
+            ${renderConfigurationField({ label: "Mobile", content: renderConfigurationChoice({ options: choiceValues(mobilePlacementItems), value: mobilePlacement, attributes: { "data-slot-mobile-placement": true, disabled: mobilePlacementDisabled } }) })}
+          </div>
+          <n-collapsible size="14" slots="icon-only" class="header-playground__slot-disclosure" label="Slot ${index + 1}">
+            <div class="header-playground__variant-fields" data-slot-variant-fields></div>
+          </n-collapsible>
+        </div>`;
+      row.dataset.variantValues = JSON.stringify(slot.variants || {});
+      renderVariantFields(row, slot.type);
+      return row;
+    };
+
+    const syncMobilePlacementControl = (row, type, reset = false) => {
+      const control = row.querySelector("[data-slot-mobile-placement]");
+      if (!control) return;
+      const value = normalizeMobilePlacement(
+        type,
+        reset ? defaultMobilePlacementFor(type) : readSelectValue(control),
+      );
+      control.value = value;
+      control.setAttribute("value", value);
+      control.disabled = type === "logo";
+      control.toggleAttribute("disabled", type === "logo");
+    };
+
+    const renderControls = (builder) => {
+      builder.className = "configuration__fields field-group";
+      builder.dataset.variant = "slot-builder";
+      builder.innerHTML = renderPlaygroundPropGroups([
+        {
+          title: "Header Props",
+          content: [
+            renderConfigurationField({
+              label: "appearance",
+              content: renderConfigurationChoice({ options: ["neutral", "brand"], value: "neutral", attributes: { "data-prop": "appearance", "data-header-appearance": true } }),
+            }),
+            renderConfigurationField({
+              label: "items",
+              description: "Slot numbers follow the current order. Reordering keeps each slot content and props together; changing items activates the first N slots and deactivates the rest from the end.",
+              descriptionPlacement: "tooltip",
+              content: renderConfigurationChoice({
+                options: defaultSlots.map((_, index) => String(index + 1)),
+                value: "7",
+                attributes: { "data-prop": "slotCount", "data-header-slot-count": true },
+              }),
+            }),
+            renderConfigurationField({
+              label: "data-size",
+              content: renderConfigurationChoice({ options: choiceValues(headerSizeItems), value: "14", attributes: { "data-prop": "size", "data-header-size": true } }),
+            }),
+            renderConfigurationField({
+              label: "data-scroll",
+              content: renderConfigurationChoice({ options: ["away", "fixed", "retract"], value: "retract", defaultValue: "away", attributes: { "data-prop": "scroll", "data-header-scroll": true } }),
+            }),
+            renderConfigurationBoolean({ label: "data-border", attributes: { "data-prop": "border", "data-header-border": true } }),
+            renderConfigurationBoolean({ label: "data-background", attributes: { "data-prop": "background", "data-header-background": true } }),
+            renderConfigurationBoolean({ label: "data-adaptive-contrast", attributes: { "data-prop": "adaptiveContrast", "data-header-adaptive-contrast": true } }),
+          ].join("\n"),
+        },
+        {
+          title: "Slot Props",
+          content: `<n-list size="14" label="Header slots" reorder-handle="visible" data-header-slot-list>
+            ${defaultSlots.map((slot, index) => renderSlotRow(slot, index).outerHTML).join("")}
+            <p class="list__sortable-status" aria-live="polite" data-reorder-status></p>
+          </n-list>`,
+        },
+      ]);
+    };
+
+    const iconMarkup = (name) =>
+      `<span class="button__icon" aria-hidden="true"><span class="icon">${name}</span></span>`;
+
+    const iconOnlyTooltipMarkup = ({ label, description, shortcut, trigger, attributes = "" }) => {
+      const value = shortcut
+        ? `<n-tag slots="label" class="tooltip__tag" size="14" shape="rectangle">${shortcut}</n-tag>`
+        : `<span class="tooltip__value">Click</span>`;
+      return `<n-tooltip slots="label" side="bottom" label="${label}"${attributes}>
+        <span class="tooltip__list">
+          <span class="tooltip__row"><span class="tooltip__label">${description}</span>${value}</span>
+        </span>
+        ${trigger}
+      </n-tooltip>`;
+    };
+
+    const syncAudienceTooltip = (selector, value = selector.value) => {
+      const label = selector
+        .closest("n-tooltip")
+        ?.querySelector("[data-audience-tooltip-label]");
+      if (label) label.textContent = value === "human" ? "Switch to Agent" : "Switch to Human";
+    };
+
+    const syncAudiencePrompt = (selector, value = selector.value) => {
+      const prompt = selector
+        .closest(".header__audience")
+        ?.querySelector("[data-audience-prompt]");
+      if (prompt) prompt.textContent = value === "human" ? "Are you an agent?" : "Are you human?";
+    };
+
+    const syncAudienceControl = (selector, value = selector.value) => {
+      syncAudienceTooltip(selector, value);
+      syncAudiencePrompt(selector, value);
+    };
+
+    const initAudienceTooltips = (root) => {
+      root.querySelectorAll("n-binary-selector[data-audience-selector]").forEach((selector) => {
+        syncAudienceControl(selector);
+        if (selector.dataset.audienceTooltipReady === "true") return;
+        selector.dataset.audienceTooltipReady = "true";
+        selector.addEventListener("binary-selector-change", (event) => {
+          syncAudienceControl(selector, event.detail?.value);
+        });
+      });
+    };
+
+    const syncThemeTooltip = (selector, value = selector.value) => {
+      const label = selector
+        .closest("n-tooltip")
+        ?.querySelector("[data-theme-tooltip-label]");
+      if (label) label.textContent = value === "dark" ? "Switch light" : "Switch dark";
+    };
+
+    const initThemeTooltips = (root) => {
+      root.querySelectorAll("n-binary-selector[data-theme-selector]").forEach((selector) => {
+        syncThemeTooltip(selector);
+        if (selector.dataset.themeTooltipReady === "true") return;
+        selector.dataset.themeTooltipReady = "true";
+        selector.addEventListener("binary-selector-change", (event) => {
+          syncThemeTooltip(selector, event.detail?.value);
+        });
+      });
+    };
+
+    const syncDisclosureSelectorPeers = (
+      header,
+      selector,
+      source,
+      value,
+      syncTooltip,
+    ) => {
+      header.querySelectorAll(selector).forEach((peer) => {
+        if (peer !== source && peer.value !== value) {
+          peer.value = value;
+        }
+        syncTooltip(peer, value);
+      });
+    };
+
+    const initHeaderDisclosures = (root = document) => {
+      root.querySelectorAll?.(".header").forEach((header) => {
+        const initialize = () => {
+          // An adopting n-header already mounts this behaviour; binding it again
+          // would toggle the Drawer twice per press.
+          if (!header.isConnected || header.closest("n-header") || header.dataset.headerDisclosureReady === "true") return;
+          const drawer = header.querySelector("n-drawer[data-header-disclosure]");
+          const triggers = [...header.querySelectorAll("[data-header-disclosure-trigger]")];
+          if (!drawer || triggers.length === 0) return;
+
+          header.dataset.headerDisclosureReady = "true";
+          let responsiveObserver;
+          const embeddedDrawer = drawer.hasAttribute("data-header-playground-drawer");
+          const embeddedFrame = header.closest(".header-stage");
+          const ownerWindow = header.ownerDocument.defaultView;
+          let embeddedWindow;
+          const disclosureOwnerSelector = `[data-header-disclosure-owner="${drawer.id}"]`;
+          const findEmbeddedViewport = () => {
+            const candidates = [...document.querySelectorAll(".drawer-viewport")].filter((viewport) =>
+              viewport.querySelector(disclosureOwnerSelector),
+            );
+            return (
+              candidates.find((viewport) => viewport.hasAttribute("data-header-embedded")) ||
+              candidates.find((viewport) => drawer.contains(viewport)) ||
+              candidates.find(
+                (viewport) =>
+                  viewport.hasAttribute("data-open") || viewport.hasAttribute("data-ending-style"),
+              ) ||
+              candidates.at(-1)
+            );
+          };
+          const clearEmbeddedViewport = (viewport) => {
+            viewport?.removeAttribute("data-header-embedded");
+            viewport?.style.removeProperty("position");
+            viewport?.style.removeProperty("inset");
+          };
+          const syncEmbeddedViewport = (attempt = 0) => {
+            if (!embeddedDrawer || !embeddedFrame || !ownerWindow || !drawer.open) return;
+            const viewport = findEmbeddedViewport();
+            if (!viewport) {
+              if (attempt < 4) {
+                ownerWindow.requestAnimationFrame(() => syncEmbeddedViewport(attempt + 1));
+              }
+              return;
+            }
+            const rect = embeddedFrame.getBoundingClientRect();
+            if (rect.width <= 0 || rect.height <= 0) return;
+            const left = Math.max(0, rect.left);
+            const top = Math.max(0, rect.top);
+            const right = Math.max(0, ownerWindow.innerWidth - Math.min(ownerWindow.innerWidth, rect.right));
+            const bottom = Math.max(0, ownerWindow.innerHeight - Math.min(ownerWindow.innerHeight, rect.bottom));
+            viewport.setAttribute("data-header-embedded", "");
+            viewport.style.position = "fixed";
+            viewport.style.inset = `${top}px ${right}px ${bottom}px ${left}px`;
+          };
+          const syncEmbeddedViewportGeometry = () => syncEmbeddedViewport();
+          const clearEmbeddedViewportAfterClose = (attempt = 0) => {
+            if (drawer.open) return;
+            const viewport = findEmbeddedViewport();
+            if (!viewport) return;
+            if (
+              (viewport.hasAttribute("data-ending-style") || viewport.hasAttribute("data-open")) &&
+              attempt < 60
+            ) {
+              ownerWindow?.requestAnimationFrame(() => clearEmbeddedViewportAfterClose(attempt + 1));
+              return;
+            }
+            clearEmbeddedViewport(viewport);
+          };
+          const observeEmbeddedViewport = () => {
+            if (!embeddedDrawer || !embeddedFrame || !ownerWindow) return;
+            syncEmbeddedViewport();
+            if (embeddedWindow) return;
+            embeddedWindow = ownerWindow;
+            embeddedWindow.addEventListener("resize", syncEmbeddedViewportGeometry);
+            embeddedWindow.addEventListener("scroll", syncEmbeddedViewportGeometry, true);
+          };
+          const stopObservingEmbeddedViewport = () => {
+            if (!embeddedWindow) return;
+            embeddedWindow.removeEventListener("resize", syncEmbeddedViewportGeometry);
+            embeddedWindow.removeEventListener("scroll", syncEmbeddedViewportGeometry, true);
+            embeddedWindow = undefined;
+            clearEmbeddedViewportAfterClose();
+          };
+          const syncExpanded = (open = drawer.open) => {
+            triggers.forEach((trigger) => trigger.setAttribute("aria-expanded", String(open)));
+          };
+          const syncResponsiveDisclosure = () => {
+            const mobileRoutedAction = [
+              ...header.querySelectorAll('[data-mobile-placement="menu"]'),
+            ].find((element) => !element.matches(".header__nav"));
+            const isMobile = mobileRoutedAction
+              ? getComputedStyle(mobileRoutedAction).display === "none"
+              : false;
+            document
+              .querySelectorAll(`[data-header-disclosure-owner="${drawer.id}"]`)
+              .forEach((content) => content.toggleAttribute("data-header-mobile", isMobile));
+          };
+          const observeResponsiveDisclosure = () => {
+            syncResponsiveDisclosure();
+            if (responsiveObserver || typeof ResizeObserver !== "function") return;
+            responsiveObserver = new ResizeObserver(syncResponsiveDisclosure);
+            responsiveObserver.observe(header);
+          };
+          const stopObservingResponsiveDisclosure = () => {
+            responsiveObserver?.disconnect();
+            responsiveObserver = undefined;
+          };
+          triggers.forEach((trigger) => {
+            trigger.addEventListener("click", () => {
+              if (!drawer.open) syncResponsiveDisclosure();
+              drawer.open = !drawer.open;
+              syncExpanded(drawer.open);
+            });
+          });
+          header.querySelectorAll("[data-header-disclosure-link]").forEach((link) => {
+            link.addEventListener("click", () => {
+              drawer.open = false;
+            });
+          });
+          drawer.addEventListener("drawer-change", (event) => {
+            const open = event.detail?.open;
+            syncExpanded(open);
+            if (open) {
+              observeResponsiveDisclosure();
+              observeEmbeddedViewport();
+            } else {
+              stopObservingResponsiveDisclosure();
+              stopObservingEmbeddedViewport();
+            }
+          });
+          header.querySelectorAll("n-binary-selector[data-audience-selector]").forEach((selector) => {
+            if (selector.dataset.headerDisclosurePairReady === "true") return;
+            selector.dataset.headerDisclosurePairReady = "true";
+            selector.addEventListener("binary-selector-change", (event) => {
+              syncDisclosureSelectorPeers(
+                header,
+                "n-binary-selector[data-audience-selector]",
+                selector,
+                event.detail?.value,
+                syncAudienceControl,
+              );
+            });
+          });
+          header.querySelectorAll("n-binary-selector[data-theme-selector]").forEach((selector) => {
+            if (selector.dataset.headerDisclosurePairReady === "true") return;
+            selector.dataset.headerDisclosurePairReady = "true";
+            selector.addEventListener("binary-selector-change", (event) => {
+              syncDisclosureSelectorPeers(
+                header,
+                "n-binary-selector[data-theme-selector]",
+                selector,
+                event.detail?.value,
+                syncThemeTooltip,
+              );
+            });
+          });
+          syncExpanded();
+          if (drawer.open) {
+            observeResponsiveDisclosure();
+            observeEmbeddedViewport();
+          }
+        };
+
+        if (customElements.get("n-drawer")) {
+          initialize();
+        } else {
+          customElements.whenDefined("n-drawer").then(initialize);
+        }
+      });
+    };
+
+    const readBrandOrbitDuration = (brand) => {
+      const motionValue = getComputedStyle(brand)
+        .getPropertyValue("--emphasis-500")
+        .trim()
+        .split(/\s+/, 1)[0];
+      const value = Number.parseFloat(motionValue);
+      if (!Number.isFinite(value)) return 0;
+      if (motionValue.endsWith("ms")) return value;
+      if (motionValue.endsWith("s")) return value * 1000;
+      return 0;
+    };
+
+    const initHeaderBrandOrbit = (root = document) => {
+      root.querySelectorAll?.(".header__brand").forEach((brand) => {
+        if (brand.dataset.brandOrbitReady === "true") return;
+        const svg = brand.querySelector(".header__brand-mark");
+        const square = svg?.querySelector(".header__brand-shape--square");
+        const circles = svg
+          ? [...svg.querySelectorAll(".header__brand-shape--circle")]
+          : [];
+        if (!svg || !square || circles.length === 0) return;
+
+        const initial = {
+          squareX: square.getAttribute("x"),
+          squareY: square.getAttribute("y"),
+          circleCx: circles[0].getAttribute("cx"),
+          circleCy: circles[0].getAttribute("cy"),
+        };
+        const squareWidth = Number(square.getAttribute("width"));
+        const squareHeight = Number(square.getAttribute("height"));
+        const squareCenterX = Number(initial.squareX) + squareWidth / 2;
+        const squareCenterY = Number(initial.squareY) + squareHeight / 2;
+        const circleCenterX = Number(initial.circleCx);
+        const circleCenterY = Number(initial.circleCy);
+        const orbitCenterX = 32;
+        const orbitCenterY = 36;
+        const squareRadius = Math.hypot(
+          squareCenterX - orbitCenterX,
+          squareCenterY - orbitCenterY,
+        );
+        const circleRadius = Math.hypot(
+          circleCenterX - orbitCenterX,
+          circleCenterY - orbitCenterY,
+        );
+        const startAngle = Math.atan2(
+          squareCenterY - orbitCenterY,
+          squareCenterX - orbitCenterX,
+        );
+        if (
+          ![squareWidth, squareHeight, squareRadius, circleRadius, startAngle].every(
+            Number.isFinite,
+          )
+        ) {
+          return;
+        }
+
+        const setOrbit = (progress) => {
+          if (progress >= 1) {
+            square.setAttribute("x", initial.squareX);
+            square.setAttribute("y", initial.squareY);
+            circles.forEach((circle) => {
+              circle.setAttribute("cx", initial.circleCx);
+              circle.setAttribute("cy", initial.circleCy);
+            });
+            return;
+          }
+          const angle = startAngle + progress * Math.PI * 2;
+          const squareX =
+            orbitCenterX + Math.cos(angle) * squareRadius - squareWidth / 2;
+          const squareY =
+            orbitCenterY + Math.sin(angle) * squareRadius - squareHeight / 2;
+          const circleX =
+            orbitCenterX + Math.cos(angle + Math.PI / 2) * circleRadius;
+          const circleY =
+            orbitCenterY + Math.sin(angle + Math.PI / 2) * circleRadius;
+          square.setAttribute("x", squareX.toString());
+          square.setAttribute("y", squareY.toString());
+          circles.forEach((circle) => {
+            circle.setAttribute("cx", circleX.toString());
+            circle.setAttribute("cy", circleY.toString());
+          });
+        };
+
+        let frame = 0;
+        const play = () => {
+          if (frame) cancelAnimationFrame(frame);
+          setOrbit(0);
+          // Six emphasis intervals make the identity orbit approximately three seconds.
+          const duration = readBrandOrbitDuration(brand) * 6;
+          if (duration <= 0) {
+            setOrbit(1);
+            return;
+          }
+          const startedAt = performance.now();
+          const tick = (now) => {
+            const progress = Math.min(1, (now - startedAt) / duration);
+            setOrbit(progress);
+            if (progress < 1) {
+              frame = requestAnimationFrame(tick);
+            } else {
+              frame = 0;
+            }
+          };
+          frame = requestAnimationFrame(tick);
+        };
+
+        brand.dataset.brandOrbitReady = "true";
+        brand.addEventListener("pointerenter", play);
+        brand.addEventListener("focusin", play);
+      });
+    };
+
+    const fieldFromRow = (row, number) => {
+      const type = readSelectValue(row.querySelector("[data-slot-type]"), "logo");
+      const position = readSelectValue(row.querySelector("[data-slot-position]"), "left");
+      const mobilePlacement = normalizeMobilePlacement(
+        type,
+        readSelectValue(row.querySelector("[data-slot-mobile-placement]")),
+      );
+      const variants = {};
+      row.querySelectorAll("[data-slot-variant]").forEach((control) => {
+        variants[control.dataset.slotVariant] = readFieldValue(control);
+      });
+      row.dataset.variantValues = JSON.stringify(variants);
+      return {
+        key: row.dataset.slotKey || `slot-${number}`,
+        number,
+        type: slotTypes[type] ? type : "logo",
+        position: positions[position] ? position : "left",
+        mobilePlacement,
+        variants,
+      };
+    };
+
+    const updateSummary = (row, field) => {
+      const summary = row.querySelector("[data-slot-summary]");
+      if (!summary) return;
+      const variantText = Object.entries(field.variants)
+        .map(([key, value]) => `${key}=${value}`)
+        .join(" · ");
+      summary.textContent =
+        `${slotTypes[field.type]} · ${positions[field.position]} · Mobile ${mobilePlacements[field.mobilePlacement]}${variantText ? ` · ${variantText}` : ""}`;
+    };
+
+    const initHeaderPlayground = (root = document) => {
+      initHeaderBrandOrbit(root);
+      initAudienceTooltips(root);
+      initThemeTooltips(root);
+      initHeaderDisclosures(root);
+      const playground = root.querySelector?.(HEADER_PLAYGROUND_SELECTOR);
+      if (!playground || playground.dataset.headerBuilderReady === "true") return;
+      playground.dataset.headerBuilderReady = "true";
+
+      const builder = playground.querySelector("[data-playground-controls]");
+      if (!builder) return;
+
+      renderControls(builder);
+      playground.dataset.configurationKind = "composition-builder";
+
+      const list = builder.querySelector("[data-header-slot-list]");
+      const status = builder.querySelector("[data-reorder-status]");
+      if (!list) return;
+
+      const rowContainer = (container) =>
+        container.matches?.(".list")
+          ? container
+          : container.querySelector?.(".list") || container;
+
+      const rowsIn = (container) =>
+        [...rowContainer(container).children].filter((element) =>
+          element.matches("[data-slot-row]"),
+        );
+
+      const syncSlotRowIdentity = () => {
+        rowsIn(list).forEach((row, index) => {
+          const slotNumber = index + 1;
+          row.dataset.slotNumber = String(slotNumber);
+          row.querySelector(".list__reorder-handle")?.setAttribute(
+            "aria-label",
+            `Reorder Slot ${slotNumber}`,
+          );
+          row.querySelector("n-collapsible")?.setAttribute(
+            "label",
+            `Slot ${slotNumber}`,
+          );
+        });
+      };
+
+      const activeRows = () => rowsIn(list).filter((row) => !row.hidden);
+
+      const setSelectValue = (control, value) => {
+        if (!control) return;
+        control.value = value;
+        control.setAttribute("value", value);
+      };
+
+      const applyHeaderSizeToRow = (row, size) => {
+        const sizeControl = row.querySelector('[data-slot-variant="size"]');
+        if (!sizeControl) return;
+        const type = readSelectValue(row.querySelector("[data-slot-type]"), "logo");
+        const slotSize = sizeForSlotType(type, size);
+        setSelectValue(sizeControl, slotSize);
+        const variants = valuesFor(row, type);
+        variants.size = slotSize;
+        row.dataset.variantValues = JSON.stringify(variants);
+      };
+
+      const applyHeaderSizeToSlots = (size) => {
+        rowsIn(list).forEach((row) => applyHeaderSizeToRow(row, size));
+      };
+
+      const slotCount = () => {
+        const control = builder.querySelector("[data-header-slot-count]");
+        const value = Number(readSelectValue(control, "7"));
+        return Math.max(
+          1,
+          Math.min(
+            defaultSlots.length,
+            Number.isFinite(value) ? value : defaultSlots.length,
+          ),
+        );
+      };
+
+      const reconcileActiveRows = (count) => {
+        rowsIn(list).forEach((row, index) => {
+          const isActive = index < count;
+          row.hidden = !isActive;
+          row.classList.toggle("list__item", isActive);
+          row.toggleAttribute("data-reorder-item", isActive);
+        });
+        syncSlotRowIdentity();
+      };
+
+      const readFields = (count) =>
+        activeRows().slice(0, count).map((row, index) => fieldFromRow(row, index + 1));
+
+      const readCatalogTheme = () => {
+        const documentTheme = document.documentElement.dataset.theme;
+        if (documentTheme === "light" || documentTheme === "dark") {
+          return documentTheme;
+        }
+        try {
+          const savedTheme = localStorage.getItem("catalog-theme");
+          return savedTheme === "dark" ? "dark" : "light";
+        } catch {
+          return "light";
+        }
+      };
+
+      const readHeaderPlaygroundState = () => {
+        const count = slotCount();
+        reconcileActiveRows(count);
+        const slots = readFields(count);
+        const size = normalizeHeaderSize(
+          readSelectValue(builder.querySelector("[data-header-size]"), "14"),
+        );
+        const scroll = readSelectValue(
+          builder.querySelector("[data-header-scroll]"),
+          "retract",
+        );
+        const border = builder.querySelector("[data-header-border]")?.checked
+          ? "true"
+          : "false";
+        const background = builder.querySelector("[data-header-background]")?.checked
+          ? "true"
+          : "false";
+        const adaptiveContrast = builder.querySelector("[data-header-adaptive-contrast]")?.checked === true;
+        return {
+          count,
+          slots,
+          state: {
+            version: HEADER_PREVIEW_STATE_VERSION,
+            appearance: readSelectValue(builder.querySelector("[data-header-appearance]"), "neutral"),
+            slots,
+            size,
+            scroll,
+            border,
+            background,
+            adaptiveContrast,
+            theme: readCatalogTheme(),
+          },
+        };
+      };
+
+      const updateHeaderPlaygroundOutputs = ({
+        count,
+        slots,
+        state,
+        markup,
+      }) => {
+        slots.forEach((field, index) => {
+          const row = activeRows()[index];
+          if (row) updateSummary(row, field);
+        });
+        replaceCodeText(
+          playground.querySelector('[data-code-for="header-pattern-playground"]'),
+          markup,
+        );
+        const prompt = headerPreviewPrompt(state, markup);
+        replaceCodeText(
+          playground.querySelector("[data-playground-prompt-output]"),
+          prompt,
+        );
+        if (status) {
+          status.textContent =
+            `${slots.length} active slot${slots.length === 1 ? "" : "s"}.`;
+        }
+      };
+
+      const stage = playground.querySelector("[data-playground-stage]");
+      let disposeInlinePreview = null;
+
+      const sync = () => {
+        const snapshot = readHeaderPlaygroundState();
+        const markup = renderHeaderPreviewMarkup(snapshot.state, {
+          mode: "inline",
+        });
+        if (stage) {
+          disposeInlinePreview = mountHeaderPreview(stage, snapshot.state, {
+            mode: "inline",
+          });
+        }
+        updateHeaderPlaygroundOutputs({ ...snapshot, markup });
+        stage?.dispatchEvent(new CustomEvent("catalog:playground-rendered", {
+          bubbles: true,
+          detail: {
+            livePreviewSnapshot: snapshot.state,
+            state: snapshot.state,
+            rendered: { html: markup },
+          },
+        }));
+      };
+
+      // Configuration choices are Selects or Toggle Groups (the choice rule
+      // picks by option count and length); both carry the same value contract.
+      const selectFromEvent = (event) =>
+        event.composedPath?.().find(
+          (node) => node instanceof HTMLElement && node.matches("n-select, n-toggle-group"),
+        ) ||
+        (event.target instanceof HTMLElement &&
+          event.target.closest("n-select, n-toggle-group"));
+
+      const onSelectChange = (event) => {
+        const select = selectFromEvent(event);
+        const row = select?.closest("[data-slot-row]");
+        if (select && event.detail?.value != null) {
+          select.value = event.detail.value;
+          select.setAttribute("value", event.detail.value);
+        }
+        if (select?.matches("[data-slot-type]") && row) {
+          const type = readSelectValue(select, "logo");
+          renderVariantFields(row, type, true);
+          syncMobilePlacementControl(row, type, true);
+          applyHeaderSizeToRow(
+            row,
+            normalizeHeaderSize(readSelectValue(builder.querySelector("[data-header-size]"), "14")),
+          );
+        }
+        if (select?.matches("[data-header-size]")) {
+          const size = normalizeHeaderSize(readSelectValue(select, "14"));
+          setSelectValue(select, size);
+          applyHeaderSizeToSlots(size);
+        }
+        sync();
+      };
+
+      builder.addEventListener("select-change", onSelectChange);
+      builder.addEventListener("toggle-group-change", onSelectChange);
+      const onContentInput = (event) => {
+        // A Checkbox's native input fires before its host commits and its change repeats checkbox-change; render on checkbox-change.
+        const checkbox = event.target.closest?.("n-checkbox");
+        if (checkbox && checkbox !== event.target) return;
+        const fieldset = event.target.closest?.("[data-pattern-content-slots]");
+        if (fieldset) syncPatternContentSlotsControl(fieldset, event.target);
+        sync();
+      };
+      builder.addEventListener("input", onContentInput);
+      builder.addEventListener("change", onContentInput);
+      builder.addEventListener("checkbox-change", onContentInput);
+      builder.addEventListener("switch-change", onContentInput);
+      builder.addEventListener("reorder-change", sync);
+      builder.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        const target = event.target instanceof HTMLElement ? event.target : null;
+        const item = target?.closest("[data-slot-row]");
+        const handle = target?.closest(".list__reorder-handle");
+        const rows = activeRows();
+        if (
+          !item ||
+          !handle ||
+          rows[rows.length - 1] !== item ||
+          event.key !== "ArrowDown"
+        ) {
+          return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+      });
+
+      sync();
+      let catalogTheme = readCatalogTheme();
+      const themeObserver = new MutationObserver(() => {
+        const nextTheme = readCatalogTheme();
+        if (nextTheme === catalogTheme) return;
+        catalogTheme = nextTheme;
+        sync();
+      });
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"],
+      });
+
+      let cleaned = false;
+      const cleanup = () => {
+        if (cleaned) return;
+        cleaned = true;
+        themeObserver.disconnect();
+        disposeInlinePreview?.();
+        document.removeEventListener("catalog:page-ready", cleanupWhenDetached);
+        window.removeEventListener("pagehide", cleanup);
+      };
+      const cleanupWhenDetached = () => {
+        if (!playground.isConnected) cleanup();
+      };
+      document.addEventListener("catalog:page-ready", cleanupWhenDetached);
+      window.addEventListener("pagehide", cleanup, { once: true });
+    };
+
+    const initHeaderPlaygroundWhenReady = (event) => {
+      initHeaderPlayground(event?.detail?.root || document);
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => initHeaderPlayground(), {
+        once: true,
+      });
+    } else {
+      initHeaderPlayground();
+    }
+    document.addEventListener(
+      "catalog:page-ready",
+      initHeaderPlaygroundWhenReady,
+    );
+  </script>
+</head>
+<body data-page="patterns-header" data-catalog-group="Patterns" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Patterns</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Header</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Header</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-08-18</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Try the 14, 16, and 18 Header size scales in the detached Live Preview. To test Adaptive Contrast, set Scroll to Fixed, enable the control, and scroll across the default, inverse, and brand-colored surfaces. Inspect the real responsive tiers too: above 700px keeps every slot in the Header, 700px and below moves Menu-routed navigation into the Drawer, and 400px and below moves every Menu-routed action with it.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="header" data-pattern-live-preview-pattern="header" data-pattern-live-preview-label="Header">
+          <h2>Playground</h2>
+          <p class="content-layout__intent">Compose one to eight slots at the shared 14, 16, or 18 Header size. The inline stage stays beside the controls, while Live Preview mirrors the same authored state into a real browser viewport.</p>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Header preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="header-pattern-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="authored-pattern-section" data-playground-source="src/catalog/pages/patterns/header.sections.html" data-pattern-playground-source="inline" data-playground-prompt-owner="header" data-width="720" data-lane="720" aria-label="Header playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage><n-header data-pattern-adopt>
+          <div class="header-stage" data-viewport="desktop"><header class="header header--playground" data-size="14" data-scroll="retract" data-border="false" data-playground-slot-count="7" aria-label="Header preview" data-appearance="neutral"><div class="header-playground__group" data-position="left"><a class="header__brand" href="#site-root" aria-label="nanaOS home" data-mobile-placement="header"><svg class="header__brand-mark" viewBox="14.06 23.88 37.37 37.37" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" shape-rendering="geometricPrecision"><defs><clipPath id="brand-slot-1-clip"><use href="#brand-slot-1-square" /></clipPath></defs><rect class="header__brand-shape header__brand-shape--square" id="brand-slot-1-square" width="22" height="22" x="28.032653546227777" y="38.24921824481467" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle class="header__brand-shape header__brand-shape--circle" id="brand-slot-1-circle" cx="28.466875134716087" cy="37.87537427899407" r="13" fill="currentColor" clip-path="url(#brand-slot-1-clip)"/><circle class="header__brand-shape header__brand-shape--circle" cx="28.466875134716087" cy="37.87537427899407" r="13" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="header__brand-name typography-label-14">nanaOS</span></a></div><div class="header-playground__group" data-position="center"><nav class="header__nav" aria-label="Primary navigation" data-selection-indicator="line" data-shape="round" data-mobile-placement="menu"><a class="button button--transparent button--14 button--round" href="#work" aria-current="page"><span class="button__label">Work</span></a><a class="button button--transparent button--14 button--round" href="#writing"><span class="button__label">Writing</span></a><a class="button button--transparent button--14 button--round" href="#notes"><span class="button__label">Notes</span></a><a class="button button--transparent button--14 button--round" href="#about"><span class="button__label">About</span></a></nav></div><div class="header-playground__group" data-position="right"><div class="header__actions"><n-tooltip slots="label" side="bottom" label="Search" data-mobile-placement="menu"><span class="tooltip__list"><span class="tooltip__row"><span class="tooltip__label">Open search</span><n-tag slots="label" class="tooltip__tag" size="14" shape="rectangle">⌘K</n-tag></span></span><n-button slot="trigger" surface="transparent" size="14" slots="icon-only" icon="search" aria-label="Search"></n-button></n-tooltip><div class="header__audience" data-mobile-placement="menu"><n-tooltip slots="label" side="bottom" label="Audience"><span class="tooltip__list"><span class="tooltip__row"><span class="tooltip__label"><span data-audience-tooltip-label>Switch to Human</span></span><n-tag slots="label" class="tooltip__tag" size="14" shape="rectangle">⌘A</n-tag></span></span><n-binary-selector slot="trigger" label="Audience" value="agent" display-value="next" surface="transparent" slots="start-icon" size="14" data-audience-selector options='[{"value":"agent","label":"Agent","icon":"smart_toy"},{"value":"human","label":"Human","icon":"face"}]'></n-binary-selector></n-tooltip></div><n-tooltip slots="label" side="bottom" label="Theme" data-mobile-placement="menu"><span class="tooltip__list"><span class="tooltip__row"><span class="tooltip__label"><span data-theme-tooltip-label>Switch dark</span></span><n-tag slots="label" class="tooltip__tag" size="14" shape="rectangle">⌃⌥T</n-tag></span></span><n-binary-selector slot="trigger" label="Theme" value="light" surface="transparent" slots="start-icon" size="14" data-theme-selector options='[{"value":"light","label":"Light","icon":"light_mode"},{"value":"dark","label":"Dark","icon":"dark_mode"}]'></n-binary-selector></n-tooltip><n-button slots="label" surface="transparent" size="14" data-mobile-placement="menu"><span class="button__label">Get started</span></n-button><n-button slots="label" surface="outlined" size="14" data-mobile-placement="header"><span class="button__label">Get started</span></n-button></div><div class="header__disclosure" data-header-tablet-menu data-header-mobile-menu><n-tooltip slots="label" side="left" label="Open navigation"><span class="tooltip__list"><span class="tooltip__row"><span class="tooltip__label">Open navigation</span><span class="tooltip__value">Click</span></span></span><n-button slot="trigger" surface="transparent" size="14" slots="icon-only" icon="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="header-preview-drawer" data-header-disclosure-trigger></n-button></n-tooltip></div></div><n-drawer id="header-preview-drawer" side="right" heading="Navigation" close-label="Close navigation" data-size-context="18" data-header-disclosure data-header-playground-drawer><nav class="header-disclosure__nav" aria-label="Primary navigation" data-header-disclosure-owner="header-preview-drawer"><n-list compact surface="transparent" divider-style="none" slots="label"><a class="list__item" href="#work" aria-current="page" data-header-disclosure-link data-drawer-close><span class="list__item-label">Work</span></a><a class="list__item" href="#writing" data-header-disclosure-link data-drawer-close><span class="list__item-label">Writing</span></a><a class="list__item" href="#notes" data-header-disclosure-link data-drawer-close><span class="list__item-label">Notes</span></a><a class="list__item" href="#about" data-header-disclosure-link data-drawer-close><span class="list__item-label">About</span></a></n-list></nav><n-divider class="header-disclosure__divider" data-header-disclosure-owner="header-preview-drawer"></n-divider><div class="header-disclosure__actions" data-header-disclosure-owner="header-preview-drawer"><n-list compact surface="transparent" divider-style="none" slots="label start-icon"><button class="list__item" type="button"><span class="list__item-icon icon" aria-hidden="true">search</span><span class="list__item-label">Search</span></button><div class="list__item"><span class="list__item-icon icon" aria-hidden="true">smart_toy</span><n-switch label="Agent view" checked data-content-slot="label" data-header-setting="audience"></n-switch></div><div class="list__item"><span class="list__item-icon icon" aria-hidden="true">dark_mode</span><n-switch label="Dark mode" data-content-slot="label" data-header-setting="theme"></n-switch></div></n-list><n-button slots="label" surface="transparent" size="14"><span class="button__label">Get started</span></n-button></div></n-drawer></header></div>
+          </n-header></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <n-field class="configuration__field" label="appearance" data-pattern-playground-control="appearance">
+                    <span slot="label" class="configuration__label">appearance</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="appearance"></n-toggle-group>
+                  </n-field>
+                  <n-field class="configuration__field" label="slots" data-pattern-playground-control="slotCount">
+                    <span slot="label" class="configuration__label">slots</span>
+                  <n-select label items="1:1|2:2|3:3|4:4|5:5|6:6|7:7|8:8" value="7" default-value="7" data-prop="slotCount"></n-select>
+                  </n-field>
+                  <n-field class="configuration__field" label="size" data-pattern-playground-control="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="14" default-value="14" data-prop="size"></n-toggle-group>
+                  </n-field>
+                  <n-field class="configuration__field" label="scroll" data-pattern-playground-control="scroll">
+                    <span slot="label" class="configuration__label">scroll</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="away:away|fixed:fixed|retract:retract" value="retract" default-value="away" data-prop="scroll"></n-toggle-group>
+                  </n-field>
+                  <n-field class="configuration__field" label="border" data-pattern-playground-control="border" orientation="horizontal">
+                    <span slot="label" class="configuration__label">border</span>
+                  <n-switch data-prop="border" label></n-switch>
+                  </n-field>
+                  <n-field class="configuration__field" label="background" data-pattern-playground-control="background" orientation="horizontal">
+                    <span slot="label" class="configuration__label">background</span>
+                  <n-switch data-prop="background" label></n-switch>
+                  </n-field>
+                  <n-field class="configuration__field" label="data-adaptive-contrast" data-pattern-playground-control="adaptiveContrast" orientation="horizontal">
+                    <span slot="label" class="configuration__label">data-adaptive-contrast</span>
+                  <n-switch data-prop="adaptiveContrast" label></n-switch>
+                  </n-field>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Header AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Header with 7 slots using this configuration:
+
+              Order: Logo (left, mobile header) → Menu list (center, mobile menu) → Search (right, mobile menu) → Audience selector (right, mobile menu) → Theme selector (right, mobile menu) → Button (right, mobile menu) → Button (right, mobile header).
+              - Slot 1 — Logo / Left / Mobile Header: logoStyle=wordmark.
+              - Slot 2 — Menu list / Center / Mobile Menu: surface=transparent, size=14, shape=round, selectionIndicator=line.
+              - Slot 3 — Search / Right / Mobile Menu: surface=transparent, size=14, shape=round.
+              - Slot 4 — Audience selector / Right / Mobile Menu: surface=transparent, slots=start-icon, size=14, shape=round, prompt=none.
+              - Slot 5 — Theme selector / Right / Mobile Menu: surface=transparent, slots=start-icon, size=14, shape=round.
+              - Slot 6 — Button / Right / Mobile Menu: surface=transparent, size=14, shape=round, slots=label, label=Get started.
+              - Slot 7 — Button / Right / Mobile Header: surface=outlined, size=14, shape=round, slots=label, label=Get started.
+              - Scroll: retract.
+              - Size: 14.
+              - Border: false.
+              - Background: false.
+              - Adaptive Contrast: off.
+
+              Use the public nanaOS components shown in the generated code.</n-code>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Header pattern code" copy-label="Copy code" copy-feedback="confetti" data-code-for="header-pattern-playground">&lt;n-header data-pattern-adopt&gt;
+              &lt;div class=&quot;header-stage&quot; data-viewport=&quot;desktop&quot;&gt;&lt;header class=&quot;header header--playground&quot; data-size=&quot;14&quot; data-scroll=&quot;retract&quot; data-border=&quot;false&quot; data-playground-slot-count=&quot;7&quot; aria-label=&quot;Header preview&quot; data-appearance=&quot;neutral&quot;&gt;&lt;div class=&quot;header-playground__group&quot; data-position=&quot;left&quot;&gt;&lt;a class=&quot;header__brand&quot; href=&quot;#site-root&quot; aria-label=&quot;nanaOS home&quot; data-mobile-placement=&quot;header&quot;&gt;&lt;svg class=&quot;header__brand-mark&quot; viewBox=&quot;14.06 23.88 37.37 37.37&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-hidden=&quot;true&quot; shape-rendering=&quot;geometricPrecision&quot;&gt;&lt;defs&gt;&lt;clipPath id=&quot;brand-slot-1-clip&quot;&gt;&lt;use href=&quot;#brand-slot-1-square&quot; /&gt;&lt;/clipPath&gt;&lt;/defs&gt;&lt;rect class=&quot;header__brand-shape header__brand-shape--square&quot; id=&quot;brand-slot-1-square&quot; width=&quot;22&quot; height=&quot;22&quot; x=&quot;28.032653546227777&quot; y=&quot;38.24921824481467&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;circle class=&quot;header__brand-shape header__brand-shape--circle&quot; id=&quot;brand-slot-1-circle&quot; cx=&quot;28.466875134716087&quot; cy=&quot;37.87537427899407&quot; r=&quot;13&quot; fill=&quot;currentColor&quot; clip-path=&quot;url(#brand-slot-1-clip)&quot;/&gt;&lt;circle class=&quot;header__brand-shape header__brand-shape--circle&quot; cx=&quot;28.466875134716087&quot; cy=&quot;37.87537427899407&quot; r=&quot;13&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;header__brand-name typography-label-14&quot;&gt;nanaOS&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;&lt;div class=&quot;header-playground__group&quot; data-position=&quot;center&quot;&gt;&lt;nav class=&quot;header__nav&quot; aria-label=&quot;Primary navigation&quot; data-selection-indicator=&quot;line&quot; data-shape=&quot;round&quot; data-mobile-placement=&quot;menu&quot;&gt;&lt;a class=&quot;button button--transparent button--14 button--round&quot; href=&quot;#work&quot; aria-current=&quot;page&quot;&gt;&lt;span class=&quot;button__label&quot;&gt;Work&lt;/span&gt;&lt;/a&gt;&lt;a class=&quot;button button--transparent button--14 button--round&quot; href=&quot;#writing&quot;&gt;&lt;span class=&quot;button__label&quot;&gt;Writing&lt;/span&gt;&lt;/a&gt;&lt;a class=&quot;button button--transparent button--14 button--round&quot; href=&quot;#notes&quot;&gt;&lt;span class=&quot;button__label&quot;&gt;Notes&lt;/span&gt;&lt;/a&gt;&lt;a class=&quot;button button--transparent button--14 button--round&quot; href=&quot;#about&quot;&gt;&lt;span class=&quot;button__label&quot;&gt;About&lt;/span&gt;&lt;/a&gt;&lt;/nav&gt;&lt;/div&gt;&lt;div class=&quot;header-playground__group&quot; data-position=&quot;right&quot;&gt;&lt;div class=&quot;header__actions&quot;&gt;&lt;n-tooltip slots=&quot;label&quot; side=&quot;bottom&quot; label=&quot;Search&quot; data-mobile-placement=&quot;menu&quot;&gt;&lt;span class=&quot;tooltip__list&quot;&gt;&lt;span class=&quot;tooltip__row&quot;&gt;&lt;span class=&quot;tooltip__label&quot;&gt;Open search&lt;/span&gt;&lt;n-tag slots=&quot;label&quot; class=&quot;tooltip__tag&quot; size=&quot;14&quot; shape=&quot;rectangle&quot;&gt;⌘K&lt;/n-tag&gt;&lt;/span&gt;&lt;/span&gt;&lt;n-button slot=&quot;trigger&quot; surface=&quot;transparent&quot; size=&quot;14&quot; slots=&quot;icon-only&quot; icon=&quot;search&quot; aria-label=&quot;Search&quot;&gt;&lt;/n-button&gt;&lt;/n-tooltip&gt;&lt;div class=&quot;header__audience&quot; data-mobile-placement=&quot;menu&quot;&gt;&lt;n-tooltip slots=&quot;label&quot; side=&quot;bottom&quot; label=&quot;Audience&quot;&gt;&lt;span class=&quot;tooltip__list&quot;&gt;&lt;span class=&quot;tooltip__row&quot;&gt;&lt;span class=&quot;tooltip__label&quot;&gt;&lt;span data-audience-tooltip-label&gt;Switch to Human&lt;/span&gt;&lt;/span&gt;&lt;n-tag slots=&quot;label&quot; class=&quot;tooltip__tag&quot; size=&quot;14&quot; shape=&quot;rectangle&quot;&gt;⌘A&lt;/n-tag&gt;&lt;/span&gt;&lt;/span&gt;&lt;n-binary-selector slot=&quot;trigger&quot; label=&quot;Audience&quot; value=&quot;agent&quot; display-value=&quot;next&quot; surface=&quot;transparent&quot; slots=&quot;start-icon&quot; size=&quot;14&quot; data-audience-selector options='[{&quot;value&quot;:&quot;agent&quot;,&quot;label&quot;:&quot;Agent&quot;,&quot;icon&quot;:&quot;smart_toy&quot;},{&quot;value&quot;:&quot;human&quot;,&quot;label&quot;:&quot;Human&quot;,&quot;icon&quot;:&quot;face&quot;}]'&gt;&lt;/n-binary-selector&gt;&lt;/n-tooltip&gt;&lt;/div&gt;&lt;n-tooltip slots=&quot;label&quot; side=&quot;bottom&quot; label=&quot;Theme&quot; data-mobile-placement=&quot;menu&quot;&gt;&lt;span class=&quot;tooltip__list&quot;&gt;&lt;span class=&quot;tooltip__row&quot;&gt;&lt;span class=&quot;tooltip__label&quot;&gt;&lt;span data-theme-tooltip-label&gt;Switch dark&lt;/span&gt;&lt;/span&gt;&lt;n-tag slots=&quot;label&quot; class=&quot;tooltip__tag&quot; size=&quot;14&quot; shape=&quot;rectangle&quot;&gt;⌃⌥T&lt;/n-tag&gt;&lt;/span&gt;&lt;/span&gt;&lt;n-binary-selector slot=&quot;trigger&quot; label=&quot;Theme&quot; value=&quot;light&quot; surface=&quot;transparent&quot; slots=&quot;start-icon&quot; size=&quot;14&quot; data-theme-selector options='[{&quot;value&quot;:&quot;light&quot;,&quot;label&quot;:&quot;Light&quot;,&quot;icon&quot;:&quot;light_mode&quot;},{&quot;value&quot;:&quot;dark&quot;,&quot;label&quot;:&quot;Dark&quot;,&quot;icon&quot;:&quot;dark_mode&quot;}]'&gt;&lt;/n-binary-selector&gt;&lt;/n-tooltip&gt;&lt;n-button slots=&quot;label&quot; surface=&quot;transparent&quot; size=&quot;14&quot; data-mobile-placement=&quot;menu&quot;&gt;&lt;span class=&quot;button__label&quot;&gt;Get started&lt;/span&gt;&lt;/n-button&gt;&lt;n-button slots=&quot;label&quot; surface=&quot;outlined&quot; size=&quot;14&quot; data-mobile-placement=&quot;header&quot;&gt;&lt;span class=&quot;button__label&quot;&gt;Get started&lt;/span&gt;&lt;/n-button&gt;&lt;/div&gt;&lt;div class=&quot;header__disclosure&quot; data-header-tablet-menu data-header-mobile-menu&gt;&lt;n-tooltip slots=&quot;label&quot; side=&quot;left&quot; label=&quot;Open navigation&quot;&gt;&lt;span class=&quot;tooltip__list&quot;&gt;&lt;span class=&quot;tooltip__row&quot;&gt;&lt;span class=&quot;tooltip__label&quot;&gt;Open navigation&lt;/span&gt;&lt;span class=&quot;tooltip__value&quot;&gt;Click&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;n-button slot=&quot;trigger&quot; surface=&quot;transparent&quot; size=&quot;14&quot; slots=&quot;icon-only&quot; icon=&quot;menu&quot; aria-label=&quot;Open navigation&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;header-preview-drawer&quot; data-header-disclosure-trigger&gt;&lt;/n-button&gt;&lt;/n-tooltip&gt;&lt;/div&gt;&lt;/div&gt;&lt;n-drawer id=&quot;header-preview-drawer&quot; side=&quot;right&quot; heading=&quot;Navigation&quot; close-label=&quot;Close navigation&quot; data-size-context=&quot;18&quot; data-header-disclosure data-header-playground-drawer&gt;&lt;nav class=&quot;header-disclosure__nav&quot; aria-label=&quot;Primary navigation&quot; data-header-disclosure-owner=&quot;header-preview-drawer&quot;&gt;&lt;n-list compact surface=&quot;transparent&quot; divider-style=&quot;none&quot; slots=&quot;label&quot;&gt;&lt;a class=&quot;list__item&quot; href=&quot;#work&quot; aria-current=&quot;page&quot; data-header-disclosure-link data-drawer-close&gt;&lt;span class=&quot;list__item-label&quot;&gt;Work&lt;/span&gt;&lt;/a&gt;&lt;a class=&quot;list__item&quot; href=&quot;#writing&quot; data-header-disclosure-link data-drawer-close&gt;&lt;span class=&quot;list__item-label&quot;&gt;Writing&lt;/span&gt;&lt;/a&gt;&lt;a class=&quot;list__item&quot; href=&quot;#notes&quot; data-header-disclosure-link data-drawer-close&gt;&lt;span class=&quot;list__item-label&quot;&gt;Notes&lt;/span&gt;&lt;/a&gt;&lt;a class=&quot;list__item&quot; href=&quot;#about&quot; data-header-disclosure-link data-drawer-close&gt;&lt;span class=&quot;list__item-label&quot;&gt;About&lt;/span&gt;&lt;/a&gt;&lt;/n-list&gt;&lt;/nav&gt;&lt;n-divider class=&quot;header-disclosure__divider&quot; data-header-disclosure-owner=&quot;header-preview-drawer&quot;&gt;&lt;/n-divider&gt;&lt;div class=&quot;header-disclosure__actions&quot; data-header-disclosure-owner=&quot;header-preview-drawer&quot;&gt;&lt;n-list compact surface=&quot;transparent&quot; divider-style=&quot;none&quot; slots=&quot;label start-icon&quot;&gt;&lt;button class=&quot;list__item&quot; type=&quot;button&quot;&gt;&lt;span class=&quot;list__item-icon icon&quot; aria-hidden=&quot;true&quot;&gt;search&lt;/span&gt;&lt;span class=&quot;list__item-label&quot;&gt;Search&lt;/span&gt;&lt;/button&gt;&lt;div class=&quot;list__item&quot;&gt;&lt;span class=&quot;list__item-icon icon&quot; aria-hidden=&quot;true&quot;&gt;smart_toy&lt;/span&gt;&lt;n-switch label=&quot;Agent view&quot; checked data-content-slot=&quot;label&quot; data-header-setting=&quot;audience&quot;&gt;&lt;/n-switch&gt;&lt;/div&gt;&lt;div class=&quot;list__item&quot;&gt;&lt;span class=&quot;list__item-icon icon&quot; aria-hidden=&quot;true&quot;&gt;dark_mode&lt;/span&gt;&lt;n-switch label=&quot;Dark mode&quot; data-content-slot=&quot;label&quot; data-header-setting=&quot;theme&quot;&gt;&lt;/n-switch&gt;&lt;/div&gt;&lt;/n-list&gt;&lt;n-button slots=&quot;label&quot; surface=&quot;transparent&quot; size=&quot;14&quot;&gt;&lt;span class=&quot;button__label&quot;&gt;Get started&lt;/span&gt;&lt;/n-button&gt;&lt;/div&gt;&lt;/n-drawer&gt;&lt;/header&gt;&lt;/div&gt;
+              &lt;/n-header&gt;</n-code>
+              </section>
+            </div>
+
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Header</code> Pattern. Every part is a public component instance or a pattern region:</p>
+              <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+                <strong class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Header</strong>
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Brand, destinations, and actions are authored slots carrying an explicit mobile placement. The responsive menu trigger is derived only when at least one slot is routed to Menu. Icon-only actions compose with Tooltip around the public trigger; DOM order is the reading order.</span>
+              </div>
+              <div class="content-layout__composition-tree">
+                <n-code mode="read" actions="copy" language="Plain Text" label="Header composition tree" copy-label="Copy Header composition tree">header.header[data-size][data-scroll][data-brand][data-border][data-background][data-adaptive-contrast]&#10;├─ a.header__brand[data-mobile-placement=header]  optional&#10;│  ├─ svg.header__brand-mark&#10;│  └─ .header__brand-name&#10;├─ nav.header__nav[aria-label][data-selection-indicator][data-shape][data-mobile-placement]  optional&#10;│  └─ a.button[aria-current]         one flat level&#10;├─ .header__actions             optional&#10;│  ├─ n-tooltip.header__search  search wrapper; reads the header context capped at 16&#10;│  │  └─ n-button  search trigger&#10;│  ├─ .header__audience          optional&#10;│  │  ├─ .header__audience-prompt        optional; prompt=question&#10;│  │  └─ n-tooltip&#10;│  │     └─ n-binary-selector             agent / human (prompt=none|question, display-value=next)&#10;│  ├─ n-tooltip&#10;│  │  └─ n-binary-selector  theme (surface=transparent, slots=start-icon, shape=round)&#10;│  ├─ n-tooltip&#10;│  │  └─ n-binary-selector  volume (surface=transparent, slots=start-icon, shape=round)&#10;│  └─ n-button  session&#10;└─ .header__disclosure          derived when a Menu-routed slot exists&#10;   └─ n-tooltip&#10;      └─ n-button  opens the Drawer</n-code>
+              </div>
+              <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+                <strong class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Responsive Menu Drawer</strong>
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Only slots explicitly routed to Menu are presented again here from the same configured data. A Menu-routed destination list appears from tablet width; Menu-routed action slots join it at mobile width. No Menu-routed slots means no trigger and no Drawer. The Drawer is a page of touch rows: destinations are link rows of one List, each setting is a row of a second List holding its icon and a Switch whose label names the setting in both states, and a session Button sits under that List. It holds no Pane and no Navigation List. data-size-context=18 on the Drawer makes it an 18 size region that does not follow the Header size: its title reads Title 22, one rung over the rows, and the Lists and Switches read 18 with no size of their own.</span>
+              </div>
+              <div class="content-layout__composition-tree">
+                <n-code mode="read" actions="copy" language="Plain Text" label="Responsive Menu Drawer composition tree" copy-label="Copy Responsive Menu Drawer composition tree">n-drawer[data-size-context=18]            the title reads Title 22, the rows 18&#10;├─ nav.header-disclosure__nav&#10;│  └─ n-list[compact][surface=transparent][divider-style=none]&#10;│     └─ a.list__item[aria-current]      one row per destination&#10;├─ n-divider                              mobile only&#10;└─ .header-disclosure__actions        mobile only&#10;   ├─ n-list[compact][surface=transparent][divider-style=none][slots=&quot;label start-icon&quot;]&#10;   │  ├─ button.list__item              search&#10;   │  └─ div.list__item                 one row per setting&#10;   │     ├─ .list__item-icon&#10;   │     └─ n-switch[data-content-slot=label]  Agent view, Dark mode, Sound&#10;   └─ n-button  session</n-code>
+              </div>
+            </div>
+            <div class="content-layout__composition-block content-layout__flow">
+              <div class="content-layout__flow" data-pattern-composition-detail="anatomy">
+                <h3 class="content-layout__subheading">Anatomy</h3>
+                <p class="content-layout__intent">
+                  Authored slots choose a bar position and an explicit mobile destination.
+                  DOM order is the reading order and stays fixed at every width. The
+                  responsive Menu is derived only when a slot needs it.
+                </p>
+                <n-table class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table" aria-label="Header anatomy">
+                    <thead>
+                      <tr><th scope="col">Region</th><th scope="col">Holds</th><th scope="col">Why it exists</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Brand</th>
+                        <td>Brand mark and wordmark in one link to the site root</td>
+                        <td>Identity and the always-available way home. Its geometry follows the selected Header size, and hover/focus runs the square-and-circle identity orbit; brand marks stay outside the icon registry.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">MainNav</th>
+                        <td>One flat level of destinations</td>
+                        <td>Destinations only. The optional line indicator adds a hover-only keyline while the Button surface stays transparent; the block indicator is a full-item hover marker. The active destination remains semantic through <code>aria-current</code> without a persistent painted state.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">AudienceSwitcher</th>
+                        <td>Tooltip-wrapped Agent / Human Binary Selector beside the theme Binary Selector</td>
+                        <td>Changes content or route. The reference header uses a borderless round icon-only Binary Selector with named current values; the current and next labels remain in the accessible name while the surrounding Tooltip explains the action without adding an interactive popup.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Actions</th>
+                        <td>Tooltip-wrapped Search trigger, audience Binary Selector, theme Binary Selector, volume Binary Selector, session actions</td>
+                        <td>Everything that acts rather than navigates, in one predictable trailing cluster.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Responsive Menu</th>
+                        <td>A derived Tooltip-wrapped Button and Drawer</td>
+                        <td>Menu-routed destinations enter below 700px and Menu-routed actions enter below 400px. If no slot is routed to Menu, neither the Button nor Drawer renders.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+              </div>
+
+              <div class="content-layout__flow" data-pattern-composition-detail="scroll">
+                <h3 class="content-layout__subheading">Scroll behavior</h3>
+                <p class="content-layout__intent">
+                  One axis, three values. Away declares no positioning at all and needs no
+                  scroll observation — it simply leaves with the page.
+                </p>
+                <n-table class="content-layout__breakout" data-lane="1200">
+                  <table class="data-table" aria-label="Header scroll behavior">
+                    <thead>
+                      <tr><th scope="col">Value</th><th scope="col">Behavior</th><th scope="col">Cost</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row"><code>away</code> *</th>
+                        <td>Leaves with the page and does not come back.</td>
+                        <td>None. No positioning, no script.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><code>fixed</code></th>
+                        <td>Pins to the block-start edge for the whole session.</td>
+                        <td>Permanent vertical space. Choose it when navigation or search is used continuously.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><code>retract</code></th>
+                        <td>Pins, hides on downward scroll, returns on upward scroll.</td>
+                        <td>Needs product-side scroll-direction observation.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </n-table>
+                <p class="content-layout__intent">
+                  Direction-aware reveal cannot be expressed in Baseline CSS. Scroll-state
+                  container queries answer <em>stuck</em> and <em>scrollable</em>, never
+                  scroll direction, so the pattern owns the two visual states and hands the
+                  observation to the product through a presence attribute.
+                </p>
+                <n-code language="javascript" label="Driving data-retracted">const scope = document.scrollingElement;
+              const header = document.querySelector('.header[data-scroll="retract"]');
+              let previous = scope.scrollTop;
+
+              scope.addEventListener("scroll", () =&gt; {
+                const current = scope.scrollTop;
+                header.toggleAttribute("data-retracted", current &gt; previous &amp;&amp; current &gt; header.offsetHeight);
+                previous = current;
+              }, { passive: true });</n-code>
+              </div>
+
+              <div class="content-layout__flow" data-pattern-composition-detail="usage">
+                <h3 class="content-layout__subheading">Usage</h3>
+                <p class="content-layout__intent">
+                  The pattern places regions and owns scroll behavior. Meaning, destination
+                  set, and product behavior stay explicit at the point of composition.
+                </p>
+                <ul class="doc-list">
+                  <li>Keep search in <code>.header__actions</code>. It opens an overlay instead of navigating, so it is an action, not a destination.</li>
+                  <li>In the header bar, wrap icon-only Search, Audience, Theme, and Volume controls plus the generated menu Button in the non-interactive <code>n-tooltip</code> composition. Show a concise action label and a registered shortcut when one exists; the pattern provides the hint, not the command handling.</li>
+                  <li>Fill the menu Drawer with touch rows, never a Pane or stacked Buttons: set <code>data-size-context="18"</code> on the Drawer so its title reads Title 22 and the rows read 18 with no size of their own; destinations are link rows of one <code>n-list</code>, compact, transparent, with no dividers; each setting is a row of a second List holding its icon and an <code>n-switch</code> whose label names the setting in both states; a session Button sits under that List.</li>
+                  <li>If search ever becomes the primary entry point, let it replace the destinations region rather than adding a fifth region — nav-centric and search-centric are two configurations of one header.</li>
+                  <li>Mark the active destination with <code>aria-current="page"</code> and let every destination use the configured Menu list surface. Both Header selection indicators are hover-only; the active state remains semantic and does not paint a persistent marker. Never restyle Button internals from the pattern.</li>
+                  <li>Choose <code>data-selection-indicator="line"</code> to add a hover-only keyline while keeping the Button surface transparent, <code>data-selection-indicator="block"</code> for a full-item hover marker, or <code>data-selection-indicator="brand-primary"</code> to change the Button hover text to <code>--brand-color-ink</code> while suppressing the hover surface. Line and Block are transient markers; the active destination remains semantic.</li>
+                  <li>Author destinations as Button anchors so <code>aria-current</code> lands on a real <code>&lt;a&gt;</code>; the custom element forwards <code>aria-label</code> only.</li>
+                  <li>Keep the audience selector for readership changes. The default <code>AudienceSwitcher</code> uses <code>prompt="none"</code> with <code>display-value="next"</code>, so the compact control shows the next named audience value. Set <code>prompt="question"</code> to add <em>Are you human?</em> or <em>Are you an agent?</em> beside it. It sits beside the round icon-only theme Binary Selector inside <code>.header__actions</code>; appearance preference and audience choice remain separate controls.</li>
+                  <li>Set <code>data-mobile-placement="header"</code> for slots that must remain visible in the mobile bar and <code>data-mobile-placement="menu"</code> for slots that move into the responsive Drawer.</li>
+                  <li>Derive the menu Button and Drawer from Menu-routed slots. When no slot is routed to Menu, render neither one; one source still owns both bar and Drawer presentations.</li>
+                  <li>Compose only the regions the site needs. A header without a brand, or without destinations, is a valid composition — nothing reserves width it is not using.</li>
+                  <li>Choose <code>data-size="14"</code>, <code>"16"</code>, or <code>"18"</code> for the shared bar and identity scale. Pass the same <code>size</code> to the child Button and Binary Selector instances unless a deliberate mixed scale is part of the composition.</li>
+                  <li><code>data-brand="center"</code> takes the brand out of the flow so it can sit on the true middle of the bar. It reserves no width, so a wide composition runs underneath it — the four-region reference composition needs roughly 1100px of header width to clear. Keep the destination set short when centering, or leave the brand at start.</li>
+                  <li>Centering the brand does not split the destinations around it. One named <code>&lt;nav&gt;</code> stays one landmark; flanking groups would need a second navigation landmark.</li>
+                  <li>Do not add a second navigation level, active-state logic, or command handling to the structural pattern.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Header preview examples">
+            <section class="preview-table" aria-labelledby="header-default-preview-title">
+              <h4 id="header-default-preview-title" class="typography-title-16 preview-table__heading">Default composition</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Header default composition preview">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Preview</th>
+                      <td><div class="data-table__preview-items">
+                        <n-header data-pattern-adopt>
+                        <div class="header-stage" data-viewport="desktop"><header class="header header--playground" data-size="14" data-scroll="retract" data-border="false" data-playground-slot-count="7" aria-label="Header preview" data-appearance="neutral"><div class="header-playground__group" data-position="left"><a class="header__brand" href="#site-root" aria-label="nanaOS home" data-mobile-placement="header"><svg class="header__brand-mark" viewBox="14.06 23.88 37.37 37.37" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" shape-rendering="geometricPrecision"><defs><clipPath id="brand-slot-1-clip-header-preview"><use href="#brand-slot-1-square-header-preview" /></clipPath></defs><rect class="header__brand-shape header__brand-shape--square" id="brand-slot-1-square-header-preview" width="22" height="22" x="28.032653546227777" y="38.24921824481467" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle class="header__brand-shape header__brand-shape--circle" id="brand-slot-1-circle-header-preview" cx="28.466875134716087" cy="37.87537427899407" r="13" fill="currentColor" clip-path="url(#brand-slot-1-clip)"/><circle class="header__brand-shape header__brand-shape--circle" cx="28.466875134716087" cy="37.87537427899407" r="13" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="header__brand-name typography-label-14">nanaOS</span></a></div><div class="header-playground__group" data-position="center"><nav class="header__nav" aria-label="Primary navigation" data-selection-indicator="line" data-shape="round" data-mobile-placement="menu"><a class="button button--transparent button--14 button--round" href="#work" aria-current="page"><span class="button__label">Work</span></a><a class="button button--transparent button--14 button--round" href="#writing"><span class="button__label">Writing</span></a><a class="button button--transparent button--14 button--round" href="#notes"><span class="button__label">Notes</span></a><a class="button button--transparent button--14 button--round" href="#about"><span class="button__label">About</span></a></nav></div><div class="header-playground__group" data-position="right"><div class="header__actions"><n-tooltip slots="label" side="bottom" label="Search" data-mobile-placement="menu"><span class="tooltip__list"><span class="tooltip__row"><span class="tooltip__label">Open search</span><n-tag slots="label" class="tooltip__tag" size="14" shape="rectangle">⌘K</n-tag></span></span><n-button slot="trigger" surface="transparent" size="14" slots="icon-only" icon="search" aria-label="Search"></n-button></n-tooltip><div class="header__audience" data-mobile-placement="menu"><n-tooltip slots="label" side="bottom" label="Audience"><span class="tooltip__list"><span class="tooltip__row"><span class="tooltip__label"><span data-audience-tooltip-label>Switch to Human</span></span><n-tag slots="label" class="tooltip__tag" size="14" shape="rectangle">⌘A</n-tag></span></span><n-binary-selector slot="trigger" label="Audience" value="agent" display-value="next" surface="transparent" slots="start-icon" size="14" data-audience-selector options='[{"value":"agent","label":"Agent","icon":"smart_toy"},{"value":"human","label":"Human","icon":"face"}]'></n-binary-selector></n-tooltip></div><n-tooltip slots="label" side="bottom" label="Theme" data-mobile-placement="menu"><span class="tooltip__list"><span class="tooltip__row"><span class="tooltip__label"><span data-theme-tooltip-label>Switch dark</span></span><n-tag slots="label" class="tooltip__tag" size="14" shape="rectangle">⌃⌥T</n-tag></span></span><n-binary-selector slot="trigger" label="Theme" value="light" surface="transparent" slots="start-icon" size="14" data-theme-selector options='[{"value":"light","label":"Light","icon":"light_mode"},{"value":"dark","label":"Dark","icon":"dark_mode"}]'></n-binary-selector></n-tooltip><n-button slots="label" surface="transparent" size="14" data-mobile-placement="menu"><span class="button__label">Get started</span></n-button><n-button slots="label" surface="outlined" size="14" data-mobile-placement="header"><span class="button__label">Get started</span></n-button></div><div class="header__disclosure" data-header-tablet-menu data-header-mobile-menu><n-tooltip slots="label" side="left" label="Open navigation"><span class="tooltip__list"><span class="tooltip__row"><span class="tooltip__label">Open navigation</span><span class="tooltip__value">Click</span></span></span><n-button slot="trigger" surface="transparent" size="14" slots="icon-only" icon="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="header-preview-drawer-header-preview" data-header-disclosure-trigger></n-button></n-tooltip></div></div><n-drawer id="header-preview-drawer-header-preview" side="right" heading="Navigation" close-label="Close navigation" data-size-context="18" data-header-disclosure data-header-playground-drawer><nav class="header-disclosure__nav" aria-label="Primary navigation" data-header-disclosure-owner="header-preview-drawer"><n-list compact surface="transparent" divider-style="none" slots="label"><a class="list__item" href="#work" aria-current="page" data-header-disclosure-link data-drawer-close><span class="list__item-label">Work</span></a><a class="list__item" href="#writing" data-header-disclosure-link data-drawer-close><span class="list__item-label">Writing</span></a><a class="list__item" href="#notes" data-header-disclosure-link data-drawer-close><span class="list__item-label">Notes</span></a><a class="list__item" href="#about" data-header-disclosure-link data-drawer-close><span class="list__item-label">About</span></a></n-list></nav><n-divider class="header-disclosure__divider" data-header-disclosure-owner="header-preview-drawer"></n-divider><div class="header-disclosure__actions" data-header-disclosure-owner="header-preview-drawer"><n-list compact surface="transparent" divider-style="none" slots="label start-icon"><button class="list__item" type="button"><span class="list__item-icon icon" aria-hidden="true">search</span><span class="list__item-label">Search</span></button><div class="list__item"><span class="list__item-icon icon" aria-hidden="true">smart_toy</span><n-switch label="Agent view" checked data-content-slot="label" data-header-setting="audience"></n-switch></div><div class="list__item"><span class="list__item-icon icon" aria-hidden="true">dark_mode</span><n-switch label="Dark mode" data-content-slot="label" data-header-setting="theme"></n-switch></div></n-list><n-button slots="label" surface="transparent" size="14"><span class="button__label">Get started</span></n-button></div></n-drawer></header></div>
+                        </n-header>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Properties</th>
+                      <td>
+                        <dl class="data-table__preview-props" aria-label="Header default pattern properties">
+                              <div><dt>appearance=</dt><dd>neutral</dd></div>
+                              <div><dt>slotCount=</dt><dd>7</dd></div>
+                              <div><dt>size=</dt><dd>14</dd></div>
+                              <div><dt>scroll=</dt><dd>retract</dd></div>
+                              <div><dt>border=</dt><dd>false</dd></div>
+                              <div><dt>background=</dt><dd>false</dd></div>
+                              <div><dt>adaptiveContrast=</dt><dd>false</dd></div>
+                            </dl>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Header relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Built with</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Header built with references">
+                      <a href="../components/button.html"><n-tag>Button</n-tag></a>
+                      <a href="../components/icon.html"><n-tag>Icon</n-tag></a>
+                      <a href="../components/tag.html"><n-tag>Tag</n-tag></a>
+                      <a href="../components/binary-selector.html"><n-tag>Binary Selector</n-tag></a>
+                      <a href="../components/tooltip.html"><n-tag>Tooltip</n-tag></a>
+                      <a href="../components/drawer.html"><n-tag>Drawer</n-tag></a>
+                      <a href="../components/list.html"><n-tag>List</n-tag></a>
+                      <a href="../components/switch.html"><n-tag>Switch</n-tag></a>
+                      <n-tag>Divider</n-tag>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="header-pattern-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <strong id="header-pattern-api-title" class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Header Pattern</strong>
+              <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Pattern API describes composition and product-owned configuration. It does not introduce a custom element.</span>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+              <table class="data-table recipe-api__table" aria-label="Header Pattern API reference">
+                <colgroup>
+                  <col data-width="content">
+                  <col data-width="fill">
+                  <col data-width="fill">
+                </colgroup>
+                <thead>
+                  <tr><th scope="col">API</th><th scope="col">Type / value</th><th scope="col">Responsibility</th></tr>
+                </thead>
+                <tbody>
+                <tr>
+                  <td><code>appearance</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>neutral</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>brand</code></span></td>
+                  <td>Selects System neutral or Brand colors. The public mount helper owns the appearance of supported composed children, including reflected defaults; a nested native data-appearance or data-brand-color scope remains independent. Generated markup forwards appearance through public component APIs.</td>
+                </tr>
+                <tr>
+                  <td><code>slotCount</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value"><code>1</code></span> <span class="recipe-api__value"><code>2</code></span> <span class="recipe-api__value"><code>3</code></span> <span class="recipe-api__value"><code>4</code></span> <span class="recipe-api__value"><code>5</code></span> <span class="recipe-api__value"><code>6</code></span> <span class="recipe-api__value" data-default><code>7</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>8</code></span></td>
+                  <td>Configuration axis demonstrated by the live Pattern playground.</td>
+                </tr>
+                <tr>
+                  <td><code>size</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>14</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>16</code></span> <span class="recipe-api__value"><code>18</code></span></td>
+                  <td>Selects the Header bar and brand scale. An omitted size follows the nearest size context, else 14. The Header's size is the context of omitted Button and Binary Selector children; Menu destinations and the search trigger read it capped at 16 when the Header is 18. An explicit child size stays authoritative.</td>
+                </tr>
+                <tr>
+                  <td><code>scroll</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>away</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>fixed</code></span> <span class="recipe-api__value"><code>retract</code></span></td>
+                  <td>Configuration axis demonstrated by the live Pattern playground.</td>
+                </tr>
+                <tr>
+                  <td><code>border</code></td>
+                  <td class="recipe-api__values"><code>boolean</code> <span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Configuration axis demonstrated by the live Pattern playground.</td>
+                </tr>
+                <tr>
+                  <td><code>background</code></td>
+                  <td class="recipe-api__values"><code>boolean</code> <span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Configuration axis demonstrated by the live Pattern playground.</td>
+                </tr>
+                <tr>
+                  <td><code>adaptiveContrast</code></td>
+                  <td class="recipe-api__values"><code>boolean</code> <span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Automatically adapts Header foreground contrast to the content behind it using blend-mode inversion.</td>
+                </tr>
+                <tr>
+                  <td><code>options</code></td>
+                  <td class="recipe-api__values"><code>object</code></td>
+                  <td>Pattern-owned. Structured pattern content and runtime options. Scalar host properties take precedence when supplied.</td>
+                </tr>
+                </tbody>
+              </table>
+            </n-table>
+          </section>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="header-pattern-slots-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <strong id="header-pattern-slots-title" class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Slots</strong>
+              <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Where the product's elements go, each with slot=&quot;name&quot;. A region shows only when its slot has content.</span>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+              <table class="data-table recipe-api__table" aria-label="Header Pattern slots">
+                <colgroup>
+                  <col data-width="content">
+                  <col data-width="content">
+                  <col data-width="fill">
+                </colgroup>
+                <thead>
+                  <tr><th scope="col">Slot</th><th scope="col">Region</th><th scope="col">Responsibility</th></tr>
+                </thead>
+                <tbody>
+                <tr>
+                  <td><code>default</code></td>
+                  <td><code>slot.header__content</code></td>
+                  <td>Existing public components and authored pattern regions.</td>
+                </tr>
+                </tbody>
+              </table>
+            </n-table>
+          </section>
+        <section class="recipe-api__block content-layout__flow size-relations size-relations--pattern" data-size-relations data-size-relations-kind="pattern" aria-labelledby="header-size-relations-title">
+            <div class="size-relations__heading">
+              <div>
+                <h3 id="header-size-relations-title">Size Relations</h3>
+                <p class="content-layout__intent">Pattern-owned geometry and forwarded child-component sizes are shown separately. Relation names are metadata, not public props.</p>
+              </div>
+              <div class="size-relations__legend" aria-label="Size Relations ownership legend">
+                <n-tag size="14" data-size-relations-legend="owned">Pattern-owned</n-tag>
+                <n-tag size="14" data-size-relations-legend="forwarded">Forwarded child</n-tag>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+              <table class="data-table recipe-api__table size-relations__table" aria-label="Header pattern Size Relations">
+                <colgroup>
+                  <col data-width="content">
+                  <col data-width="fill">
+                  <col data-width="fill">
+                  <col data-width="fill">
+                  <col data-width="fill">
+                </colgroup>
+                <thead>
+                  <tr><th scope="col">Public size</th><th scope="col">Anchor</th><th scope="col">Pattern-owned geometry</th><th scope="col">Forwarded child sizes</th><th scope="col">Invariants</th></tr>
+                </thead>
+                <tbody>
+            <tr data-size-relations-row data-size="14">
+             <th scope="row"><code>14</code><span class="recipe-api__default-marker" aria-label="default">*</span></th>
+             <td><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="brandNameTypography">
+            <code>brandNameTypography</code>
+            <code>label-14-style</code>
+            <span class="size-relations__family">label · strict</span>
+
+          </div></td>
+             <td data-size-relations-column="owned"><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="bar">
+            <code>bar</code>
+            <code>--container-64</code>
+            <span class="size-relations__family">container · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="brandTarget">
+            <code>brandTarget</code>
+            <code>--target-size-32</code>
+            <span class="size-relations__family">target-size · nondecreasing</span>
+            <span class="size-relations__note">Header uses a 44px brand target for both 16 and 18 while the bar and brand mark continue scaling.</span>
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="brandMark">
+            <code>brandMark</code>
+            <code>--dimension-24</code>
+            <span class="size-relations__family">dimension · strict</span>
+
+          </div></td>
+             <td data-size-relations-column="forwarded"><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="buttonForward">
+            <code>buttonForward</code>
+            <code>14</code>
+            <span class="size-relations__family">button.size · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="binarySelectorForward">
+            <code>binarySelectorForward</code>
+            <code>14</code>
+            <span class="size-relations__family">binary-selector.size · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="menuForward">
+            <code>menuForward</code>
+            <code>14</code>
+            <span class="size-relations__family">button.size · nondecreasing</span>
+            <span class="size-relations__note">Header Menu-routed destinations cap the 18 Header scale at the authored 16 Menu tier. The Header writes the mapped value as the size context of .header__nav, so omitted destinations follow.</span>
+          </div><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="searchForward">
+            <code>searchForward</code>
+            <code>14</code>
+            <span class="size-relations__family">button.size · nondecreasing</span>
+            <span class="size-relations__note">Header Search caps the 18 Header scale at the authored 16 Search tier. The Header writes the mapped value as the size context of the .header__search Tooltip, so an omitted trigger follows.</span>
+          </div></td>
+              <td rowspan="3" class="size-relations__invariants"><span class="size-relations__empty">None declared.</span></td>
+           </tr>
+        <tr data-size-relations-row data-size="16">
+             <th scope="row"><code>16</code></th>
+             <td><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="brandNameTypography">
+            <code>brandNameTypography</code>
+            <code>label-16-style</code>
+            <span class="size-relations__family">label · strict</span>
+
+          </div></td>
+             <td data-size-relations-column="owned"><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="bar">
+            <code>bar</code>
+            <code>--container-72</code>
+            <span class="size-relations__family">container · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="brandTarget">
+            <code>brandTarget</code>
+            <code>--target-size-44</code>
+            <span class="size-relations__family">target-size · nondecreasing</span>
+            <span class="size-relations__note">Header uses a 44px brand target for both 16 and 18 while the bar and brand mark continue scaling.</span>
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="brandMark">
+            <code>brandMark</code>
+            <code>--dimension-28</code>
+            <span class="size-relations__family">dimension · strict</span>
+
+          </div></td>
+             <td data-size-relations-column="forwarded"><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="buttonForward">
+            <code>buttonForward</code>
+            <code>16</code>
+            <span class="size-relations__family">button.size · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="binarySelectorForward">
+            <code>binarySelectorForward</code>
+            <code>16</code>
+            <span class="size-relations__family">binary-selector.size · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="menuForward">
+            <code>menuForward</code>
+            <code>16</code>
+            <span class="size-relations__family">button.size · nondecreasing</span>
+            <span class="size-relations__note">Header Menu-routed destinations cap the 18 Header scale at the authored 16 Menu tier. The Header writes the mapped value as the size context of .header__nav, so omitted destinations follow.</span>
+          </div><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="searchForward">
+            <code>searchForward</code>
+            <code>16</code>
+            <span class="size-relations__family">button.size · nondecreasing</span>
+            <span class="size-relations__note">Header Search caps the 18 Header scale at the authored 16 Search tier. The Header writes the mapped value as the size context of the .header__search Tooltip, so an omitted trigger follows.</span>
+          </div></td>
+
+           </tr>
+        <tr data-size-relations-row data-size="18">
+             <th scope="row"><code>18</code></th>
+             <td><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="brandNameTypography">
+            <code>brandNameTypography</code>
+            <code>label-18-style</code>
+            <span class="size-relations__family">label · strict</span>
+
+          </div></td>
+             <td data-size-relations-column="owned"><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="bar">
+            <code>bar</code>
+            <code>--container-80</code>
+            <span class="size-relations__family">container · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="brandTarget">
+            <code>brandTarget</code>
+            <code>--target-size-44</code>
+            <span class="size-relations__family">target-size · nondecreasing</span>
+            <span class="size-relations__note">Header uses a 44px brand target for both 16 and 18 while the bar and brand mark continue scaling.</span>
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="brandMark">
+            <code>brandMark</code>
+            <code>--dimension-32</code>
+            <span class="size-relations__family">dimension · strict</span>
+
+          </div></td>
+             <td data-size-relations-column="forwarded"><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="buttonForward">
+            <code>buttonForward</code>
+            <code>18</code>
+            <span class="size-relations__family">button.size · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="binarySelectorForward">
+            <code>binarySelectorForward</code>
+            <code>18</code>
+            <span class="size-relations__family">binary-selector.size · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="menuForward">
+            <code>menuForward</code>
+            <code>16</code>
+            <span class="size-relations__family">button.size · nondecreasing</span>
+            <span class="size-relations__note">Header Menu-routed destinations cap the 18 Header scale at the authored 16 Menu tier. The Header writes the mapped value as the size context of .header__nav, so omitted destinations follow.</span>
+          </div><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="searchForward">
+            <code>searchForward</code>
+            <code>16</code>
+            <span class="size-relations__family">button.size · nondecreasing</span>
+            <span class="size-relations__note">Header Search caps the 18 Header scale at the authored 16 Search tier. The Header writes the mapped value as the size context of the .header__search Tooltip, so an omitted trigger follows.</span>
+          </div></td>
+
+           </tr>
+                </tbody>
+              </table>
+            </n-table>
+          </section>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="header-structural-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <strong id="header-structural-api-title" class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Structural API</strong>
+              <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Authored selectors, attributes, and responsibilities specific to this Pattern.</span>
+            </div>
+            <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table" aria-label="Header API">
+                  <thead>
+                    <tr><th scope="col">Surface</th><th scope="col">Values</th><th scope="col">Responsibility</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row"><code>.header</code></th><td>Required root</td><td>Creates the region tracks on a real <code>&lt;header&gt;</code>.</td></tr>
+                    <tr><th scope="row"><code>data-size</code></th><td><code>14 | 16 | 18</code></td><td>Sets the shared Header scale. Defaults to <code>14</code>; the child controls keep their own public <code>size</code> props.</td></tr>
+                    <tr><th scope="row"><code>data-scroll</code></th><td><code>away | fixed | retract</code></td><td>Selects the scroll behavior. Absent behaves as <code>away</code>.</td></tr>
+                    <tr><th scope="row"><code>data-border</code></th><td><code>true | false</code></td><td>Shows or hides the block-end divider. Defaults to <code>false</code>; <code>true</code> shows the line while keeping the header height stable.</td></tr>
+                    <tr><th scope="row"><code>data-background</code></th><td>Presence | absence</td><td>Presence keeps the header on <code>--background-default</code>; absence makes the header transparent so the underlying page surface shows through. The Live Preview uses <code>--background-dim2</code>.</td></tr>
+                    <tr><th scope="row"><code>adaptiveContrast?: boolean</code></th><td>Boolean; default <code>false</code></td><td>Automatically adapts Header foreground contrast to the content behind it using blend-mode inversion. In HTML, enable it with <code>data-adaptive-contrast</code>.</td></tr>
+                    <tr><th scope="row"><code>data-retracted</code></th><td>Presence</td><td>Product-set marker that slides a <code>retract</code> header out of view.</td></tr>
+                    <tr><th scope="row"><code>data-brand</code></th><td><code>start | center</code></td><td>Places identity at the leading edge or pins it to the middle of the bar. Absent behaves as <code>start</code>.</td></tr>
+                    <tr><th scope="row"><code>data-mobile-placement</code></th><td><code>header | menu</code></td><td>Routes each authored slot to remain in the mobile bar or move into the responsive Menu. Logo stays in <code>header</code>.</td></tr>
+                    <tr><th scope="row"><code>.header__brand</code></th><td>Optional</td><td>One link to the site root holding the mark and wordmark.</td></tr>
+                    <tr><th scope="row"><code>.header__brand-mark</code></th><td>Inside brand</td><td>Sizes the inline brand SVG and runs the square-and-circle orbit on hover/focus.</td></tr>
+                    <tr><th scope="row"><code>.header__brand-name</code></th><td>Inside brand</td><td>Wordmark follows the selected Header size and has no hover underline.</td></tr>
+                    <tr><th scope="row"><code>.header__nav</code></th><td>Optional</td><td>Groups one flat level of destinations inside a named <code>&lt;nav&gt;</code>.</td></tr>
+                    <tr><th scope="row"><code>data-shape</code></th><td><code>rectangle | round</code></td><td>Passes the Menu list Button shape to the Block selection indicator so the marker follows the item geometry.</td></tr>
+                    <tr><th scope="row"><code>data-selection-indicator</code></th><td><code>line | block | brand-primary</code></td><td>Selects the MainNav hover treatment: <code>line</code> adds a hover-only keyline while keeping the Button surface transparent, <code>block</code> is a hover-only full-item marker, and <code>brand-primary</code> uses the Button state override to change hover text to <code>--brand-color-ink</code> while suppressing the hover surface.</td></tr>
+                    <tr><th scope="row"><code>.header__audience</code></th><td>Optional, inside actions</td><td>Holds the optional state-dependent question and Agent / Human Binary Selector beside the theme selector. Both forms display the next named value; the prompted form adds the question and the compact form uses slots=start-icon.</td></tr>
+                    <tr><th scope="row"><code>.header__actions</code></th><td>Optional</td><td>Groups search, audience selector, theme selector, volume selector, and session Button instances at the trailing edge.</td></tr>
+                    <tr><th scope="row"><code>.header__disclosure</code></th><td>Derived</td><td>Holds the responsive Menu trigger only when at least one slot is routed to <code>menu</code>.</td></tr>
+                    <tr><th scope="row"><code>.header-disclosure__nav</code></th><td>Inside Drawer</td><td>The navigation landmark around one <code>n-list</code> whose link rows are the same destinations; it reads the Drawer's 18 region.</td></tr>
+                    <tr><th scope="row"><code>.header-disclosure__actions</code></th><td>Inside Drawer</td><td>A second <code>n-list</code> in the same region: each setting is a row holding its icon and an <code>n-switch</code>, a command is a button row, and a session Button sits under the List.</td></tr>
+                  </tbody>
+                </table>
+              </n-table>
+              <p class="content-layout__intent">
+                Adaptive Contrast uses pixel-level blending rather than semantic light/dark
+                theme detection, so colored imagery can produce complementary or inverted
+                colors instead of strictly black or white. Keep <code>data-background</code>
+                absent so page content remains visible behind the Header.
+              </p>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

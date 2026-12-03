@@ -1,0 +1,48 @@
+// =============================================================================
+// Divider Component
+// Semantic horizontal or vertical separator for adjacent content regions.
+// =============================================================================
+
+@use "divider-line" as line;
+
+n-divider {
+  display: block;
+  flex: none;
+  inline-size: var(--container-full);
+}
+
+n-divider[orientation="vertical"] {
+  display: inline-flex;
+  align-self: stretch;
+  inline-size: var(--border-width-1);
+}
+
+.divider {
+  display: block;
+  flex: none;
+  margin: var(--spacing-0);
+  border: 0;
+}
+
+.divider[data-orientation="horizontal"] {
+  @include line.horizontal;
+}
+
+.divider[data-divider-style="dashed"] {
+  border-block-start-style: dashed;
+}
+
+.divider[data-divider-style="none"] {
+  display: none;
+}
+
+.divider[data-orientation="vertical"] {
+  align-self: stretch;
+  inline-size: var(--border-width-1);
+  block-size: auto;
+  border-inline-start: var(--border-width-1) solid var(--border-a20);
+}
+
+.divider[data-orientation="vertical"][data-divider-style="dashed"] {
+  border-inline-start-style: dashed;
+}

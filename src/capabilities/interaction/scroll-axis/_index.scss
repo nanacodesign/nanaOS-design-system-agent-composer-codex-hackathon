@@ -1,0 +1,30 @@
+// =============================================================================
+// Scroll axis capability: a scroll region scrolls only along the axis it was
+// built for, and every scroll region in nanaOS says which one through these
+// mixins.
+//
+// `overflow: auto` makes both axes scrollable. One child a few pixels wider
+// than a region meant to scroll up and down (a bleed, a long word, a fill past
+// the edge) then lets the region scroll sideways, and on a phone the whole
+// panel slides left and right under a finger. Overflow is clipped either way;
+// these mixins only decide which axis a person can scroll. Content that is
+// meant to scroll sideways scrolls in its own inline region (Scroll Area
+// horizontal, Code, a wide table).
+// =============================================================================
+
+// Up and down only: dialog and drawer bodies, menus, listboxes, side panels.
+@mixin block {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+// Sideways only: a row of chips, cards or scenes.
+@mixin inline {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+// Both axes, on purpose: code, diagrams and previews that keep their own width.
+@mixin both {
+  overflow: auto;
+}

@@ -1,0 +1,121 @@
+{
+  "_generated": "Generated from src/patterns/lightbox/lightbox.recipe.ts. Do not edit by hand.",
+  "owner": "pattern",
+  "source": "src/patterns/lightbox/lightbox.recipe.ts",
+  "name": "Lightbox",
+  "tag": "n-lightbox",
+  "description": "The official Web Component interface for the Lightbox pattern.",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "paginationKind",
+      "attribute": "pagination-kind",
+      "binding": "attribute",
+      "type": [
+        "numbered",
+        "counter"
+      ],
+      "default": "counter",
+      "description": "Pagination kind passed to the composed Pagination component: numbered page links or circular arrows with a current-item counter."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "binding": "attribute",
+      "type": "Record<string, unknown> | string",
+      "default": "",
+      "description": "Runtime options as an object property or a JSON object attribute. Explicit scalar properties take precedence."
+    }
+  ],
+  "slots": {
+    "default": "Product-owned content or existing pattern anatomy. Authored nodes retain their identity."
+  },
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "variants": {
+    "paginationKind": [
+      "numbered",
+      "counter"
+    ]
+  },
+  "defaults": {
+    "paginationKind": "counter",
+    "options": ""
+  },
+  "capabilities": {},
+  "examples": {
+    "host": {
+      "title": "Lightbox",
+      "html": "<div class=\"lightbox\"></div>",
+      "webComponentHtml": "<n-lightbox></n-lightbox>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Composed public controls retain their accessible names and keyboard behavior."
+    ]
+  },
+  "constraints": [
+    "The host remains a pattern and delegates behavior to its existing runtime.",
+    "Object properties carry product data and callbacks; no product data is invented."
+  ],
+  "semantics": {
+    "root": {
+      "element": "n-lightbox",
+      "class": "lightbox"
+    }
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "lightbox"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-lightbox"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "paginationKind",
+        "selector": "n-lightbox",
+        "attribute": "pagination-kind",
+        "renders": null
+      },
+      {
+        "option": "options",
+        "selector": "n-lightbox",
+        "attribute": "options",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Lightbox: Compose public components through the shared Lightbox runtime.",
+        "signals": [
+          "lightbox"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Composed public controls retain their accessible names and keyboard behavior.",
+        "when": null
+      },
+      {
+        "check": "n-lightbox matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "lightbox"
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+// =============================================================================
+// Spacing Semantics — Padding & margin scale
+// References primitive size tokens. Components USE these.
+// =============================================================================
+
+:root {
+  --spacing-negative-1: var(--size-negative-1);
+  // negative 2: a writer's background on a block reaches 2 past its text
+  // at each side, a clip 2 outside its box (Rich Text Editor).
+  --spacing-negative-2: var(--size-negative-2);
+  --spacing-negative-4: var(--size-negative-4);
+  // negative 6: a tab bar's selected line drawn 6 under its tab, on the row's
+  // bottom edge (as in Notion's measured tab row).
+  --spacing-negative-6: var(--size-negative-6);
+  --spacing-negative-8: var(--size-negative-8);
+  // negative 9: the Rich Text Editor's page controls start 9 before the
+  // title's text, 1 before the lane its text starts 8 inside (Notion,
+  // measured): the first control's 8 padding puts its icon 1
+  // before the text.
+  --spacing-negative-9: var(--size-negative-9);
+  // negative 10: half the 20 group gap; a Tree's top-level divider stands in
+  // its middle.
+  --spacing-negative-10: var(--size-negative-10);
+  --spacing-0: var(--size-0);
+  --spacing-1: var(--size-1);
+  --spacing-2: var(--size-2);
+  // 3: the Rich Text Editor's block type list inset inside its 1px edge, so
+  // its rows start 4 from the outer edge as Notion's do (measured).
+  --spacing-3: var(--size-3);
+  --spacing-4: var(--size-4);
+  // 5: in the Rich Text Editor's block menu, a section's 4 inset and its 1
+  // margin before it, and the menu's distance from the handle (Notion,
+  // measured).
+  --spacing-5: var(--size-5);
+  --spacing-6: var(--size-6);
+  // 7: the Rich Text Editor's selection menu inset inside its 1px edge, so
+  // its rows start 8 from the outer edge as Notion's do (measured).
+  --spacing-7: var(--size-7);
+  --spacing-8: var(--size-8);
+  --spacing-10: var(--size-10);
+  // 11 and 15: the Image Block's add popover keeps Notion's distances from
+  // its outer edge inside the 1px edge (12 and 16 less 1).
+  --spacing-11: var(--size-11);
+  --spacing-12: var(--size-12);
+  --spacing-14: var(--size-14);
+  --spacing-15: var(--size-15);
+  --spacing-16: var(--size-16);
+  // 18 and its multiples (36, 54, 72, 90): one Tree level and the next four.
+  --spacing-18: var(--size-18);
+  --spacing-20: var(--size-20);
+  --spacing-24: var(--size-24);
+  --spacing-28: var(--size-28);
+  --spacing-32: var(--size-32);
+  --spacing-36: var(--size-36);
+  --spacing-40: var(--size-40);
+  --spacing-44: var(--size-44);
+  --spacing-48: var(--size-48);
+  --spacing-54: var(--size-54);
+  --spacing-56: var(--size-56);
+  --spacing-60: var(--size-60);
+  --spacing-64: var(--size-64);
+  --spacing-72: var(--size-72);
+  --spacing-80: var(--size-80);
+  --spacing-90: var(--size-90);
+  --spacing-96: var(--size-96);
+  --spacing-120: var(--size-120);
+  --spacing-160: var(--size-160);
+  --spacing-200: var(--size-200);
+  --spacing-320: var(--size-320);
+  --spacing-400: var(--size-400);
+
+  // 24px at 320px, 32px at 640px, 40px at 960px.
+  // Viewport-relative inset, so mobile browser chrome never hides content.
+  --spacing-5dvh: var(--size-5dvh);
+  --spacing-fluid-24-40: clamp(var(--size-24), calc(var(--size-16) + var(--size-fluid-slope-250)), var(--size-40));
+}

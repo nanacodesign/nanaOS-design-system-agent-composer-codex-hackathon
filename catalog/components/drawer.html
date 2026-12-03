@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/drawer/drawer.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Drawer - nanaOS</title>
+  <meta name="description" content="Swipe-aware dialog panel that slides in from a screen edge.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <style data-component-preview-style="drawer">
+      .drawer-before-script {
+        display: grid;
+        gap: var(--spacing-12);
+        justify-items: start;
+        inline-size: var(--container-full);
+      }
+
+      .preview-table :is(.data-table__preview-items, .data-table__preview-items) > .drawer-viewport {
+        position: relative;
+        inset: auto;
+        z-index: auto;
+        display: block;
+        inline-size: min(var(--container-full), var(--container-520));
+        min-block-size: var(--container-240);
+        overflow: hidden;
+        isolation: isolate;
+        border-radius: var(--border-radius-8);
+        background: var(--background-dim1);
+      }
+
+      .preview-table :is(.data-table__preview-items, .data-table__preview-items) > .drawer-viewport > .drawer-backdrop {
+        position: absolute;
+        inset: var(--spacing-0);
+      }
+
+      .preview-table :is(.data-table__preview-items, .data-table__preview-items) > .drawer-viewport > .drawer-popup {
+        position: absolute;
+        max-inline-size: var(--container-full);
+        max-block-size: var(--container-full);
+      }
+
+      .preview-table :is(.data-table__preview-items, .data-table__preview-items) > .drawer-viewport > .drawer-popup[data-swipe-direction="right"],
+      .preview-table :is(.data-table__preview-items, .data-table__preview-items) > .drawer-viewport > .drawer-popup[data-swipe-direction="left"] {
+        inline-size: min(var(--container-full), var(--container-240));
+      }
+    </style>
+</head>
+<body data-page="components-drawer" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Drawer</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Drawer</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Swipe-aware dialog panel that slides in from a screen edge.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="drawer" data-pattern-live-preview-label="Drawer">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Drawer preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="drawer-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="legacy-build-template" data-playground-source="scripts/catalog/recipe-pages/overlays.mjs#drawerPlaygroundHtmlTemplate" aria-label="Drawer playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open bottom drawer</span></n-button><n-drawer side="bottom" heading="Notifications" description="You are all caught up." show-close="false">No pending alerts.<n-button slot="actions" size="14" data-drawer-close><span class="button__label">Done</span></n-button></n-drawer></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <n-field class="configuration__field" label="surface">
+                    <span slot="label" class="configuration__label">surface</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="outlined:outlined|elevated:elevated|plain:plain" value="elevated" default-value="elevated" data-prop="surface"></n-toggle-group>
+                  </n-field>
+                  <div class="configuration__field-set-group" data-field-gap="24">
+                  <n-field-set class="configuration__field-set" kind="section">
+                    <span slot="legend" class="configuration__legend">Drawer Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field class="configuration__field" label="side">
+                    <span slot="label" class="configuration__label">side</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="bottom:bottom|left:left|right:right|top:top" value="bottom" default-value="bottom" data-prop="side"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="floating" orientation="horizontal">
+                    <span slot="label" class="configuration__label">floating</span>
+                  <n-switch size="14" data-prop="floating" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="size" data-playground-info="The sheet's size along its axis, in Dialog's words. 400 is the default bound; fluid-90 takes 90% of the window and keeps the page in view beside it, where a press closes the sheet; fullscreen fills the window with square corners. With floating the card keeps its 8 inset and rounded corners at every size.">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="400:400|720:720|fluid-90:fluid-90|fullscreen:fullscreen" value="400" default-value="400" data-prop="size"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="dismiss-on-back" orientation="horizontal"  data-playground-info="The browser's Back closes the drawer and the page stays where it was. Opening adds one history entry; the close button, Escape and a swipe take it off again, so the next Back leaves the page.">
+                    <span slot="label" class="configuration__label">dismiss-on-back</span>
+                  <n-switch size="14" data-prop="dismissOnBack" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="swipe-handle" orientation="horizontal"  data-playground-info="Adds a visible grab handle to show where users can drag the drawer. It does not change dismissal rules; swipe-to-dismiss controls whether a drag can close the drawer.">
+                    <span slot="label" class="configuration__label">swipe-handle</span>
+                  <n-switch size="14" data-prop="swipeHandle" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="non-modal" orientation="horizontal"  data-playground-info="Keeps the drawer non-blocking: the page remains scrollable and interactive, with no backdrop, focus trap, or scroll lock. Use it for persistent tools or reference content.">
+                    <span slot="label" class="configuration__label">non-modal</span>
+                  <n-switch size="14" data-prop="nonModal" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="disable-pointer-dismissal" orientation="horizontal"  data-playground-info="A press on the backdrop, or outside a non-modal drawer, no longer closes it. The close button, Escape and a swipe still do.">
+                    <span slot="label" class="configuration__label">disable-pointer-dismissal</span>
+                  <n-switch size="14" data-prop="disablePointerDismissal" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="snap-points" orientation="horizontal"  data-playground-info="Lets a vertical drawer settle at several heights as users drag it. snap-point-values defines the heights; the handle is shown automatically. It applies only to top and bottom drawers.">
+                    <span slot="label" class="configuration__label">snap-points</span>
+                  <n-switch size="14" data-prop="snapPoints" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="show-close" orientation="horizontal"  data-playground-info="The Drawer's one dismissal, placed in the Pane's close region. Turn it off when a footer action already dismisses.">
+                    <span slot="label" class="configuration__label">show-close</span>
+                  <n-switch size="14" data-prop="showClose" label="" checked></n-switch>
+                  </n-field>
+
+                  <input type="checkbox" hidden data-prop="showHeading" checked>
+
+                  <input type="hidden" data-prop="snapPointValues" value="0.35,0.7">
+
+                  <input type="hidden" data-prop="snapPoint" value="">
+
+                  <input type="checkbox" hidden data-prop="swipeToDismiss" checked>
+
+                  <input type="checkbox" hidden data-prop="dismissOnEscape" checked>
+
+                  <input type="hidden" data-prop="closeLabel" value="Close">
+                    </div>
+                  </n-field-set>
+                  <n-divider class="configuration__divider"></n-divider>
+                  <n-field-set class="configuration__field-set" kind="section">
+                    <span slot="legend" class="configuration__legend">Pane Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field class="configuration__field" label="appearance" data-playground-info="• neutral: System feedback on the rows inside.
+                  • brand: Brand ink and planes on the Navigation List rows; the Pane's chrome stays System.">
+                    <span slot="label" class="configuration__label">appearance</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="appearance"></n-toggle-group>
+                  </n-field>
+
+                  <n-field-set class="configuration__field-set" kind="question" data-playground-info="The Pane's three regions. A region off disables its section below and leaves its markup out of the code.
+                  • header: the pinned head (the head row, a description, Tabs, pinned rows).
+                  • body: the one region that scrolls.
+                  • footer: the pinned footer below the body.">
+                    <span slot="legend" class="configuration__legend">regions</span>
+                    <div class="field-set configuration__options" data-layout="inline">
+                    <n-checkbox size="14" data-prop="regions" data-value="header" data-separator="," value="header" label="header" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="regions" data-value="body" data-separator="," value="body" label="body" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="regions" data-value="footer" data-separator="," value="footer" label="footer" checked></n-checkbox>
+                    </div>
+                  </n-field-set>
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-playground-enabled-when="regions:header" data-playground-info="The header's regions, each a slots value:
+                  • heading: the title (Projects; the Button a configuration Pane edits).
+                  • heading-actions: the link action beside the heading (Open in catalog).
+                  • actions: the panel-wide action at the end of the row (Search).
+                  • pane-trigger: the Pane Trigger, the panel's own toggle; a Sidebar places it.
+                  • close: a close Button at the very end of the row; a Drawer places its own while show-close is on.
+                  • description: a lede under the head row.
+                  • tabs: Tabs that switch the body between its panels.
+                  • pinned: pinned rows under the head row (New chat, Starred).">
+                    <span slot="legend" class="configuration__legend">Pane Header</span>
+                    <div class="field-group configuration__options">
+                  <n-field-set class="configuration__field-set" kind="question">
+                    <span slot="legend" class="configuration__legend configuration__hidden-label">slots</span>
+                    <div class="field-set configuration__options" data-layout="inline">
+                    <n-checkbox size="14" data-prop="slots" data-value="heading" data-separator=" " value="heading" label="heading" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="heading-actions" data-separator=" " value="heading-actions" label="heading-actions" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="actions" data-separator=" " value="actions" label="actions" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="pane-trigger" data-separator=" " value="pane-trigger" label="pane-trigger" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="description" data-separator=" " value="description" label="description"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="tabs" data-separator=" " value="tabs" label="tabs"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="pinned" data-separator=" " value="pinned" label="pinned"></n-checkbox>
+                    </div>
+                  </n-field-set>
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-playground-enabled-when="regions:body">
+                    <span slot="legend" class="configuration__legend">Pane Body</span>
+                    <div class="field-group configuration__options">
+                  <n-field class="configuration__field" label="kind" data-playground-info="• navigation: the body holds Navigation List rows; the head row leads on their 16px content line.
+                  • configuration: the body holds a Configuration of Fields; the heading is a one-line title on the 24px line.">
+                    <span slot="label" class="configuration__label">kind</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="navigation:navigation|configuration:configuration" value="navigation" default-value="navigation" data-prop="kind"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="levels" data-playground-visible-when="kind:navigation"  data-playground-info="• 1: flat rows.
+                  • 2: group rows that disclose their sub rows.">
+                    <span slot="label" class="configuration__label">levels</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="1:1|2:2" value="1" default-value="1" data-prop="levels"></n-toggle-group>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-playground-enabled-when="regions:footer" data-playground-info="The footer is one Navigation List row; choose its slots.
+                  • avatar: the user's Avatar.
+                  • start-icon: the product mark in place of the Avatar; the two are exclusive and start-icon wins.
+                  • label: the name.
+                  • end-icon: a trailing glyph (unfold_more).
+                  • action: a trailing action Button (more_horiz).">
+                    <span slot="legend" class="configuration__legend">Pane Footer</span>
+                    <div class="field-group configuration__options">
+                  <n-field-set class="configuration__field-set" kind="question">
+                    <span slot="legend" class="configuration__legend configuration__hidden-label">Navigation List slots</span>
+                    <div class="field-set configuration__options" data-layout="inline">
+                    <n-checkbox size="14" data-prop="footerSlots" data-value="avatar" data-separator=" " value="avatar" label="avatar" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="footerSlots" data-value="start-icon" data-separator=" " value="start-icon" label="start-icon"></n-checkbox>
+                    <n-checkbox size="14" data-prop="footerSlots" data-value="label" data-separator=" " value="label" label="label" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="footerSlots" data-value="end-icon" data-separator=" " value="end-icon" label="end-icon" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="footerSlots" data-value="action" data-separator=" " value="action" label="action"></n-checkbox>
+                    </div>
+                  </n-field-set>
+                    </div>
+                  </n-field-set>
+                  </div>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Drawer AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Drawer with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Drawer","tag":"n-drawer","hasSlot":true,"props":[{"name":"surface","attribute":"surface","description":"Shared container surface: outlined uses a border, elevated uses a quiet border and soft shadow, and plain paints the surface with no border and no shadow.","default":"elevated","boolean":false},{"name":"side","attribute":"side","description":"Physical viewport edge from which the drawer opens and toward which it is dismissed.","default":"bottom","boolean":false},{"name":"floating","attribute":"floating","description":"Float the drawer inside its viewport edge as a detached card, spacing-8 from every window edge it faces, so a phone shows the page around it.","default":"false","boolean":true},{"name":"size","attribute":"size","description":"The sheet's size along its axis, in the size vocabulary it shares with Dialog: a number names a container token, fluid-N is N% of the window, fullscreen fills it, and each of the two lists only the sizes its uses need.","default":"400","boolean":false},{"name":"swipeHandle","attribute":"swipe-handle","description":"Render the directional swipe handle.","default":"false","boolean":true},{"name":"nonModal","attribute":"non-modal","description":"Allow page scroll, focus, and pointer interaction while the drawer remains open.","default":"false","boolean":true},{"name":"snapPoints","attribute":"snap-points","description":"Enable vertical snap points using snapPointValues and always render the swipe handle.","default":"false","boolean":true},{"name":"snapPointValues","attribute":"snap-point-values","description":"Comma-separated vertical snap point values.","default":"0.35,0.7","boolean":false},{"name":"snapPoint","attribute":"snap-point","description":"Active vertical snap point.","default":"","boolean":false},{"name":"heading","attribute":"heading","description":"Heading text.","default":"Notifications","boolean":false},{"name":"showHeading","attribute":"show-heading","description":"Show the heading.","default":"true","boolean":true},{"name":"description","attribute":"description","description":"Optional description rendered inside .drawer-header after the title.","default":"You are all caught up.","boolean":false},{"name":"showClose","attribute":"show-close","description":"Render the icon close in the header's first row.","default":"true","boolean":true},{"name":"swipeToDismiss","attribute":"swipe-to-dismiss","description":"Allow a directional pointer gesture to dismiss the drawer.","default":"true","boolean":true},{"name":"disablePointerDismissal","attribute":"disable-pointer-dismissal","description":"Prevent backdrop or outside presses from closing the drawer.","default":"false","boolean":true},{"name":"dismissOnEscape","attribute":"dismiss-on-escape","description":"Close on Escape when this is the frontmost drawer.","default":"true","boolean":true},{"name":"dismissOnBack","attribute":"dismiss-on-back","description":"Close on the browser's Back.","default":"false","boolean":true},{"name":"closeLabel","attribute":"close-label","description":"Close button accessible label.","default":"Close","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Drawer playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="drawer-playground">&lt;n-button size=&quot;14&quot; surface=&quot;outlined&quot; shape=&quot;round&quot; onclick=&quot;this.nextElementSibling.open=true&quot;&gt;&lt;span class=&quot;button__label&quot;&gt;Open bottom drawer&lt;/span&gt;&lt;/n-button&gt;&lt;n-drawer side=&quot;bottom&quot; heading=&quot;Notifications&quot; description=&quot;You are all caught up.&quot; show-close=&quot;false&quot;&gt;No pending alerts.&lt;n-button slot=&quot;actions&quot; size=&quot;14&quot; data-drawer-close&gt;&lt;span class=&quot;button__label&quot;&gt;Done&lt;/span&gt;&lt;/n-button&gt;&lt;/n-drawer&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html"><n-button size="14" surface="outlined" shape="round" data-live-preview-action="open" data-live-preview-target="drawer-playground-drawer" onclick="document.getElementById('drawer-playground-drawer').open=true"><span class="button__label">Open Drawer</span></n-button><n-drawer surface="{{surface}}" id="drawer-playground-drawer" side="{{side}}"{{#floating}} floating{{/floating}} size="{{size}}"{{#dismissOnBack}} dismiss-on-back{{/dismissOnBack}}{{#swipeHandle}} swipe-handle{{/swipeHandle}}{{#nonModal}} non-modal{{/nonModal}}{{#disablePointerDismissal}} disable-pointer-dismissal{{/disablePointerDismissal}}{{#snapPoints}} snap-points{{#snapPointValues}} snap-point-values="{{snapPointValues}}"{{/snapPointValues}}{{#snapPoint}} snap-point="{{snapPoint}}"{{/snapPoint}}{{/snapPoints}}{{^showClose}} show-close="false"{{/showClose}}{{^swipeToDismiss}} swipe-to-dismiss="false"{{/swipeToDismiss}}{{^dismissOnEscape}} dismiss-on-escape="false"{{/dismissOnEscape}}{{#closeLabel}} close-label="{{closeLabel}}"{{/closeLabel}}><n-pane kind="{{kind}}"{{#regionsHeader}} slots="{{slots}}{{#regionsFooter}}{{#slots}} {{/slots}}footer{{/regionsFooter}}"{{/regionsHeader}}{{^regionsHeader}}{{#regionsFooter}} slots="footer"{{/regionsFooter}}{{/regionsHeader}} appearance="{{appearance}}">{{#regionsHeader}}{{#slotsHeading}}{{#kindConfiguration}}<h2 slot="heading">Button</h2>{{/kindConfiguration}}{{^kindConfiguration}}<h2 slot="heading">Projects</h2>{{/kindConfiguration}}{{/slotsHeading}}{{#slotsHeadingActions}}<n-button slot="heading-actions" slots="icon-only" icon="open_in_new" surface="transparent" size="14" aria-label="Open in catalog"></n-button>{{/slotsHeadingActions}}{{#slotsActions}}<n-button slot="actions" slots="icon-only" icon="search" surface="transparent" size="14" aria-label="Search"></n-button>{{/slotsActions}}{{#slotsDescription}}{{#kindConfiguration}}<p slot="description">Choose how the Button reads, then copy its code.</p>{{/kindConfiguration}}{{^kindConfiguration}}<p slot="description">Design workspace</p>{{/kindConfiguration}}{{/slotsDescription}}{{#slotsTabs}}{{#kindConfiguration}}<n-tabs slot="tabs" size="14" items="Tune,Notes" value="main,second" active="main" label="Pane tabs"></n-tabs>{{/kindConfiguration}}{{^kindConfiguration}}<n-tabs slot="tabs" size="14" items="Projects,Recent" value="main,second" active="main" label="Pane tabs"></n-tabs>{{/kindConfiguration}}{{/slotsTabs}}{{#slotsPinned}}<n-navigation-list slot="pinned" label="Actions"><ul class="navigation-list__list"><li class="navigation-list__item"><a class="navigation-list__row" href="#new"><span class="icon" aria-hidden="true">edit_square</span><span class="navigation-list__label">New chat</span></a></li><li class="navigation-list__item"><a class="navigation-list__row" href="#starred"><span class="icon" aria-hidden="true">star</span><span class="navigation-list__label">Starred</span></a></li></ul></n-navigation-list>{{/slotsPinned}}{{/regionsHeader}}{{#regionsBody}}{{#slotsTabs}}<div data-pane-tab="main">{{/slotsTabs}}{{#kindConfiguration}}<n-configuration label="Button configuration"><n-field label="Label" size="14"><n-input size="14" label="" show-label="false" value="Save changes"></n-input></n-field><n-field label="Size" size="14"><n-select size="14" label="" items="14:14|16:16|18:18" value="16"></n-select></n-field><n-field class="configuration__field" size="14" label="Disabled" orientation="horizontal"><span slot="label" class="configuration__label">Disabled</span><n-switch size="14" label></n-switch></n-field></n-configuration>{{/kindConfiguration}}{{^kindConfiguration}}{{#levels2}}<n-navigation-list label="Projects"><section class="navigation-list__group"><div class="navigation-list__group-label">Projects</div><button class="navigation-list__group-action" type="button" aria-label="New project"><span class="icon" aria-hidden="true">add</span></button><div class="navigation-list__group-content"><ul class="navigation-list__list"><li class="navigation-list__item"><button class="navigation-list__row" type="button" aria-expanded="true"><span class="icon" aria-hidden="true">folder_open</span><span class="navigation-list__label">design-system</span><span class="icon navigation-list__chevron" aria-hidden="true">keyboard_arrow_down</span></button><ul class="navigation-list__sub"><li class="navigation-list__sub-item"><a class="navigation-list__sub-row" href="#filter" aria-current="page"><span class="navigation-list__label">Filter pattern redesign</span><span class="navigation-list__meta">1w</span></a></li><li class="navigation-list__sub-item"><a class="navigation-list__sub-row" href="#table"><span class="navigation-list__label">Table preview corner fix</span><span class="navigation-list__meta">1w</span></a></li><li class="navigation-list__sub-item"><a class="navigation-list__sub-row" href="#select"><span class="navigation-list__label">Select click blocker</span><span class="navigation-list__meta">2w</span></a></li><li class="navigation-list__sub-item"><a class="navigation-list__sub-row" href="#more"><span class="navigation-list__label">Show more</span></a></li></ul></li><li class="navigation-list__item"><button class="navigation-list__row" type="button" aria-expanded="false"><span class="icon" aria-hidden="true">folder</span><span class="navigation-list__label">agent-debate</span><span class="icon navigation-list__chevron" aria-hidden="true">chevron_right</span></button><ul class="navigation-list__sub" hidden><li class="navigation-list__sub-item"><a class="navigation-list__sub-row" href="#round-3"><span class="navigation-list__label">Round 3 transcript</span><span class="navigation-list__meta">3w</span></a></li></ul></li></ul></div></section></n-navigation-list>{{/levels2}}{{^levels2}}<n-navigation-list label="Projects"><section class="navigation-list__group"><ul class="navigation-list__list"><li class="navigation-list__item"><a class="navigation-list__row" href="#nanaos" aria-current="page"><span class="icon" aria-hidden="true">folder</span><span class="navigation-list__label">nanaOS</span></a></li><li class="navigation-list__item"><a class="navigation-list__row" href="#site"><span class="icon" aria-hidden="true">folder</span><span class="navigation-list__label">nanacodesign.com</span></a></li><li class="navigation-list__item"><a class="navigation-list__row" href="#experiments"><span class="icon" aria-hidden="true">folder</span><span class="navigation-list__label">UI Experiments</span></a></li><li class="navigation-list__item"><a class="navigation-list__row" href="#adr"><span class="icon" aria-hidden="true">folder</span><span class="navigation-list__label">Design System ADR</span></a></li><li class="navigation-list__item"><a class="navigation-list__row" href="#rulebook"><span class="icon" aria-hidden="true">folder</span><span class="navigation-list__label">Rulebook</span></a></li><li class="navigation-list__item"><a class="navigation-list__row" href="#infographic"><span class="icon" aria-hidden="true">folder</span><span class="navigation-list__label">Infographic recipe</span></a></li><li class="navigation-list__item"><a class="navigation-list__row" href="#portal"><span class="icon" aria-hidden="true">folder</span><span class="navigation-list__label">Portal</span></a></li><li class="navigation-list__item"><a class="navigation-list__row" href="#archive"><span class="icon" aria-hidden="true">folder</span><span class="navigation-list__label">Archive</span></a></li><li class="navigation-list__item"><a class="navigation-list__row" href="#brand"><span class="icon" aria-hidden="true">folder</span><span class="navigation-list__label">Brand engine</span></a></li><li class="navigation-list__item"><a class="navigation-list__row" href="#catalog"><span class="icon" aria-hidden="true">folder</span><span class="navigation-list__label">Catalog</span></a></li><li class="navigation-list__item"><a class="navigation-list__row" href="#scene"><span class="icon" aria-hidden="true">folder</span><span class="navigation-list__label">Scene</span></a></li><li class="navigation-list__item"><a class="navigation-list__row" href="#notes"><span class="icon" aria-hidden="true">folder</span><span class="navigation-list__label">Notes</span></a></li></ul></section></n-navigation-list>{{/levels2}}{{/kindConfiguration}}{{#slotsTabs}}</div><div data-pane-tab="second">{{#kindConfiguration}}<div class="typography-composition" data-gap="14" data-composition-id="g14/title:16/body:14"><strong class="typography-title-16" data-composition-role="title" data-composition-slot="title">Outcome</strong><span class="typography-body-14" data-composition-role="body" data-composition-slot="body">Filled surface at size 16 keeps the label readable on both themes.</span></div>{{/kindConfiguration}}{{^kindConfiguration}}<n-navigation-list label="Recent"><section class="navigation-list__group"><ul class="navigation-list__list"><li class="navigation-list__item"><a class="navigation-list__row" href="#recent-1"><span class="icon" aria-hidden="true">history</span><span class="navigation-list__label">Pane anatomy</span></a></li><li class="navigation-list__item"><a class="navigation-list__row" href="#recent-2"><span class="icon" aria-hidden="true">history</span><span class="navigation-list__label">Scroll axis</span></a></li><li class="navigation-list__item"><a class="navigation-list__row" href="#recent-3"><span class="icon" aria-hidden="true">history</span><span class="navigation-list__label">Title rungs</span></a></li></ul></section></n-navigation-list>{{/kindConfiguration}}</div>{{/slotsTabs}}{{/regionsBody}}{{#regionsFooter}}<n-navigation-list slot="footer" slots="{{footerSlots}}"><ul class="navigation-list__list"><li class="navigation-list__item"><button class="navigation-list__row" type="button">{{#footerSlotsStartIcon}}<span class="icon" aria-hidden="true">deployed_code</span>{{/footerSlotsStartIcon}}{{^footerSlotsStartIcon}}{{#footerSlotsAvatar}}<n-avatar data-content-slot="avatar" size="24" fallback="NA" alt=""></n-avatar>{{/footerSlotsAvatar}}{{/footerSlotsStartIcon}}{{#footerSlotsLabel}}<span class="navigation-list__label">nana</span>{{/footerSlotsLabel}}{{#footerSlotsEndIcon}}<span class="icon navigation-list__end-icon" aria-hidden="true">unfold_more</span>{{/footerSlotsEndIcon}}</button>{{#footerSlotsAction}}<n-button class="navigation-list__action" slots="icon-only" icon="more_horiz" surface="transparent" size="14" aria-label="Account actions"></n-button>{{/footerSlotsAction}}</li></ul></n-navigation-list>{{/regionsFooter}}</n-pane></n-drawer></script>
+            <script type="text/plain" data-format="scss">@use "src/components/drawer/drawer.tokens";
+@use "src/components/drawer/drawer";
+
+.drawer-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{
+  "component": "Drawer",
+  "properties": {
+    "surface": "{{surface}}",
+    "open": "{{open}}",
+    "side": "{{side}}",
+    "floating": "{{floating}}",
+    "size": "{{size}}",
+    "swipe-handle": "{{swipeHandle}}",
+    "non-modal": "{{nonModal}}",
+    "snap-points": "{{snapPoints}}",
+    "snap-point-values": "{{snapPointValues}}",
+    "snap-point": "{{snapPoint}}",
+    "heading": "{{heading}}",
+    "show-heading": "{{showHeading}}",
+    "description": "{{#descriptionEnabled}}{{description}}{{/descriptionEnabled}}",
+    "show-close": "{{showClose}}",
+    "swipe-to-dismiss": "{{swipeToDismiss}}",
+    "disable-pointer-dismissal": "{{disablePointerDismissal}}",
+    "dismiss-on-escape": "{{dismissOnEscape}}",
+    "dismiss-on-back": "{{dismissOnBack}}",
+    "close-label": "{{closeLabel}}"
+  }
+}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Drawer</code>:</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Drawer composition tree" copy-label="Copy Drawer composition tree">Drawer&#10;├─ default slot&#10;└─ actions</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Drawer preview examples">
+            <section class="preview-table" aria-labelledby="drawer-default-style-title">
+              <h4 id="drawer-default-style-title" class="typography-title-16 preview-table__heading">Bottom</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Drawer bottom preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open bottom drawer</span></n-button><n-drawer side="bottom" heading="Notifications" description="You are all caught up." show-close="false">No pending alerts.<n-button slot="actions" size="14" data-drawer-close><span class="button__label">Done</span></n-button></n-drawer>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Drawer bottom properties">
+                    <div><dt>side=</dt><dd>bottom</dd></div>
+                    <div><dt>heading=</dt><dd>Notifications</dd></div>
+                    <div><dt>description=</dt><dd>You are all caught up.</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="floating" aria-labelledby="drawer-floating-preview-title">
+              <h4 id="drawer-floating-preview-title" class="typography-title-16 preview-table__heading">Floating</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Drawer floating preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">True</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open floating drawer</span></n-button><n-drawer floating side="bottom" heading="Floating drawer">The panel is inset from the viewport and rounded on every corner.</n-drawer>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="surface" aria-labelledby="drawer-surface-preview-title">
+              <h4 id="drawer-surface-preview-title" class="typography-title-16 preview-table__heading">Surface</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Drawer surface preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">plain</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open plain drawer</span></n-button><n-drawer side="left" surface="plain" heading="Projects">The sheet keeps its fill, the colour an elevated sheet paints, with no border and no shadow.</n-drawer>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="size" aria-labelledby="drawer-size-preview-title">
+              <h4 id="drawer-size-preview-title" class="typography-title-16 preview-table__heading">Size</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Drawer size preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">fullscreen</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open fullscreen drawer</span></n-button><n-drawer size="fullscreen" side="right" heading="Reading list">The sheet slides in from the right and fills the window.</n-drawer>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">720: edit a related record</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open 720 drawer</span></n-button><n-drawer id="drawer-720--drawer-size-size-720-1" size="720" side="right" heading="Edit author" description="The article stays in view beside this sheet." show-close="false"><n-form id="drawer-720-form--drawer-size-size-720-1" layout="paired" options='{"draftKey":"drawer-720-author"}'><div class="form-pattern__inputs"><n-field-set legend="Author"><div class="form-pattern__row"><n-field data-form-item orientation="vertical" label="First name"><n-input data-form-control name="first-name" label="" show-label="false" value="Ada"></n-input></n-field><n-field data-form-item orientation="vertical" label="Last name"><n-input data-form-control name="last-name" label="" show-label="false" value="Lovelace"></n-input></n-field></div><div class="form-pattern__row"><n-field data-form-item orientation="vertical" label="Email address"><n-input data-form-control name="email" type="email" label="" show-label="false" value="ada@example.com"></n-input></n-field><n-field data-form-item orientation="vertical" label="Role"><n-select data-form-control name="role" label="" items="Writer:writer|Editor:editor|Guest:guest" value="writer"></n-select></n-field></div><n-field data-form-item orientation="vertical" label="Short bio" description="Shown under every article by this author."><n-textarea data-form-control name="bio" label="" show-label="false" rows="3" value="Writes about numbers and the machines that work with them."></n-textarea></n-field></n-field-set></div></n-form><n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Choose a portrait</span></n-button><n-drawer side="right" heading="Media library" description="This Drawer opened from inside the first one and sits on top of it." show-close="false">Escape, the backdrop and Done close this Drawer only. The author form stays open behind it.<n-button slot="actions" size="14" data-drawer-close><span class="button__label">Done</span></n-button></n-drawer><n-button slot="actions" size="14" surface="outlined" data-drawer-close><span class="button__label">Cancel</span></n-button><n-button slot="actions" size="14" onclick="const form=document.getElementById('drawer-720-form--drawer-size-size-720-1');form.addEventListener('form-pattern-submit',()=>{document.getElementById('drawer-720--drawer-size-size-720-1').open=false},{once:true});form.requestSubmit()"><span class="button__label">Save author</span></n-button></n-drawer>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">fluid-90</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open fluid-90 drawer</span></n-button><n-drawer size="fluid-90" side="left" heading="Search">The sheet takes 90% of the window, and the page stays in view beside it. Press the page or swipe left to close it.</n-drawer>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="dismiss-on-back" aria-labelledby="drawer-dismiss-on-back-preview-title">
+              <h4 id="drawer-dismiss-on-back-preview-title" class="typography-title-16 preview-table__heading">Dismiss On Back</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Drawer dismiss on back preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">True</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open, then press Back</span></n-button><n-drawer side="right" heading="Back closes me" dismiss-on-back>Press the browser's Back: the drawer closes and this page stays where it was. The close button, Escape and a swipe take the history entry off again, so the next Back leaves the page.</n-drawer>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="side" aria-labelledby="drawer-side-preview-title">
+              <h4 id="drawer-side-preview-title" class="typography-title-16 preview-table__heading">Side</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Drawer side preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Bottom</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open bottom drawer</span></n-button><n-drawer side="bottom" heading="Notifications" description="You are all caught up." show-close="false">No pending alerts.<n-button slot="actions" size="14" data-drawer-close><span class="button__label">Done</span></n-button></n-drawer>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Left</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open left drawer</span></n-button><n-drawer side="left" heading="Reference">Swipe left to dismiss this drawer.</n-drawer>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Right</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open right drawer</span></n-button><n-drawer side="right" heading="Filters">Facet controls belong here.</n-drawer>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Top</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open top drawer</span></n-button><n-drawer side="top" heading="Shortcuts">Swipe upward to dismiss this drawer.</n-drawer>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="swipe-handle" aria-labelledby="drawer-swipe-handle-preview-title">
+              <h4 id="drawer-swipe-handle-preview-title" class="typography-title-16 preview-table__heading">Swipe Handle</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Drawer swipe handle preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">True</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open drawer with handle</span></n-button><n-drawer side="bottom" heading="Notifications" swipe-handle>Drag the handle downward to dismiss.</n-drawer>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="non-modal" aria-labelledby="drawer-non-modal-preview-title">
+              <h4 id="drawer-non-modal-preview-title" class="typography-title-16 preview-table__heading">Non-modal</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Drawer non-modal preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">True</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open non-modal drawer</span></n-button><n-drawer side="right" heading="Reference" non-modal>The page remains interactive while this drawer is open.</n-drawer>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="snap-points" aria-labelledby="drawer-snap-points-preview-title">
+              <h4 id="drawer-snap-points-preview-title" class="typography-title-16 preview-table__heading">Snap Points</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Drawer snap points preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">True</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open snap drawer</span></n-button><n-drawer side="bottom" heading="Snap points" description="Drag the drawer between a compact peek and the full-height view." snap-points snap-point-values="31rem,1" snap-point="31rem" show-close="false">Drawer content remains scrollable at either snap point.<n-button slot="actions" size="14" data-drawer-close><span class="button__label">Close</span></n-button></n-drawer>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="snap-point-values" aria-labelledby="drawer-snap-point-values-preview-title">
+              <h4 id="drawer-snap-point-values-preview-title" class="typography-title-16 preview-table__heading">Snap Point Values</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Drawer snap point values preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">0.25, 0.5, 0.85</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open custom snap points</span></n-button><n-drawer side="bottom" heading="Custom snap points" snap-points snap-point-values="0.25,0.5,0.85" snap-point="0.25">This drawer starts at 25% and can expand to 50% or 85%.</n-drawer>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="disable-pointer-dismissal" aria-labelledby="drawer-disable-pointer-dismissal-preview-title">
+              <h4 id="drawer-disable-pointer-dismissal-preview-title" class="typography-title-16 preview-table__heading">Disable Pointer Dismissal</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Drawer disable pointer dismissal preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">True</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="14" surface="outlined" shape="round" onclick="this.nextElementSibling.open=true"><span class="button__label">Open persistent non-modal drawer</span></n-button><n-drawer side="right" heading="Persistent reference" non-modal disable-pointer-dismissal>Outside presses do not close this drawer.</n-drawer>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="before-its-script" aria-labelledby="drawer-before-its-script-preview-title">
+              <h4 id="drawer-before-its-script-preview-title" class="typography-title-16 preview-table__heading">Before its script</h4>
+              <p class="preview-table__note">The frames hold only nanaos.css and the open markup a server writes: the open n-drawer holding the Drawer's own class markup. n-drawer is never defined there, yet the sheet draws open at its side and size and its scrim takes every press on the page behind. The close is a link: on a server page its address is the same page without the open markup. Below them the same markup waits for its script (defer-hydration); Run the script adopts it in place, with no second copy and no entry from its edge. Focus stays on Run the script: the frame does not have the focus, so the Drawer moves none. Tab into the frame, or press in it, and focus goes into the Drawer, which closes on Escape, its close button or a swipe.</p>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Drawer before its script preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">not defined, then adopted</th>
+                    <td><div class="data-table__preview-items">
+                      <div class="no-script-frames"><iframe class="no-script-frame" data-block-size="400" title="Drawer open before its script, Light" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Drawer open before its script, Light&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../../generated/dist/nanaos.css&quot;&gt;&lt;style&gt;body{margin:0;padding:var(--spacing-24)}.before-script-page{display:grid;gap:var(--spacing-12);color:var(--foreground-default)}.before-script-page :is(h1,p){margin:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main class=&quot;before-script-page&quot;&gt;&lt;h1 class=&quot;typography-title-20&quot;&gt;Media&lt;/h1&gt;&lt;p&gt;Twelve files in the library.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;#behind&quot;&gt;Upload&lt;/a&gt;&lt;/p&gt;&lt;/main&gt;&lt;n-drawer open side=&quot;bottom&quot; heading=&quot;File details&quot; description=&quot;team.jpg&quot;&gt;&lt;div class=&quot;drawer drawer-viewport&quot; data-open data-modal&gt;&lt;div class=&quot;drawer-backdrop&quot; data-open aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;drawer-popup&quot; data-container-surface=&quot;elevated&quot; data-surface role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;file-details-title&quot; aria-describedby=&quot;file-details-desc&quot; tabindex=&quot;-1&quot; data-open data-modal data-size=&quot;400&quot; data-swipe-axis=&quot;y&quot; data-swipe-direction=&quot;bottom&quot;&gt;&lt;div class=&quot;drawer-content&quot;&gt;&lt;header class=&quot;drawer-header&quot;&gt;&lt;div class=&quot;drawer-heading typography-composition&quot; data-gap=&quot;14&quot; data-composition-id=&quot;g14/title:16/body:14:dim1&quot;&gt;&lt;h2 class=&quot;drawer-title&quot; id=&quot;file-details-title&quot; data-composition-role=&quot;title&quot; data-composition-slot=&quot;title&quot;&gt;File details&lt;/h2&gt;&lt;p class=&quot;drawer-description&quot; id=&quot;file-details-desc&quot; data-composition-role=&quot;body&quot; data-composition-slot=&quot;body&quot;&gt;team.jpg&lt;/p&gt;&lt;/div&gt;&lt;a class=&quot;drawer-close&quot; href=&quot;#media&quot; aria-label=&quot;Close&quot;&gt;&lt;span class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;close&lt;/span&gt;&lt;/a&gt;&lt;/header&gt;&lt;div class=&quot;drawer-body&quot;&gt;&lt;p&gt;JPG image, 1.2 MB, 2400 by 1600 pixels, updated 14 Nov 2026.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/n-drawer&gt;&lt;/body&gt;&lt;/html&gt;"></iframe><iframe class="no-script-frame" data-block-size="400" title="Drawer open before its script, Dark" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Drawer open before its script, Dark&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../../generated/dist/nanaos.css&quot;&gt;&lt;style&gt;body{margin:0;padding:var(--spacing-24)}.before-script-page{display:grid;gap:var(--spacing-12);color:var(--foreground-default)}.before-script-page :is(h1,p){margin:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main class=&quot;before-script-page&quot;&gt;&lt;h1 class=&quot;typography-title-20&quot;&gt;Media&lt;/h1&gt;&lt;p&gt;Twelve files in the library.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;#behind&quot;&gt;Upload&lt;/a&gt;&lt;/p&gt;&lt;/main&gt;&lt;n-drawer open side=&quot;bottom&quot; heading=&quot;File details&quot; description=&quot;team.jpg&quot;&gt;&lt;div class=&quot;drawer drawer-viewport&quot; data-open data-modal&gt;&lt;div class=&quot;drawer-backdrop&quot; data-open aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;drawer-popup&quot; data-container-surface=&quot;elevated&quot; data-surface role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;file-details-title&quot; aria-describedby=&quot;file-details-desc&quot; tabindex=&quot;-1&quot; data-open data-modal data-size=&quot;400&quot; data-swipe-axis=&quot;y&quot; data-swipe-direction=&quot;bottom&quot;&gt;&lt;div class=&quot;drawer-content&quot;&gt;&lt;header class=&quot;drawer-header&quot;&gt;&lt;div class=&quot;drawer-heading typography-composition&quot; data-gap=&quot;14&quot; data-composition-id=&quot;g14/title:16/body:14:dim1&quot;&gt;&lt;h2 class=&quot;drawer-title&quot; id=&quot;file-details-title&quot; data-composition-role=&quot;title&quot; data-composition-slot=&quot;title&quot;&gt;File details&lt;/h2&gt;&lt;p class=&quot;drawer-description&quot; id=&quot;file-details-desc&quot; data-composition-role=&quot;body&quot; data-composition-slot=&quot;body&quot;&gt;team.jpg&lt;/p&gt;&lt;/div&gt;&lt;a class=&quot;drawer-close&quot; href=&quot;#media&quot; aria-label=&quot;Close&quot;&gt;&lt;span class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;close&lt;/span&gt;&lt;/a&gt;&lt;/header&gt;&lt;div class=&quot;drawer-body&quot;&gt;&lt;p&gt;JPG image, 1.2 MB, 2400 by 1600 pixels, updated 14 Nov 2026.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/n-drawer&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div><div class="drawer-before-script" data-drawer-demo="before-script"><iframe class="no-script-frame" data-block-size="400" title="Drawer open, waiting for its script" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Drawer open, waiting for its script&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../../generated/dist/nanaos.css&quot;&gt;&lt;style&gt;body{margin:0;padding:var(--spacing-24)}.before-script-page{display:grid;gap:var(--spacing-12);color:var(--foreground-default)}.before-script-page :is(h1,p){margin:0}&lt;/style&gt;&lt;script&gt;document.documentElement.dataset.theme = parent.document.documentElement.dataset.theme || &quot;light&quot;;&lt;/script&gt;&lt;script type=&quot;module&quot;&gt;import &quot;../../packages/web-components/elements.js&quot;;&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;main class=&quot;before-script-page&quot;&gt;&lt;h1 class=&quot;typography-title-20&quot;&gt;Media&lt;/h1&gt;&lt;p&gt;Twelve files in the library.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;#behind&quot;&gt;Upload&lt;/a&gt;&lt;/p&gt;&lt;/main&gt;&lt;n-drawer open side=&quot;bottom&quot; heading=&quot;File details&quot; description=&quot;team.jpg&quot; defer-hydration&gt;&lt;div class=&quot;drawer drawer-viewport&quot; data-open data-modal&gt;&lt;div class=&quot;drawer-backdrop&quot; data-open aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;drawer-popup&quot; data-container-surface=&quot;elevated&quot; data-surface role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;file-details-title&quot; aria-describedby=&quot;file-details-desc&quot; tabindex=&quot;-1&quot; data-open data-modal data-size=&quot;400&quot; data-swipe-axis=&quot;y&quot; data-swipe-direction=&quot;bottom&quot;&gt;&lt;div class=&quot;drawer-content&quot;&gt;&lt;header class=&quot;drawer-header&quot;&gt;&lt;div class=&quot;drawer-heading typography-composition&quot; data-gap=&quot;14&quot; data-composition-id=&quot;g14/title:16/body:14:dim1&quot;&gt;&lt;h2 class=&quot;drawer-title&quot; id=&quot;file-details-title&quot; data-composition-role=&quot;title&quot; data-composition-slot=&quot;title&quot;&gt;File details&lt;/h2&gt;&lt;p class=&quot;drawer-description&quot; id=&quot;file-details-desc&quot; data-composition-role=&quot;body&quot; data-composition-slot=&quot;body&quot;&gt;team.jpg&lt;/p&gt;&lt;/div&gt;&lt;a class=&quot;drawer-close&quot; href=&quot;#media&quot; aria-label=&quot;Close&quot;&gt;&lt;span class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;close&lt;/span&gt;&lt;/a&gt;&lt;/header&gt;&lt;div class=&quot;drawer-body&quot;&gt;&lt;p&gt;JPG image, 1.2 MB, 2400 by 1600 pixels, updated 14 Nov 2026.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/n-drawer&gt;&lt;/body&gt;&lt;/html&gt;"></iframe><n-button surface="outlined" size="14" label="Run the script" data-drawer-demo-upgrade></n-button></div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Drawer relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Built with</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Drawer built with references">
+                      <n-tag>Pane</n-tag>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Drawer used in references">
+                      <a href="../patterns/header.html"><n-tag>Header</n-tag></a>
+                      <a href="../patterns/search-dialog.html"><n-tag>Search Dialog</n-tag></a>
+                      <n-tag>Sidebar</n-tag>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="drawer-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="drawer-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Drawer</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Edge-anchored panel that can float as a detached card, with gestures and snap points.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Drawer API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>surface</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>outlined</code></span> <span class="recipe-api__value" data-default><code>elevated</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>plain</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>open</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>side</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>bottom</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>left</code></span> <span class="recipe-api__value"><code>right</code></span> <span class="recipe-api__value"><code>top</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>floating</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>400</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>720</code></span> <span class="recipe-api__value"><code>fluid-90</code></span> <span class="recipe-api__value"><code>fullscreen</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>swipe-handle</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>non-modal</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>snap-points</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>snap-point-values</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>0.35,0.7</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>snap-point</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>heading</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Drawer</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>show-heading</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>description</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>show-close</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>swipe-to-dismiss</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>disable-pointer-dismissal</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>dismiss-on-escape</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>dismiss-on-back</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>close-label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Close</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+  <script type="module">
+      const box = (popup) => { const r = popup.getBoundingClientRect(); return Math.round(r.width) + " x " + Math.round(r.height) + "px at " + Math.round(r.x) + ", " + Math.round(r.y); };
+      const initBeforeScript = (root) => {
+        if (root.dataset.demoReady) return;
+        root.dataset.demoReady = "";
+        const status = document.createElement("p");
+        status.className = "preview-table__note";
+        status.setAttribute("role", "status");
+        root.after(status);
+        const frame = root.querySelector("iframe");
+        const popups = () => Array.from(frame.contentDocument?.querySelectorAll(".drawer-popup") ?? []);
+        const ready = () => { const popup = popups()[0]; if (popup) status.textContent = "Waiting for the script: the open markup draws the popup " + box(popup) + "."; };
+        frame.addEventListener("load", ready);
+        ready();
+        root.querySelector("[data-drawer-demo-upgrade]")?.addEventListener("click", async () => {
+          const doc = frame.contentDocument;
+          const host = doc?.querySelector("n-drawer");
+          if (!doc || !host) return;
+          const before = box(popups()[0]);
+          await frame.contentWindow.customElements.whenDefined("n-drawer");
+          host.removeAttribute("defer-hydration");
+          await host.updateComplete;
+          await new Promise((resolve) => frame.contentWindow.requestAnimationFrame(() => frame.contentWindow.requestAnimationFrame(resolve)));
+          // The initial focus lands after a short delay, as for any opening.
+          await new Promise((resolve) => setTimeout(resolve, 150));
+          const found = popups();
+          const popup = found[0];
+          const name = doc.getElementById(popup.getAttribute("aria-labelledby"))?.textContent ?? "";
+          // The frame does not have the focus when Run the script is pressed in
+          // this page, so the adopted overlay moves none.
+          const label = (element) => (element.getAttribute("aria-label") || element.textContent.trim() || element.localName).replace(/\s+/g, " ");
+          const kept = document.activeElement && document.activeElement !== document.body ? label(document.activeElement) : "this page";
+          const kind = "Drawer";
+          status.textContent = "Before the script: " + before + ". Adopted: " + box(popup) + ", " + found.length + " popup, role " + popup.getAttribute("role") + ", aria-modal " + popup.getAttribute("aria-modal") + ", named " + name + ". Focus stays on " + kept + ": the frame does not have the focus, so the " + kind + " moved none. Tab into the frame, or press in it, and focus goes into the " + kind + ".";
+          const entered = (event) => {
+            if (!popup.contains(event.target) && !event.target.closest?.("n-drawer")) return;
+            doc.removeEventListener("focusin", entered, true);
+            status.textContent = "Focus went into the " + kind + ", on " + label(event.target) + ". Escape or its close button closes it.";
+          };
+          doc.addEventListener("focusin", entered, true);
+          doc.addEventListener("drawer-change", (event) => {
+            if (event.detail.open) return;
+            // Read once the exit is over: a control inside the closed overlay
+            // holds the focus until then.
+            setTimeout(() => {
+              const active = doc.activeElement;
+              const inside = active && (popup.contains(active) || active.closest?.("n-drawer"));
+              const back = doc.hasFocus() && active && active !== doc.body && !inside ? label(active) + ", where it entered the frame" : "the frame's document: the focus came in on the " + kind + " itself, so there is nothing to return it to";
+              status.textContent = "Closed (" + event.detail.reason + "). Focus is on " + back + ".";
+            }, 700);
+          });
+        }, { once: true });
+      };
+      const initAll = () => document.querySelectorAll('#examples [data-drawer-demo="before-script"]').forEach(initBeforeScript);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAll, { once: true });
+      } else {
+        initAll();
+      }
+    </script>
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

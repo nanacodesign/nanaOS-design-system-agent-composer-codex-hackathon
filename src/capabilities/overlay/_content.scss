@@ -1,0 +1,85 @@
+// =============================================================================
+// Overlay content capability — the region anatomy every floating surface
+// shares: media, head, body, actions, in that order. The surface keeps its own
+// frame (positioning, padding, radius, container style); this owns the rhythm
+// between regions, inside the body, and along the action row.
+//
+// Body holds what the person sets or reads (Field, Radio Group, links in a
+// sentence). Actions hold the commands that finish the surface with it
+// (Apply, Cancel, Read article).
+// =============================================================================
+
+// The rhythm nests: items inside one region sit closer than the regions sit to
+// each other, so a body never reads as two groups split across head → body.
+//
+// Compact (Popover, Hover Card): regions sit 12 apart, and a head followed by
+// another region adds 4 below itself, so head → body measures the 16 inset.
+// Body items sit 8 apart.
+// Spacious (Dialog, Drawer): head, body, and actions all sit 32 apart, a step
+// past the 24 inset, so each reads as its own section. Body items sit 16 apart.
+//
+// $flow: grid stacks the regions of a surface sized by its content; column
+// keeps the flex column of a sheet whose body scrolls when it is taller.
+@mixin regions($flow: grid, $density: compact) {
+  @if $flow == column {
+    display: flex;
+    flex-direction: column;
+  } @else {
+    display: grid;
+    align-content: start;
+  }
+
+  @if $density == spacious {
+    gap: var(--spacing-32);
+  } @else {
+    gap: var(--spacing-12);
+  }
+
+  // A surface opened from a centered trigger still reads from the start edge.
+  text-align: start;
+}
+
+@mixin head($density: compact) {
+  min-inline-size: var(--dimension-0);
+
+  // Spacious regions already sit the inset apart.
+  @if $density == compact {
+    &:not(:last-child) {
+      margin-block-end: var(--spacing-4);
+    }
+  }
+}
+
+// The body hands its gap to a Form pattern inside it, whose page gaps (32 and
+// up) would open wider than head → body. A body that grows with its sheet keeps
+// its items at the top.
+@mixin body($density: compact) {
+  display: grid;
+  align-content: start;
+  min-inline-size: var(--dimension-0);
+
+  @if $density == spacious {
+    --nanaos-internal-form-gap: var(--spacing-16);
+
+    gap: var(--spacing-16);
+  } @else {
+    --nanaos-internal-form-gap: var(--spacing-8);
+
+    gap: var(--spacing-8);
+  }
+}
+
+// Dismissive or secondary actions first, primary last. Centering keeps the
+// labels of mixed-height buttons level.
+@mixin actions($density: compact) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+
+  @if $density == spacious {
+    gap: var(--spacing-12);
+  } @else {
+    gap: var(--spacing-8);
+  }
+}

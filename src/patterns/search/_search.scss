@@ -1,0 +1,83 @@
+// Search owns disclosure geometry. Input and Button
+// retain their public boundary, value, placeholder, clear action, and focus treatments.
+@use "../../capabilities/control-size" as control-size;
+@use "../../capabilities/size-context" as size-context;
+
+.search-pattern {
+  position: relative;
+  display: grid;
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+}
+
+.search-pattern__field {
+  min-inline-size: var(--dimension-0);
+}
+
+.search-pattern__field > n-input {
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+}
+
+.search-pattern__trigger {
+  display: none;
+}
+
+.search-pattern[data-expandable] {
+  transition: inline-size var(--exit-300);
+
+  > .search-pattern__field {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--exit-150), visibility var(--exit-150);
+  }
+
+  > .search-pattern__trigger {
+    position: absolute;
+    inset-block-start: var(--spacing-0);
+    inset-inline-end: var(--spacing-0);
+    display: inline-flex;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--enter-150);
+  }
+
+  &[data-open] {
+    // A definite preferred size supplies a stable intrinsic flex basis.
+    // max-inline-size above still caps it to the available parent width;
+    // putting that percentage inside inline-size makes query/clear content
+    // participate in cyclic intrinsic sizing and shifts the toolbar.
+    inline-size: var(--container-320);
+    // Reveal the query without the panel spring's width overshoot.
+    transition: inline-size var(--enter-300);
+
+    > .search-pattern__field {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity var(--enter-150);
+    }
+
+    > .search-pattern__trigger {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity var(--exit-150), visibility var(--exit-150);
+    }
+  }
+}
+
+// Optional Input labels and descriptions stay mounted while hidden. Keep the
+// collapsed disclosure on its Button frame instead of sizing it from content
+// wrapping inside the narrow, inert field. The frame follows the requested
+// size, else the nearest size context, else 16.
+.search-pattern[data-expandable] {
+  @include size-context.branches($default: "16") using ($size) {
+    &:not([data-open]) {
+      inline-size: control-size.value($size, frame);
+      block-size: control-size.value($size, frame);
+    }
+  }
+}

@@ -1,0 +1,32 @@
+// =============================================================================
+// Icon glyph
+// What turns a Material Symbols name into its glyph: the font, its ligatures
+// and its axes. .icon draws it in an element; a part with no element of its
+// own (the Rich Text Editor's to-do box, drawn on the engine's list item)
+// draws it in a pseudo-element's content. Emits no CSS.
+// =============================================================================
+
+@mixin glyph {
+  --icon-fill: var(--icon-fill-false);
+  // 300: a stroke of about 1.7px at 20px, the weight of the icons beside
+  // text in Notion's editor. Tag icons use 400; a
+  // labelled Button's and a Live Status's take their label's weight.
+  --icon-weight: var(--icon-weight-300);
+
+  font-family: var(--icon-font-family-outlined);
+  font-style: normal;
+  font-weight: var(--icon-weight);
+  line-height: 1;
+  font-feature-settings: "liga";
+  // Grade and optical size are pinned in the font.
+  font-variation-settings:
+    "FILL" var(--icon-fill),
+    "wght" var(--icon-weight);
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+}

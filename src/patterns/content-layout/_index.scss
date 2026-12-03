@@ -1,0 +1,1111 @@
+// =============================================================================
+// Content Layout pattern
+//
+// Responsive long-form composition inspired by block editors and mature
+// documentation systems. The pattern owns structural width, vertical rhythm,
+// and intentional breakouts. Typography compositions and components keep
+// ownership of their own visual and interaction contracts.
+// =============================================================================
+
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../content-blocks/index";
+@use "../content-blocks/presentation" as blocks;
+@use "size-relations";
+@use "rhythm";
+@use "../../capabilities/interaction/scroll-axis" as scroll-axis;
+
+// The registered host is the outer boundary: a real block box that
+// carries the requested size and the named width container, so the inner root
+// resolves its own size from the host's width and context.
+n-content-layout {
+  display: block;
+  container: content-layout / inline-size;
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+}
+
+.content-layout {
+  container: content-layout / inline-size;
+  display: grid;
+  grid-template-columns: minmax(var(--dimension-0), var(--track-full));
+  --content-layout-group-gap: var(--spacing-64);
+  --content-layout-content-gap: var(--spacing-24);
+
+  row-gap: var(--content-layout-group-gap);
+  inline-size: var(--container-full);
+  // The root remains a full-width composition, a document shell with no axis
+  // included. Its size axis is inherited by direct blocks.
+  max-inline-size: var(--container-full);
+  margin-inline: auto;
+  min-inline-size: var(--dimension-0);
+  // The root lane is inherited by direct blocks that do not set their
+  // own data-lane, and by captions, which keep it under a wider block.
+  // The default keeps a root without data-lane readable at 720px.
+  --content-layout-max-size: var(--lane-720);
+  // The lane's ink. Headings, tables and native text restate it below; the
+  // root gives it to everything else in the lane that paints no colour of its
+  // own (an inline figure, an illustration, a demo), so nothing reads brighter
+  // than the headings beside it. Body copy sits one step under, on the
+  // reading rung dim2. A child that owns its colour keeps it.
+  color: var(--foreground-dim1);
+}
+
+// `lane` is the Content Layout width axis. The namespaced data attribute keeps the
+// pattern's axis distinct from a descendant component such as Table's own
+// `size` attribute. On the root it selects the inherited default for direct
+// blocks; a block can opt into an independent lane with its own
+// data-lane. The root itself remains full width.
+.content-layout[data-lane="600"] {
+  --content-layout-max-size: var(--lane-600);
+}
+
+.content-layout[data-lane="720"] {
+  --content-layout-max-size: var(--lane-720);
+}
+
+.content-layout[data-lane="800"] {
+  --content-layout-max-size: var(--lane-800);
+}
+
+.content-layout[data-lane="1000"] {
+  --content-layout-max-size: var(--lane-1000);
+}
+
+.content-layout[data-lane="1200"] {
+  --content-layout-max-size: var(--lane-1200);
+}
+
+.content-layout[data-lane="1600"] {
+  --content-layout-max-size: var(--lane-1600);
+}
+
+.content-layout[data-lane="2000"] {
+  --content-layout-max-size: var(--lane-2000);
+}
+
+.content-layout[data-lane="full"] {
+  --content-layout-max-size: var(--lane-full);
+}
+
+// `border-radius` is the composition's one corner radius, set only when it is
+// written: there is no default. The root then sets the inherited
+// --border-radius-context, and Media, Card, Callout, Table and Diagram paint
+// var(--border-radius-context, <their own radius>), so the layout's value wins
+// over a block's own border-radius. A nested Content Layout with its own value
+// sets the property again for its blocks. This rule selects the root only; the
+// blocks read the property themselves.
+// The property is deliberately not registered with @property: a registered
+// <length> needs an initial value, so it would always have one and the blocks'
+// fallback (their own radius) would never apply, inside a layout without a
+// value or outside any layout.
+@each $radius in (0, 4, 8, 12, 16, 24, 32) {
+  .content-layout[data-border-radius="#{$radius}"] {
+    --border-radius-context: var(--border-radius-#{$radius});
+  }
+}
+
+// Media containers hold captions and gallery rails, so their outer boxes never
+// clip; Media rounds its own frame, with the layout's border-radius when one
+// is written.
+.content-layout__media {
+  border-radius: var(--border-radius-0);
+  overflow: visible;
+}
+
+// A root that holds a block or a typed section says so once, as a value on
+// itself, and the figures written directly in it read that value through a
+// style query. Every root states its own value, so a nested root
+// never reads the root around it. A figure there weighs what a figure in a
+// block or a typed section weighs.
+.content-layout {
+  --_content-layout-blocks: none;
+}
+
+.content-layout:has(> .content-layout__block, > [data-content-layout-section]) {
+  --_content-layout-blocks: present;
+}
+
+// A figure is the one local composition inside a block: media or a table plus
+// its caption. The caption may lead (a compact table title) or follow (notes
+// under wide evidence); either way the figure owns the 16px caption gap.
+.content-layout__block > figure,
+[data-content-layout-section] > figure {
+  @include blocks.figure;
+}
+
+@container style(--_content-layout-blocks: present) {
+  .content-layout > figure {
+    @include blocks.figure;
+  }
+}
+
+// Caption boxes keep the inherited lane and remain centered under the figure.
+// Media text alignment belongs to Content Blocks' shared presentation below.
+@mixin -figure-caption {
+  @include blocks.caption;
+
+  inline-size: var(--container-full);
+  max-inline-size: var(--content-layout-max-size);
+  margin-inline: auto;
+}
+
+.content-layout__block > figure > figcaption,
+[data-content-layout-section] > figure > figcaption {
+  @include -figure-caption;
+}
+
+@container style(--_content-layout-blocks: present) {
+  .content-layout > figure > figcaption {
+    @include -figure-caption;
+  }
+}
+
+// A figure that holds media directly centres its caption with the shared
+// presentation; table and quote figures do not. The caption, leading or
+// following, reads the media beside it, so the `:has()` stands on the caption
+// it styles.
+[data-content-layout-section] > figure > figcaption:has(~ :is(img, picture, video, .media-frame, .lightbox__trigger)),
+[data-content-layout-section] > figure > :is(img, picture, video, .media-frame, .lightbox__trigger) ~ figcaption {
+  @include blocks.media-caption-alignment;
+}
+
+@container style(--_content-layout-blocks: present) {
+  .content-layout > figure > figcaption:has(~ :is(img, picture, video, .media-frame, .lightbox__trigger)),
+  .content-layout > figure > :is(img, picture, video, .media-frame, .lightbox__trigger) ~ figcaption {
+    @include blocks.media-caption-alignment;
+  }
+}
+
+// A child figure can carry a more specific caption colour, so Layout restates
+// dim3 across its own block and section figures.
+.content-layout .content-layout__block figure figcaption,
+.content-layout .content-layout__section > figure figcaption {
+  // a11y-contrast: figure captions use quiet dim3 secondary styling.
+  color: var(--foreground-dim3);
+}
+
+.content-layout > *,
+.content-layout > .content-layout__section > * {
+  grid-column: 1;
+  justify-self: center;
+  inline-size: var(--container-full);
+  max-inline-size: var(--content-layout-max-size);
+  min-inline-size: var(--dimension-0);
+}
+
+.content-layout > .content-layout__section {
+  display: grid;
+  grid-template-columns: minmax(var(--dimension-0), var(--track-full));
+  row-gap: var(--content-layout-content-gap, var(--spacing-24));
+  max-inline-size: none;
+  min-inline-size: var(--dimension-0);
+}
+
+// A document shell spaces its children with its row gap, so they carry no
+// block margin. A flow root spaces them with the relationship margins
+// instead (_rhythm.scss). Both read whether the parent is a flow root, so the
+// two never meet on one element.
+@container not style(--_content-layout-flow: present) {
+  .content-layout > *,
+  .content-layout > .content-layout__section,
+  .content-layout > .content-layout__section > * {
+    margin-block-start: var(--spacing-0);
+    margin-block-end: var(--spacing-0);
+  }
+}
+
+.content-layout
+  > :is(
+    .content-layout__block[data-content-kind="h1"],
+    .content-layout__block[data-content-kind="h2"],
+    .content-layout__block[data-content-kind="h3"],
+    .content-layout__block[data-content-kind="h4"],
+    .content-layout__block[data-content-kind="body"]
+  )
+  > .content-layout__text,
+.content-layout
+  > .content-layout__section
+  > :is(
+    .content-layout__block[data-content-kind="h1"],
+    .content-layout__block[data-content-kind="h2"],
+    .content-layout__block[data-content-kind="h3"],
+    .content-layout__block[data-content-kind="h4"],
+    .content-layout__block[data-content-kind="body"]
+  )
+  > .content-layout__text,
+.content-layout__column
+  > :is(
+    .content-layout__block[data-content-kind="h1"],
+    .content-layout__block[data-content-kind="h2"],
+    .content-layout__block[data-content-kind="h3"],
+    .content-layout__block[data-content-kind="h4"],
+    .content-layout__block[data-content-kind="body"]
+  )
+  > .content-layout__text {
+  @include typography.text-box-trim;
+}
+
+// Columns: two or three flows side by side inside one block of the layout.
+// The block takes its lane like any other block; each column grows from
+// nothing by its share (--content-layout-column-share, a number; one share
+// when it is absent), so the widths keep the authored proportions. The gap
+// between columns is the block relationship of the resolved size, the same
+// distance the layout puts between two blocks. A leaf inside a column fills
+// its column; lanes belong to the columns block.
+.content-layout__columns {
+  display: flex;
+  gap: var(--content-layout-margin-block);
+}
+
+.content-layout__column {
+  flex: var(--content-layout-column-share, 1) 1 var(--dimension-0);
+  min-inline-size: var(--dimension-0);
+}
+
+// center: a shorter column sits at the middle of a taller one, as a heading,
+// text and a button beside an image. Stacked columns have nothing to center.
+.content-layout__columns[data-align-items="center"] {
+  align-items: center;
+}
+
+.content-layout__column > * {
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+}
+
+.content-layout
+  :is(
+    .content-layout__block[data-content-kind="h1"],
+    .content-layout__block[data-content-kind="h2"],
+    .content-layout__block[data-content-kind="h3"],
+    .content-layout__block[data-content-kind="h4"],
+    .content-layout__block[data-content-kind="body"]
+  )
+  > .content-layout__text {
+  color: var(--foreground-dim1);
+}
+
+// Content Layout's reading colour: Card, Callout and Table text inside a
+// layout reads in the lane's dim1 ink instead of their default foreground.
+// It is the layout's own content that reads so. A preview is not: what stands
+// in a catalog preview (the Playground's preview, an example cell, any
+// container marked data-preview-subject) is a subject shown as a product gets
+// it, so the reading colour stops there and the preview starts again from the
+// page's default ink. A Content Layout inside a preview colours its own
+// content as any layout does.
+@scope (.content-layout) to (.playground__preview, .data-table__preview-items, [data-preview-subject]) {
+  :scope :is(n-card, .card, n-callout, .callout, n-table, .data-table) {
+    color: var(--foreground-dim1);
+  }
+
+  :scope :is(n-card, .card) .card__content,
+  :scope :is(n-card, .card) .card__row > strong {
+    color: var(--foreground-dim1);
+  }
+}
+
+.content-layout :is(.playground__preview, .data-table__preview-items, [data-preview-subject]) {
+  color: var(--foreground-default);
+}
+
+// The catalog's own labels round a preview read in the lane's ink.
+.content-layout .data-table__token,
+.content-layout .data-table__preview-props,
+.content-layout .data-table__preview-label-value,
+.content-layout .preview-table__heading {
+  color: var(--foreground-dim1);
+}
+
+// A block's own lane sets only its own width. The inherited value stays
+// the root or section lane, so a caption inside a wider block keeps the
+// width of the text around it. A section passes its lane to its blocks.
+.content-layout > :where([data-lane="600"]),
+.content-layout > .content-layout__section > :where([data-lane="600"]) {
+  max-inline-size: var(--lane-600);
+}
+
+.content-layout > .content-layout__section:where([data-lane="600"]) {
+  --content-layout-max-size: var(--lane-600);
+}
+
+.content-layout > :where([data-lane="720"]),
+.content-layout > .content-layout__section > :where([data-lane="720"]) {
+  max-inline-size: var(--lane-720);
+}
+
+.content-layout > .content-layout__section:where([data-lane="720"]) {
+  --content-layout-max-size: var(--lane-720);
+}
+
+.content-layout > :where([data-lane="800"]),
+.content-layout > .content-layout__section > :where([data-lane="800"]) {
+  max-inline-size: var(--lane-800);
+}
+
+.content-layout > .content-layout__section:where([data-lane="800"]) {
+  --content-layout-max-size: var(--lane-800);
+}
+
+.content-layout > :where([data-lane="1000"]),
+.content-layout > .content-layout__section > :where([data-lane="1000"]) {
+  max-inline-size: var(--lane-1000);
+}
+
+.content-layout > .content-layout__section:where([data-lane="1000"]) {
+  --content-layout-max-size: var(--lane-1000);
+}
+
+.content-layout > :where([data-lane="1200"]),
+.content-layout > .content-layout__section > :where([data-lane="1200"]) {
+  max-inline-size: var(--lane-1200);
+}
+
+.content-layout > .content-layout__section:where([data-lane="1200"]) {
+  --content-layout-max-size: var(--lane-1200);
+}
+
+.content-layout > :where([data-lane="1600"]),
+.content-layout > .content-layout__section > :where([data-lane="1600"]) {
+  max-inline-size: var(--lane-1600);
+}
+
+.content-layout > .content-layout__section:where([data-lane="1600"]) {
+  --content-layout-max-size: var(--lane-1600);
+}
+
+.content-layout > :where([data-lane="2000"]),
+.content-layout > .content-layout__section > :where([data-lane="2000"]) {
+  max-inline-size: var(--lane-2000);
+}
+
+.content-layout > .content-layout__section:where([data-lane="2000"]) {
+  --content-layout-max-size: var(--lane-2000);
+}
+
+.content-layout > :where([data-lane="full"]),
+.content-layout > .content-layout__section > :where([data-lane="full"]) {
+  max-inline-size: none;
+}
+
+.content-layout > .content-layout__section:where([data-lane="full"]) {
+  --content-layout-max-size: var(--lane-full);
+}
+
+// A document's head is a Page Header placed first: the layout gives
+// it the lane and the outer margin, and Page Header owns everything inside,
+// the layout's dim1 reading colour included.
+
+// The catalog hero title takes its Display size from its own class, which the
+// page renderer writes from the page's heroTitleSize (56 unless a long title
+// steps down to 48), so only the balance is shared here.
+.content-layout > .catalog-hero .catalog-hero__title {
+  text-wrap: balance;
+}
+
+.content-layout > .catalog-hero .catalog-hero__lede {
+  @include typography.body-18-style;
+
+  color: var(--foreground-dim1);
+  text-wrap: pretty;
+}
+
+.content-layout > .catalog-hero {
+  margin-block-end: var(--spacing-0);
+}
+
+.content-layout > .content-layout__section > h2:not(.preview-table h2),
+.content-layout__section-heading {
+  @include typography.headline-28-style;
+  @include typography.text-box-trim;
+
+  color: var(--foreground-dim1);
+  padding-block-start: var(--spacing-0);
+  text-wrap: balance;
+}
+
+.content-layout__section,
+.content-layout__section-heading,
+.content-layout__subheading {
+  scroll-margin-top: var(
+    --content-layout-anchor-offset,
+    var(--spacing-24)
+  );
+}
+
+.content-layout__subheading {
+  @include typography.label-16-style;
+  @include typography.text-box-trim;
+
+  color: var(--foreground-dim1);
+}
+
+.content-layout__section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+  align-items: center;
+}
+
+.content-layout > .content-layout__section > h3:not(.preview-table h3, .callout h3) {
+  @include typography.headline-24-style;
+  @include typography.text-box-trim;
+
+  color: var(--foreground-dim1);
+  text-wrap: balance;
+}
+
+.content-layout > .content-layout__section > h4:not(.preview-table h4, .callout h4) {
+  @include typography.title-20-style;
+  @include typography.text-box-trim;
+
+  color: var(--foreground-dim1);
+  text-wrap: balance;
+}
+
+.content-layout > .content-layout__section > p:not(.preview-table p, .callout p) {
+  @include typography.body-18-style;
+  @include typography.text-box-trim;
+
+  // The reading rung: prose sits one step under its dim1 headings.
+  color: var(--foreground-dim2);
+  text-wrap: pretty;
+
+  @include blocks.reading-strong;
+}
+
+.content-layout > .content-layout__section > :is(ul, ol) {
+  color: var(--foreground-dim2);
+
+  @include blocks.reading-strong;
+}
+
+.content-layout__intent,
+.content-layout__note {
+  @include typography.body-16-style;
+  @include typography.text-box-trim;
+
+  margin: var(--spacing-0);
+  color: var(--foreground-dim1);
+  inline-size: var(--container-full);
+}
+
+.content-layout__examples,
+.content-layout__composition {
+  display: grid;
+}
+
+.content-layout__examples {
+  gap: var(--spacing-40);
+  margin-block-start: var(--spacing-16);
+}
+
+.content-layout__composition {
+  gap: var(--spacing-24);
+  margin-block-start: var(--spacing-16);
+}
+
+.content-layout__composition-block {
+  display: grid;
+  gap: var(--spacing-12);
+}
+
+.content-layout__composition-tree {
+  padding: var(--spacing-8);
+  border-radius: var(--border-radius-16);
+}
+
+.content-layout__composition-list {
+  display: grid;
+  gap: var(--spacing-8);
+  inline-size: min(var(--lane-full), var(--lane-720));
+  margin: var(--spacing-0);
+}
+
+.content-layout__composition-list div {
+  display: grid;
+  grid-template-columns: max-content minmax(var(--dimension-0), var(--track-1fr));
+  gap: var(--spacing-8) var(--spacing-12);
+  align-items: start;
+  padding-block-start: var(--spacing-8);
+}
+
+.content-layout__composition-list dt {
+  @include typography.mono-14-style;
+
+  color: var(--foreground-dim1);
+}
+
+.content-layout__composition-list dt span {
+  @include typography.mono-12-style;
+
+  color: var(--foreground-dim1);
+}
+
+.content-layout__composition-list dd {
+  @include typography.body-16-style;
+
+  margin: var(--spacing-0);
+  color: var(--foreground-dim1);
+}
+
+// Prose belongs to this layout. Preview subjects establish their own component
+// and pattern scopes; an inner Content Layout starts a fresh prose scope.
+@scope (.content-layout) to (.playground__preview, .preview-table, .data-table__preview-items, n-code, .code) {
+  // Address-backed slots own foreground in the tokens layer. This higher-layer
+  // prose fallback must leave their explicit semantic mapping authoritative.
+  // It only lifts a paragraph out of the layered typography colour into the
+  // lane's ink, so it carries no specificity: an unlayered rule that paints a
+  // paragraph's own colour (a component part, a consumer class) keeps it.
+  :where(:scope p:not([data-composition-foreground], .preview-table p, .callout p)) {
+    color: inherit;
+  }
+
+  :scope .callout__title,
+  :scope .callout__description {
+    margin: var(--spacing-0);
+  }
+
+  // Typography owns the inline treatments. Unclassed
+  // elements inside running text take the shared rule set; classed ones, and
+  // unclassed markup a component renders outside a text container (Breadcrumb
+  // links, Search Dialog matches), belong to their component or author. The
+  // explicit :scope also lets the roles' Dark-theme branches match the theme
+  // on <html>.
+  :scope
+    :where(
+      .content-layout__intent,
+      p,
+      li,
+      blockquote,
+      .quote__attribution,
+      td,
+      .callout__description
+    ) {
+    @include typography.inline-text-roles-rules;
+  }
+
+  // Info Grid owns its cell spacing; prose margins expose its divider background.
+  // Illustrated List spaces its rows with its own grid gap, and the Page Header
+  // that heads the document its row of Tags.
+  // Lists in a document shell use the same list-item relationship as typed
+  // lists.
+  :scope li:not(.preview-table li, .info-grid__item, .illustrated-list__item, .page-header__tags > li) {
+    margin-block-end: var(--content-layout-margin-list-item);
+  }
+
+  // Inline code keeps the surrounding size; an explicit semantic typography
+  // class still owns the metrics, since the role sets none of them.
+  :scope code:not(.code__content) {
+    @include typography.inline-code-style;
+  }
+
+  :scope pre:not(.code, [class*="typography-"]) {
+    @include typography.mono-14-style;
+  }
+
+  :scope pre:not(.code, .doc-code__panel) {
+    padding: var(--spacing-14) var(--spacing-16);
+    border-radius: var(--border-radius-12);
+    background: var(--background-dim1);
+    overflow-x: auto;
+  }
+
+  :scope pre:not(.code) code:not([class*="typography-"]) {
+    padding: var(--spacing-0);
+    background: transparent;
+    border: none;
+    font-size: inherit;
+  }
+
+  :scope blockquote:not(.quote, .quote__quotation) {
+    padding: var(--spacing-12) var(--spacing-16);
+    background: var(--background-dim1);
+    border-radius: var(--border-radius-0) var(--border-radius-6)
+      var(--border-radius-6) var(--border-radius-0);
+    color: var(--foreground-dim1);
+  }
+}
+
+.content-layout blockquote:not(.quote, .quote__quotation) p:last-child {
+  margin-block-end: var(--spacing-0);
+}
+
+// The explicit prose handshake scopes native editorial typography. Content
+// Blocks supplies its text profile; Layout supplies the outer relationships.
+.content-layout__block--prose[data-content-layout-slot="prose"]
+  > .typography-composition[data-composition-format="prose"] {
+  @each $rank in (h1, h2, h3, h4) {
+    > #{$rank} { @include blocks.text($rank); }
+  }
+
+  > :is(h1, h2, h3, h4) {
+    text-wrap: balance;
+  }
+
+  > :is(p, ol, ul),
+  :is(ol, ul) > li {
+    @include blocks.text(body, $foreground: false);
+
+    text-wrap: pretty;
+    &:not([data-composition-foreground]) { @include blocks.foreground; }
+  }
+
+  // The reading-flow profile's inline record matches these
+  // Typography roles; only its Mono-14 code size is profile-specific.
+  // The shared rule set adds the roles.
+  @include typography.inline-text-roles-rules;
+
+  a:not([class]) { @include typography.inline-link-style; }
+  strong { @include typography.inline-strong-style; }
+  em { @include typography.inline-emphasis-style; }
+  sup { @include typography.inline-superscript-style; }
+
+  code {
+    @include typography.inline-code-style;
+    @include typography.mono-14-style;
+  }
+}
+
+.recipe-example,
+.callout-examples__item,
+.breadcrumb-examples__item {
+  scroll-margin-top: var(
+    --content-layout-anchor-offset,
+    var(--spacing-24)
+  );
+}
+
+.doc-overview-card p,
+.doc-matrix-group__note,
+.doc-preview__footer,
+.doc-interaction-card p {
+  @include typography.body-16-style;
+}
+
+.doc-overview-card h3,
+.doc-matrix-group__title,
+.doc-interaction-card h3 {
+  @include typography.label-16-style;
+}
+
+.doc-code__panel,
+.doc-tokens__arrow,
+.doc-contract,
+.doc-source__code {
+  @include typography.mono-14-style;
+}
+
+.doc-matrix__head,
+.doc-matrix__row-label,
+.doc-matrix-group__axis {
+  @include typography.mono-12-strong-style;
+}
+
+.doc-code {
+  margin: var(--spacing-12) var(--spacing-0) var(--spacing-0);
+  border-radius: var(--border-radius-12);
+  background: var(--background-dim1);
+  overflow: hidden;
+}
+
+.doc-code__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-6) var(--spacing-8);
+  background: var(--background-dim2);
+}
+
+.doc-code__tabs {
+  flex: 1 1 auto;
+}
+
+n-button.doc-code__tab {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.doc-code__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: var(--spacing-6);
+}
+
+.doc-code__copy.is-copied {
+  color: var(--status-success);
+}
+
+.doc-code__panels {
+  position: relative;
+}
+
+.content-layout .doc-code__panel {
+  display: block;
+  margin: var(--spacing-0);
+  padding: var(--spacing-16);
+  color: var(--foreground-default);
+  background: transparent;
+  overflow-x: auto;
+  white-space: pre;
+  border: none;
+  border-radius: var(--border-radius-0);
+}
+
+// A code block shows one format at a time: shell.js gives the other panels
+// the hidden attribute, which author display would otherwise override.
+.content-layout .doc-code__panel[hidden] {
+  display: none;
+}
+
+.content-layout .doc-code__panel code {
+  font-family: inherit;
+  font-size: inherit;
+  background: transparent;
+  padding: var(--spacing-0);
+  border: none;
+}
+
+.doc-tokens__swatch {
+  display: inline-block;
+  inline-size: var(--dimension-20);
+  block-size: var(--dimension-20);
+  border-radius: var(--border-radius-4);
+  vertical-align: middle;
+  margin-inline-end: var(--spacing-8);
+}
+
+.doc-tokens__arrow {
+  // a11y-contrast: decorative separator; adjacent token names carry meaning.
+  color: var(--foreground-dim5);
+  margin: var(--spacing-0) var(--spacing-4);
+}
+
+.doc-a11y {
+  list-style: none;
+  padding: var(--spacing-0);
+  margin: var(--spacing-16) var(--spacing-0) var(--spacing-0);
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.doc-callout-list__item {
+  margin: var(--spacing-0);
+}
+
+// The plate is the list's own dim1, over the Callout's Container style
+// background, which names .callout and its two surface attributes.
+.doc-callout-list__callout.callout[data-container-surface][data-surface] {
+  background: var(--background-dim1);
+}
+
+.doc-matrix {
+  display: grid;
+  gap: var(--spacing-10);
+  margin: var(--spacing-16) var(--spacing-0) var(--spacing-0);
+  padding: var(--spacing-16);
+  background: var(--background-dim1);
+  border-radius: var(--border-radius-12);
+  overflow-x: auto;
+}
+
+.doc-matrix__head {
+  text-transform: uppercase;
+  color: var(--foreground-dim1);
+  padding: var(--spacing-4) var(--spacing-0);
+}
+
+.doc-matrix__row-label {
+  color: var(--foreground-dim1);
+  align-self: center;
+}
+
+.doc-matrix__cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--spacing-4) var(--spacing-0);
+}
+
+.doc-contract {
+  margin: var(--spacing-16) var(--spacing-0) var(--spacing-0);
+  padding: var(--spacing-16);
+  background: var(--background-dim1);
+  border-radius: var(--border-radius-12);
+  color: var(--foreground-default);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.doc-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--track-240), var(--track-1fr)));
+  gap: var(--spacing-12);
+  margin: var(--spacing-16) var(--spacing-0) var(--spacing-0);
+}
+
+.doc-overview-card {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-10);
+  padding: var(--spacing-16);
+  border-radius: var(--border-radius-12);
+  background: var(--background-dim1);
+}
+
+.doc-overview-card h3,
+.doc-overview-card p {
+  margin: var(--spacing-0);
+}
+
+.doc-overview-card p {
+  color: var(--foreground-dim1);
+}
+
+.doc-axis-list {
+  display: grid;
+  gap: var(--spacing-8);
+  margin: var(--spacing-0);
+  padding: var(--spacing-0);
+  list-style: none;
+}
+
+.doc-axis-list li {
+  display: grid;
+  gap: var(--spacing-4);
+  margin: var(--spacing-0);
+}
+
+.doc-axis-list code {
+  inline-size: fit-content;
+}
+
+.doc-matrix-groups {
+  display: grid;
+  gap: var(--spacing-16);
+  margin: var(--spacing-20) var(--spacing-0) var(--spacing-0);
+}
+
+.doc-matrix-group {
+  display: grid;
+  gap: var(--spacing-16);
+  padding: var(--spacing-16);
+  border-radius: var(--border-radius-12);
+  background: var(--background-dim1);
+}
+
+.doc-matrix-group__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--spacing-8) var(--spacing-16);
+  align-items: baseline;
+}
+
+.doc-matrix-group__title,
+.doc-matrix-group__note {
+  margin: var(--spacing-0);
+}
+
+.doc-matrix-group__note {
+  color: var(--foreground-dim1);
+}
+
+.doc-matrix-group__rows {
+  display: grid;
+  gap: var(--spacing-14);
+}
+
+.doc-matrix-group__row {
+  display: grid;
+  grid-template-columns: var(--track-84) minmax(var(--dimension-0), var(--track-1fr));
+  gap: var(--spacing-14);
+  align-items: center;
+}
+
+.doc-matrix-group__axis {
+  color: var(--foreground-dim1);
+  text-transform: uppercase;
+}
+
+.doc-matrix-group__cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-10);
+  align-items: center;
+  min-block-size: var(--target-size-44);
+}
+
+.doc-source {
+  margin: var(--spacing-20) var(--spacing-0) var(--spacing-0);
+}
+
+.doc-source__stage {
+  display: grid;
+  gap: var(--spacing-16);
+  max-block-size: var(--container-520);
+  @include scroll-axis.both;
+  padding: var(--spacing-16);
+  border-radius: var(--border-radius-12) var(--border-radius-12)
+    var(--border-radius-0) var(--border-radius-0);
+  background: var(--background-dim1);
+}
+
+.doc-source__code {
+  margin: var(--spacing-0);
+  max-block-size: var(--container-400);
+  @include scroll-axis.both;
+  padding: var(--spacing-16);
+  border-block-start: none;
+  border-radius: var(--border-radius-0) var(--border-radius-0)
+    var(--border-radius-12) var(--border-radius-12);
+  background: var(--background-dim1);
+  color: var(--foreground-default);
+  white-space: pre;
+}
+
+.doc-preview {
+  margin: var(--spacing-20) var(--spacing-0) var(--spacing-0);
+  border-radius: var(--border-radius-12);
+  background: var(--background-dim1);
+  overflow: hidden;
+}
+
+.doc-preview__frame {
+  display: block;
+  inline-size: var(--container-full);
+  min-block-size: var(--container-600);
+  border: none;
+  background: var(--background-default);
+}
+
+.doc-preview__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8) var(--spacing-12);
+  padding: var(--spacing-10) var(--spacing-14);
+  color: var(--foreground-dim1);
+}
+
+.doc-interaction-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--track-200), var(--track-1fr)));
+  gap: var(--spacing-12);
+  margin-block-start: var(--spacing-16);
+}
+
+.doc-interaction-card {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16);
+  border-radius: var(--border-radius-12);
+  background: var(--background-dim1);
+}
+
+.doc-interaction-card h3,
+.doc-interaction-card p {
+  margin: var(--spacing-0);
+}
+
+.doc-interaction-card p {
+  color: var(--foreground-dim1);
+}
+
+// A flow is a flow root with the relationship margins (_rhythm.scss).
+.content-layout__flow {
+  min-inline-size: var(--dimension-0);
+}
+
+.content-layout__flow > :is(h1, h2, h3, h4, blockquote):not(.quote) {
+  color: var(--foreground-dim1);
+}
+
+.content-layout__flow > :is(p, ul, ol) {
+  // The reading rung: prose sits one step under its dim1 headings.
+  color: var(--foreground-dim2);
+
+  @include blocks.reading-strong;
+}
+
+// The public Playground Code uses these modifiers to present each generated
+// content block as a labeled example. Keep the base Content Layout rhythm above
+// unchanged for products that use only the canonical anatomy.
+.content-layout-playground__preview-root > .content-layout-playground__preview-header {
+  gap: var(--spacing-12);
+}
+
+.content-layout-playground__preview-root .content-layout-playground__block {
+  gap: var(--spacing-16);
+}
+
+.content-layout-playground__preview-root .content-layout-playground__block-heading {
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.content-layout-playground__preview-root .content-layout-playground__block-heading > * {
+  margin: var(--spacing-0);
+}
+
+.content-layout-playground__preview-root .content-layout-playground__block-heading span {
+  color: var(--foreground-dim1);
+}
+
+@container content-layout (width <= 1200px) {
+  .doc-matrix-group__row {
+    grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  }
+}
+
+// Uses the canonical small breakpoint value. Container scope makes the pattern
+// respond to its available article width, including previews and split panes.
+@container content-layout (width <= 600px) {
+  .content-layout > .catalog-hero .catalog-hero__title {
+    @include typography.headline-28-style;
+  }
+
+  // Columns stack in source order, so a narrow layout reads the first
+  // column's blocks, then the next column's, one block gap apart.
+  // In a column the cross axis is the inline one: every column keeps the
+  // full width, whatever alignItems says about the row.
+  .content-layout__columns,
+  .content-layout__columns[data-align-items] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .content-layout__column {
+    flex: none;
+  }
+
+  .doc-code__toolbar {
+    flex-wrap: wrap;
+  }
+
+  .doc-code__tabs {
+    flex-basis: var(--track-full);
+  }
+
+  .doc-code__copy {
+    inline-size: var(--container-full);
+  }
+
+  .content-layout .doc-code__panel {
+    padding: var(--spacing-14);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .doc-contract {
+    padding: var(--spacing-14);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
+
+// Typed content's relationship margins come last, after every document-shell
+// style.
+@include rhythm.content-flow;

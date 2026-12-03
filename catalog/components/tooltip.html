@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/tooltip/tooltip.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Tooltip - nanaOS</title>
+  <meta name="description" content="Non-interactive hint shown on hover or focus.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+
+</head>
+<body data-page="components-tooltip" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Tooltip</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Tooltip</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Non-interactive hint shown on hover or focus.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="tooltip" data-pattern-live-preview-label="Tooltip">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Tooltip preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="tooltip-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="legacy-build-template" data-playground-source="scripts/catalog/recipe-pages/overlays.mjs#tooltipPlaygroundHtmlTemplate" aria-label="Tooltip playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-tooltip label="Hover me"><span>Hello, world</span></n-tooltip></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <div class="configuration__field-set-group" data-field-gap="24">
+                  <n-field-set class="configuration__field-set" kind="section" data-playground-section="tooltip-props">
+                    <span slot="legend" class="configuration__legend">Tooltip Props</span>
+                    <div class="field-group configuration__options">
+                  <input type="hidden" data-prop="label" value="Hover me">
+
+                  <n-field-set class="configuration__field-set" kind="question" data-content-slot-rules="{&quot;values&quot;:[&quot;label&quot;,&quot;start-icon&quot;,&quot;end-icon&quot;,&quot;end-shortcut&quot;],&quot;defaults&quot;:[&quot;label&quot;],&quot;required&quot;:[&quot;label&quot;],&quot;exclusive&quot;:[[&quot;end-icon&quot;,&quot;end-shortcut&quot;]]}" data-content-slot-owner="tooltip" data-content-slot-trailing="trailing">
+                    <span slot="legend" class="configuration__legend">slots</span>
+                    <div class="field-set configuration__options" data-layout="inline">
+                    <n-checkbox size="14" data-prop="slots" data-value="label" data-separator=" " value="label" label="label" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="start-icon" data-separator=" " value="start-icon" label="start-icon"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="end-icon" data-separator=" " value="end-icon" label="end-icon"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="end-shortcut" data-separator=" " value="end-shortcut" label="end-shortcut"></n-checkbox>
+                    </div>
+                  </n-field-set>
+
+                  <input type="hidden" data-prop="startIcon" value="star">
+
+                  <input type="hidden" data-prop="endText" value="⌘K">
+
+                  <n-field class="configuration__field" label="side">
+                    <span slot="label" class="configuration__label">side</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="top:top|right:right|bottom:bottom|left:left" value="top" default-value="top" data-prop="side"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="size"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="shape">
+                    <span slot="label" class="configuration__label">shape</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="rectangle:rectangle|round:round" value="round" default-value="round" data-prop="shape"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="arrow" orientation="horizontal">
+                    <span slot="label" class="configuration__label">arrow</span>
+                  <n-switch size="14" data-prop="arrow" label="" checked></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="surface">
+                    <span slot="label" class="configuration__label">surface</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="base:base|inverse:inverse|elevated:elevated|outlined:outlined" value="base" default-value="base" data-prop="surface"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="content slot">
+                    <span slot="label" class="configuration__label">content slot</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="text:text|list:list" value="text" default-value="text" data-prop="contentSlot"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="content" data-playground-visible-when="contentSlot:text">
+                    <span slot="label" class="configuration__label">content</span>
+                  <n-textarea size="14" label="Content" value="Hello world!" rows="2" show-label="false" data-prop="content"></n-textarea>
+                  </n-field>
+
+                  <input type="hidden" data-prop="delay" value="0">
+
+                  <input type="hidden" data-prop="closeDelay" value="100">
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-playground-section="tooltip-capabilities">
+                    <span slot="legend" class="configuration__legend">Capabilities</span>
+                    <div class="field-group configuration__options">
+                  <n-field class="configuration__field" label="dismiss-on-press" orientation="horizontal"  data-playground-info="A press on the trigger closes the hint at once without blocking the trigger's own action, and it stays closed for the rest of that hover or focus visit. For a button that opens a menu.">
+                    <span slot="label" class="configuration__label">dismiss-on-press</span>
+                  <n-switch size="14" data-prop="dismissOnPress" label=""></n-switch>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  </div>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Tooltip AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Tooltip with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Tooltip","tag":"n-tooltip","hasSlot":true,"props":[{"name":"slots","attribute":"slots","description":"Space-separated popup content: label, start-icon, end-icon, end-shortcut.","default":"label","boolean":false},{"name":"label","attribute":"label","description":"Trigger button label.","default":"Hover me","boolean":false},{"name":"content","attribute":"content","description":"Tooltip text.","default":"Helpful context","boolean":false},{"name":"side","attribute":"side","description":"Preferred tooltip side.","default":"top","boolean":false},{"name":"size","attribute":"size","description":"Popup typography and padding scale.","default":"16","boolean":false},{"name":"shape","attribute":"shape","description":"Popup corner treatment.","default":"round","boolean":false},{"name":"arrow","attribute":"arrow","description":"Show the arrow pointing toward the trigger.","default":"true","boolean":true},{"name":"surface","attribute":"surface","description":"Base is the default: fixed white with a quiet a20 edge in Light, fixed borderless dim3 in Dark, and no shadow.","default":"base","boolean":false},{"name":"delay","attribute":"delay","description":"Open delay in milliseconds.","default":"0","boolean":false},{"name":"closeDelay","attribute":"close-delay","description":"Close delay in milliseconds.","default":"100","boolean":false},{"name":"dismissOnPress","attribute":"dismiss-on-press","description":"Immediately dismiss the hint when its trigger is pressed, without blocking the action.","default":"false","boolean":true}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Tooltip playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="tooltip-playground">&lt;n-tooltip label=&quot;Hover me&quot;&gt;&lt;span&gt;Hello, world&lt;/span&gt;&lt;/n-tooltip&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html"><n-tooltip slots="{{slots}}"{{#label}} label="{{label}}"{{/label}} side="{{side}}" size="{{size}}" shape="{{shape}}" arrow="{{arrow}}" surface="{{surface}}"{{#delay}} delay="{{delay}}"{{/delay}}{{#closeDelay}} close-delay="{{closeDelay}}"{{/closeDelay}}{{#dismissOnPress}} dismiss-on-press{{/dismissOnPress}}>{{#slotsStartIcon}}
+  <span slot="start" data-content-slot="start-icon" class="icon icon--symbol" aria-hidden="true">{{startIcon}}</span>{{/slotsStartIcon}}{{#contentSlotText}}
+  <span class="tooltip__text">{{content}}</span>{{/contentSlotText}}{{#contentSlotList}}
+  <ul class="compact-bulleted-list">
+    <li><span class="content-block__text">filled: uses a solid background.</span></li>
+    <li><span class="content-block__text">outlined: uses a visible border with a quieter background.</span></li>
+    <li><span class="content-block__text">text: uses a component-specific text treatment without implying navigation.</span></li>
+  </ul>{{/contentSlotList}}{{#slotsEndShortcut}}
+  <n-tag slot="end" data-content-slot="end-shortcut" surface="filled" size="14" shape="rectangle">{{endText}}</n-tag>{{/slotsEndShortcut}}{{#slotsEndIcon}}
+  <span slot="end" data-content-slot="end-icon" class="icon" aria-hidden="true">info</span>{{/slotsEndIcon}}
+</n-tooltip></script>
+            <script type="text/plain" data-format="scss">@use "src/components/tooltip/tooltip.tokens";
+@use "src/components/tooltip/tooltip";
+
+.tooltip-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{
+  "component": "Tooltip",
+  "properties": {
+    "label": "{{label}}",
+    {{#contentSlotText}}"content": "{{content}}",{{/contentSlotText}}
+    {{#contentSlotList}}"content": "• filled: uses a solid background.\n• outlined: uses a visible border with a quieter background.\n• text: uses a component-specific text treatment without implying navigation.",{{/contentSlotList}}
+    "side": "{{side}}",
+    "size": "{{size}}",
+    "shape": "{{shape}}",
+    "arrow": {{arrow}},
+    "surface": "{{surface}}",
+    "delay": "{{delay}}",
+    "close-delay": "{{closeDelay}}",
+    "dismiss-on-press": {{dismissOnPress}}
+  },
+  "slots": "{{slots}}",
+  "content": { "startIcon": "{{startIcon}}", "endText": "{{endText}}" }
+}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Tooltip</code>:</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Tooltip composition tree" copy-label="Copy Tooltip composition tree">Tooltip&#10;├─ default slot&#10;├─ trigger&#10;├─ start&#10;└─ end</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Tooltip preview examples">
+            <section class="preview-table" aria-labelledby="tooltip-default-style-title">
+              <h4 id="tooltip-default-style-title" class="typography-title-16 preview-table__heading">Default style</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Tooltip default style preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip label="Hover me"><span>Hello, world</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Tooltip default style properties">
+                      <div><dt>state=</dt><dd>default</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="tooltip" aria-labelledby="tooltip-tooltip-preview-title">
+              <h4 id="tooltip-tooltip-preview-title" class="typography-title-16 preview-table__heading">Tooltip</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Tooltip tooltip preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Default</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip label="Hover me"><span>Hello, world</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="side" aria-labelledby="tooltip-side-preview-title">
+              <h4 id="tooltip-side-preview-title" class="typography-title-16 preview-table__heading">Side</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Tooltip side preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*side=top</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip side="top" label="Top"><span>Tooltip on top</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">side=right</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip side="right" label="Right"><span>Tooltip on right</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">side=bottom</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip side="bottom" label="Bottom"><span>Tooltip on bottom</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">side=left</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip side="left" label="Left"><span>Tooltip on left</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="size" aria-labelledby="tooltip-size-preview-title">
+              <h4 id="tooltip-size-preview-title" class="typography-title-16 preview-table__heading">Size</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Tooltip size preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">size=14</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip size="14" label="Size 14"><span>Body 14 tooltip</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">*size=16</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip size="16" label="Size 16"><span>Body 16 tooltip</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">size=18</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip size="18" label="Size 18"><span>Body 18 tooltip</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="shape" aria-labelledby="tooltip-shape-preview-title">
+              <h4 id="tooltip-shape-preview-title" class="typography-title-16 preview-table__heading">Shape</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Tooltip shape preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">shape=rectangle</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip shape="rectangle" label="Rectangle"><span>Rectangular tooltip</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">*shape=round</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip shape="round" label="Round"><span>Pill-shaped tooltip</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="arrow" aria-labelledby="tooltip-arrow-preview-title">
+              <h4 id="tooltip-arrow-preview-title" class="typography-title-16 preview-table__heading">Arrow</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Tooltip arrow preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*arrow=true</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip arrow="true" label="With arrow"><span>Tooltip with an arrow</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">arrow=false</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip arrow="false" label="Without arrow"><span>Tooltip without an arrow</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="surface" aria-labelledby="tooltip-surface-preview-title">
+              <h4 id="tooltip-surface-preview-title" class="typography-title-16 preview-table__heading">Surface</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Tooltip surface preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*surface=base</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip surface="base" label="Base"><span>Base tooltip</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">surface=inverse</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip surface="inverse" label="Inverse"><span>Inverse tooltip</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">surface=elevated</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip surface="elevated" label="Elevated"><span>Elevated tooltip</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">surface=outlined</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip surface="outlined" label="Outlined"><span>Outlined tooltip</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="slots" aria-labelledby="tooltip-slots-preview-title">
+              <h4 id="tooltip-slots-preview-title" class="typography-title-16 preview-table__heading">Slots</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Tooltip slots preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">slot=start</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip label="Favorite"><span slot="start" class="icon icon--symbol" aria-hidden="true">star</span><span>Starred shortcut</span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">slot=end</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip label="Search"><span>Search commands</span><n-tag slot="end" surface="filled" size="14" shape="rectangle">⌘K</n-tag></n-tooltip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">tooltip__list</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip label="Resize" side="right"><span class="tooltip__list"><span class="tooltip__row"><span class="tooltip__label">Close</span><n-tag class="tooltip__tag" surface="filled" size="14" shape="rectangle">Click or ⌘\</n-tag></span><span class="tooltip__row"><span class="tooltip__label">Resize</span><span class="tooltip__value">Drag</span></span></span></n-tooltip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">slot=trigger</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip><span>Saved to your library</span><button slot="trigger" class="button button--outlined button--14" type="button"><span class="button__label">Saved</span></button></n-tooltip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">label start-icon end-shortcut</th>
+                    <td><div class="data-table__preview-items">
+                      <n-tooltip slots="label start-icon end-shortcut" label="Save" content="Save changes"><span slot="start" class="icon" data-content-slot="start-icon" aria-hidden="true">save</span><n-tag slot="end" data-content-slot="end-shortcut" size="14">⌘S</n-tag></n-tooltip>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Tooltip relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Tooltip used in references">
+                      <n-tag>Configuration</n-tag>
+                      <a href="../patterns/header.html"><n-tag>Header</n-tag></a>
+                      <a href="../patterns/search-dialog.html"><n-tag>Search Dialog</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="tooltip-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="tooltip-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Tooltip</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Non-interactive hint with delayed opening, dismissal, anchored positioning, and visual axes.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Tooltip API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>slots</code></td>
+                      <td class="recipe-api__values"><span>Space-separated selection:</span> <span class="recipe-api__value"><code>label</code></span> <span class="recipe-api__value"><code>start-icon</code></span> <span class="recipe-api__value"><code>end-icon</code></span> <span class="recipe-api__value"><code>end-shortcut</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Hover me</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>content</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Helpful context</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>side</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>top</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>right</code></span> <span class="recipe-api__value"><code>bottom</code></span> <span class="recipe-api__value"><code>left</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>shape</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>rectangle</code></span> <span class="recipe-api__value" data-default><code>round</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>arrow</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>surface</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>base</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>inverse</code></span> <span class="recipe-api__value"><code>elevated</code></span> <span class="recipe-api__value"><code>outlined</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>open</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>delay</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>0</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>close-delay</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>100</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>dismiss-on-press</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+  <script type="module">
+      /**
+   * Capture author-owned light DOM before the first render, before slot
+   * projection moves the authored nodes into the rendered tree.
+   */
+  function snapshotAuthoredChildNodes(host) {
+      const NodeType = host.ownerDocument?.defaultView?.Node;
+      const getter = NodeType && host instanceof NodeType
+          ? Object.getOwnPropertyDescriptor(NodeType.prototype, "childNodes")?.get
+          : undefined;
+      return Array.from(getter ? getter.call(host) : host.childNodes);
+  }
+  /** Returns null for a blank or missing selection; each component decides what null shows. */
+  function resolveContentSlots(value, rules) {
+      if (value == null || !value.trim())
+          return null;
+      if (value.trim() === "none" && rules.allowEmpty)
+          return [];
+      const incoming = value.trim().split(/[\s,]+/);
+      const unsupported = incoming.filter((slot) => !rules.values.includes(slot));
+      if (unsupported.length) {
+          throw new RangeError(`Unsupported content slots: ${unsupported.join(", ")}. Expected ${rules.values.join(", ")}.`);
+      }
+      const selected = new Set(incoming);
+      for (const slot of rules.standalone ?? []) {
+          if (selected.has(slot) && selected.size > 1) {
+              throw new RangeError(`Content slot "${slot}" must be used alone.`);
+          }
+      }
+      for (const group of rules.exclusive ?? []) {
+          const winner = incoming.filter((slot) => group.includes(slot)).pop();
+          if (winner)
+              for (const slot of group)
+                  if (slot !== winner)
+                      selected.delete(slot);
+      }
+      for (const slot of rules.required ?? [])
+          selected.add(slot);
+      if (rules.singleWhenLabelHidden && !selected.has("label") && selected.size > 1) {
+          const winner = incoming.filter((slot) => selected.has(slot)).pop();
+          selected.clear();
+          if (winner)
+              selected.add(winner);
+      }
+      return rules.values.filter((slot) => selected.has(slot));
+  }
+
+      const contentSlotsRoot = document.querySelector('[data-playground-id="tooltip-playground"]');
+      const savedContentSelections = new WeakMap();
+      function syncContentSlotControls(event) {
+        if (!contentSlotsRoot || (event && !contentSlotsRoot.contains(event.target))) return;
+        contentSlotsRoot.querySelectorAll('[data-content-slot-rules]').forEach((fieldset) => {
+          const rules = JSON.parse(fieldset.dataset.contentSlotRules);
+          const owner = fieldset.dataset.contentSlotOwner;
+          const inputs = Array.from(fieldset.querySelectorAll('n-checkbox[data-value]'));
+          const changed = event?.composedPath?.().find((node) => node?.matches?.('n-checkbox[data-value]'))
+            || event?.target?.closest?.('n-checkbox[data-value]');
+          const target = inputs.includes(changed) ? changed : null;
+          let selected = inputs.filter((input) => input.checked === undefined ? input.hasAttribute("checked") : Boolean(input.checked)).map((input) => input.dataset.value);
+          if (target?.checked) selected = [...selected.filter((value) => value !== target.dataset.value), target.dataset.value];
+          const standalone = rules.standalone || [];
+          if (target && standalone.includes(target.dataset.value) && !target.checked) {
+            selected = savedContentSelections.get(fieldset) || selected;
+            savedContentSelections.delete(fieldset);
+          }
+          const trailingControl = contentSlotsRoot.querySelector('[data-playground-controls] [data-prop="' + fieldset.dataset.contentSlotTrailing + '"]');
+          const trailing = String(trailingControl?.value ?? trailingControl?.getAttribute("value") ?? "") || "none";
+          if (owner === "chip" && trailing !== "none") selected = selected.filter((value) => value !== "end-icon");
+          const solo = selected.find((value) => standalone.includes(value));
+          if (solo) {
+            const previous = selected.filter((value) => !standalone.includes(value));
+            if (previous.length) savedContentSelections.set(fieldset, previous);
+            selected = [solo];
+          } else if (owner === "button" && !selected.includes("label")) {
+            selected.unshift("label");
+          }
+          const normalized = !selected.length && rules.allowEmpty
+            ? []
+            : resolveContentSlots((selected.length ? selected : rules.defaults).join(" "), rules) || rules.defaults;
+          inputs.forEach((input) => {
+            const checked = normalized.includes(input.dataset.value);
+            const disabled = (rules.required || []).includes(input.dataset.value) || (solo && input.dataset.value !== solo) || (owner === "button" && !solo && input.dataset.value === "label") || (owner === "chip" && trailing !== "none" && input.dataset.value === "end-icon");
+            input.checked = checked;
+            input.toggleAttribute("checked", checked);
+            input.disabled = disabled;
+            input.toggleAttribute("disabled", disabled);
+          });
+        });
+      }
+      document.addEventListener("input", syncContentSlotControls, { capture: true });
+      document.addEventListener("change", syncContentSlotControls, { capture: true });
+      document.addEventListener("checkbox-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("toggle-group-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("select-change", syncContentSlotControls, { capture: true });
+      syncContentSlotControls();
+    </script>
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

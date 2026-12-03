@@ -1,0 +1,644 @@
+{
+  "_generated": "Generated from src/components/chip/chip.recipe.ts. Do not edit by hand.",
+  "name": "Chip",
+  "tag": "n-chip",
+  "description": "Compact chip for actions, selections, filters, and removable inputs.",
+  "version": "9.0.0",
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "default": "neutral",
+      "description": "neutral keeps System paint; brand uses primary text and outlines with subtle feedback when unselected, and the filled Button primary and inverse foreground pair when selected."
+    },
+    {
+      "name": "slots",
+      "attribute": "slots",
+      "type": "string",
+      "default": "",
+      "description": "Space-separated visible content: label, start-icon, end-icon, or image. Omitted or blank shows the label only. Leading icon and image are exclusive; hiding label keeps one content mark and requires an accessible name."
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Size axis. Names mirror the anchored --font-size-{N} primitive. Chip stops at 18: larger affordances are buttons. An omitted size follows the nearest size context, else 16."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "",
+      "description": "Chip label, retained as its accessible name when slots hides the visible label."
+    },
+    {
+      "name": "icon",
+      "attribute": "icon",
+      "type": "string",
+      "default": "",
+      "description": "Optional leading Material Symbols ligature, shown when slots includes start-icon."
+    },
+    {
+      "name": "endIcon",
+      "attribute": "end-icon",
+      "type": "string",
+      "default": "",
+      "description": "Decorative trailing Material Symbols ligature for slots containing end-icon. trailing=remove or menu takes precedence."
+    },
+    {
+      "name": "selectable",
+      "attribute": "selectable",
+      "type": "boolean",
+      "default": false,
+      "description": "Makes the chip a toggle: click toggles selected and exposes aria-pressed. Selected chips show a leading check unless trailing is remove, which shows the close control instead."
+    },
+    {
+      "name": "selected",
+      "attribute": "selected",
+      "type": "boolean",
+      "default": false,
+      "description": "Selected state. Meaningful for selectable chips and for input chips that carry a selected highlight."
+    },
+    {
+      "name": "elevated",
+      "attribute": "elevated",
+      "type": "boolean",
+      "default": false,
+      "description": "Adds protection when chips sit over busy imagery or elevated surfaces."
+    },
+    {
+      "name": "trailing",
+      "attribute": "trailing",
+      "type": [
+        "none",
+        "remove",
+        "menu"
+      ],
+      "default": "none",
+      "description": "Trailing affordance. On selectable chips, remove replaces the leading selected check and appears only while selected. On other chips, remove stays visible. menu renders a dropdown-arrow indicator and marks the chip as a menu trigger."
+    },
+    {
+      "name": "bodyInert",
+      "attribute": "body-inert",
+      "type": "boolean",
+      "default": false,
+      "description": "Input-chip mode where the primary chip body does not activate; only the trailing control does."
+    },
+    {
+      "name": "trailingLabel",
+      "attribute": "trailing-label",
+      "type": "string",
+      "default": "Remove chip",
+      "description": "Accessible label for the trailing remove control."
+    },
+    {
+      "name": "disabled",
+      "attribute": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disables chip interaction and removes it from normal keyboard focus."
+    },
+    {
+      "name": "softDisabled",
+      "attribute": "soft-disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Keeps the chip discoverable while preventing activation."
+    },
+    {
+      "name": "alwaysFocusable",
+      "attribute": "always-focusable",
+      "type": "boolean",
+      "default": false,
+      "description": "Allows disabled chips to stay keyboard focusable inside a chip group."
+    },
+    {
+      "name": "dragged",
+      "attribute": "dragged",
+      "type": "boolean",
+      "default": false,
+      "description": "Visual dragged state for chips being reordered. Uses a stronger keyline, grabbing cursor, and the shared floating shadow; reorder logic is the consumer's responsibility."
+    },
+    {
+      "name": "href",
+      "attribute": "href",
+      "type": "string",
+      "default": "",
+      "description": "Optional link destination for action chips."
+    },
+    {
+      "name": "target",
+      "attribute": "target",
+      "type": "string",
+      "default": "",
+      "description": "Optional link target when href is present."
+    }
+  ],
+  "slots": {
+    "default": "Optional replacement label content.",
+    "icon": "Optional leading .icon content when not using the icon prop, shown when slots includes start-icon.",
+    "image": "Optional leading image — an avatar, favicon, or brand mark, shown when slots includes image. Accepts <img>, inline <svg>, or <n-avatar>. Brand marks never render through .icon.",
+    "remove": "Optional trailing remove affordance. Prefer trailing=\"remove\" for generated chips."
+  },
+  "tokens": {},
+  "states": [
+    "default",
+    "hover",
+    "active",
+    "focus-visible",
+    "selected",
+    "disabled",
+    "soft-disabled",
+    "elevated",
+    "dragged"
+  ],
+  "variants": {
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "trailing": [
+      "none",
+      "remove",
+      "menu"
+    ]
+  },
+  "defaults": {
+    "appearance": "neutral",
+    "slots": "",
+    "size": "16",
+    "trailing": "none",
+    "label": ""
+  },
+  "capabilities": {
+    "surface": {
+      "surfaceState": {
+        "source": "src/capabilities/surface/state/_index.scss",
+        "states": [
+          "default",
+          "selected",
+          "hover",
+          "active",
+          "disabled"
+        ],
+        "selection": "data-selected or aria-pressed=true; selectable chips retain a check, while input chips without a check retain a selected keyline."
+      }
+    },
+    "interaction": {
+      "nativeControl": "button",
+      "roles": [
+        "button",
+        "link"
+      ],
+      "stateSync": [
+        "aria-pressed",
+        "aria-haspopup",
+        "aria-disabled",
+        "data-selectable",
+        "data-selected",
+        "data-trailing",
+        "data-elevated",
+        "data-dragged",
+        "data-disabled"
+      ],
+      "events": [
+        "chip-change",
+        "chip-remove",
+        "chip-menu"
+      ]
+    },
+    "motion": {
+      "enter": {
+        "hook": "@starting-style",
+        "semantic": "enter-150"
+      },
+      "reducedMotion": "instant"
+    }
+  },
+  "examples": {
+    "brand-appearance": {
+      "title": "brand",
+      "html": "<button class=\"chip\" data-appearance=\"brand\" data-selectable data-selected type=\"button\" aria-pressed=\"true\"><span class=\"chip__selected-icon icon\" aria-hidden=\"true\">check</span><span class=\"chip__label\">Design</span></button>",
+      "webComponentHtml": "<n-chip appearance=\"brand\" label=\"Design\" selectable selected></n-chip>"
+    },
+    "layout-label-only": {
+      "title": "Label only",
+      "html": "<button class=\"chip\" type=\"button\"><span class=\"chip__label\">Components</span></button>",
+      "webComponentHtml": "<n-chip label=\"Components\"></n-chip>"
+    },
+    "layout-start-icon": {
+      "title": "Start icon",
+      "html": "<button class=\"chip\" type=\"button\" data-slots=\"label start-icon\"><span class=\"chip__icon icon\" aria-hidden=\"true\">add</span><span class=\"chip__label\">Add to calendar</span></button>",
+      "webComponentHtml": "<n-chip slots=\"label start-icon\" label=\"Add to calendar\" icon=\"add\"></n-chip>"
+    },
+    "layout-end-icon": {
+      "title": "End icon",
+      "html": "<button class=\"chip\" data-trailing=\"menu\" type=\"button\" aria-haspopup=\"menu\"><span class=\"chip__label\">Sort by</span><span class=\"chip__end-icon icon\" aria-hidden=\"true\">keyboard_arrow_down</span></button><span class=\"chip\" data-trailing=\"remove\" data-body-inert><button class=\"chip__action\" type=\"button\"><span class=\"chip__label\">Nana</span></button><button class=\"chip__remove\" type=\"button\" aria-label=\"Remove Nana\"><span class=\"chip__end-icon icon\" aria-hidden=\"true\">close</span></button></span>",
+      "webComponentHtml": "<n-chip trailing=\"menu\" label=\"Sort by\"></n-chip><n-chip trailing=\"remove\" body-inert label=\"Nana\" trailing-label=\"Remove Nana\"></n-chip>"
+    },
+    "layout-avatar": {
+      "title": "Avatar",
+      "html": "<button class=\"chip\" type=\"button\" data-slots=\"label image\"><span class=\"avatar\" data-size=\"24\" data-image-status=\"loaded\" slot=\"image\"><img class=\"avatar__image\" src=\"/assets/placeholders/avatars/green.png\" alt=\"nanaOS avatar\"><span class=\"avatar__fallback\" hidden>NA</span></span><span class=\"chip__label\">nanaOS</span></button>",
+      "webComponentHtml": "<n-chip slots=\"label image\" label=\"nanaOS\"><n-avatar slot=\"image\" size=\"24\" src=\"/assets/placeholders/avatars/green.png\" alt=\"nanaOS avatar\" fallback=\"NA\"></n-avatar></n-chip>"
+    },
+    "slots-start-end": {
+      "title": "Leading and trailing icons",
+      "html": "<button class=\"chip\" type=\"button\" data-slots=\"label start-icon end-icon\"><span class=\"chip__icon icon\" aria-hidden=\"true\">flight</span><span class=\"chip__label\">Travel</span><span class=\"chip__end-icon chip__decorative-end-icon icon\" aria-hidden=\"true\">arrow_forward</span></button>",
+      "webComponentHtml": "<n-chip slots=\"label start-icon end-icon\" label=\"Travel\" icon=\"flight\" end-icon=\"arrow_forward\"></n-chip>"
+    },
+    "slots-icon-only": {
+      "title": "Icon only",
+      "html": "<button class=\"chip\" type=\"button\" data-slots=\"start-icon\" aria-label=\"Travel\"><span class=\"chip__icon icon\" aria-hidden=\"true\">flight</span></button>",
+      "webComponentHtml": "<n-chip slots=\"start-icon\" label=\"Travel\" icon=\"flight\"></n-chip>"
+    },
+    "surface-outlined": {
+      "title": "Outlined",
+      "html": "<button class=\"chip\" type=\"button\"><span class=\"chip__label\">Outlined</span></button>",
+      "webComponentHtml": "<n-chip label=\"Outlined\"></n-chip>"
+    },
+    "size-14": {
+      "title": "Size 14",
+      "html": "<button class=\"chip chip--size-14\" type=\"button\"><span class=\"chip__label\">Size 14</span></button>",
+      "webComponentHtml": "<n-chip size=\"14\" label=\"Size 14\"></n-chip>"
+    },
+    "size-16": {
+      "title": "Size 16 (default)",
+      "html": "<button class=\"chip chip--size-16\" type=\"button\"><span class=\"chip__label\">Size 16</span></button>",
+      "webComponentHtml": "<n-chip size=\"16\" label=\"Size 16\"></n-chip>"
+    },
+    "size-18": {
+      "title": "Size 18",
+      "html": "<button class=\"chip chip--size-18\" type=\"button\"><span class=\"chip__label\">Size 18</span></button>",
+      "webComponentHtml": "<n-chip size=\"18\" label=\"Size 18\"></n-chip>"
+    },
+    "elevated": {
+      "title": "Elevated",
+      "html": "<button class=\"chip\" data-elevated type=\"button\"><span class=\"chip__label\">Share</span></button>",
+      "webComponentHtml": "<n-chip label=\"Share\" elevated></n-chip>"
+    },
+    "soft-disabled": {
+      "title": "Soft disabled",
+      "html": "<button class=\"chip\" data-soft-disabled type=\"button\" aria-disabled=\"true\"><span class=\"chip__label\">Paste</span></button>",
+      "webComponentHtml": "<n-chip label=\"Paste\" soft-disabled></n-chip>"
+    },
+    "dragged": {
+      "title": "Dragged",
+      "html": "<button class=\"chip\" data-dragged type=\"button\"><span class=\"chip__label\">Reorder me</span></button>",
+      "webComponentHtml": "<n-chip label=\"Reorder me\" dragged></n-chip>"
+    },
+    "group-single": {
+      "title": "Single select",
+      "html": "<div class=\"chip-group\" role=\"toolbar\" aria-label=\"View density\" data-selection=\"single\"><button class=\"chip\" data-selectable type=\"button\" aria-pressed=\"false\"><span class=\"chip__label\">Relaxed</span></button><button class=\"chip\" data-selectable type=\"button\" aria-pressed=\"false\"><span class=\"chip__label\">Comfort</span></button><button class=\"chip\" data-selectable data-selected type=\"button\" aria-pressed=\"true\"><span class=\"chip__selected-icon icon\" aria-hidden=\"true\">check</span><span class=\"chip__label\">Compact</span></button><button class=\"chip\" data-selectable type=\"button\" aria-pressed=\"false\"><span class=\"chip__label\">Dense</span></button><button class=\"chip\" data-selectable type=\"button\" aria-pressed=\"false\"><span class=\"chip__label\">Condensed</span></button></div>",
+      "webComponentHtml": "<n-chip-group label=\"View density\" selection=\"single\"><n-chip selectable label=\"Relaxed\"></n-chip><n-chip selectable label=\"Comfort\"></n-chip><n-chip selectable label=\"Compact\" selected></n-chip><n-chip selectable label=\"Dense\"></n-chip><n-chip selectable label=\"Condensed\"></n-chip></n-chip-group>"
+    },
+    "group-multiple": {
+      "title": "Multiple select",
+      "html": "<div class=\"chip-group\" role=\"toolbar\" aria-label=\"Quick settings\" data-selection=\"multiple\"><button class=\"chip\" data-selectable data-selected type=\"button\" aria-pressed=\"true\"><span class=\"chip__selected-icon icon\" aria-hidden=\"true\">check</span><span class=\"chip__label\">Notifications</span></button><button class=\"chip\" data-selectable type=\"button\" aria-pressed=\"false\"><span class=\"chip__label\">Sound</span></button><button class=\"chip\" data-selectable data-selected type=\"button\" aria-pressed=\"true\"><span class=\"chip__selected-icon icon\" aria-hidden=\"true\">check</span><span class=\"chip__label\">Vibration</span></button><button class=\"chip\" data-selectable type=\"button\" aria-pressed=\"false\"><span class=\"chip__label\">Bluetooth</span></button><button class=\"chip\" data-selectable data-selected type=\"button\" aria-pressed=\"true\"><span class=\"chip__selected-icon icon\" aria-hidden=\"true\">check</span><span class=\"chip__label\">Location</span></button></div>",
+      "webComponentHtml": "<n-chip-group label=\"Quick settings\" selection=\"multiple\"><n-chip selectable label=\"Notifications\" selected></n-chip><n-chip selectable label=\"Sound\"></n-chip><n-chip selectable label=\"Vibration\" selected></n-chip><n-chip selectable label=\"Bluetooth\"></n-chip><n-chip selectable label=\"Location\" selected></n-chip></n-chip-group>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Chip groups require aria-label or aria-labelledby.",
+      "Selectable chips expose selected state through aria-pressed plus data-selected.",
+      "Menu chips expose aria-haspopup=\"menu\" on the chip action.",
+      "Disabled chips use disabled unless always-focusable or soft-disabled keeps them discoverable with aria-disabled.",
+      "Chips with a trailing remove control must give that control an accessible label via trailingLabel.",
+      "For selectable chips, trailing=\"remove\" replaces the selected check and shows the remove control only while selected.",
+      "Do not rely on color alone; visible text or aria-label must carry the meaning."
+    ],
+    "requires-focus-visible": true,
+    "keyboard": {
+      "chip.Enter": "Activate the focused chip.",
+      "chip.Space": "Activate the focused chip.",
+      "chip-group.ArrowLeft": "Move focus to the previous chip.",
+      "chip-group.ArrowRight": "Move focus to the next chip.",
+      "chip-group.Home": "Move focus to the first chip.",
+      "chip-group.End": "Move focus to the last chip."
+    }
+  },
+  "constraints": [
+    "appearance=brand keeps --brand-color-primary text and outlines on transparent unselected chips; hover/pressed feedback uses the shared state backgrounds. Enabled selected chips use --brand-color-primary and --foreground-inverse, matching filled Button contrast. Selected hover/pressed feedback uses the corresponding Brand action states, including separate remove targets. Disabled, dragged, and focus treatments retain their standard treatment. Selection behavior and the chosen check/remove affordance are unchanged.",
+    "Use Chip Group for grouped chip behavior.",
+    "A chip's behavior is its capabilities — selectable, trailing, leading element — not a fixed kind. Action and suggestion chips set none of them; filter chips set selectable; input chips set trailing=\"remove\".",
+    "Chip Group owns multi-chip selection coordination; a standalone chip uses selectable for its own toggle state.",
+    "Boolean state uses presence data attributes: data-selectable, data-selected, data-disabled, data-soft-disabled, data-elevated, data-dragged.",
+    "Chip uses a fixed outlined surface; size is the only visual axis. There is no `intent` axis — destructive commit affordances belong on Button/Menu.",
+    "Size names mirror --font-size-{N} primitives. An explicit size writes .chip--size-14, .chip--size-16 or .chip--size-18; an omitted size writes no class and follows the nearest size context, else the base .chip paints 16.",
+    "UI icons render through .icon and the approved Material Symbols registry; avatars, favicons, and brand marks use the image slot, never .icon.",
+    "The slots presence API does not rename native insertion points. image consumes slot=image; start-icon uses the icon payload or slot=icon. Omitted or blank slots shows the label only.",
+    "start-icon and image share one leading position. Without label, one authored content mark remains and label, aria-label, or aria-labelledby must name the action.",
+    "A selection with no available content mark falls back to the visible label. Authored default-slot label content remains the accessible name when the label is hidden.",
+    "The system-owned selected check replaces the authored leading mark, or the sole mark when label is hidden. For selectable chips, trailing=remove suppresses that check and shows the remove control only while selected; non-selectable removable chips keep an always-shown remove control. trailing=menu keeps its behavior and takes precedence over the decorative endIcon payload.",
+    "Surface State owns neutral paint: rest uses border-a08 on a transparent interior, because a Chip is a choice and takes the paint it sits on; elevated adds the background-default protection under its shadow; selected uses border-a20 and background-dim2 in both themes. Hover and active use their respective interaction backgrounds while the selected border and chosen selection affordance remain visible.",
+    "A removable Chip keeps separate body and remove targets. Each target owns its hover and active feedback; bodyInert suppresses body feedback without suppressing remove. Disabled selection retains its check, or a keyline when a selected chip uses trailing=remove.",
+    "Use semantic tokens only; no direct primitive references."
+  ],
+  "contentSlots": {
+    "values": [
+      "label",
+      "start-icon",
+      "end-icon",
+      "image"
+    ],
+    "defaults": [
+      "label"
+    ],
+    "exclusive": [
+      [
+        "start-icon",
+        "image"
+      ]
+    ],
+    "singleWhenLabelHidden": true
+  },
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "labelTypography",
+    "relations": {
+      "frame": {
+        "kind": "semantic-token",
+        "family": "dimension",
+        "progression": "strict",
+        "values": {
+          "14": "--dimension-32",
+          "16": "--dimension-40",
+          "18": "--dimension-44"
+        }
+      },
+      "labelTypography": {
+        "kind": "typography-style",
+        "family": "label",
+        "progression": "strict",
+        "values": {
+          "14": "label-14-style",
+          "16": "label-16-style",
+          "18": "label-18-style"
+        }
+      },
+      "inlinePadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-12",
+          "16": "--spacing-16",
+          "18": "--spacing-20"
+        }
+      },
+      "blockPadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-4",
+          "16": "--spacing-6",
+          "18": "--spacing-8"
+        }
+      },
+      "rawImageDimension": {
+        "kind": "semantic-token",
+        "family": "dimension",
+        "progression": "strict",
+        "values": {
+          "14": "--dimension-20",
+          "16": "--dimension-24",
+          "18": "--dimension-28"
+        },
+        "note": "Raw chip images follow the size ladder; a slotted Avatar remains responsible for its own public size. The shell and native actions share the 32/40/44 minimum frame; image dimensions and padding fit inside it."
+      }
+    },
+    "invariants": {
+      "activationTarget": "--target-size-32"
+    },
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the chip: label, frame, padding, mark edges, trailing control inset and raw image",
+      "markers": [
+        ".chip--size-{size}"
+      ]
+    }
+  },
+  "events": [
+    {
+      "name": "chip-change",
+      "detail": "{ selected: boolean }",
+      "description": "Fires when a selectable chip's selected state changes."
+    },
+    {
+      "name": "chip-remove",
+      "detail": "{ label: string }",
+      "description": "Fires when the chip's remove affordance is activated."
+    },
+    {
+      "name": "chip-menu",
+      "detail": "{ label: string }",
+      "description": "Fires when the chip's menu affordance is activated."
+    }
+  ],
+  "markup": {
+    "compositionTrees": [
+      {
+        "name": "Chip",
+        "description": "Label with optional leading content and a trailing action.",
+        "textComposition": "g16/label:12",
+        "lines": [
+          "Chip",
+          "├─ chip__action",
+          "│  ├─ chip__image          (slots: image; slot: image — avatar / favicon / brand mark)",
+          "│  ├─ chip__selected-icon  (selectable + selected + trailing != remove)",
+          "│  ├─ chip__icon           (slots: start-icon; icon prop or slot: icon)",
+          "│  ├─ chip__label",
+          "│  └─ chip__end-icon       (trailing = menu)",
+          "└─ chip__remove            (trailing = remove; always for non-selectable chips, selected-only for selectable chips)",
+          "   └─ chip__end-icon       (close glyph)"
+        ]
+      },
+      {
+        "name": "Chip Group",
+        "description": "Coordinates multiple chips as one group.",
+        "textComposition": "g16/label:12",
+        "lines": [
+          "ChipGroup",
+          "└─ Chip[]"
+        ]
+      }
+    ]
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "chip"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-chip"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "appearance",
+        "selector": "n-chip",
+        "attribute": "appearance",
+        "renders": null
+      },
+      {
+        "option": "slots",
+        "selector": "n-chip",
+        "attribute": "slots",
+        "renders": null
+      },
+      {
+        "option": "size",
+        "selector": "n-chip",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-chip",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "icon",
+        "selector": "n-chip",
+        "attribute": "icon",
+        "renders": null
+      },
+      {
+        "option": "endIcon",
+        "selector": "n-chip",
+        "attribute": "end-icon",
+        "renders": null
+      },
+      {
+        "option": "selectable",
+        "selector": "n-chip",
+        "attribute": "selectable",
+        "renders": null
+      },
+      {
+        "option": "selected",
+        "selector": "n-chip",
+        "attribute": "selected",
+        "renders": null
+      },
+      {
+        "option": "elevated",
+        "selector": "n-chip",
+        "attribute": "elevated",
+        "renders": null
+      },
+      {
+        "option": "trailing",
+        "selector": "n-chip",
+        "attribute": "trailing",
+        "renders": null
+      },
+      {
+        "option": "bodyInert",
+        "selector": "n-chip",
+        "attribute": "body-inert",
+        "renders": null
+      },
+      {
+        "option": "trailingLabel",
+        "selector": "n-chip",
+        "attribute": "trailing-label",
+        "renders": null
+      },
+      {
+        "option": "disabled",
+        "selector": "n-chip",
+        "attribute": "disabled",
+        "renders": null
+      },
+      {
+        "option": "softDisabled",
+        "selector": "n-chip",
+        "attribute": "soft-disabled",
+        "renders": null
+      },
+      {
+        "option": "alwaysFocusable",
+        "selector": "n-chip",
+        "attribute": "always-focusable",
+        "renders": null
+      },
+      {
+        "option": "dragged",
+        "selector": "n-chip",
+        "attribute": "dragged",
+        "renders": null
+      },
+      {
+        "option": "href",
+        "selector": "n-chip",
+        "attribute": "href",
+        "renders": null
+      },
+      {
+        "option": "target",
+        "selector": "n-chip",
+        "attribute": "target",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Chip: Compact control for actions, selection, filters, and removable inputs.",
+        "signals": [
+          "chip",
+          "pill",
+          "filter-pill"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Chip groups require aria-label or aria-labelledby.",
+        "when": null
+      },
+      {
+        "check": "Selectable chips expose selected state through aria-pressed plus data-selected.",
+        "when": null
+      },
+      {
+        "check": "Menu chips expose aria-haspopup=\"menu\" on the chip action.",
+        "when": null
+      },
+      {
+        "check": "Keyboard chip.Enter, chip.Space, chip-group.ArrowLeft, chip-group.ArrowRight, chip-group.Home, chip-group.End behave as documented.",
+        "when": null
+      },
+      {
+        "check": "n-chip matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "chip"
+    ]
+  }
+}

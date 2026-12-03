@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "nanaOS app motion policy and consumer mapping",
+  "type": "object",
+  "required": ["schemaVersion", "version", "policy", "categories", "primitives", "intents", "components", "patterns"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "_note": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "version": { "type": "string" },
+    "policy": {
+      "type": "object",
+      "required": ["scheme", "duration", "loopDuration", "preference"],
+      "additionalProperties": false,
+      "properties": {
+        "scheme": { "$ref": "#/$defs/control" },
+        "duration": { "$ref": "#/$defs/control" },
+        "loopDuration": { "$ref": "#/$defs/control" },
+        "preference": { "$ref": "#/$defs/control" }
+      }
+    },
+    "categories": {
+      "type": "object",
+      "required": ["presence", "disclosure", "movement", "feedback", "loop"],
+      "additionalProperties": { "$ref": "#/$defs/category" }
+    },
+    "intents": { "type": "object", "additionalProperties": { "$ref": "#/$defs/intent" } },
+    "primitives": { "type": "object", "additionalProperties": { "type": "string" } },
+    "components": { "type": "object", "additionalProperties": { "$ref": "#/$defs/component" } },
+    "patterns": { "type": "object", "additionalProperties": { "$ref": "#/$defs/pattern" } },
+    "transitions": {
+      "type": "object",
+      "description": "Opt-in finite presets and compositions plus separately classified data-driven reactive helpers. Existing semantic motion intents remain the timing authority.",
+      "required": ["source", "import", "presets", "compositions"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string" },
+        "import": { "const": "nanaos/capabilities/transitions" },
+        "anatomy": { "$ref": "#/$defs/transitionAnatomyRegistry" },
+        "scroll": {
+          "type": "object",
+          "description": "Input-driven scroll stepping: one authored stop per wheel push or key press, distinct from finite presets and browser-owned snapping.",
+          "required": ["step"],
+          "additionalProperties": false,
+          "properties": {
+            "step": { "$ref": "#/$defs/scrollStepMotion" }
+          }
+        },
+        "reactive": {
+          "type": "object",
+          "description": "Supplied text interpolation, distinct from finite presets and autonomous loops.",
+          "required": ["text", "roll"],
+          "additionalProperties": false,
+          "properties": {
+            "text": { "$ref": "#/$defs/reactiveMotion" },
+            "roll": { "$ref": "#/$defs/layeredReactiveMotion" }
+          }
+        },
+        "presets": {
+          "type": "object", "additionalProperties": {
+            "type": "object", "additionalProperties": false,
+            "required": ["label", "description", "category", "phases", "intents"],
+            "properties": {
+              "label": { "type": "string" }, "description": { "type": "string" },
+              "category": { "enum": ["presence", "feedback"] },
+              "phases": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["enter", "exit"] } },
+              "intents": {
+                "type": "object", "required": ["enter", "exit"], "additionalProperties": false,
+                "properties": { "enter": { "type": "string" }, "exit": { "type": "string" } }
+              }
+            }
+          }
+        },
+        "compositions": {
+          "type": "object", "additionalProperties": {
+            "type": "object", "required": ["label", "description", "intents"], "additionalProperties": false,
+            "properties": { "label": { "type": "string" }, "description": { "type": "string" }, "intents": { "$ref": "#/$defs/strings" } }
+          }
+        }
+      }
+    },
+    "behaviors": {
+      "type": "object",
+      "description": "Additive native-platform and app-owned behavior guidance; these records do not declare runtime exports or new motion tokens.",
+      "additionalProperties": { "$ref": "#/$defs/behavior" }
+    }
+  },
+  "$defs": {
+    "transitionAnatomyTerms": {
+      "type": "array", "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+    },
+    "transitionAnatomy": {
+      "type": "object", "additionalProperties": false,
+      "description": "Explicit animated target, scope, composition and effect. These discovery words do not add CSS tokens or runtime preset values.",
+      "required": ["target", "scope", "composition", "effect", "selector", "description"],
+      "properties": {
+        "target": { "$ref": "#/$defs/transitionAnatomyTerms", "minItems": 1 },
+        "scope": { "$ref": "#/$defs/transitionAnatomyTerms" },
+        "composition": { "$ref": "#/$defs/transitionAnatomyTerms" },
+        "effect": { "$ref": "#/$defs/transitionAnatomyTerms", "minItems": 1 },
+        "selector": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "transitionAnatomyRegistry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "vocabulary", "examples"],
+      "properties": {
+        "source": { "const": "src/catalog/pages/foundations/transitions-anatomy.mjs" },
+        "vocabulary": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "label", "axis", "description"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+              "label": { "type": "string", "minLength": 1 },
+              "axis": { "enum": ["target", "scope", "composition", "effect"] },
+              "description": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "examples": {
+          "type": "object", "minProperties": 1,
+          "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$" },
+          "additionalProperties": {
+            "type": "object", "additionalProperties": false,
+            "required": ["title", "terms", "anatomy"],
+            "properties": {
+              "title": { "type": "string", "minLength": 1 },
+              "terms": { "$ref": "#/$defs/transitionAnatomyTerms", "minItems": 2 },
+              "anatomy": { "$ref": "#/$defs/transitionAnatomy" }
+            }
+          }
+        }
+      }
+    },
+    "reactiveMotion": {
+      "type": "object", "additionalProperties": false,
+      "required": ["label", "export", "source", "intent", "description"],
+      "properties": {
+        "label": { "type": "string" },
+        "export": { "const": "createIncrementalTextMotion" },
+        "source": { "const": "src/capabilities/motion/transitions/reactive.mjs" },
+        "intent": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "layeredReactiveMotion": {
+      "type": "object", "additionalProperties": false,
+      "description": "A reactive helper whose entering and leaving layers play at once, each with its own default composite intent.",
+      "required": ["label", "export", "source", "intents", "description"],
+      "properties": {
+        "label": { "type": "string" },
+        "export": { "const": "createRollingTextMotion" },
+        "source": { "const": "src/capabilities/motion/transitions/reactive.mjs" },
+        "intents": {
+          "type": "object", "required": ["enter", "exit"], "additionalProperties": false,
+          "properties": { "enter": { "type": "string" }, "exit": { "type": "string" } }
+        },
+        "description": { "type": "string" }
+      }
+    },
+    "scrollStepMotion": {
+      "type": "object", "additionalProperties": false,
+      "description": "A scroll controller whose hop within one scrollport and journey across more than one each resolve their own composite intent.",
+      "required": ["label", "export", "source", "intents", "description"],
+      "properties": {
+        "label": { "type": "string" },
+        "export": { "const": "createScrollStepMotion" },
+        "source": { "const": "src/capabilities/motion/transitions/scroll-step.mjs" },
+        "intents": {
+          "type": "object", "required": ["step", "travel"], "additionalProperties": false,
+          "properties": { "step": { "type": "string" }, "travel": { "type": "string" } }
+        },
+        "description": { "type": "string" }
+      }
+    },
+    "behavior": {
+      "type": "object",
+      "required": ["name", "category", "status", "implementation", "description", "source", "nativeProperties", "gestureAssist"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "const": "movement" },
+        "status": { "const": "guidance" },
+        "implementation": { "const": "native-css-with-optional-app-assist" },
+        "description": { "type": "string" },
+        "source": { "type": "string" },
+        "nativeProperties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object", "required": ["target", "description"], "additionalProperties": false,
+            "properties": {
+              "target": { "enum": ["scroll-container", "snap-target"] },
+              "description": { "type": "string" },
+              "values": { "$ref": "#/$defs/strings" },
+              "recommended": { "type": "string" },
+              "syntax": { "type": "string" }
+            },
+            "oneOf": [{ "required": ["values", "recommended"] }, { "required": ["syntax"] }]
+          }
+        },
+        "gestureAssist": {
+          "type": "object", "required": ["default", "owner", "configuration", "requirements"], "additionalProperties": false,
+          "properties": {
+            "default": { "const": "off" },
+            "owner": { "const": "application" },
+            "configuration": { "type": "object", "additionalProperties": { "type": "string" } },
+            "requirements": { "$ref": "#/$defs/strings" }
+          }
+        }
+      }
+    },
+    "strings": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "control": {
+      "type": "object", "required": ["attribute", "values", "default"], "additionalProperties": false,
+      "properties": {
+        "attribute": { "type": "string", "pattern": "^data-motion-" },
+        "values": { "$ref": "#/$defs/strings" },
+        "default": { "type": "string" },
+        "factors": { "type": "object", "additionalProperties": { "type": "number", "exclusiveMinimum": 0 } }
+      }
+    },
+    "category": {
+      "type": "object", "required": ["label", "intents"], "additionalProperties": false,
+      "properties": { "label": { "type": "string" }, "intents": { "$ref": "#/$defs/strings" } }
+    },
+    "intent": {
+      "type": "object", "required": ["category", "duration", "easing"], "additionalProperties": false,
+      "properties": {
+        "category": { "enum": ["presence", "disclosure", "movement", "feedback", "loop"] },
+        "duration": { "type": "string", "pattern": "^--duration-[0-9]+$" },
+        "easing": { "type": "string" },
+        "standardEasing": { "type": "string" },
+        "longhands": { "type": "boolean", "description": "Also expose the intent as private duration and easing longhands for browser-generated animations, such as View Transition pseudo-elements, that cannot take a composite shorthand." },
+        "default": { "const": true, "description": "The default step of a family with more than one step. A single step is its own default and carries no flag." }
+      }
+    },
+    "component": {
+      "type": "object", "required": ["name", "tag", "categories", "intents", "source"], "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" }, "tag": { "type": "string" }, "source": { "type": "string" }, "catalogHref": { "type": "string" },
+        "categories": { "$ref": "#/$defs/strings" }, "intents": { "$ref": "#/$defs/strings" }
+      }
+    },
+    "pattern": {
+      "type": "object", "required": ["name", "categories", "intents", "components", "source"], "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" }, "source": { "type": "string" }, "catalogHref": { "type": "string" },
+        "categories": { "$ref": "#/$defs/strings" }, "intents": { "$ref": "#/$defs/strings" }, "components": { "$ref": "#/$defs/strings" }
+      }
+    }
+  }
+}

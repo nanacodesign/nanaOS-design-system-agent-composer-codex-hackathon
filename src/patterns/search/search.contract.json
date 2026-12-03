@@ -1,0 +1,315 @@
+{
+  "_generated": "Generated from src/patterns/search/search.recipe.ts. Do not edit by hand.",
+  "owner": "pattern",
+  "source": "src/patterns/search/search.recipe.ts",
+  "name": "Search",
+  "tag": "n-search",
+  "description": "The official Web Component interface for the Search pattern.",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "expandable",
+      "attribute": "expandable",
+      "binding": "attribute",
+      "type": "boolean",
+      "default": false,
+      "description": "Reveals the round Input from a transparent round Search Button; omitted keeps the Input visible."
+    },
+    {
+      "name": "border",
+      "attribute": "border",
+      "binding": "attribute",
+      "type": "boolean",
+      "default": true,
+      "description": "Shows the public Input border by default. False removes the decorative boundary for Search embedded in lists while preserving size, clear behavior, and keyboard focus."
+    },
+    {
+      "name": "shape",
+      "attribute": "shape",
+      "binding": "attribute",
+      "type": [
+        "rectangle",
+        "round"
+      ],
+      "default": "round",
+      "description": "Forwards the public Input corner shape. Expandable Search always uses round to preserve its circular Button-to-Input disclosure."
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "binding": "attribute",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Shared public size of the Search Input and Search Button. The Search root carries it as the size context, so neither control carries its own size. An omitted size follows the nearest size context, else 16."
+    },
+    {
+      "name": "slots",
+      "attribute": "slots",
+      "binding": "attribute",
+      "type": "string",
+      "default": "start-icon",
+      "description": "Forwards the public Input slots string: label, start-icon, end-icon, end-shortcut, and label-aside. renderSearch also accepts a string array and joins it into the canonical attribute. Omitted uses start-icon; an empty string or array renders slots=none and hides all optional content. The query input and accessible label remain. Input resolves end-icon and end-shortcut as mutually exclusive."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "binding": "attribute",
+      "type": "string",
+      "default": "Search",
+      "description": "Forwards the public Input label and names the Search landmark and disclosure Button. The default composition hides the visible label; include the label content slot to show it."
+    },
+    {
+      "name": "placeholder",
+      "attribute": "placeholder",
+      "binding": "attribute",
+      "type": "string",
+      "default": "Search",
+      "description": "Forwards the native search placeholder to the public Input."
+    },
+    {
+      "name": "value",
+      "attribute": "value",
+      "binding": "attribute",
+      "type": "string",
+      "default": "",
+      "description": "Forwards the initial query to the public Input. A nonempty value starts expandable Search open."
+    },
+    {
+      "name": "description",
+      "attribute": "description",
+      "binding": "attribute",
+      "type": "string",
+      "default": "",
+      "description": "Forwards public Input help, rendered between its label and control and connected as the accessible description. Blank values render no help."
+    },
+    {
+      "name": "supporting",
+      "attribute": "supporting",
+      "binding": "attribute",
+      "type": "string",
+      "default": "",
+      "description": "Forwards the public Input supporting message: the message after the field, the validation message while invalid or the confirmation while success. Outside those states it renders nothing. Use description for help."
+    },
+    {
+      "name": "disabled",
+      "attribute": "disabled",
+      "binding": "attribute",
+      "type": "boolean",
+      "default": false,
+      "description": "Disables the public Input and its Search disclosure Button so a disabled expandable Search cannot be opened. Input owns disabled paint and availability."
+    },
+    {
+      "name": "invalid",
+      "attribute": "invalid",
+      "binding": "attribute",
+      "type": "boolean",
+      "default": false,
+      "description": "Forwards public Input invalid state. Use supporting for the product-owned validation message; Input owns its accessible feedback and visual treatment."
+    },
+    {
+      "name": "success",
+      "attribute": "success",
+      "binding": "attribute",
+      "type": "boolean",
+      "default": false,
+      "description": "Forwards public Input success state and optional supporting feedback. Input gives invalid and disabled states precedence."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "binding": "attribute",
+      "type": "Record<string, unknown> | string",
+      "default": "",
+      "description": "Runtime options as an object property or a JSON object attribute. Explicit scalar properties take precedence."
+    }
+  ],
+  "slots": {
+    "default": "Product-owned content or existing pattern anatomy. Authored nodes retain their identity."
+  },
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "variants": {
+    "shape": [
+      "rectangle",
+      "round"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ]
+  },
+  "defaults": {
+    "expandable": false,
+    "border": true,
+    "shape": "round",
+    "size": "16",
+    "slots": "start-icon",
+    "label": "Search",
+    "placeholder": "Search",
+    "value": "",
+    "description": "",
+    "supporting": "",
+    "disabled": false,
+    "invalid": false,
+    "success": false,
+    "options": ""
+  },
+  "capabilities": {},
+  "examples": {
+    "host": {
+      "title": "Search",
+      "html": "<div class=\"search\"></div>",
+      "webComponentHtml": "<n-search></n-search>"
+    },
+    "expandable": {
+      "title": "Expandable Search",
+      "html": "<div class=\"search\"></div>",
+      "webComponentHtml": "<n-search expandable label=\"Search articles\"></n-search>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Composed public controls retain their accessible names and keyboard behavior."
+    ]
+  },
+  "constraints": [
+    "The host remains a pattern and delegates behavior to its existing runtime.",
+    "Object properties carry product data and callbacks; no product data is invented."
+  ],
+  "semantics": {
+    "root": {
+      "element": "n-search",
+      "class": "search"
+    }
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "search"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-search"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "expandable",
+        "selector": "n-search",
+        "attribute": "expandable",
+        "renders": null
+      },
+      {
+        "option": "border",
+        "selector": "n-search",
+        "attribute": "border",
+        "renders": null
+      },
+      {
+        "option": "shape",
+        "selector": "n-search",
+        "attribute": "shape",
+        "renders": null
+      },
+      {
+        "option": "size",
+        "selector": "n-search",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "slots",
+        "selector": "n-search",
+        "attribute": "slots",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-search",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "placeholder",
+        "selector": "n-search",
+        "attribute": "placeholder",
+        "renders": null
+      },
+      {
+        "option": "value",
+        "selector": "n-search",
+        "attribute": "value",
+        "renders": null
+      },
+      {
+        "option": "description",
+        "selector": "n-search",
+        "attribute": "description",
+        "renders": null
+      },
+      {
+        "option": "supporting",
+        "selector": "n-search",
+        "attribute": "supporting",
+        "renders": null
+      },
+      {
+        "option": "disabled",
+        "selector": "n-search",
+        "attribute": "disabled",
+        "renders": null
+      },
+      {
+        "option": "invalid",
+        "selector": "n-search",
+        "attribute": "invalid",
+        "renders": null
+      },
+      {
+        "option": "success",
+        "selector": "n-search",
+        "attribute": "success",
+        "renders": null
+      },
+      {
+        "option": "options",
+        "selector": "n-search",
+        "attribute": "options",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Search: Compose public components through the shared Search runtime.",
+        "signals": [
+          "search"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Composed public controls retain their accessible names and keyboard behavior.",
+        "when": null
+      },
+      {
+        "check": "n-search matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "search"
+    ]
+  }
+}

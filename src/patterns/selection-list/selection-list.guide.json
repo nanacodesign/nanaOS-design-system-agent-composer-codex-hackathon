@@ -1,0 +1,702 @@
+{
+  "name": "Selection List Pattern",
+  "description": "Ordered Search, Group Selection, and Single Selection sections using canonical Radio List rows and Buttons with the same shared row style.",
+  "scope": "project, environment, branch, folder, and context menus",
+  "intent": "Compose selection panels with Radio choices, Button commands, frame width and scroll caps, fixed row geometry, optional sticky or Tag group titles, and optional solid slot dividers.",
+  "references": [
+    "src/components/popover/popover.recipe.ts",
+    "src/components/scroll-area/scroll-area.recipe.ts",
+    "src/components/radio/radio.recipe.ts",
+    "src/components/radio-group/radio-group.recipe.ts",
+    "src/patterns/search/search.guide.json",
+    "src/components/button/button.recipe.ts",
+    "src/components/tag/tag.recipe.ts",
+    "src/capabilities/surface/row-surface/_index.scss"
+  ],
+  "components-used": [
+    "popover",
+    "scroll-area",
+    "divider",
+    "radio-group",
+    "radio",
+    "input",
+    "button",
+    "tag"
+  ],
+  "props": [
+    {
+      "name": "slots",
+      "type": "SelectionListSlot[]",
+      "default": [],
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "description": "An ordered repeatable collection. Each slot type is exactly search, group-selection, or single-selection. Search composes public Search. Group Selection always renders Radio options. Single Selection always renders Button actions. Optional product-authored titles stay with their contents. A slot carrying data-selection-list-after-body continues the body, so no Divider precedes it."
+    },
+    {
+      "name": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "default": "neutral",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "data-appearance",
+      "systemIndex": true,
+      "description": "Forward neutral or brand to Radio choices and Button list commands. Selection checks remain independent of optional icons."
+    },
+    {
+      "name": "surface",
+      "type": [
+        "outlined",
+        "elevated",
+        "transparent"
+      ],
+      "default": "outlined",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "data-selection-list-surface",
+      "systemIndex": true,
+      "description": "Outer panel decoration through the shared Container Style capability: outlined, elevated, or transparent. Row presentation remains Radio List in every surface. The n-selection-list host exposes this as the surface attribute; the rendered panel carries it as data-selection-list-surface, because data-surface is the automatic surface-depth marker."
+    },
+    {
+      "name": "borderRadius",
+      "type": [
+        "0",
+        "8",
+        "16",
+        "24",
+        "32"
+      ],
+      "default": "16",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "data-border-radius",
+      "systemIndex": true,
+      "description": "Outer panel corner radius only. Radio List and Button list rows retain their canonical radius 8 independently."
+    },
+    {
+      "name": "truncate",
+      "type": [
+        "none",
+        "ellipsis",
+        "fade"
+      ],
+      "default": "none",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "data-truncate",
+      "systemIndex": true,
+      "description": "How each row's copy line ends. none lets the inline label and smaller description wrap. ellipsis keeps the line to one line and cuts it with an ellipsis. fade keeps it to one line and fades its end out over --dimension-24 when it runs past the row; the n-selection-list element marks those lines (Scroll Edge text edge), and a panel mounted without it clips them. Complete accessible names and descriptions are retained."
+    },
+    {
+      "name": "divider",
+      "type": "boolean",
+      "default": true,
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "data-divider",
+      "systemIndex": true,
+      "description": "Place a solid public Divider at every boundary between adjacent present slots, group to group included. False retains section separation without a line. The first or hidden slot has no boundary, and a data-selection-list-after-body slot never draws a Divider before it. Rows inside a group never have dividers."
+    },
+    {
+      "name": "edgeFade",
+      "type": "boolean",
+      "default": true,
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "edge-fade",
+      "systemIndex": true,
+      "description": "Forward edgeFade to every Scroll Area segment. Search and fixed Single Selection sections remain outside the mask."
+    },
+    {
+      "name": "stickyTitles",
+      "type": "boolean",
+      "default": true,
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "data-sticky-titles",
+      "systemIndex": true,
+      "description": "Keep each group title inside a scroll segment at the top of its region while its rows pass under it; the next title pushes it away. Enabled by default; false lets titles scroll with their rows. Needs a numeric maxBlock and has no effect with none. Fixed footer titles never stick. Keep edgeFade on so the Scroll Edge focus reveal clears the stuck band in every engine."
+    },
+    {
+      "name": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "data-size",
+      "systemIndex": true,
+      "description": "Shared Search, option, command, and group title reading size. 14 is compact, 16 is standard, and 18 is larger. Group titles use the matching body size in foreground-dim1. The panel is the size context of its Search, rows, and title Tags, which carry no size of their own. An omitted size follows the nearest size context, else 16."
+    },
+    {
+      "name": "maxBlock",
+      "type": [
+        "240",
+        "320",
+        "400",
+        "480",
+        "600",
+        "none"
+      ],
+      "default": "240",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "max-block",
+      "systemIndex": true,
+      "description": "Forward the exact Scroll Area maximum block size to each scrolling group region: 240, 320, 400, 480, 600, or none. none shows every row at full content height without scrolling. Search and fixed footers stay outside the cap."
+    },
+    {
+      "name": "width",
+      "type": [
+        "full",
+        "content",
+        "240",
+        "320",
+        "400",
+        "480"
+      ],
+      "default": "full",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "data-selection-list-width",
+      "systemIndex": true,
+      "description": "Frame width only; rows always fill the frame. full fills the parent, content fits the widest row between container-240 and container-480, and numeric values are fixed layout widths that never exceed the parent. Inside a Popover, the Popover sets the width. The hook is namespaced because rows reserve data-width. The n-selection-list host exposes this as the width attribute; the rendered panel carries it as data-selection-list-width."
+    },
+    {
+      "name": "titleKind",
+      "type": [
+        "tag",
+        "text"
+      ],
+      "default": "tag",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "data-title-kind",
+      "systemIndex": true,
+      "description": "Which title anatomy renders inside the unchanged title band. tag nests one public label-only Tag (surface filled, emphasis dim1, shape rectangle, no size of its own, reading the list's size context); text keeps direct foreground-dim1 text. The band keeps one body line box either way, so band plus section gap stays one row slot and the sticky clearance is unchanged. Tags stay on one line, so keep tag titles to short category names; a wrapping title needs text. The title Tag stays neutral in a brand list. Structure is set at render time; re-render to switch."
+    },
+    {
+      "name": "startIcon",
+      "type": "boolean",
+      "default": true,
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "data-start-icon",
+      "systemIndex": true,
+      "description": "Show authored leading icons. Labels always remain visible; the Radio selected check is independent."
+    },
+    {
+      "name": "endIcon",
+      "type": "boolean",
+      "default": true,
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "data-end-icon",
+      "systemIndex": true,
+      "description": "Show authored trailing icons. Labels always remain visible; the Radio selected check is independent."
+    },
+    {
+      "name": "options",
+      "type": "Record<string, unknown> | string",
+      "default": "",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "options",
+      "systemIndex": true,
+      "description": "Runtime options as an object property or a JSON object attribute. Explicit scalar properties take precedence."
+    }
+  ],
+  "guidelines": {
+    "classification": "Pattern, not component. Public Popover, or an interactive Hover Card submenu, owns its trigger, placement, dismissal, and motion, and Popover adds dialog semantics; Selection List owns ordered contents without inventing an ARIA menu.",
+    "anatomy": {
+      "root": ".selection-list[data-selection-list-frame][data-selection-list] owns the outer panel through shared Container Style and radius capabilities. It fills its parent by default; width changes only the frame (data-selection-list-width), never a row. It has no List component or List anatomy. Empty slots render no placeholder sections or Scroll Area. The complete panel owns spacing-8 padding on every side. Use zero Popover padding around the transparent composition to apply the shared gutter once.",
+      "section": ".selection-list__section[data-selection-list-section] identifies search, group-selection, or single-selection with a data-selection-list-slot-index hook. Section attributes preserve product data hooks and authored classes.",
+      "search": "A search section holds the existing public Search Pattern. Supply label, placeholder, value, shape, border, and expandable through that slot. Search sections stay fixed; all are mounted and disposed independently.",
+      "groups": "Consecutive group-selection sections share one n-scroll-area[data-selection-list-scroll]. Search or Single Selection between groups starts a new segment. Each group is an independent single value. The accessible group name is label, then title, then Options (Actions for commands); a visible title's text belongs in label. Segment names join those names. Group Selection has no mode switch; automatic items are always public Radio choices.",
+      "title": "An optional product-authored selection-slot title is p.selection-list__heading, never a heading role or aria-hidden; its body type follows the list size in CSS. With titleKind tag (the default) the band holds one public label-only n-tag (surface filled, emphasis dim1, shape rectangle, no size of its own, reading the list's size context); with text it holds direct foreground-dim1 text. In tag titles the band keeps one body line box, the Tag sits on its bottom edge and starts at the spacing-12 inline inset, and a title wider than the frame is clipped because Tags stay on one line. Its band uses spacing-10 above, spacing-6 below, and spacing-12 inline; with the section's spacing-4 gap it takes exactly one row slot. stickyTitles defaults to true and keeps each title inside a scroll segment at the top until the next section pushes it away, on an opaque band painted with the surrounding surface. Set stickyTitles to false to let titles scroll with their rows. The catalog Playground offers an example title presence control per Group and Single Selection card, on by default for Group Selection; products pass their own title text.",
+      "body": "Every Group Selection owns [data-selection-list-body]. bodyAttributes supplies dynamic replacement hooks and class; groupAttributes supplies public Radio Group hooks. body can replace automatic item composition with trusted authored markup.",
+      "single": "A single-selection section contains public Button list commands from item/items, or trusted authored body content. listAttributes supplies command group hooks; bodyAttributes supplies hooks on [data-selection-list-single-body]. In panels with Group Selection, action slots stay fixed. In action-only panels, consecutive Single Selection slots share a bounded Scroll Area. Existing data-selection-list-footer and data-selection-list-after-body section hooks keep product-owned footers and status regions fixed.",
+      "boundary": "The complete panel owns spacing-8 on every side; sections have zero padding so Search and final commands do not double the outer gutter. Frame-level boundaries between fixed regions and segments are spacing-16, or spacing-8 on either side of a solid Divider. Group-to-group boundaries inside one scroll segment are spacing-20, or spacing-10 on either side of a Divider, so title text sits 20 from its first row and groups sit 40 apart (G = 2F). First and hidden sections never create orphan boundaries; an after-body slot never draws a Divider.",
+      "options": "renderSelectionListOptions instantiates public n-radio-group and n-radio kind=list. Rows retain canonical padding 10/12, radius8, base ink and native selection feedback; no generic List presentation is forwarded. Inline smaller dim3 help remains collision-safe aria-describedby. Labels are always visible; startIcon/endIcon control only authored icons.",
+      "actions": "renderSelectionListActions instantiates public n-button kind=list inside a transparent command group. Button and Radio consume the same shared row geometry and feedback. Commands retain native button semantics, full aria-label and aria-description, and have no checked state."
+    },
+    "behavior": {
+      "query": "The host receives native input events from each Search and owns local or remote filtering and query persistence.",
+      "choice": "Public Radio Group owns keyboard navigation and selected values. The host receives radio-group-change and owns commit timing and Popover closure.",
+      "visibility": "Mount observes dynamic children and hidden state. Boundaries follow adjacent present sections, including zero-result status and empty-folder cases, without changing product data or focus.",
+      "booleans": "Use real divider, edgeFade, stickyTitles, startIcon, and endIcon Booleans; truncate takes none, ellipsis or fade. There is no per-slot divider; a data-selection-list-after-body slot never draws one, and first sections have none.",
+      "presentation": "Dynamically inserted helpers inherit omitted appearance, truncate, startIcon, and endIcon; rows carry no size and read the panel's size context. Surface, borderRadius, width, stickyTitles, and titleKind belong only to the outer panel; title Tags follow the live list size through the same context. Choices use canonical Radio List and commands use Button list rows. Row gaps are zero; internal padding remains 10 block and 12 inline. Removed generic row APIs cannot change the pattern geometry.",
+      "sticky": "Sticky titles follow scroll position directly, so reduced motion has nothing to change. While a title is stuck, Scroll Area's --scroll-area-scroll-padding-block-start seam clears band plus focus ring (spacing-44 at sizes 14 and 16, spacing-48 at 18) for native focus scrolling, Radio arrow keys, and the Scroll Edge reveal, with or without edgeFade. Do not add overflow to the frame or Scroll Area through attributes or scrollAttributes; any clipping ancestor between a title and the scrollport stops it sticking. Inside a Popover, raise --popover-max-block-size to at least the list cap so the titles bind to the list's own scroller."
+    },
+    "composition": "Slot body, bodyAttributes, groupAttributes, listAttributes, and section attributes are product-owned hooks. Trusted body markup replaces automatic item composition. Do not supply unsanitized external HTML.",
+    "templates": "An authored slot or item may use one restricted Mustache when identifier. Conditional boundaries render only when a previous section is present. Composer may retain {{size}} with size14, size16, and size18 copy branches.",
+    "list-presentation": "Generic List presentation is not a Selection List API."
+  },
+  "note": "Render with renderSelectionList({slots, surface, appearance, width, maxBlock, stickyTitles, titleKind, truncate, startIcon, endIcon, ...}), then mountSelectionList(panel). Mount selectively registers Radio, Button, Search, Scroll Area, Divider and Tag components, applies omitted supported presentation to dynamic rows and titles, owns inline Radio help references, and updates slot boundaries. Products own data, filtering, selection, commands and persistence.",
+  "adoption": {
+    "intents": [
+      "selection-panel",
+      "project-selection",
+      "environment-selection",
+      "branch-selection",
+      "context-command-menu"
+    ],
+    "dependencies": {
+      "patterns": [
+        "search"
+      ]
+    },
+    "composition": {
+      "root": ".selection-list",
+      "requiredAnatomy": [
+        {
+          "selector": ".selection-list",
+          "description": "One ordered Selection List content panel."
+        }
+      ],
+      "conditions": [
+        {
+          "when": "[data-selection-list-section=\"search\"]",
+          "required": [
+            "[data-search-pattern]"
+          ]
+        },
+        {
+          "when": "[data-selection-list-scroll]",
+          "required": [
+            "[data-selection-list-body]"
+          ]
+        }
+      ]
+    },
+    "productOwnedSlots": [
+      {
+        "name": "slots",
+        "selector": "[data-selection-list-section]",
+        "required": false,
+        "description": "Any number and order of Search, Group Selection, and Single Selection sections."
+      }
+    ],
+    "options": [],
+    "runtime": {
+      "import": "nanaos/patterns/selection-list",
+      "export": "mountSelectionList",
+      "setup": "Render with renderSelectionList(options), then mountSelectionList(root.querySelector(\"[data-selection-list]\") ?? root). Mount registers public children, inherits supported dynamic fields, mounts Search, owns inline descriptions, and syncs slot boundaries.",
+      "cleanup": "Call the idempotent disposer before removing the panel.",
+      "ownership": "Selection List owns ordered regions, registration, and inline help references. Public components own rows, native controls, scrolling, and interaction paint. Product code owns filtering, selected data, commands, and Popover behavior.",
+      "requiredWhen": [
+        ".selection-list"
+      ]
+    },
+    "reconciliation": {
+      "capabilities": {
+        "supported": [
+          "ordered-selection-slots",
+          "single-choice-selection",
+          "command-actions",
+          "optional-search",
+          "fixed-menu-footer",
+          "scroll-edge-fade",
+          "sticky-group-titles",
+          "tag-group-titles",
+          "frame-width"
+        ],
+        "excluded": []
+      },
+      "registration": {
+        "consumer": [
+          "n-popover"
+        ],
+        "pattern": [
+          "n-scroll-area",
+          "n-divider",
+          "n-radio-group",
+          "n-radio",
+          "n-input",
+          "n-button",
+          "n-tag"
+        ]
+      },
+      "bindings": [
+        {
+          "option": "size",
+          "selector": ".selection-list",
+          "attribute": "data-size",
+          "renders": null
+        },
+        {
+          "option": "divider",
+          "selector": ".selection-list",
+          "attribute": "data-divider",
+          "renders": null
+        },
+        {
+          "option": "edgeFade",
+          "selector": "n-scroll-area[data-selection-list-scroll]",
+          "attribute": "edge-fade",
+          "renders": null
+        },
+        {
+          "option": "stickyTitles",
+          "selector": ".selection-list",
+          "attribute": "data-sticky-titles",
+          "renders": null
+        },
+        {
+          "option": "maxBlock",
+          "selector": "n-scroll-area[data-selection-list-scroll]",
+          "attribute": "max-block",
+          "renders": null
+        },
+        {
+          "option": "width",
+          "selector": ".selection-list",
+          "attribute": "data-selection-list-width",
+          "renders": null
+        },
+        {
+          "option": "titleKind",
+          "selector": ".selection-list",
+          "attribute": "data-title-kind",
+          "renders": null
+        },
+        {
+          "option": "appearance",
+          "selector": ".selection-list",
+          "attribute": "data-appearance",
+          "renders": null
+        },
+        {
+          "option": "surface",
+          "selector": ".selection-list",
+          "attribute": "data-selection-list-surface",
+          "renders": null
+        },
+        {
+          "option": "borderRadius",
+          "selector": ".selection-list",
+          "attribute": "data-border-radius",
+          "renders": null
+        },
+        {
+          "option": "truncate",
+          "selector": ".selection-list",
+          "attribute": "data-truncate",
+          "renders": null
+        },
+        {
+          "option": "startIcon",
+          "selector": ".selection-list",
+          "attribute": "data-start-icon",
+          "renders": null
+        },
+        {
+          "option": "endIcon",
+          "selector": ".selection-list",
+          "attribute": "data-end-icon",
+          "renders": null
+        }
+      ],
+      "overlap": [
+        {
+          "description": "A project, environment, branch, or command panel with optional local Search and fixed actions.",
+          "signals": [
+            "selection-list",
+            "project-picker",
+            "environment-picker",
+            "branch-picker",
+            "context-menu-panel"
+          ],
+          "requires": []
+        }
+      ],
+      "verification": [
+        {
+          "check": "Ordered repeated slots preserve focus order; contiguous groups share Scroll Area with body-{size} title bands (a dim1 Tag, or dim1 text with titleKind text) that scroll with their rows, or stick inside the segment when stickyTitles is true."
+        },
+        {
+          "check": "The outer panel supplies one spacing-8 gutter; sections have zero padding. Frame-level boundaries supply spacing-16 or spacing-8 on both sides of a solid Divider; group-to-group boundaries inside a segment supply spacing-20 or spacing-10 on both sides. Search and the final command have exactly one outer inset."
+        },
+        {
+          "check": "truncate none wraps inline copy; ellipsis ellipsizes it; fade fades the end of a line that runs past its row and leaves a line that fits whole. Full Radio descriptions and command help remain accessible."
+        },
+        {
+          "check": "Options use native Radio List semantics; commands use public Button list rows without checked states or List component markup."
+        },
+        {
+          "check": "Row padding10/12, radius8, zero inter-row gap, state paint and keyboard focus match canonical Radio List independently of outer frame surface/radius."
+        },
+        {
+          "check": "startIcon and endIcon control authored icons only. Labels and the selected Radio check always remain visible."
+        },
+        {
+          "check": "With stickyTitles, a stuck title band is opaque in the surrounding surface paint, never covers the first row's focus ring at rest, and keyboard focus scrolls rows clear of the band and its ring."
+        },
+        {
+          "check": "With titleKind tag, each title is a label-only public Tag at the list size inside an unchanged band: band plus gap equals one row slot at 14, 16, and 18, the Tag starts at the row content inset with spacing-6 below it and the spacing-4 ring gap before the first row, and the visible title text stays the group's accessible name."
+        },
+        {
+          "check": "width content stays between container-240 and container-480; numeric widths never exceed the parent; rows always fill the frame."
+        }
+      ]
+    }
+  },
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "searchInputForward",
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the panel: its Search, Radio and Button list rows, title bands and Tags, row copy and sticky clearance",
+      "markers": [
+        ".selection-list[data-size=\"{size}\"]"
+      ]
+    },
+    "relations": {
+      "searchInputForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "input.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        }
+      },
+      "radioForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "radio.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        }
+      },
+      "listForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "list.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        }
+      },
+      "titleTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        },
+        "note": "Group title bands follow the list size; text titles use foreground-dim1 text and tag titles keep the same line box."
+      },
+      "titleTagForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "tag.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        },
+        "note": "With titleKind tag the title Tag carries no size and reads the list's size context."
+      },
+      "stickyTitleClearance": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--spacing-44",
+          "16": "--spacing-44",
+          "18": "--spacing-48"
+        },
+        "note": "Scroll Area scroll-padding-block-start under a stuck title: band height plus focus ring."
+      }
+    },
+    "invariants": {
+      "sectionGap": "--spacing-4",
+      "titleBandBlockStart": "--spacing-10",
+      "titleBandBlockEnd": "--spacing-6",
+      "regionBoundary": "--spacing-16",
+      "dividerInset": "--spacing-8",
+      "groupBoundary": "--spacing-20",
+      "groupDividerInset": "--spacing-10",
+      "optionCadence": "--spacing-8"
+    },
+    "compositions": {
+      "inlineContent": {
+        "address": "g8/body:16+body:14:dim3",
+        "baseSize": "16",
+        "anchor": "body",
+        "gap": {
+          "14": "6",
+          "16": "8",
+          "18": "10"
+        }
+      }
+    }
+  },
+  "slotDefinitions": {
+    "search": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "search"
+        },
+        "label": {
+          "type": "string",
+          "default": "Search"
+        },
+        "placeholder": {
+          "type": "string",
+          "default": "Search"
+        },
+        "value": {
+          "type": "string",
+          "default": ""
+        },
+        "shape": {
+          "enum": [
+            "rectangle",
+            "round"
+          ],
+          "default": "rectangle"
+        },
+        "border": {
+          "type": "boolean",
+          "default": false
+        },
+        "expandable": {
+          "type": "boolean",
+          "default": false
+        },
+        "attributes": {
+          "type": "object",
+          "description": "Data hooks and class on the outer section."
+        },
+        "when": {
+          "type": "string",
+          "description": "One restricted Mustache feature identifier."
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "group-selection": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "group-selection"
+        },
+        "title": {
+          "type": "string",
+          "default": "",
+          "description": "Visible title band; a non-empty string makes the group titled."
+        },
+        "label": {
+          "type": "string",
+          "default": "Options",
+          "description": "Accessible group name; falls back to title, then Options."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "SelectionListItem"
+          }
+        },
+        "value": {
+          "type": "string",
+          "default": ""
+        },
+        "name": {
+          "type": "string",
+          "default": ""
+        },
+        "body": {
+          "type": "string",
+          "description": "Trusted authored HTML replacing items."
+        },
+        "bodyAttributes": {
+          "type": "object"
+        },
+        "groupAttributes": {
+          "type": "object"
+        },
+        "attributes": {
+          "type": "object",
+          "description": "Data hooks and class on the outer section."
+        },
+        "when": {
+          "type": "string",
+          "description": "One restricted Mustache feature identifier."
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "single-selection": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "single-selection"
+        },
+        "label": {
+          "type": "string",
+          "default": "Actions",
+          "description": "Accessible command group name; falls back to title, then Actions."
+        },
+        "item": {
+          "$ref": "SelectionListItem"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "SelectionListItem"
+          }
+        },
+        "body": {
+          "type": "string",
+          "description": "Trusted authored HTML replacing commands."
+        },
+        "listAttributes": {
+          "type": "object"
+        },
+        "attributes": {
+          "type": "object",
+          "description": "Data hooks and class on the outer section. data-selection-list-after-body continues the body without a preceding Divider."
+        },
+        "when": {
+          "type": "string",
+          "description": "One restricted Mustache feature identifier."
+        },
+        "title": {
+          "type": "string",
+          "default": "",
+          "description": "Visible title band; a non-empty string makes the group titled."
+        },
+        "bodyAttributes": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    }
+  }
+}

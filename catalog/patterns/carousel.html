@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/catalog/pages/patterns/carousel.catalog.json, src/catalog/pages/patterns/carousel.sections.html, src/catalog/pages/patterns/carousel.head.html. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Carousel - nanaOS</title>
+  <meta name="description" content="Browse ordered slide content with numbered or counter Pagination, or labeled Tabs.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <script type="module">
+    import { mountCarousel } from "../../src/patterns/carousel/carousel.mjs";
+    // An adopting n-carousel mounts its own root from the element bundle, a
+    // separate module copy; mounting it here as well duplicates the controls.
+    const boot = () => requestAnimationFrame(() => {
+      document.querySelectorAll("[data-carousel]").forEach(root => {
+        if (!root.closest("n-carousel")) mountCarousel(root);
+      });
+    });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
+    else boot();
+    document.addEventListener("catalog:playground-rendered", boot);
+  </script>
+</head>
+<body data-page="patterns-carousel" data-catalog-group="Patterns" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Patterns</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Carousel</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Carousel</h1>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Choose numbered or counter Pagination, or labeled Tabs, to move through consumer-owned slides.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="carousel" data-pattern-live-preview-pattern="carousel" data-pattern-live-preview-label="Carousel">
+          <h2>Playground</h2>
+          <p class="content-layout__intent">Scroll or swipe with Pagination, click an inactive slide to center it, or select it with Pagination links, Tabs, or optional arrows.</p>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Carousel preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="carousel-pattern-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="authored-pattern-section" data-playground-source="src/catalog/pages/patterns/carousel.sections.html" data-pattern-playground-source="inline" data-width="1200" data-lane="1200" aria-label="Carousel playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage><n-carousel data-pattern-adopt>
+          <section class="carousel" id="carousel-playground" data-carousel data-navigation="pagination" data-slide-view="peek" role="region" aria-roledescription="carousel" aria-label="Carousel example">
+            <div class="carousel__viewport" data-carousel-viewport tabindex="0">
+
+              <figure class="carousel__slide" id="carousel-preview-slide-1" data-carousel-slide role="group" aria-roledescription="slide" aria-label="1 of 7">
+                <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-pink-tulip.webp" alt="Pink tulip against a warm peach background." width="1086" height="1448" loading="lazy" decoding="async"><span slot="caption">Pink tulip</span></n-media>
+              </figure>
+              <figure class="carousel__slide" id="carousel-preview-slide-2" data-carousel-slide role="group" aria-roledescription="slide" aria-label="2 of 7">
+                <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-coffee-cup.webp" alt="Coffee with crema in a white cup, photographed from above against a warm beige background." width="1086" height="1448" loading="lazy" decoding="async"><span slot="caption">Coffee cup</span></n-media>
+              </figure>
+              <figure class="carousel__slide" id="carousel-preview-slide-3" data-carousel-slide role="group" aria-roledescription="slide" aria-label="3 of 7">
+                <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-pink-macaron.webp" alt="Pink macaron on a split pink and pale blue background." width="1448" height="1086" loading="lazy" decoding="async"><span slot="caption">Pink macaron</span></n-media>
+              </figure>
+              <figure class="carousel__slide" id="carousel-preview-slide-4" data-carousel-slide role="group" aria-roledescription="slide" aria-label="4 of 7">
+                <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-purple-whale.webp" alt="Glossy purple whale-shaped ornament against a lavender background." width="1254" height="1254" loading="lazy" decoding="async"><span slot="caption">Purple whale</span></n-media>
+              </figure>
+              <figure class="carousel__slide" id="carousel-preview-slide-5" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 of 7">
+                <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-mango.webp" alt="Ripe mango with a cut section showing golden cubes, against a coral background." width="1086" height="1448" loading="lazy" decoding="async"><span slot="caption">Mango</span></n-media>
+              </figure>
+              <figure class="carousel__slide" id="carousel-preview-slide-6" data-carousel-slide role="group" aria-roledescription="slide" aria-label="6 of 7">
+                <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-blue-orb.webp" alt="Luminous cobalt-blue orb against a pale blue background." width="1774" height="887" loading="lazy" decoding="async"><span slot="caption">Blue orb</span></n-media>
+              </figure>
+              <figure class="carousel__slide" id="carousel-preview-slide-7" data-carousel-slide role="group" aria-roledescription="slide" aria-label="7 of 7">
+                <n-media sizing="height" height="480"><video controls playsinline width="960" height="540" preload="metadata" poster="/assets/placeholders/media/objects-loop-poster.jpg" aria-label="Objects video"><source src="/assets/placeholders/media/objects-loop.mp4" type="video/mp4"></video><span slot="caption">Objects video</span></n-media>
+              </figure>
+            </div>
+            <div class="carousel__pagination" data-carousel-pagination>
+              <n-pagination kind="numbered" page="1" page-count="7" href="#carousel-preview-slide-{page}"></n-pagination>
+            </div>
+
+          </section>
+          </n-carousel></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <div class="configuration__field-set-group" data-field-gap="24">
+                  <n-field-set class="configuration__field-set" kind="section">
+                    <span slot="legend" class="configuration__legend">Carousel Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field class="configuration__field" label="navigation" data-pattern-playground-control="navigation">
+                    <span slot="label" class="configuration__label">navigation</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="pagination:pagination|tabs:tabs" value="pagination" default-value="pagination" data-prop="navigation"></n-toggle-group>
+                  </n-field>
+                  <n-field class="configuration__field" label="arrows" description="Shows previous and next buttons that each move exactly one slide. Visible inactive slide clicks select that slide; active slide content keeps its own interactions." description-placement="tooltip" data-pattern-playground-control="arrows" orientation="horizontal">
+                    <span slot="label" class="configuration__label">arrows</span>
+                  <n-switch data-prop="arrows" label></n-switch>
+                  </n-field>
+                  <n-field class="configuration__field" label="slideView" description="Shows only the active slide or previews the neighboring slides at both sides." description-placement="tooltip" data-pattern-playground-control="slideView">
+                    <span slot="label" class="configuration__label">slideView</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="single:single|peek:peek" value="peek" default-value="peek" data-prop="slideView"></n-toggle-group>
+                  </n-field>
+                  <n-field class="configuration__field" label="slideSize" description="fixed keeps the 480px Tabs lane. fill gives a single-view slide the container's full width, for a slide that is a whole stage." description-placement="tooltip" data-pattern-playground-control="slideSize" data-playground-visible-when="navigation:tabs">
+                    <span slot="label" class="configuration__label">slideSize</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="fixed:fixed|fill:fill" value="fixed" default-value="fixed" data-prop="slideSize"></n-toggle-group>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-playground-visible-when="navigation:tabs">
+                    <span slot="legend" class="configuration__legend">Tabs Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field class="configuration__field" label="layout" description="Sets the nested n-tabs layout; grouped joins the tabs into one rail and uses shape=round." description-placement="tooltip" data-pattern-playground-control="layout" data-playground-visible-when="navigation:tabs">
+                    <span slot="label" class="configuration__label">layout</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="standalone:standalone|grouped:grouped" value="standalone" default-value="standalone" data-prop="layout"></n-toggle-group>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-playground-visible-when="navigation:pagination">
+                    <span slot="legend" class="configuration__legend">Pagination Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field class="configuration__field" label="kind" description="Sets the nested n-pagination kind; available when navigation is pagination." description-placement="tooltip" data-pattern-playground-control="kind" data-playground-visible-when="navigation:pagination">
+                    <span slot="label" class="configuration__label">kind</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="numbered:numbered|counter:counter" value="numbered" default-value="numbered" data-prop="kind"></n-toggle-group>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  </div>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Carousel AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build the nanaOS Carousel Pattern with its default configuration.</n-code>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Carousel pattern code" copy-label="Copy code" copy-feedback="confetti" data-code-for="carousel-pattern-playground">&lt;n-carousel data-pattern-adopt&gt;
+              &lt;section class=&quot;carousel&quot; id=&quot;carousel-playground&quot; data-carousel data-navigation=&quot;pagination&quot; data-slide-view=&quot;peek&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Carousel example&quot;&gt;
+                &lt;div class=&quot;carousel__viewport&quot; data-carousel-viewport tabindex=&quot;0&quot;&gt;
+
+                  &lt;figure class=&quot;carousel__slide&quot; id=&quot;carousel-preview-slide-1&quot; data-carousel-slide role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 7&quot;&gt;
+                    &lt;n-media sizing=&quot;height&quot; height=&quot;480&quot;&gt;&lt;img src=&quot;/assets/placeholders/media/object-pink-tulip.webp&quot; alt=&quot;Pink tulip against a warm peach background.&quot; width=&quot;1086&quot; height=&quot;1448&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;span slot=&quot;caption&quot;&gt;Pink tulip&lt;/span&gt;&lt;/n-media&gt;
+                  &lt;/figure&gt;
+                  &lt;figure class=&quot;carousel__slide&quot; id=&quot;carousel-preview-slide-2&quot; data-carousel-slide role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;2 of 7&quot;&gt;
+                    &lt;n-media sizing=&quot;height&quot; height=&quot;480&quot;&gt;&lt;img src=&quot;/assets/placeholders/media/object-coffee-cup.webp&quot; alt=&quot;Coffee with crema in a white cup, photographed from above against a warm beige background.&quot; width=&quot;1086&quot; height=&quot;1448&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;span slot=&quot;caption&quot;&gt;Coffee cup&lt;/span&gt;&lt;/n-media&gt;
+                  &lt;/figure&gt;
+                  &lt;figure class=&quot;carousel__slide&quot; id=&quot;carousel-preview-slide-3&quot; data-carousel-slide role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;3 of 7&quot;&gt;
+                    &lt;n-media sizing=&quot;height&quot; height=&quot;480&quot;&gt;&lt;img src=&quot;/assets/placeholders/media/object-pink-macaron.webp&quot; alt=&quot;Pink macaron on a split pink and pale blue background.&quot; width=&quot;1448&quot; height=&quot;1086&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;span slot=&quot;caption&quot;&gt;Pink macaron&lt;/span&gt;&lt;/n-media&gt;
+                  &lt;/figure&gt;
+                  &lt;figure class=&quot;carousel__slide&quot; id=&quot;carousel-preview-slide-4&quot; data-carousel-slide role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;4 of 7&quot;&gt;
+                    &lt;n-media sizing=&quot;height&quot; height=&quot;480&quot;&gt;&lt;img src=&quot;/assets/placeholders/media/object-purple-whale.webp&quot; alt=&quot;Glossy purple whale-shaped ornament against a lavender background.&quot; width=&quot;1254&quot; height=&quot;1254&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;span slot=&quot;caption&quot;&gt;Purple whale&lt;/span&gt;&lt;/n-media&gt;
+                  &lt;/figure&gt;
+                  &lt;figure class=&quot;carousel__slide&quot; id=&quot;carousel-preview-slide-5&quot; data-carousel-slide role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;5 of 7&quot;&gt;
+                    &lt;n-media sizing=&quot;height&quot; height=&quot;480&quot;&gt;&lt;img src=&quot;/assets/placeholders/media/object-mango.webp&quot; alt=&quot;Ripe mango with a cut section showing golden cubes, against a coral background.&quot; width=&quot;1086&quot; height=&quot;1448&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;span slot=&quot;caption&quot;&gt;Mango&lt;/span&gt;&lt;/n-media&gt;
+                  &lt;/figure&gt;
+                  &lt;figure class=&quot;carousel__slide&quot; id=&quot;carousel-preview-slide-6&quot; data-carousel-slide role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;6 of 7&quot;&gt;
+                    &lt;n-media sizing=&quot;height&quot; height=&quot;480&quot;&gt;&lt;img src=&quot;/assets/placeholders/media/object-blue-orb.webp&quot; alt=&quot;Luminous cobalt-blue orb against a pale blue background.&quot; width=&quot;1774&quot; height=&quot;887&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;span slot=&quot;caption&quot;&gt;Blue orb&lt;/span&gt;&lt;/n-media&gt;
+                  &lt;/figure&gt;
+                  &lt;figure class=&quot;carousel__slide&quot; id=&quot;carousel-preview-slide-7&quot; data-carousel-slide role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;7 of 7&quot;&gt;
+                    &lt;n-media sizing=&quot;height&quot; height=&quot;480&quot;&gt;&lt;video controls playsinline width=&quot;960&quot; height=&quot;540&quot; preload=&quot;metadata&quot; poster=&quot;/assets/placeholders/media/objects-loop-poster.jpg&quot; aria-label=&quot;Objects video&quot;&gt;&lt;source src=&quot;/assets/placeholders/media/objects-loop.mp4&quot; type=&quot;video/mp4&quot;&gt;&lt;/video&gt;&lt;span slot=&quot;caption&quot;&gt;Objects video&lt;/span&gt;&lt;/n-media&gt;
+                  &lt;/figure&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;carousel__pagination&quot; data-carousel-pagination&gt;
+                  &lt;n-pagination kind=&quot;numbered&quot; page=&quot;1&quot; page-count=&quot;7&quot; href=&quot;#carousel-preview-slide-{page}&quot;&gt;&lt;/n-pagination&gt;
+                &lt;/div&gt;
+
+              &lt;/section&gt;
+              &lt;/n-carousel&gt;</n-code>
+              </section>
+            </div>
+          <script type="text/plain" data-format="html">
+<n-carousel data-pattern-adopt>
+<section class="carousel" id="carousel-playground" data-carousel data-navigation="{{navigation}}" data-slide-view="{{slideView}}"{{#navigationTabs}} data-slide-size="{{slideSize}}"{{/navigationTabs}}{{#arrows}} data-arrows{{/arrows}} role="region" aria-roledescription="carousel" aria-label="Carousel example">
+{{#navigationPagination}}  <div class="carousel__viewport" data-carousel-viewport tabindex="0">
+
+    <figure class="carousel__slide" id="carousel-preview-slide-1" data-carousel-slide role="group" aria-roledescription="slide" aria-label="1 of 7">
+      <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-pink-tulip.webp" alt="Pink tulip against a warm peach background." width="1086" height="1448" loading="lazy" decoding="async"><span slot="caption">Pink tulip</span></n-media>
+    </figure>
+    <figure class="carousel__slide" id="carousel-preview-slide-2" data-carousel-slide role="group" aria-roledescription="slide" aria-label="2 of 7">
+      <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-coffee-cup.webp" alt="Coffee with crema in a white cup, photographed from above against a warm beige background." width="1086" height="1448" loading="lazy" decoding="async"><span slot="caption">Coffee cup</span></n-media>
+    </figure>
+    <figure class="carousel__slide" id="carousel-preview-slide-3" data-carousel-slide role="group" aria-roledescription="slide" aria-label="3 of 7">
+      <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-pink-macaron.webp" alt="Pink macaron on a split pink and pale blue background." width="1448" height="1086" loading="lazy" decoding="async"><span slot="caption">Pink macaron</span></n-media>
+    </figure>
+    <figure class="carousel__slide" id="carousel-preview-slide-4" data-carousel-slide role="group" aria-roledescription="slide" aria-label="4 of 7">
+      <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-purple-whale.webp" alt="Glossy purple whale-shaped ornament against a lavender background." width="1254" height="1254" loading="lazy" decoding="async"><span slot="caption">Purple whale</span></n-media>
+    </figure>
+    <figure class="carousel__slide" id="carousel-preview-slide-5" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 of 7">
+      <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-mango.webp" alt="Ripe mango with a cut section showing golden cubes, against a coral background." width="1086" height="1448" loading="lazy" decoding="async"><span slot="caption">Mango</span></n-media>
+    </figure>
+    <figure class="carousel__slide" id="carousel-preview-slide-6" data-carousel-slide role="group" aria-roledescription="slide" aria-label="6 of 7">
+      <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-blue-orb.webp" alt="Luminous cobalt-blue orb against a pale blue background." width="1774" height="887" loading="lazy" decoding="async"><span slot="caption">Blue orb</span></n-media>
+    </figure>
+    <figure class="carousel__slide" id="carousel-preview-slide-7" data-carousel-slide role="group" aria-roledescription="slide" aria-label="7 of 7">
+      <n-media sizing="height" height="480"><video controls playsinline width="960" height="540" preload="metadata" poster="/assets/placeholders/media/objects-loop-poster.jpg" aria-label="Objects video"><source src="/assets/placeholders/media/objects-loop.mp4" type="video/mp4"></video><span slot="caption">Objects video</span></n-media>
+    </figure>
+  </div>
+  <div class="carousel__pagination" data-carousel-pagination>
+    <n-pagination kind="{{kind}}" page="1" page-count="7" href="#carousel-preview-slide-{page}"></n-pagination>
+  </div>{{/navigationPagination}}
+{{#navigationTabs}}  <div class="carousel__navigation" data-carousel-navigation>
+    <n-tabs{{#layoutGrouped}} layout="grouped" shape="round"{{/layoutGrouped}}{{^layoutGrouped}} layout="standalone"{{/layoutGrouped}} label="Images" items="Pink tulip,Coffee cup,Pink macaron,Purple whale,Mango,Blue orb,Objects video" value="pink-tulip,coffee-cup,pink-macaron,purple-whale,mango,blue-orb,objects-video" active="pink-tulip">
+      <div class="carousel__viewport" data-carousel-viewport slot="panel">
+
+        <figure class="carousel__slide" data-carousel-slide data-slide="active" role="group" aria-roledescription="slide" aria-label="1 of 7">
+          <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-pink-tulip.webp" alt="Pink tulip against a warm peach background." width="1086" height="1448" loading="lazy" decoding="async"><span slot="caption">Pink tulip</span></n-media>
+        </figure>
+        <figure class="carousel__slide" data-carousel-slide data-slide="next" aria-hidden="true" inert role="group" aria-roledescription="slide" aria-label="2 of 7">
+          <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-coffee-cup.webp" alt="Coffee with crema in a white cup, photographed from above against a warm beige background." width="1086" height="1448" loading="lazy" decoding="async"><span slot="caption">Coffee cup</span></n-media>
+        </figure>
+        <figure class="carousel__slide" data-carousel-slide data-slide="far-next" aria-hidden="true" inert role="group" aria-roledescription="slide" aria-label="3 of 7">
+          <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-pink-macaron.webp" alt="Pink macaron on a split pink and pale blue background." width="1448" height="1086" loading="lazy" decoding="async"><span slot="caption">Pink macaron</span></n-media>
+        </figure>
+        <figure class="carousel__slide" data-carousel-slide data-slide="far-next" aria-hidden="true" inert role="group" aria-roledescription="slide" aria-label="4 of 7">
+          <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-purple-whale.webp" alt="Glossy purple whale-shaped ornament against a lavender background." width="1254" height="1254" loading="lazy" decoding="async"><span slot="caption">Purple whale</span></n-media>
+        </figure>
+        <figure class="carousel__slide" data-carousel-slide data-slide="far-next" aria-hidden="true" inert role="group" aria-roledescription="slide" aria-label="5 of 7">
+          <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-mango.webp" alt="Ripe mango with a cut section showing golden cubes, against a coral background." width="1086" height="1448" loading="lazy" decoding="async"><span slot="caption">Mango</span></n-media>
+        </figure>
+        <figure class="carousel__slide" data-carousel-slide data-slide="far-next" aria-hidden="true" inert role="group" aria-roledescription="slide" aria-label="6 of 7">
+          <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-blue-orb.webp" alt="Luminous cobalt-blue orb against a pale blue background." width="1774" height="887" loading="lazy" decoding="async"><span slot="caption">Blue orb</span></n-media>
+        </figure>
+        <figure class="carousel__slide" data-carousel-slide data-slide="far-next" aria-hidden="true" inert role="group" aria-roledescription="slide" aria-label="7 of 7">
+          <n-media sizing="height" height="480"><video controls playsinline width="960" height="540" preload="metadata" poster="/assets/placeholders/media/objects-loop-poster.jpg" aria-label="Objects video"><source src="/assets/placeholders/media/objects-loop.mp4" type="video/mp4"></video><span slot="caption">Objects video</span></n-media>
+        </figure>
+      </div>
+    </n-tabs>
+  </div>{{/navigationTabs}}
+</section>
+</n-carousel>
+</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Carousel</code> Pattern. Every part is a public component instance or a pattern region:</p>
+              <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+                <strong class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Scrollable slides with Pagination</strong>
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Consumer-owned slides sit in a snap-scrolling viewport controlled by public Pagination links.</span>
+              </div>
+              <div class="content-layout__composition-tree">
+                <n-code mode="read" actions="copy" language="Plain Text" label="Scrollable slides with Pagination composition tree" copy-label="Copy Scrollable slides with Pagination composition tree">Carousel region&#10;├─ Focusable horizontal viewport&#10;│  └─ Ordered consumer-owned slides&#10;└─ Public n-pagination</n-code>
+              </div>
+              <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+                <strong class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Slides with Tabs navigation</strong>
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Public Tabs selects a consumer-owned slide while the neighboring slides remain as visual previews.</span>
+              </div>
+              <div class="content-layout__composition-tree">
+                <n-code mode="read" actions="copy" language="Plain Text" label="Slides with Tabs navigation composition tree" copy-label="Copy Slides with Tabs navigation composition tree">Carousel region&#10;├─ Public n-tabs&#10;│  ├─ Company or view labels&#10;│  └─ Active tabpanel&#10;│     └─ Ordered consumer-owned slides&#10;└─ Accessible clickable adjacent slide previews</n-code>
+              </div>
+            </div>
+            <div class="content-layout__composition-block content-layout__flow">
+              <div class="content-layout__flow" data-pattern-composition-detail="composition">
+                <h3 class="content-layout__subheading">Composition</h3>
+                <p>Image and video slides reuse the Media component for frame sizing and captions. Carousel also accepts Cards or other consumer content. Use Gallery to show a collection without slide navigation.</p>
+                <p>The pattern owns slide movement and synchronizes the selected slide with public Pagination or Tabs. Consumers own slide content and order. Content Layout can place the Carousel as an opaque content block.</p>
+                <p>Set <code>data-navigation="pagination"</code> to choose numbered or counter <code>n-pagination</code>, or set <code>data-navigation="tabs"</code> to select slides by label. Omit the attribute to use Pagination.</p>
+                <p>Set <code>data-slide-view="single"</code> to show only the active slide. Set <code>data-slide-view="peek"</code> to show part of the previous and next slides beside it. This setting works with both Pagination and Tabs; the default is <code>peek</code>.</p>
+                <p>In Pagination mode, place one <code>n-pagination</code> inside <code>[data-carousel-pagination]</code>. The runtime derives <code>page-count</code> from the direct slide children, keeps <code>page</code> in sync with viewport scrolling, and supplies matching slide-anchor links while mounted. In peek view, the selected slide is centered in the scroll track.</p>
+                <p>In Tabs mode, place one <code>n-tabs</code> inside <code>[data-carousel-navigation]</code> and put the slide viewport in its active panel slot. Set one tab item and a unique stable <code>value</code> per slide in the same order; the runtime synchronizes the selected tab, panel, and slide positions. Use <code>layout="standalone"</code> for independent tabs or <code>layout="grouped" shape="round"</code> for one connected rounded rail. The Carousel Playground exposes both layouts. In peek view, the active slide stays centered and its previous and next previews use 20% opacity and brighten to 35% on hover. Movement uses the shared <code>--move-300</code> intent.</p>
+                <p>Trackpad horizontal scrolling and touch swipe keep native navigation in Pagination mode. Click a visible inactive slide to select and center that slide directly. Optional arrows move exactly one slide backward or forward. The active slide has no invisible previous or next click zones; links, buttons, and video controls inside slides keep their own interactions.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Carousel preview examples">
+            <section class="preview-table" aria-labelledby="carousel-default-preview-title">
+              <h4 id="carousel-default-preview-title" class="typography-title-16 preview-table__heading">Default composition</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Carousel default composition preview">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Preview</th>
+                      <td><div class="data-table__preview-items">
+                        <n-carousel data-pattern-adopt>
+                        <section class="carousel" id="carousel-playground-carousel-preview" data-carousel data-navigation="pagination" data-slide-view="peek" role="region" aria-roledescription="carousel" aria-label="Carousel example">
+                          <div class="carousel__viewport" data-carousel-viewport tabindex="0">
+
+                            <figure class="carousel__slide" id="carousel-preview-slide-1-carousel-preview" data-carousel-slide role="group" aria-roledescription="slide" aria-label="1 of 7">
+                              <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-pink-tulip.webp" alt="Pink tulip against a warm peach background." width="1086" height="1448" loading="lazy" decoding="async"><span slot="caption">Pink tulip</span></n-media>
+                            </figure>
+                            <figure class="carousel__slide" id="carousel-preview-slide-2-carousel-preview" data-carousel-slide role="group" aria-roledescription="slide" aria-label="2 of 7">
+                              <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-coffee-cup.webp" alt="Coffee with crema in a white cup, photographed from above against a warm beige background." width="1086" height="1448" loading="lazy" decoding="async"><span slot="caption">Coffee cup</span></n-media>
+                            </figure>
+                            <figure class="carousel__slide" id="carousel-preview-slide-3-carousel-preview" data-carousel-slide role="group" aria-roledescription="slide" aria-label="3 of 7">
+                              <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-pink-macaron.webp" alt="Pink macaron on a split pink and pale blue background." width="1448" height="1086" loading="lazy" decoding="async"><span slot="caption">Pink macaron</span></n-media>
+                            </figure>
+                            <figure class="carousel__slide" id="carousel-preview-slide-4-carousel-preview" data-carousel-slide role="group" aria-roledescription="slide" aria-label="4 of 7">
+                              <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-purple-whale.webp" alt="Glossy purple whale-shaped ornament against a lavender background." width="1254" height="1254" loading="lazy" decoding="async"><span slot="caption">Purple whale</span></n-media>
+                            </figure>
+                            <figure class="carousel__slide" id="carousel-preview-slide-5-carousel-preview" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 of 7">
+                              <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-mango.webp" alt="Ripe mango with a cut section showing golden cubes, against a coral background." width="1086" height="1448" loading="lazy" decoding="async"><span slot="caption">Mango</span></n-media>
+                            </figure>
+                            <figure class="carousel__slide" id="carousel-preview-slide-6-carousel-preview" data-carousel-slide role="group" aria-roledescription="slide" aria-label="6 of 7">
+                              <n-media sizing="height" height="480"><img src="/assets/placeholders/media/object-blue-orb.webp" alt="Luminous cobalt-blue orb against a pale blue background." width="1774" height="887" loading="lazy" decoding="async"><span slot="caption">Blue orb</span></n-media>
+                            </figure>
+                            <figure class="carousel__slide" id="carousel-preview-slide-7-carousel-preview" data-carousel-slide role="group" aria-roledescription="slide" aria-label="7 of 7">
+                              <n-media sizing="height" height="480"><video controls playsinline width="960" height="540" preload="metadata" poster="/assets/placeholders/media/objects-loop-poster.jpg" aria-label="Objects video"><source src="/assets/placeholders/media/objects-loop.mp4" type="video/mp4"></video><span slot="caption">Objects video</span></n-media>
+                            </figure>
+                          </div>
+                          <div class="carousel__pagination" data-carousel-pagination>
+                            <n-pagination kind="numbered" page="1" page-count="7" href="#carousel-preview-slide-{page}"></n-pagination>
+                          </div>
+
+                        </section>
+                        </n-carousel>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Properties</th>
+                      <td>
+                        <dl class="data-table__preview-props" aria-label="Carousel default pattern properties">
+                              <div><dt>navigation=</dt><dd>pagination</dd></div>
+                              <div><dt>arrows=</dt><dd>false</dd></div>
+                              <div><dt>slideView=</dt><dd>peek</dd></div>
+                              <div><dt>slideSize=</dt><dd>fixed</dd></div>
+                              <div><dt>layout=</dt><dd>standalone</dd></div>
+                              <div><dt>kind=</dt><dd>numbered</dd></div>
+                            </dl>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Carousel relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Built with</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Carousel built with references">
+                      <a href="../components/pagination.html"><n-tag>Pagination</n-tag></a>
+                      <a href="../components/tabs.html"><n-tag>Tabs</n-tag></a>
+                      <n-tag>Media</n-tag>
+                      <a href="../components/button.html"><n-tag>Button</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="carousel-pattern-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <strong id="carousel-pattern-api-title" class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Carousel Pattern</strong>
+              <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Pattern API describes composition and product-owned configuration. It does not introduce a custom element.</span>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+              <table class="data-table recipe-api__table" aria-label="Carousel Pattern API reference">
+                <colgroup>
+                  <col data-width="content">
+                  <col data-width="fill">
+                  <col data-width="fill">
+                </colgroup>
+                <thead>
+                  <tr><th scope="col">API</th><th scope="col">Type / value</th><th scope="col">Responsibility</th></tr>
+                </thead>
+                <tbody>
+                <tr>
+                  <td><code>navigation</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>pagination</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>tabs</code></span></td>
+                  <td>Selects numbered Pagination links or labeled Tabs as the navigation for the slides.</td>
+                </tr>
+                <tr>
+                  <td><code>arrows</code></td>
+                  <td class="recipe-api__values"><code>boolean</code> <span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Adds previous and next buttons that each move one slide. Pass arrows: true or false in mountCarousel options to override data-arrows; when omitted, its presence enables arrows and absence disables them. Remount to change this option.</td>
+                </tr>
+                <tr>
+                  <td><code>slideView</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value"><code>single</code></span> <span class="recipe-api__value" data-default><code>peek</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Selects whether the active slide appears alone or with partial previews of its previous and next slides.</td>
+                </tr>
+                <tr>
+                  <td><code>slideSize</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>fixed</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>fill</code></span></td>
+                  <td>fixed keeps the 480px Tabs lane; fill gives each slide the container's full inline size in single view with Tabs.</td>
+                </tr>
+                <tr>
+                  <td><code>layout</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>standalone</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>grouped</code></span></td>
+                  <td>Configuration axis demonstrated by the live Pattern playground.</td>
+                </tr>
+                <tr>
+                  <td><code>kind</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>numbered</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>counter</code></span></td>
+                  <td>Configuration axis demonstrated by the live Pattern playground.</td>
+                </tr>
+                <tr>
+                  <td><code>root</code></td>
+                  <td class="recipe-api__values"><code>HTMLElement | null | undefined</code></td>
+                  <td>Pattern-owned. Authored .carousel root containing ordered slides, the public navigation selected by data-navigation, and the slide presentation selected by data-slide-view.</td>
+                </tr>
+                <tr>
+                  <td><code>options</code></td>
+                  <td class="recipe-api__values"><code>Record&lt;string, unknown&gt; | string</code> <span class="recipe-api__value" data-default><code></code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Pattern-owned. Runtime options as an object property or a JSON object attribute. Explicit scalar properties take precedence.</td>
+                </tr>
+                <tr>
+                  <td><code>label</code></td>
+                  <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Carousel</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Pattern-owned. Accessible name for the slide collection.</td>
+                </tr>
+                </tbody>
+              </table>
+            </n-table>
+          </section>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="carousel-pattern-slots-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <strong id="carousel-pattern-slots-title" class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Slots</strong>
+              <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Where the product's elements go, each with slot=&quot;name&quot;. A region shows only when its slot has content.</span>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+              <table class="data-table recipe-api__table" aria-label="Carousel Pattern slots">
+                <colgroup>
+                  <col data-width="content">
+                  <col data-width="content">
+                  <col data-width="fill">
+                </colgroup>
+                <thead>
+                  <tr><th scope="col">Slot</th><th scope="col">Region</th><th scope="col">Responsibility</th></tr>
+                </thead>
+                <tbody>
+                <tr>
+                  <td><code>default</code></td>
+                  <td><code>div.carousel</code></td>
+                  <td>Product-owned content or existing pattern anatomy. Authored nodes retain their identity.</td>
+                </tr>
+                </tbody>
+              </table>
+            </n-table>
+          </section>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="carousel-structural-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <strong id="carousel-structural-api-title" class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Structural API</strong>
+              <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Authored selectors, attributes, and responsibilities specific to this Pattern.</span>
+            </div>
+            <n-table class="content-layout__breakout" data-lane="1200"><table class="data-table" aria-label="Carousel runtime API">
+                <thead><tr><th scope="col">API</th><th scope="col">Description</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>navigation</code></th><td><code>pagination</code> composes public Pagination with its <code>numbered</code> or <code>counter</code> kind; <code>tabs</code> uses labeled Tabs. The default is <code>pagination</code>.</td></tr>
+                  <tr><th scope="row"><code>arrows</code></th><td>Pass <code>mountCarousel(root, { arrows: true })</code> to show previous and next buttons, or <code>arrows: false</code> to hide them. An explicit option overrides <code>data-arrows</code>; when omitted, its presence enables arrows and absence disables them (default). Public <code>n-button</code> components with <code>surface="outlined"</code>, <code>slots="icon-only"</code>, and <code>icon="chevron_left"</code> or <code>icon="chevron_right"</code> stay at the container's left and right edges, vertically centered in the slide viewport, independent of the active media's dimensions. The first slide hides the previous button; the last slide hides the next button. The remaining button stays at its fixed edge, and a single slide hides both buttons. Each button moves exactly one slide and provides a 44 by 44 pixel target with <code>aria-label="Previous slide"</code> or <code>aria-label="Next slide"</code>. Remount to change this option.</td></tr>
+                  <tr><th scope="row"><code>slideView</code></th><td><code>data-slide-view="single"</code> shows the active slide alone. <code>data-slide-view="peek"</code> shows partial previews of the previous and next slides. The default is <code>peek</code>.</td></tr>
+                  <tr><th scope="row"><code>mountCarousel(root, options?)</code></th><td>Connect a carousel root to its slides and the public navigation component selected by <code>data-navigation</code>. The optional <code>CarouselOptions</code> object accepts <code>arrows?: boolean</code>.</td></tr>
+                  <tr><th scope="row"><code>goTo(page)</code></th><td>Move to a one-based slide page.</td></tr>
+                  <tr><th scope="row"><code>previous() / next()</code></th><td>Move one slide backward or forward.</td></tr>
+                  <tr><th scope="row"><code>destroy()</code></th><td>Remove runtime listeners before removing or replacing the root.</td></tr>
+                </tbody>
+              </table></n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

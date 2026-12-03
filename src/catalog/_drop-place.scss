@@ -1,0 +1,130 @@
+@use "../capabilities/interaction/drop-place";
+
+// Drop Place specimens (catalog/foundations/drop-place.html). The catalog
+// lays the specimens out; every edge, plane, line and dot is painted by the
+// Drop place capability itself, so the page shows the real look.
+@include drop-place.edge-style(".drop-place-specimens__row");
+@include drop-place.dot-style(".drop-place-specimen");
+
+.drop-place-specimens {
+  display: grid;
+  gap: var(--spacing-24);
+  margin-block: var(--spacing-16);
+}
+
+.drop-place-specimens__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--track-200), var(--track-full)), 1fr));
+  gap: var(--spacing-24);
+}
+
+.drop-place-specimen {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-12);
+  min-inline-size: var(--dimension-0);
+  margin: var(--spacing-0);
+}
+
+.drop-place-specimen__stage {
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  min-block-size: var(--dimension-96);
+  padding: var(--spacing-24);
+  border: var(--border-width-1) solid var(--border-a10);
+  border-radius: var(--border-radius-16);
+}
+
+.drop-place-specimen__caption {
+  color: var(--foreground-dim1);
+}
+
+.drop-place-specimen__caption strong {
+  color: var(--foreground-default);
+}
+
+// around: a surface with its own edge and a 12 corner; the edge stands 2px
+// outside it, in that corner.
+.drop-place-specimen__box {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-block-size: var(--dimension-64);
+  padding: var(--spacing-16);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-12);
+  color: var(--foreground-dim1);
+  text-align: center;
+}
+
+.drop-place-specimen__box[data-look="around"] {
+  @include drop-place.around;
+}
+
+// over: a drop zone whose own dashed edge gives way to the drop edge, drawn
+// over it in its 8 corner.
+.drop-place-specimen__box[data-look="over"] {
+  border-style: dashed;
+  border-color: transparent;
+  border-radius: var(--border-radius-8);
+
+  @include drop-place.over;
+}
+
+// into: a filled place with a 10 corner; the overlay over it draws the edge
+// just inside and the focus plane over the fill.
+.drop-place-specimen__box[data-look="into"] {
+  position: relative;
+  border: 0;
+  border-radius: var(--border-radius-10);
+  background: var(--background-dim1);
+}
+
+.drop-place-specimen__box[data-look="into"]::after {
+  content: "";
+  position: absolute;
+  inset: var(--spacing-0);
+  border-radius: inherit;
+  pointer-events: none;
+
+  @include drop-place.into;
+}
+
+// between: rows with the line in the gap, starting at the level the row
+// lands at; tiles side by side with the line standing in the gap. Each
+// specimen names its dots with data-drop-dot.
+.drop-place-specimen__rows {
+  display: grid;
+  gap: var(--spacing-6);
+}
+
+.drop-place-specimen__tiles {
+  display: flex;
+  gap: var(--spacing-6);
+  min-block-size: var(--dimension-72);
+}
+
+.drop-place-specimen__item {
+  box-sizing: border-box;
+  padding: var(--spacing-8) var(--spacing-12);
+  border: var(--border-width-1) solid var(--border-a10);
+  border-radius: var(--border-radius-8);
+  background: var(--background-dim1);
+  color: var(--foreground-dim1);
+}
+
+.drop-place-specimen__tiles > .drop-place-specimen__item {
+  flex: 1 1 var(--dimension-0);
+}
+
+.drop-place-specimen__line {
+  position: relative;
+}
+
+.drop-place-specimen__rows > .drop-place-specimen__line {
+  margin-inline-start: var(--spacing-24);
+}
+
+@include drop-place.between(".drop-place-specimen__rows > .drop-place-specimen__line");
+@include drop-place.between(".drop-place-specimen__tiles > .drop-place-specimen__line", block);

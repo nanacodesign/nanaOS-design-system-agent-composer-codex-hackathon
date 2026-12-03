@@ -1,0 +1,355 @@
+{
+  "kind": "pattern",
+  "group": "patterns",
+  "slug": "search-dialog",
+  "title": "Search Dialog",
+  "description": "Focused modal search pattern assembled from the current nanaOS Dialog, Input, Chip, Scroll Area, Card, Button, Pane Trigger, Icon, and Tag components.",
+  "heroLede": "Centered modal search with independent result detail, grouping, filters, and highlight preview.",
+  "dataPage": "patterns-search-dialog",
+  "output": "catalog/patterns/search-dialog.html",
+  "source": [
+    "src/patterns/search-dialog/search-dialog.guide.json"
+  ],
+  "metaTags": [
+    "updated: 2026-09-16",
+    "id: patterns-search-dialog",
+    "src/patterns/search-dialog/search-dialog.guide.json"
+  ],
+  "preview": {
+    "section": "playground",
+    "chrome": "playground",
+    "livePreview": {
+      "adapter": "search-dialog"
+    },
+    "promptOwner": "search-dialog",
+    "source": [],
+    "controls": [
+      {
+        "name": "appearance",
+        "label": "appearance",
+        "type": "radio",
+        "default": "neutral",
+        "options": [
+          {
+            "value": "neutral",
+            "label": "neutral"
+          },
+          {
+            "value": "brand",
+            "label": "brand"
+          }
+        ]
+      },
+      {
+        "name": "trigger",
+        "label": "trigger",
+        "type": "radio",
+        "default": "field",
+        "options": [
+          {
+            "value": "field",
+            "label": "field"
+          },
+          {
+            "value": "icon-only",
+            "label": "icon-only"
+          }
+        ]
+      },
+      {
+        "name": "kind",
+        "label": "kind",
+        "type": "radio",
+        "default": "popup",
+        "options": [
+          {
+            "value": "popup",
+            "label": "popup"
+          },
+          {
+            "value": "full-page",
+            "label": "full-page"
+          }
+        ],
+        "infoNote": "popup floats the Dialog with toggles, filters and the highlight pane. full-page is the search as the page: a Drawer that slides in from its side, with the query row and the result List only. Drawer Props pick the size, side, Back, floating and the gestures."
+      },
+      {
+        "name": "submit",
+        "label": "submit",
+        "type": "radio",
+        "default": "open-result",
+        "options": [
+          {
+            "value": "open-result",
+            "label": "open-result"
+          },
+          {
+            "value": "show-results",
+            "label": "show-results"
+          }
+        ],
+        "infoNote": "What Enter does on the query. open-result opens the active result. show-results lets the field go, so a soft keyboard lowers and the List shows with its first row active, to be chosen by touch. Omitted, popup opens and full-page shows; the query's Enter key is labelled go or search to match."
+      },
+      {
+        "name": "resultSlots",
+        "label": "resultSlots",
+        "type": "checkbox",
+        "default": [
+          "start-icon",
+          "title",
+          "path",
+          "snippet"
+        ],
+        "separator": " ",
+        "emptyValue": "none",
+        "options": [
+          {
+            "value": "start-icon",
+            "label": "start-icon"
+          },
+          {
+            "value": "title",
+            "label": "title"
+          },
+          {
+            "value": "path",
+            "label": "path"
+          },
+          {
+            "value": "snippet",
+            "label": "snippet"
+          }
+        ],
+        "infoNote": "Which parts of each result row render. start-icon is the List's own slot; title and path share the first line, snippet is the line under it. Titles only is start-icon title."
+      },
+      {
+        "name": "grouped",
+        "label": "grouped",
+        "type": "boolean",
+        "default": false,
+        "infoNote": "Separate Components, Patterns, and Foundations with headings and dividers."
+      },
+      {
+        "name": "preview",
+        "label": "preview",
+        "type": "boolean",
+        "default": true,
+        "infoNote": "Show the selected result in a highlight pane. Independent of resultSlots and grouped."
+      },
+      {
+        "name": "filters",
+        "label": "filters",
+        "type": "boolean",
+        "default": true,
+        "infoNote": "Show or hide the filter controls. Active filters remain applied."
+      },
+      {
+        "name": "match",
+        "label": "match",
+        "type": "radio",
+        "default": "fuzzy",
+        "options": [
+          {
+            "value": "fuzzy",
+            "label": "fuzzy"
+          },
+          {
+            "value": "prefix",
+            "label": "prefix"
+          },
+          {
+            "value": "exact",
+            "label": "exact"
+          }
+        ],
+        "infoNote": "How query words meet result words. Compare initials and a typo in each mode."
+      },
+      {
+        "name": "suggest",
+        "label": "suggest",
+        "type": "boolean",
+        "default": true,
+        "infoNote": "Offer a Did you mean query when a word matches nothing as typed."
+      },
+      {
+        "name": "side",
+        "label": "side",
+        "type": "radio",
+        "default": "bottom",
+        "options": [
+          {
+            "value": "bottom",
+            "label": "bottom"
+          },
+          {
+            "value": "left",
+            "label": "left"
+          },
+          {
+            "value": "right",
+            "label": "right"
+          },
+          {
+            "value": "top",
+            "label": "top"
+          }
+        ],
+        "group": "Drawer Props",
+        "internal": true,
+        "visibleWhen": "kind:full-page",
+        "infoNote": "The edge the sheet slides in from and is dismissed toward."
+      },
+      {
+        "name": "size",
+        "label": "size",
+        "type": "radio",
+        "default": "fullscreen",
+        "defaultValue": "fullscreen",
+        "options": [
+          {
+            "value": "fullscreen",
+            "label": "fullscreen"
+          },
+          {
+            "value": "fluid-90",
+            "label": "fluid-90"
+          }
+        ],
+        "group": "Drawer Props",
+        "internal": true,
+        "visibleWhen": "kind:full-page",
+        "infoNote": "fullscreen fills the window. fluid-90 takes 90% of it, so the page stays in view beside the sheet and a press on it closes the search."
+      },
+      {
+        "name": "dismissOnBack",
+        "label": "dismissOnBack",
+        "type": "boolean",
+        "default": false,
+        "group": "Drawer Props",
+        "internal": true,
+        "visibleWhen": "kind:full-page",
+        "infoNote": "The browser's Back closes the search and the page stays where it was. A host that sets it may leave the query row's arrow out."
+      },
+      {
+        "name": "floating",
+        "label": "floating",
+        "type": "boolean",
+        "default": false,
+        "group": "Drawer Props",
+        "internal": true,
+        "visibleWhen": "kind:full-page",
+        "infoNote": "Inset the sheet 8 from every window edge as a rounded card."
+      },
+      {
+        "name": "surface",
+        "label": "surface",
+        "type": "radio",
+        "default": "elevated",
+        "options": [
+          {
+            "value": "outlined",
+            "label": "outlined"
+          },
+          {
+            "value": "elevated",
+            "label": "elevated"
+          },
+          {
+            "value": "transparent",
+            "label": "transparent"
+          }
+        ],
+        "group": "Drawer Props",
+        "internal": true,
+        "visibleWhen": "kind:full-page",
+        "infoNote": "The Drawer's border and shadow."
+      },
+      {
+        "name": "swipeHandle",
+        "label": "swipeHandle",
+        "type": "boolean",
+        "default": false,
+        "group": "Drawer Props",
+        "internal": true,
+        "visibleWhen": "kind:full-page",
+        "infoNote": "Show the handle a pointer drags to dismiss."
+      },
+      {
+        "name": "swipeToDismiss",
+        "label": "swipeToDismiss",
+        "type": "boolean",
+        "default": true,
+        "group": "Drawer Props",
+        "internal": true,
+        "visibleWhen": "kind:full-page",
+        "infoNote": "Dismiss with a swipe toward the side once the List rests at its edge."
+      },
+      {
+        "name": "snapPoints",
+        "label": "snapPoints",
+        "type": "boolean",
+        "default": false,
+        "group": "Drawer Props",
+        "internal": true,
+        "visibleWhen": "kind:full-page",
+        "infoNote": "Stop a bottom or top sheet at snapPointValues; implies the handle."
+      },
+      {
+        "name": "snapPointValues",
+        "label": "snapPointValues",
+        "type": "text",
+        "default": "0.35,0.7",
+        "group": "Drawer Props",
+        "internal": true,
+        "visibleWhen": "kind:full-page",
+        "infoNote": "Comma-separated stops while snapPoints is on: fractions of the viewport height, or px and rem lengths."
+      },
+      {
+        "name": "snapPoint",
+        "label": "snapPoint",
+        "type": "text",
+        "default": "",
+        "group": "Drawer Props",
+        "internal": true,
+        "visibleWhen": "kind:full-page",
+        "infoNote": "The stop the sheet opens at while snapPoints is on; empty opens at the first."
+      },
+      {
+        "name": "nonModal",
+        "label": "nonModal",
+        "type": "boolean",
+        "default": false,
+        "group": "Drawer Props",
+        "internal": true,
+        "visibleWhen": "kind:full-page",
+        "infoNote": "Leave the page operable beside a sheet that stops short of it."
+      },
+      {
+        "name": "disablePointerDismissal",
+        "label": "disablePointerDismissal",
+        "type": "boolean",
+        "default": false,
+        "group": "Drawer Props",
+        "internal": true,
+        "visibleWhen": "kind:full-page",
+        "infoNote": "Keep the sheet open on a press outside it."
+      },
+      {
+        "name": "dismissOnEscape",
+        "label": "dismissOnEscape",
+        "type": "boolean",
+        "default": true,
+        "group": "Drawer Props",
+        "internal": true,
+        "visibleWhen": "kind:full-page",
+        "infoNote": "Close on Escape."
+      }
+    ],
+    "outputs": []
+  },
+  "sections": {
+    "source": "src/catalog/pages/patterns/search-dialog.sections.html",
+    "head": "src/catalog/pages/patterns/search-dialog.head.html"
+  },
+  "toc": "auto"
+}

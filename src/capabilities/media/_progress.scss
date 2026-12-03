@@ -1,0 +1,24 @@
+// =============================================================================
+// Media progress capability
+//
+// The layer over a picture whose file is still being uploaded (progress.ts):
+// the 40 Progress ring centred on the picture, on a round plate of the page's
+// default surface so its track and its value read over any picture. Media
+// places the layer in its frame and greys the visual itself.
+// =============================================================================
+
+.media-progress {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.media-progress__ring {
+  padding: var(--spacing-4);
+  border-radius: var(--border-radius-circular);
+  background: var(--background-default);
+}

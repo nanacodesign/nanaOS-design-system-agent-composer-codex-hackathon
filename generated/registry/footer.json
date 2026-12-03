@@ -1,0 +1,126 @@
+{
+  "_generated": "Generated from src/patterns/footer/footer.recipe.ts. Do not edit by hand.",
+  "name": "Footer",
+  "slug": "footer",
+  "owner": "pattern",
+  "guideSource": "src/patterns/footer/footer.guide.json",
+  "omitProps": [
+    "baseline-layout",
+    "data-column-size",
+    "data-directory-list-height"
+  ],
+  "tag": "n-footer",
+  "description": "The official Web Component interface for the Footer pattern.",
+  "version": "1.0.0",
+  "source": "src/patterns/footer/footer.recipe.ts",
+  "summary": "Compose existing public components through the Footer pattern.",
+  "reconciliation": {
+    "signals": [
+      "footer"
+    ],
+    "supported": [
+      "footer"
+    ]
+  },
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "binding": "attribute",
+      "default": "neutral",
+      "description": "Selects System neutral or Brand colors. Forward the same appearance to composed public components; an explicitly authored child appearance remains independent."
+    },
+    {
+      "name": "regions",
+      "attribute": "regions",
+      "type": "string",
+      "binding": "attribute",
+      "default": "directory baseline",
+      "description": "Lists the authored Footer regions, separated by spaces: directory renders the brand and destination structure, wordmark renders the product's outline SVG as one oversized lit outline, and baseline renders the one-line legal or utility closure. They render in that order."
+    },
+    {
+      "name": "baselineLayout",
+      "attribute": "baseline-layout",
+      "type": [
+        "start",
+        "end",
+        "center",
+        "space-between"
+      ],
+      "binding": "attribute",
+      "default": "center",
+      "description": "Aligns the authored baseline region."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "type": "object",
+      "binding": "attribute",
+      "description": "Structured pattern content and runtime options. Scalar host properties take precedence when supplied."
+    }
+  ],
+  "variants": {
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "baselineLayout": [
+      "start",
+      "end",
+      "center",
+      "space-between"
+    ]
+  },
+  "defaults": {
+    "appearance": "neutral",
+    "regions": "directory baseline",
+    "baselineLayout": "center"
+  },
+  "slots": [
+    {
+      "className": "footer__content",
+      "name": "default",
+      "description": "Existing public components and authored pattern regions.",
+      "element": "slot"
+    }
+  ],
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "capabilities": {},
+  "accessibility": {
+    "ariaRequirements": [
+      "Preserve the accessible names and semantics of composed content."
+    ]
+  },
+  "semantics": {
+    "root": {
+      "element": "n-footer",
+      "class": "footer"
+    }
+  },
+  "constraints": [
+    "The pattern owns composition; child components retain their public APIs and interaction ownership."
+  ],
+  "examples": [
+    {
+      "id": "composition",
+      "title": "Footer",
+      "group": "Footer",
+      "html": "<n-footer regions=\"baseline\"><div class=\"footer__baseline\"><p>Copyright</p></div></n-footer>",
+      "webComponentHtml": "<n-footer regions=\"baseline\"><div class=\"footer__baseline\"><p>Copyright</p></div></n-footer>"
+    },
+    {
+      "id": "wordmark",
+      "title": "Footer with a wordmark",
+      "group": "Footer",
+      "html": "<n-footer regions=\"wordmark baseline\"><div class=\"footer__wordmark\" aria-hidden=\"true\"><svg viewBox=\"0 0 120 24\"><path d=\"M0 0H120V24H0Z\"/></svg></div><div class=\"footer__baseline\"><p>Copyright</p></div></n-footer>",
+      "webComponentHtml": "<n-footer regions=\"wordmark baseline\"><div class=\"footer__wordmark\" aria-hidden=\"true\"><svg viewBox=\"0 0 120 24\"><path d=\"M0 0H120V24H0Z\"/></svg></div><div class=\"footer__baseline\"><p>Copyright</p></div></n-footer>"
+    }
+  ]
+}

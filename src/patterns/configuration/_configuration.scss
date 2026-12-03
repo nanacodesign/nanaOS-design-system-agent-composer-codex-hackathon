@@ -1,0 +1,260 @@
+// =============================================================================
+// Configuration Pattern
+//
+// The input region of an authoring surface: a named group of public Field,
+// Field Set, and control Components. Playground composes it as its
+// Configuration region; a product may also place it beside its own preview.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../foundations/base/functions" as foundation;
+@use "../../capabilities/size-context" as size-context;
+@use "../../foundations/base/mixins" as mixins;
+@use "../../components/field/field-shared-mixins" as field;
+
+$configuration-small-breakpoint: foundation.breakpoint("600");
+$configuration-field-gap-values: 20, 24, 32, 40, 48;
+
+// One map per size: the region's row gap. A shown title
+// takes a section Field Set legend's type, and its title gap plus the row gap
+// equals that legend's gap to its content: 24, 32 and 40.
+$configuration-sizes: (
+  "14": (row-gap: var(--spacing-20), title: "title-16", title-gap: var(--spacing-4)),
+  "16": (row-gap: var(--spacing-24), title: "title-18", title-gap: var(--spacing-8)),
+  "18": (row-gap: var(--spacing-32), title: "title-20", title-gap: var(--spacing-8)),
+);
+
+// The region is transparent: its container (a Playground panel, a Dialog, a
+// page) owns paint, and the controls join that container's Surface tree.
+.configuration {
+  @include typography.body-14-style;
+
+  display: grid;
+  align-content: start;
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  box-sizing: border-box;
+  padding: var(--spacing-24);
+
+  // The requested size, else the nearest size context, else 14.
+  @include size-context.branches($default: "14") using ($size) {
+    gap: map.get($configuration-sizes, $size, row-gap);
+
+    > .configuration__title {
+      @include meta.apply(meta.get-mixin("#{map.get($configuration-sizes, $size, title)}-style", "typography"));
+
+      margin-block-end: map.get($configuration-sizes, $size, title-gap);
+    }
+  }
+}
+
+// showLabel: the region's label shown as its title, the first row.
+// It names the group through aria-labelledby and reads like a section legend.
+.configuration__title {
+  display: block;
+  min-inline-size: var(--dimension-0);
+  color: var(--foreground-default);
+}
+
+.configuration n-radio-group.configuration__radio-group {
+  display: block;
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+}
+
+.configuration__toggle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+}
+
+// Hidden labels and legends keep a semantic name without showing a heading.
+.configuration__hidden-label {
+  @include mixins.visually-hidden;
+}
+
+// Keep the legend slot in normal inline text flow. An inline-flex slot breaks
+// the native legend's text-box trimming when a question wraps to multiple lines.
+.configuration__legend > .field-description-tooltip {
+  margin-inline-start: var(--spacing-4);
+}
+
+// A stacked configuration group delegates row spacing to Field Set's content
+// grid. Preserve the wrapper hook without introducing a second Field Group gap.
+.configuration__options.field-group {
+  display: contents;
+}
+
+// A note a label or legend carries by hand (the info Button and Tooltip of
+// Field's description tooltip) stands one 4px step after the text.
+.configuration__field :is(.field__label, .checkbox-label, .switch-label) > .field-description-tooltip {
+  margin-inline-start: var(--spacing-4);
+}
+
+// A boolean is a horizontal Field, a settings row: the label at
+// inline-start takes the free width and the Switch hugs the row end. Field's
+// own horizontal layout splits the row in half; here the label keeps the
+// rest, so a long prop name wraps only when the row is narrow.
+.configuration__field > .field[data-orientation="horizontal"] {
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr)) max-content;
+}
+
+// A section whose Fields are all absent renders nothing, not an orphan legend.
+// A question Field Set (a slots Checkbox group) is section content as well, and
+// a list editor keeps its section because its Add action remains. Only sections
+// are matched: a question Field Set holds its options directly.
+.configuration__field-set[kind="section"]:not(:has(.configuration__field, .configuration__field-set[kind="question"], n-list)) {
+  display: none;
+}
+
+// Field Set Group is a layout wrapper around existing Fields/Field Sets.
+// Its input is the authored Field Set gap; Sass derives the outer rhythm.
+.configuration__field-set-group {
+  display: grid;
+  align-content: start;
+  min-inline-size: var(--dimension-0);
+}
+
+@each $field-gap in $configuration-field-gap-values {
+  $group-gap: $field-gap * 2;
+
+  .configuration__field-set-group[data-field-gap="#{$field-gap}"] {
+    gap: var(--spacing-#{$group-gap});
+  }
+}
+
+.configuration__fields.field-group {
+  // Preserve the state/form scope; the named region owns the Field rhythm.
+  display: contents;
+}
+
+.configuration [data-playground-visible-when][hidden],
+.configuration [data-button-icon-input][hidden] {
+  display: none;
+}
+
+// Reads as a value control alongside Radio, Checkbox, Input, and Select, which
+// all resolve to body-14 at size 14 — not as raw mono text.
+.configuration__boolean-label {
+  @include typography.body-14-style;
+
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--container-24);
+  color: var(--foreground-default);
+  white-space: nowrap;
+}
+
+.configuration__option {
+  display: inline-flex;
+  align-items: center;
+}
+
+// A Checkbox option's label reads in dim1, one rung under the Field and legend
+// labels that ask the question. Checkbox sets disabled and invalid ink on the
+// label itself, so those still win over this inherited colour.
+.configuration__option > n-checkbox > .checkbox-field {
+  color: var(--foreground-dim1);
+}
+
+// Shared block selectors keep radio and checkbox rows aligned in both catalogs;
+// rows are as tall as their marks, so they keep the choice option gap.
+.configuration [data-option-layout="vertical"] {
+  display: grid;
+  gap: var(#{field.$choice-option-gap});
+  align-content: start;
+}
+
+// A kind body standing alone owns its inset; inside the region it inherits the
+// region's inset instead.
+.configuration__body {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-20);
+  min-inline-size: var(--dimension-0);
+  padding: var(--spacing-16) var(--spacing-24) var(--spacing-24);
+}
+
+.configuration .configuration__body {
+  padding: var(--spacing-0);
+}
+
+// An asterisk follows the canonical default of a choice: the option its
+// control carries as data-default (default-value). It stays with that option
+// while a reader explores the others, and a Select shows it on its value while
+// the default is chosen. Booleans, Checkbox groups, and text entry carry none.
+// The cue is visual; each option keeps its canonical literal as its name.
+@mixin -default-mark {
+  content: "*" / "";
+  margin-inline-start: var(--spacing-2);
+  color: var(--foreground-dim1);
+}
+
+.configuration :is(.toggle-group__item[data-default] .toggle-group__item-label, .select__item[data-default] .select__item-text)::after {
+  @include -default-mark;
+}
+
+// A Select says once that its value is the default, as a value on itself, and
+// its value reads it through a style query.
+.configuration n-select:has(.select__item[data-default][data-selected]) {
+  --_configuration-select-value: default;
+}
+
+@container style(--_configuration-select-value: default) {
+  .configuration n-select .select__value::after {
+    @include -default-mark;
+  }
+}
+
+// Text entry and Select fill the region, so every value starts on one edge
+// and ends on the other whatever its intrinsic width.
+.configuration :is(n-input, n-select, n-combobox, n-textarea) {
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+}
+
+.configuration__body[data-kind="input-button"] {
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr)) max-content;
+  align-items: end;
+}
+
+.configuration__list {
+  display: grid;
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  gap: var(--spacing-20);
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+}
+
+.configuration__list-item {
+  display: grid;
+  align-items: start;
+  min-inline-size: var(--dimension-0);
+}
+
+.configuration__list-content {
+  display: grid;
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  align-items: start;
+  min-inline-size: var(--dimension-0);
+}
+
+.configuration__list-content > :is(
+  n-input,
+  n-select,
+  n-combobox,
+  n-textarea,
+  n-radio-group
+) {
+  min-inline-size: var(--dimension-0);
+}
+
+@media (max-width: $configuration-small-breakpoint) {
+  .configuration__body[data-kind="input-button"] {
+    grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  }
+}

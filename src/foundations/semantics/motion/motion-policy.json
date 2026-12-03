@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "controls": {
+    "scheme": { "attribute": "data-motion-scheme", "values": ["expressive", "standard"], "default": "expressive" },
+    "duration": { "attribute": "data-motion-duration", "values": ["75", "100", "150"], "default": "100", "factors": { "75": 0.75, "100": 1, "150": 1.5 } },
+    "loopDuration": { "attribute": "data-motion-loop-duration", "values": ["75", "100", "150"], "default": "100", "factors": { "75": 0.75, "100": 1, "150": 1.5 } },
+    "preference": { "attribute": "data-motion-preference", "values": ["system", "reduced", "none"], "default": "system" }
+  },
+  "categories": {
+    "presence": { "label": "Presence", "intents": ["enter-150", "enter-200", "enter-300", "enter-500", "exit-150", "exit-200", "exit-300", "overlay-enter-150", "overlay-exit-150"] },
+    "disclosure": { "label": "Disclosure", "intents": ["panel-expand-500", "panel-expand-750", "panel-collapse-500"] },
+    "movement": { "label": "Movement", "intents": ["move-300", "move-750", "view-transition-300", "shared-transform-300", "shared-transform-750", "scroll-step-420", "scroll-step-1000"] },
+    "feedback": { "label": "Feedback", "intents": ["emphasis-350", "emphasis-500", "emphasis-650", "focus-ring-pulse-650", "focus-ring-move-1000"] },
+    "loop": { "label": "Loop", "intents": ["loop-pulse-1500", "loop-spin-500", "loop-spin-750", "loop-spin-1500", "loop-cycle-2000"] }
+  },
+  "intents": {
+    "enter-150": { "category": "presence", "duration": "--duration-150", "easing": "--easing-094" },
+    "enter-200": { "category": "presence", "duration": "--duration-200", "easing": "--easing-080", "default": true },
+    "enter-300": { "category": "presence", "duration": "--duration-300", "easing": "--easing-088" },
+    "enter-500": { "category": "presence", "duration": "--duration-500", "easing": "--easing-088" },
+    "exit-150": { "category": "presence", "duration": "--duration-150", "easing": "--easing-094" },
+    "exit-200": { "category": "presence", "duration": "--duration-200", "easing": "--easing-080", "default": true },
+    "exit-300": { "category": "presence", "duration": "--duration-300", "easing": "--easing-088" },
+    "overlay-enter-150": { "category": "presence", "duration": "--duration-150", "easing": "--easing-094" },
+    "overlay-exit-150": { "category": "presence", "duration": "--duration-150", "easing": "--easing-094" },
+    "panel-expand-500": { "category": "disclosure", "duration": "--duration-500", "easing": "--easing-121", "standardEasing": "--easing-106", "default": true },
+    "panel-expand-750": { "category": "disclosure", "duration": "--duration-750", "easing": "--easing-121", "standardEasing": "--easing-106" },
+    "panel-collapse-500": { "category": "disclosure", "duration": "--duration-500", "easing": "--easing-121", "standardEasing": "--easing-106" },
+    "move-300": { "category": "movement", "duration": "--duration-300", "easing": "--easing-inout-077", "default": true },
+    "move-750": { "category": "movement", "duration": "--duration-750", "easing": "--easing-inout-077" },
+    "view-transition-300": { "category": "movement", "duration": "--duration-300", "easing": "--easing-inout-077", "longhands": true },
+    "shared-transform-300": { "category": "movement", "duration": "--duration-300", "easing": "--easing-100", "longhands": true, "default": true },
+    "shared-transform-750": { "category": "movement", "duration": "--duration-750", "easing": "--easing-100", "longhands": true },
+    "scroll-step-420": { "category": "movement", "duration": "--duration-420", "easing": "--easing-100", "default": true },
+    "scroll-step-1000": { "category": "movement", "duration": "--duration-1000", "easing": "--easing-inout-065" },
+    "emphasis-350": { "category": "feedback", "duration": "--duration-350", "easing": "--easing-167", "standardEasing": "--easing-106" },
+    "emphasis-500": { "category": "feedback", "duration": "--duration-500", "easing": "--easing-121", "standardEasing": "--easing-106", "default": true },
+    "emphasis-650": { "category": "feedback", "duration": "--duration-650", "easing": "--easing-129", "standardEasing": "--easing-106" },
+    "focus-ring-pulse-650": { "category": "feedback", "duration": "--duration-650", "easing": "--easing-080" },
+    "focus-ring-move-1000": { "category": "feedback", "duration": "--duration-1000", "easing": "--easing-106", "standardEasing": "--easing-106" },
+    "loop-pulse-1500": { "category": "loop", "duration": "--duration-1500", "easing": "--easing-080", "standardEasing": "--easing-106" },
+    "loop-spin-500": { "category": "loop", "duration": "--duration-500", "easing": "linear" },
+    "loop-spin-750": { "category": "loop", "duration": "--duration-750", "easing": "linear", "default": true },
+    "loop-spin-1500": { "category": "loop", "duration": "--duration-1500", "easing": "linear" },
+    "loop-cycle-2000": { "category": "loop", "duration": "--duration-2000", "easing": "linear", "longhands": true }
+  }
+}

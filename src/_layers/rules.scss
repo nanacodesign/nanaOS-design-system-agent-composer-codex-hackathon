@@ -1,0 +1,20 @@
+// =============================================================================
+// nanaOS — `nanaos.rules` layer entry
+//
+// `_color-scheme.rules.scss` emits CSS at module load (sets `color-scheme:
+// light dark` and the root `[data-theme]` mappings). `_surface-elevation.rules
+// .scss` emits the `data-surface` auto-leveling layers.
+// `_focus-modality.rules.scss` emits the pointer-modality focus-visible
+// suppressor here only, below component-owned outlines.
+// The other rule files in src/rules/ expose enforcement mixins that components
+// @include directly, so they do not contribute to this layer's emitted CSS.
+// =============================================================================
+
+@use "../rules/color-scheme.rules";
+@use "../rules/surface-elevation.rules";
+@use "../rules/focus-modality.rules";
+
+// Keep native active, disabled and focus defaults identical to catalog.
+// Hover paint remains component-owned.
+@use "../foundations/base/interaction-defaults" as interaction;
+@include interaction.interaction-defaults;

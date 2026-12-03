@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/switch/switch.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Switch - nanaOS</title>
+  <meta name="description" content="A control that indicates whether a setting is on or off.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <style data-component-preview-style="switch">
+      [data-playground-id="switch-playground"] .playground__preview.recipe-playground-preview {
+        inline-size: var(--container-400);
+        max-inline-size: 100%;
+        margin-block: var(--spacing-32);
+      }
+    </style>
+</head>
+<body data-page="components-switch" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Switch</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Switch</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Use Switch to turn a single option on or off. To choose between two or more options, use <a href="toggle.html">Toggle</a>.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="switch" data-pattern-live-preview-label="Switch">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Switch preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="switch-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="recipe-playground-stage" data-playground-source="src/components/switch/switch.recipe.ts#playgroundStage" data-mode="single" aria-label="Switch playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+          <div class="playground__modes tab-group" role="tablist" aria-label="Playground mode">
+            <button type="button" class="playground__mode tab" data-mode-target="single" role="tab" aria-selected="true" tabindex="0">Single</button>
+            <button type="button" class="playground__mode tab" data-mode-target="group" role="tab" aria-selected="false" tabindex="-1">Group</button>
+            </div>
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-switch label="Notifications"></n-switch></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <n-field class="configuration__field" label="appearance" data-variant-note="appearance">
+                    <span slot="label" class="configuration__label">appearance</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="appearance"></n-toggle-group>
+                  </n-field>
+
+                  <div class="playground__mode-control" role="group" aria-label="mode"><n-radio-group label="mode" name="mode" value="single" orientation="horizontal"><n-radio size="14" name="mode" value="single" label="Single" checked><span>Single</span></n-radio>
+                  <n-radio size="14" name="mode" value="group" label="Group"><span>Group</span></n-radio></n-radio-group></div>
+
+                  <n-field class="configuration__field" label="description" orientation="horizontal"  data-playground-info="Adds an optional description below each Switch label in either example.">
+                    <span slot="label" class="configuration__label">description</span>
+                  <n-switch size="14" data-prop="descriptionEnabled" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="size"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="control-position">
+                    <span slot="label" class="configuration__label">control-position</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="end:end|start:start" value="end" default-value="end" data-prop="controlPosition"></n-toggle-group>
+                  </n-field>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Switch AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Switch with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Switch","tag":"n-switch","hasSlot":true,"props":[{"name":"appearance","attribute":"appearance","description":"neutral uses System selection; brand uses Brand action colors for the checked track.","default":"neutral","boolean":false},{"name":"label","attribute":"label","description":"Visible option label beside the switch: the name of the setting.","default":"Notifications","boolean":false},{"name":"description","attribute":"description","description":"Optional option description below the option label.","default":"","boolean":false},{"name":"checked","attribute":"checked","description":"Current checked state.","default":"false","boolean":true},{"name":"readOnly","attribute":"read-only","description":"Prevent user changes while keeping the current value readable.","default":"false","boolean":true},{"name":"required","attribute":"required","description":"Marks the switch as required for form semantics.","default":"false","boolean":true},{"name":"name","attribute":"name","description":"Optional form field name for hidden input submission.","default":"","boolean":false},{"name":"value","attribute":"value","description":"Submitted value when checked and name is present.","default":"on","boolean":false},{"name":"uncheckedValue","attribute":"unchecked-value","description":"Optional submitted value when unchecked.","default":"","boolean":false},{"name":"form","attribute":"form","description":"Optional owner form id for the hidden input.","default":"","boolean":false},{"name":"size","attribute":"size","description":"Visual size of the track and the option text.","default":"16","boolean":false},{"name":"controlPosition","attribute":"control-position","description":"Which side of the option text the switch takes.","default":"end","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Switch playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="switch-playground">&lt;n-switch label=&quot;Notifications&quot;&gt;&lt;/n-switch&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html">{{#modeSingle}}<n-switch appearance="{{appearance}}" control-position="{{controlPosition}}" label="Notifications"{{#descriptionEnabled}} description="A summary arrives every Monday."{{/descriptionEnabled}} size="{{size}}"></n-switch>{{/modeSingle}}{{#modeGroup}}<n-field-set legend="Notification preferences" size="{{size}}">
+  <n-switch appearance="{{appearance}}" control-position="{{controlPosition}}" size="{{size}}" label="Product updates" checked{{#descriptionEnabled}} description="News about new features and improvements."{{/descriptionEnabled}}></n-switch>
+  <n-switch appearance="{{appearance}}" control-position="{{controlPosition}}" size="{{size}}" label="Security alerts" checked{{#descriptionEnabled}} description="Sign-in and account security notices."{{/descriptionEnabled}}></n-switch>
+  <n-switch appearance="{{appearance}}" control-position="{{controlPosition}}" size="{{size}}" label="Weekly digest"{{#descriptionEnabled}} description="A summary arrives every Monday."{{/descriptionEnabled}}></n-switch>
+</n-field-set>{{/modeGroup}}</script>
+            <script type="text/plain" data-format="scss">@use "src/components/field-set/field-set.tokens";
+@use "src/components/field-set/field-set";
+@use "src/components/switch/switch.tokens";
+@use "src/components/switch/switch";</script>
+            <script type="text/plain" data-format="json">{{#modeSingle}}{
+  "component": "Switch",
+  "properties": {
+    "appearance": "{{appearance}}",
+    "label": "Notifications",
+    "description": "{{#descriptionEnabled}}A summary arrives every Monday.{{/descriptionEnabled}}",
+    "size": "{{size}}",
+    "control-position": "{{controlPosition}}"
+  }
+}{{/modeSingle}}{{#modeGroup}}{
+  "pattern": "fieldset",
+  "component": "Field Set",
+  "properties": {
+    "legend": "Notification preferences",
+    "size": "{{size}}",
+    "gap": "24"
+  },
+  "children": {
+    "component": "Switch",
+    "appearance": "{{appearance}}",
+    "size": "{{size}}",
+    "control-position": "{{controlPosition}}",
+    "checked": [true, true, false],
+    "description": "{{#descriptionEnabled}}label + description{{/descriptionEnabled}}{{^descriptionEnabled}}label{{/descriptionEnabled}}"
+  }
+}{{/modeGroup}}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Switch</code>:</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Switch composition tree" copy-label="Copy Switch composition tree">Switch&#10;└─ default slot (span.switch-label)</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Switch preview examples">
+            <section class="preview-table" aria-labelledby="switch-default-style-title">
+              <h4 id="switch-default-style-title" class="typography-title-16 preview-table__heading">Default style</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Switch default style preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-switch label="Notifications"></n-switch>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Switch default style properties">
+                    <div><dt>label=</dt><dd>Notifications</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="switch" aria-labelledby="switch-switch-preview-title">
+              <h4 id="switch-switch-preview-title" class="typography-title-16 preview-table__heading">Switch</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Switch switch preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Default</th>
+                    <td><div class="data-table__preview-items">
+                      <n-switch label="Notifications"></n-switch>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="state" aria-labelledby="switch-state-preview-title">
+              <h4 id="switch-state-preview-title" class="typography-title-16 preview-table__heading">State</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Switch state preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">state=checked</th>
+                    <td><div class="data-table__preview-items">
+                      <n-switch label="Notifications" checked></n-switch>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">state=disabled</th>
+                    <td><div class="data-table__preview-items">
+                      <n-switch label="Disabled" disabled></n-switch>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="composition" aria-labelledby="switch-composition-preview-title">
+              <h4 id="switch-composition-preview-title" class="typography-title-16 preview-table__heading">Composition</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Switch composition preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Description</th>
+                    <td><div class="data-table__preview-items">
+                      <n-switch label="Share across devices" checked description="Focus is shared across devices, and turns off when you leave the app."></n-switch>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Form field</th>
+                    <td><div class="data-table__preview-items">
+                      <n-switch label="Marketing emails" name="marketing" checked></n-switch>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="content-roles" aria-labelledby="switch-content-roles-preview-title">
+              <h4 id="switch-content-roles-preview-title" class="typography-title-16 preview-table__heading">Content roles</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Switch content roles preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Field · one switch</th>
+                    <td><div class="data-table__preview-items">
+                      <n-field disabled><n-switch label="Weekly digest" description="Managed by your administrator." checked></n-switch></n-field>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="group" aria-labelledby="switch-group-preview-title">
+              <h4 id="switch-group-preview-title" class="typography-title-16 preview-table__heading">Group</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Switch group preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Field Set with switches</th>
+                    <td><div class="data-table__preview-items">
+                      <n-field-set legend="Notification preferences" description="Choose which notifications you want to receive."><n-switch label="Product updates" checked description="News about new features and improvements."></n-switch><n-switch label="Security alerts" checked description="Sign-in and account security notices."></n-switch><n-switch label="Weekly digest" description="A summary arrives every Monday."></n-switch></n-field-set>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="sizes" aria-labelledby="switch-sizes-preview-title">
+              <h4 id="switch-sizes-preview-title" class="typography-title-16 preview-table__heading">Sizes</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Switch sizes preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">size=14</th>
+                    <td><div class="data-table__preview-items">
+                      <n-switch label="Small" size="14"></n-switch>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">*size=16</th>
+                    <td><div class="data-table__preview-items">
+                      <n-switch label="Medium" checked></n-switch>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="control-position" aria-labelledby="switch-control-position-preview-title">
+              <h4 id="switch-control-position-preview-title" class="typography-title-16 preview-table__heading">Control position</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Switch control position preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*control-position=end</th>
+                    <td><div class="data-table__preview-items">
+                      <n-switch label="Allow analytics" description="Nothing is measured until you turn this on." checked></n-switch>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">control-position=start</th>
+                    <td><div class="data-table__preview-items">
+                      <n-switch control-position="start" label="Allow analytics" description="Nothing is measured until you turn this on." checked></n-switch>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="appearance" aria-labelledby="switch-appearance-preview-title">
+              <h4 id="switch-appearance-preview-title" class="typography-title-16 preview-table__heading">Appearance</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Switch appearance preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">brand</th>
+                    <td><div class="data-table__preview-items">
+                      <n-switch appearance="brand" label="Notifications" checked></n-switch>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Switch relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Switch used in references">
+                      <n-tag>Configuration</n-tag>
+                      <n-tag>Form</n-tag>
+                      <a href="../patterns/header.html"><n-tag>Header</n-tag></a>
+                      <n-tag>Playground</n-tag>
+                      <a href="../patterns/search-dialog.html"><n-tag>Search Dialog</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="switch-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="switch-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Switch</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Binary control with a pill track, thumb, and explicit checked state.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Switch API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>appearance</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>neutral</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>brand</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Notifications</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>description</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>checked</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>disabled</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>read-only</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>required</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>name</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>value</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>on</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>unchecked-value</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>form</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>control-position</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>end</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>start</code></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+  <script type="module">
+      // The mode radio the template reads exists only once the hidden carrier's
+      // Radio Group and Radios have rendered (each host is then hydrated). A sync
+      // that runs earlier, such as a ?mode= load or a tab chosen during
+      // hydration, checks the radio as soon as the carrier is ready.
+      function onModeCarrierReady(playground, sync) {
+        const hosts = Array.from(playground.querySelectorAll(".playground__mode-control :is(n-radio-group, n-radio)"));
+        const ready = () => hosts.every((host) => host.classList.contains("hydrated"));
+        if (ready()) {
+          sync();
+          return;
+        }
+        const observer = new MutationObserver(() => {
+          if (!ready()) return;
+          observer.disconnect();
+          sync();
+        });
+        hosts.forEach((host) => observer.observe(host, { attributes: true, attributeFilter: ["class"] }));
+      }
+
+      function syncPlaygroundMode(playground, mode) {
+        playground.dataset.mode = mode;
+        onModeCarrierReady(playground, () => {
+          // A later tab choice supersedes a sync that was still waiting.
+          if (playground.dataset.mode !== mode) return;
+          const radio = playground.querySelector(`input[name="mode"][value="${mode}"]`);
+          if (radio && !radio.checked) {
+            radio.checked = true;
+            radio.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        });
+        playground.querySelectorAll("[data-mode-target]").forEach((btn) => {
+          const active = btn.dataset.modeTarget === mode;
+          btn.setAttribute("aria-selected", String(active));
+          btn.tabIndex = active ? 0 : -1;
+        });
+      }
+
+      function initPlaygroundModes() {
+        const playground = document.querySelector('[data-playground-id="switch-playground"]');
+        if (!playground) return;
+        const tabs = Array.from(playground.querySelectorAll("[data-mode-target]"));
+        playground.addEventListener("click", (event) => {
+          const btn = event.target.closest("[data-mode-target]");
+          if (!btn || !playground.contains(btn)) return;
+          syncPlaygroundMode(playground, btn.dataset.modeTarget);
+        });
+        playground.addEventListener("keydown", (event) => {
+          const btn = event.target.closest("[data-mode-target]");
+          if (!btn || !playground.contains(btn)) return;
+          const tabs = Array.from(playground.querySelectorAll("[data-mode-target]"));
+          const index = tabs.indexOf(btn);
+          const last = tabs.length - 1;
+          const orientation = btn.closest('[role="tablist"]')?.getAttribute("aria-orientation") || "horizontal";
+          let nextIndex = index;
+          if ((orientation === "horizontal" && event.key === "ArrowRight") || (orientation === "vertical" && event.key === "ArrowDown")) nextIndex = index === last ? 0 : index + 1;
+          else if ((orientation === "horizontal" && event.key === "ArrowLeft") || (orientation === "vertical" && event.key === "ArrowUp")) nextIndex = index === 0 ? last : index - 1;
+          else if (event.key === "Home") nextIndex = 0;
+          else if (event.key === "End") nextIndex = last;
+          else if (event.key === "Enter" || event.key === " ") nextIndex = index;
+          else return;
+          event.preventDefault();
+          const next = tabs[nextIndex];
+          syncPlaygroundMode(playground, next.dataset.modeTarget);
+          next.focus();
+        });
+        const checked = playground.querySelector('input[name="mode"]:checked');
+        const requested = new URLSearchParams(window.location.search).get("mode");
+        const requestedTab = tabs.find((tab) => tab.dataset.modeTarget === requested);
+        syncPlaygroundMode(playground, requestedTab ? requested : checked?.value || playground.dataset.mode || "single");
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initPlaygroundModes, { once: true });
+      } else {
+        initPlaygroundModes();
+      }
+    </script>
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

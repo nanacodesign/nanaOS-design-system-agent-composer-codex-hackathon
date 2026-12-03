@@ -1,0 +1,76 @@
+<style>
+    .color-group :is(h3, h4) {
+      margin: 0;
+      font-family: var(--font-family-geist);
+      font-size: var(--font-size-16);
+      font-weight: var(--font-weight-500);
+      line-height: var(--line-height-14);
+      letter-spacing: var(--letter-spacing-0);
+    }
+
+    [data-theme="dark"] .color-group :is(h3, h4) {
+      font-weight: var(--font-weight-400);
+      letter-spacing: var(--letter-spacing-012);
+    }
+
+    .color-group__desc {
+      margin: 8px 0 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--foreground-dim1);
+      max-width: 70ch;
+    }
+
+    .data-table.color-primitive-table {
+      width: max-content;
+      min-width: var(--dimension-0);
+      min-inline-size: max-content;
+      table-layout: auto;
+    }
+
+    .color-primitive-table :is(th, td) {
+      overflow-wrap: normal;
+    }
+
+    .color-primitive-table :is(th, td):nth-child(2),
+    .color-primitive-table :is(th, td):nth-child(3),
+    .color-primitive-table code {
+      white-space: nowrap;
+    }
+
+    .color-primitive-table th[scope="rowgroup"] {
+      background: var(--background-dim1);
+      color: var(--foreground-dim1);
+      text-align: center;
+    }
+
+    .color-primitive-table .doc-tokens__swatch {
+      margin-right: var(--spacing-0);
+    }
+
+    .color-primitive-table .color-primitive-table__swatch-cell {
+      text-align: center;
+    }
+
+    .color-primitive-table .doc-tokens__swatch--white {
+      border: var(--border-width-1) solid var(--foreground-dim5);
+    }
+
+    .color-primitive-table tr[id] {
+      scroll-margin-block: var(--spacing-32);
+    }
+
+    .color-primitive-table tr:is(:target, :focus) td {
+      background: var(--state-focus-background);
+    }
+
+    .color-primitive-table tr:is(:target, :focus) td:first-of-type code {
+      outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
+      border-radius: var(--border-radius-2);
+    }
+
+    #ramps > n-table .data-table-scroll {
+      margin-inline: auto;
+    }
+  </style>

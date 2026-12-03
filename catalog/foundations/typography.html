@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/catalog/pages/foundations/typography.catalog.json, src/catalog/pages/foundations/typography.sections.html, src/catalog/pages/foundations/typography.head.html. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Primitives &amp; Semantics - nanaOS</title>
+  <meta name="description" content="Primitive typography values and the semantic role classes that components consume.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <style>
+      #overview .data-table thead :is(th, th *) {
+        color: inherit;
+        font-family: var(--font-family-geist);
+        font-size: var(--font-size-14);
+        line-height: var(--line-height-10);
+        font-weight: var(--font-weight-500);
+        letter-spacing: var(--letter-spacing-0);
+        text-transform: uppercase;
+      }
+
+      #overview .data-table tbody :is(th, td, th *, td *) {
+        color: inherit;
+        font-family: var(--font-family-geist);
+        font-size: var(--font-size-14);
+        line-height: var(--line-height-14);
+        font-weight: var(--font-weight-400);
+        letter-spacing: var(--letter-spacing-0);
+        text-transform: none;
+      }
+
+      #overview .data-table {
+        table-layout: auto;
+      }
+
+      #overview .data-table :is(th, td):nth-child(-n + 2) {
+        inline-size: 1%;
+        overflow-wrap: normal;
+        white-space: nowrap;
+      }
+
+      #overview .data-table :is(th, td):last-child {
+        inline-size: 100%;
+      }
+
+      #overview .data-table :is(code, .tag) {
+        padding: var(--dimension-0);
+        border-width: var(--dimension-0);
+        border-color: transparent;
+        background: transparent;
+      }
+
+      .typography-value-list {
+        display: grid;
+        gap: var(--spacing-4);
+        margin: var(--dimension-0);
+        padding: var(--dimension-0);
+        list-style: none;
+      }
+
+      .semantic-preview-stack {
+        display: grid;
+        gap: var(--spacing-24);
+        margin-block-start: var(--spacing-16);
+      }
+
+      .semantic-preview-group {
+        display: grid;
+        gap: var(--spacing-12);
+        align-items: start;
+      }
+
+      .semantic-preview-group > h3 {
+        margin: var(--dimension-0);
+      }
+
+      n-table.semantic-preview-table .data-table {
+        min-width: var(--dimension-0);
+        table-layout: auto;
+      }
+
+      n-table.semantic-preview-table .data-table :is(th, td):first-child {
+        white-space: nowrap;
+      }
+
+      n-table.semantic-preview-table .sample,
+      n-table.semantic-reference-table .sample {
+        margin: var(--dimension-0);
+        color: var(--foreground-default);
+      }
+
+      n-table.semantic-preview-table .sample {
+        white-space: nowrap;
+      }
+
+      n-table.semantic-reference-table {
+        margin-block-start: var(--spacing-16);
+        justify-self: center;
+      }
+
+      n-table.semantic-reference-table .data-table tbody :is(th, td) {
+        vertical-align: top;
+      }
+
+      n-table.semantic-reference-table .data-table thead th {
+        white-space: nowrap;
+      }
+
+      n-table.semantic-reference-table .semantic-reference-table__role {
+        color: var(--foreground-dim1);
+      }
+
+      n-table.semantic-reference-table .data-table tbody tr.semantic-reference-table__group-start > :is(th, td) {
+        border-block-start: var(--border-width-1) solid var(--border-a40);
+      }
+
+      .semantic-reference-table__metric {
+        display: grid;
+        gap: var(--spacing-4);
+      }
+
+      .semantic-reference-table__metric code {
+        color: var(--foreground-dim1);
+      }
+      .semantic-reference-table__fluid-container {
+        min-inline-size: var(--dimension-0);
+      }
+    </style>
+</head>
+<body data-page="typography" data-catalog-group="Foundations">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Foundations</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Typography</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Primitives &amp; Semantics</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Primitives &amp; Semantics</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-10-18</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Primitive values define the type scale; semantic roles turn that scale into the public typography API used by components.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="overview">
+          <h2>Primitive Typography</h2>
+          <p class="content-layout__intent">
+            Primitive typography tokens name the raw type values before they become
+            semantic classes.
+          </p>
+          <p>
+            <strong>Rule:</strong> Keep primitives value-only: family, weight, size,
+            rhythm, and tracking.
+          </p>
+          <p>
+            <strong>Decision:</strong> Use Geist and Geist Mono. Basic UI tracking starts
+            at zero. Each semantic role owns its theme correction.
+          </p>
+
+          <n-table class="content-layout__breakout" data-lane="1200">
+            <table class="data-table data-table--tokens">
+              <thead>
+                <tr>
+                  <th scope="col">Primitive</th>
+                  <th scope="col">Values</th>
+                  <th scope="col">Rule / decision</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="token" scope="row">family</th>
+                  <td>
+                    <ul class="typography-value-list">
+                      <li><code>--font-family-geist</code></li>
+        <li><code>--font-family-geist-mono</code></li>
+                    </ul>
+                  </td>
+                  <td>Geist is the UI face; Geist Mono is for code, diagnostics, and tabular text.</td>
+                </tr>
+                <tr>
+                  <th class="token" scope="row">weight</th>
+                  <td>
+                    <ul class="typography-value-list">
+                      <li><code>100</code></li>
+        <li><code>200</code></li>
+        <li><code>300</code></li>
+        <li><code>400</code></li>
+        <li><code>500</code></li>
+        <li><code>600</code></li>
+        <li><code>700</code></li>
+        <li><code>800</code></li>
+        <li><code>900</code></li>
+        <li><code>950</code></li>
+                    </ul>
+                  </td>
+                  <td>Declare weights explicitly; semantic classes decide which weights are public.</td>
+                </tr>
+                <tr>
+                  <th class="token" scope="row">size</th>
+                  <td>
+                    <ul class="typography-value-list">
+                      <li><code>12</code></li>
+        <li><code>13</code></li>
+        <li><code>14</code></li>
+        <li><code>16</code></li>
+        <li><code>18</code></li>
+        <li><code>20</code></li>
+        <li><code>22</code></li>
+        <li><code>24</code></li>
+        <li><code>28</code></li>
+        <li><code>36</code></li>
+        <li><code>40</code></li>
+        <li><code>48</code></li>
+        <li><code>56</code></li>
+        <li><code>64</code></li>
+                    </ul>
+                  </td>
+                  <td>Keep the scale small enough that semantic roles can stay predictable.</td>
+                </tr>
+                <tr>
+                  <th class="token" scope="row">line-height</th>
+                  <td>
+                    <ul class="typography-value-list">
+                      <li><code>1</code></li>
+        <li><code>1.1</code></li>
+        <li><code>1.2</code></li>
+        <li><code>1.3</code></li>
+        <li><code>1.4</code></li>
+        <li><code>1.5</code></li>
+        <li><code>1.6</code></li>
+        <li><code>1.8</code></li>
+                    </ul>
+                  </td>
+                  <td>Use unitless rhythm in code so inherited text remains stable.</td>
+                </tr>
+                <tr>
+                  <th class="token" scope="row">letter-spacing</th>
+                  <td>
+                    <ul class="typography-value-list">
+                      <li><code>0</code></li>
+        <li><code>0.012em</code></li>
+        <li><code>0.018em</code></li>
+        <li><code>-0.035em</code></li>
+        <li><code>-0.03em</code></li>
+        <li><code>-0.04em</code></li>
+                    </ul>
+                  </td>
+                  <td>Start at zero; dark-theme correction is applied by the semantic role where needed.</td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+
+        </section>
+
+        <section class="content-layout__section" id="semantic-typography-reference">
+          <h2>Semantic Typography Reference</h2>
+          <p class="content-layout__intent">A complete property reference for the public semantic typography utility API.</p>
+          <p>Theme-dependent values are listed as Light / Dark. Line height is shown as a unitless ratio. Display also supports the container-owned <code>fluid-28-64</code> scale; it changes size only and keeps the selected Display role.</p>
+
+          <n-table
+            class="semantic-reference-table content-layout__breakout"
+            data-lane="full"
+
+
+
+
+
+
+            column-sizing
+          >
+            <table class="data-table" aria-label="Semantic Typography Reference">
+              <colgroup>
+                <col data-column="column-1" data-width="content" data-content-overflow="clip">
+                <col data-column="column-2" data-width="content" data-min-width="track-160" data-content-overflow="clip">
+                <col data-column="column-3" data-width="fixed" data-fixed-width="track-400" data-content-overflow="clip">
+                <col data-column="column-4" data-width="content" data-content-overflow="clip">
+                <col data-column="column-5" data-width="content" data-min-width="track-80" data-content-overflow="clip">
+                <col data-column="column-6" data-width="content" data-min-width="track-80" data-content-overflow="clip">
+                <col data-column="column-7" data-width="content" data-min-width="track-80" data-content-overflow="clip">
+                <col data-column="column-8" data-width="content" data-content-overflow="clip">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Role</th>
+                  <th scope="col">Token / Class</th>
+                  <th scope="col">Preview</th>
+                  <th scope="col">Family</th>
+                  <th scope="col">Font Size</th>
+                  <th scope="col">Weight<br>Light / Dark</th>
+                  <th scope="col">Line Height<br>Ratio</th>
+                  <th scope="col">Letter Spacing<br>Light / Dark</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-typography-class="typography-display-64">
+          <th class="semantic-reference-table__role" scope="rowgroup" rowspan="4">Display</th>
+          <td class="data-table__token">.typography-display-64</td>
+          <td><p class="sample typography-display-64" lang="en">The quick brown fox</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">64px</span></td>
+          <td data-typography-weight>800 / 700</td>
+          <td><span class="semantic-reference-table__metric">1.1</span></td>
+          <td>-0.04em / -0.04em</td>
+        </tr>
+        <tr data-typography-class="typography-display-56">
+          <td class="data-table__token">.typography-display-56</td>
+          <td><p class="sample typography-display-56" lang="en">The quick brown fox</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">56px</span></td>
+          <td data-typography-weight>800 / 700</td>
+          <td><span class="semantic-reference-table__metric">1.1</span></td>
+          <td>-0.04em / -0.04em</td>
+        </tr>
+        <tr data-typography-class="typography-display-48">
+          <td class="data-table__token">.typography-display-48</td>
+          <td><p class="sample typography-display-48" lang="en">The quick brown fox</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">48px</span></td>
+          <td data-typography-weight>800 / 700</td>
+          <td><span class="semantic-reference-table__metric">1.1</span></td>
+          <td>-0.04em / -0.04em</td>
+        </tr>
+        <tr data-typography-scale="fluid-28-64">
+          <td class="data-table__token">.typography-display-64[data-type-scale="fluid-28-64"]</td>
+          <td><div data-type-container="display" class="semantic-reference-table__fluid-container"><p class="sample typography-display-64" data-type-scale="fluid-28-64">The quick brown fox</p></div></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">28px–64px</span></td>
+          <td data-typography-weight>800 / 700</td>
+          <td><span class="semantic-reference-table__metric">1.1</span></td>
+          <td>-0.04em / -0.04em</td>
+        </tr>
+        <tr class="semantic-reference-table__group-start" data-typography-class="typography-headline-48">
+          <th class="semantic-reference-table__role" scope="rowgroup" rowspan="7">Headline</th>
+          <td class="data-table__token">.typography-headline-48</td>
+          <td><p class="sample typography-headline-48" lang="en">The quick brown fox</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">48px</span></td>
+          <td data-typography-weight>800 / 700</td>
+          <td><span class="semantic-reference-table__metric">1.3</span></td>
+          <td>-0.035em / -0.03em</td>
+        </tr>
+        <tr data-typography-class="typography-headline-40">
+          <td class="data-table__token">.typography-headline-40</td>
+          <td><p class="sample typography-headline-40" lang="en">The quick brown fox</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">40px</span></td>
+          <td data-typography-weight>800 / 700</td>
+          <td><span class="semantic-reference-table__metric">1.3</span></td>
+          <td>-0.035em / -0.03em</td>
+        </tr>
+        <tr data-typography-class="typography-headline-36">
+          <td class="data-table__token">.typography-headline-36</td>
+          <td><p class="sample typography-headline-36" lang="en">The quick brown fox</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">36px</span></td>
+          <td data-typography-weight>800 / 700</td>
+          <td><span class="semantic-reference-table__metric">1.3</span></td>
+          <td>-0.035em / -0.03em</td>
+        </tr>
+        <tr data-typography-class="typography-headline-28">
+          <td class="data-table__token">.typography-headline-28</td>
+          <td><p class="sample typography-headline-28" lang="en">The quick brown fox</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">28px</span></td>
+          <td data-typography-weight>800 / 700</td>
+          <td><span class="semantic-reference-table__metric">1.3</span></td>
+          <td>-0.035em / -0.03em</td>
+        </tr>
+        <tr data-typography-class="typography-headline-24">
+          <td class="data-table__token">.typography-headline-24</td>
+          <td><p class="sample typography-headline-24" lang="en">The quick brown fox</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">24px</span></td>
+          <td data-typography-weight>800 / 700</td>
+          <td><span class="semantic-reference-table__metric">1.3</span></td>
+          <td>-0.035em / -0.03em</td>
+        </tr>
+        <tr data-typography-class="typography-headline-20">
+          <td class="data-table__token">.typography-headline-20</td>
+          <td><p class="sample typography-headline-20" lang="en">The quick brown fox</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">20px</span></td>
+          <td data-typography-weight>700 / 600</td>
+          <td><span class="semantic-reference-table__metric">1.3</span></td>
+          <td>-0.035em / -0.03em</td>
+        </tr>
+        <tr data-typography-class="typography-headline-16">
+          <td class="data-table__token">.typography-headline-16</td>
+          <td><p class="sample typography-headline-16" lang="en">The quick brown fox</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">16px</span></td>
+          <td data-typography-weight>700 / 600</td>
+          <td><span class="semantic-reference-table__metric">1.3</span></td>
+          <td>-0.035em / -0.03em</td>
+        </tr>
+        <tr class="semantic-reference-table__group-start" data-typography-class="typography-title-36">
+          <th class="semantic-reference-table__role" scope="rowgroup" rowspan="8">Title</th>
+          <td class="data-table__token">.typography-title-36</td>
+          <td><p class="sample typography-title-36" lang="en">The quick brown fox jumps over the lazy dog</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">36px</span></td>
+          <td data-typography-weight>700 / 600</td>
+          <td><span class="semantic-reference-table__metric">1.2</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-title-28">
+          <td class="data-table__token">.typography-title-28</td>
+          <td><p class="sample typography-title-28" lang="en">The quick brown fox jumps over the lazy dog</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">28px</span></td>
+          <td data-typography-weight>700 / 600</td>
+          <td><span class="semantic-reference-table__metric">1.2</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-title-24">
+          <td class="data-table__token">.typography-title-24</td>
+          <td><p class="sample typography-title-24" lang="en">The quick brown fox jumps over the lazy dog</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">24px</span></td>
+          <td data-typography-weight>700 / 600</td>
+          <td><span class="semantic-reference-table__metric">1.2</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-title-22">
+          <td class="data-table__token">.typography-title-22</td>
+          <td><p class="sample typography-title-22" lang="en">The quick brown fox jumps over the lazy dog</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">22px</span></td>
+          <td data-typography-weight>600 / 600</td>
+          <td><span class="semantic-reference-table__metric">1.2</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-title-20">
+          <td class="data-table__token">.typography-title-20</td>
+          <td><p class="sample typography-title-20" lang="en">The quick brown fox jumps over the lazy dog</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">20px</span></td>
+          <td data-typography-weight>600 / 600</td>
+          <td><span class="semantic-reference-table__metric">1.2</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-title-18">
+          <td class="data-table__token">.typography-title-18</td>
+          <td><p class="sample typography-title-18" lang="en">The quick brown fox jumps over the lazy dog</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">18px</span></td>
+          <td data-typography-weight>500 / 500</td>
+          <td><span class="semantic-reference-table__metric">1.6</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-title-16">
+          <td class="data-table__token">.typography-title-16</td>
+          <td><p class="sample typography-title-16" lang="en">The quick brown fox jumps over the lazy dog</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">16px</span></td>
+          <td data-typography-weight>500 / 500</td>
+          <td><span class="semantic-reference-table__metric">1.6</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-title-14">
+          <td class="data-table__token">.typography-title-14</td>
+          <td><p class="sample typography-title-14" lang="en">The quick brown fox jumps over the lazy dog</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">14px</span></td>
+          <td data-typography-weight>500 / 500</td>
+          <td><span class="semantic-reference-table__metric">1.6</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr class="semantic-reference-table__group-start" data-typography-class="typography-body-20">
+          <th class="semantic-reference-table__role" scope="rowgroup" rowspan="5">Body</th>
+          <td class="data-table__token">.typography-body-20</td>
+          <td><p class="sample typography-body-20" lang="en">The quick brown fox jumps over the lazy dog</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">20px</span></td>
+          <td data-typography-weight>400 / 400</td>
+          <td><span class="semantic-reference-table__metric">1.5</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-body-18">
+          <td class="data-table__token">.typography-body-18</td>
+          <td><p class="sample typography-body-18" lang="en">The quick brown fox jumps over the lazy dog</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">18px</span></td>
+          <td data-typography-weight>400 / 400</td>
+          <td><span class="semantic-reference-table__metric">1.5</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-body-16">
+          <td class="data-table__token">.typography-body-16</td>
+          <td><p class="sample typography-body-16" lang="en">The quick brown fox jumps over the lazy dog</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">16px</span></td>
+          <td data-typography-weight>400 / 400</td>
+          <td><span class="semantic-reference-table__metric">1.5</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-body-14">
+          <td class="data-table__token">.typography-body-14</td>
+          <td><p class="sample typography-body-14" lang="en">The quick brown fox jumps over the lazy dog</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">14px</span></td>
+          <td data-typography-weight>400 / 400</td>
+          <td><span class="semantic-reference-table__metric">1.5</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-body-12">
+          <td class="data-table__token">.typography-body-12</td>
+          <td><p class="sample typography-body-12" lang="en">The quick brown fox jumps over the lazy dog</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">12px</span></td>
+          <td data-typography-weight>400 / 400</td>
+          <td><span class="semantic-reference-table__metric">1.5</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr class="semantic-reference-table__group-start" data-typography-class="typography-label-24">
+          <th class="semantic-reference-table__role" scope="rowgroup" rowspan="6">Label</th>
+          <td class="data-table__token">.typography-label-24</td>
+          <td><p class="sample typography-label-24" lang="en">The quick brown fox</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">24px</span></td>
+          <td data-typography-weight>500 / 400</td>
+          <td><span class="semantic-reference-table__metric">1</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-label-20">
+          <td class="data-table__token">.typography-label-20</td>
+          <td><p class="sample typography-label-20" lang="en">The quick brown fox</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">20px</span></td>
+          <td data-typography-weight>500 / 400</td>
+          <td><span class="semantic-reference-table__metric">1</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-label-18">
+          <td class="data-table__token">.typography-label-18</td>
+          <td><p class="sample typography-label-18" lang="en">The quick brown fox</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">18px</span></td>
+          <td data-typography-weight>500 / 400</td>
+          <td><span class="semantic-reference-table__metric">1</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-label-16">
+          <td class="data-table__token">.typography-label-16</td>
+          <td><p class="sample typography-label-16" lang="en">The quick brown fox</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">16px</span></td>
+          <td data-typography-weight>500 / 400</td>
+          <td><span class="semantic-reference-table__metric">1</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-label-14">
+          <td class="data-table__token">.typography-label-14</td>
+          <td><p class="sample typography-label-14" lang="en">The quick brown fox</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">14px</span></td>
+          <td data-typography-weight>500 / 400</td>
+          <td><span class="semantic-reference-table__metric">1</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-label-12">
+          <td class="data-table__token">.typography-label-12</td>
+          <td><p class="sample typography-label-12" lang="en">The quick brown fox</p></td>
+          <td>Geist</td>
+          <td><span class="semantic-reference-table__metric">12px</span></td>
+          <td data-typography-weight>500 / 400</td>
+          <td><span class="semantic-reference-table__metric">1</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr class="semantic-reference-table__group-start" data-typography-class="typography-mono-20">
+          <th class="semantic-reference-table__role" scope="rowgroup" rowspan="6">Mono</th>
+          <td class="data-table__token">.typography-mono-20</td>
+          <td><p class="sample typography-mono-20" lang="en">console.log(42)</p></td>
+          <td>Geist Mono</td>
+          <td><span class="semantic-reference-table__metric">20px</span></td>
+          <td data-typography-weight>400 / 400</td>
+          <td><span class="semantic-reference-table__metric">1.6</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-mono-18">
+          <td class="data-table__token">.typography-mono-18</td>
+          <td><p class="sample typography-mono-18" lang="en">console.log(42)</p></td>
+          <td>Geist Mono</td>
+          <td><span class="semantic-reference-table__metric">18px</span></td>
+          <td data-typography-weight>400 / 400</td>
+          <td><span class="semantic-reference-table__metric">1.6</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-mono-16">
+          <td class="data-table__token">.typography-mono-16</td>
+          <td><p class="sample typography-mono-16" lang="en">console.log(42)</p></td>
+          <td>Geist Mono</td>
+          <td><span class="semantic-reference-table__metric">16px</span></td>
+          <td data-typography-weight>400 / 400</td>
+          <td><span class="semantic-reference-table__metric">1.6</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-mono-14">
+          <td class="data-table__token">.typography-mono-14</td>
+          <td><p class="sample typography-mono-14" lang="en">console.log(42)</p></td>
+          <td>Geist Mono</td>
+          <td><span class="semantic-reference-table__metric">14px</span></td>
+          <td data-typography-weight>400 / 400</td>
+          <td><span class="semantic-reference-table__metric">1.6</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-mono-12">
+          <td class="data-table__token">.typography-mono-12</td>
+          <td><p class="sample typography-mono-12" lang="en">console.log(42)</p></td>
+          <td>Geist Mono</td>
+          <td><span class="semantic-reference-table__metric">12px</span></td>
+          <td data-typography-weight>500 / 400</td>
+          <td><span class="semantic-reference-table__metric">1.2</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+        <tr data-typography-class="typography-mono-12-strong">
+          <td class="data-table__token">.typography-mono-12-strong</td>
+          <td><p class="sample typography-mono-12-strong" lang="en">console.log(42)</p></td>
+          <td>Geist Mono</td>
+          <td><span class="semantic-reference-table__metric">12px</span></td>
+          <td data-typography-weight>600 / 500</td>
+          <td><span class="semantic-reference-table__metric">1.2</span></td>
+          <td>0 / 0.012em</td>
+        </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section catalog-section--deferred" id="inline-text-roles">
+          <h2>Inline Text Roles</h2>
+          <p class="content-layout__intent">
+            Treatments for text-level elements inside a running text role: inline
+            code, links, strong, emphasis, superscript, subscript, keys, highlights,
+            terms, variables, edits, and figures.
+          </p>
+          <p>
+            <strong>Rule:</strong> CSS-only consumers add
+            <code>class="inline-text-roles"</code> to a text container. The scope styles
+            unclassed text-level elements inside its running-text containers
+            (paragraphs, list items, cells, headings) or on one that carries the class;
+            classed elements, and markup a component renders outside a sentence, belong
+            to their component. Components and patterns call the
+            <code>typography.inline-*-style</code> mixin instead of restating values.
+            Content Layout prose applies the same rule set, so the previews below are
+            plain semantic HTML.
+          </p>
+          <p>
+            <strong>Decision:</strong> Every role here is a mark: it is part of the
+            sentence, flows and wraps with the text, and adds no block padding. Code,
+            link, strong, and emphasis keep the surrounding role's size and leading.
+            An atom, such as a Tag, labels the sentence from outside and stays one box
+            shorter than the line. The mixins stay the single source of values, and the
+            scope is its own class because <code>.typography-*</code> classes are
+            complete text styles.
+          </p>
+
+          <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+            <table class="data-table" aria-label="Inline text roles">
+              <colgroup>
+                <col data-column="mixin" data-width="content" data-content-overflow="clip">
+                <col data-column="preview" data-width="fill" data-min-width="track-160">
+                <col data-column="treatment" data-width="fill" data-min-width="track-240">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Mixin</th>
+                  <th scope="col">Preview</th>
+                  <th scope="col">Treatment</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>inline-code-style</code></th>
+                  <td><p>Run <code>npm run contracts</code> after a token change.</p></td>
+                  <td>Mono family on a <code>--background-dim2</code> chip with <code>--spacing-6</code> inline padding and <code>--border-radius-4</code>. No border and no block padding, so chips on wrapped lines never touch. Each wrapped fragment closes as its own chip.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>inline-link-style</code></th>
+                  <td><p>Read the <a href="./accessibility.html">Accessibility</a> guide.</p></td>
+                  <td><code>--action-primary</code> with a <code>0.08em</code> underline at a <code>0.18em</code> offset. Hover turns <code>--action-primary-hover</code> over <code>--enter-150</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>inline-strong-style</code></th>
+                  <td><p>Use <strong>semantic tokens</strong> in components.</p></td>
+                  <td><code>--font-weight-600</code></td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>inline-emphasis-style</code></th>
+                  <td><p>Roles stay <em>visual</em>; heading level stays semantic.</p></td>
+                  <td>Italic</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>inline-superscript-style</code></th>
+                  <td><p>Body text meets the APCA Body tier<sup>1</sup>.</p></td>
+                  <td>Label-14 in <code>--foreground-dim1</code> with <code>line-height: 0</code>, so the marker never grows the line. A fixed footnote marker.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>inline-subscript-style</code></th>
+                  <td><p>The Dark canvas sits at L<sub>20</sub>.</p></td>
+                  <td>Mirrors superscript: Label-14 in <code>--foreground-dim1</code> with <code>line-height: 0</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>inline-kbd-style</code></th>
+                  <td><p>Press <kbd><kbd>&#8984;</kbd><kbd>K</kbd></kbd> to search.</p></td>
+                  <td>A tonal key: <code>--background-dim2</code> fill, the inherited family at <code>--font-weight-500</code>, <code>--spacing-0</code> / <code>--spacing-6</code> padding, and <code>--border-radius-4</code>. A key never wraps inside. In a combo, each nested <code>kbd</code> is a key and the outer one stays unstyled.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>inline-highlight-style</code></th>
+                  <td><p>Search results <mark>highlight</mark> the matched term.</p></td>
+                  <td><code>--background-highlight</code>, a yellow tint, with <code>--spacing-0</code> / <code>--spacing-2</code> padding and <code>--border-radius-4</code>. The text keeps its color, and each wrapped fragment closes on its own. Forced colors use <code>Mark</code> / <code>MarkText</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>inline-range-mark-style</code></th>
+                  <td><p>We ship on <n-range-mark kind="locked" label="Locked">Tuesday 18 November</n-range-mark>, and <n-range-mark kind="suggestion" label="Suggested change">writing gets more faster</n-range-mark>.</p></td>
+                  <td>An annotated range, drawn by Range Mark: a highlight step as the plane (<code>--background-highlight</code>, <code>-locked</code>, <code>-conflict</code>, or <code>-current</code> for the reader's mark) and a line in <code>--foreground-dim1</code> that says the kind without colour: a dashed or wavy underline at the link's <code>0.08em</code> / <code>0.18em</code> geometry, or a box round locked text (an outline, <code>--border-width-1</code>, with <code>--spacing-2</code> of room at each side given back by a negative margin). The box takes no room, so marking never moves the text.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>inline-term-style</code></th>
+                  <td><p>Text contrast is checked with <abbr title="Accessible Perceptual Contrast Algorithm">APCA</abbr>.</p></td>
+                  <td>Applies to <code>abbr[title]</code> and <code>dfn</code>. A dotted underline in <code>--foreground-dim4</code> at the link's <code>0.08em</code> / <code>0.18em</code> geometry, <code>cursor: help</code>, and upright text.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>inline-variable-style</code></th>
+                  <td><p>Run <code>npm run build:<var>target</var></code> for one target.</p></td>
+                  <td>Italic. Inside code it keeps the mono family.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>inline-deletion-style</code></th>
+                  <td><p>Run the checks <del>after</del> before you commit.</p></td>
+                  <td>Applies to <code>del</code> and <code>s</code>. <code>--foreground-dim1</code> with a <code>line-through</code> in the current color. Deleted words sit in body copy, which keeps the Body tier.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>inline-insertion-style</code></th>
+                  <td><p>Run the checks <del>after</del> <ins>before</ins> you commit.</p></td>
+                  <td>No underline, <code>--font-weight-600</code>. An insertion reads as an edit beside its <code>del</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>inline-figures-style</code></th>
+                  <td><p>Rebuilt on <time datetime="2026-10-18">2026-10-18</time> with <data value="1527">1,527</data> tokens.</p></td>
+                  <td>Applies to <code>data</code> and <code>time</code>. <code>font-variant-numeric: tabular-nums</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>inline-pending-style</code></th>
+                  <td>Mixin only</td>
+                  <td><code>--foreground-dim3</code>, italic. Prompt Input's pending dictation uses it. No HTML element carries pending text, so the scope does not apply it.</td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+
+          <h3>Inline code keeps the surrounding size</h3>
+          <p>
+            The code chip follows the text role it sits in, so a heading's code stays
+            heading-sized. Inline code is not a <a href="../components/tag.html">Tag</a>:
+            a Tag labels an object from outside the sentence.
+          </p>
+
+          <n-table class="content-layout__breakout" data-lane="1200">
+            <table class="data-table" aria-label="Inline code size inheritance">
+              <thead>
+                <tr>
+                  <th scope="col">Surrounding role</th>
+                  <th scope="col">Preview</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="token" scope="row">.typography-body-14</th>
+                  <td><p class="typography-body-14">Write <code>tokens.json</code> from source.</p></td>
+                </tr>
+                <tr>
+                  <th class="token" scope="row">.typography-body-16</th>
+                  <td><p class="typography-body-16">Write <code>tokens.json</code> from source.</p></td>
+                </tr>
+                <tr>
+                  <th class="token" scope="row">.typography-title-20</th>
+                  <td><p class="typography-title-20">Write <code>tokens.json</code> from source.</p></td>
+                </tr>
+                <tr>
+                  <th class="token" scope="row">.typography-headline-28</th>
+                  <td><p class="typography-headline-28">Write <code>tokens.json</code> from source.</p></td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+
+          <h3>A Tag in running text fits the line</h3>
+          <p>
+            Inside <code>.inline-text-roles</code>, a Tag in running text takes Label-14
+            with <code>--spacing-2</code> block padding (20px) automatically, so a
+            token's resolved value reads as an outlined Tag after its name without
+            growing the line.
+          </p>
+
+          <n-table class="content-layout__breakout" data-lane="1200">
+            <table class="data-table" aria-label="Tag in running text">
+              <thead>
+                <tr>
+                  <th scope="col">Readout</th>
+                  <th scope="col">Preview</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Length value</th>
+                  <td><div class="inline-text-roles"><p>The board pads with <code>--spacing-64</code> <n-tag surface="outlined" size="14">64px</n-tag> on every side.</p></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section catalog-section--deferred" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Primitives &amp; Semantics relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Related components</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Primitives &amp; Semantics related components references">
+                      <a href="../components/tag.html"><n-tag>Tag</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#overview"><span class="list__item-label">Primitive Typography</span></a>
+                <a class="table-of-contents__link list__item" href="#semantic-typography-reference"><span class="list__item-label">Semantic Typography Reference</span></a>
+                <a class="table-of-contents__link list__item" href="#inline-text-roles"><span class="list__item-label">Inline Text Roles</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

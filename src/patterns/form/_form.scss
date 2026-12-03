@@ -1,0 +1,183 @@
+// Form coordinates a complete task. Field-family components own labels,
+// individual control feedback, input layout, and native fieldset semantics.
+@use "../../foundations/base/functions" as foundation;
+// Mixins only: loading field-shared here would re-emit Field rules into the
+// package's nanaos.patterns layer.
+@use "../../components/field/field-shared-mixins" as field;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/size-context" as size-context;
+@use "../../capabilities/control-size" as control-size;
+
+$form-small-breakpoint: foundation.breakpoint("600");
+
+// Inside an overlay body (Dialog, Drawer, Popover) the Form takes the body's
+// gap, set by the overlay content capability, so its regions never sit further
+// apart than the overlay's own head → body. A visible Divider keeps its split.
+.form-pattern {
+  display: grid;
+  gap: var(--nanaos-internal-form-gap, var(--spacing-40));
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-600);
+  min-inline-size: var(--dimension-0);
+  container: form-pattern / inline-size;
+}
+
+.form-pattern__header,
+.form-pattern__footer {
+  @include field.group-stack;
+}
+
+@each $gap in "32", "40", "48" {
+  .form-pattern[data-gap="#{$gap}"] {
+    gap: var(--nanaos-internal-form-gap, var(--spacing-#{$gap}));
+  }
+
+  // The Form Pattern owns spacing between its Field Set sections.
+  .form-pattern[data-gap="#{$gap}"] .form-pattern__inputs {
+    gap: var(--nanaos-internal-form-gap, var(--spacing-#{$gap}));
+  }
+}
+
+// A visible Divider occupies one row between two gaps, so split the selected
+// gap across its two sides. Restore the full gap before regular Form regions.
+@each $gap, $divider-gap in (
+  "32": "16",
+  "40": "20",
+  "48": "24"
+) {
+  .form-pattern[data-gap="#{$gap}"]:is([data-divider-style="solid"], [data-divider-style="dashed"]) {
+    gap: var(--spacing-#{$divider-gap});
+  }
+
+  .form-pattern[data-gap="#{$gap}"]:is([data-divider-style="solid"], [data-divider-style="dashed"]) .form-pattern__inputs {
+    gap: var(--spacing-#{$divider-gap});
+  }
+
+  .form-pattern[data-gap="#{$gap}"]:is([data-divider-style="solid"], [data-divider-style="dashed"]) > :is(.form-pattern__error-summary, .form-pattern__inputs) {
+    margin-block-start: var(--spacing-#{$divider-gap});
+  }
+}
+
+.form-pattern[data-divider-style="solid"],
+.form-pattern[data-divider-style="dashed"] {
+  gap: var(--spacing-20);
+}
+
+.form-pattern[data-divider-style="solid"] .form-pattern__inputs,
+.form-pattern[data-divider-style="dashed"] .form-pattern__inputs {
+  gap: var(--spacing-20);
+}
+
+.form-pattern[data-divider-style="solid"] > :is(.form-pattern__error-summary, .form-pattern__inputs),
+.form-pattern[data-divider-style="dashed"] > :is(.form-pattern__error-summary, .form-pattern__inputs) {
+  margin-block-start: var(--spacing-20);
+}
+
+.form-pattern[data-divider-style="solid"] > .form-pattern__separator + :is(.form-pattern__error-summary, .form-pattern__inputs),
+.form-pattern[data-divider-style="dashed"] > .form-pattern__separator + :is(.form-pattern__error-summary, .form-pattern__inputs) {
+  margin-block-start: var(--spacing-0);
+}
+
+.form-pattern__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--spacing-8);
+}
+
+.form-pattern:not([data-divider-style]) .form-pattern__separator,
+.form-pattern[data-divider-style="none"] .form-pattern__separator {
+  display: none;
+}
+
+.form-pattern__status {
+  margin: var(--spacing-0);
+  color: var(--foreground-dim1);
+}
+
+// The outcome under the start-aligned actions starts where the first action's
+// label does: a Button's text inset at the size an omitted Button reads.
+.form-pattern__status {
+  @include size-context.omitted using ($size) {
+    @include control-size.text-inset($size);
+  }
+}
+
+.form-pattern [data-form-status][data-status="error"] {
+  color: var(--status-error);
+}
+
+.form-pattern__error-summary {
+  @include field.field-item;
+
+  padding: var(--spacing-16);
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-8);
+  color: var(--foreground-default);
+}
+
+.form-pattern__error-summary[hidden] {
+  display: none;
+}
+
+.form-pattern__error-summary > p,
+.form-pattern__error-summary > ul {
+  margin: var(--spacing-0);
+}
+
+// The summary's title, at any heading level the page needs.
+.form-pattern__error-summary-title {
+  @include typography.title-16-style;
+
+  margin: var(--spacing-0);
+}
+
+// Each summary item links to its input, drawn as a running-text link.
+.form-pattern__error-summary a:not([class]) {
+  @include typography.inline-link-style;
+}
+
+.form-pattern__error-summary > ul {
+  padding-inline-start: var(--spacing-24);
+}
+
+// The Form wrappers share Field-family layout styles.
+.form-pattern__inputs,
+.form-pattern__group,
+.form-pattern__row {
+  @include field.group-stack;
+}
+
+// Match the root default when a consumer omits the optional data-gap axis.
+.form-pattern__inputs {
+  gap: var(--spacing-40);
+}
+
+.form-pattern__group,
+.form-pattern__item:not(n-field) {
+  @include field.field-item;
+}
+
+.form-pattern__row {
+  grid-template-columns: repeat(2, minmax(0, var(--track-1fr)));
+}
+
+.form-pattern[data-layout="stacked"] .form-pattern__row {
+  grid-template-columns: var(--track-1fr);
+}
+
+.form-pattern[data-layout="stacked"] .field-composition[data-layout="paired"] .field-composition__row {
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+}
+
+.form-pattern__item:not(n-field) > :is(n-input, n-select, n-textarea, n-radio-group) {
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  max-inline-size: var(--container-full);
+}
+
+@container form-pattern (inline-size < #{$form-small-breakpoint}) {
+  .form-pattern__row {
+    grid-template-columns: var(--track-1fr);
+  }
+}

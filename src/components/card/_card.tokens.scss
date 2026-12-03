@@ -1,0 +1,6 @@
+// Card intentionally defines no CSS component tokens.
+// Shared media frame geometry lives in src/capabilities/media/_frame.scss.
+// The authored Card CSS consumes those global --media-frame-* properties
+// instead of publishing Card-owned frame tokens. Its one private custom
+// property is a runtime value: --_card-media-tone-filter, the mediaTone filter
+// composed ahead of the comfort filter on .card__media.

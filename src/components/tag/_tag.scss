@@ -1,0 +1,216 @@
+// =============================================================================
+// Tag Component
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/control-size" as control-size;
+@use "../../capabilities/size-context" as size-context;
+@use "in-text";
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-0);
+  border: var(--border-width-1) solid transparent;
+  border-radius: var(--border-radius-20);
+  // The Surface rule paints filled Tags from their nearest painted context.
+  // Filled Tags are contextual leaves and never add structural depth.
+  color: var(--foreground-default);
+  white-space: nowrap;
+}
+
+// A long label clips along the inline axis only. Label roles set line-height
+// 1, so with the cap box centered a 1lh box keeps 0.145em under the baseline,
+// and Geist's g, p and y reach 0.162em: clipping the block axis cut them off.
+// Descenders draw into the Tag's block padding instead.
+.tag__label {
+  min-width: var(--spacing-0);
+  overflow-x: clip;
+  text-overflow: ellipsis;
+}
+
+// Keep one line of height and center the cap-height box in it.
+.tag__label--text {
+  display: grid;
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  align-items: center;
+  min-block-size: 1lh;
+}
+
+.tag__text {
+  @include typography.text-box-trim;
+  overflow-x: clip;
+  text-overflow: ellipsis;
+}
+
+.tag__mark {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.tag .icon {
+  --icon-weight: var(--icon-weight-400);
+}
+
+.tag__number {
+  font-variant-numeric: tabular-nums;
+}
+
+// ── Sizes ─────────────────────────────────────────────────────
+// One map, three branches for 14/16/18: the explicit `.tag--N` class, the
+// omitted default 16 (also the paint where style queries are missing), and
+// `@container style(--size-context: N)` for an omitted Tag in a context.
+// 12 is a local step under the 14 control floor, never a context value, so
+// it stays an explicit class outside the branches. `:where(.tag)` keeps each
+// branch at the single class specificity the size classes had.
+$tag-sizes: (
+  "12": (inline: var(--spacing-8), block: var(--spacing-2), mark-edge: var(--spacing-4), radius: var(--border-radius-4)),
+  "14": (inline: var(--spacing-10), block: var(--spacing-4), mark-edge: var(--spacing-6), radius: control-size.value("14", radius)),
+  "16": (inline: var(--spacing-12), block: var(--spacing-6), mark-edge: var(--spacing-8), radius: control-size.value("16", radius)),
+  "18": (inline: var(--spacing-14), block: var(--spacing-8), mark-edge: var(--spacing-10), radius: control-size.value("18", radius)),
+);
+
+@mixin tag-size($size) {
+  $values: map.get($tag-sizes, $size);
+
+  @include meta.apply(meta.get-mixin("label-#{$size}-style", "typography"));
+
+  padding-inline-start: map.get($values, inline);
+  padding-inline-end: map.get($values, inline);
+  padding-top: map.get($values, block);
+  padding-bottom: map.get($values, block);
+
+  // Rectangle radii 4/6/8/8: controls stop at 14, so 12 steps one radius down.
+  &.tag--rectangle { border-radius: map.get($values, radius); }
+
+  // A mark takes one 4px step off the inline padding on its side.
+  &.tag--has-start {
+    padding-inline-start: map.get($values, mark-edge);
+  }
+
+  &.tag--has-end {
+    padding-inline-end: map.get($values, mark-edge);
+  }
+}
+
+:where(.tag) {
+  &.tag--12 { @include tag-size("12"); }
+
+  @include size-context.branches($default: "16", $explicit: ".tag--{size}", $omitted: ":not(.tag--12, .tag--14, .tag--16, .tag--18)") using ($size) {
+    @include tag-size($size);
+  }
+}
+
+.tag--emphasis-base {
+  color: var(--foreground-default);
+}
+
+.tag--emphasis-dim1 {
+  color: var(--foreground-dim1);
+}
+
+.tag--emphasis-dim2 {
+  // Reading rung, APCA Body tier on background-default and dim1.
+  color: var(--foreground-dim2);
+}
+
+.tag--emphasis-dim3 {
+  // a11y-contrast: dim3 is the fourth text rung, APCA Content tier (Lc 60).
+  color: var(--foreground-dim3);
+}
+
+// Brand appearance replaces the filled contextual paint with the Brand
+// primary fill and the inverse label, the same pair as the filled Button.
+// Outlined tags stay transparent with System text.
+.tag[data-appearance="brand"]:not(.tag--outlined, .tag--inverse) {
+  background-color: var(--brand-color-tag-background);
+  color: var(--foreground-inverse);
+}
+
+.tag--outlined {
+  background: transparent;
+  // Keep the metadata text stronger than its subtle surface-blended keyline.
+  border-color: var(--border-a40);
+}
+
+// Success, warning, and error appearances mark a passed result, one that
+// needs attention, or a failed one with the System status colors, in place
+// of the emphasis foreground. A filled tag
+// takes the status color as its fill and the inverse label, the same pair as
+// the Brand fill; an outlined tag turns its keyline, label, and marks the
+// status color.
+// a11y-contrast: --status-error stays under the label's APCA Content tier
+// (Lc 60) in Dark, Lc 53 as a fill and Lc 48 to 51 as text; nana accepted
+// the gap on 2026-10-27. Success and warning pass in both themes (Lc 62 and
+// up as text, Lc 66 and up under the inverse label).
+.tag[data-appearance="success"]:not(.tag--outlined, .tag--inverse) {
+  background-color: var(--status-success);
+  color: var(--foreground-inverse);
+}
+
+.tag[data-appearance="warning"]:not(.tag--outlined, .tag--inverse) {
+  background-color: var(--status-warning);
+  color: var(--foreground-inverse);
+}
+
+.tag[data-appearance="error"]:not(.tag--outlined, .tag--inverse) {
+  background-color: var(--status-error);
+  color: var(--foreground-inverse);
+}
+
+.tag[data-appearance="success"].tag--outlined {
+  border-color: var(--status-success);
+  color: var(--status-success);
+}
+
+.tag[data-appearance="warning"].tag--outlined {
+  border-color: var(--status-warning);
+  color: var(--status-warning);
+}
+
+.tag[data-appearance="error"].tag--outlined {
+  border-color: var(--status-error);
+  color: var(--status-error);
+}
+
+// Inverse is one fixed pair for a short mark that must stand out from the
+// neutral Tags beside it. It does not follow the nearest Surface, and
+// appearance and emphasis do not repaint it.
+.tag.tag--inverse {
+  background-color: var(--background-inverse);
+  color: var(--foreground-inverse);
+}
+
+.tag--has-start,
+.tag--has-end {
+  gap: var(--spacing-4);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.tag-list--gap-12 {
+  gap: var(--spacing-12);
+}
+
+.tag-list--gap-16 {
+  gap: var(--spacing-16);
+}
+
+// A Tag inside running text fits the line. Tags outside a sentence
+// keep their sizes, and so does a Description List's name Tag: it labels a
+// row, one Tag size below the value, and is never part of a sentence.
+.inline-text-roles:where(p, li, dt, dd, blockquote, figcaption, caption, td, th) .tag:not([data-label-tag-copy] *),
+.inline-text-roles :where(p, li, dt, dd, blockquote, figcaption, caption, td, th) .tag:not([data-label-tag-copy] *) {
+  @include in-text.in-text;
+}

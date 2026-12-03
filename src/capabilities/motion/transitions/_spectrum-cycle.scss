@@ -1,0 +1,55 @@
+// Spectrum cycle colours a stroke, a border, text or a gradient stop with one
+// spectrum hue after another (rose, peach, butter, mint, sky, lilac: hue
+// order, gray left out) on the loop-cycle-2000 intent. The element reads the
+// colour where it paints: `stroke: var(--spectrum-cycle)`. The attribute's
+// value names the hue it starts on, so six elements a hue apart form a rainbow
+// that flows; the same hue is where it rests when motion is reduced, since the
+// animation is removed and the declared colour shows.
+
+@use "sass:list";
+@use "sass:math";
+
+$spectrum-cycle-hues: rose, peach, butter, mint, sky, lilac;
+
+// Registered so the hue interpolates as a colour between keyframes.
+@property --spectrum-cycle {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@keyframes spectrum-cycle {
+  @for $index from 1 through list.length($spectrum-cycle-hues) {
+    #{math.div(($index - 1) * 100%, list.length($spectrum-cycle-hues))} {
+      --spectrum-cycle: var(--spectrum-#{list.nth($spectrum-cycle-hues, $index)});
+    }
+  }
+
+  100% {
+    --spectrum-cycle: var(--spectrum-#{list.nth($spectrum-cycle-hues, 1)});
+  }
+}
+
+// Start on a hue: the resting colour, the loop, and the offset into it. The
+// loop intent publishes its duration part so the offset is a sixth of the loop
+// at every tempo.
+@mixin spectrum-cycle($hue: rose) {
+  $index: list.index($spectrum-cycle-hues, $hue);
+
+  --spectrum-cycle: var(--spectrum-#{$hue});
+  animation: spectrum-cycle var(--loop-cycle-2000) infinite;
+
+  @if $index > 1 {
+    animation-delay: calc(var(--_motion-loop-cycle-2000-duration) * #{1 - $index} / #{list.length($spectrum-cycle-hues)});
+  }
+}
+
+[data-spectrum-cycle] {
+  @include spectrum-cycle;
+}
+
+@each $hue in $spectrum-cycle-hues {
+  [data-spectrum-cycle="#{$hue}"] {
+    @include spectrum-cycle($hue);
+  }
+}

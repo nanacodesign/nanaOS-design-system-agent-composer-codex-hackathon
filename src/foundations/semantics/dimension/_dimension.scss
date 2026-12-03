@@ -1,0 +1,48 @@
+// =============================================================================
+// Dimension Semantics — Element intrinsic size scale
+// References primitive size tokens. Use for width, height, min/max-width,
+// min/max-height, icon size, thumb size, swatches, badges, and preview boxes.
+// Distinct from spacing (gap/padding/margin) and layout (containers/tracks).
+// =============================================================================
+
+:root {
+  --dimension-0: var(--size-0);
+  --dimension-1: var(--size-1);
+  // 2 and 4: Material 3 slider strokes and dots (handle 4 at rest, 2 pressed;
+  // stop dot 4; tick 2).
+  --dimension-2: var(--size-2);
+  --dimension-4: var(--size-4);
+  --dimension-6: var(--size-6);
+  --dimension-8: var(--size-8);
+  --dimension-10: var(--size-10);
+  --dimension-12: var(--size-12);
+  --dimension-14: var(--size-14);
+  // 15: the strip over each side edge of an image that resizes it; 25: the
+  // glyph of an empty image block's bar (Image Block, Notion's measured
+  // values).
+  --dimension-15: var(--size-15);
+  --dimension-16: var(--size-16);
+  --dimension-18: var(--size-18);
+  --dimension-20: var(--size-20);
+  --dimension-24: var(--size-24);
+  --dimension-25: var(--size-25);
+  --dimension-26: var(--size-26);
+  --dimension-28: var(--size-28);
+  --dimension-30: var(--size-30);
+  --dimension-32: var(--size-32);
+  --dimension-40: var(--size-40);
+  --dimension-44: var(--size-44);
+  --dimension-48: var(--size-48);
+  // 52: the Material 3 Expressive M slider handle height.
+  --dimension-52: var(--size-52);
+  --dimension-56: var(--size-56);
+  --dimension-64: var(--size-64);
+  // 68: the Material 3 Expressive L slider handle height.
+  --dimension-68: var(--size-68);
+  --dimension-72: var(--size-72);
+  --dimension-80: var(--size-80);
+  --dimension-96: var(--size-96);
+  // 108: the Material 3 Expressive XL slider handle height.
+  --dimension-108: var(--size-108);
+  --dimension-360: var(--size-360);
+}

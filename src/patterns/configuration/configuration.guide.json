@@ -1,0 +1,241 @@
+{
+  "name": "Configuration Pattern",
+  "description": "Named input region that composes public Field, Field Set, and control Components to configure a subject.",
+  "enforcement": false,
+  "scope": "design-system catalogs, product configuration panels, template editors, and AI-assisted authoring tools",
+  "intent": "Keep the controls that configure a subject in one reusable region so catalogs and products share the same anatomy, control rhythm, and accessibility contract.",
+  "references": [
+    "src/patterns/configuration/_configuration.scss",
+    "src/patterns/configuration/configuration.mjs",
+    "src/patterns/playground/playground.guide.json",
+    "src/components/field/field.recipe.ts",
+    "src/components/field-set/field-set.recipe.ts",
+    "src/components/toggle-group/toggle-group.recipe.ts",
+    "src/components/select/select.recipe.ts",
+    "src/components/input/input.recipe.ts",
+    "src/components/checkbox/checkbox.recipe.ts",
+    "src/components/button/button.recipe.ts",
+    "src/components/tooltip/tooltip.recipe.ts"
+  ],
+  "guidelines": {
+    "classification": {
+      "layer": "Pattern, not component.",
+      "reason": "Configuration coordinates existing public Field, Field Set, and control Components inside one named region. Its registered n-configuration host owns composition and the connection lifecycle while each control keeps its own form role and behavior.",
+      "distribution": "Publish the registered n-configuration Web Component and public React adapter alongside the framework-neutral renderer and Pattern Sass so catalogs and products compose the same named region."
+    },
+    "anatomy": {
+      "region": "The .configuration root is a group named Configuration, or the authored label, for assistive technology. It paints no background. By default it renders no visible heading; with showLabel it renders the label as its title (.configuration__title), the first row, which names the group through aria-labelledby.",
+      "field": "One configured value uses the public Field (.configuration__field) with its label in .configuration__label. A boolean is a horizontal Field: the label first, then a Checkbox with no text of its own (label=\"\", show-label=\"false\") right after it, named by the Field label.",
+      "field-set": "Related Fields share a section Field Set (.configuration__field-set, kind=section) with .configuration__legend. Sibling sections sit in .configuration__field-set-group at twice the Field Set gap. Section Field Sets are the only grouping; there are no separate headings or Dividers.",
+      "note": "Optional guidance is the control's Field or Field Set description with descriptionPlacement=\"tooltip\": an info Button beside the label or after the legend's text, whose Tooltip shows it on hover and keyboard focus, while it stays the control's or group's description.",
+      "body": "An optional body (.configuration__body) holds one composed row or list. With data-kind=\"input-button\" it places an Input and its Button on one row; .configuration__list holds a stacked inventory of public controls and the public Reorder List Pattern. Reorder List merges reorderable and editable examples into one composition with a section Field Set per row."
+    },
+    "behavior": {
+      "ownership": "The Pattern owns region anatomy and control rhythm. The consumer owns state, labels, values, persistence, and what the configured values update.",
+      "size": "size names the control size inside the region. The region is the size context of every Field, Field Set, and control, so give them no size of their own; a control given its own size keeps it. An omitted size follows the nearest size context, else 14. The region sets the matching row gap. Text-entry and Select controls fill the region width.",
+      "guidance": "Show only canonical control and group labels with their values. Put explanations in note Tooltips, never in paragraphs or description slots beneath controls.",
+      "title": "showLabel shows the label as the region's title in a section Field Set legend's type at the region's size (Title 16, 18 and 20 at 14, 16 and 18) and the legend's gap to the first row (24, 32 and 40). Turn it on only where nothing above the region says it holds settings, such as controls under a preview; a catalog Playground keeps it off because its panel title names the subject. It is the only visible region heading: never add a settings heading or one section around the region. Section legends inside it still mark groups.",
+      "defaults": "Initialize controls from canonical default values. An exclusive choice marks its canonical default with a small asterisk after that option's label: renderConfigurationChoice passes default-value, which follows value unless the caller names another default or passes null for none, and the Toggle Group or Select marks the matching item data-default. The asterisk stays on the default while a reader explores other values, and a Select also shows it on its trigger value while the default is chosen. Booleans, Checkbox groups, and text entry carry no marker. A boolean uses one Switch in a horizontal Field, a settings row: the label at inline-start, the Switch at the row end, checked means true and unchecked means false. A Checkbox group holds a multi-select question.",
+      "choice": "Use Toggle Group (grouped, filled) for two to six exclusive values and Select for seven or more. Neither label length nor width decides: where its Field is narrower than the rail, the Toggle Group wraps its choices onto joined rows (overflow=\"joined\") and stays one grouped rail. renderConfigurationChoice applies this rule; never pass a Select for a choice of two to six values. A boolean uses one Switch.",
+      "grouping": "Decide grouping for the whole region by meaning, not by count. Keep a region with one topic flat. When its controls belong to two or more meaningful groups, such as topics or owners like a subject and its child component, put every Field in a section Field Set (kind=section); a section may hold a single Field, so every region keeps the same sections. Never wrap the whole region in one section. A question Field Set (kind=question) groups the options of one question and is never used for a single value: one value uses Field.",
+      "surface": "The region is transparent and is not a Surface boundary. The Playground panel, Dialog, side panel, or page that holds it owns paint, and the region's public controls join that container's Surface tree.",
+      "reorder": "Use the public n-reorder-list Pattern when related groups of controls need an editable order. Each row contains a public n-field-set with public Fields and controls. Reorder List owns ordering and handles; Field Set owns its legend and field spacing. Reorder List has no visible title. Configuration supplies the Typography example title through an outer section n-field-set, using the same legend typography as its other sections. Its label remains an accessible name for the list. Configuration adds no row-specific field layout or gap."
+    },
+    "accessibility": {
+      "region": "The root has role=group and an accessible name: aria-label from label, or with showLabel aria-labelledby pointing at the shown title, so the visible text and the name are one string. It never adds a generic outer Field Set or a separate settings heading.",
+      "controls": "Every public control keeps its component-owned label and keyboard behavior.",
+      "reorder": "The public Reorder List Pattern owns pointer and keyboard reordering, named handles, focus retention, and position announcements. The nested Field Set and Fields keep their public accessible naming contracts."
+    }
+  },
+  "compositionTrees": [
+    {
+      "name": "Flat region",
+      "description": "One topic: Fields sit directly in the region.",
+      "lines": [
+        "Configuration region (role=group, accessible name)",
+        "├─ Public n-field",
+        "│  ├─ Label with optional note Tooltip",
+        "│  └─ Toggle Group (2–6 values, wrapped where narrow), Select (7+ values), Input, Textarea, or Combobox",
+        "└─ Public n-field (orientation=horizontal) for a boolean",
+        "   ├─ Label with optional note Tooltip",
+        "   └─ Switch without its own text, at the row end"
+      ]
+    },
+    {
+      "name": "Region with sections",
+      "description": "Two or more meaningful groups: every Field sits in a section Field Set, at twice the Field Set gap. A section may hold one Field.",
+      "lines": [
+        "Configuration region (role=group, accessible name)",
+        "└─ Field Set Group (2 × Field Set gap)",
+        "   └─ Public n-field-set (kind=section, legend)",
+        "      └─ Public n-field",
+        "         ├─ Label with optional note Tooltip",
+        "         └─ Public control"
+      ]
+    },
+    {
+      "name": "Reorderable groups",
+      "description": "Configuration supplies the Typography section legend. The title-free Reorder List combines ordering and editing; a separate Field Set owns every row and its field spacing.",
+      "lines": [
+        "Configuration region (role=group, accessible name)",
+        "└─ Public n-field-set (kind=section, legend=Typography)",
+        "   └─ Public n-reorder-list (label=Typography, accessible name only)",
+        "      └─ Public n-field-set (kind=section, row legend)",
+        "         └─ Public n-field",
+        "            └─ Public control"
+      ]
+    }
+  ],
+  "components-used": [
+    "field",
+    "field-set",
+    "toggle-group",
+    "select",
+    "input",
+    "button",
+    "checkbox",
+    "combobox",
+    "textarea",
+    "switch",
+    "divider",
+    "tooltip"
+  ],
+  "capabilities-used": [],
+  "props": [
+    {
+      "name": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "14",
+      "owner": "pattern",
+      "attribute": "data-size",
+      "description": "Size context of every Field, Field Set, and control in the region, which carry no size of their own. The row gap follows it: 14 uses spacing-20, 16 uses spacing-24, and 18 uses spacing-32. An omitted size follows the nearest size context, else 14.",
+      "systemIndex": true,
+      "binding": "attribute"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Configuration",
+      "owner": "pattern",
+      "attribute": "aria-label",
+      "description": "Name of the region: its accessible name, and with showLabel its visible title.",
+      "systemIndex": true,
+      "binding": "attribute"
+    },
+    {
+      "name": "showLabel",
+      "type": "boolean",
+      "default": false,
+      "owner": "pattern",
+      "attribute": "show-label",
+      "description": "Shows the label as the region's title in a section legend's type, and names the group by it. Off by default.",
+      "systemIndex": true,
+      "binding": "attribute"
+    },
+    {
+      "name": "options",
+      "type": "object",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "options",
+      "systemIndex": true,
+      "description": "Structured pattern content and runtime options. Scalar host properties take precedence when supplied."
+    }
+  ],
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "fieldForward",
+    "context": {
+      "participates": true,
+      "fallback": "14",
+      "governs": "the region: its row gap and every Field, Field Set and control with no size of their own",
+      "markers": [
+        ".configuration[data-size=\"{size}\"]"
+      ]
+    },
+    "relations": {
+      "fieldForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "field.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        }
+      },
+      "fieldSetForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "field-set.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        }
+      },
+      "rowGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-20",
+          "16": "--spacing-24",
+          "18": "--spacing-32"
+        }
+      }
+    }
+  },
+  "note": "The registered n-configuration Pattern host composes existing public Field, Field Set, and control Components and the Reorder List Pattern inside one named region. Its public React adapter and framework-neutral renderer share that composition. It introduces no design tokens.",
+  "adoption": {
+    "composition": {
+      "root": ".configuration",
+      "requiredAnatomy": [
+        {
+          "selector": ".configuration",
+          "description": "One named Configuration region."
+        }
+      ],
+      "conditions": []
+    },
+    "reconciliation": {
+      "capabilities": {
+        "supported": [
+          "configuration-controls"
+        ],
+        "excluded": []
+      },
+      "overlap": [
+        {
+          "description": "A local settings, options, or properties panel built from form controls.",
+          "signals": [
+            "settings-panel",
+            "options-panel",
+            "properties-panel",
+            "property-panel",
+            "config-panel",
+            "inspector-panel"
+          ],
+          "requires": []
+        }
+      ],
+      "verification": [
+        {
+          "check": "The region is a named group whose only visible heading is its own showLabel title, and every control keeps a visible canonical label.",
+          "when": null
+        },
+        {
+          "check": "Controls use public Field and Field Set composition with the region's size rhythm in both themes.",
+          "when": null
+        }
+      ]
+    }
+  },
+  "patterns-used": []
+}

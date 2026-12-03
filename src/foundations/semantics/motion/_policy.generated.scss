@@ -1,0 +1,167 @@
+// AUTO-GENERATED from src/foundations/semantics/motion/motion-policy.json. Do not edit.
+
+/* stylelint-disable custom-property-pattern -- Private inheritance plumbing intentionally uses an underscore and is excluded from public token discovery. */
+// Private policy plumbing; these are not public design tokens.
+:root {
+  --_motion-speed-factor: 1;
+  --_motion-loop-factor: 1;
+  --_motion-panel-expand-500-easing: var(--easing-121);
+  --_motion-panel-expand-750-easing: var(--easing-121);
+  --_motion-panel-collapse-500-easing: var(--easing-121);
+  --_motion-emphasis-350-easing: var(--easing-167);
+  --_motion-emphasis-500-easing: var(--easing-121);
+  --_motion-emphasis-650-easing: var(--easing-129);
+  --_motion-focus-ring-move-1000-easing: var(--easing-106);
+  --_motion-loop-pulse-1500-easing: var(--easing-080);
+}
+
+[data-motion-inherited-scheme="expressive"] {
+  --_motion-panel-expand-500-easing: var(--easing-121);
+  --_motion-panel-expand-750-easing: var(--easing-121);
+  --_motion-panel-collapse-500-easing: var(--easing-121);
+  --_motion-emphasis-350-easing: var(--easing-167);
+  --_motion-emphasis-500-easing: var(--easing-121);
+  --_motion-emphasis-650-easing: var(--easing-129);
+  --_motion-focus-ring-move-1000-easing: var(--easing-106);
+  --_motion-loop-pulse-1500-easing: var(--easing-080);
+}
+
+[data-motion-inherited-scheme="standard"] {
+  --_motion-panel-expand-500-easing: var(--easing-106);
+  --_motion-panel-expand-750-easing: var(--easing-106);
+  --_motion-panel-collapse-500-easing: var(--easing-106);
+  --_motion-emphasis-350-easing: var(--easing-106);
+  --_motion-emphasis-500-easing: var(--easing-106);
+  --_motion-emphasis-650-easing: var(--easing-106);
+  --_motion-focus-ring-move-1000-easing: var(--easing-106);
+  --_motion-loop-pulse-1500-easing: var(--easing-106);
+}
+
+[data-motion-inherited-duration="75"] { --_motion-speed-factor: 0.75; }
+[data-motion-inherited-duration="100"] { --_motion-speed-factor: 1; }
+[data-motion-inherited-duration="150"] { --_motion-speed-factor: 1.5; }
+
+[data-motion-inherited-loop-duration="75"] { --_motion-loop-factor: 0.75; }
+[data-motion-inherited-loop-duration="100"] { --_motion-loop-factor: 1; }
+[data-motion-inherited-loop-duration="150"] { --_motion-loop-factor: 1.5; }
+
+[data-motion-scheme="expressive"] {
+  --_motion-panel-expand-500-easing: var(--easing-121);
+  --_motion-panel-expand-750-easing: var(--easing-121);
+  --_motion-panel-collapse-500-easing: var(--easing-121);
+  --_motion-emphasis-350-easing: var(--easing-167);
+  --_motion-emphasis-500-easing: var(--easing-121);
+  --_motion-emphasis-650-easing: var(--easing-129);
+  --_motion-focus-ring-move-1000-easing: var(--easing-106);
+  --_motion-loop-pulse-1500-easing: var(--easing-080);
+}
+
+[data-motion-scheme="standard"] {
+  --_motion-panel-expand-500-easing: var(--easing-106);
+  --_motion-panel-expand-750-easing: var(--easing-106);
+  --_motion-panel-collapse-500-easing: var(--easing-106);
+  --_motion-emphasis-350-easing: var(--easing-106);
+  --_motion-emphasis-500-easing: var(--easing-106);
+  --_motion-emphasis-650-easing: var(--easing-106);
+  --_motion-focus-ring-move-1000-easing: var(--easing-106);
+  --_motion-loop-pulse-1500-easing: var(--easing-106);
+}
+
+[data-motion-duration="75"] { --_motion-speed-factor: 0.75; }
+[data-motion-duration="100"] { --_motion-speed-factor: 1; }
+[data-motion-duration="150"] { --_motion-speed-factor: 1.5; }
+
+[data-motion-loop-duration="75"] { --_motion-loop-factor: 0.75; }
+[data-motion-loop-duration="100"] { --_motion-loop-factor: 1; }
+[data-motion-loop-duration="150"] { --_motion-loop-factor: 1.5; }
+
+// Re-resolve composites at every boundary so independent scope axes compose.
+:root,
+[data-motion-scheme],
+[data-motion-inherited-scheme],
+[data-motion-duration],
+[data-motion-inherited-duration],
+[data-motion-loop-duration],
+[data-motion-inherited-loop-duration],
+[data-motion-preference],
+[data-motion-inherited-preference] {
+  --enter-150: calc(var(--duration-150) * var(--_motion-speed-factor)) var(--easing-094);
+  --enter-200: calc(var(--duration-200) * var(--_motion-speed-factor)) var(--easing-080);
+  --enter-300: calc(var(--duration-300) * var(--_motion-speed-factor)) var(--easing-088);
+  --enter-500: calc(var(--duration-500) * var(--_motion-speed-factor)) var(--easing-088);
+  --exit-150: calc(var(--duration-150) * var(--_motion-speed-factor)) var(--easing-094);
+  --exit-200: calc(var(--duration-200) * var(--_motion-speed-factor)) var(--easing-080);
+  --exit-300: calc(var(--duration-300) * var(--_motion-speed-factor)) var(--easing-088);
+  --overlay-enter-150: calc(var(--duration-150) * var(--_motion-speed-factor)) var(--easing-094);
+  --overlay-exit-150: calc(var(--duration-150) * var(--_motion-speed-factor)) var(--easing-094);
+  --panel-expand-500: calc(var(--duration-500) * var(--_motion-speed-factor)) var(--_motion-panel-expand-500-easing);
+  --panel-expand-750: calc(var(--duration-750) * var(--_motion-speed-factor)) var(--_motion-panel-expand-750-easing);
+  --panel-collapse-500: calc(var(--duration-500) * var(--_motion-speed-factor)) var(--_motion-panel-collapse-500-easing);
+  --move-300: calc(var(--duration-300) * var(--_motion-speed-factor)) var(--easing-inout-077);
+  --move-750: calc(var(--duration-750) * var(--_motion-speed-factor)) var(--easing-inout-077);
+  --view-transition-300: calc(var(--duration-300) * var(--_motion-speed-factor)) var(--easing-inout-077);
+  --_motion-view-transition-300-duration: calc(var(--duration-300) * var(--_motion-speed-factor));
+  --_motion-view-transition-300-easing: var(--easing-inout-077);
+  --shared-transform-300: calc(var(--duration-300) * var(--_motion-speed-factor)) var(--easing-100);
+  --_motion-shared-transform-300-duration: calc(var(--duration-300) * var(--_motion-speed-factor));
+  --_motion-shared-transform-300-easing: var(--easing-100);
+  --shared-transform-750: calc(var(--duration-750) * var(--_motion-speed-factor)) var(--easing-100);
+  --_motion-shared-transform-750-duration: calc(var(--duration-750) * var(--_motion-speed-factor));
+  --_motion-shared-transform-750-easing: var(--easing-100);
+  --scroll-step-420: calc(var(--duration-420) * var(--_motion-speed-factor)) var(--easing-100);
+  --scroll-step-1000: calc(var(--duration-1000) * var(--_motion-speed-factor)) var(--easing-inout-065);
+  --emphasis-350: calc(var(--duration-350) * var(--_motion-speed-factor)) var(--_motion-emphasis-350-easing);
+  --emphasis-500: calc(var(--duration-500) * var(--_motion-speed-factor)) var(--_motion-emphasis-500-easing);
+  --emphasis-650: calc(var(--duration-650) * var(--_motion-speed-factor)) var(--_motion-emphasis-650-easing);
+  --focus-ring-pulse-650: calc(var(--duration-650) * var(--_motion-speed-factor)) var(--easing-080);
+  --focus-ring-move-1000: calc(var(--duration-1000) * var(--_motion-speed-factor)) var(--_motion-focus-ring-move-1000-easing);
+  --loop-pulse-1500: calc(var(--duration-1500) * var(--_motion-loop-factor)) var(--_motion-loop-pulse-1500-easing);
+  --loop-spin-500: calc(var(--duration-500) * var(--_motion-loop-factor)) linear;
+  --loop-spin-750: calc(var(--duration-750) * var(--_motion-loop-factor)) linear;
+  --loop-spin-1500: calc(var(--duration-1500) * var(--_motion-loop-factor)) linear;
+  --loop-cycle-2000: calc(var(--duration-2000) * var(--_motion-loop-factor)) linear;
+  --_motion-loop-cycle-2000-duration: calc(var(--duration-2000) * var(--_motion-loop-factor));
+  --_motion-loop-cycle-2000-easing: linear;
+}
+
+@mixin reduced-intents {
+  --enter-150: var(--duration-0) linear !important;
+  --enter-200: var(--duration-0) linear !important;
+  --enter-300: var(--duration-0) linear !important;
+  --enter-500: var(--duration-0) linear !important;
+  --exit-150: var(--duration-0) linear !important;
+  --exit-200: var(--duration-0) linear !important;
+  --exit-300: var(--duration-0) linear !important;
+  --overlay-enter-150: var(--duration-0) linear !important;
+  --overlay-exit-150: var(--duration-0) linear !important;
+  --panel-expand-500: var(--duration-0) linear !important;
+  --panel-expand-750: var(--duration-0) linear !important;
+  --panel-collapse-500: var(--duration-0) linear !important;
+  --move-300: var(--duration-0) linear !important;
+  --move-750: var(--duration-0) linear !important;
+  --view-transition-300: var(--duration-0) linear !important;
+  --shared-transform-300: var(--duration-0) linear !important;
+  --shared-transform-750: var(--duration-0) linear !important;
+  --scroll-step-420: var(--duration-0) linear !important;
+  --scroll-step-1000: var(--duration-0) linear !important;
+  --emphasis-350: var(--duration-0) linear !important;
+  --emphasis-500: var(--duration-0) linear !important;
+  --emphasis-650: var(--duration-0) linear !important;
+  --focus-ring-pulse-650: var(--duration-0) linear !important;
+  --focus-ring-move-1000: var(--duration-0) linear !important;
+  --loop-pulse-1500: var(--duration-0) linear !important;
+  --loop-spin-500: var(--duration-0) linear !important;
+  --loop-spin-750: var(--duration-0) linear !important;
+  --loop-spin-1500: var(--duration-0) linear !important;
+  --loop-cycle-2000: var(--duration-0) linear !important;
+  --_motion-view-transition-300-duration: var(--duration-0) !important;
+  --_motion-view-transition-300-easing: linear !important;
+  --_motion-shared-transform-300-duration: var(--duration-0) !important;
+  --_motion-shared-transform-300-easing: linear !important;
+  --_motion-shared-transform-750-duration: var(--duration-0) !important;
+  --_motion-shared-transform-750-easing: linear !important;
+  --_motion-loop-cycle-2000-duration: var(--duration-0) !important;
+  --_motion-loop-cycle-2000-easing: linear !important;
+  --interaction-press-scale: 1 !important;
+  --interaction-media-hover-scale: 1 !important;
+}

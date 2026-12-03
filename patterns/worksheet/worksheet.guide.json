@@ -1,0 +1,346 @@
+{
+  "name": "Worksheet Pattern",
+  "description": "Structured writing surface for editable rows, checklists, time boxes, and note sections through the registered n-worksheet pattern host.",
+  "enforcement": false,
+  "scope": "daily planners, retrospectives, prioritization sheets, time blocking, intake notes, and lightweight worksheet-like product surfaces",
+  "intent": "Keep Worksheet as a pattern because the stored fields, row labels, note labels, schedule range, and review language are product-specific while Textarea, Checkbox, Form, Table, and Button already own the reusable interaction parts.",
+  "references": [
+    "src/patterns/form/form.guide.json",
+    "src/components/textarea/textarea.recipe.ts",
+    "src/components/checkbox/checkbox.recipe.ts",
+    "src/components/input/input.recipe.ts",
+    "src/components/table/table.recipe.ts",
+    "src/capabilities/interaction/reorder-handle/_index.scss",
+    "src/capabilities/interaction/reorder-handle/reorder-handle.js",
+    "src/capabilities/surface/row-surface/_index.scss",
+    "src/capabilities/surface/row-surface/row-surface.ts",
+    "src/capabilities/surface/state/_index.scss",
+    "src/patterns/worksheet/_index.scss",
+    "src/patterns/worksheet/worksheet.preview-runtime.js"
+  ],
+  "guidelines": {
+    "classification": {
+      "layer": "Pattern, not component.",
+      "reason": "Worksheet combines product-owned labels, row counts, schedule labels, submitted field names, persistence, and validation. Keep those choices in the consuming product surface instead of adding a generic n-worksheet API.",
+      "component-boundary": "Compose existing field controls. Use n-textarea for editable row cells, Checkbox for binary row marks, Input for short single-line fields when a normal field surface is acceptable, and Table only when the content is truly tabular data."
+    },
+    "anatomy": {
+      "worksheet": "Outer form that stacks one or more worksheet sections. Carries the shared row-surface attributes data-size, data-border-radius, and data-divider-style so every section uses one visual contract.",
+      "section": "Give each writing section a heading. Set data-reorder-handle and data-reorder-style on the section whose rows move. Schedule and priority sections also set data-reorder-anchor='content'.",
+      "header": "Visible section title (.worksheet-section__title) with a heading and an optional trailing action area such as the Daily Review mood scale. Do not rely on placeholder text for the title.",
+      "body": "Row container (.worksheet-section__body). For Time Box it is a scroll window whose height is the --worksheet-schedule-block-size custom property.",
+      "row": "One repeated line. A row is a reorderable content cell; fixed-slot rows add a pinned leading slot before it.",
+      "slot": "Pinned leading marker for fixed-slot kinds — the hour (Time Box) or rank number (Priority). Tagged data-reorder-fixed-slot so the runtime keeps it with its position while the content reorders.",
+      "content": "Reorderable cell (.worksheet-row__content) holding the reorder-handle plus the editable field, and the checkbox for checklist rows. Fixed-slot kinds anchor the movement affordance here so it sits after the pinned slot.",
+      "reorder-handle": "A visible or auto-hide handle precedes the content. With invisible, grab the non-interactive area of the row. Every movable section has one Change order button. Checkbox and Textarea retain their own targets.",
+      "field": "Editable area. Default to n-textarea bare rows=1 for sheet-like writing lines because the surrounding row owns the surface and focus ring."
+    },
+    "kind-axis": {
+      "name": "Use kind for section structure.",
+      "reason": "The axis changes row anatomy, not paint. Paint belongs to surface; use kind='priority | checklist | schedule | note' when documenting worksheet sections.",
+      "planner": "Use a Planner Worksheet as an application-level arrangement of sections, not as a new component kind."
+    },
+    "kinds": {
+      "schedule": "Time Box: fixed-slot rows with a pinned hour label plus an editable block. The body is a scroll window sized by --worksheet-schedule-block-size (default --container-1200) so long ranges scroll inside the section.",
+      "priority": "Priority: fixed-slot rows with a pinned rank number; only the editable content reorders.",
+      "checklist": "Brain Dump: whole-row reorder with a checkbox mark (label visually hidden) plus an editable free-text cell.",
+      "note": "Daily Review: two-column rows with a persistent prompt label (Keep / Problem / Try) plus an n-textarea answer, no reorder, and an interactive single-select sentiment mood scale (sentiment_dissatisfied / sentiment_satisfied / sentiment_excited) in the header. The prompt column is a shared subgrid track sized to the longest prompt, so prompts never wrap and every answer starts on one edge."
+    },
+    "slots": {
+      "section-label": "Visible section title text inside the heading. Section headings are text only — no leading icon.",
+      "section-actions": "Optional trailing header control, e.g. the Daily Review mood scale (an ARIA radiogroup of sentiment buttons).",
+      "slot": "Leading column. Fixed-slot kinds (Time Box hour, Priority rank) tag it data-reorder-fixed-slot so the runtime keeps it with its position; Daily Review uses it as a static prompt label (.worksheet-row__slot--note). The slot pins to the content's first line, so wrapped answers grow downward while the hour, rank, or prompt stays beside the first line.",
+      "reorder-handle": "Focusable movement affordance. Pointer drag and ArrowUp/ArrowDown behavior are owned by interaction/reorder-handle.",
+      "content": "Reorderable cell. Holds the reorder-handle, the editable field (n-textarea bare rows=1 by default), and the checkbox for checklist rows."
+    },
+    "behavior": {
+      "editing": "Rows are normal form controls. Each editable cell must have a name and an accessible label (textarea show-label=false keeps it hidden; the checklist checkbox label is visually hidden but present).",
+      "persistence": "The product owns save timing: explicit Save, autosave, local draft, or form submit. Worksheet does not prescribe persistence.",
+      "row-count": "Static worksheets can render a fixed row count. Dynamic add/remove rows belongs to the product until a shared row-management API becomes real.",
+      "reordering": "Set data-reorder-style='live' to move the row with the pointer and make room immediately. With indicator, the rows stay in place until release while a copy follows the pointer and a line marks the destination. Escape cancels the indicator drag. Change order opens a Dialog with a Move up and Move down button for each row. All three interactions preserve fixed hour and rank slots and dispatch reorder-change.",
+      "border": "The shared divider-style axis controls internal separators: solid draws continuous rules, dashed draws segmented rules, and none removes them. The separate data-rule axis controls whether fixed-slot sections also show the vertical column rule.",
+      "scroll": "Time Box caps its body height with --worksheet-schedule-block-size and scrolls; the section header stays fixed above the scroll window. Because that body keeps its scroll clip, its dragged ring is painted inside the content (reorder-handle scroll-clipped-item-ring) instead of being sliced.",
+      "keyboard": "Tab reaches fields and buttons. A focused, drawn handle uses ArrowUp and ArrowDown. Change order also works from the keyboard in invisible mode. Editing keys remain with the text field.",
+      "motion": "Editing surfaces should be mostly static. Rows paint no hover or focus-within background, because a gray plane over writing lines reads as unavailable; focus stays on the field and movement chrome stays in reorder-handle. Avoid entry animations for keyboard-driven editing.",
+      "surfaceState": "Mood choices paint no hover, pressed, or selected background: the glyph alone carries state. Unselected is the outlined dim1 glyph, hover raises it to the default foreground, and aria-checked=true fills it in one neutral --foreground-dim3 ink for every face, so the mood reads by shape, not color. Unavailable choices use the surface/state disabled foreground. src/patterns/worksheet/worksheet.preview-runtime.js is the reference radiogroup behavior (click, Arrow/Home/End, roving tabindex, worksheet-mood-change event); products own persistence of the value. Row movement remains in reorder-handle."
+    },
+    "accessibility": {
+      "labels": "Every section needs a visible title, and every editable cell needs a programmatic label. Hidden labels are acceptable only when the visible row marker already gives clear context.",
+      "semantics": "Use form, fieldset, legend, label, input, textarea, and checkbox semantics before ARIA. Do not use role=grid unless implementing grid keyboard behavior.",
+      "target-size": "Checkbox rows and editable row cells must preserve the interactive target-size rule.",
+      "status": "Validation, saved state, and required messages belong to Input/Textarea supporting text or an adjacent status region, not color alone."
+    },
+    "content-selection": "Existing slots names structural insertion points. Section labels, fixed hour/rank columns, reorder controls, and editable content remain independent; nested Buttons use public content slots while system-owned checks and movement affordances remain functional."
+  },
+  "components-used": [
+    "textarea",
+    "checkbox",
+    "icon",
+    "button"
+  ],
+  "capabilities-used": [
+    "focus-visible",
+    "keyboard-navigation",
+    "form-validation",
+    "interaction/reorder-handle",
+    "surface/row-surface",
+    "surface/state"
+  ],
+  "variants": [
+    {
+      "name": "Time Box",
+      "description": "kind=schedule. Fixed-slot rows with pinned hour labels and editable task cells; the body is a height-capped scroll window."
+    },
+    {
+      "name": "Priority",
+      "description": "kind=priority. Fixed-slot rows with pinned rank numbers; the editable content reorders while the numbers stay."
+    },
+    {
+      "name": "Brain Dump",
+      "description": "kind=checklist. Whole-row reorder with a checkbox mark plus editable free-text rows."
+    },
+    {
+      "name": "Daily Review",
+      "description": "kind=note. Two-column rows — a persistent prompt label (Keep, Problem, Try) plus an n-textarea answer — with an interactive sentiment mood scale in the header; no reorder."
+    },
+    {
+      "name": "Planner Worksheet",
+      "description": "A product-level composition that stacks the section kinds into one planning surface with a user-selectable border rule (rows or grid)."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "owner": "pattern",
+      "description": "Accessible name for the whole worksheet form or section.",
+      "default": "Worksheet",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "label"
+    },
+    {
+      "name": "layout",
+      "type": [
+        "stacked",
+        "columns"
+      ],
+      "owner": "pattern",
+      "description": "Arrangement of sections. Use stacked on narrow surfaces and columns when scan width allows it.",
+      "default": "stacked",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "layout"
+    },
+    {
+      "name": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "owner": "surface/row-surface",
+      "description": "Size 14, 16, or 18 anchors the base text and coordinates padding, internal spacing, and related anatomy. An omitted size follows the nearest size context, else 16, and is the context of the omitted Textarea and Checkbox in its rows.",
+      "default": "16",
+      "attribute": "data-size",
+      "systemIndex": true,
+      "binding": "attribute"
+    },
+    {
+      "name": "borderRadius",
+      "type": [
+        "0",
+        "8",
+        "16",
+        "24"
+      ],
+      "owner": "surface/row-surface",
+      "default": "16",
+      "attribute": "data-border-radius",
+      "systemIndex": true,
+      "description": "Shared section frame border radius. The default is 16 and the class API is data-border-radius on .worksheet.",
+      "binding": "attribute"
+    },
+    {
+      "name": "dividerStyle",
+      "type": [
+        "solid",
+        "dashed",
+        "none"
+      ],
+      "owner": "surface/row-surface",
+      "description": "Shared internal separator style. The default is solid and the class API is data-divider-style on .worksheet.",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "divider-style",
+      "default": "solid"
+    },
+    {
+      "name": "kind",
+      "type": [
+        "priority",
+        "checklist",
+        "schedule",
+        "note"
+      ],
+      "owner": "section",
+      "description": "Structural section kind; it selects the row anatomy."
+    },
+    {
+      "name": "sections",
+      "type": [
+        "schedule",
+        "priority",
+        "checklist",
+        "note"
+      ],
+      "owner": "pattern",
+      "description": "Ordered list of section kinds the worksheet stacks (one .worksheet-section per kind, each carrying data-kind). The Playground exposes it as a multi-select so every kind can be compared in one preview."
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "owner": "section",
+      "description": "Fixed row count for static worksheets."
+    },
+    {
+      "name": "labels",
+      "type": "string[]",
+      "owner": "section",
+      "description": "Visible start labels for kind=note."
+    },
+    {
+      "name": "startTime / endTime / step",
+      "type": "string",
+      "owner": "section",
+      "description": "Schedule labels for kind=schedule. Time math remains product-owned."
+    },
+    {
+      "name": "rule",
+      "type": [
+        "rows",
+        "grid"
+      ],
+      "owner": "pattern",
+      "description": "User-selectable border on the .worksheet surface (data-rule). Both keep the outer frame and horizontal row dividers (--border-a40 / --border-a20); grid adds the vertical column rule between the leading slot and the content, rows omits it.",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "rule",
+      "default": "rows"
+    },
+    {
+      "name": "reorderHandle",
+      "type": [
+        "none",
+        "invisible",
+        "auto-hide",
+        "visible"
+      ],
+      "owner": "section",
+      "description": "Set data-reorder-handle on the section. None fixes the order. Invisible allows dragging the row. Auto-hide reveals the handle on hover or keyboard focus, and visible keeps it drawn."
+    },
+    {
+      "name": "reorderStyle",
+      "type": [
+        "live",
+        "indicator"
+      ],
+      "owner": "section",
+      "default": "live",
+      "description": "Set data-reorder-style on the same section. Live moves the row during a drag. Indicator marks the proposed destination until release."
+    },
+    {
+      "name": "dropDot",
+      "type": [
+        "start",
+        "both",
+        "none"
+      ],
+      "owner": "section",
+      "default": "start",
+      "description": "Set data-drop-dot on the same section. The dots of the line that shows where a held row in it will land, with reorder-style indicator: start, a dot at the line's start that names the level it lands at (the default); both, a dot at each end; none, the line alone. It is the Drop place line."
+    },
+    {
+      "name": "slots",
+      "type": [
+        "section-label",
+        "section-actions",
+        "slot",
+        "reorder-handle",
+        "content"
+      ],
+      "owner": "pattern",
+      "description": "Named insertion points for composing product-owned worksheet sections inside the registered n-worksheet pattern host."
+    }
+  ],
+  "note": "This pattern intentionally introduces no <n-worksheet> element and no worksheet design tokens. The Time Box height is tuned through the --worksheet-schedule-block-size custom property (a consumer knob, not a registered token). Promote it only if multiple products need the same dynamic row API.",
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "textTypography",
+    "relations": {
+      "textTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        }
+      },
+      "padding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-12",
+          "16": "--spacing-16",
+          "18": "--spacing-20"
+        }
+      }
+    },
+    "invariants": {
+      "activationTarget": "--target-size-32"
+    },
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the worksheet: row geometry, the pinned slot inset, row text, and the omitted Textarea and Checkbox inside",
+      "markers": [
+        ".worksheet[data-size=\"{size}\"]"
+      ]
+    }
+  },
+  "adoption": {
+    "reconciliation": {
+      "capabilities": {
+        "supported": [
+          "structured-worksheet",
+          "review-notes"
+        ],
+        "excluded": []
+      },
+      "overlap": [
+        {
+          "description": "A local worksheet, checklist, or planning grid with editable rows and notes.",
+          "signals": [
+            "worksheet",
+            "checklist",
+            "planner",
+            "planning-grid",
+            "review-sheet"
+          ],
+          "requires": [
+            "textarea"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "check": "Each row keeps its label, note field, and reorder handle keyboard accessible.",
+          "when": null
+        }
+      ]
+    }
+  }
+}

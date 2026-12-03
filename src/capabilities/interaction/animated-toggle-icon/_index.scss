@@ -1,0 +1,108 @@
+// =============================================================================
+// Animated Toggle Icon Interaction Capability
+//
+// Shared drawn affordance for controls that reveal or hide a side panel: a
+// panel outline whose leading column represents the controlled pane state.
+//
+// Pane Trigger binds the persistent fill to aria-expanded through
+// control-state() and the hover/press fill through control-fill();
+// [data-filled] holds the column filled at rest.
+//
+// Originated as a drawing private to the Sidebar and lifted here unchanged so
+// Sidebar and Search Dialog share one icon instead of two lookalikes. This is a decorative CSS drawing, not a
+// semantic icon — it is always aria-hidden, and every icon that carries meaning
+// still renders through the Material Symbols `.icon` registry (invariant 3).
+//
+// CONSUMER CONTRACT:
+//   1. Render `<span class="animated-toggle-icon" aria-hidden="true"></span>`
+//      inside the control. The PARENT control owns semantics, label, and focus;
+//      this capability owns only the drawing and its transition.
+//   2. Pane Trigger calls control-state() to bind the persistent fill to
+//      aria-expanded and control-fill() to bind the transient hover/press fill.
+//      The capability never names a consumer's class itself.
+//   3. Optional state: `[data-filled]` holds the column filled at rest;
+//      `[data-side="end"]` mirrors the drawing for an end-docked panel.
+//   4. Do not restyle the outline, divider, fill ratio, or transition locally —
+//      the whole point is that every panel toggle animates identically.
+// =============================================================================
+
+@property --animated-toggle-icon-fill {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+// The filled column stops at the divider, so one ratio drives both.
+$fill-ratio: 38%;
+
+.animated-toggle-icon {
+  position: relative;
+  flex: 0 0 auto;
+  inline-size: var(--dimension-20);
+  block-size: var(--dimension-16);
+  // 2px frame to match the optical weight of the adjacent Material Symbols
+  // (20px / wght 600 ≈ 1.5–2px stroke); the 1px outline read too thin beside
+  // them. The inner divider (::before) matches at 2px so the whole glyph reads
+  // as one consistent stroke weight.
+  border: var(--border-width-2) solid currentcolor;
+  border-radius: var(--border-radius-4);
+  overflow: hidden;
+}
+
+// Divider between the panel column and the canvas.
+.animated-toggle-icon::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: $fill-ratio;
+  inline-size: var(--border-width-2);
+  background: currentcolor;
+}
+
+// Panel column that animates from empty to filled.
+.animated-toggle-icon::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--animated-toggle-icon-fill, var(--container-0-percent));
+  background: currentcolor;
+  transition: inline-size var(--exit-300);
+}
+
+.animated-toggle-icon[data-filled] {
+  --animated-toggle-icon-fill: #{$fill-ratio};
+}
+
+.animated-toggle-icon[data-side="end"] {
+  transform: scaleX(-1);
+}
+
+// Wire the fill to a control's own hover/press. The base `::after` carries
+// `--exit-300` and this rule swaps in `--enter-300`, so each direction of
+// the fill runs under its own motion intent even though the two tokens resolve
+// alike today. Consumers pass their own control selector, so this capability
+// never has to name a component or pattern class.
+@mixin control-fill($control-selector) {
+  #{$control-selector}:where(:hover, :active)
+    .animated-toggle-icon {
+    --animated-toggle-icon-fill: #{$fill-ratio};
+  }
+
+  #{$control-selector}:where(:hover, :active)
+    .animated-toggle-icon::after {
+    transition: inline-size var(--enter-300);
+  }
+}
+
+@mixin control-state($control-selector) {
+  #{$control-selector}[aria-expanded="true"]
+    .animated-toggle-icon {
+    --animated-toggle-icon-fill: #{$fill-ratio};
+  }
+
+  #{$control-selector}[aria-expanded="true"]
+    .animated-toggle-icon::after {
+    transition: inline-size var(--enter-300);
+  }
+}

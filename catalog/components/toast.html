@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/toast/toast.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Toast - nanaOS</title>
+  <meta name="description" content="Stacked toast viewport with an imperative toast() API, hover-expand, timers, and swipe-to-dismiss.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+
+</head>
+<body data-page="components-toast" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Toast</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Toast</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Stacked toast viewport with an imperative toast() API, hover-expand, timers, and swipe-to-dismiss.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="toast" data-pattern-live-preview-label="Toast">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Toast preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="toast-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="legacy-build-template" data-playground-source="scripts/catalog/recipe-pages/generic.mjs#genericPlaygroundHtmlTemplate" aria-label="Toast playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-button surface="outlined" onclick="document.getElementById('demo-toast-default--toast-catalog-handoff').show({ heading: 'Event created', description: 'Monday, June 15 at 9:00.' })">Show toast</n-button><n-toast id="demo-toast-default--toast-catalog-handoff"></n-toast></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <n-field class="configuration__field" label="position">
+                    <span slot="label" class="configuration__label">position</span>
+                  <n-select label items="top-left:top-left|top-center:top-center|top-right:top-right|bottom-left:bottom-left|bottom-center:bottom-center|bottom-right:bottom-right|center:center|right-center:right-center|left-center:left-center" value="bottom-right" default-value="bottom-right" data-prop="position"></n-select>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="expand" orientation="horizontal">
+                    <span slot="label" class="configuration__label">expand</span>
+                  <n-switch size="14" data-prop="expand" label=""></n-switch>
+                  </n-field>
+
+                  <input type="hidden" data-prop="visibleToasts" value="3">
+
+                  <n-field class="configuration__field" label="close-button" orientation="horizontal">
+                    <span slot="label" class="configuration__label">close-button</span>
+                  <n-switch size="14" data-prop="closeButton" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="rich-colors" orientation="horizontal">
+                    <span slot="label" class="configuration__label">rich-colors</span>
+                  <n-switch size="14" data-prop="richColors" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="duration" data-playground-info="Milliseconds before a toast dismisses itself: 1500 is 1.5s, 4000 is 4s, 8000 is 8s. Infinity keeps toasts until dismissed.">
+                    <span slot="label" class="configuration__label">duration</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="1500:1500|4000:4000|8000:8000|Infinity:Infinity" value="4000" default-value="4000" data-prop="duration"></n-toggle-group>
+                  </n-field>
+
+                  <input type="hidden" data-prop="name" value="">
+
+                  <input type="checkbox" hidden data-prop="portal" checked>
+
+                  <input type="hidden" data-prop="containerLabel" value="Notifications">
+
+                  <input type="hidden" data-prop="hotkey" value="altKey+KeyT">
+
+                  <input type="hidden" data-prop="closeLabel" value="Close">
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Toast AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Toast with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Toast","tag":"n-toast","hasSlot":false,"props":[{"name":"position","attribute":"position","description":"Viewport corner or edge that anchors the stack.","default":"bottom-right","boolean":false},{"name":"expand","attribute":"expand","description":"Render the stack expanded by default.","default":"false","boolean":true},{"name":"visibleToasts","attribute":"visible-toasts","description":"Maximum number of visible toasts.","default":"3","boolean":false},{"name":"closeButton","attribute":"close-button","description":"Show a close button on every toast.","default":"false","boolean":true},{"name":"richColors","attribute":"rich-colors","description":"Tint toned toasts with status container surfaces.","default":"false","boolean":true},{"name":"duration","attribute":"duration","description":"Default auto-dismiss delay in milliseconds.","default":"4000","boolean":false},{"name":"name","attribute":"name","description":"Routes toast(..., { target }) calls to this stack.","default":"","boolean":false},{"name":"portal","attribute":"portal","description":"Relocate the stack to document.body to escape ancestor stacking contexts.","default":"true","boolean":true},{"name":"containerLabel","attribute":"container-label","description":"Accessible label for the live region.","default":"Notifications","boolean":false},{"name":"hotkey","attribute":"hotkey","description":"Keyboard chord that expands and focuses the stack.","default":"altKey+KeyT","boolean":false},{"name":"closeLabel","attribute":"close-label","description":"Accessible label for toast close buttons.","default":"Close","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Toast playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="toast-playground">&lt;n-button surface=&quot;outlined&quot; onclick=&quot;document.getElementById('demo-toast-default').show({ heading: 'Event created', description: 'Monday, June 15 at 9:00.' })&quot;&gt;Show toast&lt;/n-button&gt;&lt;n-toast id=&quot;demo-toast-default&quot;&gt;&lt;/n-toast&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html"><div style="display:flex;flex-wrap:wrap;gap:var(--spacing-8);"><n-button surface="outlined" data-live-preview-action="toast" data-live-preview-target="toast-playground-toast" data-live-preview-options="{&quot;heading&quot;:&quot;Event created&quot;,&quot;description&quot;:&quot;Monday, June 15 at 9:00.&quot;}" onclick="document.getElementById('toast-playground-toast').show({&quot;heading&quot;:&quot;Event created&quot;,&quot;description&quot;:&quot;Monday, June 15 at 9:00.&quot;})"><span class="button__label">Show toast</span></n-button><n-button surface="outlined" data-live-preview-action="toast" data-live-preview-target="toast-playground-toast" data-live-preview-options="{&quot;heading&quot;:&quot;Saved&quot;,&quot;description&quot;:&quot;The component is ready.&quot;,&quot;messageTone&quot;:&quot;success&quot;}" onclick="document.getElementById('toast-playground-toast').show({&quot;heading&quot;:&quot;Saved&quot;,&quot;description&quot;:&quot;The component is ready.&quot;,&quot;messageTone&quot;:&quot;success&quot;})"><span class="button__label">Success</span></n-button><n-button surface="outlined" data-live-preview-action="toast" data-live-preview-target="toast-playground-toast" data-live-preview-options="{&quot;heading&quot;:&quot;Check details&quot;,&quot;description&quot;:&quot;Some fields need attention.&quot;,&quot;messageTone&quot;:&quot;warning&quot;}" onclick="document.getElementById('toast-playground-toast').show({&quot;heading&quot;:&quot;Check details&quot;,&quot;description&quot;:&quot;Some fields need attention.&quot;,&quot;messageTone&quot;:&quot;warning&quot;})"><span class="button__label">Warning</span></n-button><n-button surface="outlined" data-live-preview-action="toast" data-live-preview-target="toast-playground-toast" data-live-preview-options="{&quot;heading&quot;:&quot;Upload failed&quot;,&quot;description&quot;:&quot;Check the file size.&quot;,&quot;messageTone&quot;:&quot;danger&quot;}" onclick="document.getElementById('toast-playground-toast').show({&quot;heading&quot;:&quot;Upload failed&quot;,&quot;description&quot;:&quot;Check the file size.&quot;,&quot;messageTone&quot;:&quot;danger&quot;})"><span class="button__label">Danger</span></n-button><n-button surface="outlined" data-live-preview-action="toast" data-live-preview-target="toast-playground-toast" data-live-preview-options="{&quot;heading&quot;:&quot;Heads up&quot;,&quot;description&quot;:&quot;A new version is available.&quot;,&quot;messageTone&quot;:&quot;note&quot;}" onclick="document.getElementById('toast-playground-toast').show({&quot;heading&quot;:&quot;Heads up&quot;,&quot;description&quot;:&quot;A new version is available.&quot;,&quot;messageTone&quot;:&quot;note&quot;})"><span class="button__label">Note</span></n-button><n-button surface="outlined" data-live-preview-action="toast" data-live-preview-target="toast-playground-toast" data-live-preview-options="{&quot;heading&quot;:&quot;Moved&quot;,&quot;description&quot;:&quot;The component was moved to Drafts.&quot;,&quot;action&quot;:{&quot;label&quot;:&quot;Undo&quot;},&quot;cancel&quot;:{&quot;label&quot;:&quot;Dismiss&quot;}}" onclick="document.getElementById('toast-playground-toast').show({&quot;heading&quot;:&quot;Moved&quot;,&quot;description&quot;:&quot;The component was moved to Drafts.&quot;,&quot;action&quot;:{&quot;label&quot;:&quot;Undo&quot;},&quot;cancel&quot;:{&quot;label&quot;:&quot;Dismiss&quot;}})"><span class="button__label">Action + cancel</span></n-button><n-button surface="outlined" data-live-preview-action="toast-promise" data-live-preview-target="toast-playground-toast" data-live-preview-options="{&quot;loading&quot;:&quot;Saving changes…&quot;,&quot;success&quot;:&quot;Changes saved&quot;,&quot;error&quot;:&quot;Could not save&quot;}" data-live-preview-delay="1600" onclick="document.getElementById('toast-playground-toast').promiseToast(new Promise(function (resolve) { setTimeout(resolve, 1600); }), {&quot;loading&quot;:&quot;Saving changes…&quot;,&quot;success&quot;:&quot;Changes saved&quot;,&quot;error&quot;:&quot;Could not save&quot;})"><span class="button__label">Promise</span></n-button></div><n-toast id="toast-playground-toast" portal="false" position="{{position}}"{{#expand}} expand{{/expand}}{{#visibleToasts}} visible-toasts="{{visibleToasts}}"{{/visibleToasts}}{{#closeButton}} close-button{{/closeButton}}{{#richColors}} rich-colors{{/richColors}}{{#duration}} duration="{{duration}}"{{/duration}}></n-toast></script>
+            <script type="text/plain" data-format="scss">@use "src/components/toast/toast.tokens";
+@use "src/components/toast/toast";
+
+.toast-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{
+  "component": "Toast",
+  "properties": {
+    "position": "{{position}}",
+    "expand": "{{expand}}",
+    "visible-toasts": "{{visibleToasts}}",
+    "close-button": "{{closeButton}}",
+    "rich-colors": "{{richColors}}",
+    "duration": "{{duration}}",
+    "name": "{{name}}",
+    "portal": "{{portal}}",
+    "container-label": "{{containerLabel}}",
+    "hotkey": "{{hotkey}}",
+    "close-label": "{{closeLabel}}"
+  }
+}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Toast preview examples">
+            <section class="preview-table" aria-labelledby="toast-default-style-title">
+              <h4 id="toast-default-style-title" class="typography-title-16 preview-table__heading">Default style</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Toast default style preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="document.getElementById('demo-toast-default--toast-default-style').show({ heading: 'Event created', description: 'Monday, June 15 at 9:00.' })">Show toast</n-button><n-toast id="demo-toast-default--toast-default-style"></n-toast>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Toast default style properties">
+                      <div><dt>state=</dt><dd>default</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="toast" aria-labelledby="toast-toast-preview-title">
+              <h4 id="toast-toast-preview-title" class="typography-title-16 preview-table__heading">Toast</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Toast toast preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Default</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="document.getElementById('demo-toast-default--toast-toast-default-0').show({ heading: 'Event created', description: 'Monday, June 15 at 9:00.' })">Show toast</n-button><n-toast id="demo-toast-default--toast-toast-default-0"></n-toast>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="toast-api" aria-labelledby="toast-toast-api-preview-title">
+              <h4 id="toast-toast-api-preview-title" class="typography-title-16 preview-table__heading">Toast API</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Toast toast api preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Message tones</th>
+                    <td><div class="data-table__preview-items">
+                      <div style="display:flex;flex-wrap:wrap;gap:var(--spacing-8);"><n-button surface="outlined" onclick="document.getElementById('demo-toast-tones--toast-toast-api-tones-0').show({ heading: 'Saved', description: 'The component is ready.', messageTone: 'success' })">Success</n-button><n-button surface="outlined" onclick="document.getElementById('demo-toast-tones--toast-toast-api-tones-0').show({ heading: 'Check details', messageTone: 'warning' })">Warning</n-button><n-button surface="outlined" onclick="document.getElementById('demo-toast-tones--toast-toast-api-tones-0').show({ heading: 'Upload failed', messageTone: 'danger' })">Danger</n-button><n-button surface="outlined" onclick="document.getElementById('demo-toast-tones--toast-toast-api-tones-0').show({ heading: 'Heads up', messageTone: 'note' })">Note</n-button></div><n-toast id="demo-toast-tones--toast-toast-api-tones-0"></n-toast>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Action and cancel</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="document.getElementById('demo-toast-action--toast-toast-api-action-1').show({ heading: 'Moved', description: 'The component was moved to Drafts.', action: { label: 'Undo' }, cancel: { label: 'Dismiss' } })">Show action toast</n-button><n-toast id="demo-toast-action--toast-toast-api-action-1"></n-toast>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Promise</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="document.getElementById('demo-toast-promise--toast-toast-api-promise-2').promiseToast(new Promise(function (resolve) { setTimeout(resolve, 1600); }), { loading: 'Saving changes…', success: 'Changes saved', error: 'Could not save' })">Save with promise</n-button><n-toast id="demo-toast-promise--toast-toast-api-promise-2"></n-toast>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="options" aria-labelledby="toast-options-preview-title">
+              <h4 id="toast-options-preview-title" class="typography-title-16 preview-table__heading">Options</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Toast options preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Close button</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="document.getElementById('demo-toast-close--toast-options-close-button-0').show({ heading: 'Scheduled', description: 'Your job will run in the background.' })">Show toast</n-button><n-toast id="demo-toast-close--toast-options-close-button-0" close-button></n-toast>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Rich colors</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="document.getElementById('demo-toast-rich--toast-options-rich-colors-1').show({ heading: 'Saved', description: 'The component is ready.', messageTone: 'success' })">Show rich toast</n-button><n-toast id="demo-toast-rich--toast-options-rich-colors-1" rich-colors></n-toast>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Custom duration</th>
+                    <td><div class="data-table__preview-items">
+                      <div style="display:flex;flex-wrap:wrap;gap:var(--spacing-8);"><n-button surface="outlined" onclick="document.getElementById('demo-toast-duration--toast-options-duration-2').show({ heading: 'Gone in 1.5 seconds', duration: 1500 })">1.5s toast</n-button><n-button surface="outlined" onclick="document.getElementById('demo-toast-duration--toast-options-duration-2').show({ heading: 'Stays for 8 seconds', duration: 8000 })">8s toast</n-button></div><n-toast id="demo-toast-duration--toast-options-duration-2"></n-toast>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Persistent</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="document.getElementById('demo-toast-persistent--toast-options-persistent-3').show({ heading: 'Build finished', description: 'Stays until you dismiss it.', duration: Infinity })">Show persistent toast</n-button><n-toast id="demo-toast-persistent--toast-options-persistent-3" close-button></n-toast>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Expanded stack</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="var el = document.getElementById('demo-toast-expand--toast-options-expand-4'); el.show({ heading: 'First' }); el.show({ heading: 'Second' });">Show two toasts</n-button><n-toast id="demo-toast-expand--toast-options-expand-4" expand></n-toast>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="position" aria-labelledby="toast-position-preview-title">
+              <h4 id="toast-position-preview-title" class="typography-title-16 preview-table__heading">Position</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Toast position preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Top left</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="document.getElementById('demo-toast-tl--toast-position-position-top-left-0').show({ heading: 'Top left' })">Show toast</n-button><n-toast id="demo-toast-tl--toast-position-position-top-left-0" position="top-left"></n-toast>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Top center</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="document.getElementById('demo-toast-tc--toast-position-position-top-center-1').show({ heading: 'Top center' })">Show toast</n-button><n-toast id="demo-toast-tc--toast-position-position-top-center-1" position="top-center"></n-toast>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Top right</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="document.getElementById('demo-toast-tr--toast-position-position-top-right-2').show({ heading: 'Top right' })">Show toast</n-button><n-toast id="demo-toast-tr--toast-position-position-top-right-2" position="top-right"></n-toast>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bottom left</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="document.getElementById('demo-toast-bl--toast-position-position-bottom-left-3').show({ heading: 'Bottom left' })">Show toast</n-button><n-toast id="demo-toast-bl--toast-position-position-bottom-left-3" position="bottom-left"></n-toast>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bottom center</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="document.getElementById('demo-toast-bc--toast-position-position-bottom-center-4').show({ heading: 'Bottom center' })">Show toast</n-button><n-toast id="demo-toast-bc--toast-position-position-bottom-center-4" position="bottom-center"></n-toast>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bottom right</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="document.getElementById('demo-toast-br--toast-position-position-bottom-right-5').show({ heading: 'Bottom right' })">Show toast</n-button><n-toast id="demo-toast-br--toast-position-position-bottom-right-5" position="bottom-right"></n-toast>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Center</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="document.getElementById('demo-toast-c--toast-position-position-center-6').show({ heading: 'Center' })">Show toast</n-button><n-toast id="demo-toast-c--toast-position-position-center-6" position="center"></n-toast>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Right center</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="document.getElementById('demo-toast-rc--toast-position-position-right-center-7').show({ heading: 'Right center' })">Show toast</n-button><n-toast id="demo-toast-rc--toast-position-position-right-center-7" position="right-center"></n-toast>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Left center</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" onclick="document.getElementById('demo-toast-lc--toast-position-position-left-center-8').show({ heading: 'Left center' })">Show toast</n-button><n-toast id="demo-toast-lc--toast-position-position-left-center-8" position="left-center"></n-toast>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Toast relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Toast used in references">
+                      <a href="../patterns/search-dialog.html"><n-tag>Search Dialog</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="toast-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="toast-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Toast</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Stacked notifications with timed dismissal, gestures, promise states, and viewport positioning.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Toast API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>position</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>top-left</code></span> <span class="recipe-api__value"><code>top-center</code></span> <span class="recipe-api__value"><code>top-right</code></span> <span class="recipe-api__value"><code>bottom-left</code></span> <span class="recipe-api__value"><code>bottom-center</code></span> <span class="recipe-api__value" data-default><code>bottom-right</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>center</code></span> <span class="recipe-api__value"><code>right-center</code></span> <span class="recipe-api__value"><code>left-center</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>expand</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>visible-toasts</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>3</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>close-button</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>rich-colors</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>duration</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>4000</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>name</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>portal</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>container-label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Notifications</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>hotkey</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>altKey+KeyT</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>close-label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Close</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

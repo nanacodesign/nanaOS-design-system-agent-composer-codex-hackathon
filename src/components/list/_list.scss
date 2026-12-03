@@ -1,0 +1,843 @@
+// =============================================================================
+// List Component
+// =============================================================================
+
+@use "sass:list";
+@use "sass:map";
+@use "../../foundations/base/functions" as foundation;
+@use "../../capabilities/surface/container-style" as container-style;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/interaction/reorder-handle" as reorder-handle;
+@use "../../capabilities/interaction/dim-siblings" as dim-siblings;
+@use "../../capabilities/interaction/scroll-edge" as scroll-edge;
+@use "../../capabilities/surface/row-surface" as row-surface;
+@use "../../capabilities/control-size" as control-size;
+@use "../../capabilities/surface/state" as surface-state;
+@use "../../rules/focus-visible.rules" as *;
+@use "../../capabilities/size-context" as size-context;
+@use "../../capabilities/interaction/drop-place";
+
+n-list {
+  display: block;
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-full);
+}
+
+n-list[width="content"] {
+  inline-size: fit-content;
+}
+
+// Row icons follow the List text size, including public n-icon glyphs.
+@mixin list-icon-size($size) {
+  .list__item > :is(
+    .list__item-icon,
+    .list__item-end,
+    [data-content-slot="start-icon"],
+    [data-content-slot="end-icon"],
+    [data-list-content-slot="start-icon"],
+    [data-list-content-slot="end-icon"]
+  ) {
+    &:is(.icon),
+    > .icon,
+    > n-icon > .icon {
+      font-size: var(--dimension-#{$size});
+    }
+  }
+}
+
+@mixin list-text-size-14 {
+  .list__item-label:not(.typography-composition, [data-composition-role]) {
+    @include typography.body-14-style;
+  }
+
+  .list__item > :is([data-content-slot="meta"], [data-list-content-slot="meta"]):not(.typography-composition, [data-composition-role]) {
+    @include typography.label-12-style;
+  }
+}
+
+@mixin list-text-size-16 {
+  .list__item-label:not(.typography-composition, [data-composition-role]) {
+    @include row-surface.text;
+  }
+
+  .list__item > :is([data-content-slot="meta"], [data-list-content-slot="meta"]):not(.typography-composition, [data-composition-role]) {
+    @include typography.label-14-style;
+  }
+}
+
+@mixin list-text-size($size) {
+  @if $size == "14" { @include list-text-size-14; }
+  @else if $size == "18" { @include list-text-size-18; }
+  @else { @include list-text-size-16; }
+}
+
+// Sizes: each size group below emits three branches in place:
+// explicit `[data-size="N"]`, the omitted default 16 (also the base where
+// style queries are missing), and `@container style(--size-context: N)` for
+// an omitted List. Row geometry comes from the shared row-surface scale.
+$list-row-gap: ("14": var(--spacing-6), "16": var(--spacing-8), "18": var(--spacing-10));
+$list-compact-padding: ("14": var(--spacing-8), "16": var(--spacing-12), "18": var(--spacing-16));
+
+@mixin list-text-size-18 {
+  .list__item-label:not(.typography-composition, [data-composition-role]) {
+    @include typography.body-18-style;
+  }
+
+  .list__item > :is([data-content-slot="meta"], [data-list-content-slot="meta"]):not(.typography-composition, [data-composition-role]) {
+    @include typography.label-16-style;
+  }
+}
+
+@mixin list-row-foreground($row-selector, $foreground, $include-composition-slots: false) {
+  @include row-surface.foreground(
+    $row-selector,
+    $foreground,
+    ".list__item-label, .list__item-icon, .list__item-end, > :is([data-content-slot], [data-list-content-slot])",
+    "> :is(.list__item-icon, .list__item-end, [data-content-slot], [data-list-content-slot])",
+    $include-composition-slots
+  );
+}
+
+@mixin list-composition-foreground($row-selector, $title, $supporting, $eyebrow) {
+  #{$row-selector} .typography-composition :where(
+    [data-composition-role="display"],
+    [data-composition-role="headline"],
+    [data-composition-role="title"]
+  ):is(:not([data-composition-foreground]), [data-composition-foreground="default"]) {
+    color: $title;
+  }
+  #{$row-selector} .typography-composition :where(
+    [data-composition-role="body"],
+    [data-composition-role="mono"],
+    [data-composition-role="tag"],
+    [data-composition-role="avatar"],
+    [data-composition-role="icon"]
+  ):is(:not([data-composition-foreground]), [data-composition-foreground="default"]) {
+    color: $supporting;
+  }
+  #{$row-selector} .typography-composition [data-composition-role="label"]:is(:not([data-composition-foreground]), [data-composition-foreground="default"]) {
+    color: $eyebrow;
+  }
+  #{$row-selector} .typography-composition :where(
+    [data-composition-role="tag"],
+    [data-composition-role="avatar"],
+    [data-composition-role="icon"]
+  ):is(:not([data-composition-foreground]), [data-composition-foreground="default"]) :where(
+    .icon,
+    .tag,
+    n-icon,
+    .avatar,
+    n-avatar,
+    .avatar__fallback
+  ) {
+    color: $supporting;
+  }
+}
+
+@mixin list-emphasis($foreground, $composition-title: null, $composition-supporting: null, $composition-eyebrow: null) {
+  @include list-row-foreground(".list__item", $foreground);
+  @if $composition-title and $composition-supporting and $composition-eyebrow {
+    @include list-composition-foreground(
+      ".list__item",
+      $composition-title,
+      $composition-supporting,
+      $composition-eyebrow
+    );
+  }
+  @include row-surface.interaction-foreground(".list__item") using ($selector, $ink) {
+    @include list-row-foreground($selector, $ink, true);
+  }
+  @include list-composition-foreground(
+    ".list__item:is(:disabled, [disabled], [data-disabled], [aria-disabled='true'])",
+    var(--state-disabled-foreground),
+    var(--state-disabled-foreground),
+    var(--state-disabled-foreground)
+  );
+}
+
+@include reorder-handle.handle(".list__reorder-handle");
+@include reorder-handle.visibility(":where(.list, n-list)", ".list__item", ".list__reorder-handle");
+@include reorder-handle.inactive(":where(.list, n-list)", ".list__reorder-handle");
+@include reorder-handle.leading-slot(
+  ":is(.list, n-list)",
+  ".list__item",
+  ".list__reorder-handle",
+  $layout: grid
+);
+
+.list {
+  display: grid;
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-full);
+  overflow: hidden;
+  @include control-size.rectangle-radius("16");
+  @include list-text-size-16;
+  @include list-icon-size("16");
+  @include container-style.container("transparent");
+
+  &:not([data-container-surface]) {
+    @include container-style.treatment("outlined");
+  }
+}
+
+.list {
+  @include size-context.branches($default: "16") using ($size) {
+    &:not([data-radius]) {
+      @include control-size.rectangle-radius($size);
+    }
+  }
+}
+
+@include reorder-handle.visible-frame(".list");
+@include reorder-handle.visible-frame("n-list", ".list");
+
+// Every value whose rows move drops the container clip so the held row's ring
+// and the left-edge affordance are not sliced at the rows' left/right edges. overflow:
+// visible removes the clip that normally rounds the first/last row backgrounds,
+// so round those outer corners back to the parent shape (inherit tracks the
+// container radius the user can adjust). Count rows only: the reorder status
+// live region follows the last row, so plain :last-child misses it.
+.list[data-reorder-handle="invisible"],
+n-list[reorder-handle="invisible"] .list,
+.list[data-reorder-handle="auto-hide"],
+n-list[reorder-handle="auto-hide"] .list,
+.list[data-reorder-handle="visible"],
+n-list[reorder-handle="visible"] .list {
+  .list__item:nth-child(1 of .list__item) {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+  .list__item:nth-last-child(1 of .list__item) {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+}
+
+// How the handle shows (auto-hide hides it at rest, visible keeps it in view,
+// both in the same leading slot) lives in the shared reorder-handle capability
+// (`visibility` and `leading-slot` above), so List, Table, Tree and worksheet
+// rows are guaranteed identical. List only keeps the container glue (drop the
+// clip so a held row's ring is not sliced).
+
+.list[data-width="content"] {
+  inline-size: fit-content;
+}
+
+.list {
+  @include size-context.branches($default: "16") using ($size) {
+    @include list-text-size($size);
+
+    .list__item {
+      @include row-surface.geometry($size);
+
+      min-block-size: var(--target-size-32);
+      gap: map.get($list-row-gap, $size);
+    }
+  }
+}
+
+.list__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  gap: var(--spacing-8);
+  align-items: center;
+  min-inline-size: var(--dimension-0);
+  @include row-surface.geometry("16");
+  // List rows fit their trimmed text and accessories above the activation
+  // floor; shared Table/Worksheet track minimums do not constrain List.
+  min-block-size: var(--target-size-32);
+  border: 0;
+  @include row-surface.divider(block-start, solid);
+
+  border-radius: var(--border-radius-0);
+  background: transparent;
+  color: var(--foreground-default);
+  text-align: start;
+  text-decoration: none;
+  appearance: none;
+  cursor: default;
+  transition:
+    background-color var(--enter-200),
+    border-color var(--enter-200),
+    opacity var(--enter-200);
+  // List-specific focus ring. The shared ring sits one offset OUTSIDE the box,
+  // which reads 1-2px larger than these full-bleed rows and overlaps neighbours.
+  // Inset it by its own width so the ring's outer edge hugs the row exactly.
+  @include focus-ring-when-keyboard {
+    &:focus-visible {
+      outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+      outline-offset: calc(var(--focus-ring-width) * -1);
+    }
+  }
+
+  &:focus:not(:focus-visible) {
+    // a11y-focus: pointer-only suppression; keyboard focus keeps the inset ring.
+    outline: none;
+  }
+}
+
+.list__item:where(a[href], button):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"])) {
+  cursor: pointer;
+}
+
+// Compact changes row padding independently of text and accessory size.
+// Content determines row height above the same activation floor in both modes.
+.list[data-compact] .list__item {
+  padding: var(--spacing-12);
+}
+
+.list {
+  @include size-context.branches($default: "16") using ($size) {
+    &[data-compact] .list__item {
+      padding: map.get($list-compact-padding, $size);
+    }
+  }
+}
+
+// Commands placed beside Radio List options keep the same component-owned
+// row rhythm. This opt-in takes precedence over the compact padding ladder.
+.list[data-choice] {
+  @include row-surface.choice-group;
+}
+
+.list[data-choice] .list__item,
+.list[data-choice][data-size] .list__item,
+.list[data-choice]:not([data-size]) .list__item {
+  @include row-surface.choice-geometry;
+
+  gap: var(--spacing-8);
+}
+
+.list__item:first-child {
+  border-block-start: 0;
+}
+
+.list[data-divider-style="dashed"] .list__item {
+  @include row-surface.divider(block-start, dashed);
+}
+
+.list[data-divider-style="none"] .list__item {
+  border-block-start: 0;
+}
+
+// hoverEffects: fill paints the hover plane. Lists without data-hover-effects
+// (class-only markup) keep it; a list whose effects omit fill does not. The
+// transient data-highlighted navigation state paints in every list.
+.list__item:where(a[href], button):where(:hover, .is-hover):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"])):not(:where(.list[data-hover-effects]:not([data-hover-effects~="fill"]) *)),
+.list__item:where([data-highlighted]):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"])) {
+  @include surface-state.hover;
+}
+
+.list__item:where(a[href], button):where(:active):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"])),
+.list__item:where(.is-active):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"])) {
+  @include surface-state.pressing;
+}
+
+// dimSiblings, through the shared Dim Siblings capability: while
+// one enabled interactive row is hovered, or any row holds keyboard focus,
+// every other row falls back to the dim opacity. Leaving the list restores
+// every row; opacity follows the row's --enter-200 transition.
+$list-live-hover: dim-siblings.$hover;
+$list-dim-root: '.list:is([data-dim-siblings="50"], [data-dim-siblings="30"])';
+// A Hover Card owns its trigger before and after hydration. Only a direct
+// host's trigger belongs to this List; popup content and nested Lists do not.
+$list-trigger-paths: '.list__item[slot="trigger"]', '.hover-card > .list__item[slot="trigger"]';
+$list-row-paths: ('.list__item',);
+@each $trigger in $list-trigger-paths {
+  $list-row-paths: list.append($list-row-paths, 'n-hover-card > #{$trigger}', comma);
+}
+$list-dim-items: ();
+@each $row in $list-row-paths {
+  $list-dim-items: list.append($list-dim-items, '> #{$row}', comma);
+}
+
+// A row's lower divider is the next row's border-block-start, so dimming the
+// next row would fade the live row's lower edge. Each row keeps a transparent
+// copy of that divider on ::after; a live row paints it at full strength and
+// the next row's own divider steps aside, so both edges stay at full contrast.
+@mixin -dim-divider {
+  content: "";
+  position: absolute;
+  inset-inline: var(--spacing-0);
+  inset-block-start: var(--container-full);
+  @include row-surface.divider(block-start, solid);
+
+  border-block-start-color: transparent;
+  pointer-events: none;
+  transition: border-color var(--enter-200);
+}
+
+#{$list-dim-root} > .list__item:where(:not(:nth-last-child(1 of .list__item, n-hover-card)))::after {
+  @include -dim-divider;
+}
+@each $trigger in $list-trigger-paths {
+  #{$list-dim-root} > n-hover-card:where(:not(:nth-last-child(1 of .list__item, n-hover-card))) > #{$trigger}::after {
+    @include -dim-divider;
+  }
+}
+@each $row in $list-row-paths {
+  #{$list-dim-root}[data-divider-style="dashed"] > #{$row}::after {
+    border-block-start-style: dashed;
+  }
+  #{$list-dim-root}:where([data-divider-style="none"]) > #{$row}::after {
+    content: none;
+  }
+}
+@include dim-siblings.dim($list-dim-root, $list-dim-items) using ($live) {
+  @each $row in $list-row-paths {
+    #{$list-dim-root} > #{$row}#{$live}::after {
+      border-block-start-color: var(--border-a20);
+    }
+  }
+}
+// The next divider belongs to the next collection child, even when either
+// row has a Hover Card wrapper. A row or a Hover Card is found by its own
+// state; that the state is keyboard focus or the pointer on an owned row is
+// read from the list (the Dim Siblings values), so focus or the pointer in a
+// Hover Card's popup does not count. Focus is in one place and the pointer
+// on one path, so the list's child that holds it is the live one. A :has()
+// on that child styled its sibling.
+@mixin -next-divider($pointer: false) {
+  $row-live: ':focus-visible';
+  @if $pointer { $row-live: ':is(#{$list-live-hover}, :focus-visible)'; }
+  @each $row in $list-row-paths {
+    #{$list-dim-root} > .list__item#{$row-live} + #{$row} {
+      border-block-start-color: transparent;
+    }
+  }
+  @container style(--_dim-siblings-focus: visible) {
+    @each $row in $list-row-paths {
+      #{$list-dim-root} > .list__item:focus-within + #{$row},
+      #{$list-dim-root} > n-hover-card:focus-within + #{$row} {
+        border-block-start-color: transparent;
+      }
+    }
+  }
+  @if $pointer {
+    @container style(--_dim-siblings-hover: present) {
+      @each $row in $list-row-paths {
+        #{$list-dim-root} > n-hover-card:hover + #{$row} {
+          border-block-start-color: transparent;
+        }
+      }
+    }
+  }
+}
+@media (hover: hover) { @include -next-divider(true); }
+@media (hover: none) { @include -next-divider; }
+
+// hoverEffects: media-zoom. A hovered enabled row enlarges the visual inside
+// its Media frame by --interaction-media-hover-scale; the frame clips at its
+// own radius, so the row, the frame, and the hairline keep their geometry
+// (Card's media-zoom on a row). Pressing releases it. Reduced motion resolves
+// the scale to 1 in the motion policy.
+$list-zoom-root: '.list[data-hover-effects~="media-zoom"]';
+
+#{$list-zoom-root} .list__item .media__frame {
+  overflow: clip;
+}
+
+#{$list-zoom-root} .list__item .media__frame > * {
+  scale: 1;
+  transition: scale var(--exit-200);
+}
+
+@media (hover: hover) {
+  #{$list-zoom-root} .list__item#{$list-live-hover} .media__frame > * {
+    scale: var(--interaction-media-hover-scale);
+    transition: scale var(--enter-200);
+  }
+}
+
+#{$list-zoom-root} .list__item:where(a[href], button):active .media__frame > * {
+  scale: 1;
+  transition: scale var(--enter-150);
+}
+
+// mediaTone: grayscale. Row Media frames rest grey, so a list of pictures
+// reads as one set, and a row regains its colour while hovered or holding
+// keyboard focus. grayscale(0) keeps the same filter, so the colour fades in
+// instead of snapping (the Card and Gallery mediaTone rule). A row is its own
+// link, so pointer focus left by a click does not hold the colour.
+.list[data-media-tone="grayscale"] .list__item .media__frame {
+  filter: grayscale(var(--interaction-media-rest-grayscale));
+  transition: filter var(--exit-200);
+}
+
+// A row that holds keyboard focus inside it says so once, and its frames
+// read that through a style query.
+.list[data-media-tone="grayscale"] .list__item:has(:focus-visible) {
+  --_list-item-focus: visible;
+}
+
+.list[data-media-tone="grayscale"] .list__item:focus-visible .media__frame {
+  filter: grayscale(0);
+  transition: filter var(--enter-200);
+}
+
+@container style(--_list-item-focus: visible) {
+  .list[data-media-tone="grayscale"] .list__item .media__frame {
+    filter: grayscale(0);
+    transition: filter var(--enter-200);
+  }
+}
+
+@media (hover: hover) {
+  .list[data-media-tone="grayscale"] .list__item:hover .media__frame {
+    filter: grayscale(0);
+    transition: filter var(--enter-200);
+  }
+}
+
+.list__item:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"]) {
+  @include surface-state.disabled-fill;
+  @include surface-state.disabled-foreground;
+
+  cursor: not-allowed;
+}
+
+.list__sortable-status {
+  position: absolute;
+  inline-size: var(--dimension-1);
+  block-size: var(--dimension-1);
+  margin: var(--spacing-0);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.list__item-label {
+  color: currentColor;
+  overflow-wrap: anywhere;
+}
+
+// A supplied Text Composition owns its grid layout. The components layer
+// must not override that semantic layout in the published layered bundle.
+.list__item-label:not(.typography-composition) {
+  display: block;
+}
+
+// truncate: each standalone label or Text Composition slot keeps to one line
+// and ends in an ellipsis, or fades its end where n-list marks it as running
+// past the row (Scroll Edge text edge). The clip margin keeps the ascenders and
+// descenders a trimmed Text Composition paints outside its line box.
+.list[data-truncate="ellipsis"] :where(
+  .list__item-label:not(.typography-composition),
+  .typography-composition [data-composition-role]
+) {
+  @include scroll-edge.text-ellipsis;
+}
+
+.list[data-truncate="fade"] :where(
+  .list__item-label:not(.typography-composition),
+  .typography-composition [data-composition-role]
+) {
+  @include scroll-edge.text-fade;
+}
+
+.list__item-icon.icon {
+  align-self: center;
+  justify-self: start;
+  color: currentColor;
+}
+
+.list__item-end {
+  align-self: center;
+  justify-self: end;
+  color: currentColor;
+}
+
+.list__item > :is([data-content-slot="meta"], [data-list-content-slot="meta"]):not(.typography-composition, [data-composition-role]) {
+  text-box: trim-both cap alphabetic;
+}
+
+@each $size in ("14", "16", "18") {
+  :is(.list[data-size="#{$size}"], n-list[size="#{$size}"]) {
+    @include list-icon-size($size);
+  }
+}
+
+// The omitted rendered root and the omitted pre-upgrade host share one guard.
+:is(.list:not([data-size]), n-list:not([size])) {
+  @include size-context.omitted($omitted: "") using ($size) {
+    @include list-icon-size($size);
+  }
+}
+
+.list :where(.typography-composition) {
+  align-content: start;
+  max-inline-size: none;
+}
+
+.list[data-width="full"] :where(
+  .list__item-label:not(.typography-composition),
+  .typography-composition
+) {
+  inline-size: var(--container-full);
+  max-inline-size: none;
+}
+
+.list .typography-composition :where([data-composition-role]) {
+  text-box: trim-both cap alphabetic;
+}
+
+.list[data-emphasis="base"] {
+  @include list-emphasis(
+    var(--foreground-default),
+    var(--foreground-default),
+    var(--foreground-default),
+    var(--foreground-default)
+  );
+}
+
+.list[data-emphasis="dim1"] {
+  @include list-emphasis(
+    var(--foreground-dim1),
+    var(--foreground-dim1),
+    var(--foreground-dim1),
+    var(--foreground-dim1)
+  );
+}
+
+.list[data-emphasis="dim2"] {
+  @include list-emphasis(
+    var(--foreground-dim2), var(--foreground-dim2),
+    var(--foreground-dim2), var(--foreground-dim2)
+  );
+}
+
+.list[data-emphasis="dim3"] {
+  // a11y-contrast: dim3 is the fourth readable emphasis rung on default through dim3 surfaces.
+  @include list-emphasis(
+    var(--foreground-dim3), var(--foreground-dim3),
+    var(--foreground-dim3), var(--foreground-dim3)
+  );
+}
+
+// A row icon is never darker than --foreground-dim1: it takes
+// dim1, or the row text's tone when that is dimmer (a dim2 or dim3 List at
+// rest), and stops at dim1 when the row text lifts on hover, press or current.
+// Brand Lists keep their ink; disabled rows take the disabled paint.
+// a11y-contrast: a row icon is decorative beside the row text, at dim1 to dim3.
+@each $emphasis, $icon in ("base": "dim1", "dim1": "dim1", "dim2": "dim2", "dim3": "dim3") {
+  .list[data-emphasis="#{$emphasis}"]:not([data-appearance="brand"]) .list__item:not(:is(:disabled, [disabled], [data-disabled], [aria-disabled="true"])) > .list__item-icon {
+    color: var(--foreground-#{$icon});
+  }
+}
+
+@each $emphasis in ("dim2", "dim3") {
+  .list[data-emphasis="#{$emphasis}"]:not([data-appearance="brand"]) .list__item:not(:is(:disabled, [disabled], [data-disabled], [aria-disabled="true"])):is(:where(a[href], button):is(:hover, .is-hover, :active), [data-highlighted], .is-active, [aria-current]:not([aria-current="false"])) > .list__item-icon {
+    color: var(--foreground-dim1);
+  }
+}
+
+// Disabled paint applies after emphasis so row content and visual accessories
+// stay disabled together; divider and container geometry remain independent.
+@include list-row-foreground(
+  ".list .list__item:where(:disabled, [disabled], [data-disabled], [aria-disabled='true'])",
+  var(--state-disabled-foreground),
+  true
+);
+
+.list[data-radius="0"] {
+  @include row-surface.radius("0");
+}
+
+.list[data-radius="8"] {
+  @include row-surface.radius("8");
+}
+
+.list[data-radius="16"] {
+  @include row-surface.radius("16");
+}
+
+.list[data-radius="24"] {
+  @include row-surface.radius("24");
+}
+
+.list[data-radius="32"] {
+  @include row-surface.radius("32");
+}
+
+.list[data-radius="800"] {
+  @include row-surface.radius("800");
+}
+
+// Rows that stand apart (a transparent container, no divider) each carry the List
+// corner, so every row's hover plane is rounded, not only the first and last
+// where a frame would clip them. An omitted border-radius follows size, 6/8/8;
+// an explicit one takes the rules below.
+.list[data-container-surface="transparent"][data-divider-style="none"]:not([data-radius]) .list__item {
+  @include control-size.rectangle-radius("16");
+}
+
+.list {
+  @include size-context.branches($default: "16") using ($size) {
+    &[data-container-surface="transparent"][data-divider-style="none"]:not([data-radius]) .list__item {
+      @include control-size.rectangle-radius($size);
+    }
+  }
+}
+
+.list[data-container-surface="transparent"][data-divider-style="none"][data-radius="0"] .list__item {
+  @include row-surface.radius("0");
+}
+
+.list[data-container-surface="transparent"][data-divider-style="none"][data-radius="8"] .list__item {
+  @include row-surface.radius("8");
+}
+
+.list[data-container-surface="transparent"][data-divider-style="none"][data-radius="16"] .list__item {
+  @include row-surface.radius("16");
+}
+
+.list[data-container-surface="transparent"][data-divider-style="none"][data-radius="24"] .list__item {
+  @include row-surface.radius("24");
+}
+
+.list[data-container-surface="transparent"][data-divider-style="none"][data-radius="32"] .list__item {
+  @include row-surface.radius("32");
+}
+
+.list[data-container-surface="transparent"][data-divider-style="none"][data-radius="800"] .list__item {
+  @include row-surface.radius("800");
+}
+
+:where(.list[data-accessory="start"]) .list__item:has(> .list__item-icon) {
+  grid-template-columns: max-content minmax(var(--dimension-0), var(--track-1fr));
+}
+
+:where(.list[data-accessory="end"]) .list__item:has(> :is(.list__item-icon, .list__item-end)) {
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr)) max-content;
+}
+
+:where(.list[data-accessory="both"]) .list__item:has(> :is(.list__item-icon, .list__item-end)) {
+  grid-template-columns: max-content minmax(var(--dimension-0), var(--track-1fr)) max-content;
+}
+
+:where(.list[data-accessory="end"]) .list__item-icon.icon {
+  justify-self: end;
+}
+
+:where(.list[data-accessory="both"]) .list__item-icon.icon:last-child {
+  justify-self: end;
+}
+
+// Rows center all direct slots by default. Explicit start/end controls work
+// for both named content slots and the accessory anatomy.
+@each $alignment in (start, end) {
+  :where(
+    .list[data-start-accessory-vertical-align="#{$alignment}"],
+    n-list[start-accessory-vertical-align="#{$alignment}"]
+  ) .list__item > :is(
+    [data-content-slot="start-icon"],
+    [data-content-slot="avatar"],
+    [data-content-slot="start-tag"]
+  ),
+  :where(.list[data-start-accessory-vertical-align="#{$alignment}"]:is([data-accessory="start"], [data-accessory="both"])) .list__item > .list__item-icon.icon:first-child {
+    align-self: $alignment;
+  }
+  :where(
+    .list[data-end-accessory-vertical-align="#{$alignment}"],
+    n-list[end-accessory-vertical-align="#{$alignment}"]
+  ) .list__item > :is(
+    .list__item-end,
+    [data-content-slot="end-icon"],
+    [data-content-slot="end-tag"],
+    [data-content-slot="meta"]
+  ),
+  :where(.list[data-end-accessory-vertical-align="#{$alignment}"]:is([data-accessory="end"], [data-accessory="both"])) .list__item > .list__item-icon.icon:last-child {
+    align-self: $alignment;
+  }
+}
+
+.list[data-container-surface="transparent"] {
+  overflow: visible;
+}
+
+// Consumer visibility and authored nodes stay intact when optional content is
+// excluded. Explicit composition must also override accessory :has() grid rails.
+n-list [data-content-slot-hidden] {
+  display: none !important;
+}
+
+.list .list__item[data-content-accessory="none"] {
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+}
+
+.list .list__item[data-content-accessory="start"] {
+  grid-template-columns: max-content minmax(var(--dimension-0), var(--track-1fr));
+}
+
+.list .list__item[data-content-accessory="end"] {
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr)) max-content;
+}
+
+.list .list__item[data-content-accessory="both"] {
+  grid-template-columns: max-content minmax(var(--dimension-0), var(--track-1fr)) max-content;
+}
+
+// A shown reorder handle (auto-hide or visible) owns an additional leading track.
+.list:is([data-reorder-handle="auto-hide"], [data-reorder-handle="visible"]) .list__item[data-content-accessory="none"]:has(> .list__reorder-handle) {
+  grid-template-columns: var(--dimension-20) minmax(var(--dimension-0), var(--track-1fr));
+}
+
+.list:is([data-reorder-handle="auto-hide"], [data-reorder-handle="visible"]) .list__item[data-content-accessory="start"]:has(> .list__reorder-handle) {
+  grid-template-columns: var(--dimension-20) max-content minmax(var(--dimension-0), var(--track-1fr));
+}
+
+.list:is([data-reorder-handle="auto-hide"], [data-reorder-handle="visible"]) .list__item[data-content-accessory="end"]:has(> .list__reorder-handle) {
+  grid-template-columns: var(--dimension-20) minmax(var(--dimension-0), var(--track-1fr)) max-content;
+}
+
+.list:is([data-reorder-handle="auto-hide"], [data-reorder-handle="visible"]) .list__item[data-content-accessory="both"]:has(> .list__reorder-handle) {
+  grid-template-columns: var(--dimension-20) max-content minmax(var(--dimension-0), var(--track-1fr)) max-content;
+}
+
+$brand-list-feedback: '.list[data-appearance="brand"] > .list__item:where([data-highlighted], .is-active, a[href]:active, button:active):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"]))';
+$brand-list-hover: '.list[data-appearance="brand"] > .list__item:where(a[href], button):where(:hover, .is-hover):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"]))';
+
+// Brand rows keep the neutral hover/pressed planes; the Brand scope swaps
+// their state tokens. Only the row ink changes here.
+@include list-row-foreground($brand-list-feedback, var(--brand-color-ink), true);
+
+@media (hover: hover) {
+  @include list-row-foreground($brand-list-hover, var(--brand-color-ink), true);
+}
+
+// Choice descriptions use the same interaction emphasis as Radio List.
+.list[data-choice] > .list__item:where([data-highlighted], .is-active, a[href]:active, button:active):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"])) .typography-composition [data-composition-foreground="dim3"] {
+  color: var(--foreground-dim1);
+}
+
+@media (hover: hover) {
+  .list[data-choice] > .list__item:where(a[href], button):where(:hover, .is-hover):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"])) .typography-composition [data-composition-foreground="dim3"] {
+    color: var(--foreground-dim1);
+  }
+}
+
+// fold: headline. The List measures its own inline size, and below 600px each
+// row keeps the first child of its Text Composition (the headline line, or the
+// title of a flat composition) and loses the lines after it and its Media
+// frame, so an index that shows a summary and a picture per row on a desktop
+// reads as a list of titles on a phone. Start and end slots stay. The container
+// is declared only with the fold, because inline-size containment would
+// collapse a width=content List to nothing; the fold needs width=full.
+.list[data-fold="headline"]:not([data-width="content"]) {
+  container: list / inline-size;
+}
+
+@container list (inline-size < #{foundation.breakpoint("600")}) {
+  .list[data-fold="headline"] .list__item :is(
+    .typography-composition > :not(:first-child),
+    .media,
+    n-media
+  ) {
+    display: none;
+  }
+}
+
+// The dots of the line where a held row lands: the List's drop-dot, reflected on its host; Reorder List and Repeater pass theirs to the List they hold (Drop place).
+@include drop-place.dot-style("n-list");

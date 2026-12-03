@@ -1,0 +1,124 @@
+// =============================================================================
+// nanaOS — Main Entry Point
+//
+// Build order: base → primitives → semantics → (rules ∥ capabilities) → components
+// Layer dependency: each layer references ONLY layers below it.
+//
+// Usage:
+//   npm run build      → generated/dist/nanaos.min.css (production)
+//   npm run build:dev  → generated/dist/nanaos.css (development)
+//   npm run watch      → auto-rebuild on change
+// =============================================================================
+
+// ── All @use declarations first (SCSS requirement) ──────────────────────────
+
+// Base
+@use "foundations/base/font-face";
+@use "foundations/base/reset" as reset;
+@use "foundations/base/interaction-defaults" as interaction;
+
+// Primitives (emit :root CSS custom properties)
+@use "foundations/primitives/size/size";
+@use "foundations/primitives/opacity/opacity";
+@use "foundations/primitives/color/hsl";
+@use "foundations/primitives/color/oklch";
+@use "foundations/primitives/color/brand" as primitive-brand;
+// Aliased to avoid namespace collision with `as typography` (semantic) below.
+// Loaded for its `:root` side effects; namespace itself is not referenced.
+@use "foundations/primitives/typography/typography" as primitive-typography;
+@use "foundations/primitives/layers/layers";
+@use "foundations/primitives/motion" as primitive-motion;
+
+// Rules (emit-at-root rules — color-scheme maps :root[data-theme] → light-dark())
+@use "rules/color-scheme.rules" as color-scheme-rule;
+// Surface elevation — data-surface auto-leveling via @layer.
+@use "rules/surface-elevation.rules" as surface-elevation-rule;
+// Focus visible — keyboard-only ring mixins (no CSS). The global pointer-
+// modality suppressor is a separate rule module so only rules entries emit
+// it; the package keeps it in nanaos.rules below components.
+@use "rules/focus-visible.rules" as focus-visible-rule;
+@use "rules/focus-modality.rules" as focus-modality-rule;
+
+// Semantics (emit :root semantic mappings)
+@use "foundations/semantics/color/foreground";
+@use "foundations/semantics/color/syntax";
+@use "foundations/semantics/color/spectrum";
+@use "foundations/semantics/color/background";
+@use "foundations/semantics/color/border";
+@use "foundations/semantics/color/status";
+@use "foundations/semantics/color/diff";
+@use "foundations/semantics/color/writing";
+@use "foundations/semantics/color/chart";
+@use "foundations/semantics/color/action";
+@use "foundations/semantics/color/brand";
+@use "foundations/semantics/color/brand-scope" as brand-scope;
+// glass: placeholder — not yet implemented in Figma
+@use "foundations/semantics/typography/default" as typography;
+@use "foundations/semantics/typography/text-composition/index" as text-composition;
+@use "foundations/semantics/dimension/dimension";
+@use "foundations/semantics/spacing/spacing";
+@use "foundations/semantics/lane/lane";
+@use "foundations/semantics/container/container";
+@use "foundations/semantics/track/track";
+@use "foundations/semantics/shape/shape";
+@use "foundations/semantics/target-size/target-size";
+@use "foundations/semantics/breakpoints/breakpoints";
+// Size context: --size-context registration and the region rule.
+@use "foundations/semantics/size-context/index" as size-context;
+@use "foundations/semantics/blur/blur";
+@use "foundations/semantics/shadow/shadow" as semantic-shadow;
+@use "foundations/semantics/surface/container-style";
+@use "foundations/semantics/interaction/focus";
+@use "foundations/semantics/interaction/marquee";
+@use "foundations/semantics/interaction/states";
+@use "foundations/semantics/interaction/feedback" as interaction-feedback;
+@use "foundations/semantics/motion" as semantic-motion;
+@use "foundations/semantics/accessibility/reduced-motion";
+@use "capabilities/media/frame" as media-frame;
+// Media Scrim (contract: nanaos.media-scrim) — authored as plain CSS so
+// the published standalone export can ship the exact same bytes. The file
+// carries its own `@layer nanaos.tokens` / `@layer nanaos.capabilities`
+// blocks, so it is loaded at top level and never wrapped by a layer entry.
+@use "capabilities/media/media-scrim.css";
+@use "capabilities/interaction/global-focus-ring.css";
+@use "capabilities/motion/selection-glide" as selection-glide;
+@use "capabilities/motion/transitions";
+@use "capabilities/interaction/animated-toggle-icon";
+
+// Components — every component via the single barrel (src/components/_index.scss).
+// Both this dev bundle and the published `_layers/components.scss` read this one
+// list, so they cannot drift.
+@use "components/index";
+
+// Patterns — compiled pattern CSS via the single barrel (src/patterns/_index.scss).
+// Read by both this dev bundle and the published `_layers/patterns.scss`. Top of
+// the cascade: patterns compose components + capabilities. Templates, the layer
+// above, ship their own placement CSS and add nothing to this bundle.
+@use "patterns/index" as patterns;
+// Generated boundary rule: a participant\'s explicit size sets --size-context.
+@use "capabilities/size-context/participants.generated";
+
+// ── CSS output ──────────────────────────────────────────────────────────────
+
+// Apply global reset
+@include reset.reset;
+
+// Emit `.typography-*` utility classes. In the published bundle these
+// declarations live at the tokens layer entry so the `.typography-*` rules land in `nanaos.tokens` and
+// do not leak into the `nanaos.components` cascade layer when components @use
+// the typography module for individual style mixins.
+
+@include interaction.interaction-defaults;
+
+// Utility classes (.typography-display-*, .typography-body-*, etc.)
+// Emitted from the `$utilities` map in
+// src/foundations/semantics/typography/_default.scss. Both this entry and
+// the other one include the same mixin, so the two cannot drift apart.
+@include typography.utilities;
+
+// Address-backed Text Composition runtime (.typography-composition).
+@include text-composition.text-composition;
+
+// Media frame ratio presets (.media-frame, .media-frame--ratio-16-9, etc.)
+@include media-frame.media-frames;
+@include selection-glide.utilities;

@@ -1,0 +1,23 @@
+// =============================================================================
+// Interaction Semantics — Selection Marquee
+//
+// The rectangle a press dragged across a collection draws while it selects
+// (the Selection Gestures capability). It fills the area it covers with a
+// translucent tint of its colour and edges it with that colour, so the area
+// reads as "being selected" while the items under it stay in sight.
+//
+// blue is the System blue of the focus ring: it stays blue inside a Brand
+// scope, as focus does. gray is a neutral tint. The marquee's third colour,
+// brand, is no token here: a Brand scope restates --brand-color-primary on its
+// own element, and a token resolved on :root would keep the System blue, so the
+// marquee reads --brand-color-primary where it is drawn.
+//
+// light-dark() pairs: (light, dark) — resolved via color-scheme where used.
+// =============================================================================
+
+:root {
+  --state-marquee-blue:            light-dark(var(--blue-63), var(--blue-79));
+  --state-marquee-blue-background: color-mix(in oklab, var(--state-marquee-blue) var(--opacity-12), transparent);
+  --state-marquee-gray:            light-dark(var(--neutral-52), var(--neutral-78));
+  --state-marquee-gray-background: color-mix(in oklab, var(--state-marquee-gray) var(--opacity-12), transparent);
+}

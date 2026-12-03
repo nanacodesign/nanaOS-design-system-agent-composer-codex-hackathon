@@ -1,0 +1,297 @@
+{
+  "_generated": "Generated from src/components/pane-trigger/pane-trigger.recipe.ts. Do not edit by hand.",
+  "name": "Pane Trigger",
+  "tag": "n-pane-trigger",
+  "description": "A disclosure button whose pane column stays filled while its panel is open.",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "Toggle pane",
+      "description": "Accessible name describing the controlled pane."
+    },
+    {
+      "name": "open",
+      "attribute": "open",
+      "type": "boolean",
+      "default": false,
+      "description": "Actual pane visibility. Fills the column and sets aria-expanded when true."
+    },
+    {
+      "name": "controls",
+      "attribute": "controls",
+      "type": "string",
+      "default": "",
+      "description": "ID of the controlled pane, forwarded to the native button as aria-controls."
+    },
+    {
+      "name": "side",
+      "attribute": "side",
+      "type": [
+        "start",
+        "end"
+      ],
+      "default": "start",
+      "description": "The edge the pane stands at, in the reading direction: start is the left in a left-to-right page and the right in a right-to-left one. The drawn column follows it."
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "32",
+        "48"
+      ],
+      "default": "32",
+      "description": "Control target size in CSS pixels."
+    },
+    {
+      "name": "shape",
+      "attribute": "shape",
+      "type": [
+        "rectangle",
+        "round"
+      ],
+      "default": "rectangle",
+      "description": "Hover and active background shape. rectangle keeps the rounded square; round makes it circular."
+    }
+  ],
+  "slots": {},
+  "tokens": {},
+  "states": [
+    "open",
+    "hover",
+    "active",
+    "focus-visible"
+  ],
+  "variants": {
+    "side": [
+      "start",
+      "end"
+    ],
+    "size": [
+      "32",
+      "48"
+    ],
+    "shape": [
+      "rectangle",
+      "round"
+    ]
+  },
+  "defaults": {
+    "label": "Toggle pane",
+    "controls": "",
+    "side": "start",
+    "size": "32",
+    "shape": "rectangle"
+  },
+  "capabilities": {
+    "motion": {
+      "enter": {
+        "hook": "presence-attr",
+        "semantic": "enter-300"
+      },
+      "exit": {
+        "hook": "presence-attr",
+        "semantic": "exit-300"
+      },
+      "reducedMotion": "instant"
+    },
+    "interaction": {
+      "nativeControl": "button",
+      "focus": [
+        "focus-visible"
+      ],
+      "runtime": "Native click toggles open and emits pane-trigger-change; the consumer synchronizes pane visibility."
+    }
+  },
+  "examples": {
+    "default": {
+      "title": "Closed",
+      "html": "<button class=\"pane-trigger\" type=\"button\" aria-label=\"Toggle pane\" aria-expanded=\"false\"><span class=\"animated-toggle-icon\" aria-hidden=\"true\"></span></button>",
+      "webComponentHtml": "<n-pane-trigger></n-pane-trigger>"
+    },
+    "open": {
+      "title": "Open",
+      "html": "<button class=\"pane-trigger\" type=\"button\" aria-label=\"Toggle pane\" aria-expanded=\"true\"><span class=\"animated-toggle-icon\" aria-hidden=\"true\"></span></button>",
+      "webComponentHtml": "<n-pane-trigger open></n-pane-trigger>"
+    },
+    "start": {
+      "title": "start",
+      "html": "<button class=\"pane-trigger\" type=\"button\" data-side=\"start\" aria-label=\"Toggle navigation\" aria-expanded=\"true\"><span class=\"animated-toggle-icon\" aria-hidden=\"true\"></span></button>",
+      "webComponentHtml": "<n-pane-trigger label=\"Toggle navigation\" open></n-pane-trigger>"
+    },
+    "end": {
+      "title": "end",
+      "html": "<button class=\"pane-trigger\" type=\"button\" data-side=\"end\" aria-label=\"Toggle properties\" aria-expanded=\"true\"><span class=\"animated-toggle-icon\" aria-hidden=\"true\"></span></button>",
+      "webComponentHtml": "<n-pane-trigger label=\"Toggle properties\" side=\"end\" open></n-pane-trigger>"
+    },
+    "size-32": {
+      "title": "32",
+      "html": "<button class=\"pane-trigger\" type=\"button\" data-size=\"32\" aria-label=\"Toggle pane\" aria-expanded=\"false\"><span class=\"animated-toggle-icon\" aria-hidden=\"true\"></span></button>",
+      "webComponentHtml": "<n-pane-trigger></n-pane-trigger>"
+    },
+    "size-48": {
+      "title": "48",
+      "html": "<button class=\"pane-trigger\" type=\"button\" data-size=\"48\" aria-label=\"Toggle pane\" aria-expanded=\"false\"><span class=\"animated-toggle-icon\" aria-hidden=\"true\"></span></button>",
+      "webComponentHtml": "<n-pane-trigger size=\"48\"></n-pane-trigger>"
+    },
+    "shape-rectangle": {
+      "title": "rectangle",
+      "html": "<button class=\"pane-trigger\" type=\"button\" data-shape=\"rectangle\" aria-label=\"Toggle pane\" aria-expanded=\"false\"><span class=\"animated-toggle-icon\" aria-hidden=\"true\"></span></button>",
+      "webComponentHtml": "<n-pane-trigger shape=\"rectangle\"></n-pane-trigger>"
+    },
+    "shape-round": {
+      "title": "round",
+      "html": "<button class=\"pane-trigger\" type=\"button\" data-shape=\"round\" aria-label=\"Toggle pane\" aria-expanded=\"false\"><span class=\"animated-toggle-icon\" aria-hidden=\"true\"></span></button>",
+      "webComponentHtml": "<n-pane-trigger shape=\"round\"></n-pane-trigger>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Native button carries an accessible label, aria-expanded, and aria-controls when controls is supplied.",
+      "Enter and Space activate the button.",
+      "The decorative pane drawing is aria-hidden. Reduced motion changes the fill instantly."
+    ],
+    "min-target-size": "{target-size.semantic.32}",
+    "requires-focus-visible": true,
+    "keyboard": {
+      "button.Enter": "Toggle pane visibility.",
+      "button.Space": "Toggle pane visibility."
+    }
+  },
+  "constraints": [
+    "The pane owner synchronizes open for every visibility change, including dismissal and responsive changes.",
+    "Hover and press fill the pane column as a transient micro-interaction; aria-expanded keeps it filled while the pane is open.",
+    "The CSS-drawn indicator reuses animated-toggle-icon; all semantic icons continue to use the Material Symbols registry.",
+    "Sidebar consumes the pane-trigger class API on its native buttons and retains ownership of desktop, mobile, and peek state."
+  ],
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "frameDimension",
+    "relations": {
+      "frameDimension": {
+        "kind": "semantic-token",
+        "family": "dimension",
+        "progression": "strict",
+        "values": {
+          "32": "--dimension-32",
+          "48": "--dimension-48"
+        }
+      }
+    }
+  },
+  "semantics": {
+    "root": {
+      "element": "button",
+      "class": "pane-trigger",
+      "requiredAttributes": [
+        "type='button'",
+        "aria-label",
+        "aria-expanded"
+      ]
+    }
+  },
+  "events": [
+    {
+      "name": "pane-trigger-change",
+      "detail": "{ open: boolean, previousOpen: boolean }",
+      "description": "Emitted on activation. Synchronize the controlled pane with detail.open."
+    }
+  ],
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "pane-trigger"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-pane-trigger"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "label",
+        "selector": "n-pane-trigger",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "open",
+        "selector": "n-pane-trigger",
+        "attribute": "open",
+        "renders": null
+      },
+      {
+        "option": "controls",
+        "selector": "n-pane-trigger",
+        "attribute": "controls",
+        "renders": null
+      },
+      {
+        "option": "side",
+        "selector": "n-pane-trigger",
+        "attribute": "side",
+        "renders": null
+      },
+      {
+        "option": "size",
+        "selector": "n-pane-trigger",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "shape",
+        "selector": "n-pane-trigger",
+        "attribute": "shape",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Pane Trigger: Shared Sidebar and Search Dialog pane control with an animated open-state indicator.",
+        "signals": [
+          "pane-toggle",
+          "pane-trigger",
+          "sidebar-toggle",
+          "panel-toggle"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Native button carries an accessible label, aria-expanded, and aria-controls when controls is supplied.",
+        "when": null
+      },
+      {
+        "check": "Enter and Space activate the button.",
+        "when": null
+      },
+      {
+        "check": "The decorative pane drawing is aria-hidden. Reduced motion changes the fill instantly.",
+        "when": null
+      },
+      {
+        "check": "Keyboard button.Enter, button.Space behave as documented.",
+        "when": null
+      },
+      {
+        "check": "Interactive targets meet {target-size.semantic.32}.",
+        "when": null
+      },
+      {
+        "check": "n-pane-trigger matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "pane-trigger"
+    ]
+  }
+}

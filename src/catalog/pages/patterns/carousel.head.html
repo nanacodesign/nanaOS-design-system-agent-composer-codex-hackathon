@@ -1,0 +1,13 @@
+<script type="module">
+  import { mountCarousel } from "../../src/patterns/carousel/carousel.mjs";
+  // An adopting n-carousel mounts its own root from the element bundle, a
+  // separate module copy; mounting it here as well duplicates the controls.
+  const boot = () => requestAnimationFrame(() => {
+    document.querySelectorAll("[data-carousel]").forEach(root => {
+      if (!root.closest("n-carousel")) mountCarousel(root);
+    });
+  });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
+  else boot();
+  document.addEventListener("catalog:playground-rendered", boot);
+</script>

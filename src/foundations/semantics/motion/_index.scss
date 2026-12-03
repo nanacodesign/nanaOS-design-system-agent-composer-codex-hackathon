@@ -1,0 +1,50 @@
+// =============================================================================
+// Motion semantics. Existing public composite intents are generated from the
+// policy registry; private --_motion-* variables only implement policy scopes.
+// Geometry remains independent of timing and the container-style capability.
+// =============================================================================
+
+@forward "policy.generated";
+@use "../../base/functions" as foundation;
+
+:root {
+  --overlay-presence-offset: var(--spacing-4);
+  --overlay-presence-fade: 0;
+  --focus-ring-pulse-size: var(--spacing-6);
+  // Scroll stepping scales with distance: a step lasts the ramp origin plus
+  // the ramp rate (milliseconds per pixel travelled), never shorter than
+  // --scroll-step-420 nor longer than --scroll-step-1000. Both follow the app
+  // speed factor like every finite intent.
+  --scroll-step-ramp: calc(var(--duration-240) * var(--_motion-speed-factor));
+  --scroll-step-ramp-rate: 0.4;
+  // The shared transform (a card's picture and words travelling into their
+  // detail page, and back) scales with its journey the same way: a morph
+  // lasts the ramp origin plus the ramp rate (milliseconds per pixel the
+  // shared picture travels, its centre's displacement plus half its growth),
+  // never shorter than --shared-transform-300 nor longer than
+  // --shared-transform-750. The exact nanacodesign.com settle. A narrow
+  // viewport counts each pixel for more (below).
+  --shared-transform-ramp: calc(var(--duration-300) * var(--_motion-speed-factor));
+  --shared-transform-ramp-rate: 0.4;
+  // A pointer or a camera moving from A to B on screen (the Scene pattern's
+  // cursor travel and push-in) scales with its distance the same way: a move
+  // lasts the ramp origin plus the ramp rate (milliseconds per pixel the
+  // point travels), never shorter than --move-300 nor longer than --move-750.
+  // A short hop stays as quick as every other move; a trip across a wide
+  // frame takes the time a hand would.
+  --move-ramp: calc(var(--duration-300) * var(--_motion-speed-factor));
+  --move-ramp-rate: 0.4;
+}
+
+// A phone lays the same card and page out closer together, so the shared
+// picture travels fewer pixels there: the nanaOS Work card on
+// nanacodesign.com travels 317px on a desktop and 142px on a phone. At one
+// rate per pixel the phone's morph ended a fifth sooner (535ms against 640ms
+// at that site's 1.5x speed) and read as hurried. On a narrow viewport a pixel
+// counts for more, so the same card takes the same time to become its page on
+// a phone as on a desk.
+@media (width <= #{foundation.breakpoint("600")}) {
+  :root {
+    --shared-transform-ramp-rate: 0.9;
+  }
+}

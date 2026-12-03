@@ -1,0 +1,69 @@
+{
+  "id": "g24/headline:28/body:18:dim2/b28;checkbox:18",
+  "name": "Subscribe 18",
+  "description": "Subscribe size 18: headline, description, and required consent Checkbox, with 28 spacing above consent and matching dim2 copy. From the body 16 baseline, composition gaps and consent gap-before follow equal four-point semantic steps across sizes 14, 16, and 18.",
+  "category": "heading",
+  "purpose": [
+    "newsletter",
+    "marketing",
+    "spacious"
+  ],
+  "gap": "24",
+  "slots": [
+    {
+      "id": "headline",
+      "kind": "typography",
+      "role": "headline",
+      "size": "28",
+      "foreground": "default",
+      "element": "strong",
+      "contentKey": "headline"
+    },
+    {
+      "id": "body",
+      "kind": "typography",
+      "role": "body",
+      "size": "18",
+      "foreground": "dim2",
+      "element": "span",
+      "contentKey": "body"
+    },
+    {
+      "id": "consent",
+      "kind": "component",
+      "role": "checkbox",
+      "size": "18",
+      "contentKey": "consent",
+      "props": {
+        "name": "newsletter-consent",
+        "value": "updates",
+        "required": true,
+        "textForeground": "dim2"
+      }
+    }
+  ],
+  "copy": {
+    "headline": "Design system Newsletter",
+    "body": "Be the first to discover what’s next in AI-native design. Subscribe for fresh insights and nanaOS updates.",
+    "consent": "I’d like to receive nanaOS updates by email."
+  },
+  "keywords": [
+    "subscribe",
+    "newsletter",
+    "email",
+    "marketing",
+    "spacious",
+    "reading",
+    "heading",
+    "headline",
+    "body",
+    "AI-native design"
+  ],
+  "lines": [
+    {},
+    {},
+    {
+      "gapBefore": "28"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/catalog/pages/about/index.catalog.json, src/catalog/pages/about/index.sections.html. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Get started - nanaOS</title>
+  <meta name="description" content="Install nanaOS, load its stylesheet and use a component in React or as a Web Component.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+
+</head>
+<body data-page="philosophy" data-catalog-group="About">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>About</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Get started</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Get started</h1>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Install nanaOS, load its stylesheet and use a component in React or as a Web Component.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="install">
+          <h2>Install</h2>
+          <p class="content-layout__intent">
+            nanaOS is one npm package, <code>nanaos</code>. React is optional: the
+            package declares React 18 or 19 as an optional peer dependency.
+          </p>
+          <n-code language="Shell" label="Install the package" copy-label="Copy command">npm install nanaos</n-code>
+        </section>
+
+        <section class="content-layout__section" id="stylesheet">
+          <h2>Load the stylesheet</h2>
+          <p class="content-layout__intent">
+            Every component reads the same stylesheet. Import it once, with the fonts
+            if you want Geist and Geist Mono.
+          </p>
+          <n-code language="JavaScript" label="Import the stylesheet with a bundler" copy-label="Copy import">import "nanaos/css";&#10;import "nanaos/css/fonts";</n-code>
+          <p>
+            Without a bundler, link <code>node_modules/nanaos/dist/nanaos.css</code>
+            and <code>node_modules/nanaos/dist/nanaos.fonts.css</code> from your page.
+            The stylesheet puts its rules in cascade layers, <code>nanaos.reset</code>
+            to <code>nanaos.product</code>, so your own unlayered styles win.
+          </p>
+        </section>
+
+        <section class="content-layout__section catalog-section--deferred" id="react">
+          <h2>Use a component in React</h2>
+          <p class="content-layout__intent">
+            <code>nanaos/react</code> exports one typed wrapper per component. Each
+            wrapper registers its custom element when it renders.
+          </p>
+          <n-code language="JavaScript" label="A Button in React" copy-label="Copy code">import "nanaos/css";&#10;import { Button } from "nanaos/react";&#10;&#10;export function SaveButton() {&#10;  return &lt;Button label="Save" /&gt;;&#10;}</n-code>
+        </section>
+
+        <section class="content-layout__section catalog-section--deferred" id="web-components">
+          <h2>Use a component as a Web Component</h2>
+          <p class="content-layout__intent">
+            Import the element you need from <code>nanaos/web-components</code>, then
+            write its tag in HTML.
+          </p>
+          <n-code language="JavaScript" label="Register the Button element" copy-label="Copy import">import "nanaos/css";&#10;import "nanaos/web-components/n-button";</n-code>
+          <n-code language="HTML" label="A Button in HTML" copy-label="Copy markup">&lt;n-button label="Save"&gt;&lt;/n-button&gt;</n-code>
+        </section>
+
+        <section class="content-layout__section catalog-section--deferred" id="tokens-and-contracts">
+          <h2>Tokens and contracts</h2>
+          <p class="content-layout__intent">
+            The package describes itself in JSON, for tools and coding agents.
+          </p>
+          <n-table class="content-layout__breakout" data-lane="1200">
+            <table class="data-table">
+              <thead><tr><th scope="col">Import</th><th scope="col">What it holds</th></tr></thead>
+              <tbody>
+                <tr><td><code>nanaos/css/tokens</code></td><td>The design tokens as CSS custom properties, without components.</td></tr>
+                <tr><td><code>nanaos/contracts/tokens</code></td><td>The same tokens as W3C Design Tokens JSON.</td></tr>
+                <tr><td><code>nanaos/contracts/components</code></td><td>Each component's props, slots, states, tokens and examples.</td></tr>
+                <tr><td><code>nanaos/contracts/patterns</code></td><td>Each pattern's composition, options and examples.</td></tr>
+                <tr><td><code>nanaos/schemas/schema</code></td><td>The JSON Schema the contracts follow.</td></tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section catalog-section--deferred" id="next">
+          <h2>Next</h2>
+          <ul>
+            <li><a href="../components/button.html">Button</a> and every other component page has a live Playground and its code.</li>
+            <li><a href="../foundations/color-semantics.html">Color semantics</a> and <a href="../foundations/typography.html">Typography</a> name the values the components read.</li>
+            <li><a href="./changelog.html">Changelog</a> lists what each release changed.</li>
+            <li><a href="https://github.com/nanacodesign/nanaOS-agentic-design-system">The repository on GitHub</a> holds the source, issues and contribution guide.</li>
+          </ul>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#install"><span class="list__item-label">Install</span></a>
+                <a class="table-of-contents__link list__item" href="#stylesheet"><span class="list__item-label">Load the stylesheet</span></a>
+                <a class="table-of-contents__link list__item" href="#react"><span class="list__item-label">Use a component in React</span></a>
+                <a class="table-of-contents__link list__item" href="#web-components"><span class="list__item-label">Use a component as a Web Component</span></a>
+                <a class="table-of-contents__link list__item" href="#tokens-and-contracts"><span class="list__item-label">Tokens and contracts</span></a>
+                <a class="table-of-contents__link list__item" href="#next"><span class="list__item-label">Next</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{
+  "id": "g24/i12,w2;label:14+label:14+body:14:dim3/display:fluid-28-64/body:16:dim1/b20;tag:14~g12",
+  "name": "Content Header - Compact",
+  "description": "Selected-work Content Header for the nanaOS project card. Reuses the existing Geist Display fluid-28-64 scale with the closest available body, Tag, and spacing primitives.",
+  "category": "display",
+  "purpose": [
+    "content header",
+    "selected work",
+    "portfolio"
+  ],
+  "gap": "24",
+  "slots": [
+    {
+      "id": "project",
+      "line": 0,
+      "kind": "typography",
+      "role": "label",
+      "size": "14",
+      "foreground": "default",
+      "element": "span",
+      "contentKey": "project"
+    },
+    {
+      "id": "separator",
+      "line": 0,
+      "kind": "typography",
+      "role": "label",
+      "size": "14",
+      "foreground": "default",
+      "element": "span",
+      "contentKey": "separator"
+    },
+    {
+      "id": "metadata",
+      "line": 0,
+      "kind": "typography",
+      "role": "body",
+      "size": "14",
+      "foreground": "dim3",
+      "element": "span",
+      "contentKey": "metadata"
+    },
+    {
+      "id": "display",
+      "line": 1,
+      "kind": "typography",
+      "role": "display",
+      "foreground": "default",
+      "element": "strong",
+      "contentKey": "headline",
+      "scale": "fluid-28-64"
+    },
+    {
+      "id": "body",
+      "line": 2,
+      "kind": "typography",
+      "role": "body",
+      "size": "16",
+      "foreground": "dim1",
+      "element": "span",
+      "contentKey": "description"
+    },
+    {
+      "id": "tag-row",
+      "line": 3,
+      "kind": "component",
+      "role": "tag",
+      "size": "14",
+      "props": {
+        "count": "3",
+        "surface": "filled",
+        "emphasis": "base",
+        "shape": "round",
+        "size": "14",
+        "startIcon": "none",
+        "endIcon": "none"
+      },
+      "contentKey": "tags",
+      "groupGap": "12"
+    }
+  ],
+  "copy": {
+    "project": "nanaOS 2026",
+    "separator": "•",
+    "metadata": "Designer & Builder",
+    "headline": "Design systems that agents can read.",
+    "description": "A code-first system connects tokens and components through agent-readable contracts. It helps teams build interfaces that stay consistent as products grow.",
+    "tags": "Design systems · Frontend · Agent experience"
+  },
+  "keywords": [
+    "content header",
+    "selected work",
+    "portfolio",
+    "nanaOS",
+    "fluid Display",
+    "fluid-28-64",
+    "Geist variable",
+    "tag-14"
+  ],
+  "lines": [
+    {
+      "inlineGap": "12",
+      "wrapGap": "2"
+    },
+    {},
+    {},
+    {
+      "gapBefore": "20"
+    }
+  ]
+}

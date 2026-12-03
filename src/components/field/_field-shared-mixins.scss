@@ -1,0 +1,76 @@
+// Mixin-only Field-family primitives. Patterns such as Form @use this module
+// instead of _field-shared.scss: the layered package compiles each layer
+// standalone, so loading the shared anatomy from a pattern would re-emit the
+// Field rules into nanaos.patterns and override component rules there
+//. _field-shared.scss forwards these mixins for Field components.
+@use "sass:map";
+@use "../../foundations/semantics/typography/default" as typography;
+
+// A control question has the Body role, whether its owner renders a label or
+// a legend. Fieldset Text Composition consumes the same body-S primitives.
+// Keep the role decision here; containers and interaction states never reweight it.
+@mixin question-type($size: "16") {
+  @if $size == "14" {
+    @include typography.body-14-style;
+  } @else if $size == "16" {
+    @include typography.body-16-style;
+  } @else if $size == "18" {
+    @include typography.body-18-style;
+  } @else {
+    @error "Unsupported Field question size: #{$size}";
+  }
+}
+
+// Base choices are as tall as their visible marks; their 32px targets reach
+// past them (target-size outset). Every gap here is therefore a visible gap.
+// Options in a column sit $choice-option-gap apart, and a question or its help
+// sits the same gap above the first option. option-inline-gap separates options
+// on one line (plus each row's spacing-4 inline padding). metadata-gap is the
+// Field-family label → description gap.
+$choice-option-gap: "--spacing-24";
+
+// Option row geometry Checkbox and Radio share: the row's inline padding, the
+// mark (box or ring, also the row's minimum height) and the gap before the
+// option text. The option text starts after all three, and so does Field text
+// after an option control (its error, or help a child-owned question leaves).
+// check is the Checkbox's check glyph in its box; the Rich Text Editor's to-do
+// box draws the same box and check.
+$choice-row-padding: "--spacing-4";
+$choice-option-sizes: (
+  "14": (mark: "--dimension-14", mark-gap: "--spacing-8", check: "--dimension-12"),
+  "16": (mark: "--dimension-16", mark-gap: "--spacing-10", check: "--dimension-14"),
+  "18": (mark: "--dimension-18", mark-gap: "--spacing-12", check: "--dimension-16"),
+);
+
+@function choice-option($size, $relation) {
+  @return var(#{map.get($choice-option-sizes, $size, $relation)});
+}
+
+$choice-group-sizes: (
+  "14": (option-inline-gap: "--spacing-6", metadata-gap: "--spacing-10"),
+  "16": (option-inline-gap: "--spacing-8", metadata-gap: "--spacing-12"),
+  "18": (option-inline-gap: "--spacing-10", metadata-gap: "--spacing-14"),
+);
+
+@mixin field-item {
+  display: grid;
+  min-inline-size: var(--dimension-0);
+  gap: var(--spacing-16);
+}
+
+@mixin field-feedback {
+  margin: var(--spacing-0);
+  color: var(--status-error);
+}
+
+@mixin group-stack {
+  display: grid;
+  min-inline-size: var(--dimension-0);
+  gap: var(--spacing-16);
+}
+
+@mixin fieldset-reset {
+  margin: var(--spacing-0);
+  padding: var(--spacing-0);
+  border: 0;
+}

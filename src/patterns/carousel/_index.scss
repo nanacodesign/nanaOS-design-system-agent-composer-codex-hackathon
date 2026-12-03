@@ -1,0 +1,195 @@
+// =============================================================================
+// Carousel pattern
+// Owns the slide track and composes public Pagination or Tabs navigation.
+// =============================================================================
+
+@use "../../rules/focus-visible.rules" as focus-visible;
+
+.carousel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  gap: var(--spacing-12);
+}
+
+.carousel__viewport {
+  display: flex;
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  gap: var(--spacing-16);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include focus-visible.enforce-focus-visible;
+}
+
+// The viewport is focusable for keyboard scrolling, not a pressable control:
+// pressing or dragging a slide must not paint the global pressed fill behind
+// the slide media.
+.carousel__viewport:is(:active, .is-active) {
+  background: transparent;
+}
+
+.carousel__slide {
+  flex: 0 0 var(--track-full);
+  min-inline-size: var(--dimension-0);
+  align-content: center;
+  scroll-snap-align: start;
+}
+
+.carousel[data-navigation="pagination"] .carousel__slide {
+  transition: opacity var(--move-300);
+}
+
+.carousel[data-navigation="pagination"]:not([data-slide-view="single"]) > .carousel__viewport {
+  // Reserve one sixth of the container on each side until the 480px cap.
+  // This exposes actual portrait media, including its centered inset inside
+  // the slide, rather than only an empty edge of the adjacent slide box.
+  padding-inline: max(var(--spacing-48), calc(100% / 6), calc((100% - var(--container-480)) / 2));
+  gap: var(--spacing-16);
+}
+
+.carousel[data-navigation="pagination"]:not([data-slide-view="single"]) .carousel__slide {
+  scroll-snap-align: center;
+}
+
+.carousel[data-navigation="pagination"]:not([data-slide-view="single"]) .carousel__slide[data-slide]:not([data-slide="active"]) {
+  opacity: 0.2;
+}
+
+.carousel__pagination {
+  display: flex;
+  justify-content: center;
+}
+
+.carousel[data-navigation="tabs"] > .carousel__viewport,
+.carousel[data-navigation="tabs"] > .carousel__pagination,
+.carousel[data-navigation="pagination"] > .carousel__navigation {
+  display: none;
+}
+
+.carousel[data-navigation="tabs"] .carousel__navigation {
+  inline-size: var(--container-full);
+  margin-inline: var(--spacing-0);
+}
+
+.carousel[data-navigation="tabs"] .carousel__navigation n-tabs {
+  inline-size: var(--container-full);
+}
+
+.carousel[data-navigation="tabs"] .carousel__navigation n-tabs .tabs {
+  justify-content: safe center;
+}
+
+.carousel[data-navigation="tabs"] .carousel__navigation .carousel__viewport {
+  display: grid;
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  gap: var(--spacing-0);
+  margin-inline-start: var(--spacing-0);
+  overflow-x: clip;
+  overflow-y: visible;
+  scroll-snap-type: none;
+}
+
+.carousel[data-navigation="tabs"] .carousel__slide {
+  display: block;
+  flex: initial;
+  grid-area: 1 / 1;
+  justify-self: center;
+  inline-size: min(var(--container-full), var(--container-480));
+  max-inline-size: calc(var(--container-full) - var(--spacing-48));
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(calc(100% + var(--spacing-64)));
+  transition:
+    transform var(--move-300),
+    opacity var(--move-300);
+}
+
+// A fill slide is a whole stage (a walkthrough step), not one picture in the
+// 480px lane, so single view gives it the container's inline size.
+.carousel[data-navigation="tabs"][data-slide-view="single"][data-slide-size="fill"] .carousel__slide {
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-full);
+}
+
+.carousel[data-navigation="tabs"] .carousel__slide[data-slide="active"] {
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(var(--dimension-0));
+}
+
+.carousel[data-navigation="tabs"] .carousel__slide[data-slide="prev"],
+.carousel[data-navigation="tabs"] .carousel__slide[data-slide="far-prev"] {
+  transform: translateX(calc(-100% - var(--spacing-64)));
+}
+
+.carousel[data-navigation="tabs"] .carousel__slide[data-slide="next"],
+.carousel[data-navigation="tabs"] .carousel__slide[data-slide="far-next"] {
+  transform: translateX(calc(100% + var(--spacing-64)));
+}
+
+.carousel[data-navigation="tabs"]:not([data-slide-view="single"]) .carousel__slide[data-slide="prev"],
+.carousel[data-navigation="tabs"]:not([data-slide-view="single"]) .carousel__slide[data-slide="next"] {
+  opacity: 0.2;
+  pointer-events: auto;
+}
+
+// Match the scroll track's two-thirds lane and gap without modifying Media's
+// public sizing/alignment contract. Single view retains its existing geometry.
+.carousel[data-navigation="tabs"]:not([data-slide-view="single"]) .carousel__slide {
+  inline-size: min(var(--container-480), calc(var(--container-full) * 2 / 3));
+  max-inline-size: calc(var(--container-full) - var(--spacing-96));
+  transform: translateX(calc(100% + var(--spacing-16)));
+}
+
+.carousel[data-navigation="tabs"]:not([data-slide-view="single"]) .carousel__slide[data-slide="active"] {
+  transform: translateX(var(--dimension-0));
+}
+
+.carousel[data-navigation="tabs"]:not([data-slide-view="single"]) .carousel__slide:is([data-slide="prev"], [data-slide="far-prev"]) {
+  transform: translateX(calc(-100% - var(--spacing-16)));
+}
+
+@media (hover: hover) {
+  .carousel[data-navigation="pagination"]:not([data-slide-view="single"]) .carousel__slide[data-slide="prev"]:hover,
+  .carousel[data-navigation="pagination"]:not([data-slide-view="single"]) .carousel__slide[data-slide="next"]:hover,
+  .carousel[data-navigation="tabs"]:not([data-slide-view="single"]) .carousel__slide[data-slide="prev"]:hover,
+  .carousel[data-navigation="tabs"]:not([data-slide-view="single"]) .carousel__slide[data-slide="next"]:hover {
+    opacity: 0.35;
+  }
+}
+
+// Only the visible buttons intercept input; media keeps its own interactions.
+.carousel__arrows {
+  position: absolute;
+  inset-inline: var(--spacing-0);
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  padding-inline: var(--spacing-8);
+  transform: translateY(-50%);
+  pointer-events: none;
+
+  > n-button {
+    pointer-events: auto;
+  }
+
+  > n-button[hidden] {
+    display: none;
+  }
+
+  > n-button:last-child {
+    margin-inline-start: auto;
+  }
+}

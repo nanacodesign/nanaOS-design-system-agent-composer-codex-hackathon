@@ -1,0 +1,23 @@
+// =============================================================================
+// Size context
+//
+// `--size-context` is the one property a context sets and a participant reads.
+// A consumer region sets it with `data-size-context`; a participating host's
+// explicit `size` sets it through the generated boundary rule in
+// src/capabilities/size-context/_participants.generated.scss. `none` means no
+// ambient selection: a participant then paints its own documented default.
+// The public context values are 14, 16 and 18 only.
+// =============================================================================
+
+// The syntax is written in its canonical form, without spaces around the bar,
+// so a consumer's CSS minifier reserializes it unchanged (nanacodesign.com's
+// css-pipeline-parity test compares the registration byte for byte).
+@property --size-context {
+  syntax: "<integer>|none";
+  inherits: true;
+  initial-value: none;
+}
+
+[data-size-context="14"] { --size-context: 14; }
+[data-size-context="16"] { --size-context: 16; }
+[data-size-context="18"] { --size-context: 18; }

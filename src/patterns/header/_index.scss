@@ -1,0 +1,518 @@
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../capabilities/motion/sliding-indicator" as indicator;
+@use "../../capabilities/size-context" as size-context;
+@use "../../foundations/semantics/typography/default" as typography;
+// Header pattern
+//
+// The top-level site landmark: brand identity, one flat level of primary
+// destinations, an audience switch, and a trailing action cluster. The pattern
+// owns region placement and scroll behavior only — every control inside it
+// stays a public component instance with its own API.
+// =============================================================================
+
+.header {
+  // The header responds to the width it actually has, not the viewport width.
+  // That keeps the composition correct both as a page landmark and when it is
+  // embedded in a narrower column such as the catalog playground stage.
+  container-type: inline-size;
+  container-name: header;
+  // Flex, not grid: every region is optional, and a declared grid track keeps
+  // its gap even when the region is absent or has left the bar. Flex items that
+  // are not rendered produce no gap, so a header composed without a brand or
+  // without destinations has no phantom inset.
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--spacing-24);
+  // Containing block for a centered brand. The pinned scroll tiers replace this
+  // with sticky at higher specificity, and sticky is a containing block too, so
+  // brand placement and scroll behavior stay independent.
+  position: relative;
+  min-block-size: var(--container-64);
+  padding-block: var(--spacing-12);
+  padding-inline: var(--spacing-24);
+  border-block-end: var(--border-width-1) solid transparent;
+  background-color: transparent;
+}
+
+// The Header has two anatomies. The flat one above is one run of
+// .header__brand, .header__nav and .header__actions; Page Frame and the
+// n-header example use it. The grouped one below places left, center and
+// right .header-playground__group regions in a three-track grid: header.mjs
+// centers the center group and falls back to the flow when it would collide
+// with a side group. The published Code example and the Playground use it.
+.header--playground {
+  display: grid;
+  grid-template-columns: max-content minmax(var(--dimension-0), var(--track-1fr)) max-content;
+  align-items: center;
+  gap: var(--spacing-16);
+  inline-size: var(--container-full);
+}
+
+.header--playground::after {
+  display: none;
+}
+
+.header--playground[data-center-layout="pinned"] > .header-playground__group[data-position="center"] {
+  position: absolute;
+  grid-column: 1 / -1;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+}
+
+.header--playground[data-center-layout="fallback"] > .header-playground__group[data-position="center"] {
+  position: static;
+  translate: none;
+}
+
+.header-playground__group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-inline-size: var(--dimension-0);
+}
+
+.header-playground__group[data-position="left"] {
+  grid-column: 1;
+  justify-content: flex-start;
+}
+
+.header-playground__group[data-position="center"] {
+  grid-column: 2;
+  justify-content: center;
+}
+
+.header-playground__group[data-position="right"] {
+  grid-column: 3;
+  justify-content: flex-end;
+}
+
+.header-playground__group > .header__nav {
+  margin-inline: var(--spacing-24);
+  overflow-inline: auto;
+}
+
+// ── Sizes ─────────────────────────────────────────────────────
+// Size is a composition scale: the pattern owns the bar height and identity
+// geometry, and its size is the context of every omitted control inside.
+// One map, three branches: explicit `[data-size="N"]`, the omitted default 14
+// (the base that also paints where style queries are missing), and
+// `@container style(--size-context: N)` for an omitted header in a context.
+// Menu destinations and the search trigger cap at 16, so the header writes
+// that cap as the context of their wrappers; an explicit child size still wins.
+$header-sizes: (
+  "14": (bar: var(--container-64), brand: var(--target-size-32), mark: var(--dimension-24), capped-context: 14),
+  "16": (bar: var(--container-72), brand: var(--target-size-44), mark: var(--dimension-28), capped-context: 16),
+  "18": (bar: var(--container-80), brand: var(--target-size-44), mark: var(--dimension-32), capped-context: 16),
+);
+
+.header {
+  @include size-context.branches($default: "14") using ($size) {
+    $values: map.get($header-sizes, $size);
+
+    min-block-size: map.get($values, bar);
+
+    .header__brand { block-size: map.get($values, brand); }
+    .header__brand-mark {
+      inline-size: map.get($values, mark);
+      block-size: map.get($values, mark);
+    }
+    .header__brand-name { @include meta.apply(meta.get-mixin("label-#{$size}-style", "typography")); }
+    :where(.header__nav, .header__search) { --size-context: #{map.get($values, capped-context)}; }
+  }
+}
+
+// The page owns the surface behind the header. The presence attribute opts into
+// the default surface; its absence lets the page surface show through. The
+// value scrolled is each in turn: transparent at the top of the page, and on
+// the default surface once the page has scrolled past the header, where a
+// pinned or retracting header stands over content and its controls need a
+// surface to read on. The mounted helper sets the data-scrolled presence
+// attribute (header.mjs); the surface fades in and out with --enter-200.
+.header[data-background]:not([data-background="scrolled"]),
+.header[data-background="scrolled"][data-scrolled] {
+  background-color: var(--background-default);
+}
+
+.header[data-background="scrolled"] {
+  transition: background-color var(--enter-200);
+}
+
+// The Header root owns both its inline-size query context and sticky stacking
+// context. A blend on a child would only see pixels inside that context, so the
+// transparent root is the smallest effective blend group. An opaque Header
+// surface hides the page pixels this option is meant to read and stays intact,
+// so adaptive contrast applies only while the header is transparent: without
+// data-background, or with scrolled while the page is at the top.
+$header-adaptive: '.header[data-adaptive-contrast]:not([data-background]), .header[data-adaptive-contrast][data-background="scrolled"]:not([data-scrolled])';
+
+:is(#{$header-adaptive}) {
+  color: var(--white);
+  mix-blend-mode: difference;
+}
+
+:is(#{$header-adaptive}) .header__brand,
+:is(#{$header-adaptive}) .header__brand-mark,
+:is(#{$header-adaptive}) .header__audience-prompt {
+  color: var(--white);
+}
+
+:is(#{$header-adaptive}) .header__nav .button {
+  --button-foreground: var(--white);
+  --button-hover-foreground: var(--white);
+  --button-active-foreground: var(--white);
+  --button-disabled-foreground: var(--white);
+}
+
+:is(#{$header-adaptive}) .header__nav[data-selection-indicator="line"]::after {
+  background: var(--white);
+}
+
+:is(#{$header-adaptive}) :where(.header__actions, .header__disclosure) n-button {
+  --button-foreground: var(--white);
+  --button-hover-foreground: var(--white);
+  --button-active-foreground: var(--white);
+  --button-disabled-foreground: var(--white);
+}
+
+:is(#{$header-adaptive}) :where(.header__actions, .header__disclosure) n-binary-selector {
+  --foreground-default: var(--white);
+  // An icon-only Binary Selector paints --foreground-dim1. Left alone, the
+  // difference blend turns that rung into a mid grey beside the Buttons.
+  --foreground-dim1: var(--white);
+}
+
+// Keep the header's block size stable regardless of divider visibility.
+.header[data-border="true"] {
+  border-block-end-color: var(--border-a20);
+}
+
+// -----------------------------------------------------------------------------
+// Slack
+//
+// One always-present flexible item sits between the leading regions and the
+// trailing cluster and absorbs whatever width is left over. Because it never
+// depends on which regions exist, brand, destinations, audience, and actions can
+// each be composed or omitted without the trailing cluster leaving its edge.
+// Visual order still equals DOM order, so reading order is unaffected.
+// -----------------------------------------------------------------------------
+
+.header::after {
+  content: "";
+  order: 1;
+  flex: 1 1 auto;
+}
+
+// -----------------------------------------------------------------------------
+// scroll axis
+//
+// away (default) leaves with the page and needs no scroll observation. Both
+// pinned values share the sticky edge; only retract adds motion. Sticky replaces
+// the root's relative positioning at higher specificity and is a containing
+// block in its own right, so the pinned tiers only add the stacking order.
+// -----------------------------------------------------------------------------
+
+.header[data-scroll="fixed"],
+.header[data-scroll="retract"] {
+  position: sticky;
+  inset-block-start: var(--dimension-0);
+  z-index: var(--z-sticky);
+}
+
+// Direction-aware reveal is not expressible in Baseline CSS, so the pattern
+// owns the two visual states and the product sets [data-retracted] from its own
+// scroll-direction observation.
+.header[data-scroll="retract"] {
+  translate: 0 0;
+  transition: translate var(--enter-200);
+}
+
+.header[data-scroll="retract"][data-retracted] {
+  translate: 0 -100%;
+  transition: translate var(--exit-200);
+}
+
+// -----------------------------------------------------------------------------
+// Brand
+// -----------------------------------------------------------------------------
+
+.header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  block-size: var(--target-size-32);
+  // Identity must be able to shrink before it widens the header.
+  min-inline-size: var(--dimension-0);
+  color: var(--foreground-default);
+  background-color: transparent;
+  text-decoration: none;
+}
+
+.header .header__brand:where(:hover, :focus-visible, :active) {
+  background-color: transparent;
+}
+
+.header__brand-mark {
+  flex: none;
+  display: block;
+  overflow: visible;
+  inline-size: var(--dimension-24);
+  block-size: var(--dimension-24);
+  // Decorative identity may rest a rung below running text and rise on hover.
+  color: var(--foreground-dim1);
+  transition: color var(--enter-200);
+}
+
+.header__brand:hover .header__brand-mark,
+.header__brand:focus-visible .header__brand-mark {
+  color: var(--foreground-default);
+}
+
+// -----------------------------------------------------------------------------
+// Brand placement
+//
+// start (default) keeps identity at the leading edge of the flow. center pins it
+// to the geometric middle of the bar, which is the only placement that reads as
+// centered when the regions flanking it are different widths — splitting the
+// slack in two would only centre it between them.
+//
+// The brand leaves the flex flow to do that, so destinations keep the leading
+// edge and the trailing cluster keeps its own. container-type does not make the
+// root a containing block for absolutely positioned children, so the root
+// declares that positioning explicitly.
+//
+// A centered brand overlays the flow and reserves no width. Keep the destination
+// set short enough to clear it, or leave the brand at start.
+// -----------------------------------------------------------------------------
+
+.header[data-brand="center"] .header__brand {
+  position: absolute;
+  inset-block: var(--dimension-0);
+  inset-inline: var(--dimension-0);
+  margin-block: auto;
+  margin-inline: auto;
+  inline-size: fit-content;
+  block-size: fit-content;
+}
+
+.header__brand-name {
+  white-space: nowrap;
+}
+
+// -----------------------------------------------------------------------------
+// Regions
+// -----------------------------------------------------------------------------
+
+.header__nav {
+  display: flex;
+  // Destinations leave the bar at the 700 tier rather than wrapping, so the
+  // header never grows a second row of navigation.
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-inline-size: var(--dimension-0);
+}
+
+@include indicator.sliding-indicator(
+  $container: ".header__nav[data-selection-indicator=\"block\"]",
+  $item: ".button",
+  // Header block is a transient hover treatment; aria-current remains
+  // semantic state but does not paint a persistent active marker.
+  $active: null,
+  $scope: "--header-nav-block-target",
+  $interactive: ":hover:not([aria-disabled=\"true\"])",
+  $neutralize-item: false,
+) {
+  background: var(--state-hover-background);
+  border-radius: var(--border-radius-8);
+}
+
+// The block marker is hover-only at rest. While the pointer is held or an
+// explicit transient active state is present, it gets the deeper press cue
+// without turning aria-current into a persistent visual selection.
+.header__nav[data-selection-indicator="block"]:has(
+    .button:is(:active, .is-active):not(:disabled, [aria-disabled="true"])
+  )::before {
+  background: var(--state-active-background);
+}
+
+// The indicator is a sibling pseudo-element, so it cannot inherit the Button's
+// shape modifier. Carry the public Menu list shape on the nav and apply it to
+// the shared marker as well; otherwise the Block marker's default 8px radius
+// hides the difference between a pill and a rectangular destination.
+.header__nav[data-selection-indicator="block"][data-shape="round"]::before {
+  border-radius: var(--border-radius-800);
+}
+
+@include indicator.line-indicator(
+  $container: ".header__nav[data-selection-indicator=\"line\"]",
+  $item: ".button",
+  // Header line is a transient hover treatment. Keep aria-current as a hidden
+  // geometry origin so a new hover target can still animate from a real anchor.
+  $active: '[aria-current="page"]',
+  $scope: "--header-nav-line-target",
+  $interactive: ":hover:not([aria-disabled=\"true\"])",
+  $anchor: ".button__label",
+  $active-visible: false,
+) {
+  background: var(--foreground-default);
+    block-size: var(--border-width-2);
+  border-radius: var(--border-radius-800);
+  z-index: 2;
+    translate: 0 var(--border-width-4);
+}
+
+// The line variant replaces the Button surface's hover paint in this pattern;
+// the shared line remains the only hover cue.
+.header__nav[data-selection-indicator="line"] .button:hover:not(:disabled, [aria-disabled="true"]) {
+  background: transparent;
+  --button-background: transparent;
+}
+
+// The capability anchors the line to this visible label while the Button keeps
+// its full hit target.
+.header__nav[data-selection-indicator="line"] .button__label {
+  display: inline-block;
+}
+
+// Brand-primary is a brand-led, color-only hover treatment. Feed the Button's
+// documented state override inputs from the pattern boundary so the resting
+// foreground stays neutral while hover moves to readable brand ink without
+// painting a second surface marker.
+.header__nav[data-selection-indicator="brand-primary"] {
+  --button-hover-foreground: var(--brand-color-ink);
+  --button-hover-background: transparent;
+}
+
+.header__nav[data-selection-indicator="brand-primary"] .button:hover:not(:disabled, [aria-disabled="true"]) {
+  background: transparent;
+  --button-background: transparent;
+}
+
+// The trailing action cluster sits after the slack item. Its audience control
+// is nested inside the cluster so it stays beside the theme Toggle.
+.header__audience {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-inline-size: var(--dimension-0);
+}
+
+.header__audience-prompt {
+  color: var(--foreground-dim1);
+  white-space: nowrap;
+}
+
+.header__actions {
+  order: 3;
+  display: flex;
+  // Header actions form one trailing cluster. When space tightens, the center
+  // region yields its flexible track before this cluster grows a second row.
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-inline-size: var(--dimension-0);
+}
+
+// A Button host is inline by default, so its control sits on a text baseline
+// and the line box adds the descender under it: the Button then stands a
+// fraction above a Binary Selector, whose host is already inline-flex. Both
+// hosts are flex boxes here, so every control in the bar shares one centre.
+.header :where(.header__actions, .header__disclosure) :where(n-button) {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+// Keep outlined header actions on the same keyline as the adjacent Toggle
+// controls while preserving Button's public surface and state APIs.
+.header :where(n-button[surface="outlined"]) {
+  --button-border-color: var(--border-a60);
+  --button-hover-border-color: var(--border-a60);
+  --button-active-border-color: var(--border-a60);
+}
+
+// The responsive menu trigger appears only when at least one authored slot is
+// routed to Menu. Keeping it last in DOM order means reading order never
+// changes per width.
+.header__disclosure {
+  order: 4;
+  display: none;
+}
+
+// The menu trigger is the last control of the trailing cluster, so it stands
+// the cluster's 8 from the action before it, not the 24 between regions.
+.header__actions ~ .header__disclosure {
+  margin-inline-start: calc(var(--spacing-8) - var(--spacing-24));
+}
+
+// -----------------------------------------------------------------------------
+// Region priority
+//
+// The bar holds more than a narrow container can, so regions leave in priority
+// order instead of collapsing on each other. Thresholds are derived from what
+// each composition actually needs — a product with a longer destination set
+// should raise them. No tier needs its own layout: a region that leaves stops
+// being a flex item, and the slack item takes the width it released.
+//
+//   > 700   every authored slot remains in the bar
+//   ≤ 700   Menu-routed destinations move into the responsive Drawer
+//   ≤ 400   every Menu-routed slot moves into the Drawer
+// -----------------------------------------------------------------------------
+
+@container header (max-width: 700px) {
+  .header__disclosure[data-header-tablet-menu] {
+    display: flex;
+    align-items: center;
+  }
+
+  .header__nav[data-mobile-placement="menu"] {
+    display: none;
+  }
+}
+
+@container header (max-width: 400px) {
+  .header__disclosure[data-header-mobile-menu] {
+    display: flex;
+    align-items: center;
+  }
+
+  .header [data-mobile-placement="menu"] {
+    display: none;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Responsive menu Drawer content
+//
+// The Drawer is a page of touch rows and an 18 size region: the
+// destinations are one List inside the navigation landmark, the settings and
+// commands a second List, and a session Button sits under it. The Lists, the Switches and
+// the Drawer keep their own APIs; only what shows per tier belongs here.
+//
+// The Drawer keeps Menu-routed action slots out of the tablet presentation
+// because those controls are still visible in the bar. Once the bar reaches
+// its compact tier, the same configured actions become part of the Drawer.
+//
+// Drawer moves its viewport to body while open, so a container query on the
+// header cannot reach this content. The pattern synchronizes the compact tier
+// onto these authored elements at the disclosure boundary instead.
+// -----------------------------------------------------------------------------
+
+.header-disclosure__actions,
+.header-disclosure__divider {
+  display: none;
+}
+
+.header-disclosure__actions[data-header-mobile] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.header-disclosure__divider[data-header-mobile] {
+  display: block;
+}

@@ -1,0 +1,339 @@
+{
+  "_generated": "Generated from src/patterns/search-dialog/search-dialog.recipe.ts. Do not edit by hand.",
+  "owner": "pattern",
+  "source": "src/patterns/search-dialog/search-dialog.recipe.ts",
+  "name": "Search Dialog",
+  "tag": "n-search-dialog",
+  "description": "The official Web Component interface for the Search Dialog pattern.",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "appearance",
+      "binding": "attribute",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "default": "neutral",
+      "description": "Selects System neutral or Brand colors. The public mount helper owns the appearance of supported composed children, including reflected defaults; a nested native data-appearance or data-brand-color scope remains independent. Generated markup forwards appearance through public component APIs. brand also paints the result hit marks with the primary action fill and inverse text instead of the system search hit plane."
+    },
+    {
+      "name": "grouped",
+      "attribute": "grouped",
+      "binding": "attribute",
+      "type": "boolean",
+      "default": false,
+      "description": "Separate result categories with headings, spacing, and Divider."
+    },
+    {
+      "name": "preview",
+      "attribute": "preview",
+      "binding": "attribute",
+      "type": "boolean",
+      "default": true,
+      "description": "Independent highlight pane with a static gray Skeleton image placeholder."
+    },
+    {
+      "name": "filters",
+      "attribute": "filters",
+      "binding": "attribute",
+      "type": "boolean",
+      "default": true,
+      "description": "Visibility of the quick filter toolbar; hidden filters retain their selection."
+    },
+    {
+      "name": "match",
+      "attribute": "match",
+      "binding": "attribute",
+      "type": [
+        "fuzzy",
+        "prefix",
+        "exact"
+      ],
+      "default": "fuzzy",
+      "description": "How query words meet result words. fuzzy matches word starts, title letters in order (hc finds Hover Card), parts of words, and typos by word length; prefix matches word starts and plural or tense endings; exact matches whole words only. Quoted text is an exact phrase in every mode."
+    },
+    {
+      "name": "suggest",
+      "attribute": "suggest",
+      "binding": "attribute",
+      "type": "boolean",
+      "default": true,
+      "description": "Offers a Did you mean query when a word matches nothing as typed. Selecting the suggestion row, or Enter with no results, runs it."
+    },
+    {
+      "name": "kind",
+      "attribute": "kind",
+      "binding": "attribute",
+      "type": [
+        "popup",
+        "full-page"
+      ],
+      "default": "popup",
+      "description": "Which search renders, and in which surface. popup floats a fluid-80 Dialog with toolbar toggles, filters, result toolbar, results and highlight pane. full-page is the search as the page: a Drawer at the host's size (fullscreen, or fluid-90 over the page) that slides in from its side, holding the query row (Input, and a close arrow toward that side unless Back closes it) and the result List only, for a window too narrow to hold results beside anything else. The host sets it where its header collapses."
+    },
+    {
+      "name": "submit",
+      "attribute": "submit",
+      "binding": "attribute",
+      "type": [
+        "open-result",
+        "show-results"
+      ],
+      "default": "open-result",
+      "description": "What Enter does on the query. open-result opens the active result, as a palette does: the List is in view beside the keys, so the first result is already chosen. show-results commits the query: the field lets focus go, a soft keyboard lowers, and the List it covered fills the sheet with its first row active, to be chosen by touch. Omitted, it follows the kind: popup is open-result, full-page is show-results. The runtime labels the soft keyboard's Enter key to match (enterkeyhint go for open-result, search for show-results) and asks for the search keyboard (inputmode search) in both kinds; a finger that drags the results lowers the keyboard too."
+    },
+    {
+      "name": "resultSlots",
+      "attribute": "result-slots",
+      "binding": "attribute",
+      "type": "string",
+      "default": "start-icon title path snippet",
+      "description": "Which parts of each result row render: a space-separated subset of start-icon, title, path, snippet. Omitted or blank shows all four; none shows none. start-icon is forwarded to the List slots axis; the other parts are hidden by the runtime. A row choice that applies in both kinds."
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "binding": "attribute",
+      "type": [
+        "fluid-80"
+      ],
+      "default": "fluid-80",
+      "description": "Dialog width in kind=popup: --dialog-popup-width-fluid-80 = min(100%, 80vw). kind=full-page opens the Drawer instead, at the host's size."
+    },
+    {
+      "name": "height",
+      "attribute": "height",
+      "binding": "attribute",
+      "type": [
+        "fluid-80"
+      ],
+      "default": "fluid-80",
+      "description": "Dialog height in kind=popup: --dialog-popup-height-fluid-80 = 80dvh. Results scroll within the popup. kind=full-page opens the Drawer instead, at the host's size: fullscreen fills the viewport, fluid-90 takes 90% of it."
+    },
+    {
+      "name": "placement",
+      "attribute": "placement",
+      "binding": "attribute",
+      "type": [
+        "center"
+      ],
+      "default": "center",
+      "description": "Use the default centered Dialog placement."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "binding": "attribute",
+      "type": "Record<string, unknown> | string",
+      "default": "",
+      "description": "Runtime options as an object property or a JSON object attribute. Explicit scalar properties take precedence."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "binding": "attribute",
+      "type": "string",
+      "default": "Search",
+      "description": "Accessible name for the search trigger and query."
+    }
+  ],
+  "slots": {
+    "default": "Product-owned content or existing pattern anatomy. Authored nodes retain their identity."
+  },
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "variants": {
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "match": [
+      "fuzzy",
+      "prefix",
+      "exact"
+    ],
+    "kind": [
+      "popup",
+      "full-page"
+    ],
+    "submit": [
+      "open-result",
+      "show-results"
+    ],
+    "size": [
+      "fluid-80"
+    ],
+    "height": [
+      "fluid-80"
+    ],
+    "placement": [
+      "center"
+    ]
+  },
+  "defaults": {
+    "appearance": "neutral",
+    "grouped": false,
+    "preview": true,
+    "filters": true,
+    "match": "fuzzy",
+    "suggest": true,
+    "kind": "popup",
+    "submit": "open-result",
+    "resultSlots": "start-icon title path snippet",
+    "size": "fluid-80",
+    "height": "fluid-80",
+    "placement": "center",
+    "options": "",
+    "label": "Search"
+  },
+  "capabilities": {},
+  "examples": {
+    "host": {
+      "title": "Search Dialog",
+      "html": "<div class=\"search-dialog\"></div>",
+      "webComponentHtml": "<n-search-dialog></n-search-dialog>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Composed public controls retain their accessible names and keyboard behavior."
+    ]
+  },
+  "constraints": [
+    "The host remains a pattern and delegates behavior to its existing runtime.",
+    "Object properties carry product data and callbacks; no product data is invented."
+  ],
+  "semantics": {
+    "root": {
+      "element": "n-search-dialog",
+      "class": "search-dialog"
+    }
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "search-dialog"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-search-dialog"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "appearance",
+        "selector": "n-search-dialog",
+        "attribute": "appearance",
+        "renders": null
+      },
+      {
+        "option": "grouped",
+        "selector": "n-search-dialog",
+        "attribute": "grouped",
+        "renders": null
+      },
+      {
+        "option": "preview",
+        "selector": "n-search-dialog",
+        "attribute": "preview",
+        "renders": null
+      },
+      {
+        "option": "filters",
+        "selector": "n-search-dialog",
+        "attribute": "filters",
+        "renders": null
+      },
+      {
+        "option": "match",
+        "selector": "n-search-dialog",
+        "attribute": "match",
+        "renders": null
+      },
+      {
+        "option": "suggest",
+        "selector": "n-search-dialog",
+        "attribute": "suggest",
+        "renders": null
+      },
+      {
+        "option": "kind",
+        "selector": "n-search-dialog",
+        "attribute": "kind",
+        "renders": null
+      },
+      {
+        "option": "submit",
+        "selector": "n-search-dialog",
+        "attribute": "submit",
+        "renders": null
+      },
+      {
+        "option": "resultSlots",
+        "selector": "n-search-dialog",
+        "attribute": "result-slots",
+        "renders": null
+      },
+      {
+        "option": "size",
+        "selector": "n-search-dialog",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "height",
+        "selector": "n-search-dialog",
+        "attribute": "height",
+        "renders": null
+      },
+      {
+        "option": "placement",
+        "selector": "n-search-dialog",
+        "attribute": "placement",
+        "renders": null
+      },
+      {
+        "option": "options",
+        "selector": "n-search-dialog",
+        "attribute": "options",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-search-dialog",
+        "attribute": "label",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Search Dialog: Compose public components through the shared Search Dialog runtime.",
+        "signals": [
+          "search-dialog"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Composed public controls retain their accessible names and keyboard behavior.",
+        "when": null
+      },
+      {
+        "check": "n-search-dialog matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "search-dialog"
+    ]
+  }
+}

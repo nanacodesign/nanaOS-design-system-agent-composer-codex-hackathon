@@ -1,0 +1,294 @@
+{
+  "_generated": "Generated from src/patterns/subscribe/subscribe.recipe.ts. Do not edit by hand.",
+  "name": "Subscribe",
+  "slug": "subscribe",
+  "owner": "pattern",
+  "guideSource": "src/patterns/subscribe/subscribe.guide.json",
+  "tag": "n-subscribe",
+  "description": "The registered Web Component interface for the Subscribe pattern.",
+  "version": "1.1.0",
+  "summary": "Compose the existing public controls through a registered pattern host that owns the form's states.",
+  "source": "src/patterns/subscribe/subscribe.recipe.ts",
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "binding": "attribute",
+      "default": "neutral",
+      "description": "Selects System neutral or Brand colors. Forward the same appearance to composed public components, an explicitly authored child appearance remains independent."
+    },
+    {
+      "name": "layout",
+      "attribute": "layout",
+      "type": [
+        "stacked",
+        "inline",
+        "inline-icon"
+      ],
+      "binding": "attribute",
+      "default": "stacked",
+      "description": "Controls whether the email field and action stack, share a row with a text action, or share a row with an icon-only action."
+    },
+    {
+      "name": "width",
+      "attribute": "width",
+      "type": [
+        "480",
+        "full"
+      ],
+      "binding": "attribute",
+      "default": "480",
+      "description": "480 caps the form at Layout 480 and centres it. full fills the container."
+    },
+    {
+      "name": "surface",
+      "attribute": "surface",
+      "type": [
+        "transparent",
+        "filled"
+      ],
+      "binding": "attribute",
+      "default": "transparent",
+      "description": "transparent paints nothing, so the form sits on its container. filled paints Container style's filled panel, the Surface rung with a transparent 1px border and no shadow, with the 16 block radius and the size's inset (24, 32 or 40), and the empty consent box takes the email Input's fill, beside the same a20 hairline. The width still measures the panel."
+    },
+    {
+      "name": "validation",
+      "attribute": "validation",
+      "type": [
+        "ready",
+        "error"
+      ],
+      "binding": "attribute",
+      "default": "ready",
+      "description": "The product's own verdict on the address: error marks the Input invalid with emailError as its message, without changing the selected layout. The pattern's own check on submit marks the same state on its own."
+    },
+    {
+      "name": "consent",
+      "attribute": "consent",
+      "type": "boolean",
+      "binding": "attribute",
+      "default": true,
+      "description": "Controls whether this Subscribe instance renders the explicit, unchecked newsletter consent Checkbox."
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "binding": "attribute",
+      "default": "16",
+      "description": "Size 14, 16, or 18 anchors the base text and coordinates padding, internal spacing, and related anatomy. An omitted size follows the nearest size context, else 16, and is the context of the omitted Input, Button and Checkbox."
+    },
+    {
+      "name": "state",
+      "attribute": "state",
+      "type": [
+        "default",
+        "loading",
+        "success",
+        "error"
+      ],
+      "binding": "attribute",
+      "default": "default",
+      "description": "default takes a submit; loading and success keep Input and Checkbox read-only while the same mounted Button displays its public state in a fixed box. Success adds a compact polite thanks line below the controls without moving focus. error marks the Input invalid with errorText below it and takes a retry, with the Button at rest."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "binding": "attribute",
+      "default": "Subscribe to updates",
+      "description": "The form's accessible name."
+    },
+    {
+      "name": "emailLabel",
+      "attribute": "email-label",
+      "type": "string",
+      "binding": "attribute",
+      "default": "Email address",
+      "description": "The email Input's accessible name, the label is visually hidden."
+    },
+    {
+      "name": "placeholder",
+      "attribute": "placeholder",
+      "type": "string",
+      "binding": "attribute",
+      "default": "",
+      "description": "The hint inside the email field, such as an example address. Empty shows none."
+    },
+    {
+      "name": "consentLabel",
+      "attribute": "consent-label",
+      "type": "string",
+      "binding": "attribute",
+      "default": "I’d like to receive updates by email.",
+      "description": "The consent Checkbox’s label: what the reader would like to receive and by which channel. Put withdrawal information and privacy links in the optional supporting named slot."
+    },
+    {
+      "name": "submitLabel",
+      "attribute": "submit-label",
+      "type": "string",
+      "binding": "attribute",
+      "default": "Subscribe",
+      "description": "The submit Button's label, and its accessible name in the arrow only layout."
+    },
+    {
+      "name": "loadingLabel",
+      "attribute": "loading-label",
+      "type": "string",
+      "binding": "attribute",
+      "default": "Subscribing…",
+      "description": "The same submit Button’s loading label while state=loading; Button retains its fixed box and focus."
+    },
+    {
+      "name": "successLabel",
+      "attribute": "success-label",
+      "type": "string",
+      "binding": "attribute",
+      "default": "Request sent",
+      "description": "The same submit Button’s success label while state=success; Button owns its success check and stable box."
+    },
+    {
+      "name": "thanks",
+      "attribute": "thanks",
+      "type": "string",
+      "binding": "attribute",
+      "default": "Check your inbox to confirm your subscription.",
+      "description": "The compact confirmation line below the controls while state=success. The single polite status paragraph announces it without taking focus."
+    },
+    {
+      "name": "errorText",
+      "attribute": "error-text",
+      "type": "string",
+      "binding": "attribute",
+      "default": "Your address did not save. Try again in a moment.",
+      "description": "The Input’s validation message directly below the email field while state=error. emailError takes precedence when the address itself is invalid."
+    },
+    {
+      "name": "emailError",
+      "attribute": "email-error",
+      "type": "string",
+      "binding": "attribute",
+      "default": "Enter a complete email address.",
+      "description": "The Input's validation message while the address fails the check, and the status line's words for it."
+    },
+    {
+      "name": "consentError",
+      "attribute": "consent-error",
+      "type": "string",
+      "binding": "attribute",
+      "default": "Tick the box to agree.",
+      "description": "The status line's words while the consent Checkbox is unticked on submit."
+    }
+  ],
+  "variants": {
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "layout": [
+      "stacked",
+      "inline",
+      "inline-icon"
+    ],
+    "width": [
+      "480",
+      "full"
+    ],
+    "surface": [
+      "transparent",
+      "filled"
+    ],
+    "validation": [
+      "ready",
+      "error"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "state": [
+      "default",
+      "loading",
+      "success",
+      "error"
+    ]
+  },
+  "defaults": {
+    "appearance": "neutral",
+    "layout": "stacked",
+    "width": "480",
+    "surface": "transparent",
+    "validation": "ready",
+    "consent": true,
+    "size": "16",
+    "state": "default",
+    "label": "Subscribe to updates",
+    "emailLabel": "Email address",
+    "placeholder": "",
+    "consentLabel": "I’d like to receive updates by email.",
+    "submitLabel": "Subscribe",
+    "loadingLabel": "Subscribing…",
+    "successLabel": "Request sent",
+    "thanks": "Check your inbox to confirm your subscription.",
+    "errorText": "Your address did not save. Try again in a moment.",
+    "emailError": "Enter a complete email address.",
+    "consentError": "Tick the box to agree."
+  },
+  "slots": [
+    {
+      "name": "default",
+      "description": "The product's Text Composition, including an optional consent Checkbox named newsletter-consent, before the email controls. Copy-only content keeps the pattern's default consent row.",
+      "element": "div",
+      "className": "subscribe__content"
+    },
+    {
+      "name": "supporting",
+      "description": "Optional product-owned supporting text after the controls and compact success confirmation. Save errors use the Input validation message below the email field. Use running text with an unclassed anchor for an always-underlined policy link. Omission creates no region or gap.",
+      "element": "div",
+      "className": "subscribe-pattern__supporting"
+    }
+  ],
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "capabilities": {},
+  "accessibility": {
+    "ariaRequirements": [
+      "Preserve labels, keyboard access, and child component semantics.",
+      "One polite status line announces consent feedback and success; Input owns email and save-error alerts."
+    ]
+  },
+  "semantics": {
+    "root": {
+      "element": "n-subscribe"
+    }
+  },
+  "reconciliation": {
+    "signals": [
+      "subscribe"
+    ],
+    "supported": []
+  },
+  "constraints": [
+    "Pattern classification is independent of its registered Web Component interface."
+  ],
+  "examples": [
+    {
+      "id": "composition",
+      "group": "Pattern",
+      "title": "Subscribe",
+      "html": "<div aria-label=\"Subscribe\"></div>",
+      "webComponentHtml": "<n-subscribe></n-subscribe>"
+    }
+  ]
+}

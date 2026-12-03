@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/catalog/pages/foundations/color-primitives.catalog.json, src/catalog/pages/foundations/color-primitives.sections.html, src/catalog/pages/foundations/color-primitives.head.html. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Primitives - nanaOS</title>
+  <meta name="description" content="Raw OKLCH primitive color ramps for neutral, blue, status, and syntax hues, each beside its derived HEX value.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <style>
+      .color-group :is(h3, h4) {
+        margin: 0;
+        font-family: var(--font-family-geist);
+        font-size: var(--font-size-16);
+        font-weight: var(--font-weight-500);
+        line-height: var(--line-height-14);
+        letter-spacing: var(--letter-spacing-0);
+      }
+
+      [data-theme="dark"] .color-group :is(h3, h4) {
+        font-weight: var(--font-weight-400);
+        letter-spacing: var(--letter-spacing-012);
+      }
+
+      .color-group__desc {
+        margin: 8px 0 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--foreground-dim1);
+        max-width: 70ch;
+      }
+
+      .data-table.color-primitive-table {
+        width: max-content;
+        min-width: var(--dimension-0);
+        min-inline-size: max-content;
+        table-layout: auto;
+      }
+
+      .color-primitive-table :is(th, td) {
+        overflow-wrap: normal;
+      }
+
+      .color-primitive-table :is(th, td):nth-child(2),
+      .color-primitive-table :is(th, td):nth-child(3),
+      .color-primitive-table code {
+        white-space: nowrap;
+      }
+
+      .color-primitive-table th[scope="rowgroup"] {
+        background: var(--background-dim1);
+        color: var(--foreground-dim1);
+        text-align: center;
+      }
+
+      .color-primitive-table .doc-tokens__swatch {
+        margin-right: var(--spacing-0);
+      }
+
+      .color-primitive-table .color-primitive-table__swatch-cell {
+        text-align: center;
+      }
+
+      .color-primitive-table .doc-tokens__swatch--white {
+        border: var(--border-width-1) solid var(--foreground-dim5);
+      }
+
+      .color-primitive-table tr[id] {
+        scroll-margin-block: var(--spacing-32);
+      }
+
+      .color-primitive-table tr:is(:target, :focus) td {
+        background: var(--state-focus-background);
+      }
+
+      .color-primitive-table tr:is(:target, :focus) td:first-of-type code {
+        outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+        outline-offset: var(--focus-ring-offset);
+        border-radius: var(--border-radius-2);
+      }
+
+      #ramps > n-table .data-table-scroll {
+        margin-inline: auto;
+      }
+    </style>
+</head>
+<body data-page="color-primitives" data-catalog-group="Foundations">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Foundations</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Color</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Primitives</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Primitives</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-09-11</n-tag>
+            </div>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="overview">
+                  <h2>Overview</h2>
+                  <p class="content-layout__intent">System primitive families keep fixed chroma and hue while token lightness changes.</p>
+                </section>
+
+                <section class="content-layout__section" id="ramps">
+                  <h2>Token rules</h2>
+                  <p>We use OKLCH because its lightness tracks perceived brightness, so tones stay predictable across hues.</p>
+                  <ul class="compact-bulleted-list">
+                    <li><span class="content-block__text">Token name = L value: <code>--blue-54</code> is <code>oklch(54% …)</code>.</span></li>
+                    <li><span class="content-block__text">L (Lightness): integer percent.</span></li>
+                    <li><span class="content-block__text">C (Chroma): up to four decimals, truncated.</span></li>
+                    <li><span class="content-block__text">H (Hue): integer.</span></li>
+                    <li><span class="content-block__text">System families keep their authored C/H anchors. Brand families keep Seed hue and adapt chroma with lightness.</span></li>
+                  </ul>
+                  <n-table width="content" class="content-layout__breakout" data-lane="1200">
+                      <table class="data-table color-primitive-table" aria-label="System primitive color tokens">
+                      <thead>
+                        <tr>
+                          <th scope="col">Color</th>
+                          <th scope="col">Token</th>
+                          <th scope="col">Lightness</th>
+                          <th scope="col">Swatch</th>
+                          <th scope="col">*oklch</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr id="white"><th scope="rowgroup" rowspan="8">White</th><td><code>--white</code></td><td>100</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch doc-tokens__swatch--white" style="background: var(--white);"></span></td><td><code>oklch(100% 0 0)</code></td></tr>
+        <tr id="white-a80"><td><code>--white-a80</code></td><td>100 / 80%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch doc-tokens__swatch--white" style="background: var(--white-a80);"></span></td><td><code>oklch(100% 0 0 / 80%)</code></td></tr>
+        <tr id="white-a60"><td><code>--white-a60</code></td><td>100 / 60%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch doc-tokens__swatch--white" style="background: var(--white-a60);"></span></td><td><code>oklch(100% 0 0 / 60%)</code></td></tr>
+        <tr id="white-a40"><td><code>--white-a40</code></td><td>100 / 40%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch doc-tokens__swatch--white" style="background: var(--white-a40);"></span></td><td><code>oklch(100% 0 0 / 40%)</code></td></tr>
+        <tr id="white-a20"><td><code>--white-a20</code></td><td>100 / 20%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch doc-tokens__swatch--white" style="background: var(--white-a20);"></span></td><td><code>oklch(100% 0 0 / 20%)</code></td></tr>
+        <tr id="white-a10"><td><code>--white-a10</code></td><td>100 / 10%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch doc-tokens__swatch--white" style="background: var(--white-a10);"></span></td><td><code>oklch(100% 0 0 / 10%)</code></td></tr>
+        <tr id="white-a08"><td><code>--white-a08</code></td><td>100 / 8%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch doc-tokens__swatch--white" style="background: var(--white-a08);"></span></td><td><code>oklch(100% 0 0 / 8%)</code></td></tr>
+        <tr id="white-a04"><td><code>--white-a04</code></td><td>100 / 4%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch doc-tokens__swatch--white" style="background: var(--white-a04);"></span></td><td><code>oklch(100% 0 0 / 4%)</code></td></tr>
+        <tr id="black"><th scope="rowgroup" rowspan="8">Black</th><td><code>--black</code></td><td>0</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--black);"></span></td><td><code>oklch(0% 0 0)</code></td></tr>
+        <tr id="black-a80"><td><code>--black-a80</code></td><td>0 / 80%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--black-a80);"></span></td><td><code>oklch(0% 0 0 / 80%)</code></td></tr>
+        <tr id="black-a60"><td><code>--black-a60</code></td><td>0 / 60%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--black-a60);"></span></td><td><code>oklch(0% 0 0 / 60%)</code></td></tr>
+        <tr id="black-a40"><td><code>--black-a40</code></td><td>0 / 40%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--black-a40);"></span></td><td><code>oklch(0% 0 0 / 40%)</code></td></tr>
+        <tr id="black-a20"><td><code>--black-a20</code></td><td>0 / 20%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--black-a20);"></span></td><td><code>oklch(0% 0 0 / 20%)</code></td></tr>
+        <tr id="black-a10"><td><code>--black-a10</code></td><td>0 / 10%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--black-a10);"></span></td><td><code>oklch(0% 0 0 / 10%)</code></td></tr>
+        <tr id="black-a08"><td><code>--black-a08</code></td><td>0 / 8%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--black-a08);"></span></td><td><code>oklch(0% 0 0 / 8%)</code></td></tr>
+        <tr id="black-a04"><td><code>--black-a04</code></td><td>0 / 4%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--black-a04);"></span></td><td><code>oklch(0% 0 0 / 4%)</code></td></tr>
+        <tr id="neutral-20"><th scope="rowgroup" rowspan="34">Neutral</th><td><code>--neutral-20</code></td><td>20</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-20);"></span></td><td><code>oklch(20% 0 0)</code></td></tr>
+        <tr id="neutral-22"><td><code>--neutral-22</code></td><td>22</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-22);"></span></td><td><code>oklch(22% 0 0)</code></td></tr>
+        <tr id="neutral-24"><td><code>--neutral-24</code></td><td>24</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-24);"></span></td><td><code>oklch(24% 0 0)</code></td></tr>
+        <tr id="neutral-25"><td><code>--neutral-25</code></td><td>25</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-25);"></span></td><td><code>oklch(25% 0 0)</code></td></tr>
+        <tr id="neutral-26"><td><code>--neutral-26</code></td><td>26</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-26);"></span></td><td><code>oklch(26% 0 0)</code></td></tr>
+        <tr id="neutral-28"><td><code>--neutral-28</code></td><td>28</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-28);"></span></td><td><code>oklch(28% 0 0)</code></td></tr>
+        <tr id="neutral-30"><td><code>--neutral-30</code></td><td>30</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-30);"></span></td><td><code>oklch(30% 0 0)</code></td></tr>
+        <tr id="neutral-32"><td><code>--neutral-32</code></td><td>32</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-32);"></span></td><td><code>oklch(32% 0 0)</code></td></tr>
+        <tr id="neutral-34"><td><code>--neutral-34</code></td><td>34</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-34);"></span></td><td><code>oklch(34% 0 0)</code></td></tr>
+        <tr id="neutral-36"><td><code>--neutral-36</code></td><td>36</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-36);"></span></td><td><code>oklch(36% 0 0)</code></td></tr>
+        <tr id="neutral-38"><td><code>--neutral-38</code></td><td>38</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-38);"></span></td><td><code>oklch(38% 0 0)</code></td></tr>
+        <tr id="neutral-40"><td><code>--neutral-40</code></td><td>40</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-40);"></span></td><td><code>oklch(40% 0 0)</code></td></tr>
+        <tr id="neutral-44"><td><code>--neutral-44</code></td><td>44</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-44);"></span></td><td><code>oklch(44% 0 0)</code></td></tr>
+        <tr id="neutral-48"><td><code>--neutral-48</code></td><td>48</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-48);"></span></td><td><code>oklch(48% 0 0)</code></td></tr>
+        <tr id="neutral-50"><td><code>--neutral-50</code></td><td>50</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-50);"></span></td><td><code>oklch(50% 0 0)</code></td></tr>
+        <tr id="neutral-52"><td><code>--neutral-52</code></td><td>52</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-52);"></span></td><td><code>oklch(52% 0 0)</code></td></tr>
+        <tr id="neutral-52-a20"><td><code>--neutral-52-a20</code></td><td>52 / 20%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-52-a20);"></span></td><td><code>oklch(52% 0 0 / 20%)</code></td></tr>
+        <tr id="neutral-56"><td><code>--neutral-56</code></td><td>56</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-56);"></span></td><td><code>oklch(56% 0 0)</code></td></tr>
+        <tr id="neutral-60"><td><code>--neutral-60</code></td><td>60</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-60);"></span></td><td><code>oklch(60% 0 0)</code></td></tr>
+        <tr id="neutral-70"><td><code>--neutral-70</code></td><td>70</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-70);"></span></td><td><code>oklch(70% 0 0)</code></td></tr>
+        <tr id="neutral-78"><td><code>--neutral-78</code></td><td>78</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-78);"></span></td><td><code>oklch(78% 0 0)</code></td></tr>
+        <tr id="neutral-78-a24"><td><code>--neutral-78-a24</code></td><td>78 / 24%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-78-a24);"></span></td><td><code>oklch(78% 0 0 / 24%)</code></td></tr>
+        <tr id="neutral-80"><td><code>--neutral-80</code></td><td>80</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-80);"></span></td><td><code>oklch(80% 0 0)</code></td></tr>
+        <tr id="neutral-82"><td><code>--neutral-82</code></td><td>82</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-82);"></span></td><td><code>oklch(82% 0 0)</code></td></tr>
+        <tr id="neutral-84"><td><code>--neutral-84</code></td><td>84</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-84);"></span></td><td><code>oklch(84% 0 0)</code></td></tr>
+        <tr id="neutral-85"><td><code>--neutral-85</code></td><td>85</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-85);"></span></td><td><code>oklch(85% 0 0)</code></td></tr>
+        <tr id="neutral-86"><td><code>--neutral-86</code></td><td>86</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-86);"></span></td><td><code>oklch(86% 0 0)</code></td></tr>
+        <tr id="neutral-88"><td><code>--neutral-88</code></td><td>88</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-88);"></span></td><td><code>oklch(88% 0 0)</code></td></tr>
+        <tr id="neutral-90"><td><code>--neutral-90</code></td><td>90</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-90);"></span></td><td><code>oklch(90% 0 0)</code></td></tr>
+        <tr id="neutral-92"><td><code>--neutral-92</code></td><td>92</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-92);"></span></td><td><code>oklch(92% 0 0)</code></td></tr>
+        <tr id="neutral-94"><td><code>--neutral-94</code></td><td>94</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-94);"></span></td><td><code>oklch(94% 0 0)</code></td></tr>
+        <tr id="neutral-95"><td><code>--neutral-95</code></td><td>95</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-95);"></span></td><td><code>oklch(95% 0 0)</code></td></tr>
+        <tr id="neutral-96"><td><code>--neutral-96</code></td><td>96</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-96);"></span></td><td><code>oklch(96% 0 0)</code></td></tr>
+        <tr id="neutral-98"><td><code>--neutral-98</code></td><td>98</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--neutral-98);"></span></td><td><code>oklch(98% 0 0)</code></td></tr>
+        <tr id="blue-32"><th scope="rowgroup" rowspan="15">Blue</th><td><code>--blue-32</code></td><td>32</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--blue-32);"></span></td><td><code>oklch(32% 0.17 254)</code></td></tr>
+        <tr id="blue-44"><td><code>--blue-44</code></td><td>44</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--blue-44);"></span></td><td><code>oklch(44% 0.17 254)</code></td></tr>
+        <tr id="blue-45"><td><code>--blue-45</code></td><td>45</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--blue-45);"></span></td><td><code>oklch(45% 0.17 254)</code></td></tr>
+        <tr id="blue-45-a20"><td><code>--blue-45-a20</code></td><td>45 / 20%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--blue-45-a20);"></span></td><td><code>oklch(45% 0.17 254 / 20%)</code></td></tr>
+        <tr id="blue-54"><td><code>--blue-54</code></td><td>54</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--blue-54);"></span></td><td><code>oklch(54% 0.17 254)</code></td></tr>
+        <tr id="blue-63"><td><code>--blue-63</code></td><td>63</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--blue-63);"></span></td><td><code>oklch(63% 0.17 254)</code></td></tr>
+        <tr id="blue-63-a10"><td><code>--blue-63-a10</code></td><td>63 / 10%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--blue-63-a10);"></span></td><td><code>oklch(63% 0.17 254 / 10%)</code></td></tr>
+        <tr id="blue-66"><td><code>--blue-66</code></td><td>66</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--blue-66);"></span></td><td><code>oklch(66% 0.17 254)</code></td></tr>
+        <tr id="blue-69"><td><code>--blue-69</code></td><td>69</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--blue-69);"></span></td><td><code>oklch(69% 0.17 254)</code></td></tr>
+        <tr id="blue-79"><td><code>--blue-79</code></td><td>79</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--blue-79);"></span></td><td><code>oklch(79% 0.17 254)</code></td></tr>
+        <tr id="blue-79-a10"><td><code>--blue-79-a10</code></td><td>79 / 10%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--blue-79-a10);"></span></td><td><code>oklch(79% 0.17 254 / 10%)</code></td></tr>
+        <tr id="blue-81"><td><code>--blue-81</code></td><td>81</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--blue-81);"></span></td><td><code>oklch(81% 0.17 254)</code></td></tr>
+        <tr id="blue-81-a24"><td><code>--blue-81-a24</code></td><td>81 / 24%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--blue-81-a24);"></span></td><td><code>oklch(81% 0.17 254 / 24%)</code></td></tr>
+        <tr id="blue-86"><td><code>--blue-86</code></td><td>86</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--blue-86);"></span></td><td><code>oklch(86% 0.17 254)</code></td></tr>
+        <tr id="blue-88"><td><code>--blue-88</code></td><td>88</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--blue-88);"></span></td><td><code>oklch(88% 0.17 254)</code></td></tr>
+        <tr id="orange-47"><th scope="rowgroup" rowspan="4">Orange</th><td><code>--orange-47</code></td><td>47</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--orange-47);"></span></td><td><code>oklch(47% 0.14 43)</code></td></tr>
+        <tr id="orange-47-a20"><td><code>--orange-47-a20</code></td><td>47 / 20%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--orange-47-a20);"></span></td><td><code>oklch(47% 0.14 43 / 20%)</code></td></tr>
+        <tr id="orange-80"><td><code>--orange-80</code></td><td>80</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--orange-80);"></span></td><td><code>oklch(80% 0.14 43)</code></td></tr>
+        <tr id="orange-80-a24"><td><code>--orange-80-a24</code></td><td>80 / 24%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--orange-80-a24);"></span></td><td><code>oklch(80% 0.14 43 / 24%)</code></td></tr>
+        <tr id="purple-52"><th scope="rowgroup" rowspan="8">Purple</th><td><code>--purple-52</code></td><td>52</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--purple-52);"></span></td><td><code>oklch(52% 0.21 295)</code></td></tr>
+        <tr id="purple-52-a20"><td><code>--purple-52-a20</code></td><td>52 / 20%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--purple-52-a20);"></span></td><td><code>oklch(52% 0.21 295 / 20%)</code></td></tr>
+        <tr id="purple-56"><td><code>--purple-56</code></td><td>56</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--purple-56);"></span></td><td><code>oklch(56% 0.21 295)</code></td></tr>
+        <tr id="purple-56-a14"><td><code>--purple-56-a14</code></td><td>56 / 14.000000000000002%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--purple-56-a14);"></span></td><td><code>oklch(56% 0.21 295 / 14%)</code></td></tr>
+        <tr id="purple-81"><td><code>--purple-81</code></td><td>81</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--purple-81);"></span></td><td><code>oklch(81% 0.21 295)</code></td></tr>
+        <tr id="purple-81-a20"><td><code>--purple-81-a20</code></td><td>81 / 20%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--purple-81-a20);"></span></td><td><code>oklch(81% 0.21 295 / 20%)</code></td></tr>
+        <tr id="purple-84"><td><code>--purple-84</code></td><td>84</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--purple-84);"></span></td><td><code>oklch(84% 0.21 295)</code></td></tr>
+        <tr id="purple-84-a24"><td><code>--purple-84-a24</code></td><td>84 / 24%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--purple-84-a24);"></span></td><td><code>oklch(84% 0.21 295 / 24%)</code></td></tr>
+        <tr id="red-43"><th scope="rowgroup" rowspan="16">Red</th><td><code>--red-43</code></td><td>43</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--red-43);"></span></td><td><code>oklch(43% 0.22 29)</code></td></tr>
+        <tr id="red-53"><td><code>--red-53</code></td><td>53</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--red-53);"></span></td><td><code>oklch(53% 0.22 29)</code></td></tr>
+        <tr id="red-53-a03"><td><code>--red-53-a03</code></td><td>53 / 3%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--red-53-a03);"></span></td><td><code>oklch(53% 0.22 29 / 3%)</code></td></tr>
+        <tr id="red-53-a08"><td><code>--red-53-a08</code></td><td>53 / 8%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--red-53-a08);"></span></td><td><code>oklch(53% 0.22 29 / 8%)</code></td></tr>
+        <tr id="red-53-a12"><td><code>--red-53-a12</code></td><td>53 / 12%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--red-53-a12);"></span></td><td><code>oklch(53% 0.22 29 / 12%)</code></td></tr>
+        <tr id="red-53-a14"><td><code>--red-53-a14</code></td><td>53 / 14.000000000000002%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--red-53-a14);"></span></td><td><code>oklch(53% 0.22 29 / 14%)</code></td></tr>
+        <tr id="red-53-a20"><td><code>--red-53-a20</code></td><td>53 / 20%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--red-53-a20);"></span></td><td><code>oklch(53% 0.22 29 / 20%)</code></td></tr>
+        <tr id="red-55"><td><code>--red-55</code></td><td>55</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--red-55);"></span></td><td><code>oklch(55% 0.22 29)</code></td></tr>
+        <tr id="red-80"><td><code>--red-80</code></td><td>80</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--red-80);"></span></td><td><code>oklch(80% 0.22 29)</code></td></tr>
+        <tr id="red-80-a12"><td><code>--red-80-a12</code></td><td>80 / 12%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--red-80-a12);"></span></td><td><code>oklch(80% 0.22 29 / 12%)</code></td></tr>
+        <tr id="red-80-a20"><td><code>--red-80-a20</code></td><td>80 / 20%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--red-80-a20);"></span></td><td><code>oklch(80% 0.22 29 / 20%)</code></td></tr>
+        <tr id="red-80-a30"><td><code>--red-80-a30</code></td><td>80 / 30%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--red-80-a30);"></span></td><td><code>oklch(80% 0.22 29 / 30%)</code></td></tr>
+        <tr id="red-87"><td><code>--red-87</code></td><td>87</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--red-87);"></span></td><td><code>oklch(87% 0.22 29)</code></td></tr>
+        <tr id="red-90"><td><code>--red-90</code></td><td>90</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--red-90);"></span></td><td><code>oklch(90% 0.22 29)</code></td></tr>
+        <tr id="red-94"><td><code>--red-94</code></td><td>94</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--red-94);"></span></td><td><code>oklch(94% 0.22 29)</code></td></tr>
+        <tr id="red-94-a06"><td><code>--red-94-a06</code></td><td>94 / 6%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--red-94-a06);"></span></td><td><code>oklch(94% 0.22 29 / 6%)</code></td></tr>
+        <tr id="green-44"><th scope="rowgroup" rowspan="10">Green</th><td><code>--green-44</code></td><td>44</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--green-44);"></span></td><td><code>oklch(44% 0.16 142)</code></td></tr>
+        <tr id="green-44-a20"><td><code>--green-44-a20</code></td><td>44 / 20%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--green-44-a20);"></span></td><td><code>oklch(44% 0.16 142 / 20%)</code></td></tr>
+        <tr id="green-52"><td><code>--green-52</code></td><td>52</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--green-52);"></span></td><td><code>oklch(52% 0.16 142)</code></td></tr>
+        <tr id="green-52-a03"><td><code>--green-52-a03</code></td><td>52 / 3%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--green-52-a03);"></span></td><td><code>oklch(52% 0.16 142 / 3%)</code></td></tr>
+        <tr id="green-52-a14"><td><code>--green-52-a14</code></td><td>52 / 14.000000000000002%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--green-52-a14);"></span></td><td><code>oklch(52% 0.16 142 / 14%)</code></td></tr>
+        <tr id="green-80"><td><code>--green-80</code></td><td>80</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--green-80);"></span></td><td><code>oklch(80% 0.16 142)</code></td></tr>
+        <tr id="green-80-a06"><td><code>--green-80-a06</code></td><td>80 / 6%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--green-80-a06);"></span></td><td><code>oklch(80% 0.16 142 / 6%)</code></td></tr>
+        <tr id="green-80-a12"><td><code>--green-80-a12</code></td><td>80 / 12%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--green-80-a12);"></span></td><td><code>oklch(80% 0.16 142 / 12%)</code></td></tr>
+        <tr id="green-80-a24"><td><code>--green-80-a24</code></td><td>80 / 24%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--green-80-a24);"></span></td><td><code>oklch(80% 0.16 142 / 24%)</code></td></tr>
+        <tr id="green-84"><td><code>--green-84</code></td><td>84</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--green-84);"></span></td><td><code>oklch(84% 0.16 142)</code></td></tr>
+        <tr id="yellow-58"><th scope="rowgroup" rowspan="9">Yellow</th><td><code>--yellow-58</code></td><td>58</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--yellow-58);"></span></td><td><code>oklch(58% 0.15 73)</code></td></tr>
+        <tr id="yellow-74"><td><code>--yellow-74</code></td><td>74</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--yellow-74);"></span></td><td><code>oklch(74% 0.15 73)</code></td></tr>
+        <tr id="yellow-74-a03"><td><code>--yellow-74-a03</code></td><td>74 / 3%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--yellow-74-a03);"></span></td><td><code>oklch(74% 0.15 73 / 3%)</code></td></tr>
+        <tr id="yellow-74-a28"><td><code>--yellow-74-a28</code></td><td>74 / 28.000000000000004%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--yellow-74-a28);"></span></td><td><code>oklch(74% 0.15 73 / 28%)</code></td></tr>
+        <tr id="yellow-74-a48"><td><code>--yellow-74-a48</code></td><td>74 / 48%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--yellow-74-a48);"></span></td><td><code>oklch(74% 0.15 73 / 48%)</code></td></tr>
+        <tr id="yellow-80"><td><code>--yellow-80</code></td><td>80</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--yellow-80);"></span></td><td><code>oklch(80% 0.15 73)</code></td></tr>
+        <tr id="yellow-80-a06"><td><code>--yellow-80-a06</code></td><td>80 / 6%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--yellow-80-a06);"></span></td><td><code>oklch(80% 0.15 73 / 6%)</code></td></tr>
+        <tr id="yellow-80-a16"><td><code>--yellow-80-a16</code></td><td>80 / 16%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--yellow-80-a16);"></span></td><td><code>oklch(80% 0.15 73 / 16%)</code></td></tr>
+        <tr id="yellow-80-a36"><td><code>--yellow-80-a36</code></td><td>80 / 36%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--yellow-80-a36);"></span></td><td><code>oklch(80% 0.15 73 / 36%)</code></td></tr>
+        <tr id="rose-83"><th scope="rowgroup" rowspan="2">Rose</th><td><code>--rose-83</code></td><td>83</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--rose-83);"></span></td><td><code>oklch(83% 0.1027 350)</code></td></tr>
+        <tr id="rose-83-a24"><td><code>--rose-83-a24</code></td><td>83 / 24%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--rose-83-a24);"></span></td><td><code>oklch(83% 0.1027 350 / 24%)</code></td></tr>
+        <tr id="rose-vivid-54"><th scope="rowgroup" rowspan="3">Rose vivid</th><td><code>--rose-vivid-54</code></td><td>54</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--rose-vivid-54);"></span></td><td><code>oklch(54% 0.14 350)</code></td></tr>
+        <tr id="rose-vivid-54-a20"><td><code>--rose-vivid-54-a20</code></td><td>54 / 20%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--rose-vivid-54-a20);"></span></td><td><code>oklch(54% 0.14 350 / 20%)</code></td></tr>
+        <tr id="rose-vivid-62"><td><code>--rose-vivid-62</code></td><td>62</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--rose-vivid-62);"></span></td><td><code>oklch(62% 0.14 350)</code></td></tr>
+        <tr id="butter-90"><th scope="rowgroup" rowspan="1">Butter</th><td><code>--butter-90</code></td><td>90</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--butter-90);"></span></td><td><code>oklch(90% 0.0978 94)</code></td></tr>
+        <tr id="butter-vivid-52"><th scope="rowgroup" rowspan="5">Butter vivid</th><td><code>--butter-vivid-52</code></td><td>52</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--butter-vivid-52);"></span></td><td><code>oklch(52% 0.1189 94)</code></td></tr>
+        <tr id="butter-vivid-52-a20"><td><code>--butter-vivid-52-a20</code></td><td>52 / 20%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--butter-vivid-52-a20);"></span></td><td><code>oklch(52% 0.1189 94 / 20%)</code></td></tr>
+        <tr id="butter-vivid-63"><td><code>--butter-vivid-63</code></td><td>63</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--butter-vivid-63);"></span></td><td><code>oklch(63% 0.1189 94)</code></td></tr>
+        <tr id="butter-vivid-80"><td><code>--butter-vivid-80</code></td><td>80</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--butter-vivid-80);"></span></td><td><code>oklch(80% 0.1189 94)</code></td></tr>
+        <tr id="butter-vivid-80-a24"><td><code>--butter-vivid-80-a24</code></td><td>80 / 24%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--butter-vivid-80-a24);"></span></td><td><code>oklch(80% 0.1189 94 / 24%)</code></td></tr>
+        <tr id="mint-88"><th scope="rowgroup" rowspan="1">Mint</th><td><code>--mint-88</code></td><td>88</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--mint-88);"></span></td><td><code>oklch(88% 0.0879 164)</code></td></tr>
+        <tr id="mint-vivid-54"><th scope="rowgroup" rowspan="1">Mint vivid</th><td><code>--mint-vivid-54</code></td><td>54</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--mint-vivid-54);"></span></td><td><code>oklch(54% 0.1059 164)</code></td></tr>
+        <tr id="sky-40"><th scope="rowgroup" rowspan="6">Sky</th><td><code>--sky-40</code></td><td>40</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--sky-40);"></span></td><td><code>oklch(40% 0.0799 231)</code></td></tr>
+        <tr id="sky-48"><td><code>--sky-48</code></td><td>48</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--sky-48);"></span></td><td><code>oklch(48% 0.0799 231)</code></td></tr>
+        <tr id="sky-56"><td><code>--sky-56</code></td><td>56</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--sky-56);"></span></td><td><code>oklch(56% 0.0799 231)</code></td></tr>
+        <tr id="sky-65"><td><code>--sky-65</code></td><td>65</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--sky-65);"></span></td><td><code>oklch(65% 0.0799 231)</code></td></tr>
+        <tr id="sky-74"><td><code>--sky-74</code></td><td>74</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--sky-74);"></span></td><td><code>oklch(74% 0.0799 231)</code></td></tr>
+        <tr id="sky-86"><td><code>--sky-86</code></td><td>86</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--sky-86);"></span></td><td><code>oklch(86% 0.0799 231)</code></td></tr>
+        <tr id="sky-vivid-62"><th scope="rowgroup" rowspan="1">Sky vivid</th><td><code>--sky-vivid-62</code></td><td>62</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--sky-vivid-62);"></span></td><td><code>oklch(62% 0.115 231)</code></td></tr>
+        <tr id="lilac-82"><th scope="rowgroup" rowspan="1">Lilac</th><td><code>--lilac-82</code></td><td>82</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--lilac-82);"></span></td><td><code>oklch(82% 0.0777 299)</code></td></tr>
+        <tr id="lilac-vivid-54"><th scope="rowgroup" rowspan="1">Lilac vivid</th><td><code>--lilac-vivid-54</code></td><td>54</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--lilac-vivid-54);"></span></td><td><code>oklch(54% 0.14 299)</code></td></tr>
+        <tr id="peach-50"><th scope="rowgroup" rowspan="5">Peach</th><td><code>--peach-50</code></td><td>50</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--peach-50);"></span></td><td><code>oklch(50% 0.0651 50)</code></td></tr>
+        <tr id="peach-50-a20"><td><code>--peach-50-a20</code></td><td>50 / 20%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--peach-50-a20);"></span></td><td><code>oklch(50% 0.0651 50 / 20%)</code></td></tr>
+        <tr id="peach-80"><td><code>--peach-80</code></td><td>80</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--peach-80);"></span></td><td><code>oklch(80% 0.0651 50)</code></td></tr>
+        <tr id="peach-80-a24"><td><code>--peach-80-a24</code></td><td>80 / 24%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--peach-80-a24);"></span></td><td><code>oklch(80% 0.0651 50 / 24%)</code></td></tr>
+        <tr id="peach-85"><td><code>--peach-85</code></td><td>85</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--peach-85);"></span></td><td><code>oklch(85% 0.0651 50)</code></td></tr>
+        <tr id="peach-vivid-54"><th scope="rowgroup" rowspan="1">Peach vivid</th><td><code>--peach-vivid-54</code></td><td>54</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--peach-vivid-54);"></span></td><td><code>oklch(54% 0.1315 50)</code></td></tr>
+        <tr id="coral-80"><th scope="rowgroup" rowspan="2">Coral</th><td><code>--coral-80</code></td><td>80</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--coral-80);"></span></td><td><code>oklch(80% 0.11 18)</code></td></tr>
+        <tr id="coral-80-a24"><td><code>--coral-80-a24</code></td><td>80 / 24%</td><td class="color-primitive-table__swatch-cell"><span class="doc-tokens__swatch" style="background: var(--coral-80-a24);"></span></td><td><code>oklch(80% 0.11 18 / 24%)</code></td></tr>
+                      </tbody>
+                      </table>
+                  </n-table>
+                </section>
+
+        <section class="content-layout__section catalog-section--deferred" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Primitives relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Related foundations</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Primitives related foundations references">
+                      <a href="color-semantics.html"><n-tag>Color Semantics</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#overview"><span class="list__item-label">Overview</span></a>
+                <a class="table-of-contents__link list__item" href="#ramps"><span class="list__item-label">Token rules</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

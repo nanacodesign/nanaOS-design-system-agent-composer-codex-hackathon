@@ -1,0 +1,191 @@
+{
+  "_generated": "Generated from src/patterns/form/form.recipe.ts. Do not edit by hand.",
+  "owner": "pattern",
+  "source": "src/patterns/form/form.recipe.ts",
+  "name": "Form",
+  "tag": "n-form",
+  "description": "The official Web Component interface for the Form pattern.",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "appearance",
+      "binding": "attribute",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "default": "neutral",
+      "description": "Selects System neutral or Brand colors. Forward the same appearance to composed public components; an explicitly authored child appearance remains independent."
+    },
+    {
+      "name": "layout",
+      "attribute": "layout",
+      "binding": "attribute",
+      "type": [
+        "stacked",
+        "paired"
+      ],
+      "default": "paired",
+      "description": "Controls Form-level row layout. Stacked overrides paired Field Composition rows; paired keeps each address's own paired or stacked layout."
+    },
+    {
+      "name": "gap",
+      "attribute": "gap",
+      "binding": "attribute",
+      "type": [
+        "32",
+        "40",
+        "48"
+      ],
+      "default": "40",
+      "description": "Sets spacing between major Form regions and ordered Field Composition roots. A visible Divider splits the selected gap across its two sides; this does not change a Field Set's internal gap. Inside an overlay body (Dialog, Drawer, Popover) the Form takes the body's gap instead, so it never opens wider than the overlay's head → body."
+    },
+    {
+      "name": "dividerStyle",
+      "attribute": "divider-style",
+      "binding": "attribute",
+      "type": [
+        "none",
+        "solid",
+        "dashed"
+      ],
+      "default": "none",
+      "description": "Controls the shared Divider line treatment between sections. Visible rules split the selected Form gap evenly across both sides; none hides the rules and keeps the full gap between adjacent items."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "binding": "attribute",
+      "type": "Record<string, unknown> | string",
+      "default": "",
+      "description": "Runtime options as an object property or a JSON object attribute. Explicit scalar properties take precedence."
+    }
+  ],
+  "slots": {
+    "default": "Product-owned content or existing pattern anatomy. Authored nodes retain their identity."
+  },
+  "tokens": {},
+  "states": [
+    "default"
+  ],
+  "variants": {
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "layout": [
+      "stacked",
+      "paired"
+    ],
+    "gap": [
+      "32",
+      "40",
+      "48"
+    ],
+    "dividerStyle": [
+      "none",
+      "solid",
+      "dashed"
+    ]
+  },
+  "defaults": {
+    "appearance": "neutral",
+    "layout": "paired",
+    "gap": "40",
+    "dividerStyle": "none",
+    "options": ""
+  },
+  "capabilities": {},
+  "examples": {
+    "host": {
+      "title": "Form",
+      "html": "<div class=\"form\"></div>",
+      "webComponentHtml": "<n-form></n-form>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Composed public controls retain their accessible names and keyboard behavior."
+    ]
+  },
+  "constraints": [
+    "The host remains a pattern and delegates behavior to its existing runtime.",
+    "Object properties carry product data and callbacks; no product data is invented."
+  ],
+  "semantics": {
+    "root": {
+      "element": "n-form",
+      "class": "form"
+    }
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "form"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-form"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "appearance",
+        "selector": "n-form",
+        "attribute": "appearance",
+        "renders": null
+      },
+      {
+        "option": "layout",
+        "selector": "n-form",
+        "attribute": "layout",
+        "renders": null
+      },
+      {
+        "option": "gap",
+        "selector": "n-form",
+        "attribute": "gap",
+        "renders": null
+      },
+      {
+        "option": "dividerStyle",
+        "selector": "n-form",
+        "attribute": "divider-style",
+        "renders": null
+      },
+      {
+        "option": "options",
+        "selector": "n-form",
+        "attribute": "options",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Form: Compose public components through the shared Form runtime.",
+        "signals": [
+          "form"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Composed public controls retain their accessible names and keyboard behavior.",
+        "when": null
+      },
+      {
+        "check": "n-form matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "form"
+    ]
+  }
+}

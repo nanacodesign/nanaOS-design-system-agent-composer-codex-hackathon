@@ -1,0 +1,711 @@
+// =============================================================================
+// Rule: Surface elevation — `data-surface` auto-leveling
+//
+// Explicit visual roles only; layout wrappers never become surfaces. The known
+// neutral component hosts count once both before and after their renderer runs.
+// Their generated direct root paints the host's rung without adding a level.
+// This keeps React server markup and Web Component first paint opaque and avoids
+// changing their parent's Light rung when hydration attaches the rendered root.
+// Popup hosts are deliberately absent: they also contain transparent triggers.
+// Filled Tags are contextual paint leaves, including before hydration; they do
+// not add a structural level. Outlined Tags and transparent tag-list wrappers
+// do not add a level. Standalone Tags outside a Surface tree retain their
+// filled semantic fallback.
+//
+// LIGHT is front-anchored: deepest descendant surfaces are white, each marked
+// ancestor one rung darker. DARK is back-anchored: each marked ancestor adds a
+// brighter rung. Both cap at eight rungs. Same-depth siblings match in Dark;
+// Light siblings match when their deepest marked descendant depths match.
+// A group with intentionally uniform paint may use data-surface-levels="off".
+//
+// data-surface="1".."8" pins LIGHT ONLY. Body data-surface="1" remains the
+// intentional bright canvas exception: it does not rebase descendant levels.
+// Pinning a general container can make it brighter than a nested child; use a
+// bare marker for automatic depth or a flat off scope for intentional flatness.
+//
+// data-surface-levels="off" inherits an opaque background-default fallback;
+// data-surface-levels="auto" restores the automatic paint at the closest scope.
+// Scope affects painting, never topology: opt-out does not alter surfaces
+// outside that scope, and re-enabling resumes the existing structural depth.
+// Brand scopes never repaint this ladder; every scope uses the
+// System eight-rung hierarchy. These nanaOS-internal variables are
+// operational state, not public design tokens.
+//
+// Every Dark rung also carries the next brighter rung as a raised candidate.
+// Transient lift feedback paints it, such as a hovered linked Card whose
+// shadow cannot separate dark surfaces on its own. Light has no
+// raised candidate: the lift keeps the resting Light rung. An off scope lifts
+// from background-default. The candidate never changes depth or topology.
+//
+// A surface that floats at rest paints a floating candidate instead: the
+// raised rung, one Dark rung (4 L) over its own automatic resting rung.
+// Because an elevated root is itself a rung, that is two
+// rungs (8 L) over the surface it sits on; at depth 0, where its rung equals
+// the canvas, it is dim1. An off scope floats at dim1 over its flat default.
+// Light keeps its rung.
+//
+// Every rung also publishes a tonal control candidate: the paint of a compact
+// control that rests on the rung as a filled circle, such as the Speech
+// cluster's Stop, End, Cancel, and resting mute controls. Both
+// themes step three rungs toward the opposite ink at rest and two more for
+// hover and pressing, so the circle stays two rungs (8 L) clear of a
+// Dark editor that paints its raised rung. Both cap at dim10. An off scope
+// paints the fixed dim3/dim5/dim7, and a
+// boundary resets the candidate so a consumer outside any rung keeps that same
+// fallback. The candidate never changes depth or topology.
+//
+// Every rung also publishes the three neutral state planes a control paints on
+// it: selected two rungs toward the opposite ink, hover three, pressing seven,
+// the distances the :root binding in interaction/_states.scss keeps at depth
+// 0 (dim2 / dim3 / dim7). A neutral surface rebinds the public
+// --state-selected/hover/active-background tokens from them, so Tabs, rows,
+// options, triggers and every other Surface State consumer keep the same
+// distance from the surface they sit on, in both themes, at every depth. A
+// Brand scope owns its own planes (_brand-scope.scss and the Brand engine): a
+// surface that is a Brand scope, or sits inside one, never rebinds. An off
+// scope paints the fixed dim2 / dim3 / dim7, and a boundary restarts the
+// planes at those canvas distances. The candidate never changes depth.
+//
+// Every painted rung publishes its resting paint as
+// --nanaos-internal-surface-paint, and its background reads that variable,
+// so the two cannot diverge. Transparent descendants that must match
+// the paint behind them, such as an opaque sticky band, inherit it. Container
+// Style publishes it for unmarked painted panels; transparent inherits. Independent
+// boundaries reset it, so an outer rung's paint never crosses them and a
+// consumer falls back to its own default until the boundary or a nested rung
+// publishes. Transient lift, state, brand, glass, and consumer backgrounds are
+// not published.
+//
+// light-dark() selects between both computed ladders at the painted element.
+// Unlike the former ancestor-theme selectors, this works before JavaScript,
+// without an explicit theme, under OS changes, and at nested theme boundaries.
+// Surface depth follows the physical DOM. The shared Portal capability carries
+// logical source color/theme/levels choices across relocation.
+// Consumer-owned mount operations remain responsible for their scope context.
+//
+// :has() cannot nest. The repeated role selector below never contains :has().
+// A :has() argument holds compound selectors only: when one nests a
+// complex selector, a combinator inside :not() or :where(), WebKit re-checks
+// every anchor on every DOM change, seconds per keystroke on a long page. So a
+// generated root says data-surface-part instead of a child selector, and the
+// Light count cannot ask whether a descendant sits inside a boundary.
+// A ladder rule's subject names a key an engine can sort the rule by: the
+// data-surface attribute or a host tag, written outside :where(). A
+// subject that is only a :where() list sorts under no id, class, attribute or
+// tag, so every element is tested against the rule, and WebKit resolves a
+// rule's @scope for each element it tests. That was two thirds of one style
+// recalculation on a 4,200 element page.
+// SVG fills are written only to explicitly marked geometry, never to HTML
+// ancestors of ordinary icons. Always-paint exceptions such as Dialog preserve
+// their direct semantic background and do not join the structural ladder.
+// Independent painted parts isolate their paint and Dark depth from their
+// ancestors, and their children form a new local tree; theme and off/auto
+// choices still inherit. An ancestor's Light depth does count the surfaces
+// inside a boundary it holds, since that count is a :has() argument.
+// data-surface-boundary marks this role for custom painted containers. It does
+// not paint a background or prohibit children from being neutral surfaces.
+// =============================================================================
+
+@use "sass:list";
+@use "sass:string";
+
+@layer surfaces, overrides;
+
+// Registered independent paint owners. This list is checked against the public
+// participation inventory in surface-elevation.contract.json. Presence of an
+// unmarked parent alone never isolates content; transparent wrappers pass through.
+$surface-boundary-entries: (
+  "[data-surface-boundary]", ".tooltip__popup--surface-inverse", ".tooltip__popup--surface-outlined",
+  ".dialog-popup", ".toast", ".sidebar-shell", ".sidebar__inner", ".sidebar__inset",
+  ".diagram", ".diagram__caption", ".calendar", ".info-grid__item", ".header[data-background]",
+  ".footer[data-background]", ".playground", ".playground__outputs", ".playground__prompt-output",
+  ".content-layout pre:not(.code, .doc-code__panel)", ".content-layout blockquote:not(.quote, .quote__quotation)",
+  ".doc-code", ".doc-code__toolbar", ".doc-callout-list__callout", ".doc-matrix", ".doc-contract",
+  ".doc-overview-card", ".doc-matrix-group", ".doc-source__stage", ".doc-source__code", ".doc-preview",
+  ".doc-interaction-card", ".search-dialog-playground__preview"
+);
+
+@function selector-list($entries) {
+  $list: ();
+  @each $entry in $entries {
+    $list: list.append($list, string.unquote($entry), comma);
+  }
+  @return $list;
+}
+
+// The entries a :has() argument may name: compounds, no combinator.
+@function compound-entries($entries) {
+  $compounds: ();
+  @each $entry in $entries {
+    @if not string.index($entry, " ") {
+      $compounds: list.append($compounds, $entry, comma);
+    }
+  }
+  @return $compounds;
+}
+
+$surface-boundary: ":where(#{selector-list($surface-boundary-entries)})";
+$surface-boundary-compound: ":where(#{selector-list(compound-entries($surface-boundary-entries))})";
+// A filled Tag: the host or the class, keyed so the rule sorts by the tag or
+// the class. The host's :not() and the class's :not(:where()) keep
+// both below a painted surface's own selector, as the former
+// :where(n-tag, .tag):not(...) was, so a Tag that is itself a surface still
+// paints its rung.
+$tag-outlined: "[surface=outlined], .tag--outlined";
+$tag-surface: "n-tag:not(#{$tag-outlined}), .tag:not(:where(#{$tag-outlined}))";
+// Card, Code and Accordion count on their host; the root each one renders
+// says data-surface-part and paints the host's rung without adding a level.
+$surface-role: ":where([data-surface]:not([data-container-surface=\"transparent\"], [data-surface-part]), n-card, n-code, n-accordion)";
+$surface: "#{$surface-role}:not(#{$surface-boundary})";
+$outside-surface: "#{$surface}:not(:where(#{$surface-boundary} *))";
+// A surface as a :has() argument names it: compounds only. The anchors keep
+// every guard, so a boundary's surfaces still start a local tree and never
+// take an outside rung; only an ancestor's Light count crosses the boundary.
+// Floating layers a surface holds in its DOM but not on its plane: a Tooltip
+// renders its popup and arrow inline, positioned over the page, open or closed.
+// They keep their own paint but never add a rung to the surface around them
+// (nana, A7: a File Upload name cut into a Tooltip turned the Playground stage
+// dim1, so the row's dim1 fill disappeared into it). A Chart's readout floats
+// over its plot the same way while the pointer or the keys read a row (nana,
+// B1: hovering a chart turned the Playground stage dim1). A Select's list
+// floats over the page from its own DOM too, open or closed (nana,
+// 2026-11-25: a panel holding a Select kept a rung darker in Light).
+$surface-floating-entries: (".tooltip__popup", ".tooltip__arrow", ".chart__readout", ".select__popup");
+$counted-surface: "#{$surface-role}:not(#{$surface-boundary-compound}):not(:where(#{selector-list($surface-floating-entries)}))";
+// @scope limits matched elements; zero-specificity guards keep a local rung
+// inside its own scope without repeating the full registry at every rung.
+$local-surface: "#{$surface}:where(:scope, :scope *):not(:where(:scope #{$surface-boundary} *))";
+
+// The simple selectors a surface role is found by. $surface-role already
+// requires one of them, so a key in front of a role matches the same
+// elements. Every ladder rule carries all four, so each rule gains the same
+// specificity for the same element and their order among themselves holds.
+$surface-keys: ("[data-surface]", "n-card", "n-code", "n-accordion");
+
+// A ladder selector once per key: "#{$before}#{$key}#{$subject}#{$after}".
+@function keyed($subject, $before: "", $after: "") {
+  $selectors: ();
+  @each $key in $surface-keys {
+    $selectors: list.append($selectors, string.unquote("#{$before}#{$key}#{$subject}#{$after}"), comma);
+  }
+  @return $selectors;
+}
+
+@mixin surface-ladder($role) {
+  #{keyed($role)} {
+    --nanaos-internal-surface-light: var(--background-default);
+    --nanaos-internal-surface-dark: var(--background-default);
+    --nanaos-internal-surface-dark-raised: var(--background-dim1);
+    --nanaos-internal-surface-dark-floating: var(--background-dim1);
+    // Two rungs toward the opposite ink in both themes. The Dark ladder steps
+    // 4 L per rung, so the four Dark rungs this used to take are now
+    // two. The branch values are selected through the inherited scheme state
+    // below; they are operational context, not public tokens or
+    // consumer-facing level props.
+    --nanaos-internal-tag-light: var(--background-dim2);
+    --nanaos-internal-tag-dark: var(--background-dim2);
+    // Tonal control candidate: rung + 3/5/7 in both themes.
+    --nanaos-internal-tonal-light: var(--background-dim3);
+    --nanaos-internal-tonal-hover-light: var(--background-dim5);
+    --nanaos-internal-tonal-active-light: var(--background-dim7);
+    --nanaos-internal-tonal-dark: var(--background-dim3);
+    --nanaos-internal-tonal-hover-dark: var(--background-dim5);
+    --nanaos-internal-tonal-active-dark: var(--background-dim7);
+    // State plane candidate: rung + 2 / 3 / 7 in both themes, the public
+    // --state-*-background distances at depth 0.
+    --nanaos-internal-state-selected-light: var(--background-dim2);
+    --nanaos-internal-state-hover-light: var(--background-dim3);
+    --nanaos-internal-state-active-light: var(--background-dim7);
+    --nanaos-internal-state-selected-dark: var(--background-dim2);
+    --nanaos-internal-state-hover-dark: var(--background-dim3);
+    --nanaos-internal-state-active-dark: var(--background-dim7);
+    // Field candidate: a text-entry interior sits one Dark rung
+    // (4 L) over the rung it is on and its value chips one more. A floating
+    // rung already paints one rung up, so its fields start one rung higher.
+    // Light has no ladder: the field is background-default, the white ceiling.
+    --nanaos-internal-field-dark: var(--background-dim1);
+    --nanaos-internal-field-floating-dark: var(--background-dim2);
+    --nanaos-internal-field-chip-dark: var(--background-dim2);
+    --nanaos-internal-field-chip-floating-dark: var(--background-dim3);
+  }
+
+  $chain: "";
+
+  @for $depth from 1 through 7 {
+    $tag-light-depth: min($depth + 2, 10);
+    // Dark caps at dim7 (L48), the deepest rung where the Tag's default and
+    // dim1 inks keep their tiers; Light's black ink still passes on dim10.
+    $tag-dark-depth: min($depth + 2, 7);
+    $raised-dark-depth: $depth + 1;
+    $tonal-light-depth: min($depth + 3, 10);
+    $tonal-hover-light-depth: min($depth + 5, 10);
+    $tonal-active-light-depth: min($depth + 7, 10);
+    $tonal-dark-depth: min($depth + 3, 10);
+    $tonal-hover-dark-depth: min($depth + 5, 10);
+    $tonal-active-dark-depth: min($depth + 7, 10);
+    $field-dark-depth: min($depth + 1, 10);
+    $field-floating-dark-depth: min($depth + 2, 10);
+    $field-chip-dark-depth: min($depth + 2, 10);
+    $field-chip-floating-dark-depth: min($depth + 3, 10);
+    $state-selected-depth: min($depth + 2, 10);
+    $state-hover-depth: min($depth + 3, 10);
+    $state-active-depth: min($depth + 7, 10);
+
+    #{keyed($role, $after: ":has(#{$chain} #{$counted-surface})")} {
+      --nanaos-internal-surface-light: var(--background-dim#{$depth});
+      --nanaos-internal-tag-light: var(--background-dim#{$tag-light-depth});
+      --nanaos-internal-tonal-light: var(--background-dim#{$tonal-light-depth});
+      --nanaos-internal-tonal-hover-light: var(--background-dim#{$tonal-hover-light-depth});
+      --nanaos-internal-tonal-active-light: var(--background-dim#{$tonal-active-light-depth});
+      --nanaos-internal-state-selected-light: var(--background-dim#{$state-selected-depth});
+      --nanaos-internal-state-hover-light: var(--background-dim#{$state-hover-depth});
+      --nanaos-internal-state-active-light: var(--background-dim#{$state-active-depth});
+    }
+
+    #{keyed($role, $before: "#{$role} #{$chain} ")} {
+      --nanaos-internal-surface-dark: var(--background-dim#{$depth});
+      --nanaos-internal-surface-dark-raised: var(--background-dim#{$raised-dark-depth});
+      --nanaos-internal-surface-dark-floating: var(--background-dim#{$raised-dark-depth});
+      --nanaos-internal-tag-dark: var(--background-dim#{$tag-dark-depth});
+      --nanaos-internal-tonal-dark: var(--background-dim#{$tonal-dark-depth});
+      --nanaos-internal-tonal-hover-dark: var(--background-dim#{$tonal-hover-dark-depth});
+      --nanaos-internal-tonal-active-dark: var(--background-dim#{$tonal-active-dark-depth});
+      --nanaos-internal-state-selected-dark: var(--background-dim#{$state-selected-depth});
+      --nanaos-internal-state-hover-dark: var(--background-dim#{$state-hover-depth});
+      --nanaos-internal-state-active-dark: var(--background-dim#{$state-active-depth});
+      --nanaos-internal-field-dark: var(--background-dim#{$field-dark-depth});
+      --nanaos-internal-field-floating-dark: var(--background-dim#{$field-floating-dark-depth});
+      --nanaos-internal-field-chip-dark: var(--background-dim#{$field-chip-dark-depth});
+      --nanaos-internal-field-chip-floating-dark: var(--background-dim#{$field-chip-floating-dark-depth});
+    }
+
+    $chain: "#{$chain} #{$surface-role}";
+  }
+}
+
+@mixin surface-paint {
+  [data-surface]:not([data-container-surface="transparent"]):not(#{$surface-boundary}),
+  n-card:not(:has(> .card)),
+  n-code:not(:has(> .code)),
+  n-accordion:not(:has(> .accordion)) {
+    // Published resting paint. var resolves on this rung after its
+    // ladder, pins, and levels scope apply; light-dark() resolves where painted.
+    --nanaos-internal-surface-paint: var(--nanaos-internal-surface-levels-background, light-dark(var(--nanaos-internal-surface-light), var(--nanaos-internal-surface-dark)));
+
+    background: var(--nanaos-internal-surface-paint);
+  }
+
+  // Keyed by the attribute like the ladder: this rule is scoped too.
+  [data-surface]:where(svg [data-surface]):not(#{$surface-boundary}) {
+    fill: var(--nanaos-internal-surface-levels-background, light-dark(var(--nanaos-internal-surface-light), var(--nanaos-internal-surface-dark)));
+  }
+}
+
+@mixin tag-paint {
+  #{$tag-surface} {
+    // Scheme state belongs to the painted owner, not the Tag's local text
+    // scheme. Tooltip content may intentionally force a different
+    // color-scheme while retaining the popup's actual surface branch.
+    background-color: var(
+      --nanaos-internal-scheme-light,
+      var(--nanaos-internal-tag-levels-light, var(--nanaos-internal-tag-light, var(--background-dim2)))
+    ) var(
+      --nanaos-internal-scheme-dark,
+      var(--nanaos-internal-tag-levels-dark, var(--nanaos-internal-tag-dark, var(--background-dim2)))
+    );
+  }
+}
+
+@layer surfaces {
+  [data-surface-levels="off"] {
+    --nanaos-internal-surface-levels-background: var(--background-default);
+    --nanaos-internal-surface-levels-raised-background: light-dark(var(--background-default), var(--background-dim1));
+    --nanaos-internal-surface-levels-floating-background: light-dark(var(--background-default), var(--background-dim1));
+    --nanaos-internal-tag-levels-light: var(--background-dim2);
+    --nanaos-internal-tag-levels-dark: var(--background-dim2);
+    --nanaos-internal-tonal-levels-background: var(--background-dim3);
+    --nanaos-internal-tonal-levels-hover-background: var(--background-dim5);
+    --nanaos-internal-tonal-levels-active-background: var(--background-dim7);
+    --nanaos-internal-state-levels-selected-background: var(--background-dim2);
+    --nanaos-internal-state-levels-hover-background: var(--background-dim3);
+    --nanaos-internal-state-levels-active-background: var(--background-dim7);
+    --nanaos-internal-field-levels-background: light-dark(var(--background-default), var(--background-dim1));
+    --nanaos-internal-field-levels-floating-background: light-dark(var(--background-default), var(--background-dim2));
+    --nanaos-internal-field-chip-levels-background: var(--background-dim2);
+    --nanaos-internal-field-chip-levels-floating-background: light-dark(var(--background-dim2), var(--background-dim3));
+  }
+
+  [data-surface-levels="auto"] {
+    --nanaos-internal-surface-levels-background: initial;
+    --nanaos-internal-surface-levels-raised-background: initial;
+    --nanaos-internal-surface-levels-floating-background: initial;
+    --nanaos-internal-tag-levels-light: initial;
+    --nanaos-internal-tag-levels-dark: initial;
+    --nanaos-internal-tonal-levels-background: initial;
+    --nanaos-internal-tonal-levels-hover-background: initial;
+    --nanaos-internal-tonal-levels-active-background: initial;
+    --nanaos-internal-state-levels-selected-background: initial;
+    --nanaos-internal-state-levels-hover-background: initial;
+    --nanaos-internal-state-levels-active-background: initial;
+    --nanaos-internal-field-levels-background: initial;
+    --nanaos-internal-field-levels-floating-background: initial;
+    --nanaos-internal-field-chip-levels-background: initial;
+    --nanaos-internal-field-chip-levels-floating-background: initial;
+  }
+
+  // Field candidate fallback for controls outside any rung: Light
+  // keeps the white field, Dark lifts one rung (4 L) over the default canvas.
+  // Text-entry interiors and their value chips read these; Checkbox boxes,
+  // Radio rings, and other selection controls stay transparent.
+  :where(:root) {
+    --nanaos-internal-field-background: light-dark(var(--background-default), var(--background-dim1));
+    --nanaos-internal-field-chip-background: var(--background-dim2);
+  }
+
+  // Independent boundaries restart Tag context as well as Surface topology.
+  // Component-owned variants below replace this neutral default when their
+  // painted shell uses an inverse or explicitly light-adaptive treatment.
+  #{$surface-boundary} {
+    --nanaos-internal-tag-light: var(--background-dim2);
+    --nanaos-internal-tag-dark: var(--background-dim2);
+    // An outer rung's published paint never describes a boundary's own paint,
+    // and neither does its tonal control candidate.
+    --nanaos-internal-surface-paint: initial;
+    --nanaos-internal-tonal-background: initial;
+    --nanaos-internal-tonal-hover-background: initial;
+    --nanaos-internal-tonal-active-background: initial;
+    // Nor its state planes: a boundary restarts them at the canvas distances.
+    --nanaos-internal-state-selected-light: var(--background-dim2);
+    --nanaos-internal-state-hover-light: var(--background-dim3);
+    --nanaos-internal-state-active-light: var(--background-dim7);
+    --nanaos-internal-state-selected-dark: var(--background-dim2);
+    --nanaos-internal-state-hover-dark: var(--background-dim3);
+    --nanaos-internal-state-active-dark: var(--background-dim7);
+    // An outer rung's field candidate does not describe the boundary's paint
+    // either; its fields fall back to the canvas relationship.
+    --nanaos-internal-field-background: light-dark(var(--background-default), var(--background-dim1));
+    --nanaos-internal-field-chip-background: var(--background-dim2);
+  }
+
+  // Inverse Tooltip shortcut content follows the opposite content scheme.
+  // Base and Elevated use the surrounding neutral Surface context.
+  // The inverse Light branch uses the same
+  // semantic background contrast floor as Variant 4 so a black shell does not
+  // swallow the Tag. Primitive endpoints are used only inside this rules-layer
+  // operational mix; no component or public token reaches them.
+  .tooltip__popup--surface-inverse {
+    --nanaos-internal-tag-light: color-mix(in oklab, var(--black) 77%, var(--white) 23%);
+    --nanaos-internal-tag-dark: var(--background-dim7);
+  }
+
+  .tooltip__popup--surface-outlined {
+    --nanaos-internal-tag-light: var(--background-dim2);
+    --nanaos-internal-tag-dark: var(--background-dim2);
+  }
+
+  #{$surface} {
+    --nanaos-internal-surface-light: var(--background-default);
+    --nanaos-internal-surface-dark: var(--background-default);
+    --nanaos-internal-surface-dark-raised: var(--background-dim1);
+    --nanaos-internal-surface-dark-floating: var(--background-dim1);
+    // Transient lift paint. Components never select a theme, so the
+    // rule composes it: var() resolves on this role element after its ladder,
+    // pins, and levels scope apply; light-dark() resolves where it is painted.
+    --nanaos-internal-surface-raised: var(
+      --nanaos-internal-surface-levels-raised-background,
+      light-dark(var(--nanaos-internal-surface-light), var(--nanaos-internal-surface-dark-raised))
+    );
+    // Resting floating paint, composed the same way.
+    --nanaos-internal-surface-floating: var(
+      --nanaos-internal-surface-levels-floating-background,
+      light-dark(var(--nanaos-internal-surface-light), var(--nanaos-internal-surface-dark-floating))
+    );
+    // Tonal control candidate, composed the same way. A consumer
+    // reads the three state paints; nothing here paints a background.
+    --nanaos-internal-tonal-light: var(--background-dim3);
+    --nanaos-internal-tonal-hover-light: var(--background-dim5);
+    --nanaos-internal-tonal-active-light: var(--background-dim7);
+    --nanaos-internal-tonal-dark: var(--background-dim3);
+    --nanaos-internal-tonal-hover-dark: var(--background-dim5);
+    --nanaos-internal-tonal-active-dark: var(--background-dim7);
+    --nanaos-internal-tonal-background: var(
+      --nanaos-internal-tonal-levels-background,
+      light-dark(var(--nanaos-internal-tonal-light), var(--nanaos-internal-tonal-dark))
+    );
+    --nanaos-internal-tonal-hover-background: var(
+      --nanaos-internal-tonal-levels-hover-background,
+      light-dark(var(--nanaos-internal-tonal-hover-light), var(--nanaos-internal-tonal-hover-dark))
+    );
+    --nanaos-internal-tonal-active-background: var(
+      --nanaos-internal-tonal-levels-active-background,
+      light-dark(var(--nanaos-internal-tonal-active-light), var(--nanaos-internal-tonal-active-dark))
+    );
+    // Field candidate, composed the same way. Text-entry interiors
+    // paint it; value chips inside them paint the chip candidate.
+    --nanaos-internal-field-background: var(
+      --nanaos-internal-field-levels-background,
+      light-dark(var(--background-default), var(--nanaos-internal-field-dark))
+    );
+    --nanaos-internal-field-chip-background: var(
+      --nanaos-internal-field-chip-levels-background,
+      light-dark(var(--background-dim2), var(--nanaos-internal-field-chip-dark))
+    );
+  }
+
+  // State plane candidates, composed the same way on every rung and on every
+  // boundary, which restarts them at the canvas distances above.
+  :is(#{$surface}, #{$surface-boundary}) {
+    --nanaos-internal-state-selected-background: var(
+      --nanaos-internal-state-levels-selected-background,
+      light-dark(var(--nanaos-internal-state-selected-light), var(--nanaos-internal-state-selected-dark))
+    );
+    --nanaos-internal-state-hover-background: var(
+      --nanaos-internal-state-levels-hover-background,
+      light-dark(var(--nanaos-internal-state-hover-light), var(--nanaos-internal-state-hover-dark))
+    );
+    --nanaos-internal-state-active-background: var(
+      --nanaos-internal-state-levels-active-background,
+      light-dark(var(--nanaos-internal-state-active-light), var(--nanaos-internal-state-active-dark))
+    );
+  }
+
+  // A neutral rung or boundary rebinds the public planes from its candidates,
+  // so a consumer inside reads its own surface's distances. A Brand scope owns
+  // its planes: a surface that is one, or sits inside one, keeps them. The
+  // tokens layer comes later in the cascade: :root binds the depth 0 values
+  // there (interaction/_states.scss), and a System boundary or an element
+  // that writes data-appearance="neutral", which every component does by
+  // default, takes the Brand engine's generated System block
+  // (color/_brand-scope.scss), which reads the same candidate first and falls
+  // back to the canvas distances. So a surface that is also such an element,
+  // and a neutral control inside a Brand scope, read the rung's planes too.
+  :is(#{$surface}, #{$surface-boundary}):not(
+    [data-brand-color~="brand"],
+    [data-appearance="brand"],
+    :where([data-brand-color~="brand"], [data-appearance="brand"]) *
+  ) {
+    --state-selected-background: var(--nanaos-internal-state-selected-background);
+    --state-hover-background: var(--nanaos-internal-state-hover-background);
+    --state-active-background: var(--nanaos-internal-state-active-background);
+  }
+
+  @include surface-paint;
+  @include surface-ladder($outside-surface);
+  @include tag-paint;
+
+  // Without @scope, independent content stays opaque and outside depth still
+  // ignores it. The local nested ladder is a progressive enhancement; a Tag
+  // keeps its normal standalone fill instead of disappearing into the popup.
+
+  @scope (:root, #{$surface-boundary}) to (#{$surface-boundary}) {
+    @include surface-ladder($local-surface);
+    @include surface-paint;
+    @include tag-paint;
+  }
+}
+
+@layer overrides {
+  // Filter's toolbar Search sits on one line with the outlined Filter trigger,
+  // and an outlined Button is transparent, so the field drops its candidate and
+  // shows the surface behind it too: the line reads as one row of outlined
+  // controls. A Search inside a panel or a rail keeps the field candidate.
+  .filter-pattern:not([data-layout="rail"]) > .filter-pattern__search-controls {
+    --nanaos-internal-field-background: transparent;
+  }
+
+  // Dialog is an independent opaque sheet. Lift Dark by one existing rung
+  // while keeping Light white; transparent and glass retain their own treatments.
+  .dialog-popup {
+    --nanaos-internal-dialog-background: light-dark(var(--background-default), var(--background-dim1));
+    // Its fields keep the one-rung (4 L) Dark lift over that sheet.
+    --nanaos-internal-field-background: light-dark(var(--background-default), var(--background-dim2));
+    --nanaos-internal-field-chip-background: light-dark(var(--background-dim2), var(--background-dim3));
+    // The contextual neutral leaf (Filled Tag, Toggle Group selected cell)
+    // stays two rungs over the sheet: Light keeps the boundary's dim2 over
+    // white, Dark takes dim3 over dim1. The state planes keep the same
+    // distances from the sheet: Dark selected dim3, hover dim4, pressing dim8.
+    --nanaos-internal-tag-dark: var(--background-dim3);
+    --nanaos-internal-state-selected-dark: var(--background-dim3);
+    --nanaos-internal-state-hover-dark: var(--background-dim4);
+    --nanaos-internal-state-active-dark: var(--background-dim8);
+  }
+
+  // The Sidebar panel at rest sits one rung dim of its inset in both themes
+  // (raised, the default): a dim1 panel beside a default inset. Its fields,
+  // leaf and state planes keep dim1's distances in both themes, the Dark
+  // Dialog sheet's: fields Light default and Dark dim2, leaf dim3, selected
+  // dim3, hover dim4, pressing dim8. A flat shell (raised="false") and the
+  // inset tray keep the boundary's canvas distances. The path walks the
+  // shell's own panel with child combinators, so a nested Sidebar's shell
+  // decides for its own panel.
+  .sidebar-shell:not([data-flat], [data-inset]) > .sidebar > .sidebar__panel > .sidebar__inner {
+    --nanaos-internal-field-background: light-dark(var(--background-default), var(--background-dim2));
+    --nanaos-internal-field-chip-background: light-dark(var(--background-dim2), var(--background-dim3));
+    --nanaos-internal-tag-light: var(--background-dim3);
+    --nanaos-internal-tag-dark: var(--background-dim3);
+    --nanaos-internal-state-selected-light: var(--background-dim3);
+    --nanaos-internal-state-selected-dark: var(--background-dim3);
+    --nanaos-internal-state-hover-light: var(--background-dim4);
+    --nanaos-internal-state-hover-dark: var(--background-dim4);
+    --nanaos-internal-state-active-light: var(--background-dim8);
+    --nanaos-internal-state-active-dark: var(--background-dim8);
+  }
+
+  // Content Layout's blockquote paints background-dim1 in both themes, so its
+  // contextual leaf (a meta Filled Tag, inline code) keeps the two-rung
+  // distance: dim3, not the boundary's dim2 that assumes a white shell.
+  // Callout and Subscribe paint their Surface rung through Container style,
+  // so their leaf and fields take the rung's own candidates.
+  .content-layout blockquote:not(.quote, .quote__quotation) {
+    --nanaos-internal-tag-light: var(--background-dim3);
+    --nanaos-internal-tag-dark: var(--background-dim3);
+  }
+
+  // Floats, so it lifts. A surface that casts the floating shadow at
+  // rest paints its floating candidate, so tone, the elevated hairline, and a
+  // quiet shadow separate it together. A plain Drawer floats over the page
+  // too, without the hairline and the shadow, and paints the same candidate,
+  // so a plain sheet and an elevated sheet are one colour.
+  // filled-hairline, Card's and Callout's default, floats the same way with
+  // its hairline and no shadow. An elevated or filled-hairline Card
+  // or Callout says data-container-surface like every other Container style
+  // owner; a Card host before it renders says only its surface
+  // attribute, or none for the default. Boundaries keep their own paint, and
+  // Light keeps its resting rung through the floating paint's light branch.
+  // Unlayered state, brand, and consumer backgrounds still win.
+  :where(
+    [data-surface][data-container-surface="elevated"],
+    [data-surface][data-container-surface="filled-hairline"],
+    .drawer-popup[data-surface][data-container-surface="plain"],
+    n-card:is([surface="elevated"], [surface="filled-hairline"], :not([surface])):not(:has(> .card))
+  ):not(#{$surface-boundary}) {
+    --nanaos-internal-surface-paint: var(--nanaos-internal-surface-floating);
+    // Fields inside keep one Dark rung (4 L) over the floating paint.
+    --nanaos-internal-field-background: var(
+      --nanaos-internal-field-levels-floating-background,
+      light-dark(var(--background-default), var(--nanaos-internal-field-floating-dark))
+    );
+    --nanaos-internal-field-chip-background: var(
+      --nanaos-internal-field-chip-levels-floating-background,
+      light-dark(var(--background-dim2), var(--nanaos-internal-field-chip-floating-dark))
+    );
+
+    background: var(--nanaos-internal-surface-paint);
+  }
+
+  // Dark Base and Elevated Tooltips float on a fixed rung.
+  // The Dark candidate is dim3 (L32, the Dark hover lightness without the Brand
+  // tint; renamed this paint from dim6 at the same L). Tags keep the
+  // surface + 2 rule and resolve to dim5 (L40). Elevated keeps
+  // its automatic Light rung; Base keeps the white Light candidate below.
+  // light-dark() selects at paint time. An off scope would
+  // flatten the popup back into the canvas, so the popup clears the inherited
+  // levels paint so its own candidates remain authoritative.
+  .tooltip__popup--surface-base,
+  .tooltip__arrow--surface-base,
+  .tooltip__popup--surface-elevated,
+  .tooltip__arrow--surface-elevated {
+    --nanaos-internal-surface-levels-background: initial;
+    --nanaos-internal-tag-levels-dark: initial;
+    --nanaos-internal-surface-dark: var(--background-dim3);
+    --nanaos-internal-tag-dark: var(--background-dim5);
+  }
+
+  // Default Base keeps a white Light shell; its component adds the a20 edge.
+  // Preserve that painted context for Filled shortcut Tags in off scopes.
+  .tooltip__popup--surface-base,
+  .tooltip__arrow--surface-base {
+    --nanaos-internal-surface-light: var(--background-default);
+    --nanaos-internal-tag-levels-light: initial;
+    --nanaos-internal-tag-light: var(--background-dim2);
+  }
+
+  // Pin overrides only the Light candidates; off still wins at paint time.
+  [data-surface="1"] {
+    --nanaos-internal-surface-light: var(--background-default);
+    --nanaos-internal-tag-light: var(--background-dim2);
+    --nanaos-internal-tonal-light: var(--background-dim3);
+    --nanaos-internal-tonal-hover-light: var(--background-dim5);
+    --nanaos-internal-tonal-active-light: var(--background-dim7);
+    --nanaos-internal-state-selected-light: var(--background-dim2);
+    --nanaos-internal-state-hover-light: var(--background-dim3);
+    --nanaos-internal-state-active-light: var(--background-dim7);
+  }
+
+  [data-surface="2"] {
+    --nanaos-internal-surface-light: var(--background-dim1);
+    --nanaos-internal-tag-light: var(--background-dim3);
+    --nanaos-internal-tonal-light: var(--background-dim4);
+    --nanaos-internal-tonal-hover-light: var(--background-dim6);
+    --nanaos-internal-tonal-active-light: var(--background-dim8);
+    --nanaos-internal-state-selected-light: var(--background-dim3);
+    --nanaos-internal-state-hover-light: var(--background-dim4);
+    --nanaos-internal-state-active-light: var(--background-dim8);
+  }
+
+  [data-surface="3"] {
+    --nanaos-internal-surface-light: var(--background-dim2);
+    --nanaos-internal-tag-light: var(--background-dim4);
+    --nanaos-internal-tonal-light: var(--background-dim5);
+    --nanaos-internal-tonal-hover-light: var(--background-dim7);
+    --nanaos-internal-tonal-active-light: var(--background-dim9);
+    --nanaos-internal-state-selected-light: var(--background-dim4);
+    --nanaos-internal-state-hover-light: var(--background-dim5);
+    --nanaos-internal-state-active-light: var(--background-dim9);
+  }
+
+  [data-surface="4"] {
+    --nanaos-internal-surface-light: var(--background-dim3);
+    --nanaos-internal-tag-light: var(--background-dim5);
+    --nanaos-internal-tonal-light: var(--background-dim6);
+    --nanaos-internal-tonal-hover-light: var(--background-dim8);
+    --nanaos-internal-tonal-active-light: var(--background-dim10);
+    --nanaos-internal-state-selected-light: var(--background-dim5);
+    --nanaos-internal-state-hover-light: var(--background-dim6);
+    --nanaos-internal-state-active-light: var(--background-dim10);
+  }
+
+  [data-surface="5"] {
+    --nanaos-internal-surface-light: var(--background-dim4);
+    --nanaos-internal-tag-light: var(--background-dim6);
+    --nanaos-internal-tonal-light: var(--background-dim7);
+    --nanaos-internal-tonal-hover-light: var(--background-dim9);
+    --nanaos-internal-tonal-active-light: var(--background-dim10);
+    --nanaos-internal-state-selected-light: var(--background-dim6);
+    --nanaos-internal-state-hover-light: var(--background-dim7);
+    --nanaos-internal-state-active-light: var(--background-dim10);
+  }
+
+  [data-surface="6"] {
+    --nanaos-internal-surface-light: var(--background-dim5);
+    --nanaos-internal-tag-light: var(--background-dim7);
+    --nanaos-internal-tonal-light: var(--background-dim8);
+    --nanaos-internal-tonal-hover-light: var(--background-dim10);
+    --nanaos-internal-tonal-active-light: var(--background-dim10);
+    --nanaos-internal-state-selected-light: var(--background-dim7);
+    --nanaos-internal-state-hover-light: var(--background-dim8);
+    --nanaos-internal-state-active-light: var(--background-dim10);
+  }
+
+  [data-surface="7"] {
+    --nanaos-internal-surface-light: var(--background-dim6);
+    --nanaos-internal-tag-light: var(--background-dim8);
+    --nanaos-internal-tonal-light: var(--background-dim9);
+    --nanaos-internal-tonal-hover-light: var(--background-dim10);
+    --nanaos-internal-tonal-active-light: var(--background-dim10);
+    --nanaos-internal-state-selected-light: var(--background-dim8);
+    --nanaos-internal-state-hover-light: var(--background-dim9);
+    --nanaos-internal-state-active-light: var(--background-dim10);
+  }
+
+  [data-surface="8"] {
+    --nanaos-internal-surface-light: var(--background-dim7);
+    --nanaos-internal-tag-light: var(--background-dim9);
+    --nanaos-internal-tonal-light: var(--background-dim10);
+    --nanaos-internal-tonal-hover-light: var(--background-dim10);
+    --nanaos-internal-tonal-active-light: var(--background-dim10);
+    --nanaos-internal-state-selected-light: var(--background-dim9);
+    --nanaos-internal-state-hover-light: var(--background-dim10);
+    --nanaos-internal-state-active-light: var(--background-dim10);
+  }
+}

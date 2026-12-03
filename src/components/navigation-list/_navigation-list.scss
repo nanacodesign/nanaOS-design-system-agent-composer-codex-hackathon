@@ -1,0 +1,529 @@
+// =============================================================================
+// Navigation List Component
+// The rows and groups of a Sidebar: groups with a label and an
+// action, rows that are links or disclosure buttons, nested sub-lists, the
+// leaf completion bullet, and the icon rail. It sits on the Row Surface beside
+// Button kind=list and Radio kind=list and keeps the Sidebar's row geometry: a
+// row box owns its gutter (margin + padding + a transparent border), so every
+// label at one level lands on one content line.
+//
+//   n-navigation-list > nav.navigation-list
+//     > section.navigation-list__group
+//         > .navigation-list__group-label | button.navigation-list__group-action
+//         > .navigation-list__group-content > ul.navigation-list__list
+//             > li.navigation-list__item
+//                 > a|button.navigation-list__row
+//                     > .icon | n-avatar | .navigation-list__status-icon
+//                     > .navigation-list__label | .navigation-list__chevron
+//                     > .navigation-list__meta | .navigation-list__badge
+//                     > .navigation-list__end-icon | .navigation-list__shortcut
+//                 > .navigation-list__action (a sibling of the row)
+//                 > ul.navigation-list__sub > li.navigation-list__sub-item
+//                     > a|button.navigation-list__sub-row
+// =============================================================================
+
+@use "../../foundations/base/mixins" as base;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/surface/state" as surface-state;
+@use "../../capabilities/surface/row-surface" as row-surface;
+@use "../../rules/focus-visible.rules" as focus;
+@use "../../rules/target-size.rules" as target;
+
+n-navigation-list {
+  display: block;
+  min-inline-size: 0;
+}
+
+.navigation-list {
+  display: block;
+  min-inline-size: 0;
+}
+
+// Groups own only the block rhythm; every horizontal inset lives on the row.
+.navigation-list__group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  min-inline-size: 0;
+  padding-block: var(--spacing-8);
+}
+
+.navigation-list__group-label {
+  @include typography.label-14-style;
+
+  display: flex;
+  align-items: center;
+  min-block-size: var(--target-size-32);
+  margin: var(--spacing-0);
+  margin-inline: var(--spacing-8);
+  padding-inline-start: var(--spacing-8);
+  padding-inline-end: var(--spacing-8);
+  border: var(--border-width-1) solid transparent;
+  color: var(--foreground-dim1);
+}
+
+// A collapsible group's label is a native button; it keeps the label's type
+// and box and only adds the pointer.
+button.navigation-list__group-label {
+  @include focus.enforce-focus-visible;
+
+  inline-size: -webkit-fill-available;
+  inline-size: -moz-available;
+  inline-size: stretch;
+  border-radius: var(--border-radius-8);
+  appearance: none;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+
+.navigation-list__group-content {
+  min-inline-size: 0;
+}
+
+// Icon actions: the group action (add) and the row action (more). The group
+// action sits on the group's first row, top-anchored at the region pad so its
+// centre meets the 32-tall label; its trailing box mirrors a row's, so the
+// glyph lands on the same end line as chevrons and timestamps.
+.navigation-list__group-action,
+.navigation-list__action {
+  @include focus.enforce-focus-visible;
+  @include target.enforce-target-size;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--border-radius-8);
+  appearance: none;
+  background: transparent;
+  color: var(--foreground-dim1);
+  cursor: pointer;
+}
+
+.navigation-list__group-action:hover,
+.navigation-list__action:hover {
+  background: var(--state-hover-background);
+  color: var(--foreground-default);
+}
+
+.navigation-list__group-action {
+  position: absolute;
+  inset-block-start: var(--spacing-8);
+  inset-inline-end: var(--spacing-8);
+  justify-content: flex-end;
+  padding-inline-end: var(--spacing-8);
+  border: var(--border-width-1) solid transparent;
+}
+
+.navigation-list__list,
+.navigation-list__sub {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation-list__sub[hidden] {
+  display: none;
+}
+
+.navigation-list__item,
+.navigation-list__sub-item {
+  position: relative;
+  min-inline-size: 0;
+}
+
+// The row: a link or a button. It fills the row minus the gutter margin
+// (stretch, not 100%, so the pill insets evenly and trailing glyphs share one
+// end line) and rests at dim3; Row Surface raises hover, pressed, focus and
+// current rows to the hover foreground while the weight never moves.
+.navigation-list__row,
+.navigation-list__sub-row {
+  @include focus.enforce-focus-visible;
+  @include target.enforce-target-size;
+  @include typography.label-14-style;
+
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-inline-size: 0;
+  inline-size: -webkit-fill-available;
+  inline-size: -moz-available;
+  inline-size: stretch;
+  margin-inline: var(--spacing-8);
+  padding-block: var(--spacing-8);
+  padding-inline-start: var(--spacing-8);
+  padding-inline-end: var(--spacing-8);
+  border: var(--border-width-1) solid transparent;
+  border-radius: var(--border-radius-8);
+  appearance: none;
+  background: transparent;
+  color: var(--foreground-dim3);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--enter-200),
+    border-color var(--enter-200),
+    color var(--enter-200);
+}
+
+// The selected fill marks the CURRENT destination only: a row whose
+// aria-current is page, location or any value other than false. A disclosure
+// parent that merely contains the current leaf is a container, not the
+// destination, so it fills only when it carries aria-current itself.
+.navigation-list__row:where([aria-current]:not([aria-current="false"])),
+.navigation-list__sub-row:where([aria-current]:not([aria-current="false"])) {
+  @include surface-state.selected-fill;
+}
+
+.navigation-list__row:where(:hover):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"])),
+.navigation-list__sub-row:where(:hover):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"])) {
+  @include surface-state.hover;
+}
+
+.navigation-list__row:where(:active):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"])),
+.navigation-list__sub-row:where(:active):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"])) {
+  @include surface-state.pressing;
+}
+
+// Class modifier, not a valued data-surface attribute: data-surface stays the
+// elevation marker.
+.navigation-list__row--outlined {
+  border-color: var(--border-a60);
+  background: var(--background-default);
+  color: var(--foreground-default);
+}
+
+.navigation-list__row:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"]),
+.navigation-list__sub-row:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"]) {
+  @include surface-state.disabled-fill;
+
+  cursor: not-allowed;
+}
+
+// Row ink through the Row Surface capability: the capability owns
+// the foreground mapping, this component its state selectors and typography.
+@mixin row-ink($selector) {
+  @include row-surface.interaction-foreground(
+    $selector,
+    $interactive: "",
+    $current: "[aria-current]:not([aria-current='false'])",
+    $feedback: ":hover, :active, :focus-visible"
+  ) using ($state-selector, $ink) {
+    #{$state-selector} { color: $ink; }
+  }
+}
+
+@include row-ink(":is(.navigation-list__row, .navigation-list__sub-row)");
+
+// -----------------------------------------------------------------------------
+// Defensive hardening (light DOM). A consumer's global `a { color }`,
+// `a { text-decoration }` or `ul { list-style }` can outrank a single-class
+// selector, so the same properties are re-asserted one class deeper. A host
+// rule more specific than (0,2,x) still wins; that is the escape hatch.
+.navigation-list .navigation-list__list,
+.navigation-list .navigation-list__sub {
+  margin: 0;
+  list-style: none;
+}
+
+.navigation-list .navigation-list__list {
+  padding: 0;
+}
+
+.navigation-list .navigation-list__sub {
+  padding-block: var(--spacing-0);
+  padding-inline-start: var(--spacing-24);
+  padding-inline-end: var(--spacing-0);
+}
+
+.navigation-list .navigation-list__row,
+.navigation-list .navigation-list__sub-row {
+  color: var(--foreground-dim3);
+  text-decoration: none;
+}
+
+@include row-ink(".navigation-list :is(.navigation-list__row, .navigation-list__sub-row)");
+
+.navigation-list .navigation-list__row--outlined {
+  color: var(--foreground-default);
+}
+
+// Row parts.
+.navigation-list__row .icon,
+.navigation-list__sub-row .icon {
+  flex: 0 0 auto;
+  font-size: var(--dimension-20);
+}
+
+// A row icon is never darker than --foreground-dim1. At rest it
+// follows the row's dim3 text; when the text lifts (hover, press, focus,
+// current) or an outlined row rests at default, the icon stops at dim1. A
+// disabled row keeps the disabled paint it inherits.
+.navigation-list :is(.navigation-list__row, .navigation-list__sub-row):not(:where(:disabled, [disabled], [data-disabled], [aria-disabled="true"])):is(:hover, :active, :focus-visible, [aria-current]:not([aria-current="false"]), .navigation-list__row--outlined) > :is(.icon, .navigation-list__status-icon, .navigation-list__end-icon) {
+  color: var(--foreground-dim1);
+}
+
+.navigation-list__label,
+.navigation-list__sub-row > span:not([class]) {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// The disclosure chevron follows the label with the row gap; the label does
+// not grow, so the rest of the row stays empty. It shows on hover and focus.
+.navigation-list__chevron {
+  flex: 0 0 auto;
+  color: var(--foreground-dim1);
+  opacity: 0;
+  transition: opacity var(--exit-150);
+}
+
+.navigation-list__row:is(:hover, :focus-visible) .navigation-list__chevron,
+.navigation-list__sub-row:is(:hover, :focus-visible) .navigation-list__chevron {
+  opacity: 1;
+  transition: opacity var(--enter-150);
+}
+
+// A row with a chevron says so once, and its label reads it.
+.navigation-list__row:has(> .navigation-list__chevron),
+.navigation-list__sub-row:has(> .navigation-list__chevron) {
+  --_navigation-list-row-chevron: present;
+}
+
+@container style(--_navigation-list-row-chevron: present) {
+  .navigation-list__row .navigation-list__label,
+  .navigation-list__sub-row .navigation-list__label {
+    flex: 0 1 auto;
+  }
+}
+
+.navigation-list__end-icon,
+.navigation-list__shortcut {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+
+// Quiet trailing timestamp for chat-style rows: text only, right-aligned and
+// tabular, so dense lists stay calm.
+.navigation-list__meta {
+  @include typography.label-12-style;
+
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  padding-inline-start: var(--spacing-8);
+  color: var(--foreground-dim1);
+  font-variant-numeric: tabular-nums;
+}
+
+.navigation-list__badge {
+  @include typography.label-12-style;
+
+  pointer-events: none;
+  position: absolute;
+  inset-block-start: var(--spacing-12);
+  inset-inline-end: var(--spacing-12);
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--dimension-24);
+  min-block-size: var(--dimension-20);
+  padding-inline-start: var(--spacing-6);
+  padding-inline-end: var(--spacing-6);
+  border-radius: var(--border-radius-800);
+  background: var(--background-dim4);
+  color: var(--foreground-dim1);
+  font-weight: var(--font-weight-600);
+  font-variant-numeric: tabular-nums;
+}
+
+// A badge inside the row reserves real space, so long labels ellipsize before
+// reaching it; a sibling badge keeps the absolute placement above.
+.navigation-list__row .navigation-list__badge {
+  position: static;
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  transition: opacity var(--exit-150);
+}
+
+// The row action: absolute at the row's end, shown always or only on hover.
+.navigation-list__action {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  opacity: 1;
+}
+
+.navigation-list__action[data-hover-only] {
+  opacity: 0;
+}
+
+.navigation-list__item:focus-within .navigation-list__action[data-hover-only],
+.navigation-list__item:hover .navigation-list__action[data-hover-only] {
+  opacity: 1;
+}
+
+// What an item holds, said once on the item and read by the rules for its
+// row and badge through a style query. Every item says it, so an
+// item in another item's content reads its own. A hover-only action is an
+// action too.
+.navigation-list__item {
+  --_navigation-list-item-action: none;
+  --_navigation-list-item-badge: none;
+}
+
+.navigation-list__item:has(> .navigation-list__action:not([data-content-slot-hidden], [hidden])) {
+  --_navigation-list-item-action: present;
+}
+
+.navigation-list__item:has(> .navigation-list__action[data-hover-only]:not([data-content-slot-hidden], [hidden])) {
+  --_navigation-list-item-action: hover-only;
+}
+
+.navigation-list__item:has(> .navigation-list__badge:not([data-content-slot-hidden], [hidden]), > .navigation-list__row > .navigation-list__badge:not([data-content-slot-hidden], [hidden])) {
+  --_navigation-list-item-badge: present;
+}
+
+// A row with an always-shown action and no badge keeps its label clear of
+// the action's target.
+@container (style(--_navigation-list-item-action: present) or style(--_navigation-list-item-action: hover-only)) and style(--_navigation-list-item-badge: none) {
+  .navigation-list__item:not([data-content-slot-action-layout]) > .navigation-list__row {
+    padding-inline-end: var(--target-size-32);
+  }
+}
+
+// Trailing swap: the badge yields its spot to the hover-only action.
+@container style(--_navigation-list-item-action: hover-only) {
+  .navigation-list__item:is(:hover, :focus-within) > .navigation-list__badge:not([data-content-slot-hidden], [hidden]),
+  .navigation-list__item:is(:hover, :focus-within) > .navigation-list__row > .navigation-list__badge:not([data-content-slot-hidden], [hidden]) {
+    opacity: 0;
+  }
+}
+
+// An explicit slots composition gives an always-shown sibling action its own
+// cell beside the row.
+:is(.navigation-list__item, .navigation-list__sub-item)[data-content-slot-action-layout] {
+  display: grid;
+  grid-template-columns: minmax(0, var(--track-1fr)) max-content;
+  column-gap: var(--spacing-4);
+  align-items: center;
+
+  > :is(.navigation-list__row, .navigation-list__sub-row) {
+    grid-column: 1;
+    grid-row: 1;
+    flex-wrap: wrap;
+    margin-inline-end: var(--spacing-0);
+  }
+
+  > :is(.navigation-list__action, [data-content-slot="action"]):not([data-hover-only], [hidden], [data-content-slot-hidden]) {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    margin-inline-end: var(--spacing-8);
+  }
+
+  > .navigation-list__sub {
+    grid-column: 1 / -1;
+  }
+}
+
+// Nested rows indent so their text aligns under the parent label: one clean
+// second gutter on the sub-list plus the row's own start padding.
+.navigation-list__sub {
+  margin: 0;
+  padding-inline-start: var(--spacing-24);
+  border-inline-start: 0;
+}
+
+.navigation-list__sub-row {
+  padding-inline-start: var(--spacing-12);
+}
+
+// Leaf completion bullet: a small dim ring (incomplete) or dot (complete) in
+// the same 20px leading column as a full row icon, so bullet rows and folder
+// rows at one level share one content line. Parents never carry it.
+.navigation-list__row .navigation-list__status-icon,
+.navigation-list__sub-row .navigation-list__status-icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--dimension-20);
+  font-size: var(--dimension-10);
+}
+
+.navigation-list__status-icon[data-status="complete"] {
+  --icon-fill: 1;
+}
+
+.navigation-list__status-icon[data-status="incomplete"] {
+  --icon-fill: 0;
+}
+
+.navigation-list__status-label {
+  @include base.visually-hidden;
+}
+
+// Content slot selection never removes nodes; it hides them.
+.navigation-list [data-content-slot-hidden] {
+  display: none !important;
+}
+
+.navigation-list [data-content-slot-label-hidden] {
+  @include base.visually-hidden;
+}
+
+.navigation-list__separator {
+  block-size: var(--border-width-1);
+  margin-block: var(--spacing-4);
+  margin-inline: var(--spacing-8);
+  border: 0;
+  border-block-start: var(--border-width-1) solid var(--border-a20);
+}
+
+// Loading rows.
+.navigation-list__skeleton {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-block-size: var(--target-size-32);
+  margin-inline: var(--spacing-8);
+  padding-inline-start: var(--spacing-8);
+  padding-inline-end: var(--spacing-8);
+}
+
+.navigation-list__skeleton-icon,
+.navigation-list__skeleton-text {
+  display: block;
+  border-radius: var(--border-radius-8);
+  background: var(--background-dim4);
+}
+
+.navigation-list__skeleton-icon {
+  inline-size: var(--dimension-20);
+  block-size: var(--dimension-20);
+}
+
+.navigation-list__skeleton-text {
+  inline-size: var(--container-120);
+  block-size: var(--dimension-12);
+}
+
+// collapsed: the icon rail. Text, actions, badges and nested rows leave; each
+// row keeps its leading glyph, centred in the rail, and its accessible name
+// (the runtime copies the label into aria-label).
+.navigation-list[data-collapsed] :is(.navigation-list__label, .navigation-list__chevron, .navigation-list__meta, .navigation-list__badge, .navigation-list__end-icon, .navigation-list__shortcut, .navigation-list__group-label, .navigation-list__group-action, .navigation-list__action, .navigation-list__sub, .navigation-list__status-label, .navigation-list__skeleton-text, .navigation-list__sub-row > span:not([class])) {
+  display: none;
+}
+
+.navigation-list[data-collapsed] :is(.navigation-list__row, .navigation-list__sub-row, .navigation-list__skeleton) {
+  justify-content: center;
+}
+
+.navigation-list[data-collapsed] :is(.navigation-list__item, .navigation-list__sub-item)[data-content-slot-action-layout] {
+  display: block;
+}

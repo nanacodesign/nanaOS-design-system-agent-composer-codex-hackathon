@@ -1,0 +1,256 @@
+{
+  "_generated": "Generated from src/components/range-mark/range-mark.recipe.ts. Do not edit by hand.",
+  "name": "Range Mark",
+  "tag": "n-range-mark",
+  "description": "A highlighted range inside text that may be editable: a suggestion, text its author locked, a suggestion that overlaps it.",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "kind",
+      "attribute": "kind",
+      "type": [
+        "suggestion",
+        "locked",
+        "conflict"
+      ],
+      "default": "suggestion",
+      "description": "What the mark is. It chooses the highlight plane and the line: suggestion a dashed underline, locked a box round the words, conflict a wavy underline."
+    },
+    {
+      "name": "surface",
+      "attribute": "surface",
+      "type": [
+        "filled-outlined",
+        "filled",
+        "outlined"
+      ],
+      "default": "filled-outlined",
+      "description": "Which cues show: filled-outlined the plane and the line, filled the plane alone, outlined the line alone. filled tells the kinds apart by colour alone (WCAG 1.4.1), so use it where one kind shows or the product names the kind beside the text. Forced colours show both on every surface."
+    },
+    {
+      "name": "current",
+      "attribute": "current",
+      "type": "boolean",
+      "default": false,
+      "description": "The mark the reader is on: the suggestion whose row is chosen. It takes the current plane and a heavier line or box, and keeps its kind's line."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "",
+      "description": "What the mark is, in words, read before the range by assistive technology: Locked, Suggested change. Empty uses the kind's English words."
+    },
+    {
+      "name": "endLabel",
+      "attribute": "end-label",
+      "type": "string",
+      "default": "",
+      "description": "The words read after the range, so a listener hears where it ends. Empty uses end and the label, in lower case: end locked."
+    },
+    {
+      "name": "details",
+      "attribute": "details",
+      "type": "string",
+      "default": "",
+      "description": "The id of the element that explains the mark: the suggestion's card or row. It becomes aria-details on the mark."
+    }
+  ],
+  "slots": {
+    "default": "The words the mark covers: text and inline elements. The host renders nothing of its own into it."
+  },
+  "tokens": {},
+  "states": [
+    "rest",
+    "current"
+  ],
+  "variants": {
+    "kind": [
+      "suggestion",
+      "locked",
+      "conflict"
+    ],
+    "surface": [
+      "filled-outlined",
+      "filled",
+      "outlined"
+    ]
+  },
+  "defaults": {
+    "kind": "suggestion",
+    "surface": "filled-outlined",
+    "current": false,
+    "label": "",
+    "endLabel": "",
+    "details": ""
+  },
+  "capabilities": {},
+  "examples": {
+    "editable-post": {
+      "title": "A short post",
+      "html": "<p class=\"typography-body-16\" contenteditable=\"true\" spellcheck=\"false\" role=\"textbox\" aria-multiline=\"true\" aria-label=\"Post\"><mark class=\"range-mark\" data-kind=\"locked\" data-label=\"Locked\" data-label-end=\"end locked\">We ship the new editor on Tuesday 18 November.</mark> It makes <mark class=\"range-mark\" data-kind=\"suggestion\" data-label=\"Suggested change\" data-label-end=\"end suggested change\" aria-details=\"post-suggestion\">writing a lot more faster</mark> for everyone on the team, and it keeps your drafts when the connection drops.</p><p class=\"typography-body-14\" id=\"post-suggestion\">Suggestion: replace with “writing much faster”.</p>",
+      "webComponentHtml": "<p class=\"range-mark-demo typography-body-16\" contenteditable=\"true\" spellcheck=\"false\" role=\"textbox\" aria-multiline=\"true\" aria-label=\"Post\"><n-range-mark kind=\"locked\">We ship the new editor on Tuesday 18 November.</n-range-mark> It makes <n-range-mark kind=\"suggestion\" details=\"range-mark-demo-suggestion\">writing a lot more faster</n-range-mark> for everyone on the team, and it keeps your drafts when the connection drops.</p><p class=\"range-mark-demo-note typography-body-14\" id=\"range-mark-demo-suggestion\">Suggestion: replace with “writing much faster”.</p>"
+    },
+    "kind-suggestion": {
+      "title": "suggestion",
+      "html": "<p class=\"typography-body-16\">The release notes say the update is <mark class=\"range-mark\" data-kind=\"suggestion\" data-label=\"Suggested change\" data-label-end=\"end suggested change\">more faster</mark> than before.</p>",
+      "webComponentHtml": "<p class=\"range-mark-demo-line typography-body-16\">The release notes say the update is <n-range-mark kind=\"suggestion\">more faster</n-range-mark> than before.</p>"
+    },
+    "kind-locked": {
+      "title": "locked",
+      "html": "<p class=\"typography-body-16\"><mark class=\"range-mark\" data-kind=\"locked\" data-label=\"Locked\" data-label-end=\"end locked\">Prices include tax.</mark> Delivery is charged at checkout.</p>",
+      "webComponentHtml": "<p class=\"range-mark-demo-line typography-body-16\"><n-range-mark kind=\"locked\">Prices include tax.</n-range-mark> Delivery is charged at checkout.</p>"
+    },
+    "kind-conflict": {
+      "title": "conflict",
+      "html": "<p class=\"typography-body-16\"><mark class=\"range-mark\" data-kind=\"locked\" data-label=\"Locked\" data-label-end=\"end locked\">Prices <mark class=\"range-mark\" data-kind=\"conflict\" data-label=\"Conflict\" data-label-end=\"end conflict\">include tax</mark>.</mark> Delivery is charged at checkout.</p>",
+      "webComponentHtml": "<p class=\"range-mark-demo-line typography-body-16\"><n-range-mark kind=\"locked\">Prices <n-range-mark kind=\"conflict\">include tax</n-range-mark>.</n-range-mark> Delivery is charged at checkout.</p>"
+    },
+    "surface-filled-outlined": {
+      "title": "filled-outlined",
+      "html": "<p class=\"typography-body-16\"><mark class=\"range-mark\" data-kind=\"locked\" data-label=\"Locked\" data-label-end=\"end locked\">We ship on Tuesday 18 November.</mark> It makes <mark class=\"range-mark\" data-kind=\"suggestion\" data-label=\"Suggested change\" data-label-end=\"end suggested change\">writing a lot more faster</mark>, and <mark class=\"range-mark\" data-kind=\"locked\" data-label=\"Locked\" data-label-end=\"end locked\">prices <mark class=\"range-mark\" data-kind=\"conflict\" data-label=\"Conflict\" data-label-end=\"end conflict\">include tax</mark>.</mark></p>",
+      "webComponentHtml": "<p class=\"range-mark-demo-line typography-body-16\"><n-range-mark kind=\"locked\" surface=\"filled-outlined\">We ship on Tuesday 18 November.</n-range-mark> It makes <n-range-mark kind=\"suggestion\" surface=\"filled-outlined\">writing a lot more faster</n-range-mark>, and <n-range-mark kind=\"locked\" surface=\"filled-outlined\">prices <n-range-mark kind=\"conflict\" surface=\"filled-outlined\">include tax</n-range-mark>.</n-range-mark></p>"
+    },
+    "surface-filled": {
+      "title": "filled",
+      "html": "<p class=\"typography-body-16\"><mark class=\"range-mark range-mark--filled\" data-kind=\"locked\" data-label=\"Locked\" data-label-end=\"end locked\">We ship on Tuesday 18 November.</mark> It makes <mark class=\"range-mark range-mark--filled\" data-kind=\"suggestion\" data-label=\"Suggested change\" data-label-end=\"end suggested change\">writing a lot more faster</mark>, and <mark class=\"range-mark range-mark--filled\" data-kind=\"locked\" data-label=\"Locked\" data-label-end=\"end locked\">prices <mark class=\"range-mark range-mark--filled\" data-kind=\"conflict\" data-label=\"Conflict\" data-label-end=\"end conflict\">include tax</mark>.</mark></p>",
+      "webComponentHtml": "<p class=\"range-mark-demo-line typography-body-16\"><n-range-mark kind=\"locked\" surface=\"filled\">We ship on Tuesday 18 November.</n-range-mark> It makes <n-range-mark kind=\"suggestion\" surface=\"filled\">writing a lot more faster</n-range-mark>, and <n-range-mark kind=\"locked\" surface=\"filled\">prices <n-range-mark kind=\"conflict\" surface=\"filled\">include tax</n-range-mark>.</n-range-mark></p>"
+    },
+    "surface-outlined": {
+      "title": "outlined",
+      "html": "<p class=\"typography-body-16\"><mark class=\"range-mark range-mark--outlined\" data-kind=\"locked\" data-label=\"Locked\" data-label-end=\"end locked\">We ship on Tuesday 18 November.</mark> It makes <mark class=\"range-mark range-mark--outlined\" data-kind=\"suggestion\" data-label=\"Suggested change\" data-label-end=\"end suggested change\">writing a lot more faster</mark>, and <mark class=\"range-mark range-mark--outlined\" data-kind=\"locked\" data-label=\"Locked\" data-label-end=\"end locked\">prices <mark class=\"range-mark range-mark--outlined\" data-kind=\"conflict\" data-label=\"Conflict\" data-label-end=\"end conflict\">include tax</mark>.</mark></p>",
+      "webComponentHtml": "<p class=\"range-mark-demo-line typography-body-16\"><n-range-mark kind=\"locked\" surface=\"outlined\">We ship on Tuesday 18 November.</n-range-mark> It makes <n-range-mark kind=\"suggestion\" surface=\"outlined\">writing a lot more faster</n-range-mark>, and <n-range-mark kind=\"locked\" surface=\"outlined\">prices <n-range-mark kind=\"conflict\" surface=\"outlined\">include tax</n-range-mark>.</n-range-mark></p>"
+    },
+    "current": {
+      "title": "current",
+      "html": "<p class=\"typography-body-16\">It makes <mark class=\"range-mark\" data-kind=\"suggestion\" data-current data-label=\"Suggested change\" data-label-end=\"end suggested change\">writing a lot more faster</mark>, and <mark class=\"range-mark\" data-kind=\"suggestion\" data-label=\"Suggested change\" data-label-end=\"end suggested change\">it keeps your drafts</mark> when the connection drops.</p>",
+      "webComponentHtml": "<p class=\"range-mark-demo-line typography-body-16\">It makes <n-range-mark kind=\"suggestion\" current>writing a lot more faster</n-range-mark>, and <n-range-mark kind=\"suggestion\">it keeps your drafts</n-range-mark> when the connection drops.</p>"
+    },
+    "custom-highlight": {
+      "title": "Two registered highlights",
+      "html": "<p class=\"typography-body-16\" contenteditable=\"true\" spellcheck=\"false\" role=\"textbox\" aria-multiline=\"true\" aria-label=\"Post\">We ship the new editor on Tuesday 18 November. It makes writing a lot more faster for everyone on the team.</p>",
+      "webComponentHtml": "<p class=\"range-mark-demo typography-body-16\" contenteditable=\"true\" spellcheck=\"false\" role=\"textbox\" aria-multiline=\"true\" aria-label=\"Post painted through the Custom Highlight API\" data-range-mark-highlight-demo>We ship the new editor on Tuesday 18 November. It makes writing a lot more faster for everyone on the team.</p>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "The host has role=mark. label and end-label become generated text before and after the range, out of view: a listener hears Locked, the words, then end locked. Generated text is not in the document, so the caret and a selection never land in it.",
+      "The kind never depends on colour on the default surface: each kind has its own line (a dashed underline, a box, a wavy underline), and the current mark a heavier line or box.",
+      "surface=\"filled\" drops the lines, so the kinds differ by colour alone (WCAG 1.4.1): use it where one kind shows, or where the product names the kind beside the text. Forced colours show the lines on every surface.",
+      "details names the element that explains the mark (aria-details): the suggestion's card or row.",
+      "A Highlight registered through the CSS Custom Highlight API is paint only: it has no role and no words. Say what the range is in the document, for instance in the card the range belongs to.",
+      "In forced colours the plane becomes Mark with MarkText, the underline keeps its style and the box stays, on every surface."
+    ]
+  },
+  "constraints": [
+    "Use Range Mark for a range of text with a meaning a person acts on: a suggestion, locked text, a suggestion that overlaps it. A search hit or quoted evidence is the plain mark element; inserted and deleted text is Diff or ins and del.",
+    "kind chooses the plane and the line: suggestion uses --background-highlight with a dashed underline, locked uses --background-highlight-locked with a box round the words (an outline in --foreground-dim1, --border-width-1, with --spacing-2 of room at each side), conflict uses --background-highlight-conflict with a wavy underline. current puts any kind on --background-highlight-current with a heavier line, or a --border-width-2 box.",
+    "surface chooses which cues show: filled-outlined (the default) the plane and the line, filled the plane alone, outlined the line alone. filled tells the kinds apart by colour alone: use it where one kind shows or the product names the kind beside the text.",
+    "The host renders nothing into itself and adds no inline padding to an underlined mark; the box is an outline, and its side padding (--spacing-2) is given back by an equal negative margin. So marking and unmarking never moves the text, and an editor library keeps ownership of the words inside.",
+    "Inside an editor that creates its own DOM nodes, create n-range-mark, or the class markup mark.range-mark with data-kind, data-current, data-label, data-label-end and a surface modifier (range-mark--filled, range-mark--outlined), as the node's element.",
+    "For a range the editor cannot wrap (one that crosses blocks, a transient preview), register a Highlight named range-mark-suggestion, range-mark-locked, range-mark-conflict or range-mark-current through CSS.highlights; give range-mark-current the higher priority. It paints the same plane and line and nothing else; a highlight cannot draw a box, so range-mark-locked is a solid underline.",
+    "A mark is not a control. A product that opens a card from a mark handles the press on the text itself and keeps a real control for the keyboard.",
+    "Range Mark paints and never locks. The editor keeps locked text unchanged and decides whether typing at a mark's edge extends the mark; in a plain editable region, typing at the end of a mark extends it.",
+    "Marks may nest or abut. An inner mark paints its plane over the outer one. Under an underlined mark it draws its line below the outer line, which still runs under the inner words, so both kinds read; a box does not reach into the words inside it, so a mark inside locked text keeps its line in place.",
+    "Components reference semantic tokens only — never primitives."
+  ],
+  "semantics": {
+    "root": {
+      "element": "mark",
+      "class": "range-mark",
+      "purpose": "The mark; class markup carries data-kind, data-current, data-label and data-label-end, and range-mark--filled or range-mark--outlined for the surface, as Tag does (data-surface marks a painted Surface). The n-range-mark host is itself the mark and carries kind, surface and current.",
+      "requiredAttributes": [
+        "data-kind"
+      ]
+    }
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "range-mark"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-range-mark"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "kind",
+        "selector": "n-range-mark",
+        "attribute": "kind",
+        "renders": null
+      },
+      {
+        "option": "surface",
+        "selector": "n-range-mark",
+        "attribute": "surface",
+        "renders": null
+      },
+      {
+        "option": "current",
+        "selector": "n-range-mark",
+        "attribute": "current",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-range-mark",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "endLabel",
+        "selector": "n-range-mark",
+        "attribute": "end-label",
+        "renders": null
+      },
+      {
+        "option": "details",
+        "selector": "n-range-mark",
+        "attribute": "details",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Range Mark: Range Mark wraps the words it marks and renders nothing into them, so it works inside an editable region an editor library manages.",
+        "signals": [
+          "range-mark",
+          "highlight",
+          "annotation",
+          "text-mark",
+          "suggestion-range",
+          "locked-text",
+          "inline-annotation"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "The host has role=mark. label and end-label become generated text before and after the range, out of view: a listener hears Locked, the words, then end locked. Generated text is not in the document, so the caret and a selection never land in it.",
+        "when": null
+      },
+      {
+        "check": "The kind never depends on colour on the default surface: each kind has its own line (a dashed underline, a box, a wavy underline), and the current mark a heavier line or box.",
+        "when": null
+      },
+      {
+        "check": "surface=\"filled\" drops the lines, so the kinds differ by colour alone (WCAG 1.4.1): use it where one kind shows, or where the product names the kind beside the text. Forced colours show the lines on every surface.",
+        "when": null
+      },
+      {
+        "check": "n-range-mark matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "typography-body-16"
+    ]
+  }
+}

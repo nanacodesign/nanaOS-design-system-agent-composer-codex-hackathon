@@ -1,0 +1,62 @@
+// =============================================================================
+// nanaOS — `nanaos.tokens` layer entry
+//
+// All primitives and semantics, plus the `.typography-*` utility classes. Compiled
+// standalone by scripts/build-package.mjs and wrapped in
+// `@layer nanaos.tokens { ... }` at concat time.
+// =============================================================================
+
+// Primitives (emit :root CSS custom properties)
+@use "../foundations/primitives/size/size";
+@use "../foundations/primitives/opacity/opacity";
+@use "../foundations/primitives/color/hsl";
+@use "../foundations/primitives/color/oklch";
+@use "../foundations/primitives/color/brand" as primitive-brand;
+// Aliased to avoid namespace collision with `as typography` (semantic) below.
+// Loaded for its `:root` side effects; namespace itself is not referenced.
+@use "../foundations/primitives/typography/typography" as primitive-typography;
+@use "../foundations/primitives/layers/layers";
+@use "../foundations/primitives/motion" as primitive-motion;
+
+// Semantics (emit :root semantic mappings)
+@use "../foundations/semantics/color/foreground";
+@use "../foundations/semantics/color/syntax";
+@use "../foundations/semantics/color/spectrum";
+@use "../foundations/semantics/color/background";
+@use "../foundations/semantics/color/border";
+@use "../foundations/semantics/color/status";
+@use "../foundations/semantics/color/diff";
+@use "../foundations/semantics/color/writing";
+@use "../foundations/semantics/color/chart";
+@use "../foundations/semantics/color/action";
+@use "../foundations/semantics/color/brand";
+@use "../foundations/semantics/color/brand-scope" as brand-scope;
+@use "../foundations/semantics/typography/default" as typography;
+@use "../foundations/semantics/typography/text-composition/index" as text-composition;
+@use "../foundations/semantics/dimension/dimension";
+@use "../foundations/semantics/spacing/spacing";
+@use "../foundations/semantics/lane/lane";
+@use "../foundations/semantics/container/container";
+@use "../foundations/semantics/track/track";
+@use "../foundations/semantics/shape/shape";
+@use "../foundations/semantics/breakpoints/breakpoints";
+// Size context: --size-context registration and the region rule.
+@use "../foundations/semantics/size-context/index" as size-context;
+@use "../foundations/semantics/blur/blur";
+@use "../foundations/semantics/shadow/shadow" as semantic-shadow;
+@use "../foundations/semantics/surface/container-style";
+@use "../foundations/semantics/interaction/focus";
+@use "../foundations/semantics/interaction/states";
+@use "../foundations/semantics/interaction/feedback" as interaction-feedback;
+@use "../foundations/semantics/motion" as semantic-motion;
+@use "../foundations/semantics/target-size/target-size";
+@use "../foundations/semantics/accessibility/reduced-motion";
+
+// Utility classes (.typography-display-*, .typography-body-*, etc.)
+// Emitted from the `$utilities` map in
+// src/foundations/semantics/typography/_default.scss. Both this entry and
+// the other one include the same mixin, so the two cannot drift apart.
+@include typography.utilities;
+
+// Address-backed Text Composition runtime (.typography-composition).
+@include text-composition.text-composition;

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/breadcrumb/breadcrumb.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Breadcrumb - nanaOS</title>
+  <meta name="description" content="Hierarchical trail for page ancestry and navigational context.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+
+</head>
+<body data-page="components-breadcrumb" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Breadcrumb</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Breadcrumb</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Page ancestry trail for navigation context.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="breadcrumb" data-pattern-live-preview-label="Breadcrumb">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Breadcrumb preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="breadcrumb-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="legacy-build-template" data-playground-source="scripts/catalog/recipe-pages/collections.mjs#breadcrumbPlaygroundHtmlTemplate" aria-label="Breadcrumb playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-breadcrumb label="Breadcrumb" items="Home,Documentation,Components,Navigation patterns,Breadcrumb" href="#,#,#,#,"></n-breadcrumb></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <n-field class="configuration__field" label="truncate" data-playground-info="none lets item labels wrap. ellipsis and fade keep the trail on one line and cap each item label by rendered text width: ellipsis cuts a capped label with an ellipsis, fade fades out the end of one that runs past its cap. The first item stays uncapped.">
+                    <span slot="label" class="configuration__label">truncate</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="none:none|ellipsis:ellipsis|fade:fade" value="none" default-value="none" data-prop="truncate"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="collapse" orientation="horizontal"  data-playground-info="Hides the middle items behind an overflow button and keeps the first, previous, and current items visible until the trail is expanded.">
+                    <span slot="label" class="configuration__label">collapse</span>
+                  <n-switch size="14" data-prop="collapse" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="underline" orientation="horizontal"  data-playground-info="Underlines interactive breadcrumb text on hover and focus-visible so the state does not rely on color alone.">
+                    <span slot="label" class="configuration__label">underline</span>
+                  <n-switch size="14" data-prop="underline" label=""></n-switch>
+                  </n-field>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Breadcrumb AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Breadcrumb with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Breadcrumb","tag":"n-breadcrumb","hasSlot":true,"props":[{"name":"label","attribute":"label","description":"Accessible label for the internal nav element.","default":"Breadcrumb","boolean":false},{"name":"truncate","attribute":"truncate","description":"Label overflow behavior.","default":"none","boolean":false},{"name":"collapse","attribute":"collapse","description":"Trail overflow behavior.","default":"false","boolean":true},{"name":"underline","attribute":"underline","description":"Hover affordance.","default":"false","boolean":true},{"name":"items","attribute":"items","description":"Comma-separated breadcrumb labels.","default":"Home,Documentation,Components,Navigation patterns,Breadcrumb","boolean":false},{"name":"href","attribute":"href","description":"Comma-separated href matching items.","default":"#,#,#,#,","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Breadcrumb playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="breadcrumb-playground">&lt;n-breadcrumb label=&quot;Breadcrumb&quot; items=&quot;Home,Documentation,Components,Navigation patterns,Breadcrumb&quot; href=&quot;#,#,#,#,&quot;&gt;&lt;/n-breadcrumb&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html"><n-breadcrumb label="Breadcrumb" truncate="{{truncate}}"{{#collapse}} collapse{{/collapse}}{{#underline}} underline{{/underline}} items="Home,Documentation,Components,Navigation patterns,Breadcrumb" href="#,#,#,#,"></n-breadcrumb></script>
+            <script type="text/plain" data-format="scss">@use "src/components/breadcrumb/breadcrumb.tokens";
+@use "src/components/breadcrumb/breadcrumb";
+
+.breadcrumb-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{
+  "component": "Breadcrumb",
+  "properties": {
+    "label": "Breadcrumb",
+    "truncate": "{{truncate}}",
+    "collapse": {{collapse}},
+    "underline": {{underline}},
+    "items": "Home,Documentation,Components,Navigation patterns,Breadcrumb",
+    "href": "#,#,#,#,"
+  }
+}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <h3 class="content-layout__subheading">Authored HTML</h3>
+              <p class="content-layout__intent">Use the native nav composition when writing breadcrumb markup directly.</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Authored HTML composition tree" copy-label="Copy Authored HTML composition tree">nav.breadcrumb[aria-label]&#10;├─ a[href]&#10;├─ .breadcrumb__separator[aria-hidden]&#10;├─ a[href]&#10;├─ .breadcrumb__separator[aria-hidden]&#10;└─ [aria-current='page']</n-code>
+            </div>
+
+            </div>
+            <div class="content-layout__composition-block">
+              <h3 class="content-layout__subheading">Web Component</h3>
+              <p class="content-layout__intent">Use n-breadcrumb with items and matching href when the trail is data-driven.</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Web Component composition tree" copy-label="Copy Web Component composition tree">n-breadcrumb[items][href]&#10;└─ nav.breadcrumb&#10;   ├─ a[href][]&#10;   ├─ .breadcrumb__separator[]&#10;   └─ [aria-current='page']</n-code>
+            </div>
+
+            </div>
+            <div class="content-layout__composition-block">
+              <h3 class="content-layout__subheading">Collapsed Breadcrumb</h3>
+              <p class="content-layout__intent">Collapsed mode inserts a native overflow trigger between the first and trailing items.</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Collapsed Breadcrumb composition tree" copy-label="Copy Collapsed Breadcrumb composition tree">n-breadcrumb[collapse]&#10;└─ nav.breadcrumb.breadcrumb--collapse&#10;   ├─ a[href]&#10;   ├─ button.breadcrumb__overflow-trigger[aria-expanded]&#10;   ├─ a[href]&#10;   └─ [aria-current='page']</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Breadcrumb preview examples">
+            <section class="preview-table" aria-labelledby="breadcrumb-default-style-title">
+              <h4 id="breadcrumb-default-style-title" class="typography-title-16 preview-table__heading">*none</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Breadcrumb *none preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-breadcrumb label="Breadcrumb" items="Home,Documentation,Components,Navigation patterns,Breadcrumb" href="#,#,#,#,"></n-breadcrumb>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Breadcrumb *none properties">
+                    <div><dt>label=</dt><dd>Breadcrumb</dd></div>
+                    <div><dt>truncate=</dt><dd>none</dd></div>
+                    <div><dt>collapse=</dt><dd>false</dd></div>
+                    <div><dt>underline=</dt><dd>false</dd></div>
+                    <div><dt>items=</dt><dd>string</dd></div>
+                    <div><dt>href=</dt><dd>#,#,#,#,</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="truncate" aria-labelledby="breadcrumb-truncate-preview-title">
+              <h4 id="breadcrumb-truncate-preview-title" class="typography-title-16 preview-table__heading">truncate</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Breadcrumb truncate preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*none</th>
+                    <td><div class="data-table__preview-items">
+                      <n-breadcrumb label="Breadcrumb" items="Home,Documentation,Components,Navigation patterns,Breadcrumb" href="#,#,#,#,"></n-breadcrumb>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">ellipsis</th>
+                    <td><div class="data-table__preview-items">
+                      <n-breadcrumb label="Breadcrumb" truncate="ellipsis" items="Home,Documentation,Components,Navigation patterns,Breadcrumb" href="#,#,#,#,"></n-breadcrumb>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">fade</th>
+                    <td><div class="data-table__preview-items">
+                      <n-breadcrumb label="Breadcrumb" truncate="fade" items="Home,Documentation,Components,Navigation patterns,Breadcrumb" href="#,#,#,#,"></n-breadcrumb>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="collapse" aria-labelledby="breadcrumb-collapse-preview-title">
+              <h4 id="breadcrumb-collapse-preview-title" class="typography-title-16 preview-table__heading">collapse</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Breadcrumb collapse preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*off</th>
+                    <td><div class="data-table__preview-items">
+                      <n-breadcrumb label="Breadcrumb" items="Home,Documentation,Components,Navigation patterns,Breadcrumb" href="#,#,#,#,"></n-breadcrumb>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">on</th>
+                    <td><div class="data-table__preview-items">
+                      <n-breadcrumb label="Breadcrumb" collapse items="Home,Documentation,Components,Navigation patterns,Breadcrumb" href="#,#,#,#,"></n-breadcrumb>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="underline" aria-labelledby="breadcrumb-underline-preview-title">
+              <h4 id="breadcrumb-underline-preview-title" class="typography-title-16 preview-table__heading">underline</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Breadcrumb underline preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">on</th>
+                    <td><div class="data-table__preview-items">
+                      <n-breadcrumb label="Breadcrumb" underline items="Home,Documentation,Components,Navigation patterns,Breadcrumb" href="#,#,#,#,"></n-breadcrumb>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Breadcrumb relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Breadcrumb used in references">
+                      <a href="../patterns/search-dialog.html"><n-tag>Search Dialog</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="breadcrumb-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="breadcrumb-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Breadcrumb</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Hierarchical navigation trail. Web Component renders a prop-driven trail when items is provided, or slots anchor/separator/current item markup for authored HTML.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Breadcrumb API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Breadcrumb</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>truncate</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>none</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>ellipsis</code></span> <span class="recipe-api__value"><code>fade</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>collapse</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>underline</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>items</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>href</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

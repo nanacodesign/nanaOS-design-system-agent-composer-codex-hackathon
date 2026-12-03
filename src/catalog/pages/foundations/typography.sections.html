@@ -1,0 +1,305 @@
+<section class="content-layout__section" id="overview">
+  <h2>Primitive Typography</h2>
+  <p class="content-layout__intent">
+    Primitive typography tokens name the raw type values before they become
+    semantic classes.
+  </p>
+  <p>
+    <strong>Rule:</strong> Keep primitives value-only: family, weight, size,
+    rhythm, and tracking.
+  </p>
+  <p>
+    <strong>Decision:</strong> Use Geist and Geist Mono. Basic UI tracking starts
+    at zero. Each semantic role owns its theme correction.
+  </p>
+
+  <n-table>
+    <table class="data-table data-table--tokens">
+      <thead>
+        <tr>
+          <th scope="col">Primitive</th>
+          <th scope="col">Values</th>
+          <th scope="col">Rule / decision</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="token" scope="row">family</th>
+          <td>
+            <ul class="typography-value-list">
+              <!-- primitive-typography:font-family -->
+            </ul>
+          </td>
+          <td>Geist is the UI face; Geist Mono is for code, diagnostics, and tabular text.</td>
+        </tr>
+        <tr>
+          <th class="token" scope="row">weight</th>
+          <td>
+            <ul class="typography-value-list">
+              <!-- primitive-typography:font-weight -->
+            </ul>
+          </td>
+          <td>Declare weights explicitly; semantic classes decide which weights are public.</td>
+        </tr>
+        <tr>
+          <th class="token" scope="row">size</th>
+          <td>
+            <ul class="typography-value-list">
+              <!-- primitive-typography:font-size -->
+            </ul>
+          </td>
+          <td>Keep the scale small enough that semantic roles can stay predictable.</td>
+        </tr>
+        <tr>
+          <th class="token" scope="row">line-height</th>
+          <td>
+            <ul class="typography-value-list">
+              <!-- primitive-typography:line-height -->
+            </ul>
+          </td>
+          <td>Use unitless rhythm in code so inherited text remains stable.</td>
+        </tr>
+        <tr>
+          <th class="token" scope="row">letter-spacing</th>
+          <td>
+            <ul class="typography-value-list">
+              <!-- primitive-typography:letter-spacing -->
+            </ul>
+          </td>
+          <td>Start at zero; dark-theme correction is applied by the semantic role where needed.</td>
+        </tr>
+      </tbody>
+    </table>
+  </n-table>
+
+</section>
+
+<section class="content-layout__section" id="semantic-typography-reference">
+  <h2>Semantic Typography Reference</h2>
+  <p class="content-layout__intent">A complete property reference for the public semantic typography utility API.</p>
+  <p>Theme-dependent values are listed as Light / Dark. Line height is shown as a unitless ratio. Display also supports the container-owned <code>fluid-28-64</code> scale; it changes size only and keeps the selected Display role.</p>
+
+  <n-table
+    class="semantic-reference-table content-layout__breakout"
+    data-lane="full"
+   
+   
+   
+   
+   
+   
+    column-sizing
+  >
+    <table class="data-table" aria-label="Semantic Typography Reference">
+      <colgroup>
+        <col data-column="column-1" data-width="content" data-content-overflow="clip">
+        <col data-column="column-2" data-width="content" data-min-width="track-160" data-content-overflow="clip">
+        <col data-column="column-3" data-width="fixed" data-fixed-width="track-400" data-content-overflow="clip">
+        <col data-column="column-4" data-width="content" data-content-overflow="clip">
+        <col data-column="column-5" data-width="content" data-min-width="track-80" data-content-overflow="clip">
+        <col data-column="column-6" data-width="content" data-min-width="track-80" data-content-overflow="clip">
+        <col data-column="column-7" data-width="content" data-min-width="track-80" data-content-overflow="clip">
+        <col data-column="column-8" data-width="content" data-content-overflow="clip">
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">Role</th>
+          <th scope="col">Token / Class</th>
+          <th scope="col">Preview</th>
+          <th scope="col">Family</th>
+          <th scope="col">Font Size</th>
+          <th scope="col">Weight<br>Light / Dark</th>
+          <th scope="col">Line Height<br>Ratio</th>
+          <th scope="col">Letter Spacing<br>Light / Dark</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- semantic-typography-catalog:rows -->
+      </tbody>
+    </table>
+  </n-table>
+</section>
+
+<section class="content-layout__section" id="inline-text-roles">
+  <h2>Inline Text Roles</h2>
+  <p class="content-layout__intent">
+    Treatments for text-level elements inside a running text role: inline
+    code, links, strong, emphasis, superscript, subscript, keys, highlights,
+    terms, variables, edits, and figures.
+  </p>
+  <p>
+    <strong>Rule:</strong> CSS-only consumers add
+    <code>class="inline-text-roles"</code> to a text container. The scope styles
+    unclassed text-level elements inside its running-text containers
+    (paragraphs, list items, cells, headings) or on one that carries the class;
+    classed elements, and markup a component renders outside a sentence, belong
+    to their component. Components and patterns call the
+    <code>typography.inline-*-style</code> mixin instead of restating values.
+    Content Layout prose applies the same rule set, so the previews below are
+    plain semantic HTML.
+  </p>
+  <p>
+    <strong>Decision:</strong> Every role here is a mark: it is part of the
+    sentence, flows and wraps with the text, and adds no block padding. Code,
+    link, strong, and emphasis keep the surrounding role's size and leading.
+    An atom, such as a Tag, labels the sentence from outside and stays one box
+    shorter than the line. The mixins stay the single source of values, and the
+    scope is its own class because <code>.typography-*</code> classes are
+    complete text styles.
+  </p>
+
+  <n-table column-sizing>
+    <table class="data-table" aria-label="Inline text roles">
+      <colgroup>
+        <col data-column="mixin" data-width="content" data-content-overflow="clip">
+        <col data-column="preview" data-width="fill" data-min-width="track-160">
+        <col data-column="treatment" data-width="fill" data-min-width="track-240">
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">Mixin</th>
+          <th scope="col">Preview</th>
+          <th scope="col">Treatment</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><code>inline-code-style</code></th>
+          <td><p>Run <code>npm run contracts</code> after a token change.</p></td>
+          <td>Mono family on a <code>--background-dim2</code> chip with <code>--spacing-6</code> inline padding and <code>--border-radius-4</code>. No border and no block padding, so chips on wrapped lines never touch. Each wrapped fragment closes as its own chip.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>inline-link-style</code></th>
+          <td><p>Read the <a href="./accessibility.html">Accessibility</a> guide.</p></td>
+          <td><code>--action-primary</code> with a <code>0.08em</code> underline at a <code>0.18em</code> offset. Hover turns <code>--action-primary-hover</code> over <code>--enter-150</code>.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>inline-strong-style</code></th>
+          <td><p>Use <strong>semantic tokens</strong> in components.</p></td>
+          <td><code>--font-weight-600</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>inline-emphasis-style</code></th>
+          <td><p>Roles stay <em>visual</em>; heading level stays semantic.</p></td>
+          <td>Italic</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>inline-superscript-style</code></th>
+          <td><p>Body text meets the APCA Body tier<sup>1</sup>.</p></td>
+          <td>Label-14 in <code>--foreground-dim1</code> with <code>line-height: 0</code>, so the marker never grows the line. A fixed footnote marker.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>inline-subscript-style</code></th>
+          <td><p>The Dark canvas sits at L<sub>20</sub>.</p></td>
+          <td>Mirrors superscript: Label-14 in <code>--foreground-dim1</code> with <code>line-height: 0</code>.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>inline-kbd-style</code></th>
+          <td><p>Press <kbd><kbd>&#8984;</kbd><kbd>K</kbd></kbd> to search.</p></td>
+          <td>A tonal key: <code>--background-dim2</code> fill, the inherited family at <code>--font-weight-500</code>, <code>--spacing-0</code> / <code>--spacing-6</code> padding, and <code>--border-radius-4</code>. A key never wraps inside. In a combo, each nested <code>kbd</code> is a key and the outer one stays unstyled.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>inline-highlight-style</code></th>
+          <td><p>Search results <mark>highlight</mark> the matched term.</p></td>
+          <td><code>--background-highlight</code>, a yellow tint, with <code>--spacing-0</code> / <code>--spacing-2</code> padding and <code>--border-radius-4</code>. The text keeps its color, and each wrapped fragment closes on its own. Forced colors use <code>Mark</code> / <code>MarkText</code>.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>inline-range-mark-style</code></th>
+          <td><p>We ship on <n-range-mark kind="locked" label="Locked">Tuesday 18 November</n-range-mark>, and <n-range-mark kind="suggestion" label="Suggested change">writing gets more faster</n-range-mark>.</p></td>
+          <td>An annotated range, drawn by Range Mark: a highlight step as the plane (<code>--background-highlight</code>, <code>-locked</code>, <code>-conflict</code>, or <code>-current</code> for the reader's mark) and a line in <code>--foreground-dim1</code> that says the kind without colour: a dashed or wavy underline at the link's <code>0.08em</code> / <code>0.18em</code> geometry, or a box round locked text (an outline, <code>--border-width-1</code>, with <code>--spacing-2</code> of room at each side given back by a negative margin). The box takes no room, so marking never moves the text.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>inline-term-style</code></th>
+          <td><p>Text contrast is checked with <abbr title="Accessible Perceptual Contrast Algorithm">APCA</abbr>.</p></td>
+          <td>Applies to <code>abbr[title]</code> and <code>dfn</code>. A dotted underline in <code>--foreground-dim4</code> at the link's <code>0.08em</code> / <code>0.18em</code> geometry, <code>cursor: help</code>, and upright text.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>inline-variable-style</code></th>
+          <td><p>Run <code>npm run build:<var>target</var></code> for one target.</p></td>
+          <td>Italic. Inside code it keeps the mono family.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>inline-deletion-style</code></th>
+          <td><p>Run the checks <del>after</del> before you commit.</p></td>
+          <td>Applies to <code>del</code> and <code>s</code>. <code>--foreground-dim1</code> with a <code>line-through</code> in the current color. Deleted words sit in body copy, which keeps the Body tier.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>inline-insertion-style</code></th>
+          <td><p>Run the checks <del>after</del> <ins>before</ins> you commit.</p></td>
+          <td>No underline, <code>--font-weight-600</code>. An insertion reads as an edit beside its <code>del</code>.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>inline-figures-style</code></th>
+          <td><p>Rebuilt on <time datetime="2026-10-18">2026-10-18</time> with <data value="1527">1,527</data> tokens.</p></td>
+          <td>Applies to <code>data</code> and <code>time</code>. <code>font-variant-numeric: tabular-nums</code>.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>inline-pending-style</code></th>
+          <td>Mixin only</td>
+          <td><code>--foreground-dim3</code>, italic. Prompt Input's pending dictation uses it. No HTML element carries pending text, so the scope does not apply it.</td>
+        </tr>
+      </tbody>
+    </table>
+  </n-table>
+
+  <h3>Inline code keeps the surrounding size</h3>
+  <p>
+    The code chip follows the text role it sits in, so a heading's code stays
+    heading-sized. Inline code is not a <a href="../components/tag.html">Tag</a>:
+    a Tag labels an object from outside the sentence.
+  </p>
+
+  <n-table>
+    <table class="data-table" aria-label="Inline code size inheritance">
+      <thead>
+        <tr>
+          <th scope="col">Surrounding role</th>
+          <th scope="col">Preview</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="token" scope="row">.typography-body-14</th>
+          <td><p class="typography-body-14">Write <code>tokens.json</code> from source.</p></td>
+        </tr>
+        <tr>
+          <th class="token" scope="row">.typography-body-16</th>
+          <td><p class="typography-body-16">Write <code>tokens.json</code> from source.</p></td>
+        </tr>
+        <tr>
+          <th class="token" scope="row">.typography-title-20</th>
+          <td><p class="typography-title-20">Write <code>tokens.json</code> from source.</p></td>
+        </tr>
+        <tr>
+          <th class="token" scope="row">.typography-headline-28</th>
+          <td><p class="typography-headline-28">Write <code>tokens.json</code> from source.</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </n-table>
+
+  <h3>A Tag in running text fits the line</h3>
+  <p>
+    Inside <code>.inline-text-roles</code>, a Tag in running text takes Label-14
+    with <code>--spacing-2</code> block padding (20px) automatically, so a
+    token's resolved value reads as an outlined Tag after its name without
+    growing the line.
+  </p>
+
+  <n-table>
+    <table class="data-table" aria-label="Tag in running text">
+      <thead>
+        <tr>
+          <th scope="col">Readout</th>
+          <th scope="col">Preview</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Length value</th>
+          <td><div class="inline-text-roles"><p>The board pads with <code>--spacing-64</code> <n-tag surface="outlined" size="14">64px</n-tag> on every side.</p></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </n-table>
+</section>

@@ -1,0 +1,61 @@
+// =============================================================================
+// Rule: Color Scheme — light/dark support via light-dark() + color-scheme
+//
+// The design system MUST support light and dark color schemes.
+// Semantic color tokens use CSS light-dark() so each token declares both
+// values in one line. light-dark() resolves against the `color-scheme`
+// property, which this rule maps from the nearest [data-theme] boundary.
+//
+// Precedence:
+//   1. Nearest [data-theme="light"] or [data-theme="dark"] — explicit user choice
+//   2. :root color-scheme: light dark — follows prefers-color-scheme
+//
+// AI agents: NEVER hardcode color values in components.
+// Always use var(--foreground-*) / var(--background-*) semantic tokens.
+// =============================================================================
+
+// Inherited binary branch state for properties that cannot select themes with
+// semantic colors alone (for example a border's width or a content scheme).
+// `initial` is the guaranteed-invalid custom-property value, so var() uses that
+// branch's fallback. The inactive branch is deliberately empty and contributes
+// no tokens. Consumers join the two var() branches into one property value.
+// These switches contain no color or design value and are not public tokens.
+:root {
+  color-scheme: light dark;
+  --nanaos-internal-scheme-light: initial;
+  --nanaos-internal-scheme-dark: ;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nanaos-internal-scheme-light: ;
+    --nanaos-internal-scheme-dark: initial;
+  }
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --nanaos-internal-scheme-light: initial;
+  --nanaos-internal-scheme-dark: ;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --nanaos-internal-scheme-light: ;
+  --nanaos-internal-scheme-dark: initial;
+}
+
+// Inherited color has already resolved light-dark() in the parent's scheme.
+// Re-resolve semantic foreground at an explicit theme boundary. A visual theme
+// region also needs a Surface marker or its own intentional semantic paint.
+[data-theme="light"],
+[data-theme="dark"] {
+  color: var(--foreground-default);
+}
+
+// A value light-dark() cannot carry (the typography irradiation compensation
+// on weight and tracking, a media tone filter, an overlay opacity) joins the two
+// switches above in one declaration through `scheme-pair()` in
+// src/foundations/base/_mixins.scss. No stylesheet outside this file selects on
+// [data-theme]: a nested theme scope flips color-scheme and the switches alone,
+// so every theme-dependent value follows the nearest boundary.

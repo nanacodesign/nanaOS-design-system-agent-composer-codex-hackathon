@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/dropdown-menu/dropdown-menu.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Dropdown Menu - nanaOS</title>
+  <meta name="description" content="Button-triggered menu for grouped actions and selections.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <style data-component-preview-style="dropdown-menu">
+      .preview-table {
+        overflow: visible;
+      }
+
+      .data-table__preview-items:has(.dropdown-menu[data-open]),
+      .data-table__preview-items:has(.dropdown-menu[data-open]) {
+        align-items: flex-start;
+        min-block-size: var(--container-400);
+      }
+
+      .dropdown-menu-demo-editor {
+        inline-size: var(--container-400);
+        max-inline-size: var(--container-full);
+      }
+
+      .dropdown-menu-demo-editor n-prompt-input {
+        display: block;
+      }
+    </style>
+</head>
+<body data-page="components-dropdown-menu" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Dropdown Menu</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Dropdown Menu</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Button-triggered menu for grouped actions and selections.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="dropdown-menu" data-pattern-live-preview-label="Dropdown Menu">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Dropdown Menu preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="dropdown-menu-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="recipe-generated-template" data-playground-source="src/components/dropdown-menu/dropdown-menu.recipe.ts" aria-label="Dropdown Menu playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-dropdown-menu label="Account" items="Profile,Settings,Sign out"></n-dropdown-menu></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <input type="hidden" data-prop="options" value="[{&quot;value&quot;:&quot;profile&quot;,&quot;label&quot;:&quot;Profile&quot;,&quot;startIcon&quot;:&quot;person&quot;,&quot;endIcon&quot;:&quot;arrow_forward&quot;,&quot;shortcut&quot;:&quot;⌘P&quot;,&quot;description&quot;:&quot;Manage your account&quot;},{&quot;value&quot;:&quot;settings&quot;,&quot;label&quot;:&quot;Settings&quot;,&quot;startIcon&quot;:&quot;tune&quot;,&quot;endIcon&quot;:&quot;arrow_forward&quot;,&quot;shortcut&quot;:&quot;⌘S&quot;,&quot;description&quot;:&quot;Configure preferences&quot;},{&quot;value&quot;:&quot;help&quot;,&quot;label&quot;:&quot;Help&quot;,&quot;startIcon&quot;:&quot;help&quot;,&quot;endIcon&quot;:&quot;open_in_new&quot;,&quot;shortcut&quot;:&quot;⌘?&quot;,&quot;description&quot;:&quot;Read the documentation&quot;}]">
+
+                  <n-field-set class="configuration__field-set" kind="question" data-content-slot-rules="{&quot;values&quot;:[&quot;label&quot;,&quot;start-icon&quot;,&quot;end-icon&quot;,&quot;end-shortcut&quot;,&quot;description&quot;],&quot;defaults&quot;:[&quot;label&quot;],&quot;required&quot;:[&quot;label&quot;],&quot;exclusive&quot;:[[&quot;end-icon&quot;,&quot;end-shortcut&quot;]]}" data-content-slot-owner="dropdown-menu" data-content-slot-trailing="trailing">
+                    <span slot="legend" class="configuration__legend">slots</span>
+                    <div class="field-set configuration__options" data-layout="inline">
+                    <n-checkbox size="14" data-prop="slots" data-value="label" data-separator=" " value="label" label="label" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="start-icon" data-separator=" " value="start-icon" label="start-icon"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="end-icon" data-separator=" " value="end-icon" label="end-icon"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="end-shortcut" data-separator=" " value="end-shortcut" label="end-shortcut"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="description" data-separator=" " value="description" label="description"></n-checkbox>
+                    </div>
+                  </n-field-set>
+
+                  <n-field class="configuration__field" label="surface">
+                    <span slot="label" class="configuration__label">surface</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="outlined:outlined|elevated:elevated|transparent:transparent" value="elevated" default-value="elevated" data-prop="surface"></n-toggle-group>
+                  </n-field>
+
+                  <input type="hidden" data-prop="label" value="Account">
+
+                  <input type="hidden" data-prop="icon" value="">
+
+                  <input type="hidden" data-prop="compactIcon" value="">
+
+                  <n-field class="configuration__field" label="open-on">
+                    <span slot="label" class="configuration__label">open-on</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="press:press|hover:hover" value="press" default-value="press" data-prop="openOn"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="selection">
+                    <span slot="label" class="configuration__label">selection</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="none:none|single:single" value="none" default-value="none" data-prop="selection"></n-toggle-group>
+                  </n-field>
+
+                  <input type="hidden" data-prop="selected" value="">
+
+                  <n-field class="configuration__field" label="width">
+                    <span slot="label" class="configuration__label">width</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="content:content|190:190|220:220|324:324" value="content" default-value="content" data-prop="width"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="columns">
+                    <span slot="label" class="configuration__label">columns</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="1:1|5:5" value="1" default-value="1" data-prop="columns"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="side">
+                    <span slot="label" class="configuration__label">side</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="top:top|right:right|bottom:bottom|left:left" value="bottom" default-value="bottom" data-prop="side"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="layout">
+                    <span slot="label" class="configuration__label">layout</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="popover:popover|inline:inline" value="popover" default-value="popover" data-prop="layout"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="shortcut-surface">
+                    <span slot="label" class="configuration__label">shortcut-surface</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="filled:filled|transparent:transparent" value="filled" default-value="filled" data-prop="shortcutSurface"></n-toggle-group>
+                  </n-field>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Dropdown Menu AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Dropdown Menu with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Dropdown Menu","tag":"n-dropdown-menu","hasSlot":false,"props":[{"name":"slots","attribute":"slots","description":"Visible content inside every menu item; this does not configure the trigger.","default":"label","boolean":false},{"name":"options","attribute":"options","description":"Structured menu commands; React accepts an array and HTML a JSON string.","default":"[{\"value\":\"profile\",\"label\":\"Profile\",\"startIcon\":\"person\",\"endIcon\":\"arrow_forward\",\"shortcut\":\"⌘P\",\"description\":\"Manage your account\"},{\"value\":\"settings\",\"label\":\"Settings\",\"startIcon\":\"tune\",\"endIcon\":\"arrow_forward\",\"shortcut\":\"⌘S\",\"description\":\"Configure preferences\"},{\"value\":\"help\",\"label\":\"Help\",\"startIcon\":\"help\",\"endIcon\":\"open_in_new\",\"shortcut\":\"⌘?\",\"description\":\"Read the documentation\"}]","boolean":false},{"name":"surface","attribute":"surface","description":"Shared container surface: outlined uses a border, elevated uses a quiet border and soft shadow, and transparent removes background, border, and shadow.","default":"elevated","boolean":false},{"name":"label","attribute":"label","description":"Trigger label and accessible name.","default":"Account","boolean":false},{"name":"icon","attribute":"icon","description":"Material Symbols name.","default":"","boolean":false},{"name":"compactIcon","attribute":"compact-icon","description":"Material Symbols name the labelled trigger shows alone where its words have no room: in a vertical Toolbar, the trigger is an icon-only Button (surface transparent, shape rectangle) sized by the Toolbar's size context, showing this glyph and named by label, and the menu opens beside the rail.","default":"","boolean":false},{"name":"openOn","attribute":"open-on","description":"press (default): a press, Enter, Space and the arrow keys open the menu.","default":"press","boolean":false},{"name":"items","attribute":"items","description":"Comma-separated menu item labels.","default":"Profile,Settings,Sign out","boolean":false},{"name":"selection","attribute":"selection","description":"none (default): the items are commands; choosing one fires dropdown-menu-select and leaves no check.","default":"none","boolean":false},{"name":"selected","attribute":"selected","description":"Value of the chosen item while selection is single.","default":"","boolean":false},{"name":"width","attribute":"width","description":"The popup's width.","default":"content","boolean":false},{"name":"columns","attribute":"columns","description":"How the options stand.","default":"1","boolean":false},{"name":"side","attribute":"side","description":"Preferred side of the trigger.","default":"bottom","boolean":false},{"name":"anchorRect","attribute":"anchor-rect","description":"Rectangle in viewport coordinates (x, y, width, height, as getBoundingClientRect() reports them) the menu anchors to instead of a trigger: the caret inside an editor, for a slash-command menu.","default":"","boolean":false},{"name":"layout","attribute":"layout","description":"Where the options stand.","default":"popover","boolean":false},{"name":"shortcutSurface","attribute":"shortcut-surface","description":"How each option's shortcut hint is drawn.","default":"filled","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Dropdown Menu playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="dropdown-menu-playground">&lt;n-dropdown-menu label=&quot;Account&quot; items=&quot;Profile,Settings,Sign out&quot;&gt;&lt;/n-dropdown-menu&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html"><n-dropdown-menu{{#slots}} slots="{{slots}}"{{/slots}}{{#options}} options="{{options}}"{{/options}} surface="{{surface}}"{{#label}} label="{{label}}"{{/label}}{{#icon}} icon="{{icon}}"{{/icon}}{{#compactIcon}} compact-icon="{{compactIcon}}"{{/compactIcon}} open-on="{{openOn}}"{{#items}} items="{{items}}"{{/items}} selection="{{selection}}"{{#selected}} selected="{{selected}}"{{/selected}} width="{{width}}" columns="{{columns}}" side="{{side}}"{{#anchorRect}} anchor-rect="{{anchorRect}}"{{/anchorRect}} layout="{{layout}}" shortcut-surface="{{shortcutSurface}}"></n-dropdown-menu></script>
+            <script type="text/plain" data-format="scss">@use "src/components/dropdown-menu/dropdown-menu.tokens";
+@use "src/components/dropdown-menu/dropdown-menu";
+
+.dropdown-menu-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{
+  "component": "Dropdown Menu",
+  "properties": {
+    "slots": "{{slots}}",
+    "options": "{{options}}",
+    "surface": "{{surface}}",
+    "label": "{{label}}",
+    "icon": "{{icon}}",
+    "compact-icon": "{{compactIcon}}",
+    "open-on": "{{openOn}}",
+    "selection": "{{selection}}",
+    "selected": "{{selected}}",
+    "width": "{{width}}",
+    "columns": "{{columns}}",
+    "side": "{{side}}",
+    "anchor-rect": "{{anchorRect}}",
+    "layout": "{{layout}}",
+    "shortcut-surface": "{{shortcutSurface}}",
+    "open": "{{open}}"
+  }
+}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Dropdown Menu</code>:</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Dropdown Menu composition tree" copy-label="Copy Dropdown Menu composition tree">Dropdown Menu&#10;├─ trigger&#10;├─ item&#10;├─ list&#10;├─ group&#10;├─ label&#10;├─ separator&#10;├─ footer&#10;├─ swatch&#10;├─ shortcut&#10;├─ item-indicator&#10;├─ item-label&#10;└─ end-icon</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Dropdown Menu preview examples">
+            <section class="preview-table" aria-labelledby="dropdown-menu-default-style-title">
+              <h4 id="dropdown-menu-default-style-title" class="typography-title-16 preview-table__heading">Default style</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Dropdown Menu default style preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-dropdown-menu label="Account" items="Profile,Settings,Sign out"></n-dropdown-menu>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Dropdown Menu default style properties">
+                    <div><dt>label=</dt><dd>Account</dd></div>
+                    <div><dt>items=</dt><dd>string</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="menu" aria-labelledby="dropdown-menu-menu-preview-title">
+              <h4 id="dropdown-menu-menu-preview-title" class="typography-title-16 preview-table__heading">Menu</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Dropdown Menu menu preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Default</th>
+                    <td><div class="data-table__preview-items">
+                      <n-dropdown-menu label="Account" items="Profile,Settings,Sign out"></n-dropdown-menu>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="states" aria-labelledby="dropdown-menu-states-preview-title">
+              <h4 id="dropdown-menu-states-preview-title" class="typography-title-16 preview-table__heading">States</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Dropdown Menu states preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Open</th>
+                    <td><div class="data-table__preview-items">
+                      <n-dropdown-menu label="View" items="List,Grid,Density" selection="single" selected="grid" open></n-dropdown-menu>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="placement" aria-labelledby="dropdown-menu-placement-preview-title">
+              <h4 id="dropdown-menu-placement-preview-title" class="typography-title-16 preview-table__heading">Placement</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Dropdown Menu placement preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Side: top</th>
+                    <td><div class="data-table__preview-items">
+                      <n-dropdown-menu label="More" items="Rename,Duplicate,Archive" side="top" open></n-dropdown-menu>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="trigger" aria-labelledby="dropdown-menu-trigger-preview-title">
+              <h4 id="dropdown-menu-trigger-preview-title" class="typography-title-16 preview-table__heading">Trigger</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Dropdown Menu trigger preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Icon-only trigger in a Table's actions cell</th>
+                    <td><div class="data-table__preview-items">
+                      <n-table size="14" class="content-layout__breakout" data-lane="1200"><table class="data-table" aria-label="Articles"><colgroup><col data-column="title"><col data-column="status" data-width="content"><col data-column="actions" data-width="content"></colgroup><thead><tr><th scope="col">Title</th><th scope="col">Status</th><th class="data-table__actions" scope="col" aria-label="Actions"></th></tr></thead><tbody><tr><th scope="row">Color tokens, start to finish</th><td>Published</td><td class="data-table__actions"><n-dropdown-menu icon="more_horiz" options='[{"value":"edit","label":"Edit"},{"value":"duplicate","label":"Duplicate"},{"value":"delete","label":"Delete","destructive":true}]' label="Actions for Color tokens, start to finish"></n-dropdown-menu></td></tr><tr><th scope="row">Density without clutter</th><td>Draft</td><td class="data-table__actions"><n-dropdown-menu icon="more_horiz" options='[{"value":"edit","label":"Edit"},{"value":"duplicate","label":"Duplicate"},{"value":"delete","label":"Delete","destructive":true}]' label="Actions for Density without clutter"></n-dropdown-menu></td></tr><tr><th scope="row">Motion that explains</th><td>Review</td><td class="data-table__actions"><n-dropdown-menu icon="more_horiz" options='[{"value":"edit","label":"Edit"},{"value":"duplicate","label":"Duplicate"},{"value":"delete","label":"Delete","destructive":true}]' label="Actions for Motion that explains"></n-dropdown-menu></td></tr></tbody></table></n-table>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="anchor" aria-labelledby="dropdown-menu-anchor-preview-title">
+              <h4 id="dropdown-menu-anchor-preview-title" class="typography-title-16 preview-table__heading">Anchor</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Dropdown Menu anchor preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Slash menu at the caret (anchorRect)</th>
+                    <td><div class="data-table__preview-items">
+                      <div class="dropdown-menu-demo-editor" data-dropdown-menu-demo="caret"><n-prompt-input label="Article body" placeholder="Type / to choose a block"></n-prompt-input><n-dropdown-menu label="Blocks" slots="label start-icon" anchor-rect='{"x":0,"y":0,"width":0,"height":0}' options='[{"value":"heading-2","label":"Heading 2","startIcon":"format_h2"},{"value":"bulleted-list","label":"Bulleted list","startIcon":"format_list_bulleted"},{"value":"quote","label":"Quote","startIcon":"format_quote"}]'></n-dropdown-menu></div>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="groups" aria-labelledby="dropdown-menu-groups-preview-title">
+              <h4 id="dropdown-menu-groups-preview-title" class="typography-title-16 preview-table__heading">Groups</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Dropdown Menu groups preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Groups and a footer</th>
+                    <td><div class="data-table__preview-items">
+                      <n-dropdown-menu label="Move to" slots="label start-icon" open options='[{"value":"design-notes","label":"Design notes","startIcon":"description","group":"Recent"},{"value":"roadmap","label":"Roadmap","startIcon":"description","group":"Recent"},{"value":"drafts","label":"Drafts","startIcon":"folder","group":"All pages"},{"value":"archive","label":"Archive","startIcon":"folder","group":"All pages"},{"value":"handbook","label":"Handbook","startIcon":"folder","group":"All pages"},{"value":"meeting-notes","label":"Meeting notes","startIcon":"folder","group":"All pages"},{"value":"research","label":"Research","startIcon":"folder","group":"All pages"},{"value":"releases","label":"Releases","startIcon":"folder","group":"All pages"},{"value":"new-page","label":"New page","startIcon":"add","footer":true}]'></n-dropdown-menu>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="swatch" aria-labelledby="dropdown-menu-swatch-preview-title">
+              <h4 id="dropdown-menu-swatch-preview-title" class="typography-title-16 preview-table__heading">Swatch</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Dropdown Menu swatch preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Colours to choose from</th>
+                    <td><div class="data-table__preview-items">
+                      <n-dropdown-menu label="Label color" selection="single" selected="mint" open options='[{"value":"rose","label":"Rose","swatch":"var(--spectrum-rose)"},{"value":"butter","label":"Butter","swatch":"var(--spectrum-butter)"},{"value":"mint","label":"Mint","swatch":"var(--spectrum-mint)"},{"value":"sky","label":"Sky","swatch":"var(--spectrum-sky)"},{"value":"lilac","label":"Lilac","swatch":"var(--spectrum-lilac)"}]'></n-dropdown-menu>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="columns" aria-labelledby="dropdown-menu-columns-preview-title">
+              <h4 id="dropdown-menu-columns-preview-title" class="typography-title-16 preview-table__heading">columns</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Dropdown Menu columns preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">5: a colour panel</th>
+                    <td><div class="data-table__preview-items">
+                      <n-dropdown-menu label="Color" columns="5" width="190" selection="single" selected="blue" open options='[{"value":"gray","label":"Gray text","swatch":"var(--writing-gray)","swatchText":"A","swatchEdge":"var(--writing-gray)","group":"Text color"},{"value":"blue","label":"Blue text","swatch":"var(--writing-blue)","swatchText":"A","swatchEdge":"var(--writing-blue)","group":"Text color"},{"value":"green","label":"Green text","swatch":"var(--writing-green)","swatchText":"A","swatchEdge":"var(--writing-green)","group":"Text color"},{"value":"orange","label":"Orange text","swatch":"var(--writing-orange)","swatchText":"A","swatchEdge":"var(--writing-orange)","group":"Text color"},{"value":"red","label":"Red text","swatch":"var(--writing-red)","swatchText":"A","swatchEdge":"var(--writing-red)","group":"Text color"},{"value":"gray-background","label":"Gray background","swatch":"var(--writing-gray-container)","swatchEdge":"var(--writing-gray)","group":"Background color"},{"value":"blue-background","label":"Blue background","swatch":"var(--writing-blue-container)","swatchEdge":"var(--writing-blue)","group":"Background color"},{"value":"green-background","label":"Green background","swatch":"var(--writing-green-container)","swatchEdge":"var(--writing-green)","group":"Background color"}]'></n-dropdown-menu>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="width" aria-labelledby="dropdown-menu-width-preview-title">
+              <h4 id="dropdown-menu-width-preview-title" class="typography-title-16 preview-table__heading">width</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Dropdown Menu width preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">content</th>
+                    <td><div class="data-table__preview-items">
+                      <n-dropdown-menu label="Blocks" slots="label start-icon end-shortcut" open options='[{"value":"heading-2","label":"Heading 2","startIcon":"format_h2","shortcut":"##"},{"value":"bulleted-list","label":"Bulleted list","startIcon":"format_list_bulleted","shortcut":"-"}]'></n-dropdown-menu>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">324</th>
+                    <td><div class="data-table__preview-items">
+                      <n-dropdown-menu label="Blocks" slots="label start-icon end-shortcut" width="324" open options='[{"value":"heading-2","label":"Heading 2","startIcon":"format_h2","shortcut":"##"},{"value":"bulleted-list","label":"Bulleted list","startIcon":"format_list_bulleted","shortcut":"-"}]'></n-dropdown-menu>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="shortcutsurface" aria-labelledby="dropdown-menu-shortcutsurface-preview-title">
+              <h4 id="dropdown-menu-shortcutsurface-preview-title" class="typography-title-16 preview-table__heading">shortcutSurface</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Dropdown Menu shortcutsurface preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">filled</th>
+                    <td><div class="data-table__preview-items">
+                      <n-dropdown-menu label="Blocks" slots="label start-icon end-shortcut" open options='[{"value":"heading-2","label":"Heading 2","startIcon":"format_h2","shortcut":"##"},{"value":"bulleted-list","label":"Bulleted list","startIcon":"format_list_bulleted","shortcut":"-"}]'></n-dropdown-menu>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">transparent</th>
+                    <td><div class="data-table__preview-items">
+                      <n-dropdown-menu label="Blocks" slots="label start-icon end-shortcut" shortcut-surface="transparent" open options='[{"value":"heading-2","label":"Heading 2","startIcon":"format_h2","shortcut":"##"},{"value":"bulleted-list","label":"Bulleted list","startIcon":"format_list_bulleted","shortcut":"-"}]'></n-dropdown-menu>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="slots" aria-labelledby="dropdown-menu-slots-preview-title">
+              <h4 id="dropdown-menu-slots-preview-title" class="typography-title-16 preview-table__heading">Slots</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Dropdown Menu slots preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Content slots</th>
+                    <td><div class="data-table__preview-items">
+                      <n-dropdown-menu slots="label start-icon end-shortcut description" label="Commands" open options='[{"value":"profile","label":"Profile","startIcon":"person","shortcut":"⌘P","description":"Manage your account"},{"value":"sign-out","label":"Sign out","startIcon":"logout","description":"End this session","destructive":true}]'></n-dropdown-menu>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Dropdown Menu relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Dropdown Menu used in references">
+                      <a href="../patterns/search-dialog.html"><n-tag>Search Dialog</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="dropdown-menu-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="dropdown-menu-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Dropdown Menu</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Trigger menu with keyboard navigation and dismissal. Its items are commands; selection=&quot;single&quot; makes them one choice that keeps its check, and an option with href is a link. The trigger is the labelled button, an icon-only Button (icon), or an authored element in the trigger slot, such as a Button. The popup opens in the top layer, flips to the opposite side when its side has no room, and stays inside the viewport. Options can stand in groups under headings, and a footer option stays below the list while it scrolls.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Dropdown Menu API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>slots</code></td>
+                      <td class="recipe-api__values"><span>Space-separated selection:</span> <span class="recipe-api__value"><code>label</code></span> <span class="recipe-api__value"><code>start-icon</code></span> <span class="recipe-api__value"><code>end-icon</code></span> <span class="recipe-api__value"><code>end-shortcut</code></span> <span class="recipe-api__value"><code>description</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>options</code></td>
+                      <td class="recipe-api__values"><code>Array&lt;{ value?: string; label: string; href?: string; startIcon?: string; endIcon?: string; shortcut?: string; description?: string; disabled?: boolean; destructive?: boolean; group?: string; footer?: boolean; separator?: boolean; swatch?: string; swatchText?: string; swatchEdge?: string }&gt;</code> <span class="recipe-api__value" data-default><code></code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>surface</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>outlined</code></span> <span class="recipe-api__value" data-default><code>elevated</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>transparent</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Open menu</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>icon</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>compact-icon</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>open-on</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>press</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>hover</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>items</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Profile,Settings,Sign out</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>selection</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>none</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>single</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>selected</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>width</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>content</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>190</code></span> <span class="recipe-api__value"><code>220</code></span> <span class="recipe-api__value"><code>324</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>columns</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>1</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>5</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>side</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>top</code></span> <span class="recipe-api__value"><code>right</code></span> <span class="recipe-api__value" data-default><code>bottom</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>left</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>anchor-rect</code></td>
+                      <td class="recipe-api__values"><code>{ x: number; y: number; width?: number; height?: number }</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>layout</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>popover</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>inline</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>shortcut-surface</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>filled</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>transparent</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>open</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>disabled</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+  <script type="module">
+      /**
+   * Capture author-owned light DOM before the first render, before slot
+   * projection moves the authored nodes into the rendered tree.
+   */
+  function snapshotAuthoredChildNodes(host) {
+      const NodeType = host.ownerDocument?.defaultView?.Node;
+      const getter = NodeType && host instanceof NodeType
+          ? Object.getOwnPropertyDescriptor(NodeType.prototype, "childNodes")?.get
+          : undefined;
+      return Array.from(getter ? getter.call(host) : host.childNodes);
+  }
+  /** Returns null for a blank or missing selection; each component decides what null shows. */
+  function resolveContentSlots(value, rules) {
+      if (value == null || !value.trim())
+          return null;
+      if (value.trim() === "none" && rules.allowEmpty)
+          return [];
+      const incoming = value.trim().split(/[\s,]+/);
+      const unsupported = incoming.filter((slot) => !rules.values.includes(slot));
+      if (unsupported.length) {
+          throw new RangeError(`Unsupported content slots: ${unsupported.join(", ")}. Expected ${rules.values.join(", ")}.`);
+      }
+      const selected = new Set(incoming);
+      for (const slot of rules.standalone ?? []) {
+          if (selected.has(slot) && selected.size > 1) {
+              throw new RangeError(`Content slot "${slot}" must be used alone.`);
+          }
+      }
+      for (const group of rules.exclusive ?? []) {
+          const winner = incoming.filter((slot) => group.includes(slot)).pop();
+          if (winner)
+              for (const slot of group)
+                  if (slot !== winner)
+                      selected.delete(slot);
+      }
+      for (const slot of rules.required ?? [])
+          selected.add(slot);
+      if (rules.singleWhenLabelHidden && !selected.has("label") && selected.size > 1) {
+          const winner = incoming.filter((slot) => selected.has(slot)).pop();
+          selected.clear();
+          if (winner)
+              selected.add(winner);
+      }
+      return rules.values.filter((slot) => selected.has(slot));
+  }
+
+      const contentSlotsRoot = document.querySelector('[data-playground-id="dropdown-menu-playground"]');
+      const savedContentSelections = new WeakMap();
+      function syncContentSlotControls(event) {
+        if (!contentSlotsRoot || (event && !contentSlotsRoot.contains(event.target))) return;
+        contentSlotsRoot.querySelectorAll('[data-content-slot-rules]').forEach((fieldset) => {
+          const rules = JSON.parse(fieldset.dataset.contentSlotRules);
+          const owner = fieldset.dataset.contentSlotOwner;
+          const inputs = Array.from(fieldset.querySelectorAll('n-checkbox[data-value]'));
+          const changed = event?.composedPath?.().find((node) => node?.matches?.('n-checkbox[data-value]'))
+            || event?.target?.closest?.('n-checkbox[data-value]');
+          const target = inputs.includes(changed) ? changed : null;
+          let selected = inputs.filter((input) => input.checked === undefined ? input.hasAttribute("checked") : Boolean(input.checked)).map((input) => input.dataset.value);
+          if (target?.checked) selected = [...selected.filter((value) => value !== target.dataset.value), target.dataset.value];
+          const standalone = rules.standalone || [];
+          if (target && standalone.includes(target.dataset.value) && !target.checked) {
+            selected = savedContentSelections.get(fieldset) || selected;
+            savedContentSelections.delete(fieldset);
+          }
+          const trailingControl = contentSlotsRoot.querySelector('[data-playground-controls] [data-prop="' + fieldset.dataset.contentSlotTrailing + '"]');
+          const trailing = String(trailingControl?.value ?? trailingControl?.getAttribute("value") ?? "") || "none";
+          if (owner === "chip" && trailing !== "none") selected = selected.filter((value) => value !== "end-icon");
+          const solo = selected.find((value) => standalone.includes(value));
+          if (solo) {
+            const previous = selected.filter((value) => !standalone.includes(value));
+            if (previous.length) savedContentSelections.set(fieldset, previous);
+            selected = [solo];
+          } else if (owner === "button" && !selected.includes("label")) {
+            selected.unshift("label");
+          }
+          const normalized = !selected.length && rules.allowEmpty
+            ? []
+            : resolveContentSlots((selected.length ? selected : rules.defaults).join(" "), rules) || rules.defaults;
+          inputs.forEach((input) => {
+            const checked = normalized.includes(input.dataset.value);
+            const disabled = (rules.required || []).includes(input.dataset.value) || (solo && input.dataset.value !== solo) || (owner === "button" && !solo && input.dataset.value === "label") || (owner === "chip" && trailing !== "none" && input.dataset.value === "end-icon");
+            input.checked = checked;
+            input.toggleAttribute("checked", checked);
+            input.disabled = disabled;
+            input.toggleAttribute("disabled", disabled);
+          });
+        });
+      }
+      document.addEventListener("input", syncContentSlotControls, { capture: true });
+      document.addEventListener("change", syncContentSlotControls, { capture: true });
+      document.addEventListener("checkbox-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("toggle-group-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("select-change", syncContentSlotControls, { capture: true });
+      syncContentSlotControls();
+    </script>
+  <script type="module">
+      const BLOCKS = [
+        ["heading-2", "Heading 2", "title"], ["heading-3", "Heading 3", "title"], ["bulleted-list", "Bulleted list", "format_list_bulleted"],
+        ["numbered-list", "Numbered list", "format_list_numbered"], ["quote", "Quote", "format_quote"], ["image", "Image", "image"], ["code", "Code", "code"],
+      ].map(([value, label, startIcon]) => ({ value, label, startIcon }));
+      const initCaretDemo = (demo) => {
+        const prompt = demo.querySelector("n-prompt-input");
+        const menu = demo.querySelector("n-dropdown-menu");
+        if (!prompt || !menu || demo.dataset.demoReady) return;
+        demo.dataset.demoReady = "";
+        const status = document.createElement("p");
+        status.className = "preview-table__note";
+        status.setAttribute("role", "status");
+        demo.after(status);
+        // Read only: the Prompt Input owns its editable node.
+        const editor = () => prompt.querySelector("[contenteditable]");
+        // The slash and the letters after it, as a Range that ends at the caret.
+        const slashRange = () => {
+          const selection = document.getSelection();
+          const input = editor();
+          if (!selection || !selection.isCollapsed || !selection.rangeCount || !input?.contains(selection.anchorNode)) return null;
+          const node = selection.anchorNode;
+          if (node.nodeType !== Node.TEXT_NODE) return null;
+          const before = node.textContent.slice(0, selection.anchorOffset);
+          const match = /(?:^|\s)\/([\p{L}\p{N}-]*)$/u.exec(before);
+          if (!match) return null;
+          const range = document.createRange();
+          range.setStart(node, selection.anchorOffset - match[1].length - 1);
+          range.setEnd(node, selection.anchorOffset);
+          return { range, query: match[1].toLowerCase() };
+        };
+        const sync = () => {
+          const found = slashRange();
+          const options = found ? BLOCKS.filter((block) => block.label.toLowerCase().includes(found.query)) : [];
+          if (!found || !options.length) {
+            menu.open = false;
+            return;
+          }
+          menu.options = options;
+          menu.anchorRect = found.range.getBoundingClientRect();
+          if (!menu.open) status.textContent = "";
+          menu.open = true;
+        };
+        prompt.addEventListener("input", sync);
+        document.addEventListener("selectionchange", () => { if (menu.open) sync(); });
+        window.addEventListener("scroll", () => { if (menu.open) sync(); }, true);
+        let chose = false;
+        menu.addEventListener("dropdown-menu-select", (event) => {
+          chose = true;
+          // A command is not a choice to remember: no check mark next time.
+          menu.selected = "";
+          status.textContent = 'dropdown-menu-select { value: "' + event.detail.value + '", label: "' + event.detail.label + '" }. An editor would now replace the slash text with this block; focus is still in the text.';
+        });
+        menu.addEventListener("dropdown-menu-change", (event) => {
+          if (!event.detail.open && !chose) status.textContent = "dropdown-menu-change { open: false }. The person dismissed the menu with Escape, Tab or a press outside it.";
+          chose = false;
+        });
+      };
+      const initCaretDemos = () => document.querySelectorAll('#examples [data-dropdown-menu-demo="caret"]').forEach(initCaretDemo);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initCaretDemos, { once: true });
+      } else {
+        initCaretDemos();
+      }
+    </script>
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

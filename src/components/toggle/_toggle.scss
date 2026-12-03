@@ -1,0 +1,222 @@
+// =============================================================================
+// Toggle Component
+// Two-state button translated from Base UI Toggle and shadcn Toggle.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/base/mixins" as mixins;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../axes/selection-control" as selection;
+@use "../../capabilities/surface/state" as state;
+@use "../../capabilities/control-size" as control-size;
+@use "../../capabilities/size-context" as size-context;
+
+// One map per size. The explicit branch keys on the copy the element
+// writes on .toggle; an omitted .toggle paints the default 16 and follows the
+// nearest --size-context. Frame, radius and glyph come from control-size.
+$-sizes: (
+  "14": (padding-block: var(--spacing-4), padding-inline: var(--spacing-12)),
+  "16": (padding-block: var(--spacing-8), padding-inline: var(--spacing-16)),
+  "18": (padding-block: var(--spacing-8), padding-inline: var(--spacing-20)),
+);
+
+n-toggle {
+  display: inline-flex;
+}
+
+.toggle {
+  @include selection.frame;
+}
+
+.toggle::before {
+  @include selection.hit-area;
+}
+
+// The size axis retains its typography anchor and a visible target floor.
+.toggle {
+  @include size-context.branches using ($size) {
+    @include meta.apply(meta.get-mixin("label-#{$size}-style", "typography"));
+    @include control-size.frame($size);
+    @include control-size.rectangle-radius($size);
+
+    padding-block: map.get($-sizes, $size, padding-block);
+    padding-inline-start: map.get($-sizes, $size, padding-inline);
+    padding-inline-end: map.get($-sizes, $size, padding-inline);
+  }
+}
+
+// Surface axis renders as a class modifier (.toggle--outlined/--filled/--transparent),
+// never as a data-surface attribute: [data-surface] is reserved for the
+// elevation marker, and a valued attribute would pollute the
+// :has([data-surface]) depth counting of every ancestor surface.
+.toggle--outlined {
+  @include state.rest;
+}
+
+.toggle--filled {
+  background: var(--background-dim1);
+}
+
+// Transparent keeps the resting frame clear — no fill, no keyline. Labeled
+// toggles still paint their interaction states.
+.toggle--transparent {
+  border-color: transparent;
+  background: transparent;
+}
+
+// A resting toggle label sits at dim3 on every surface (after state.rest, which
+// paints default); hover and pressed lift it to default.
+.toggle {
+  color: var(--foreground-dim3);
+}
+
+// Shape axis. rectangle is the resting radius on .toggle itself, so only the
+// non-base shape carries a modifier.
+.toggle.toggle--round {
+  border-radius: var(--border-radius-800);
+}
+
+// An edge whose mark is a self-contained object takes the shared tight inline
+// padding on that side; the label side keeps the size-axis value set above.
+// Icon and tag qualify — a glyph carries optical whitespace inside its em box,
+// a tag pill carries its own padding and fill, so the frame padding on top of
+// either reads as doubled. Number is excluded: it is plain text like the label
+// and needs the roomy value. Every rule below carries a size branch, so each
+// family keeps one specificity and stays above the size axis (0,2,0).
+.toggle:is([data-start-mark="icon"], [data-start-mark="tag"]) {
+  @include size-context.branches using ($size) { @include mixins.mark-edge-inline-padding($size, ("start")); }
+}
+
+.toggle:is([data-end-mark="icon"], [data-end-mark="tag"]) {
+  @include size-context.branches using ($size) { @include mixins.mark-edge-inline-padding($size, ("end")); }
+}
+
+// A lone glyph uses the compact frame without label-edge padding. Intrinsic
+// sizing and aspect-ratio preserve a square when text zoom enlarges the glyph.
+// A composition may set the frame's height through --toggle-block-size (a
+// notes app's selection menu: 32 wide, 28 tall), and its width, its
+// corner and its glyph through --toggle-inline-size, --toggle-border-radius
+// and --toggle-icon-only-size (the Rich Text Editor's code bar: Notion's 24 x
+// 24 with a 4 corner and a 16 glyph); unset, the square frame of its
+// size, its corner and its glyph stay.
+.toggle.toggle--icon-only {
+  @include size-context.branches using ($size) {
+    @include control-size.icon-only($size);
+
+    inline-size: var(--toggle-inline-size, max-content);
+    min-inline-size: var(--toggle-inline-size, #{control-size.value($size, frame)});
+    block-size: var(--toggle-block-size, auto);
+    min-block-size: var(--toggle-block-size, #{control-size.value($size, frame)});
+
+    &:not(.toggle--round) {
+      border-radius: var(--toggle-border-radius, #{control-size.value($size, radius)});
+    }
+  }
+}
+
+.toggle--icon-only {
+  @include size-context.branches using ($size) {
+    :is(.toggle__icon, .toggle__slot) { font-size: var(--toggle-icon-only-size, #{control-size.value($size, icon-only)}); }
+  }
+}
+
+// A lone passive tag takes the same tight padding at both exposed edges.
+// Number-only content retains the symmetric roomy padding from the size axis.
+.toggle[data-label-hidden]:is([data-start-mark="tag"], [data-end-mark="tag"]) {
+  @include size-context.branches using ($size) { @include mixins.mark-edge-inline-padding($size); }
+}
+
+.toggle.is-focus:not(:disabled, [data-disabled], [aria-disabled="true"]),
+n-toggle.is-focus > .toggle:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  @include state.focus-ring;
+}
+
+.toggle:where([data-pressed], [aria-pressed="true"]) {
+  @include state.selected;
+
+  color: var(--foreground-default);
+}
+
+@media (hover: hover) {
+  .toggle:where(:hover, .is-hover):not(:disabled, [data-disabled], [aria-disabled="true"]),
+  n-toggle.is-hover > .toggle:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    @include state.hover;
+
+    color: var(--foreground-default);
+  }
+}
+
+.toggle:where(:active, .is-active):not(:disabled, [data-disabled], [aria-disabled="true"]),
+n-toggle.is-active > .toggle:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  @include state.pressing;
+}
+
+.toggle:disabled,
+.toggle[data-disabled],
+.toggle[aria-disabled="true"] {
+  @include state.disabled;
+}
+
+// Toggle has no checkmark; its persistent selected keyline remains available
+// even when activation is disabled.
+.toggle:where([data-pressed], [aria-pressed="true"]):is(:disabled, [data-disabled], [aria-disabled="true"]) {
+  border-color: var(--border-a20);
+}
+
+// An icon-only Toggle has no label to follow, so its glyph rests, hovers and
+// presses at --foreground-dim1; the pressed fill shows the state.
+// The host form matches the n-toggle.is-hover rule above so it wins in order.
+.toggle.toggle--icon-only:not(:disabled, [data-disabled], [aria-disabled="true"]),
+n-toggle > .toggle.toggle--icon-only:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  color: var(--foreground-dim1);
+}
+
+@media (forced-colors: active) {
+  .toggle:where([data-pressed], [aria-pressed="true"]) {
+    border-color: Highlight;
+  }
+
+  .toggle:is(:disabled, [data-disabled], [aria-disabled="true"]) {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+
+.toggle__mark,
+.toggle__slot {
+  @include selection.mark;
+}
+
+.toggle__number {
+  font-variant-numeric: tabular-nums;
+}
+
+.toggle__tag {
+  @include typography.label-12-style;
+
+  padding-block: var(--spacing-2);
+  padding-inline-start: var(--spacing-6);
+  padding-inline-end: var(--spacing-6);
+  border: var(--border-width-1) solid transparent;
+  border-radius: var(--border-radius-20);
+  background: var(--background-dim2);
+  color: currentColor;
+}
+
+.toggle__label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toggle[data-label-hidden] > .toggle__label {
+  @include mixins.visually-hidden;
+}
+
+.toggle-demo-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-wrap: wrap;
+}

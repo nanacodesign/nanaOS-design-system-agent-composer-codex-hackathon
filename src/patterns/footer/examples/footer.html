@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product Footer example: a baseline with a menu</title>
+    <!-- Link the nanaOS stylesheet your build publishes, or import
+         "nanaos/css" from your bundler entry. Nothing below
+         needs a script. -->
+  </head>
+  <body>
+    <main>
+      <h1>Your product</h1>
+      <p>Replace this content with your product page.</p>
+    </main>
+    <!-- Replace the copyright line and the menu with your product's own. Keep
+         one footer per page: it is the contentinfo landmark. -->
+    <footer class="footer" data-appearance="neutral" data-regions="baseline" data-baseline-layout="space-between" data-leading-divider="true">
+      <div class="footer__baseline">
+        <!-- A text slot: copy that is not a link. -->
+        <div class="footer__baseline-slot" data-slot-type="text">
+          <div class="footer__baseline-items">
+            <span class="footer__baseline-item typography-label-14">© 2026 Your product</span>
+          </div>
+        </div>
+        <!-- A link slot: the footer menu. The nav names the menu; each link is
+             Button's link surface as class markup, so it reads before script. -->
+        <nav class="footer__baseline-slot" data-slot-type="link" aria-label="Footer">
+          <div class="footer__baseline-items">
+            <a class="button button--link button--14 button--rectangle" href="/privacy"><span class="button__label">Privacy</span></a>
+            <a class="button button--link button--14 button--rectangle" href="/terms"><span class="button__label">Terms</span></a>
+            <a class="button button--link button--14 button--rectangle" href="/contact"><span class="button__label">Contact</span></a>
+          </div>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

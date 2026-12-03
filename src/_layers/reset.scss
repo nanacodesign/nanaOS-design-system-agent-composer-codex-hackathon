@@ -1,0 +1,10 @@
+// =============================================================================
+// nanaOS — `nanaos.reset` layer entry
+//
+// Compiled standalone by scripts/build-package.mjs and wrapped in
+// `@layer nanaos.reset { ... }` at concat time.
+// =============================================================================
+
+@use "../foundations/base/reset" as r;
+
+@include r.reset;

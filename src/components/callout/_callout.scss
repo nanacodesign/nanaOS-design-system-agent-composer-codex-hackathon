@@ -1,0 +1,320 @@
+// =============================================================================
+// Callout Component
+// Three-column composition: icon · (title + description + meta) · action.
+// All five slots are optional; :has() rules collapse the grid when missing.
+// Status accents live on semantic tokens directly.
+// =============================================================================
+
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/surface/container-style" as container-style;
+@use "sass:map";
+@use "sass:meta";
+@use "../../capabilities/size-context" as size-context;
+@use "callout-sizes" as callout;
+
+// The host carries its leading text slot's typography, so 1lh on the host is
+// that slot's first line box. A registered length resolves it there and the
+// icon inherits it: the icon is one first line tall and centers its glyph, so
+// the glyph sits on the first line whether the heading or the description
+// leads, at every size, wrapped or not.
+@property --callout-line-box {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.callout {
+  --callout-line-box: 1lh;
+
+  display: grid;
+  grid-template-columns: [icon] auto [content] minmax(0, var(--track-1fr)) [action] auto;
+  grid-template-rows: auto;
+  // The unqualified class path follows Callout's density-16 default.
+  row-gap: var(--spacing-8);
+  column-gap: var(--spacing-16);
+  align-items: start;
+  width: var(--container-full);
+  min-width: 0;
+  max-width: var(--container-full);
+  padding: var(--spacing-16);
+  // A block surface, like Code and Media: one 16 radius at every size, so a
+  // Callout's corners match the blocks around it wherever it is placed.
+  // Inside a Content Layout that sets a border-radius, the layout's value
+  // (--border-radius-context) wins over the callout's own.
+  border-radius: var(--border-radius-context, var(--border-radius-16));
+  // Border, shadow and resting background come from Container style below.
+  color: var(--foreground-default);
+  // Which slots the callout holds, said once on the callout and read by the
+  // rules that place its slots through a style query. Every callout
+  // says all four, so a callout inside another reads its own.
+  --_callout-title: none;
+  --_callout-description: none;
+  --_callout-meta: none;
+  --_callout-action: none;
+}
+
+// Explicit radius attributes override the block default; a Content Layout's
+// border-radius overrides them.
+@each $value in ("0", "4", "8", "12", "16", "24", "32") {
+  .callout[data-radius="#{$value}"] {
+    border-radius: var(--border-radius-context, var(--border-radius-#{$value}));
+  }
+}
+
+// Container style, the filled set: outlined, elevated, filled and
+// filled-hairline (the default). Every value is painted, so a Callout
+// carries data-surface and joins the Surface rule: its resting background is
+// its rung, filled paints the same rung as outlined, and in Dark elevated and
+// filled-hairline paint the floating rung. Every value keeps a 1px border, so
+// switching surface never moves the content.
+//
+// Static markup with no value draws the default: filled-hairline's border and
+// shadow here, while the container's fallback floats it in Dark, as the
+// Surface rule floats an explicit filled-hairline.
+.callout {
+  @include container-style.container("filled");
+
+  &:not([data-container-surface]) {
+    border: var(--container-filled-hairline-border);
+    box-shadow: var(--container-filled-hairline-shadow);
+  }
+}
+
+// Absent slots leave no empty grid tracks or trailing gaps.
+.callout:not(:has(> .callout__icon)) {
+  grid-template-columns: [content] minmax(0, var(--track-1fr)) [action] auto;
+}
+
+.callout:not(:has(> .callout__action)) {
+  grid-template-columns: [icon] auto [content] minmax(0, var(--track-1fr));
+}
+
+.callout:not(:has(> .callout__icon, > .callout__action)) {
+  grid-template-columns: [content] minmax(0, var(--track-1fr));
+}
+
+.callout:has(> .callout__title):has(> .callout__description),
+.callout:has(> .callout__title):has(> .callout__meta),
+.callout:has(> .callout__description):has(> .callout__meta) {
+  grid-template-rows: repeat(2, auto);
+}
+
+.callout:has(> .callout__title):has(> .callout__description):has(> .callout__meta) {
+  grid-template-rows: repeat(3, auto);
+}
+
+.callout:has(> .callout__title) {
+  --_callout-title: present;
+}
+
+.callout:has(> .callout__description) {
+  --_callout-description: present;
+}
+
+.callout:has(> .callout__meta) {
+  --_callout-meta: present;
+}
+
+.callout:has(> .callout__action) {
+  --_callout-action: present;
+}
+
+// A filled status tone paints its Status container over the neutral rung.
+// Container style's background branch names .callout and two attributes
+// (.callout[data-container-surface][data-surface]), so these name .callout,
+// the tone and the surface attribute, and come after it.
+@each $tone, $container in (success: --status-success-container, warning: --status-warning-container, danger: --status-error-container) {
+  .callout.callout--#{$tone}:is([data-container-surface="filled"], [data-container-surface="filled-hairline"]) {
+    background: var(#{$container});
+  }
+}
+
+.callout__icon {
+  --icon-fill: 0;
+
+  display: inline-flex;
+  align-items: center;
+  grid-column: icon;
+  grid-row: 1;
+  align-self: start;
+  block-size: var(--callout-line-box);
+  color: var(--foreground-default);
+  font-size: var(--dimension-20);
+}
+
+.callout__title {
+  @include typography.title-16-style;
+
+  grid-column: content;
+  grid-row: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--foreground-default);
+  overflow-wrap: anywhere;
+  // text-box: trim-both cap alphabetic;
+}
+
+.callout__description {
+  @include typography.body-16-style;
+
+  grid-column: content;
+  grid-row: 2;
+  min-width: 0;
+  margin: 0;
+  color: var(--foreground-dim1);
+  overflow-wrap: anywhere;
+  // text-box: trim-both cap alphabetic;
+}
+
+// Meta sits one type step under the description. Plain text takes the step
+// here; a nested Tag owns its own size, so the consumer passes the matching
+// Tag size (see the recipe's metaTypography relation).
+.callout__meta {
+  @include typography.body-14-style;
+
+  grid-column: content;
+  grid-row: 3;
+  min-width: 0;
+  justify-self: start;
+  max-inline-size: var(--container-full);
+  color: var(--foreground-dim1);
+}
+
+@container style(--_callout-title: none) or style(--_callout-description: none) {
+  .callout > .callout__meta {
+    grid-row: 2;
+  }
+}
+
+@container style(--_callout-title: none) and style(--_callout-description: none) {
+  .callout > .callout__meta {
+    grid-row: 1;
+  }
+}
+
+.callout__action {
+  grid-column: action;
+  grid-row: 1 / -1;
+  // Preserve the density-driven grid gap for icon/content and add a full
+  // spacing step before the trailing action.
+  margin-inline-start: var(--spacing-16);
+  place-self: center end;
+}
+
+// Single-content-row collapse: when only one of title/description is
+// present, the surviving content uses the first row so the icon stays
+// top-aligned with the content line.
+@container style(--_callout-description: none) {
+  .callout > .callout__title {
+    grid-row: 1;
+    align-self: start;
+  }
+}
+
+@container style(--_callout-title: none) {
+  .callout > .callout__description {
+    grid-row: 1;
+    align-self: start;
+  }
+}
+
+// One text row beside an action: flexible rows above and below share the
+// height the action adds, so a short text row centers on the action. Wrapped
+// text outgrows the action and the flexible rows collapse. The icon keeps its
+// first-line box at the text's top, so it stays on the first line either way.
+.callout:has(> .callout__action):not(:has(> .callout__description), :has(> .callout__meta)),
+.callout:has(> .callout__action):not(:has(> .callout__title), :has(> .callout__meta)) {
+  grid-template-rows: var(--track-1fr) auto var(--track-1fr);
+  row-gap: var(--spacing-0);
+}
+
+@container style(--_callout-action: present) and style(--_callout-description: none) and style(--_callout-meta: none) {
+  .callout > .callout__icon,
+  .callout > .callout__title {
+    grid-row: 2;
+  }
+}
+
+@container style(--_callout-action: present) and style(--_callout-title: none) and style(--_callout-meta: none) {
+  .callout > .callout__icon,
+  .callout > .callout__description {
+    grid-row: 2;
+  }
+}
+
+// ── Statuses ───────────────────────────────────────────────────────────────
+// note is the default — no overrides; neutral border + foreground tone.
+
+.callout[data-appearance="brand"]:not(:where(.callout--success, .callout--warning, .callout--danger, [message-tone="success"], [message-tone="warning"], [message-tone="danger"])) {
+  // Readable Brand ink may be neutral at the System text endpoints. The
+  // primary binding preserves the visible Seed accent without tinting surfaces.
+  border-color: var(--brand-color-primary);
+
+  > :is(.callout__icon, .callout__title) {
+    color: var(--brand-color-primary);
+  }
+}
+
+// A tone's ink borders every surface. Container style's border names
+// .callout and the surface attribute, so the tone names .callout too and
+// comes after it.
+@each $tone, $ink in callout.$callout-tone-inks {
+  .callout.callout--#{$tone} {
+    border-color: $ink;
+  }
+
+  .callout--#{$tone} .callout__icon,
+  .callout--#{$tone} .callout__title {
+    color: $ink;
+  }
+}
+
+// toneText: the description and meta take the tone's Status colour too. Each
+// Status colour meets Content (Lc 60) on the text surfaces and on its own
+// container in both themes; the note tone has none, so its text stays neutral.
+.callout--success[data-tone-text] > :is(.callout__description, .callout__meta) {
+  color: var(--status-success);
+}
+
+.callout--warning[data-tone-text] > :is(.callout__description, .callout__meta) {
+  color: var(--status-warning);
+}
+
+.callout--danger[data-tone-text] > :is(.callout__description, .callout__meta) {
+  color: var(--status-error);
+}
+
+// ── Sizes ─────────────────────────────────────────────────────
+// Each size sets the host's leading line box (the heading, else the
+// description) for the icon, the slot type, meta one type step under the
+// description, the icon glyph, and the spacing. One map, three branches:
+// explicit `[data-size="N"]`, the omitted default 16 (the base that also
+// paints where style queries are missing), and
+// `@container style(--size-context: N)` for an omitted host inside a context.
+// The meta Tag sits one step under the callout: the callout writes that step
+// as the Tag's context on .callout__meta, so an omitted meta Tag follows. The
+// 14 → 12 step stays explicit in markup, 12 being outside the context values.
+$callout-meta-type: ("14": "body-12", "16": "body-14", "18": "body-16");
+
+.callout {
+  @include size-context.branches($default: "16") using ($size) {
+    $values: map.get(callout.$callout-sizes, $size);
+
+    @include meta.apply(meta.get-mixin("title-#{$size}-style", "typography"));
+
+    padding: map.get($values, padding);
+    row-gap: map.get($values, row-gap);
+    column-gap: map.get($values, column-gap);
+
+    &:not(:has(> .callout__title)) { @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography")); }
+    .callout__title { @include meta.apply(meta.get-mixin("title-#{$size}-style", "typography")); }
+    .callout__description { @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography")); }
+    .callout__meta {
+      @include meta.apply(meta.get-mixin("#{map.get($callout-meta-type, $size)}-style", "typography"));
+
+      --size-context: #{map.get($values, meta-context)};
+    }
+    .callout__icon { font-size: map.get($values, icon); }
+    .callout__action { margin-inline-start: map.get($values, action-gap); }
+  }
+}

@@ -1,0 +1,1218 @@
+<style>
+  [data-page="patterns-header"] .recipe-playground-preview {
+    justify-self: stretch;
+    inline-size: var(--container-full);
+    max-inline-size: var(--container-full);
+    min-inline-size: var(--container-full);
+  }
+
+  [data-page="patterns-header"] .header-stage {
+    inline-size: var(--container-full);
+    min-inline-size: var(--dimension-0);
+  }
+
+  [data-page="patterns-header"] .header-playground__slot {
+    align-items: start;
+  }
+
+  [data-page="patterns-header"] .header-playground__slot-editor {
+    display: grid;
+    grid-template-columns:
+      minmax(var(--dimension-0), 1fr)
+      var(--dimension-0)
+      var(--dimension-48);
+    grid-template-areas:
+      "controls label trigger"
+      "panel panel panel";
+    min-inline-size: var(--dimension-0);
+  }
+
+  [data-page="patterns-header"] .header-playground__slot-editor > .header-playground__slot-disclosure,
+  [data-page="patterns-header"] .header-playground__slot-editor > .header-playground__slot-disclosure > .collapsible {
+    display: contents;
+  }
+
+  /* A Toggle Group keeps its intrinsic width, and Field's inline-size
+     containment hides that width from the grid, so the track minimum must
+     already fit the widest slot choice (Position). A narrower row collapses
+     to one full-width column. */
+  [data-page="patterns-header"] .header-playground__slot-editor > .header-playground__slot-controls {
+    grid-area: controls;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--track-200), var(--track-full)), 1fr));
+    gap: var(--spacing-20);
+    inline-size: 100%;
+    min-inline-size: var(--dimension-0);
+  }
+
+  [data-page="patterns-header"] .header-playground__slot-editor > .header-playground__slot-disclosure > .collapsible > n-button.collapsible__trigger {
+    grid-area: trigger;
+    align-self: center;
+  }
+
+  [data-page="patterns-header"] .header-playground__slot-editor > .header-playground__slot-disclosure > .collapsible > .collapsible__panel {
+    grid-area: panel;
+    min-inline-size: var(--dimension-0);
+  }
+
+  [data-page="patterns-header"] .header-playground__slot-editor .collapsible[data-open] > .collapsible__panel {
+    margin-block-start: var(--spacing-20);
+  }
+
+  [data-page="patterns-header"] .header-playground__slot-editor > .header-playground__slot-disclosure > .collapsible > .collapsible__panel > .collapsible__content {
+    padding-inline-start: var(--spacing-0);
+    padding-inline-end: var(--spacing-0);
+  }
+
+  [data-page="patterns-header"] .header-playground__slot-editor .collapsible[data-open] .header-playground__slot-summary {
+    display: none;
+  }
+
+  [data-page="patterns-header"] .header-playground__variant-fields {
+    display: grid;
+    gap: var(--spacing-20);
+    min-inline-size: var(--dimension-0);
+  }
+
+</style>
+<script type="module">
+  import {
+    HEADER_PREVIEW_STATE_VERSION,
+    headerPreviewPrompt,
+    mountHeaderPreview,
+    renderHeaderPreviewMarkup,
+  } from "../../src/patterns/header/header.preview-runtime.js";
+
+  import {
+    normalizePatternChildSlots,
+    renderPatternContentSlotsControl,
+    syncPatternContentSlotsControl,
+  } from "../../src/patterns/content-slot-controls.mjs";
+  import { renderPlaygroundPropGroups } from "../../src/patterns/playground/playground.mjs";
+  import {
+    renderConfigurationBoolean,
+    renderConfigurationChoice,
+    renderConfigurationField,
+    renderConfigurationFieldSet,
+  } from "../../src/patterns/configuration/configuration.mjs";
+
+  const HEADER_PLAYGROUND_SELECTOR =
+    '[data-playground-id="header-pattern-playground"]';
+
+  const slotTypes = {
+    logo: "Logo",
+    "menu-list": "Menu list",
+    button: "Button",
+    search: "Search",
+    "audience-selector": "Audience selector",
+    "theme-selector": "Theme selector",
+    "volume-selector": "Volume selector",
+  };
+
+  const positions = {
+    left: "Left",
+    center: "Center",
+    right: "Right",
+  };
+
+  const binarySelectorVariants = [
+    {
+      key: "surface",
+      label: "Surface",
+      value: "transparent",
+      items: "Outlined:outlined|Transparent:transparent",
+    },
+    {
+      key: "slots",
+      label: "slots",
+      value: "start-icon",
+      control: "content-slots",
+    },
+    {
+      key: "size",
+      label: "Size",
+      value: "14",
+      items: "14:14|16:16|18:18",
+    },
+    {
+      key: "shape",
+      label: "Shape",
+      value: "round",
+      items: "Round:round|Rectangle:rectangle",
+    },
+  ];
+
+  const audienceSelectorVariants = [
+    ...binarySelectorVariants,
+    {
+      key: "prompt",
+      label: "Prompt",
+      value: "none",
+      items: "Question:question|None:none",
+    },
+  ];
+
+  const variantDefinitions = {
+    logo: [
+      {
+        key: "logoStyle",
+        label: "Logo style",
+        value: "wordmark",
+        items: "Wordmark:wordmark|Mark only:mark",
+      },
+    ],
+    "menu-list": [
+      {
+        key: "surface",
+        label: "Surface",
+        value: "transparent",
+        items: "Filled:filled|Outlined:outlined|Transparent:transparent",
+      },
+      {
+        key: "size",
+        label: "Size",
+        value: "14",
+        items: "14:14|16:16",
+      },
+      {
+        key: "shape",
+        label: "Shape",
+        value: "round",
+        items: "Round:round|Rectangle:rectangle",
+      },
+      {
+        key: "selectionIndicator",
+        label: "Selection indicator",
+        value: "line",
+        items: "Line:line|Block:block|Brand primary:brand-primary",
+      },
+    ],
+    button: [
+      {
+        key: "surface",
+        label: "Surface",
+        value: "outlined",
+        items: "Filled:filled|Outlined:outlined|Transparent:transparent",
+      },
+      {
+        key: "size",
+        label: "Size",
+        value: "14",
+        items: "14:14|16:16|18:18",
+      },
+      {
+        key: "shape",
+        label: "Shape",
+        value: "round",
+        items: "Round:round|Rectangle:rectangle",
+      },
+      {
+        key: "slots",
+        label: "slots",
+        value: "label",
+        control: "content-slots",
+      },
+      {
+        key: "label",
+        label: "Label",
+        value: "Get started",
+        control: "textarea",
+      },
+      ...["startIcon", "endIcon", "icon"].map((key) => ({ key, label: key === "icon" ? "icon" : key === "startIcon" ? "start-icon" : "end-icon", value: "arrow_forward", control: "textarea" })),
+    ],
+    search: [
+      {
+        key: "surface",
+        label: "Surface",
+        value: "transparent",
+        items: "Filled:filled|Outlined:outlined|Transparent:transparent",
+      },
+      {
+        key: "size",
+        label: "Size",
+        value: "14",
+        items: "14:14|16:16",
+      },
+      {
+        key: "shape",
+        label: "Shape",
+        value: "round",
+        items: "Round:round",
+      },
+    ],
+    "audience-selector": audienceSelectorVariants,
+    "theme-selector": binarySelectorVariants,
+    "volume-selector": binarySelectorVariants,
+  };
+
+  const mobilePlacements = {
+    header: "Header",
+    menu: "Menu",
+  };
+
+  const headerSizeItems = "14:14|16:16|18:18";
+  const headerSizes = new Set(["14", "16", "18"]);
+  const normalizeHeaderSize = (value) =>
+    headerSizes.has(String(value)) ? String(value) : "14";
+  const sizeForSlotType = (type, size) =>
+    size === "18" && (type === "menu-list" || type === "search") ? "16" : size;
+
+  const mobilePlacementItems = "Header:header|Menu:menu";
+
+  const defaultMobilePlacementFor = (type) =>
+    type === "logo" || type === "button" ? "header" : "menu";
+
+  const normalizeMobilePlacement = (type, value) => {
+    if (type === "logo") return "header";
+    return mobilePlacements[value] ? value : defaultMobilePlacementFor(type);
+  };
+
+  const defaultSlots = [
+    {
+      key: "slot-1",
+      type: "logo",
+      position: "left",
+      mobilePlacement: "header",
+      variants: { logoStyle: "wordmark" },
+    },
+    {
+      key: "slot-2",
+      type: "menu-list",
+      position: "center",
+      mobilePlacement: "menu",
+      variants: { surface: "transparent", size: "14", shape: "round", selectionIndicator: "line" },
+    },
+    {
+      key: "slot-3",
+      type: "search",
+      position: "right",
+      mobilePlacement: "menu",
+      variants: { surface: "transparent", size: "14", shape: "round" },
+    },
+    {
+      key: "slot-4",
+      type: "audience-selector",
+      position: "right",
+      mobilePlacement: "menu",
+      variants: { surface: "transparent", slots: "start-icon", prompt: "none", size: "14", shape: "round" },
+    },
+    {
+      key: "slot-5",
+      type: "theme-selector",
+      position: "right",
+      mobilePlacement: "menu",
+      variants: { surface: "transparent", slots: "start-icon", size: "14", shape: "round" },
+    },
+    {
+      key: "slot-6",
+      type: "button",
+      position: "right",
+      mobilePlacement: "menu",
+      variants: { surface: "transparent", size: "14", shape: "round", slots: "label" },
+    },
+    {
+      key: "slot-7",
+      type: "button",
+      position: "right",
+      mobilePlacement: "header",
+      variants: { surface: "outlined", size: "14", shape: "round", slots: "label" },
+    },
+    {
+      key: "slot-8",
+      type: "button",
+      position: "right",
+      mobilePlacement: "menu",
+      variants: { surface: "filled", size: "14", shape: "round", slots: "label start-icon" },
+    },
+  ];
+
+  const contentItems = [
+    "Logo:logo",
+    "Menu list:menu-list",
+    "Button:button",
+    "Search:search",
+    "Audience selector:audience-selector",
+    "Theme selector:theme-selector",
+    "Volume selector:volume-selector",
+  ].join("|");
+
+  const positionItems = "Left:left|Center:center|Right:right";
+
+  // Configuration choices show the literal value each item submits.
+  const choiceValues = (items) => items.split("|").map((item) => item.slice(item.lastIndexOf(":") + 1));
+
+  const readSelectValue = (control, fallback = "") => {
+    const value = control?.value;
+    if (value !== undefined && value !== null && String(value).trim()) {
+      return String(value);
+    }
+    return control?.getAttribute("value") || fallback;
+  };
+
+  const readFieldValue = (control, fallback = "") => {
+    if (control?.matches?.("[data-pattern-content-slots]")) return syncPatternContentSlotsControl(control);
+    if (control?.matches?.('input[type="checkbox"]')) return control.checked ? "true" : "false";
+    if (control?.matches?.("n-textarea")) {
+      const textarea = control.querySelector("textarea");
+      if (textarea) return textarea.value;
+    }
+    return readSelectValue(control, fallback);
+  };
+
+  const escapeHtml = (value) =>
+    String(value).replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    })[character]);
+
+  const replaceCodeText = (surface, text) => {
+    if (!surface) return;
+    const replacement = document.createElement("n-code");
+    [...surface.attributes].forEach(({ name, value }) => {
+      if (name !== "class" || !value.includes("hydrated")) {
+        replacement.setAttribute(name, value);
+        return;
+      }
+      const classes = value
+        .split(/\s+/)
+        .filter((className) => className && className !== "hydrated");
+      if (classes.length) replacement.className = classes.join(" ");
+    });
+    replacement.appendChild(document.createTextNode(text));
+    surface.replaceWith(replacement);
+  };
+
+  const defaultsFor = (type) =>
+    Object.fromEntries(
+      (variantDefinitions[type] || []).map(({ key, value }) => [key, value]),
+    );
+
+  const valuesFor = (row, type, reset = false) => {
+    if (reset) return defaultsFor(type);
+    try {
+      const saved = row.dataset.variantValues ? JSON.parse(row.dataset.variantValues) : {};
+      const values = { ...defaultsFor(type), ...saved };
+      if (type === "button" || type.endsWith("-selector")) {
+        values.slots = normalizePatternChildSlots(type === "button" ? "button" : "binary-selector", values.slots);
+      }
+      return values;
+    } catch (_) {
+      return defaultsFor(type);
+    }
+  };
+
+  const renderVariantFields = (row, type, reset = false) => {
+    const target = row.querySelector("[data-slot-variant-fields]");
+    if (!target) return;
+    const definitions = variantDefinitions[type] || [];
+    const values = valuesFor(row, type, reset);
+    const title = `${slotTypes[type] || "Slot"} props`;
+    row.dataset.variantValues = JSON.stringify(values);
+    // The row's disclosure names the slot, so its own props form one section
+    // titled by the content type, which changes with Content.
+    target.innerHTML = renderConfigurationFieldSet({
+      legend: title,
+      kind: "section",
+      layout: "stack",
+      content: definitions
+        .map(({ key, items, control }) => {
+          const value = values[key] ?? "";
+          if (control === "content-slots") {
+            return renderPatternContentSlotsControl(type === "button" ? "button" : "binary-selector", value);
+          }
+          if (control === "textarea") {
+            return renderConfigurationField({ label: key, content: `<n-textarea size="14" label="" show-label="false" rows="1" resize-handle="none" value="${escapeHtml(value)}" data-slot-variant="${key}"></n-textarea>` });
+          }
+          // A choice narrower than its Field wraps its cells.
+          return renderConfigurationField({
+            label: key,
+            content: renderConfigurationChoice({ options: choiceValues(items), value, attributes: { "data-slot-variant": key } }),
+          });
+        })
+        .join("\n"),
+    });
+  };
+
+  const renderSlotRow = (slot, index) => {
+    const row = document.createElement("div");
+    row.className = "list__item header-playground__slot";
+    row.dataset.reorderItem = "";
+    row.dataset.slotRow = "";
+    row.dataset.slotKey = slot.key;
+    const mobilePlacement = normalizeMobilePlacement(
+      slot.type,
+      slot.mobilePlacement,
+    );
+    // The Logo always stays in the mobile header, so its Mobile choice is disabled.
+    const mobilePlacementDisabled = slot.type === "logo";
+    row.innerHTML = `
+      <button type="button" class="list__reorder-handle icon" aria-label="Reorder Slot ${index + 1}">drag_indicator</button>
+      <div class="header-playground__slot-editor">
+        <div class="header-playground__slot-controls">
+          ${renderConfigurationField({ label: "Content", content: renderConfigurationChoice({ options: choiceValues(contentItems), value: slot.type, attributes: { "data-slot-type": true } }) })}
+          ${renderConfigurationField({ label: "Position", content: renderConfigurationChoice({ options: choiceValues(positionItems), value: slot.position, attributes: { "data-slot-position": true } }) })}
+          ${renderConfigurationField({ label: "Mobile", content: renderConfigurationChoice({ options: choiceValues(mobilePlacementItems), value: mobilePlacement, attributes: { "data-slot-mobile-placement": true, disabled: mobilePlacementDisabled } }) })}
+        </div>
+        <n-collapsible size="14" slots="icon-only" class="header-playground__slot-disclosure" label="Slot ${index + 1}">
+          <div class="header-playground__variant-fields" data-slot-variant-fields></div>
+        </n-collapsible>
+      </div>`;
+    row.dataset.variantValues = JSON.stringify(slot.variants || {});
+    renderVariantFields(row, slot.type);
+    return row;
+  };
+
+  const syncMobilePlacementControl = (row, type, reset = false) => {
+    const control = row.querySelector("[data-slot-mobile-placement]");
+    if (!control) return;
+    const value = normalizeMobilePlacement(
+      type,
+      reset ? defaultMobilePlacementFor(type) : readSelectValue(control),
+    );
+    control.value = value;
+    control.setAttribute("value", value);
+    control.disabled = type === "logo";
+    control.toggleAttribute("disabled", type === "logo");
+  };
+
+  const renderControls = (builder) => {
+    builder.className = "configuration__fields field-group";
+    builder.dataset.variant = "slot-builder";
+    builder.innerHTML = renderPlaygroundPropGroups([
+      {
+        title: "Header Props",
+        content: [
+          renderConfigurationField({
+            label: "appearance",
+            content: renderConfigurationChoice({ options: ["neutral", "brand"], value: "neutral", attributes: { "data-prop": "appearance", "data-header-appearance": true } }),
+          }),
+          renderConfigurationField({
+            label: "items",
+            description: "Slot numbers follow the current order. Reordering keeps each slot content and props together; changing items activates the first N slots and deactivates the rest from the end.",
+            descriptionPlacement: "tooltip",
+            content: renderConfigurationChoice({
+              options: defaultSlots.map((_, index) => String(index + 1)),
+              value: "7",
+              attributes: { "data-prop": "slotCount", "data-header-slot-count": true },
+            }),
+          }),
+          renderConfigurationField({
+            label: "data-size",
+            content: renderConfigurationChoice({ options: choiceValues(headerSizeItems), value: "14", attributes: { "data-prop": "size", "data-header-size": true } }),
+          }),
+          renderConfigurationField({
+            label: "data-scroll",
+            content: renderConfigurationChoice({ options: ["away", "fixed", "retract"], value: "retract", defaultValue: "away", attributes: { "data-prop": "scroll", "data-header-scroll": true } }),
+          }),
+          renderConfigurationBoolean({ label: "data-border", attributes: { "data-prop": "border", "data-header-border": true } }),
+          renderConfigurationBoolean({ label: "data-background", attributes: { "data-prop": "background", "data-header-background": true } }),
+          renderConfigurationBoolean({ label: "data-adaptive-contrast", attributes: { "data-prop": "adaptiveContrast", "data-header-adaptive-contrast": true } }),
+        ].join("\n"),
+      },
+      {
+        title: "Slot Props",
+        content: `<n-list size="14" label="Header slots" reorder-handle="visible" data-header-slot-list>
+          ${defaultSlots.map((slot, index) => renderSlotRow(slot, index).outerHTML).join("")}
+          <p class="list__sortable-status" aria-live="polite" data-reorder-status></p>
+        </n-list>`,
+      },
+    ]);
+  };
+
+  const iconMarkup = (name) =>
+    `<span class="button__icon" aria-hidden="true"><span class="icon">${name}</span></span>`;
+
+  const iconOnlyTooltipMarkup = ({ label, description, shortcut, trigger, attributes = "" }) => {
+    const value = shortcut
+      ? `<n-tag slots="label" class="tooltip__tag" size="14" shape="rectangle">${shortcut}</n-tag>`
+      : `<span class="tooltip__value">Click</span>`;
+    return `<n-tooltip slots="label" side="bottom" label="${label}"${attributes}>
+      <span class="tooltip__list">
+        <span class="tooltip__row"><span class="tooltip__label">${description}</span>${value}</span>
+      </span>
+      ${trigger}
+    </n-tooltip>`;
+  };
+
+  const syncAudienceTooltip = (selector, value = selector.value) => {
+    const label = selector
+      .closest("n-tooltip")
+      ?.querySelector("[data-audience-tooltip-label]");
+    if (label) label.textContent = value === "human" ? "Switch to Agent" : "Switch to Human";
+  };
+
+  const syncAudiencePrompt = (selector, value = selector.value) => {
+    const prompt = selector
+      .closest(".header__audience")
+      ?.querySelector("[data-audience-prompt]");
+    if (prompt) prompt.textContent = value === "human" ? "Are you an agent?" : "Are you human?";
+  };
+
+  const syncAudienceControl = (selector, value = selector.value) => {
+    syncAudienceTooltip(selector, value);
+    syncAudiencePrompt(selector, value);
+  };
+
+  const initAudienceTooltips = (root) => {
+    root.querySelectorAll("n-binary-selector[data-audience-selector]").forEach((selector) => {
+      syncAudienceControl(selector);
+      if (selector.dataset.audienceTooltipReady === "true") return;
+      selector.dataset.audienceTooltipReady = "true";
+      selector.addEventListener("binary-selector-change", (event) => {
+        syncAudienceControl(selector, event.detail?.value);
+      });
+    });
+  };
+
+  const syncThemeTooltip = (selector, value = selector.value) => {
+    const label = selector
+      .closest("n-tooltip")
+      ?.querySelector("[data-theme-tooltip-label]");
+    if (label) label.textContent = value === "dark" ? "Switch light" : "Switch dark";
+  };
+
+  const initThemeTooltips = (root) => {
+    root.querySelectorAll("n-binary-selector[data-theme-selector]").forEach((selector) => {
+      syncThemeTooltip(selector);
+      if (selector.dataset.themeTooltipReady === "true") return;
+      selector.dataset.themeTooltipReady = "true";
+      selector.addEventListener("binary-selector-change", (event) => {
+        syncThemeTooltip(selector, event.detail?.value);
+      });
+    });
+  };
+
+  const syncDisclosureSelectorPeers = (
+    header,
+    selector,
+    source,
+    value,
+    syncTooltip,
+  ) => {
+    header.querySelectorAll(selector).forEach((peer) => {
+      if (peer !== source && peer.value !== value) {
+        peer.value = value;
+      }
+      syncTooltip(peer, value);
+    });
+  };
+
+  const initHeaderDisclosures = (root = document) => {
+    root.querySelectorAll?.(".header").forEach((header) => {
+      const initialize = () => {
+        // An adopting n-header already mounts this behaviour; binding it again
+        // would toggle the Drawer twice per press.
+        if (!header.isConnected || header.closest("n-header") || header.dataset.headerDisclosureReady === "true") return;
+        const drawer = header.querySelector("n-drawer[data-header-disclosure]");
+        const triggers = [...header.querySelectorAll("[data-header-disclosure-trigger]")];
+        if (!drawer || triggers.length === 0) return;
+
+        header.dataset.headerDisclosureReady = "true";
+        let responsiveObserver;
+        const embeddedDrawer = drawer.hasAttribute("data-header-playground-drawer");
+        const embeddedFrame = header.closest(".header-stage");
+        const ownerWindow = header.ownerDocument.defaultView;
+        let embeddedWindow;
+        const disclosureOwnerSelector = `[data-header-disclosure-owner="${drawer.id}"]`;
+        const findEmbeddedViewport = () => {
+          const candidates = [...document.querySelectorAll(".drawer-viewport")].filter((viewport) =>
+            viewport.querySelector(disclosureOwnerSelector),
+          );
+          return (
+            candidates.find((viewport) => viewport.hasAttribute("data-header-embedded")) ||
+            candidates.find((viewport) => drawer.contains(viewport)) ||
+            candidates.find(
+              (viewport) =>
+                viewport.hasAttribute("data-open") || viewport.hasAttribute("data-ending-style"),
+            ) ||
+            candidates.at(-1)
+          );
+        };
+        const clearEmbeddedViewport = (viewport) => {
+          viewport?.removeAttribute("data-header-embedded");
+          viewport?.style.removeProperty("position");
+          viewport?.style.removeProperty("inset");
+        };
+        const syncEmbeddedViewport = (attempt = 0) => {
+          if (!embeddedDrawer || !embeddedFrame || !ownerWindow || !drawer.open) return;
+          const viewport = findEmbeddedViewport();
+          if (!viewport) {
+            if (attempt < 4) {
+              ownerWindow.requestAnimationFrame(() => syncEmbeddedViewport(attempt + 1));
+            }
+            return;
+          }
+          const rect = embeddedFrame.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          const left = Math.max(0, rect.left);
+          const top = Math.max(0, rect.top);
+          const right = Math.max(0, ownerWindow.innerWidth - Math.min(ownerWindow.innerWidth, rect.right));
+          const bottom = Math.max(0, ownerWindow.innerHeight - Math.min(ownerWindow.innerHeight, rect.bottom));
+          viewport.setAttribute("data-header-embedded", "");
+          viewport.style.position = "fixed";
+          viewport.style.inset = `${top}px ${right}px ${bottom}px ${left}px`;
+        };
+        const syncEmbeddedViewportGeometry = () => syncEmbeddedViewport();
+        const clearEmbeddedViewportAfterClose = (attempt = 0) => {
+          if (drawer.open) return;
+          const viewport = findEmbeddedViewport();
+          if (!viewport) return;
+          if (
+            (viewport.hasAttribute("data-ending-style") || viewport.hasAttribute("data-open")) &&
+            attempt < 60
+          ) {
+            ownerWindow?.requestAnimationFrame(() => clearEmbeddedViewportAfterClose(attempt + 1));
+            return;
+          }
+          clearEmbeddedViewport(viewport);
+        };
+        const observeEmbeddedViewport = () => {
+          if (!embeddedDrawer || !embeddedFrame || !ownerWindow) return;
+          syncEmbeddedViewport();
+          if (embeddedWindow) return;
+          embeddedWindow = ownerWindow;
+          embeddedWindow.addEventListener("resize", syncEmbeddedViewportGeometry);
+          embeddedWindow.addEventListener("scroll", syncEmbeddedViewportGeometry, true);
+        };
+        const stopObservingEmbeddedViewport = () => {
+          if (!embeddedWindow) return;
+          embeddedWindow.removeEventListener("resize", syncEmbeddedViewportGeometry);
+          embeddedWindow.removeEventListener("scroll", syncEmbeddedViewportGeometry, true);
+          embeddedWindow = undefined;
+          clearEmbeddedViewportAfterClose();
+        };
+        const syncExpanded = (open = drawer.open) => {
+          triggers.forEach((trigger) => trigger.setAttribute("aria-expanded", String(open)));
+        };
+        const syncResponsiveDisclosure = () => {
+          const mobileRoutedAction = [
+            ...header.querySelectorAll('[data-mobile-placement="menu"]'),
+          ].find((element) => !element.matches(".header__nav"));
+          const isMobile = mobileRoutedAction
+            ? getComputedStyle(mobileRoutedAction).display === "none"
+            : false;
+          document
+            .querySelectorAll(`[data-header-disclosure-owner="${drawer.id}"]`)
+            .forEach((content) => content.toggleAttribute("data-header-mobile", isMobile));
+        };
+        const observeResponsiveDisclosure = () => {
+          syncResponsiveDisclosure();
+          if (responsiveObserver || typeof ResizeObserver !== "function") return;
+          responsiveObserver = new ResizeObserver(syncResponsiveDisclosure);
+          responsiveObserver.observe(header);
+        };
+        const stopObservingResponsiveDisclosure = () => {
+          responsiveObserver?.disconnect();
+          responsiveObserver = undefined;
+        };
+        triggers.forEach((trigger) => {
+          trigger.addEventListener("click", () => {
+            if (!drawer.open) syncResponsiveDisclosure();
+            drawer.open = !drawer.open;
+            syncExpanded(drawer.open);
+          });
+        });
+        header.querySelectorAll("[data-header-disclosure-link]").forEach((link) => {
+          link.addEventListener("click", () => {
+            drawer.open = false;
+          });
+        });
+        drawer.addEventListener("drawer-change", (event) => {
+          const open = event.detail?.open;
+          syncExpanded(open);
+          if (open) {
+            observeResponsiveDisclosure();
+            observeEmbeddedViewport();
+          } else {
+            stopObservingResponsiveDisclosure();
+            stopObservingEmbeddedViewport();
+          }
+        });
+        header.querySelectorAll("n-binary-selector[data-audience-selector]").forEach((selector) => {
+          if (selector.dataset.headerDisclosurePairReady === "true") return;
+          selector.dataset.headerDisclosurePairReady = "true";
+          selector.addEventListener("binary-selector-change", (event) => {
+            syncDisclosureSelectorPeers(
+              header,
+              "n-binary-selector[data-audience-selector]",
+              selector,
+              event.detail?.value,
+              syncAudienceControl,
+            );
+          });
+        });
+        header.querySelectorAll("n-binary-selector[data-theme-selector]").forEach((selector) => {
+          if (selector.dataset.headerDisclosurePairReady === "true") return;
+          selector.dataset.headerDisclosurePairReady = "true";
+          selector.addEventListener("binary-selector-change", (event) => {
+            syncDisclosureSelectorPeers(
+              header,
+              "n-binary-selector[data-theme-selector]",
+              selector,
+              event.detail?.value,
+              syncThemeTooltip,
+            );
+          });
+        });
+        syncExpanded();
+        if (drawer.open) {
+          observeResponsiveDisclosure();
+          observeEmbeddedViewport();
+        }
+      };
+
+      if (customElements.get("n-drawer")) {
+        initialize();
+      } else {
+        customElements.whenDefined("n-drawer").then(initialize);
+      }
+    });
+  };
+
+  const readBrandOrbitDuration = (brand) => {
+    const motionValue = getComputedStyle(brand)
+      .getPropertyValue("--emphasis-500")
+      .trim()
+      .split(/\s+/, 1)[0];
+    const value = Number.parseFloat(motionValue);
+    if (!Number.isFinite(value)) return 0;
+    if (motionValue.endsWith("ms")) return value;
+    if (motionValue.endsWith("s")) return value * 1000;
+    return 0;
+  };
+
+  const initHeaderBrandOrbit = (root = document) => {
+    root.querySelectorAll?.(".header__brand").forEach((brand) => {
+      if (brand.dataset.brandOrbitReady === "true") return;
+      const svg = brand.querySelector(".header__brand-mark");
+      const square = svg?.querySelector(".header__brand-shape--square");
+      const circles = svg
+        ? [...svg.querySelectorAll(".header__brand-shape--circle")]
+        : [];
+      if (!svg || !square || circles.length === 0) return;
+
+      const initial = {
+        squareX: square.getAttribute("x"),
+        squareY: square.getAttribute("y"),
+        circleCx: circles[0].getAttribute("cx"),
+        circleCy: circles[0].getAttribute("cy"),
+      };
+      const squareWidth = Number(square.getAttribute("width"));
+      const squareHeight = Number(square.getAttribute("height"));
+      const squareCenterX = Number(initial.squareX) + squareWidth / 2;
+      const squareCenterY = Number(initial.squareY) + squareHeight / 2;
+      const circleCenterX = Number(initial.circleCx);
+      const circleCenterY = Number(initial.circleCy);
+      const orbitCenterX = 32;
+      const orbitCenterY = 36;
+      const squareRadius = Math.hypot(
+        squareCenterX - orbitCenterX,
+        squareCenterY - orbitCenterY,
+      );
+      const circleRadius = Math.hypot(
+        circleCenterX - orbitCenterX,
+        circleCenterY - orbitCenterY,
+      );
+      const startAngle = Math.atan2(
+        squareCenterY - orbitCenterY,
+        squareCenterX - orbitCenterX,
+      );
+      if (
+        ![squareWidth, squareHeight, squareRadius, circleRadius, startAngle].every(
+          Number.isFinite,
+        )
+      ) {
+        return;
+      }
+
+      const setOrbit = (progress) => {
+        if (progress >= 1) {
+          square.setAttribute("x", initial.squareX);
+          square.setAttribute("y", initial.squareY);
+          circles.forEach((circle) => {
+            circle.setAttribute("cx", initial.circleCx);
+            circle.setAttribute("cy", initial.circleCy);
+          });
+          return;
+        }
+        const angle = startAngle + progress * Math.PI * 2;
+        const squareX =
+          orbitCenterX + Math.cos(angle) * squareRadius - squareWidth / 2;
+        const squareY =
+          orbitCenterY + Math.sin(angle) * squareRadius - squareHeight / 2;
+        const circleX =
+          orbitCenterX + Math.cos(angle + Math.PI / 2) * circleRadius;
+        const circleY =
+          orbitCenterY + Math.sin(angle + Math.PI / 2) * circleRadius;
+        square.setAttribute("x", squareX.toString());
+        square.setAttribute("y", squareY.toString());
+        circles.forEach((circle) => {
+          circle.setAttribute("cx", circleX.toString());
+          circle.setAttribute("cy", circleY.toString());
+        });
+      };
+
+      let frame = 0;
+      const play = () => {
+        if (frame) cancelAnimationFrame(frame);
+        setOrbit(0);
+        // Six emphasis intervals make the identity orbit approximately three seconds.
+        const duration = readBrandOrbitDuration(brand) * 6;
+        if (duration <= 0) {
+          setOrbit(1);
+          return;
+        }
+        const startedAt = performance.now();
+        const tick = (now) => {
+          const progress = Math.min(1, (now - startedAt) / duration);
+          setOrbit(progress);
+          if (progress < 1) {
+            frame = requestAnimationFrame(tick);
+          } else {
+            frame = 0;
+          }
+        };
+        frame = requestAnimationFrame(tick);
+      };
+
+      brand.dataset.brandOrbitReady = "true";
+      brand.addEventListener("pointerenter", play);
+      brand.addEventListener("focusin", play);
+    });
+  };
+
+  const fieldFromRow = (row, number) => {
+    const type = readSelectValue(row.querySelector("[data-slot-type]"), "logo");
+    const position = readSelectValue(row.querySelector("[data-slot-position]"), "left");
+    const mobilePlacement = normalizeMobilePlacement(
+      type,
+      readSelectValue(row.querySelector("[data-slot-mobile-placement]")),
+    );
+    const variants = {};
+    row.querySelectorAll("[data-slot-variant]").forEach((control) => {
+      variants[control.dataset.slotVariant] = readFieldValue(control);
+    });
+    row.dataset.variantValues = JSON.stringify(variants);
+    return {
+      key: row.dataset.slotKey || `slot-${number}`,
+      number,
+      type: slotTypes[type] ? type : "logo",
+      position: positions[position] ? position : "left",
+      mobilePlacement,
+      variants,
+    };
+  };
+
+  const updateSummary = (row, field) => {
+    const summary = row.querySelector("[data-slot-summary]");
+    if (!summary) return;
+    const variantText = Object.entries(field.variants)
+      .map(([key, value]) => `${key}=${value}`)
+      .join(" · ");
+    summary.textContent =
+      `${slotTypes[field.type]} · ${positions[field.position]} · Mobile ${mobilePlacements[field.mobilePlacement]}${variantText ? ` · ${variantText}` : ""}`;
+  };
+
+  const initHeaderPlayground = (root = document) => {
+    initHeaderBrandOrbit(root);
+    initAudienceTooltips(root);
+    initThemeTooltips(root);
+    initHeaderDisclosures(root);
+    const playground = root.querySelector?.(HEADER_PLAYGROUND_SELECTOR);
+    if (!playground || playground.dataset.headerBuilderReady === "true") return;
+    playground.dataset.headerBuilderReady = "true";
+
+    const builder = playground.querySelector("[data-playground-controls]");
+    if (!builder) return;
+
+    renderControls(builder);
+    playground.dataset.configurationKind = "composition-builder";
+
+    const list = builder.querySelector("[data-header-slot-list]");
+    const status = builder.querySelector("[data-reorder-status]");
+    if (!list) return;
+
+    const rowContainer = (container) =>
+      container.matches?.(".list")
+        ? container
+        : container.querySelector?.(".list") || container;
+
+    const rowsIn = (container) =>
+      [...rowContainer(container).children].filter((element) =>
+        element.matches("[data-slot-row]"),
+      );
+
+    const syncSlotRowIdentity = () => {
+      rowsIn(list).forEach((row, index) => {
+        const slotNumber = index + 1;
+        row.dataset.slotNumber = String(slotNumber);
+        row.querySelector(".list__reorder-handle")?.setAttribute(
+          "aria-label",
+          `Reorder Slot ${slotNumber}`,
+        );
+        row.querySelector("n-collapsible")?.setAttribute(
+          "label",
+          `Slot ${slotNumber}`,
+        );
+      });
+    };
+
+    const activeRows = () => rowsIn(list).filter((row) => !row.hidden);
+
+    const setSelectValue = (control, value) => {
+      if (!control) return;
+      control.value = value;
+      control.setAttribute("value", value);
+    };
+
+    const applyHeaderSizeToRow = (row, size) => {
+      const sizeControl = row.querySelector('[data-slot-variant="size"]');
+      if (!sizeControl) return;
+      const type = readSelectValue(row.querySelector("[data-slot-type]"), "logo");
+      const slotSize = sizeForSlotType(type, size);
+      setSelectValue(sizeControl, slotSize);
+      const variants = valuesFor(row, type);
+      variants.size = slotSize;
+      row.dataset.variantValues = JSON.stringify(variants);
+    };
+
+    const applyHeaderSizeToSlots = (size) => {
+      rowsIn(list).forEach((row) => applyHeaderSizeToRow(row, size));
+    };
+
+    const slotCount = () => {
+      const control = builder.querySelector("[data-header-slot-count]");
+      const value = Number(readSelectValue(control, "7"));
+      return Math.max(
+        1,
+        Math.min(
+          defaultSlots.length,
+          Number.isFinite(value) ? value : defaultSlots.length,
+        ),
+      );
+    };
+
+    const reconcileActiveRows = (count) => {
+      rowsIn(list).forEach((row, index) => {
+        const isActive = index < count;
+        row.hidden = !isActive;
+        row.classList.toggle("list__item", isActive);
+        row.toggleAttribute("data-reorder-item", isActive);
+      });
+      syncSlotRowIdentity();
+    };
+
+    const readFields = (count) =>
+      activeRows().slice(0, count).map((row, index) => fieldFromRow(row, index + 1));
+
+    const readCatalogTheme = () => {
+      const documentTheme = document.documentElement.dataset.theme;
+      if (documentTheme === "light" || documentTheme === "dark") {
+        return documentTheme;
+      }
+      try {
+        const savedTheme = localStorage.getItem("catalog-theme");
+        return savedTheme === "dark" ? "dark" : "light";
+      } catch {
+        return "light";
+      }
+    };
+
+    const readHeaderPlaygroundState = () => {
+      const count = slotCount();
+      reconcileActiveRows(count);
+      const slots = readFields(count);
+      const size = normalizeHeaderSize(
+        readSelectValue(builder.querySelector("[data-header-size]"), "14"),
+      );
+      const scroll = readSelectValue(
+        builder.querySelector("[data-header-scroll]"),
+        "retract",
+      );
+      const border = builder.querySelector("[data-header-border]")?.checked
+        ? "true"
+        : "false";
+      const background = builder.querySelector("[data-header-background]")?.checked
+        ? "true"
+        : "false";
+      const adaptiveContrast = builder.querySelector("[data-header-adaptive-contrast]")?.checked === true;
+      return {
+        count,
+        slots,
+        state: {
+          version: HEADER_PREVIEW_STATE_VERSION,
+          appearance: readSelectValue(builder.querySelector("[data-header-appearance]"), "neutral"),
+          slots,
+          size,
+          scroll,
+          border,
+          background,
+          adaptiveContrast,
+          theme: readCatalogTheme(),
+        },
+      };
+    };
+
+    const updateHeaderPlaygroundOutputs = ({
+      count,
+      slots,
+      state,
+      markup,
+    }) => {
+      slots.forEach((field, index) => {
+        const row = activeRows()[index];
+        if (row) updateSummary(row, field);
+      });
+      replaceCodeText(
+        playground.querySelector('[data-code-for="header-pattern-playground"]'),
+        markup,
+      );
+      const prompt = headerPreviewPrompt(state, markup);
+      replaceCodeText(
+        playground.querySelector("[data-playground-prompt-output]"),
+        prompt,
+      );
+      if (status) {
+        status.textContent =
+          `${slots.length} active slot${slots.length === 1 ? "" : "s"}.`;
+      }
+    };
+
+    const stage = playground.querySelector("[data-playground-stage]");
+    let disposeInlinePreview = null;
+
+    const sync = () => {
+      const snapshot = readHeaderPlaygroundState();
+      const markup = renderHeaderPreviewMarkup(snapshot.state, {
+        mode: "inline",
+      });
+      if (stage) {
+        disposeInlinePreview = mountHeaderPreview(stage, snapshot.state, {
+          mode: "inline",
+        });
+      }
+      updateHeaderPlaygroundOutputs({ ...snapshot, markup });
+      stage?.dispatchEvent(new CustomEvent("catalog:playground-rendered", {
+        bubbles: true,
+        detail: {
+          livePreviewSnapshot: snapshot.state,
+          state: snapshot.state,
+          rendered: { html: markup },
+        },
+      }));
+    };
+
+    // Configuration choices are Selects or Toggle Groups (the choice rule
+    // picks by option count and length); both carry the same value contract.
+    const selectFromEvent = (event) =>
+      event.composedPath?.().find(
+        (node) => node instanceof HTMLElement && node.matches("n-select, n-toggle-group"),
+      ) ||
+      (event.target instanceof HTMLElement &&
+        event.target.closest("n-select, n-toggle-group"));
+
+    const onSelectChange = (event) => {
+      const select = selectFromEvent(event);
+      const row = select?.closest("[data-slot-row]");
+      if (select && event.detail?.value != null) {
+        select.value = event.detail.value;
+        select.setAttribute("value", event.detail.value);
+      }
+      if (select?.matches("[data-slot-type]") && row) {
+        const type = readSelectValue(select, "logo");
+        renderVariantFields(row, type, true);
+        syncMobilePlacementControl(row, type, true);
+        applyHeaderSizeToRow(
+          row,
+          normalizeHeaderSize(readSelectValue(builder.querySelector("[data-header-size]"), "14")),
+        );
+      }
+      if (select?.matches("[data-header-size]")) {
+        const size = normalizeHeaderSize(readSelectValue(select, "14"));
+        setSelectValue(select, size);
+        applyHeaderSizeToSlots(size);
+      }
+      sync();
+    };
+
+    builder.addEventListener("select-change", onSelectChange);
+    builder.addEventListener("toggle-group-change", onSelectChange);
+    const onContentInput = (event) => {
+      // A Checkbox's native input fires before its host commits and its change repeats checkbox-change; render on checkbox-change.
+      const checkbox = event.target.closest?.("n-checkbox");
+      if (checkbox && checkbox !== event.target) return;
+      const fieldset = event.target.closest?.("[data-pattern-content-slots]");
+      if (fieldset) syncPatternContentSlotsControl(fieldset, event.target);
+      sync();
+    };
+    builder.addEventListener("input", onContentInput);
+    builder.addEventListener("change", onContentInput);
+    builder.addEventListener("checkbox-change", onContentInput);
+    builder.addEventListener("switch-change", onContentInput);
+    builder.addEventListener("reorder-change", sync);
+    builder.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      const item = target?.closest("[data-slot-row]");
+      const handle = target?.closest(".list__reorder-handle");
+      const rows = activeRows();
+      if (
+        !item ||
+        !handle ||
+        rows[rows.length - 1] !== item ||
+        event.key !== "ArrowDown"
+      ) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+    });
+
+    sync();
+    let catalogTheme = readCatalogTheme();
+    const themeObserver = new MutationObserver(() => {
+      const nextTheme = readCatalogTheme();
+      if (nextTheme === catalogTheme) return;
+      catalogTheme = nextTheme;
+      sync();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      themeObserver.disconnect();
+      disposeInlinePreview?.();
+      document.removeEventListener("catalog:page-ready", cleanupWhenDetached);
+      window.removeEventListener("pagehide", cleanup);
+    };
+    const cleanupWhenDetached = () => {
+      if (!playground.isConnected) cleanup();
+    };
+    document.addEventListener("catalog:page-ready", cleanupWhenDetached);
+    window.addEventListener("pagehide", cleanup, { once: true });
+  };
+
+  const initHeaderPlaygroundWhenReady = (event) => {
+    initHeaderPlayground(event?.detail?.root || document);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => initHeaderPlayground(), {
+      once: true,
+    });
+  } else {
+    initHeaderPlayground();
+  }
+  document.addEventListener(
+    "catalog:page-ready",
+    initHeaderPlaygroundWhenReady,
+  );
+</script>

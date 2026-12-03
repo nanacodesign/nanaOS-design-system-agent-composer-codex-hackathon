@@ -1,0 +1,18 @@
+// =============================================================================
+// Lane Semantics — Page content column widths
+// References primitive size tokens. A lane is the inline size of a column that
+// page content sits in: Content Layout, Content Blocks, Info Grid, Footer,
+// Rulebook, the Chat thread and the catalog shell. Use with max-inline-size
+// or inline-size on that column. A component's own box uses --container-*;
+// a grid or table column uses --track-*.
+// =============================================================================
+:root {
+  --lane-full: var(--size-full);
+  --lane-600: var(--size-600);
+  --lane-720: var(--size-720);
+  --lane-800: var(--size-800);
+  --lane-1000: var(--size-1000);
+  --lane-1200: var(--size-1200);
+  --lane-1600: var(--size-1600);
+  --lane-2000: var(--size-2000);
+}

@@ -1,0 +1,81 @@
+// =============================================================================
+// Interaction States — Hover, active, disabled color tokens
+//
+// State tokens are property-agnostic by intent: disabled foreground and
+// disabled background belong together conceptually even though they map to
+// different CSS properties. That is why they live in interaction/ (state-first)
+// rather than color/ (property-first).
+//
+// Focus colors live in interaction/_focus.scss (paired with ring geometry).
+//
+// Primitives like --neutral-70 / --neutral-94 are theme-neutral raw values;
+// theme switching happens at the semantic foreground/background layer.
+// =============================================================================
+
+@mixin hover-state(
+  $foreground: var(--state-hover-foreground),
+  $background: var(--state-hover-background),
+  $border: var(--state-hover-border)
+) {
+  color: $foreground;
+  background: $background;
+  border-color: $border;
+}
+
+// Disabled colors reference the System background ladder, which no Brand
+// boundary repaints, so :root owns them once.
+:root {
+  // Disabled
+  --state-disabled-foreground: var(--foreground-dim4);
+  --state-disabled-background: var(--background-dim3);
+
+  // Read-only: one rung from the field toward disabled. The Light
+  // field is white, so dim1; the Dark field already sits at dim1, so dim2.
+  // Read-only text keeps foreground-default: dimmed ink is disabled's alone.
+  --state-readonly-background: light-dark(var(--background-dim1), var(--background-dim2));
+
+  // State layer: the translucent wash a Material 3 control paints over or
+  // around itself in its own color (Slider handle=dot halo). The element
+  // keeps the control's paint and takes the opacity, so no alpha color is
+  // needed per Brand.
+  --state-hover-layer-opacity: var(--opacity-8);
+  --state-focus-layer-opacity: var(--opacity-10);
+  --state-active-layer-opacity: var(--opacity-12);
+}
+
+// Brand boundaries own their generated interaction colors. Rebind the
+// System ladder only at neutral boundaries, without overwriting those colors.
+:root:not([data-appearance="brand"], [data-brand-color~="brand"]),
+[data-appearance="neutral"],
+[data-brand-color~="system"] {
+  --state-hover-foreground: var(--foreground-default);
+  --state-hover-border: var(--border-a80);
+}
+
+// The three backgrounds are distances from the surface a control sits on.
+// :root binds the depth 0 values below, the System semantics the Brand engine
+// reads. The Surface rule (rules/_surface-elevation.rules.scss) publishes
+// each neutral rung's own planes, selected + 2, hover + 3, pressing + 7, and
+// rebinds these on every rung and boundary. A System boundary and a
+// data-appearance="neutral" element take the engine's generated System block
+// in color/_brand-scope.scss instead, which reads that candidate first and
+// falls back to these values, so a control keeps the same distance from the
+// surface it sits on. Brand scopes keep the planes bound there too.
+:root:not([data-appearance="brand"], [data-brand-color~="brand"]) {
+  // Each state names one Background rung for both themes. The Dark ladder
+  // steps 4 L per rung, so the deeper Dark cue these planes used to pick by
+  // hand (dim6 / dim10 / dim4) now lives in the ladder itself.
+
+  // Hover
+  --state-hover-background: var(--background-dim3);
+
+  // Active
+  // Active uses a deeper press cue than hover so a held control remains
+  // visibly engaged.
+  --state-active-background: var(--background-dim7);
+
+  // Selected
+  // A persistent selection or current item: two rungs, quieter than hover so
+  // it reads as state, not as an in-flight press.
+  --state-selected-background: var(--background-dim2);
+}

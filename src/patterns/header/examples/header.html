@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product Header example</title>
+  </head>
+  <body>
+    <!-- Replace this identity, links and CTA with your product's own content. -->
+    <header class="header header--playground" data-nanaos-pattern="header" data-size="14" data-scroll="fixed" data-border="true" data-background>
+      <div class="header-playground__group" data-position="left">
+        <a class="header__brand" href="#home" aria-label="Your product home" data-mobile-placement="header">
+          <!-- Optional product asset: <img class="header__brand-mark" src="/your-logo.svg" alt="" aria-hidden="true"> -->
+          <span class="header__brand-name">Your product</span>
+        </a>
+      </div>
+      <div class="header-playground__group" data-position="center">
+        <nav class="header__nav" aria-label="Primary navigation" data-mobile-placement="menu" data-selection-indicator="block" data-shape="round">
+          <a class="button button--transparent button--14 button--round" href="#overview" aria-current="page"><span class="button__label">Overview</span></a>
+          <a class="button button--transparent button--14 button--round" href="#docs"><span class="button__label">Docs</span></a>
+        </nav>
+      </div>
+      <div class="header-playground__group" data-position="right">
+        <div class="header__actions" data-mobile-placement="menu">
+          <n-button slots="label" as="a" href="#contact" surface="outlined" size="14" shape="round">Contact</n-button>
+        </div>
+        <div class="header__disclosure" data-header-tablet-menu data-header-mobile-menu>
+          <n-tooltip slots="label" label="Open navigation" content="Open navigation" side="left">
+            <button slot="trigger" class="button button--transparent button--14 button--round button--icon-only" type="button" aria-label="Open navigation" aria-controls="product-navigation" aria-expanded="false" data-header-disclosure-trigger>
+              <span class="button__icon" aria-hidden="true"><span class="icon">menu</span></span>
+            </button>
+          </n-tooltip>
+        </div>
+      </div>
+      <n-drawer id="product-navigation" side="right" heading="Primary navigation" close-label="Close navigation" data-size-context="18" data-header-disclosure>
+        <nav class="header-disclosure__nav" aria-label="Primary navigation" data-header-disclosure-owner="product-navigation">
+          <!-- The menu Drawer is an 18 size region of touch rows. -->
+          <n-list compact surface="transparent" divider-style="none" slots="label">
+            <a class="list__item" href="#overview" aria-current="page" data-header-disclosure-link data-drawer-close><span class="list__item-label">Overview</span></a>
+            <a class="list__item" href="#docs" data-header-disclosure-link data-drawer-close><span class="list__item-label">Docs</span></a>
+          </n-list>
+        </nav>
+        <div class="header-disclosure__actions" data-header-disclosure-owner="product-navigation">
+          <n-button slots="label" as="a" href="#contact" surface="outlined" size="14" shape="round" data-header-disclosure-link data-drawer-close>Contact</n-button>
+        </div>
+      </n-drawer>
+    </header>
+    <main id="home">
+      <h1 id="overview">Your product</h1>
+      <p id="docs">Replace this content with your product page.</p>
+      <p id="contact">Contact details belong to your product.</p>
+    </main>
+    <!-- Use this as an HTML entry in a package-aware bundler such as Vite. -->
+    <script type="module">
+      import "nanaos/css";
+      import "nanaos/web-components/elements";
+      import { mountHeaderBehavior } from "nanaos/patterns/header";
+
+      await Promise.all(["n-button", "n-tooltip", "n-drawer", "n-list"].map(tag => customElements.whenDefined(tag)));
+      const dispose = mountHeaderBehavior(document.querySelector(".header"));
+      // A client router must call dispose before replacing this Header.
+      // HMR cleanup lets this standalone bundler example be edited safely.
+      if (import.meta.hot) import.meta.hot.dispose(dispose);
+    </script>
+  </body>
+</html>

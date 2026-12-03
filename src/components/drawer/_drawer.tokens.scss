@@ -1,0 +1,13 @@
+// =============================================================================
+// Drawer component-private tokens
+//
+// Composite layout values that define the drawer popup's edge panel bounds.
+// =============================================================================
+
+:root {
+  --drawer-side-width: min(var(--container-full), var(--container-400));
+  --drawer-bottom-height: min(var(--container-full), var(--container-400));
+  // size="fluid-90": 90% of the window along the sheet's axis, Dialog's word.
+  --drawer-side-width-fluid-90: min(var(--container-full), var(--container-90vw));
+  --drawer-bottom-height-fluid-90: min(var(--container-full), var(--container-90dvh));
+}

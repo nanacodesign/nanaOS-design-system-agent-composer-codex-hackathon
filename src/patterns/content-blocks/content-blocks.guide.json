@@ -1,0 +1,437 @@
+{
+  "name": "Content Blocks Pattern",
+  "description": "The shared document block source for Content Layout, notes, editors, and other reading surfaces.",
+  "enforcement": false,
+  "scope": "documentation, notes, editors, help text, and other reading surfaces",
+  "intent": "Map document meaning to Typography Semantics and public components/patterns once; Content Layout owns the outer composition.",
+  "references": [
+    "src/patterns/content-blocks/_index.scss",
+    "src/patterns/content-blocks/_presentation.scss",
+    "src/patterns/content-blocks/content-blocks.mjs",
+    "src/patterns/content-blocks/content-blocks.d.ts",
+    "src/patterns/content-layout/content-layout.guide.json",
+    "src/patterns/carousel/carousel.guide.json",
+    "src/capabilities/media/_frame.scss",
+    "src/components/checkbox/checkbox.recipe.ts",
+    "src/components/collapsible/collapsible.recipe.ts",
+    "src/components/callout/callout.recipe.ts",
+    "src/components/code/code.recipe.ts",
+    "src/components/divider/divider.recipe.ts",
+    "src/components/table/table.recipe.ts",
+    "src/components/tooltip/tooltip.recipe.ts",
+    "src/components/media/media.recipe.ts"
+  ],
+  "guidelines": {
+    "classification": {
+      "layer": "Pattern, not component or Typography Text Composition.",
+      "reason": "A kind identifies one reusable document block. The shared registry declares its text or markup input and underlying owner. Content Layout consumes this source instead of maintaining a second document vocabulary.",
+      "list-boundary": "Do not add document kinds to n-list. List owns navigation, metadata, status, accessories, dividers, size, and row interaction; Content Blocks own readable document flow. A Bulleted or Numbered List of links that should answer the pointer like List rows takes numeric dimSiblings from the same Dim Siblings capability and stays a native list with its links' own styling.",
+      "distribution": "Import the framework-neutral registry, normalizer, and renderer from nanaos/patterns/content-blocks. Text is escaped; markup is trusted consumer-authored component content. CMS documents, article copy, assets, revisions, access, and publication state stay consumer-owned."
+    },
+    "kind-groups": {
+      "text": "H1 uses Display 64 at sizes 14, 16, and 18. H2–H4 follow the shared Content Layout reading scale: at size 16 they use Headline 36, 28, and 24. Body uses the selected Body style; Caption always uses Body 14. Consumers keep the native heading outline sequential.",
+      "list": "Bulleted, Numbered, To-do, Collapsible, and Illustrated List blocks. Collapsible List is composed from the public Collapsible component; each item retains Collapsible's default styling and behavior. Illustrated List sets one decorative picture beside each item's words.",
+      "media": "Image and Video consume the Media component; Gallery composes Media collections.",
+      "rich-content": "Callout, Quote, Code, Table, Divider, Diagram, Card Grid, Carousel, Button Group and Subscribe blocks. Existing components and patterns retain their semantics, visual treatment, and behavior. Subscribe is a call to action that closes its section (relationship cta). Button Group is a row of actions in the flow (relationship block)."
+    },
+    "anatomy": {
+      "body": "A p.content-block with data-kind=\"body\" and data-content-size=\"14|16|18\", using the selected Body style and foreground-dim2, the reading rung.",
+      "h1": "A semantic h1.content-block with data-kind=\"h1\" and data-content-size. It uses Display 64 and foreground-dim1 at sizes 14, 16, and 18.",
+      "h2": "A semantic h2.content-block with data-kind=\"h2\" and data-content-size. At sizes 14, 16, and 18 it uses Headline 28, 36, and 40 with foreground-dim1.",
+      "h3": "A semantic h3.content-block with data-kind=\"h3\" and data-content-size. At sizes 14, 16, and 18 it uses Headline 24, 28, and 36 with foreground-dim1.",
+      "h4": "A semantic h4.content-block with data-kind=\"h4\" and data-content-size. At sizes 14, 16, and 18 it uses Headline 20, 24, and 28 with foreground-dim1.",
+      "caption": "A p.content-block.typography-body-14 with data-kind=\"caption\" and data-content-size=\"14|16|18\". It always uses Typography Body 14 and foreground-dim3, including inside Content Layout.",
+      "bulleted-list": "A native ul.content-block with data-kind=\"bulleted-list\" inside n-content-blocks. data-kind alone makes it a document list; it takes no list class. Each li contains .content-block__text; native list presentation supplies the marker gutter. dim-siblings on the host, or data-dim-siblings on the native list, selects 50 or 30 percent remaining sibling opacity; omission disables the effect. Dim-enabled lists replace sibling margins with --spacing-6 block padding; an enabled link or button makes its whole item live on hover, including padding. Keyboard focus keeps its item live too.",
+      "numbered-list": "A native ol.content-block with data-kind=\"numbered-list\" inside n-content-blocks. data-kind alone makes it a document list; it takes no list class. Native decimal markers preserve ordered-list semantics. It takes dimSiblings and the same continuous item hover area as the Bulleted List.",
+      "to-do-list": "A .to-do-list container composed from n-checkbox instances. Checkbox owns checked, indeterminate, disabled, focus, and native form behavior. Read-only article content uses a native ul.content-block.to-do-list[data-kind=\"to-do-list\"] instead, with one li.checkbox-field per item: Checkbox class markup (.checkbox[data-size][inert][aria-hidden=true] holding a checked or unchecked .checkbox__native named by aria-labelledby after its label, and the box with its check glyph) and a .checkbox-label with an id that begins with a visually hidden .to-do-list__state word such as Done: or To do:. The box draws from the native state with no script; inert keeps it out of the tab order and the accessibility tree, so the list reads as a list of items each saying its state, never as controls.",
+      "collapsible-list": "A native ul.content-block.collapsible-list[data-kind=collapsible-list][role=list] named by aria-label or aria-labelledby, with one li per item holding one unmodified n-collapsible. role=list is written on the ul because the list draws no markers. Each Collapsible keeps its default Button-backed trigger, typography, accessibility, and motion; the list adds only the shared list item gap (10, 12, 14) between items. On a server-rendered page each n-collapsible carries its question twice: in label, and as an authored button[slot=trigger] with the trigger's class markup, followed by the answer. Before the script the page then shows every question with its answer; the element collapses them when it loads, so mark an item open when it must stay open. A closed Collapsible written as class markup cannot be opened without script, so do not use it for a list whose answers must be reachable. A div[role=list] root with n-collapsible[role=listitem] children takes the same column.",
+      "illustrated-list": "A native ul.content-block.illustrated-list with data-kind=\"illustrated-list\", data-content-size, and data-split. Each li.illustrated-list__item holds a .illustrated-list__picture and then a p.illustrated-list__text. The picture is one 6:5 frame as wide as its column, so every picture takes the same box whatever its drawing's shape; its one child (the consumer's img, svg, picture, video, or drawn figure) fills the frame, and an img, svg, or video keeps its own ratio inside it, centred. data-split sets the columns as picture : words, 1-2 by default or 1-1; the column gap is --spacing-40, and the picture and its words start at the top of their row. While the pictures sit beside their words, the words set each row's height and the row gap is --spacing-96, so every item's words end the same distance above the next item's; a picture taller than its words hangs into the gap (margin-block-end --spacing-24 minus --spacing-96) and still ends --spacing-24 above the next picture, so only words shorter than the picture less 72px leave a taller row, and the last picture keeps its whole height. The block that holds the list (.content-layout__block or n-content-blocks) is the size container that answers the list's width, since a container cannot query itself. A list 600px or narrower stacks the picture above its words, centred and at most --container-280 wide, with a --spacing-12 gap, and its items keep a --spacing-40 gap. The words keep a --lane-600 measure, and a strong lead term reads in foreground-dim1 against the dim2 words, as every bold in the reading rung does. The pictures and their colours belong to the consumer.",
+      "callout": "An n-callout.content-block with data-kind=\"callout\". Callout owns its icon, message, surface, size, and accessibility contract.",
+      "quote": "An n-quote.content-block with data-kind=\"quote\". Quote owns blockquote semantics, compact headline emphasis, its leading rule, and the optional cite URL.",
+      "table": "A pattern-owned .content-block with data-kind=\"table\" containing the exact Table recipe default Web Component example. Table owns its native structure, frame, cell styling, and horizontal overflow; pattern-owned labels and explanations stay outside n-table.",
+      "divider": "An n-divider.content-block with data-kind=\"divider\". Divider owns separator semantics, orientation, color, and thickness while the pattern maps it into document flow.",
+      "image": "An n-media containing native img or picture content and an optional caption slot.",
+      "video": "An n-media containing a native video with controls, dimensions, poster, timed tracks where needed, and an optional caption slot.",
+      "carousel": "The public Carousel Pattern root with class=\"content-block carousel\" and data-kind=\"carousel\". Keep its slides and Pagination or Tabs anatomy intact; Content Blocks passes this trusted markup through.",
+      "code": "An n-code.content-block with data-kind=\"code\". Code owns the pre/code semantic pair, Mono Typography, focus treatment, preserved whitespace, and keyboard-accessible overflow."
+    },
+    "rhythm": {
+      "typography": "Content Blocks owns native text typography and foreground mapping. Body-anchored sizes 14, 16, and 18 keep H1 at Display 64 while H2–H4 use the established reading scale. The native Caption kind always uses Typography Body 14 with foreground-dim3. Image and Video captions belong to Media, which sets them in Body 14 and foreground-dim3, centered. Content Blocks owns the shared centered media caption rule; Content Layout reuses it for the figures it adapts without changing caption width, spacing, typography, or color. Document Caption text and table captions keep their own alignment. Quote and Code keep their own Typography roles.",
+      "item-gap": "Native list items use the shared size-related gaps: 10 at size 14, 12 at size 16, and 14 at size 18. Outer block relationships remain owned by Content Layout or the consuming surface. Dim-enabled bulleted and numbered lists use zero sibling margin and --spacing-6 padding above and below each item to keep pointer travel continuous.",
+      "marker-rail": "Bulleted and numbered blocks (.content-block with data-kind) keep native disc/decimal markers in the shared --spacing-24 gutter. .compact-bulleted-list and .compact-numbered-list are a compact list: drawn markers in a 20px rail and the choice option gap between items.",
+      "wrapping": "Native H1–H4, paragraphs, list items, and captions use normal wrapping from the completed Content Layout baseline. Long text remains wrap-safe. Composed components retain their own wrapping contracts."
+    },
+    "composition": {
+      "illustrated-list": "Use Illustrated List when each point has its own small picture that shows the idea. Use Bulleted List when the points have no pictures, and Card Grid when each item is a separate destination.",
+      "tooltip": "Bulleted and Numbered lists may appear as non-interactive custom Tooltip content. To-do List and Collapsible List are interactive and belong in a Popover or the document flow instead.",
+      "nesting": "Nested content stays inside its parent block. Products own article content, authoring controls, persistence, drag handles, slash commands, block conversion, revisions, and publishing.",
+      "components": "Patterns configure Checkbox, Collapsible, Callout, Code, Divider, Quote, Table, and Button Group only through their public APIs and never override component internals.",
+      "actions": "A row of actions in the flow is one block of kind button-group: a Button Group with wrap and its default gap of 8, named by its label, holding the action or link Buttons at the size of the text around them. Put the main action first and give it the filled surface; the others are outlined. One action alone is the same block with one Button, so a second action later changes no structure. The row starts on the text edge and wraps where the lane is narrow; never space bare Buttons with a local flex row.",
+      "media": "Image and Video use n-media. The component reuses Media Frame ratios without pattern-level style overrides.",
+      "collections": "Use kind=carousel for ordered slides. Content Blocks preserves the Carousel Pattern markup; Carousel owns slide movement and navigation synchronization, while the consumer owns its content and runtime lifecycle.",
+      "layout": "Content Layout consumes the shared registry and renderer, then owns block order, width lanes, sections, breakouts, and surrounding relationship margins. The completed Content Layout appearance is the visual baseline; this consolidation aligns Content Blocks to it."
+    },
+    "accessibility": {
+      "headings": "Keep the native heading outline sequential. Canonical heading kinds match the native h1-h4 element. An optional headingSize chooses typography and spacing without changing the semantic kind. A page has one primary H1.",
+      "native-first": "Use ul/li and ol/li for static lists. Do not type bullet or number characters into plain text.",
+      "dim-siblings": "dimSiblings changes whole-item opacity only: 50 retains 50% and 30 retains 30%. Omission disables dimming. These are remaining opacity percentages, not foreground color rungs. Hovered items containing an enabled link or button and keyboard-focused items stay fully visible. Touch dims on keyboard focus only.",
+      "illustrated-list": "Illustrated List is a native ul. Its pictures are decorative: set aria-hidden=\"true\" on .illustrated-list__picture, or alt=\"\" on an img, because each item's words say what the picture shows. A picture that carries meaning the words do not belongs in an Image block instead.",
+      "to-do": "Every n-checkbox keeps a visible or programmatic label and its native checked state. A read-only list says each state in words (.to-do-list__state, written in the page language) because its inert boxes are not read.",
+      "toggle": "Every n-collapsible keeps a visible trigger label, aria-expanded, aria-controls, and a labelled panel. A Collapsible List is a real list: a ul with role=list and an accessible name, one li per Collapsible, so a screen reader says how many questions there are; the Collapsible host itself takes no list role.",
+      "quote": "Quote supplies blockquote semantics. Use it only for quoted material and pass cite when a machine-readable source URL is available.",
+      "table": "Always use scoped column or row headers. Add caption only when the dataset needs a visible or programmatic name; never add a caption merely to repeat the Content Blocks kind name.",
+      "divider": "Divider exposes role=separator and horizontal orientation by default. Hide it from assistive technology only when the line is purely decorative.",
+      "media": "Images require purposeful alt text or alt=\"\" when decorative. Videos with spoken content require caption tracks.",
+      "carousel": "Follow the Carousel contract: give the region an accessible name, label each slide in source order, and preserve the selected navigation's keyboard behavior.",
+      "code": "Code supplies pre plus code semantics, an accessible label, and a keyboard-reachable scroll container.",
+      "tooltip": "Tooltip content remains advisory and non-interactive; use Popover when focusable content is required."
+    },
+    "content-selection": "Child Collapsible triggers use slots=label, and nested controls use their own content slots. Document kind, list semantics, media captions, and exact Text Composition identity remain unchanged.",
+    "runtime": {
+      "render": "renderContentBlock(block, { size, attributes }) returns a native text element or the exact trusted rich markup. Canonical heading kinds render their own h1–h4 element. normalizeContentBlock(block, label?) validates one document block.",
+      "carousel": "For kind=carousel, markup contains the complete public Carousel root. Import mountCarousel from nanaos/patterns/carousel after insertion and destroy its controller before removing or replacing the markup.",
+      "registry": "CONTENT_BLOCK_DEFINITIONS is the immutable keyed source; CONTENT_BLOCK_KINDS, CONTENT_BLOCK_TEXT_KINDS, CONTENT_BLOCK_MARKUP_KINDS, CONTENT_BLOCK_SIZES, CONTENT_BLOCK_HEADING_SIZES, CONTENT_BLOCK_ILLUSTRATED_LIST_SPLITS, and CONTENT_BLOCK_DIM_SIBLINGS are derived/public inventories. Types are declared in content-blocks.d.ts."
+    },
+    "mediaOwnership": {
+      "single": "Image and Video compose the Media component.",
+      "gallery": "Gallery is the reusable Media collection pattern.",
+      "carousel": "Media can be slide content; Carousel also accepts other authoritative consumer content."
+    }
+  },
+  "components-used": [
+    "checkbox",
+    "collapsible",
+    "callout",
+    "code",
+    "divider",
+    "table",
+    "media",
+    "button-group"
+  ],
+  "variants": [
+    {
+      "name": "body",
+      "group": "Text",
+      "description": "body at size 16 uses Typography Body 16 from the shared reading scale."
+    },
+    {
+      "name": "h1",
+      "group": "Text",
+      "description": "h1 uses Typography Display 64 at sizes 14, 16, and 18."
+    },
+    {
+      "name": "h2",
+      "group": "Text",
+      "description": "h2 at size 16 uses Typography Headline 36 from the shared reading scale."
+    },
+    {
+      "name": "h3",
+      "group": "Text",
+      "description": "h3 at size 16 uses Typography Headline 28 from the shared reading scale."
+    },
+    {
+      "name": "h4",
+      "group": "Text",
+      "description": "h4 at size 16 uses Typography Headline 24 from the shared reading scale."
+    },
+    {
+      "name": "caption",
+      "group": "Text",
+      "description": "caption always uses Typography Body 14, independent of the selected Content Layout size."
+    },
+    {
+      "name": "Bulleted list",
+      "group": "List",
+      "description": "Unordered document items with a bullet marker and a small gap between adjacent items."
+    },
+    {
+      "name": "Numbered list",
+      "group": "List",
+      "description": "Ordered document items with automatically incrementing numeric markers."
+    },
+    {
+      "name": "To-do list",
+      "group": "List",
+      "description": "Task items composed from Checkbox so checked state and keyboard interaction stay native."
+    },
+    {
+      "name": "Collapsible List",
+      "group": "List",
+      "description": "A vertical list of the public Collapsible component with its default appearance and behavior."
+    },
+    {
+      "name": "Illustrated List",
+      "group": "List",
+      "description": "Document items with one decorative picture beside each item's words, each picture in the same 6:5 frame and every item's words one gap from the next, at picture : words 1-2 or 1-1; the picture sits centred above its words on a narrow list."
+    },
+    {
+      "name": "Callout",
+      "group": "Rich content",
+      "description": "Inline guidance composed from Callout without pattern-level restyling."
+    },
+    {
+      "name": "Quote",
+      "group": "Rich content",
+      "description": "Quoted material composed from Quote without pattern-level restyling."
+    },
+    {
+      "name": "Table",
+      "group": "Rich content",
+      "description": "Tabular document content composed from Table and native table semantics."
+    },
+    {
+      "name": "Divider",
+      "group": "Rich content",
+      "description": "A quiet Divider component mapped into document flow."
+    },
+    {
+      "name": "Code",
+      "group": "Rich content",
+      "description": "A keyboard-scrollable preformatted block composed from Code without pattern-level restyling."
+    },
+    {
+      "name": "Image",
+      "group": "Media",
+      "description": "An image and optional caption using the Media component."
+    },
+    {
+      "name": "Video",
+      "group": "Media",
+      "description": "A native video and optional caption using the Media component."
+    },
+    {
+      "name": "carousel",
+      "group": "Rich content",
+      "description": "An ordered slide collection navigated by the public Carousel Pattern."
+    }
+  ],
+  "props": [
+    {
+      "name": "kind",
+      "type": "string",
+      "default": "body",
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "data-kind",
+      "description": "Names a shared document block. Text kinds render escaped native text; markup kinds preserve trusted public component or native markup.",
+      "valuesFrom": "content-block-kinds",
+      "binding": "attribute"
+    },
+    {
+      "name": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "data-content-size",
+      "description": "Selects the shared Body and H1–H4 reading scale for native text blocks. Content Layout forwards its size to this attribute. Captions stay Body 14; composed components retain their own public size APIs.",
+      "binding": "attribute"
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "owner": "pattern",
+      "binding": "attribute",
+      "systemIndex": true,
+      "description": "Plain text for a text kind. renderContentBlock escapes the value before placing it in the native element.",
+      "attribute": "text"
+    },
+    {
+      "name": "markup",
+      "type": "string",
+      "owner": "pattern",
+      "binding": "attribute",
+      "systemIndex": true,
+      "description": "Trusted public component, pattern, or native markup for a markup kind. Returned unchanged; validate untrusted content in the consumer adapter.",
+      "attribute": "markup"
+    },
+    {
+      "name": "options.attributes",
+      "type": "ContentBlockAttributes",
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "description": "Additional attributes for the native text element, such as id or aria-label. Canonical content-block class, kind, and size hooks are preserved; rich child attributes belong in markup."
+    },
+    {
+      "name": "headingSize",
+      "type": "string",
+      "valuesFrom": "content-heading-sizes",
+      "owner": "pattern",
+      "binding": "attribute",
+      "systemIndex": true,
+      "description": "Optional large, medium, or small heading size. Typography and outer spacing use the selected size; kind and all semantic DOM markers continue to match the native h1-h4 element.",
+      "attribute": "heading-size"
+    },
+    {
+      "name": "split",
+      "type": "string",
+      "valuesFrom": "content-illustrated-list-splits",
+      "default": "1-2",
+      "owner": "pattern",
+      "binding": "attribute",
+      "systemIndex": true,
+      "description": "Illustrated List columns as picture : words. 1-2 gives the words twice the picture's width; 1-1 gives both the same width. Other kinds ignore it.",
+      "attribute": "data-split"
+    },
+    {
+      "name": "dimSiblings",
+      "type": "string",
+      "valuesFrom": "content-dim-siblings",
+      "owner": "pattern",
+      "binding": "attribute",
+      "systemIndex": true,
+      "description": "Remaining sibling opacity for Bulleted and Numbered Lists: 50 retains 50% and 30 retains 30%. Omit the attribute to disable dimming. The hovered interactive item and keyboard-focused item remain fully visible. Use dim-siblings on n-content-blocks or data-dim-siblings on its native list. Other kinds ignore it.",
+      "attribute": "data-dim-siblings"
+    },
+    {
+      "name": "options",
+      "type": "object",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "options",
+      "systemIndex": true,
+      "description": "Structured pattern content and runtime options. Scalar host properties take precedence when supplied."
+    }
+  ],
+  "note": "Content Blocks owns the shared registry and native text appearance; Content Layout owns the surrounding page composition. Existing patterns such as Carousel retain their own markup and runtime. The completed Content Layout scale is preserved. This pattern introduces no n-content-block element or new token, and does not store article content.",
+  "sizeRelations": {
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the block's own text roles; a standalone block's data-content-size is a local request, not a context"
+    },
+    "axis": "size",
+    "anchor": "bodyTypography",
+    "relations": {
+      "bodyTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        }
+      },
+      "h1Typography": {
+        "kind": "typography-style",
+        "family": "display",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "display-64-style",
+          "16": "display-64-style",
+          "18": "display-64-style"
+        },
+        "note": "H1 deliberately remains Display 64 at every body size; H2-H4 follow the body-sized Headline ladder."
+      },
+      "h2Typography": {
+        "kind": "typography-style",
+        "family": "headline",
+        "progression": "strict",
+        "values": {
+          "14": "headline-28-style",
+          "16": "headline-36-style",
+          "18": "headline-48-style"
+        },
+        "note": "Inside a Content Layout 600px or narrower, size 18 H2 keeps headline-40-style."
+      },
+      "h3Typography": {
+        "kind": "typography-style",
+        "family": "headline",
+        "progression": "strict",
+        "values": {
+          "14": "headline-24-style",
+          "16": "headline-28-style",
+          "18": "headline-36-style"
+        }
+      },
+      "h4Typography": {
+        "kind": "typography-style",
+        "family": "headline",
+        "progression": "strict",
+        "values": {
+          "14": "headline-20-style",
+          "16": "headline-24-style",
+          "18": "headline-28-style"
+        }
+      },
+      "listItemGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-10",
+          "16": "--spacing-12",
+          "18": "--spacing-14"
+        },
+        "note": "Shared native list-item presentation owned by Content Blocks; Content Layout consumes the same gap mapping."
+      }
+    }
+  },
+  "adoption": {
+    "intents": [
+      "document-blocks",
+      "article-blocks",
+      "reading-surface"
+    ],
+    "composition": {
+      "root": ".content-block[data-kind] or an existing public rich component root",
+      "requiredAnatomy": [
+        {
+          "selector": ".content-block[data-kind][data-content-size]",
+          "description": "Native text emitted by renderContentBlock. Rich markup retains its owning component or pattern anatomy."
+        }
+      ],
+      "conditions": []
+    },
+    "runtime": {
+      "import": "nanaos/patterns/content-blocks",
+      "export": "renderContentBlock",
+      "setup": "Pass a block with kind and text or trusted markup. Pass size 14, 16, or 18 and optional native attributes. Content Layout calls this renderer while adding its own structural wrappers.",
+      "cleanup": "The pure renderer has no mounted lifecycle. Rich component runtimes retain their own setup and cleanup.",
+      "ownership": "Content Blocks owns shared native presentation and kind definitions; components own their internals and products own actual article data.",
+      "requiredWhen": [
+        "A consumer renders a shared document block from a presentation record."
+      ]
+    },
+    "reconciliation": {
+      "capabilities": {
+        "supported": [
+          "document-blocks",
+          "typography-mapping"
+        ],
+        "excluded": []
+      },
+      "overlap": [
+        {
+          "description": "A local rich-text or block renderer that maps headings, lists, quotes, code, or media to its own markup and styles.",
+          "signals": [
+            "richtext",
+            "rich-text",
+            "portable-text",
+            "block-renderer",
+            "blockrenderer",
+            "mdx-components",
+            "prose-block"
+          ],
+          "requires": []
+        }
+      ],
+      "verification": [
+        {
+          "check": "Each block kind renders with its Typography Semantics and public component; no local prose styles override them.",
+          "when": null
+        },
+        {
+          "check": "Rich blocks (table, code, quote, callout, media) use their published components.",
+          "when": null
+        }
+      ]
+    }
+  }
+}

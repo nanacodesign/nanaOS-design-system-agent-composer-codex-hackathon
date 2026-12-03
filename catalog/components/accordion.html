@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/accordion/accordion.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Accordion - nanaOS</title>
+  <meta name="description" content="Vertically stacked disclosure of grouped content. Each item is independently expandable through a button header and a region panel.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+
+</head>
+<body data-page="components-accordion" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Accordion</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Accordion</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Vertically stacked disclosure of grouped content. Each item is independently expandable through a button header and a region panel.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="accordion" data-pattern-live-preview-label="Accordion">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Accordion preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="accordion-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="legacy-build-template" data-playground-source="scripts/catalog/recipe-pages/collections.mjs#accordionPlaygroundHtmlTemplate" aria-label="Accordion playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-accordion><span slot="panel-0">Design tokens are named decisions for color, spacing, type, motion, and shape. Components read semantic tokens instead of raw values.</span><span slot="panel-1">Create a component when a pattern needs reusable behavior, accessibility guarantees, and a stable API surface.</span><span slot="panel-2">Variants live in recipe metadata so previews, contracts, and package wrappers stay in sync.</span><span slot="panel-3">Accessibility rules live in src/rules and are treated as system rules, not optional styling.</span><span slot="panel-4">Recipe previews are generated from component recipes and verified through catalog handoff checks.</span></n-accordion></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <input type="hidden" data-prop="items" value="What are design tokens?,When should I create a component for a reusable pattern?,How are variants documented?,Where do accessibility rules live?,How do previews stay current?">
+
+                  <input type="hidden" data-prop="open" value="what-are-design-tokens">
+
+                  <n-field class="configuration__field" label="open-mode">
+                    <span slot="label" class="configuration__label">open-mode</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="single:single|multiple:multiple" value="single" default-value="single" data-prop="openMode"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="loop-focus" orientation="horizontal"  data-playground-info="ArrowDown on the last trigger moves focus to the first, and ArrowUp on the first moves it to the last. Off, focus stops at either end.">
+                    <span slot="label" class="configuration__label">loop-focus</span>
+                  <n-switch size="14" data-prop="loopFocus" label="" checked></n-switch>
+                  </n-field>
+
+                  <input type="checkbox" hidden data-prop="disabled">
+
+                  <n-field class="configuration__field" label="border" orientation="horizontal">
+                    <span slot="label" class="configuration__label">border</span>
+                  <n-switch size="14" data-prop="border" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="border-radius">
+                    <span slot="label" class="configuration__label">border-radius</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="0:0|4:4|8:8|16:16|32:32" value="16" default-value="16" data-prop="borderRadius"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="card" orientation="horizontal">
+                    <span slot="label" class="configuration__label">card</span>
+                  <n-switch size="14" data-prop="card" label=""></n-switch>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="description" orientation="horizontal"  data-playground-info="Turn on to add supporting copy below the card heading. Enable Card to see this Description in the preview.">
+                    <span slot="label" class="configuration__label">description</span>
+                  <n-switch size="14" data-prop="descriptionEnabled" label=""></n-switch>
+                  </n-field>
+
+                  <input type="hidden" data-prop="description" value="Common questions about your account, plans, payments and cancellations.">
+
+                  <n-field class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="size"></n-toggle-group>
+                  </n-field>
+
+                  <n-field class="configuration__field" label="appearance">
+                    <span slot="label" class="configuration__label">appearance</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="appearance"></n-toggle-group>
+                  </n-field>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Accordion AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Accordion with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Accordion","tag":"n-accordion","hasSlot":false,"props":[{"name":"appearance","attribute":"appearance","description":"neutral keeps System trigger feedback; brand uses readable ink with generated Seed-tinted hover and pressed backgrounds.","default":"neutral","boolean":false},{"name":"items","attribute":"items","description":"Comma-separated trigger labels.","default":"What are design tokens?,When should I create a component for a reusable pattern?,How are variants documented?,Where do accessibility rules live?,How do previews stay current?","boolean":false},{"name":"openMode","attribute":"open-mode","description":"How many items may be open at once.","default":"single","boolean":false},{"name":"loopFocus","attribute":"loop-focus","description":"Wrap keyboard focus at the first / last trigger.","default":"true","boolean":true},{"name":"disabledItems","attribute":"disabled-items","description":"Comma-separated item ids to disable while leaving the rest of the accordion interactive.","default":"","boolean":false},{"name":"border","attribute":"border","description":"Draw the outer frame.","default":"false","boolean":true},{"name":"borderRadius","attribute":"border-radius","description":"Outer corner radius in semantic radius scale steps.","default":"16","boolean":false},{"name":"card","attribute":"card","description":"Render the accordion as a raised card surface.","default":"false","boolean":true},{"name":"heading","attribute":"heading","description":"Optional card heading rendered inside the accordion when card is enabled.","default":"","boolean":false},{"name":"description","attribute":"description","description":"Optional supporting text rendered below the card title when card is enabled.","default":"","boolean":false},{"name":"size","attribute":"size","description":"Base text size in pixels.","default":"16","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Accordion playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="accordion-playground">&lt;n-accordion&gt;&lt;span slot=&quot;panel-0&quot;&gt;Design tokens are named decisions for color, spacing, type, motion, and shape. Components read semantic tokens instead of raw values.&lt;/span&gt;&lt;span slot=&quot;panel-1&quot;&gt;Create a component when a pattern needs reusable behavior, accessibility guarantees, and a stable API surface.&lt;/span&gt;&lt;span slot=&quot;panel-2&quot;&gt;Variants live in recipe metadata so previews, contracts, and package wrappers stay in sync.&lt;/span&gt;&lt;span slot=&quot;panel-3&quot;&gt;Accessibility rules live in src/rules and are treated as system rules, not optional styling.&lt;/span&gt;&lt;span slot=&quot;panel-4&quot;&gt;Recipe previews are generated from component recipes and verified through catalog handoff checks.&lt;/span&gt;&lt;/n-accordion&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html">{{#card}}<n-accordion appearance="{{appearance}}" items="What subscription plans do you offer?,How does billing work?,How do I cancel my subscription?" open="what-subscription-plans-do-you-offer" card heading="Subscription & Billing"{{#descriptionEnabled}} description="{{description}}"{{/descriptionEnabled}}{{#borderRadius}} border-radius="{{borderRadius}}"{{/borderRadius}} size="{{size}}" open-mode="{{openMode}}"{{^loopFocus}} loop-focus="false"{{/loopFocus}}{{#disabled}} disabled{{/disabled}}>
+  <span slot="panel-0">We offer three subscription tiers: Starter ($9/month), Professional ($29/month), and Enterprise ($99/month). Each plan includes increasing storage limits, API access, priority support, and team collaboration features.</span>
+  <span slot="panel-1">Billing occurs automatically at the start of each billing cycle. We accept all major credit cards, PayPal, and ACH transfers for enterprise customers. You'll receive an invoice via email after each payment.</span>
+  <span slot="panel-2">You can cancel your subscription anytime from your account settings. There are no cancellation fees or penalties. Your access will continue until the end of your current billing period.</span>
+</n-accordion>{{/card}}{{^card}}<n-accordion appearance="{{appearance}}" items="{{items}}" open="{{open}}"{{#borderRadius}} border-radius="{{borderRadius}}"{{/borderRadius}} size="{{size}}"{{#border}} border{{/border}} open-mode="{{openMode}}"{{^loopFocus}} loop-focus="false"{{/loopFocus}}{{#disabled}} disabled{{/disabled}}>
+  <span slot="panel-0">Design tokens are named decisions for color, spacing, type, motion, and shape. Components read semantic tokens instead of raw values.</span>
+  <span slot="panel-1">Create a component when a pattern needs reusable behavior, accessibility guarantees, and a stable API surface.</span>
+  <span slot="panel-2">Recipe axes live in metadata so previews, contracts, and package wrappers stay in sync.</span>
+  <span slot="panel-3">Accessibility rules live in src/rules and are treated as system rules, not optional styling.</span>
+  <span slot="panel-4">Recipe previews are generated from component recipes and verified through catalog handoff checks.</span>
+</n-accordion>{{/card}}</script>
+            <script type="text/plain" data-format="scss">@use "src/components/accordion/accordion.tokens";
+@use "src/components/accordion/accordion";
+
+.accordion-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{
+  "component": "Accordion",
+  "properties": {
+    "appearance": "{{appearance}}",
+    "items": "{{items}}",
+    "open": "{{open}}",
+    "open-mode": "{{openMode}}",
+    "disabled": "{{disabled}}",
+    "loop-focus": "{{loopFocus}}",
+    "disabled-items": "{{disabledItems}}",
+    "border": "{{border}}",
+    "border-radius": "{{borderRadius}}",
+    "card": "{{card}}",
+    "heading": "{{heading}}",
+    "description": "{{#descriptionEnabled}}{{description}}{{/descriptionEnabled}}",
+    "size": "{{size}}"
+  }
+}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build an <code>Accordion</code>:</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Accordion composition tree" copy-label="Copy Accordion composition tree">Accordion&#10;├─ AccordionItem&#10;│  ├─ AccordionTrigger&#10;│  └─ AccordionContent&#10;└─ AccordionItem&#10;   ├─ AccordionTrigger&#10;   └─ AccordionContent</n-code>
+            </div>
+
+            </div>
+            <div class="content-layout__composition-block">
+              <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:20/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-20" data-composition-role="headline" data-composition-slot="headline" data-composition-foreground="default">Card Header</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">When card is enabled with both title and description, the card header resolves its baseline Text Composition through the shared size capability.</span>
+              </div>
+            </div>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Card Header composition tree" copy-label="Copy Card Header composition tree">Card&#10;└─ CardHeader&#10;   ├─ Headline&#10;   └─ Body</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Accordion preview examples">
+            <section class="preview-table" aria-labelledby="accordion-default-style-title">
+              <h4 id="accordion-default-style-title" class="typography-title-16 preview-table__heading">Default style</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Accordion default style preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-accordion><span slot="panel-0">Design tokens are named decisions for color, spacing, type, motion, and shape. Components read semantic tokens instead of raw values.</span><span slot="panel-1">Create a component when a pattern needs reusable behavior, accessibility guarantees, and a stable API surface.</span><span slot="panel-2">Variants live in recipe metadata so previews, contracts, and package wrappers stay in sync.</span><span slot="panel-3">Accessibility rules live in src/rules and are treated as system rules, not optional styling.</span><span slot="panel-4">Recipe previews are generated from component recipes and verified through catalog handoff checks.</span></n-accordion>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Accordion default style properties">
+                    <div><dt>items=</dt><dd>string</dd></div>
+                    <div><dt>open=</dt><dd>what-are-design-tokens</dd></div>
+                    <div><dt>border-radius=</dt><dd>16</dd></div>
+                    <div><dt>size=</dt><dd>16</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="appearance" aria-labelledby="accordion-appearance-preview-title">
+              <h4 id="accordion-appearance-preview-title" class="typography-title-16 preview-table__heading">Appearance</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Accordion appearance preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">brand</th>
+                    <td><div class="data-table__preview-items">
+                      <n-accordion appearance="brand" items="Overview,Details" open="overview"></n-accordion>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="sizes" aria-labelledby="accordion-sizes-preview-title">
+              <h4 id="accordion-sizes-preview-title" class="typography-title-16 preview-table__heading">Sizes</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Accordion sizes preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">size=14</th>
+                    <td><div class="data-table__preview-items">
+                      <n-accordion size="14" items="Account settings,Notifications"></n-accordion>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">size=16</th>
+                    <td><div class="data-table__preview-items">
+                      <n-accordion size="16" items="Account settings,Notifications"></n-accordion>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">size=18</th>
+                    <td><div class="data-table__preview-items">
+                      <n-accordion size="18" items="Account settings,Notifications"></n-accordion>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="accordion" aria-labelledby="accordion-accordion-preview-title">
+              <h4 id="accordion-accordion-preview-title" class="typography-title-16 preview-table__heading">Accordion</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Accordion accordion preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Default</th>
+                    <td><div class="data-table__preview-items">
+                      <n-accordion><span slot="panel-0">Design tokens are named decisions for color, spacing, type, motion, and shape. Components read semantic tokens instead of raw values.</span><span slot="panel-1">Create a component when a pattern needs reusable behavior, accessibility guarantees, and a stable API surface.</span><span slot="panel-2">Variants live in recipe metadata so previews, contracts, and package wrappers stay in sync.</span><span slot="panel-3">Accessibility rules live in src/rules and are treated as system rules, not optional styling.</span><span slot="panel-4">Recipe previews are generated from component recipes and verified through catalog handoff checks.</span></n-accordion>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Open mode multiple</th>
+                    <td><div class="data-table__preview-items">
+                      <n-accordion size="14" items="Tokens,Components,Patterns,Accessibility,Release notes" open="tokens,accessibility" open-mode="multiple"><span slot="panel-0">Semantic tokens keep color, spacing, type, and motion decisions reusable across components.</span><span slot="panel-1">Components package anatomy, interaction behavior, accessibility, and styling contracts.</span><span slot="panel-2">Patterns compose components into larger workflows without introducing new primitives.</span><span slot="panel-3">Accessibility rules define focus, target size, contrast, and reduced-motion expectations.</span><span slot="panel-4">Release notes explain contract changes, migration notes, and adoption guidance.</span></n-accordion>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Disabled</th>
+                    <td><div class="data-table__preview-items">
+                      <n-accordion items="Account,Billing,Plan" open="account" disabled-items="billing"><span slot="panel-0">Profile, password, and email preferences.</span><span slot="panel-1">Available after your trial ends.</span><span slot="panel-2">Switch between Starter, Pro, and Team tiers.</span></n-accordion>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="frame" aria-labelledby="accordion-frame-preview-title">
+              <h4 id="accordion-frame-preview-title" class="typography-title-16 preview-table__heading">Frame</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Accordion frame preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Border</th>
+                    <td><div class="data-table__preview-items">
+                      <n-accordion items="Overview,Details,History" open="overview" border><span slot="panel-0">High-level summary of the section contents.</span><span slot="panel-1">Deeper specifics revealed when the panel opens.</span><span slot="panel-2">Changes and revisions over time.</span></n-accordion>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Card</th>
+                    <td><div class="data-table__preview-items">
+                      <n-accordion items="What subscription plans do you offer?,How does billing work?,How do I cancel my subscription?" open="what-subscription-plans-do-you-offer" card heading="Subscription & Billing" description="Common questions about your account, plans, payments and cancellations." border-radius="16" size="16"><span slot="panel-0">We offer three subscription tiers: Starter ($9/month), Professional ($29/month), and Enterprise ($99/month). Each plan includes increasing storage limits, API access, priority support, and team collaboration features.</span><span slot="panel-1">Billing occurs automatically at the start of each billing cycle. We accept all major credit cards, PayPal, and ACH transfers for enterprise customers. You'll receive an invoice via email after each payment.</span><span slot="panel-2">You can cancel your subscription anytime from your account settings. There are no cancellation fees or penalties. Your access will continue until the end of your current billing period.</span></n-accordion>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="border-radius" aria-labelledby="accordion-border-radius-preview-title">
+              <h4 id="accordion-border-radius-preview-title" class="typography-title-16 preview-table__heading">Border Radius</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Accordion border radius preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Border Radius 0</th>
+                    <td><div class="data-table__preview-items">
+                      <n-accordion items="Overview,Details" open="overview" border border-radius="0"><span slot="panel-0">The outer frame uses radius 0.</span><span slot="panel-1">Radius is a semantic shape scale step.</span></n-accordion>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Border Radius 4</th>
+                    <td><div class="data-table__preview-items">
+                      <n-accordion items="Overview,Details" open="overview" border border-radius="4"><span slot="panel-0">The outer frame uses radius 4.</span><span slot="panel-1">Radius is a semantic shape scale step.</span></n-accordion>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Border Radius 8</th>
+                    <td><div class="data-table__preview-items">
+                      <n-accordion items="Overview,Details" open="overview" border border-radius="8"><span slot="panel-0">The outer frame uses radius 8.</span><span slot="panel-1">Radius is a semantic shape scale step.</span></n-accordion>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Border Radius 16</th>
+                    <td><div class="data-table__preview-items">
+                      <n-accordion items="Overview,Details" open="overview" border border-radius="16"><span slot="panel-0">The outer frame uses radius 16.</span><span slot="panel-1">Radius is a semantic shape scale step.</span></n-accordion>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Border Radius 32</th>
+                    <td><div class="data-table__preview-items">
+                      <n-accordion items="Overview,Details" open="overview" border border-radius="32"><span slot="panel-0">The outer frame uses radius 32.</span><span slot="panel-1">Radius is a semantic shape scale step.</span></n-accordion>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="direction" aria-labelledby="accordion-direction-preview-title">
+              <h4 id="accordion-direction-preview-title" class="typography-title-16 preview-table__heading">Direction</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Accordion direction preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">RTL</th>
+                    <td><div class="data-table__preview-items">
+                      <n-accordion dir="rtl" data-lang="ar" items="كيف يمكنني إعادة تعيين كلمة المرور؟,هل يمكنني تغيير خطة الاشتراك الخاصة بي؟,ما هي طرق الدفع التي تقبلونها؟" open="كيف-يمكنني-إعادة-تعيين-كلمة-المرور"><span slot="panel-0">انقر على نسيت كلمة المرور في صفحة تسجيل الدخول، أدخل عنوان بريدك الإلكتروني، وسنرسل لك رابطا لإعادة تعيين كلمة المرور.</span><span slot="panel-1">يمكنك تغيير الخطة من إعدادات الحساب، وسيتم تطبيق التغيير على دورة الفوترة التالية.</span><span slot="panel-2">نقبل بطاقات الائتمان الرئيسية والتحويلات البنكية لعملاء المؤسسات.</span></n-accordion>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Accordion relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Related</th>
+                  <td><span class="content-layout__note">No catalog relationships declared yet.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="accordion-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="accordion-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Accordion</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Disclosure group with optional multi-open behavior, framing, radius, and size controls.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Accordion API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>appearance</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>neutral</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>brand</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>items</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>What are design tokens?,When should I create a component for a reusable pattern?,How are variants documented?,Where do accessibility rules live?,How do previews stay current?</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>open</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>what-are-design-tokens</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>open-mode</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>single</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>multiple</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>disabled</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>loop-focus</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>false</code></span> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>disabled-items</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>border</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>border-radius</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>0</code></span> <span class="recipe-api__value"><code>4</code></span> <span class="recipe-api__value"><code>8</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>32</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>card</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>heading</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>description</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

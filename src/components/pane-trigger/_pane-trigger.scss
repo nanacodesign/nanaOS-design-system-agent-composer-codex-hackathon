@@ -1,0 +1,72 @@
+@use "../../rules/focus-visible.rules" as focus;
+@use "../../rules/target-size.rules" as target;
+@use "../../capabilities/interaction/animated-toggle-icon" as animated-toggle-icon;
+
+n-pane-trigger {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.pane-trigger {
+  @include focus.enforce-focus-visible;
+  @include target.enforce-target-size;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  inline-size: var(--dimension-32);
+  block-size: var(--dimension-32);
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius-8);
+  appearance: none;
+  background: transparent;
+  color: var(--foreground-dim1);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--enter-150),
+    scale var(--enter-150);
+}
+
+.pane-trigger[data-size="48"] {
+  inline-size: var(--dimension-48);
+  block-size: var(--dimension-48);
+}
+
+.pane-trigger[data-size="48"] .animated-toggle-icon {
+  inline-size: var(--dimension-24);
+  block-size: var(--dimension-20);
+}
+
+@media (hover: hover) {
+  .pane-trigger:where(:hover) {
+    background: var(--state-hover-background);
+  }
+}
+
+// Press feedback on pointer-down: the frame scales by the shared press ratio.
+.pane-trigger:where(:active) {
+  background: var(--state-active-background);
+  scale: var(--interaction-press-scale);
+}
+
+.pane-trigger[data-shape="round"] {
+  border-radius: var(--border-radius-circular);
+}
+
+// aria-expanded keeps the column filled while the pane is open. Hover and press
+// add the same fill to a closed trigger, then the shared capability drains it
+// when the pointer leaves.
+@include animated-toggle-icon.control-state(".pane-trigger");
+@include animated-toggle-icon.control-fill(".pane-trigger");
+
+// The glyph draws its column on the edge the pane stands at. The
+// drawing already puts it at the inline start, which follows the writing
+// direction: a start pane's column on the left in a left-to-right page and on
+// the right in a right-to-left one. An end pane mirrors it to the other edge,
+// in either direction.
+.pane-trigger[data-side="end"] .animated-toggle-icon {
+  transform: scaleX(-1);
+}

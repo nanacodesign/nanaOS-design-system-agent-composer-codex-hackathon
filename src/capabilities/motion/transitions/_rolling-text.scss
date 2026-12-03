@@ -1,0 +1,27 @@
+// Rolling text (createRollingTextMotion, reactive.mjs) stacks its committed
+// layer and the aria-hidden outgoing layer in one grid cell so the two texts
+// cross freely, without a clipping box. The controller sets the host value
+// from the host's own computed display level, so the host keeps its flow role.
+// `hidden` still hides the host: the stack never overrides it.
+[data-motion-roll="block"]:not([hidden]) {
+  display: grid;
+}
+
+[data-motion-roll="inline"]:not([hidden]) {
+  display: inline-grid;
+}
+
+// Layers fill the shared cell, so the host's inherited text-align places both
+// texts identically and nothing jumps when the outgoing layer is removed. A
+// grid container is not a block container, so a host's text-box trim moves to
+// the layers that now hold its lines.
+[data-motion-roll] > [data-motion-roll-layer] {
+  grid-area: 1 / 1;
+  place-self: stretch;
+  min-inline-size: var(--dimension-0);
+  text-box-trim: inherit;
+}
+
+[data-motion-roll] > [data-motion-roll-layer="outgoing"] {
+  pointer-events: none;
+}

@@ -1,0 +1,242 @@
+{
+  "name": "Playground Pattern",
+  "description": "Reusable authoring surface with a live viewport, configurable inputs, and generated Prompt for AI and Code outputs.",
+  "enforcement": false,
+  "scope": "design-system catalogs, component explorers, schema builders, AI-assisted authoring tools, and product configuration workspaces",
+  "intent": "Compose a reusable workspace with a live Viewport, a Configuration panel, and optional copyable outputs.",
+  "references": [
+    "src/patterns/playground/_index.scss",
+    "src/patterns/playground/playground.mjs",
+    "src/patterns/configuration/configuration.guide.json",
+    "src/capabilities/interaction/reorder-handle/_index.scss",
+    "src/components/code/code.recipe.ts",
+    "src/components/divider/divider.recipe.ts",
+    "src/patterns/sidebar/sidebar.recipe.ts",
+    "src/components/checkbox/checkbox.recipe.ts",
+    "src/components/combobox/combobox.recipe.ts",
+    "src/components/field/field.recipe.ts",
+    "src/components/field-set/field-set.recipe.ts",
+    "src/components/select/select.recipe.ts",
+    "src/components/switch/switch.recipe.ts",
+    "src/components/textarea/textarea.recipe.ts"
+  ],
+  "guidelines": {
+    "classification": {
+      "layer": "Pattern, not component or Catalog-only shell.",
+      "reason": "Playground composes existing public components into a registered n-playground host. Configuration owns controls; Playground owns the surrounding workspace and optional panel header.",
+      "distribution": "Publish n-playground and its React adapter, with a framework-neutral renderer beneath them. Compose the public n-configuration host and existing Field, Field Set, and control Components."
+    },
+    "anatomy": {
+      "viewport": "Rendered subject. The live target carries data-playground-stage.",
+      "configuration": "The Configuration Pattern region (.configuration), named Configuration for assistive technology. Playground places it and draws the region boundaries; the region paints nothing. Use ordinary layout, with no generic outer Field Set, no visible heading, legend, or title inside the region, and Configuration showLabel off: the panel title names the subject. Use controls for a consumer-defined collection of public controls; use the component-named radio-group, input-button, select, or checkbox kinds for a focused panel; use control-list for an inventory of public control types; use composition-builder for enabled, typed, reorderable feature rows.",
+      "outputs": "Generated results. Prompt for AI and Code are separate copyable output surfaces and remain outside Configuration.",
+      "panel": "Optional title and description above Configuration, and title-adjacent public actions in slot=\"panel-actions\". A left or right panel with panelCollapsible on is n-sidebar around a configuration Pane: <n-sidebar class=\"playground__sidebar\" kind=\"configuration\" slots=\"heading heading-actions description trigger\">, with the title as <h{level} slot=\"heading\" class=\"playground__panel-title\">, the description as <p slot=\"description\" class=\"playground__panel-description\">, and the actions in one <div slot=\"heading-actions\" class=\"playground__panel-actions\"> wrapper right beside the title; a region with nothing in it is left out of slots. The Sidebar renders the header row and its one toggle; Configuration and Outputs fill the panel; the Viewport is the Sidebar inset. A collapse leaves a bare toggle strip that keeps the toggle, so no second trigger appears in the Viewport. A bottom panel, or a side panel with panelCollapsible=false, keeps an ordinary header above Configuration. Header content and Prompt for AI / Code outputs are independently optional."
+    },
+    "configuration": {
+      "controls": "A consumer-defined collection of standard public controls, generated from a recipe or authored by a product.",
+      "radio-group": "A focused Radio Group panel using the public Radio Group and Radio components.",
+      "input-button": "A focused Input + Button action row using the public Input and Button components.",
+      "select": "A focused Select panel using the public Select component.",
+      "checkbox": "A focused Checkbox panel using the public Checkbox component.",
+      "control-list": "A Configuration example inventory of public controls. Keep detailed control and reorderable-list examples on the Configuration page; Playground demonstrates their placement within the complete workspace.",
+      "composition-builder": "A row model with a Checkbox, a public Select, and the shared reorder-handle capability. The consuming builder owns the available feature and typography choices.",
+      "reorder": "Use generic data-reorder-item and data-reorder-handle-control markers so the shared capability can move rows without adopting Worksheet class names."
+    },
+    "behavior": {
+      "generation": "Configuration changes update the viewport and Outputs from one state object.",
+      "promptHandoff": "Prompt for AI includes the current generated Code markup in the same copy operation. Preserve active regions, exact user-authored copy, links, item order, explicit defaults, empty values, and false values. Describe only rendered regions. Never replace content with ellipses or require a separate Code copy; unavailable generated markup is an incomplete handoff, not a request to use defaults.",
+      "ownership": "The Pattern owns region structure and layout. The consuming recipe or product owns state schema, labels, templates, and persistence.",
+      "defaults": "Initialize controls from canonical default metadata. In Configuration, every exclusive choice marks its canonical default with an asterisk after that option's label through the Configuration Pattern; booleans, Checkbox groups, and text entry carry none. Boolean controls use one checkbox in a horizontal Field: checked means true and unchecked means false. Preserve the canonical defaults for reset behavior and generated outputs; API Reference owns its separate default-value notation.",
+      "copy": "Use Code component actions=copy for both Prompt for AI and Code results.",
+      "collapsibleOutputs": "Every Prompt for AI and Code output opts into Code's collapsible boolean and starts behind View prompt or View code regardless of source line count; pass matching expand-label and collapse-label values.",
+      "configurationGroups": "Render Configuration with the Configuration Pattern renderers. One configured value uses renderConfigurationField(); an exclusive choice uses renderConfigurationChoice() (a grouped, filled Toggle Group for two to six values, which wraps its choices onto joined rows where its Field is narrow, and a Select for seven or more); a boolean uses renderConfigurationBoolean() (label first, text-free box right after it). Use renderConfigurationFieldSet() for the options of one multi-select question, such as slots. Never wrap the whole panel in a generic Field Set; the region is named Configuration and carries no other heading, legend, or title. Pass size=\"14\" to size-capable controls and preserve their labels, values, defaults, help hooks, and accessibility associations. Configuration uses spacing-24 inset and spacing-20 row gap. Runtime editor updates preserve the named Configuration region and public Component composition.",
+      "configurationGuidance": "Show only canonical control/group labels and their values in Configuration. A public API control label uses the exact property or attribute name; enum labels and submitted values use the exact canonical literals. Every control retains a visible question or option label; descriptions never replace labels. Put optional guidance and difficult value explanations in the control's Field or Field Set description with descriptionPlacement=\"tooltip\" (infoNote, data-playground-info and variant notes all end there), shown on hover and keyboard focus by the info Button beside the label or legend. Do not render guidance paragraphs or inline descriptions beneath Configuration controls. Subject descriptions may still appear in Viewport examples.",
+      "propsGroups": "Keep the subject's own Props first. Add child Component Props only when the user explicitly requests them; never infer extra controls from composition or dependencies. Decide grouping by meaning for the whole region: one topic stays flat; two or more meaningful groups put every Field in a section Field Set. renderPlaygroundPropGroups() renders the authored groups in order as section Field Sets in one Field Set Group; with Single and Group modes, a group that is the only one shown in a mode reads flat there, so the region is never wrapped in one section. Configuration has no headings and no Dividers. Pattern Catalog Page Recipes name consecutive control.group values; any group makes the adapter render sections, and preview.groupedProps=true makes the schema require a group on every control.",
+      "fieldSetGroup": "Place sibling section Field Sets in a plain .configuration__field-set-group[data-field-gap] layout wrapper. data-field-gap mirrors the child Field Set gap (20, 24, or 32); Sass derives the group spacing as G = 2 × F with existing spacing tokens 40, 48, or 64. A size-14 section spaces its Fields 24 apart, so its group uses data-field-gap=\"24\". Do not create independent group state or a public component.",
+      "panelCollapse": "n-sidebar owns a collapsible side panel: its open state, the Pane's head row and one toggle with aria-expanded and aria-controls, the toggle strip, resize through the per-instance --sidebar-width token (kind=\"configuration\" defaults it to min(100vw, var(--container-480))), motion, the mobile drawer and the inset toggle that opens it, and sidebar-change. Focus stays on the one toggle through collapse and expand. panelCollapsible=false renders ordinary panel regions that stay open. The public n-playground host keeps edited controls and slotted action nodes through header text, side, and collapse changes, and connects the responsive Configuration controls. Framework-neutral consumers register n-sidebar and call connectPlaygroundPanels once; it marks the Sidebar's header toggle with the published hooks .playground__panel-trigger and [data-playground-panel-trigger], and the panel's triggerLabel names it through the Sidebar's trigger-label (default Toggle configuration). Read the open property of .playground__sidebar or listen for its sidebar-change event. In the Sidebar composition the header row is the Sidebar's own .sidebar__header-row, so .playground__panel-title-row appears only in the ordinary header; select the title, description, actions, and toggle by their published hooks. The mobile inset toggle is the Sidebar's [data-sidebar-trigger] in its inset chrome and does not carry the Playground hooks."
+    },
+    "accessibility": {
+      "regions": "The root has an accessible label; Viewport, Configuration, and Outputs are separately named groups.",
+      "controls": "Every public control retains its component-owned label and keyboard behavior.",
+      "reorder": "Handles are native buttons with an action-oriented label. ArrowUp and ArrowDown reorder the focused row and announce its new position.",
+      "reading-order": "Viewport precedes Configuration and Outputs in DOM order in the bottom layout and in a side layout without a collapsible panel. A collapsible side panel is an n-sidebar, whose Configuration complementary landmark precedes its inset in DOM order on either side, so the Viewport follows the panel."
+    },
+    "content-selection": "Use Checkbox-based content selection inside Configuration to edit a subject component's supported slots. Viewport, Configuration, and Outputs remain named pattern regions. Composition builders keep ordered, repeatable typed items instead of converting them to one unordered set."
+  },
+  "components-used": [
+    "checkbox",
+    "select",
+    "toggle-group",
+    "code",
+    "divider",
+    "radio",
+    "radio-group",
+    "input",
+    "combobox",
+    "field",
+    "field-set",
+    "icon",
+    "chip",
+    "tag",
+    "switch",
+    "textarea",
+    "pane",
+    "pane-trigger"
+  ],
+  "capabilities-used": [
+    "interaction/reorder-handle"
+  ],
+  "props": [
+    {
+      "name": "side",
+      "type": [
+        "left",
+        "right",
+        "bottom"
+      ],
+      "default": "bottom",
+      "owner": "pattern",
+      "description": "Places Configuration and Outputs on the left, right, or below the Viewport while preserving DOM order.",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "side"
+    },
+    {
+      "name": "borderRadius",
+      "type": [
+        "0",
+        "8",
+        "16",
+        "24"
+      ],
+      "default": "16",
+      "owner": "pattern",
+      "attribute": "data-border-radius",
+      "systemIndex": true,
+      "description": "Sets the outer Playground surface radius using the corresponding semantic border-radius token.",
+      "binding": "attribute"
+    },
+    {
+      "name": "configurationKind",
+      "type": [
+        "controls",
+        "radio-group",
+        "input-button",
+        "select",
+        "checkbox",
+        "control-list",
+        "composition-builder"
+      ],
+      "default": "controls",
+      "owner": "pattern",
+      "description": "Selects a consumer-defined controls collection, a focused public-component panel, a Control List, or reorderable Composition Builder anatomy.",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "configuration-kind"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Playground",
+      "owner": "pattern",
+      "description": "Accessible name for the whole authoring surface.",
+      "systemIndex": true,
+      "binding": "attribute",
+      "attribute": "label"
+    },
+    {
+      "name": "panelTitle",
+      "attribute": "panel-title",
+      "type": "string",
+      "owner": "pattern",
+      "binding": "attribute",
+      "systemIndex": true,
+      "description": "Optional heading above Configuration. An empty value omits the heading."
+    },
+    {
+      "name": "panelDescription",
+      "attribute": "panel-description",
+      "type": "string",
+      "owner": "pattern",
+      "binding": "attribute",
+      "systemIndex": true,
+      "description": "Optional short introduction below the panel title. An empty value omits it."
+    },
+    {
+      "name": "panelCollapsible",
+      "attribute": "panel-collapsible",
+      "type": "boolean",
+      "owner": "pattern",
+      "binding": "attribute",
+      "systemIndex": true,
+      "description": "Makes a left or right panel an n-sidebar Configuration panel whose one header toggle collapses it to a toggle strip. Defaults to true when a panel is present; false keeps ordinary panel regions that stay open."
+    },
+    {
+      "name": "panel",
+      "type": "object",
+      "owner": "pattern",
+      "description": "Optional structured panel header: { title?, description?, actions?, headingLevel?, triggerLabel?, collapsible? }. Public scalar panel props override matching fields. Web Component action content uses slot=\"panel-actions\"."
+    },
+    {
+      "name": "options",
+      "type": "object",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "options",
+      "systemIndex": true,
+      "description": "Structured pattern content and runtime options. Scalar host properties take precedence when supplied."
+    }
+  ],
+  "note": "Playground is a registered n-playground Pattern. Its renderer is the framework-neutral helper beneath the host. The panel composes n-configuration and existing public controls without new tokens.",
+  "adoption": {
+    "reconciliation": {
+      "capabilities": {
+        "supported": [
+          "live-preview",
+          "configuration-controls",
+          "code-output"
+        ],
+        "excluded": []
+      },
+      "overlap": [
+        {
+          "description": "A local component demo or sandbox with its own preview, controls, and code output.",
+          "signals": [
+            "playground",
+            "sandbox",
+            "demo-panel",
+            "live-demo",
+            "component-preview",
+            "storybook-like"
+          ],
+          "requires": []
+        }
+      ],
+      "verification": [
+        {
+          "check": "Configuration controls update the preview and generated code together.",
+          "when": null
+        },
+        {
+          "check": "Mode tabs stay inside the border before the subject.",
+          "when": null
+        },
+        {
+          "check": "A collapsible side panel is an n-sidebar around a configuration Pane whose one Sidebar-placed toggle stays inside its toggle strip when collapsed; the Viewport never gets a second trigger.",
+          "when": null
+        },
+        {
+          "check": "Configuration is the region's only name, with no other heading, legend, or title; every control has a visible canonical label, and guidance appears only in hover/focus note tooltips.",
+          "when": null
+        },
+        {
+          "check": "Configuration uses public Field and Field Set composition, size-14 control rhythm, spacing-24 inset, and sibling group gap G = 2 × F in both themes.",
+          "when": null
+        }
+      ]
+    }
+  },
+  "patterns-used": [
+    "sidebar"
+  ]
+}

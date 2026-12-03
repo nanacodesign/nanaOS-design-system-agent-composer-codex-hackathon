@@ -1,0 +1,204 @@
+// =============================================================================
+// Background pattern capability
+//
+// Reusable decorative plotting-surface patterns. Consumers own semantics,
+// background tone, and content; this capability owns only the decorative mark
+// geometry plus the approved decorative keyline intensity ladder.
+//
+// Geometry is carried by an SVG `mask-image` and the mark colour is painted by
+// `background-color`. An SVG loaded through a `data:` URL is an isolated
+// document: it cannot read `currentColor` or any custom property from the host
+// (MDN, "SVG as an image"). Painting the marks *inside* the SVG would therefore
+// hardcode one colour per intensity per theme, so the SVG carries alpha only
+// and the token stays in CSS where the theme can still reach it.
+//
+// The `black` inside each mark is mask alpha, not a design decision: an alpha
+// mask reads coverage, so any fully opaque paint means "show the token here".
+//
+// The outer SVG has no viewBox, so its user units stay in CSS pixels while
+// `mask-size` changes only the repeated tile pitch. Mark-local coordinates set
+// dot diameter or plus-arm length independently; line geometry uses percentage
+// positions plus non-scaling strokes where it must stretch with the tile.
+//
+// The capability must be included on a dedicated, empty layer element that
+// carries the pattern attributes. `mask` clips an element together with its
+// children, so a layer that also held content would shred it.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:math";
+
+$pattern-values: (
+  "grid",
+  "dots",
+  "plus",
+  "isometric",
+  "staggered-dots",
+  "lines",
+  "diagonal",
+);
+$intensity-values: (
+  "04": var(--border-a04),
+  "08": var(--border-a08),
+  "10": var(--border-a10),
+);
+$sizeable-pattern-values: ("dots", "plus", "staggered-dots");
+$pattern-size-values: (
+  "2": 2,
+  "4": 4,
+  "6": 6,
+  "8": 8,
+  "16": 16,
+);
+$base-pattern-sizes: (
+  "dots": 2,
+  "plus": 8,
+  "staggered-dots": 2,
+);
+$pattern-spacing-values: (
+  "24": var(--spacing-24),
+  "36": var(--spacing-36),
+  "56": var(--spacing-56),
+  "80": var(--spacing-80),
+);
+$isometric-block-spacing-values: (
+  "24": var(--spacing-14),
+  "36": var(--spacing-20),
+  "56": var(--spacing-32),
+  "80": var(--spacing-44),
+);
+
+@function resolved-pattern-size($pattern, $size) {
+  @if $size == "base" {
+    @return map.get($base-pattern-sizes, $pattern);
+  }
+
+  @return map.get($pattern-size-values, $size);
+}
+
+@function mark-url($pattern, $size: "base") {
+  // `%` is encoded as `%25` because this string becomes a data URL.
+  $open: "%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E";
+  $close: "%3C/svg%3E";
+
+  @if $pattern == "grid" {
+    @return "data:image/svg+xml,#{$open}%3Crect width='100%25' height='1'/%3E%3Crect width='1' height='100%25'/%3E#{$close}";
+  }
+
+  @if $pattern == "dots" {
+    $radius: math.div(resolved-pattern-size($pattern, $size), 2);
+
+    @return "data:image/svg+xml,#{$open}%3Ccircle cx='50%25' cy='50%25' r='#{$radius}'/%3E#{$close}";
+  }
+
+  @if $pattern == "plus" {
+    $extent: resolved-pattern-size($pattern, $size);
+    $start: math.div($extent, -2);
+    // A one-unit bar's edge is one unit wide. Offset by half that width so
+    // both centerlines meet on the tile's exact 50% / 50% coordinate instead
+    // of landing half a pixel up and left of it.
+    $half-stroke: math.div(1, 2);
+
+    @return "data:image/svg+xml,#{$open}%3Crect x='50%25' y='50%25' width='#{$extent}' height='1' transform='translate(#{$start} -#{$half-stroke})'/%3E%3Crect x='50%25' y='50%25' width='1' height='#{$extent}' transform='translate(-#{$half-stroke} #{$start})'/%3E#{$close}";
+  }
+
+  @if $pattern == "isometric" {
+    @return "data:image/svg+xml,#{$open}%3Csvg width='100%25' height='100%25' viewBox='0 0 36 20' preserveAspectRatio='none' overflow='visible'%3E%3Cpath d='M0 10 18 0 36 10 18 20Z' fill='none' stroke='black' stroke-width='1' stroke-linejoin='miter' stroke-linecap='butt' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E#{$close}";
+  }
+
+  @if $pattern == "staggered-dots" {
+    $radius: math.div(resolved-pattern-size($pattern, $size), 2);
+
+    @return "data:image/svg+xml,#{$open}%3Ccircle cx='16.6666667%25' cy='16.6666667%25' r='#{$radius}'/%3E%3Ccircle cx='66.6666667%25' cy='66.6666667%25' r='#{$radius}'/%3E#{$close}";
+  }
+
+  @if $pattern == "lines" {
+    @return "data:image/svg+xml,#{$open}%3Crect width='100%25' height='1'/%3E#{$close}";
+  }
+
+  @if $pattern == "diagonal" {
+    @return "data:image/svg+xml,#{$open}%3Csvg width='100%25' height='100%25' viewBox='0 0 12 12' preserveAspectRatio='none' overflow='visible'%3E%3Cpath d='M0 12 12 0M-1 1 1 -1M11 13 13 11' fill='none' stroke='black' stroke-width='1' stroke-linecap='butt' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E#{$close}";
+  }
+
+  @error "Unknown background pattern: #{$pattern}";
+}
+
+@mixin base-pattern-spacing($pattern) {
+  @if $pattern == "grid" or $pattern == "dots" or $pattern == "lines" {
+    mask-size: var(--spacing-24) var(--spacing-24);
+  } @else if $pattern == "plus" {
+    mask-size: var(--spacing-32) var(--spacing-32);
+  } @else if $pattern == "isometric" {
+    mask-size: var(--spacing-36) var(--spacing-20);
+  } @else if $pattern == "staggered-dots" {
+    mask-size: var(--spacing-36) var(--spacing-36);
+  } @else if $pattern == "diagonal" {
+    mask-size: var(--spacing-12) var(--spacing-12);
+  }
+}
+
+@mixin paint($pattern) {
+  mask-image: url("#{mark-url($pattern)}");
+
+  @include base-pattern-spacing($pattern);
+}
+
+@mixin variants {
+  pointer-events: none;
+
+  // Without mask support the layer would paint as a solid keyline wash over the
+  // whole surface, so the marks are opted into rather than out of.
+  @supports (mask-image: none) {
+    // Safe defaults preserve the canonical quiet grid when authored static
+    // markup omits the public data attributes.
+    background-color: var(--border-a04);
+    mask-repeat: repeat;
+    mask-position: var(--spacing-0) var(--spacing-0);
+
+    @include paint("grid");
+
+    @each $pattern in $pattern-values {
+      &[data-background-pattern="#{$pattern}"] {
+        @include paint($pattern);
+      }
+    }
+
+    // Mark extent is meaningful only for the three discrete mark families.
+    // An omitted attribute needs no selector: each pattern's authored geometry
+    // above is its fallback.
+    @each $pattern in $sizeable-pattern-values {
+      @each $size, $extent in $pattern-size-values {
+        &[data-background-pattern="#{$pattern}"][data-pattern-size="#{$size}"] {
+          mask-image: url("#{mark-url($pattern, $size)}");
+        }
+      }
+    }
+
+    // Numeric spacing is the inline tile pitch. Square families reuse it on
+    // both axes; isometric pairs it with a token-backed block pitch that keeps
+    // the authored diamond angle close to its 36 × 20 base geometry.
+    @each $spacing, $inline-size in $pattern-spacing-values {
+      @each $pattern in ("grid", "dots", "plus", "staggered-dots", "lines", "diagonal") {
+        &[data-background-pattern="#{$pattern}"][data-pattern-spacing="#{$spacing}"] {
+          mask-size: $inline-size $inline-size;
+        }
+      }
+
+      &[data-background-pattern="isometric"][data-pattern-spacing="#{$spacing}"] {
+        mask-size: $inline-size map.get($isometric-block-spacing-values, $spacing);
+      }
+    }
+
+    // Intensity is now a single colour swap instead of a per-pattern repaint.
+    @each $intensity, $color in $intensity-values {
+      &[data-pattern-intensity="#{$intensity}"] {
+        background-color: $color;
+      }
+    }
+
+    &[data-background-pattern="none"] {
+      background-color: transparent;
+      mask-image: none;
+    }
+  }
+}

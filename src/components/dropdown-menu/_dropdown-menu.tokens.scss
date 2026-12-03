@@ -1,0 +1,17 @@
+// =============================================================================
+// Dropdown Menu component-private tokens
+//
+// None are declared. The popup uses existing layout, spacing, color, shape,
+// elevation, and motion semantics.
+//
+// Documented geometry inputs a composition sets on the host (or an ancestor)
+// with a semantic token, as Popover's are: --dropdown-menu-offset,
+// --dropdown-menu-viewport-inset, --dropdown-menu-max-block-size,
+// --dropdown-menu-border-radius, --dropdown-menu-padding, --dropdown-menu-gap,
+// --dropdown-menu-item-min-block-size, --dropdown-menu-item-padding-block,
+// --dropdown-menu-item-inset, --dropdown-menu-item-padding-inline-end,
+// --dropdown-menu-item-font-size, --dropdown-menu-item-line-height and
+// --dropdown-menu-icon-size. Their defaults stay as var() fallbacks on the
+// consuming declarations, so a menu that sets none keeps its geometry. The
+// Rich Text Editor sets them to draw its menus as Notion's.
+// =============================================================================

@@ -1,0 +1,266 @@
+{
+  "name": "nanaos",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A design system authored in code: CSS, Web Components, React wrappers and JSON contracts from one source.",
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "w3c-design-tokens",
+    "css",
+    "scss",
+    "web-components",
+    "custom-elements",
+    "react",
+    "accessibility",
+    "ai-native"
+  ],
+  "license": "MIT",
+  "author": "Nana Chon (https://nanacodesign.com)",
+  "homepage": "https://nanaos.co",
+  "bugs": {
+    "url": "https://github.com/nanacodesign/nanaOS-agentic-design-system/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nanacodesign/nanaOS-agentic-design-system"
+  },
+  "engines": {
+    "node": ">=20.10"
+  },
+  "files": [
+    "dist",
+    "scss",
+    "patterns",
+    "foundations",
+    "capabilities",
+    "packages/**/*.js",
+    "packages/**/*.d.ts",
+    "contracts",
+    "schemas",
+    "fonts",
+    "icons/**/*.woff2",
+    "icons/**/*.svg",
+    "icons/**/*.txt",
+    "icons/**/*.md",
+    "icons/**/*.json",
+    "icons/**/*.codepoints",
+    "assets/placeholders/avatars",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "CHANGELOG.md",
+    "assets/placeholders/media/object-pink-tulip.webp",
+    "assets/placeholders/media/object-coffee-cup.webp",
+    "assets/placeholders/media/object-pink-macaron.webp",
+    "assets/placeholders/media/object-purple-whale.webp",
+    "assets/placeholders/media/object-mango.webp",
+    "assets/placeholders/media/object-blue-orb.webp",
+    "assets/placeholders/media/objects-loop.mp4",
+    "assets/placeholders/media/objects-loop-poster.jpg",
+    "components/media"
+  ],
+  "bin": {
+    "nanaos-check-tokens": "packages/check-tokens/index.js",
+    "nanaos-icons": "packages/icons/index.js"
+  },
+  "exports": {
+    "./css": "./dist/nanaos.css",
+    "./css/min": "./dist/nanaos.min.css",
+    "./css/tokens": "./dist/nanaos.tokens.css",
+    "./css/reset": "./dist/nanaos.reset.css",
+    "./css/fonts": "./dist/nanaos.fonts.css",
+    "./css/patterns": "./dist/nanaos.patterns.css",
+    "./css/media-scrim": "./dist/nanaos.media-scrim.css",
+    "./brand": {
+      "types": "./packages/brand/index.d.ts",
+      "default": "./packages/brand/index.js"
+    },
+    "./patterns/configuration": {
+      "types": "./patterns/configuration/configuration.d.ts",
+      "default": "./patterns/configuration/configuration.mjs"
+    },
+    "./patterns/playground": {
+      "types": "./patterns/playground/playground.d.ts",
+      "default": "./patterns/playground/playground.mjs"
+    },
+    "./patterns/text-composition": {
+      "types": "./patterns/text-composition/text-composition.d.ts",
+      "default": "./patterns/text-composition/text-composition.mjs"
+    },
+    "./patterns/content-blocks": {
+      "types": "./patterns/content-blocks/content-blocks.d.ts",
+      "default": "./patterns/content-blocks/content-blocks.mjs"
+    },
+    "./patterns/content-layout": {
+      "types": "./patterns/content-layout/content-layout.d.ts",
+      "default": "./patterns/content-layout/content-layout.mjs"
+    },
+    "./capabilities/async-state": {
+      "types": "./capabilities/async-state.d.mts",
+      "default": "./capabilities/async-state.mjs"
+    },
+    "./capabilities/global-focus-ring": {
+      "types": "./capabilities/interaction/global-focus-ring.d.mts",
+      "default": "./capabilities/interaction/global-focus-ring.mjs"
+    },
+    "./capabilities/text-composition-size": {
+      "types": "./capabilities/text-composition-size.d.mts",
+      "default": "./capabilities/text-composition-size.mjs"
+    },
+    "./capabilities/transitions/shared-transform": {
+      "types": "./capabilities/motion/transitions/shared-transform.d.mts",
+      "default": "./capabilities/motion/transitions/shared-transform.mjs"
+    },
+    "./capabilities/transitions": {
+      "types": "./capabilities/motion/transitions/index.d.mts",
+      "default": "./capabilities/motion/transitions/index.mjs"
+    },
+    "./patterns/header": {
+      "types": "./patterns/header/header.d.ts",
+      "default": "./patterns/header/header.mjs"
+    },
+    "./patterns/form": {
+      "types": "./patterns/form/form.runtime.d.ts",
+      "default": "./patterns/form/form.runtime.mjs"
+    },
+    "./patterns/search-dialog": {
+      "types": "./patterns/search-dialog/search-dialog.d.ts",
+      "default": "./patterns/search-dialog/search-dialog.mjs"
+    },
+    "./patterns/search-dialog/match": {
+      "types": "./patterns/search-dialog/search-dialog-match.d.mts",
+      "default": "./patterns/search-dialog/search-dialog-match.mjs"
+    },
+    "./patterns/lightbox": {
+      "types": "./patterns/lightbox/lightbox.d.ts",
+      "default": "./patterns/lightbox/lightbox.mjs"
+    },
+    "./patterns/carousel": {
+      "types": "./patterns/carousel/carousel.d.ts",
+      "default": "./patterns/carousel/carousel.mjs"
+    },
+    "./scss/*": {
+      "sass": "./scss/*",
+      "default": "./scss/*"
+    },
+    "./react": {
+      "types": "./packages/react-types/index.d.ts",
+      "default": "./packages/react/index.js"
+    },
+    "./react/*": {
+      "types": "./packages/react-types/*.d.ts",
+      "default": "./packages/react/*.js"
+    },
+    "./web-components": {
+      "types": "./packages/web-components/index.d.ts",
+      "default": "./packages/web-components/index.js"
+    },
+    "./web-components/*": {
+      "types": "./packages/web-components/*.d.ts",
+      "default": "./packages/web-components/*.js"
+    },
+    "./contracts/tokens": "./contracts/tokens.json",
+    "./contracts/components": "./contracts/components.json",
+    "./contracts/constraints": "./contracts/constraints.json",
+    "./contracts/taxonomy": "./contracts/taxonomy.json",
+    "./contracts/recommendations": "./contracts/recommendations.json",
+    "./contracts/media-scrim": "./contracts/media-scrim.json",
+    "./schemas/schema": "./schemas/schema.json",
+    "./schemas/recommendations": "./schemas/recommendations.schema.json",
+    "./icons/material-symbols/fonts/*": "./icons/material-symbols/fonts/*",
+    "./icons/brands/*": "./icons/brands/*",
+    "./assets/placeholders/*": "./assets/placeholders/*",
+    "./package.json": "./package.json",
+    "./contracts/patterns": "./contracts/patterns.json",
+    "./schemas/patterns": "./schemas/patterns.schema.json",
+    "./patterns/*/guide": "./patterns/*/*.guide.json",
+    "./patterns/header/examples/*": "./patterns/header/examples/*",
+    "./patterns/lightbox/examples/*": "./patterns/lightbox/examples/*",
+    "./contracts/motion": "./contracts/motion.json",
+    "./schemas/motion": "./schemas/motion.schema.json",
+    "./components/media": {
+      "types": "./components/media/media.d.mts",
+      "default": "./components/media/media.mjs"
+    },
+    "./patterns/gallery": {
+      "types": "./patterns/gallery/gallery.d.ts",
+      "default": "./patterns/gallery/gallery.mjs"
+    },
+    "./patterns/search": {
+      "types": "./patterns/search/search.d.ts",
+      "default": "./patterns/search/search.mjs"
+    },
+    "./patterns/selection-list": {
+      "types": "./patterns/selection-list/selection-list.d.ts",
+      "default": "./patterns/selection-list/selection-list.mjs"
+    }
+  },
+  "style": "./dist/nanaos.css",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss",
+    "packages/web-components/**/*.js"
+  ],
+  "scripts": {
+    "dev": "vite --config vite.config.js",
+    "build:dev": "npm run build:motion-policy && npm run build:size-context && sass --style=expanded src/index.scss generated/dist/nanaos.css",
+    "build:recipes": "node scripts/build-recipes.mjs",
+    "build:catalog": "sass --style=expanded --no-source-map catalog/assets/css/catalog.scss catalog/assets/css/catalog.css",
+    "build:catalog-site": "npm run build:catalog-data && npm run build:catalog && node scripts/build-catalog-site.mjs",
+    "build:catalog-pages": "node scripts/build-catalog-pages.mjs",
+    "build:catalog-data": "node scripts/build-catalog-data.mjs",
+    "build:motion-policy": "node scripts/build-motion-policy.mjs",
+    "build:size-context": "node scripts/build-size-context.mjs",
+    "build:package": "npm run build:recipes && npm run contracts && npm run build:catalog-data && npm run build:dev && node scripts/build-package.mjs && npm run build:elements",
+    "contracts": "node scripts/generate-contracts.mjs",
+    "tokens:sync": "node scripts/sync-color-primitives.mjs",
+    "icons:subset": "node scripts/build-icon-subset.mjs",
+    "icons:source": "node scripts/icons-source.mjs",
+    "icon:add": "node scripts/icon-add.mjs",
+    "prepack": "npm run build:package",
+    "audit:a11y": "node scripts/audit-accessibility.mjs",
+    "audit:contrast": "node scripts/check-contrast.mjs",
+    "audit:has": "node scripts/audit-has.mjs",
+    "audit:size-context": "node scripts/size-context-parity.mjs",
+    "audit": "npm run audit:a11y && npm run audit:contrast && npm run audit:has && npm run audit:size-context",
+    "test:brand": "node --test \"packages/brand/tests/*.test.mjs\"",
+    "test:react": "node scripts/test-react-children.mjs",
+    "test:react-hydration": "node scripts/test-react-hydration.mjs",
+    "test:icons": "node --test \"packages/icons/tests/*.test.mjs\"",
+    "test:scripts": "node --test \"scripts/*.test.mjs\"",
+    "test": "npm run test:brand && npm run test:icons && npm run test:scripts && npm run test:react && npm run test:react-hydration",
+    "build:elements": "node scripts/build-elements.mjs && node scripts/build-types.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.12.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "esbuild": "0.25.12",
+    "playwright-core": "1.64.1",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "sass": "^1.77.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19"
+  },
+  "dependencies": {
+    "fontverter": "^2.0.0",
+    "harfbuzzjs": "^0.10.3",
+    "highlight.js": "^11.11.1",
+    "lit": "^3.3.3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "packageManager": "npm@10.9.9"
+}

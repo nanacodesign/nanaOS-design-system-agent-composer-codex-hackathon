@@ -1,0 +1,1265 @@
+// =============================================================================
+// Table of Contents Component
+// In-page navigation for section and subsection anchors.
+// =============================================================================
+
+@use "../../capabilities/surface/container-style" as container-style;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/control-size" as control-size;
+@use "../../rules/focus-visible.rules" as focus;
+@use "../../rules/target-size.rules" as target;
+@use "../../capabilities/motion/sliding-indicator" as indicator;
+@use "../../capabilities/interaction/scroll-axis" as scroll-axis;
+@use "../../capabilities/size-context" as size-context;
+
+// Sizes. The size markers sit in :where() so every size rule keeps
+// the specificity of the rule it refines. Branches: explicit
+// `[data-size="N"]`, the omitted default 16 (also the base where style queries
+// are missing), and `@container style(--size-context: N)` for an omitted root.
+$toc-explicit: ':where([data-size="{size}"])';
+$toc-omitted: ':where(:not([data-size]))';
+
+@property --toc-current-translate-x {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --toc-current-translate-y {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --toc-current-scale-x {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --toc-current-scale-y {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@mixin toc-indicator(
+  $root,
+  $radius,
+  $current-background,
+  $current-border,
+  $hover: null,
+  $hover-background: var(--state-hover-background),
+  $hover-border: var(--border-width-1) solid transparent
+) {
+  @include indicator.dual-track-indicator(
+    $container: "#{$root} .table-of-contents__list",
+    $item: ".table-of-contents__link",
+    $current: ":is(.is-current, :target-current)",
+    $hover: $hover,
+    $current-scope: "--toc-current",
+    $hover-scope: "--toc-hover",
+    $current-style: (
+      background: $current-background,
+      border: $current-border,
+      border-radius: $radius,
+    ),
+    $hover-style: (
+      background: $hover-background,
+      background-clip: padding-box,
+      border: $hover-border,
+      border-radius: $radius,
+    )
+  );
+}
+
+// An omitted border-radius follows size (6/8/8); the rows, markers and
+// indicators of `--list-radius-size` read this one value.
+.table-of-contents {
+  @include size-context.branches($default: "16", $explicit: $toc-explicit, $omitted: $toc-omitted) using ($size) {
+    --_toc-row-radius: #{control-size.value($size, radius)};
+  }
+}
+
+.table-of-contents {
+  @include typography.body-16-style;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  inline-size: max-content;
+  max-inline-size: var(--container-full);
+  margin-inline-start: auto;
+  color: var(--foreground-dim1);
+}
+
+.table-of-contents__heading {
+  max-inline-size: var(--container-full);
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-12);
+  margin-block-end: var(--spacing-0);
+}
+
+.table-of-contents__heading.typography-composition {
+  max-inline-size: var(--container-full);
+}
+
+.table-of-contents .table-of-contents__list {
+  display: block;
+  inline-size: max-content;
+  max-inline-size: var(--container-full);
+}
+
+// The row track follows the container, not the widest row's max-content:
+// long labels wrap inside the frame instead of pushing rows past it. When
+// every row fits, the track equals the intrinsic width and nothing changes.
+.table-of-contents .table-of-contents__list > .list {
+  inline-size: max-content;
+  max-inline-size: var(--container-full);
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  // Adjacent hover and current fills stay visibly separate rows.
+  row-gap: var(--spacing-2);
+}
+
+// List's generic accessory defaults are intentionally top-aligned for wrapped
+// content. ToC rows are navigation targets, so their label and icons share one
+// optical centre and do not need the generic -4px nudge. Keep the full label
+// line box here: the shared Row Surface trims labels for compact row rhythm,
+// but that leaves descenders outside the painted box at this component seam.
+.table-of-contents .table-of-contents__link {
+  @include focus.enforce-focus-visible;
+  @include target.enforce-target-size;
+
+  position: relative;
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-full);
+  align-items: center;
+  border-radius: var(--border-radius-800);
+  text-decoration: none;
+  transition:
+    background-color var(--exit-200),
+    box-shadow var(--exit-200),
+    color var(--exit-200);
+}
+
+.table-of-contents .table-of-contents__link > .list__item-label {
+  align-self: center;
+  min-inline-size: var(--dimension-0);
+  text-box: normal;
+}
+
+.table-of-contents .table-of-contents__link > .list__item-icon.icon,
+.table-of-contents .table-of-contents__link > .list__item-end {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  transform: none;
+}
+
+.table-of-contents .table-of-contents__link > .list__item-icon.icon:first-child {
+  justify-self: start;
+}
+
+.table-of-contents .table-of-contents__link > :is(.list__item-icon.icon:last-child, .list__item-end) {
+  justify-self: end;
+}
+
+.table-of-contents--list-radius-0 .table-of-contents__link {
+  border-radius: var(--border-radius-0);
+}
+
+// Framed grouped corners on the rows themselves — covers the no-JS and
+// no-anchor fallbacks (the row's own hover/current fill) and keeps the focus
+// ring tracking the same shape as the marker.
+.table-of-contents--list-radius-0:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent) .table-of-contents__link:first-child {
+  border-start-start-radius: control-size.value("16", radius);
+  border-start-end-radius: control-size.value("16", radius);
+}
+
+.table-of-contents--list-radius-0:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent) .table-of-contents__link:last-child {
+  border-end-start-radius: control-size.value("16", radius);
+  border-end-end-radius: control-size.value("16", radius);
+}
+
+.table-of-contents--list-radius-8 .table-of-contents__link {
+  border-radius: var(--border-radius-8);
+}
+
+.table-of-contents--list-radius-size .table-of-contents__link {
+  border-radius: var(--_toc-row-radius);
+}
+
+.table-of-contents--list-radius-16 .table-of-contents__link {
+  border-radius: var(--border-radius-16);
+}
+
+.table-of-contents .table-of-contents__link:hover {
+  color: var(--foreground-default);
+}
+
+.table-of-contents .table-of-contents__page-title {
+  @include typography.title-16-style;
+
+  display: block;
+  color: var(--foreground-default);
+  font-weight: var(--font-weight-700);
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-12);
+  margin-block-end: var(--spacing-8);
+}
+
+.table-of-contents .table-of-contents__link:is(.is-current, :target-current) {
+  color: var(--foreground-default);
+}
+
+.table-of-contents .table-of-contents__link:is(.is-current, :target-current, [aria-current="location"]) > .list__item-label {
+  font-weight: var(--font-weight-600);
+}
+
+.table-of-contents--list-item-surface-filled .table-of-contents__link {
+  background: transparent;
+}
+
+// Unselected rows stay transparent; current and hover share one quiet
+// interaction background so selection does not become a darker visual tier.
+// Brand uses the same rule: its scope swaps the state token.
+.table-of-contents--list-item-surface-filled .table-of-contents__link:is(:hover, :focus-visible, :active, .is-hover, .is-current, :target-current, .is-active, [aria-current]) {
+  background: var(--state-hover-background);
+}
+
+.table-of-contents:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent) .table-of-contents__link:is(.is-current, :target-current) {
+  box-shadow: inset 0 0 0 var(--border-width-1) var(--border-a60);
+}
+
+:is(.table-of-contents--list-item-surface-filled) .table-of-contents__link:is(.is-current, :target-current) {
+  box-shadow: none;
+}
+
+// Outlined stays an outline at every row radius, including the framed square
+// variant. The selected surface and the hover/focus preview are separate
+// borders, so neither state is mistaken for Filled.
+.table-of-contents--list-radius-0:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent, .table-of-contents--appearance-brand) .table-of-contents__link:is(.is-current, :target-current) {
+  box-shadow: inset 0 0 0 var(--border-width-1) var(--border-a60);
+  background: transparent;
+}
+
+:is(.table-of-contents--list-item-surface-transparent) .table-of-contents__link {
+  box-shadow: none;
+  background: transparent;
+
+  &,
+  .list__item-label,
+  .list__item-icon.icon,
+  .list__item-end {
+    // a11y-contrast: Text treatment deliberately uses dim3 for resting rows;
+    // every interactive or current state below restores the default foreground.
+    color: var(--foreground-dim3);
+  }
+}
+
+:is(.table-of-contents--list-item-surface-transparent) .table-of-contents__link:is(.is-current, :target-current, [aria-current], :hover, :focus-visible, :active, .is-hover, .is-active) {
+  box-shadow: none;
+  background: transparent;
+  color: var(--foreground-default);
+
+  &,
+  .list__item-label,
+  .list__item-icon.icon,
+  .list__item-end {
+    color: var(--foreground-default);
+  }
+}
+
+.table-of-contents:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent) .table-of-contents__link:is(:hover, :focus-visible, :active, .is-hover, .is-active) {
+  box-shadow: inset 0 0 0 var(--border-width-1) var(--border-a60);
+  background: transparent;
+}
+
+.table-of-contents.table-of-contents--appearance-brand:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent) .table-of-contents__link:is(:hover, :focus-visible, :active, .is-hover, .is-active, .is-current, :target-current, [aria-current]) {
+  box-shadow: inset 0 0 0 var(--border-width-1) var(--brand-color-primary);
+  background: transparent;
+}
+
+// Keep the shared three-level Emphasis mapping across every ToC row treatment.
+// Restrict the mapping to resting rows so List's interaction/current selectors
+// keep control of those states. Child selectors cover independently painted
+// labels and icons at the composition boundary.
+@mixin toc-list-emphasis($value, $foreground) {
+  .table-of-contents .table-of-contents__list[emphasis="#{$value}"] > .list > .list__item:not(:hover, :focus, :active, .is-current, :target-current, .is-hover, .is-active, [data-highlighted], [aria-current]),
+  .table-of-contents .table-of-contents__list > .list[data-emphasis="#{$value}"] > .list__item:not(:hover, :focus, :active, .is-current, :target-current, .is-hover, .is-active, [data-highlighted], [aria-current]),
+  .table-of-contents .table-of-contents__list[emphasis="#{$value}"] > .list > .list__item:not(:hover, :focus, :active, .is-current, :target-current, .is-hover, .is-active, [data-highlighted], [aria-current]) > :is(.list__item-label, .list__item-icon, .list__item-end, [data-content-slot], [data-list-content-slot]),
+  .table-of-contents .table-of-contents__list > .list[data-emphasis="#{$value}"] > .list__item:not(:hover, :focus, :active, .is-current, :target-current, .is-hover, .is-active, [data-highlighted], [aria-current]) > :is(.list__item-label, .list__item-icon, .list__item-end, [data-content-slot], [data-list-content-slot]) {
+    color: $foreground;
+  }
+}
+
+@include toc-list-emphasis("base", var(--foreground-default));
+@include toc-list-emphasis("dim1", var(--foreground-dim1));
+@include toc-list-emphasis("dim2", var(--foreground-dim2));
+// a11y-contrast: dim3 is the explicit quietest public ToC resting emphasis;
+// interaction and current selectors retain the stronger foreground.
+@include toc-list-emphasis("dim3", var(--foreground-dim3));
+
+.table-of-contents .table-of-contents__list .table-of-contents__link:is(:hover, :focus, :focus-visible, :active, .is-hover, .is-active, [data-highlighted], .is-current, :target-current, [aria-current]) {
+  color: var(--foreground-default);
+}
+
+.table-of-contents.table-of-contents--appearance-brand .table-of-contents__link:is(:hover, :focus, :focus-visible, :active, .is-hover, .is-active, [data-highlighted], .is-current, :target-current, [aria-current]) {
+  color: var(--brand-color-ink);
+}
+
+.table-of-contents .table-of-contents__link:is(:hover, :focus, :focus-visible, :active, .is-hover, .is-active, [data-highlighted], .is-current, :target-current, [aria-current]) > :is(.list__item-label, .list__item-icon.icon, .list__item-end) {
+  color: var(--foreground-default);
+}
+
+.table-of-contents .table-of-contents__list .table-of-contents__link:is(:hover, :focus-visible, .is-hover, .is-current, :target-current, [aria-current]) > :is(.list__item-label, .list__item-icon.icon, .list__item-end) {
+  color: var(--foreground-default);
+}
+
+.table-of-contents.table-of-contents--appearance-brand .table-of-contents__link:is(:hover, :focus, :focus-visible, :active, .is-hover, .is-active, [data-highlighted], .is-current, :target-current, [aria-current]) > :is(.list__item-label, .list__item-icon.icon, .list__item-end) {
+  color: var(--brand-color-ink);
+}
+
+.table-of-contents.table-of-contents--appearance-brand.table-of-contents--list-item-surface-filled .table-of-contents__link:is(:hover, :focus, :focus-visible, :active, .is-hover, .is-active, [data-highlighted], .is-current, :target-current, [aria-current]) > :is(.list__item-label, .list__item-icon.icon, .list__item-end) {
+  color: var(--brand-color-ink);
+}
+
+// Sub-rows keep hugging their label, but shrink-to-fit inside the indented
+// track so the indent can never push them past the List frame.
+.table-of-contents .table-of-contents__link-sub {
+  inline-size: auto;
+  max-inline-size: var(--container-full);
+  justify-self: start;
+  margin-inline-start: var(--spacing-32);
+  padding-inline-start: var(--spacing-16);
+}
+
+@mixin toc-themed-indicators(
+  $root,
+  $hover-background,
+  $current-background: transparent,
+  $current-border: var(--border-width-1) solid var(--border-a60),
+  $outlined-hover-background: transparent,
+  $outlined-hover-border: var(--border-width-1) solid var(--border-a60),
+  $filled-hover-background: $hover-background,
+  $filled-hover-border: var(--border-width-1) solid transparent,
+  // Framed mode keeps the same outlined current treatment at radius 0. Markers
+  // are square here; grouped corner rounding (first row top, last row bottom)
+  // lives with the marker rules below.
+  $framed-current-background: $current-background,
+  $framed-current-border: $current-border
+) {
+  @include toc-indicator(
+    "#{$root}:not(.table-of-contents--list-item-surface-filled):not(.table-of-contents--list-item-surface-transparent):not(.table-of-contents--list-radius-0):not(.table-of-contents--list-radius-size):not(.table-of-contents--list-radius-8):not(.table-of-contents--list-radius-16):not(.table-of-contents--no-animation)",
+    var(--border-radius-800),
+    $current-background,
+    $current-border,
+    ":is(:hover, :focus-visible, :active)",
+    $outlined-hover-background,
+    $outlined-hover-border
+  );
+
+  @include toc-indicator(
+    "#{$root}:not(.table-of-contents--list-item-surface-filled):not(.table-of-contents--list-item-surface-transparent).table-of-contents--list-radius-8:not(.table-of-contents--no-animation)",
+    var(--border-radius-8),
+    $current-background,
+    $current-border,
+    ":is(:hover, :focus-visible, :active)",
+    $outlined-hover-background,
+    $outlined-hover-border
+  );
+
+  @include toc-indicator(
+    "#{$root}:not(.table-of-contents--list-item-surface-filled):not(.table-of-contents--list-item-surface-transparent).table-of-contents--list-radius-size:not(.table-of-contents--no-animation)",
+    var(--_toc-row-radius),
+    $current-background,
+    $current-border,
+    ":is(:hover, :focus-visible, :active)",
+    $outlined-hover-background,
+    $outlined-hover-border
+  );
+
+  @include toc-indicator(
+    "#{$root}:not(.table-of-contents--list-item-surface-filled):not(.table-of-contents--list-item-surface-transparent).table-of-contents--list-radius-16:not(.table-of-contents--no-animation)",
+    var(--border-radius-16),
+    $current-background,
+    $current-border,
+    ":is(:hover, :focus-visible, :active)",
+    $outlined-hover-background,
+    $outlined-hover-border
+  );
+
+  @include toc-indicator(
+    "#{$root}:not(.table-of-contents--list-item-surface-filled):not(.table-of-contents--list-item-surface-transparent).table-of-contents--list-radius-0:not(.table-of-contents--no-animation)",
+    var(--border-radius-0),
+    $framed-current-background,
+    $framed-current-border,
+    ":is(:hover, :focus-visible, :active)",
+    $outlined-hover-background,
+    $outlined-hover-border
+  );
+
+  @include toc-indicator(
+    "#{$root}:is(.table-of-contents--list-item-surface-filled):not(.table-of-contents--list-radius-0):not(.table-of-contents--list-radius-size):not(.table-of-contents--list-radius-8):not(.table-of-contents--list-radius-16):not(.table-of-contents--no-animation)",
+    var(--border-radius-800),
+    $filled-hover-background,
+    var(--border-width-1) solid transparent,
+    ":is(:hover, :focus-visible, :active)",
+    $filled-hover-background,
+    $filled-hover-border
+  );
+
+  @include toc-indicator(
+    "#{$root}:is(.table-of-contents--list-item-surface-filled).table-of-contents--list-radius-8:not(.table-of-contents--no-animation)",
+    var(--border-radius-8),
+    $filled-hover-background,
+    var(--border-width-1) solid transparent,
+    ":is(:hover, :focus-visible, :active)",
+    $filled-hover-background,
+    $filled-hover-border
+  );
+
+  @include toc-indicator(
+    "#{$root}:is(.table-of-contents--list-item-surface-filled).table-of-contents--list-radius-size:not(.table-of-contents--no-animation)",
+    var(--_toc-row-radius),
+    $filled-hover-background,
+    var(--border-width-1) solid transparent,
+    ":is(:hover, :focus-visible, :active)",
+    $filled-hover-background,
+    $filled-hover-border
+  );
+
+  @include toc-indicator(
+    "#{$root}:is(.table-of-contents--list-item-surface-filled).table-of-contents--list-radius-16:not(.table-of-contents--no-animation)",
+    var(--border-radius-16),
+    $filled-hover-background,
+    var(--border-width-1) solid transparent,
+    ":is(:hover, :focus-visible, :active)",
+    $filled-hover-background,
+    $filled-hover-border
+  );
+
+  @include toc-indicator(
+    "#{$root}:is(.table-of-contents--list-item-surface-filled).table-of-contents--list-radius-0:not(.table-of-contents--no-animation)",
+    var(--border-radius-0),
+    $filled-hover-background,
+    var(--border-width-1) solid transparent,
+    ":is(:hover, :focus-visible, :active)",
+    $filled-hover-background,
+    $filled-hover-border
+  );
+}
+
+@include toc-themed-indicators(
+  ".table-of-contents:not(.table-of-contents--mode-rail, .table-of-contents--appearance-brand)",
+  var(--state-hover-background),
+  $framed-current-background: transparent,
+  $framed-current-border: var(--border-width-1) solid var(--border-a60)
+);
+@include toc-themed-indicators(
+  ".table-of-contents.table-of-contents--appearance-brand:not(.table-of-contents--mode-rail)",
+  var(--state-hover-background),
+  $current-background: transparent,
+  $current-border: var(--border-width-1) solid var(--brand-color-primary),
+  $outlined-hover-background: transparent,
+  $outlined-hover-border: var(--border-width-1) solid var(--brand-color-primary),
+  $filled-hover-background: var(--state-hover-background)
+);
+
+@supports (
+  (anchor-name: --toc-current) and
+  (position-anchor: --toc-current) and
+  (left: anchor(left)) and
+  (width: anchor-size(width))
+) {
+.table-of-contents:not(.table-of-contents--mode-rail, .table-of-contents--no-animation, .table-of-contents--list-item-surface-transparent) .table-of-contents__link:is(.is-current, :target-current),
+.table-of-contents:not(.table-of-contents--mode-rail, .table-of-contents--no-animation) .table-of-contents__link:is(:hover, :focus-visible) {
+    box-shadow: none;
+    background: transparent;
+  }
+}
+
+.table-of-contents:not(.table-of-contents--mode-rail, .table-of-contents--no-animation, .table-of-contents--list-item-surface-transparent) .table-of-contents__list[data-toc-current-marker] {
+  position: relative;
+}
+
+.table-of-contents:not(.table-of-contents--mode-rail, .table-of-contents--no-animation, .table-of-contents--list-item-surface-transparent) .table-of-contents__list[data-toc-current-marker]::before {
+  content: "";
+  position: absolute;
+  position-anchor: auto !important;
+  inset-inline: var(--toc-current-x) auto !important;
+  inset-block-start: var(--toc-current-y) !important;
+  inline-size: var(--toc-current-width) !important;
+  block-size: var(--toc-current-height) !important;
+  pointer-events: none;
+  opacity: 1;
+  z-index: 0;
+  transform: translate3d(var(--toc-current-translate-x), var(--toc-current-translate-y), 0) scale(var(--toc-current-scale-x), var(--toc-current-scale-y));
+  transform-origin: 0 0;
+  // The FLIP inputs are custom properties, but the compositor animates the
+  // computed transform itself: interpolating the registered properties would
+  // recompose the transform on the main thread every frame.
+  transition:
+    transform var(--enter-200),
+    border-radius var(--enter-200),
+    opacity var(--enter-200) !important;
+}
+
+.table-of-contents:not(.table-of-contents--mode-rail, .table-of-contents--no-animation, .table-of-contents--list-item-surface-transparent) .table-of-contents__list[data-toc-current-marker] .table-of-contents__link {
+  position: relative;
+  z-index: 1;
+}
+
+.table-of-contents:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent) .table-of-contents__list[data-toc-current-marker]::before {
+  border: var(--border-width-1) solid var(--border-a60);
+  border-radius: var(--border-radius-800);
+  background: transparent;
+}
+
+.table-of-contents:not(.table-of-contents--mode-rail, .table-of-contents--no-animation, .table-of-contents--list-item-surface-transparent) .table-of-contents__list[data-toc-current-jump]::before {
+  transition: none !important;
+}
+
+.table-of-contents--list-radius-8:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent) .table-of-contents__list[data-toc-current-marker]::before {
+  border-radius: var(--border-radius-8);
+}
+
+.table-of-contents--list-radius-size:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent) .table-of-contents__list[data-toc-current-marker]::before {
+  border-radius: var(--_toc-row-radius);
+}
+
+.table-of-contents--list-radius-16:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent) .table-of-contents__list[data-toc-current-marker]::before {
+  border-radius: var(--border-radius-16);
+}
+
+// The square radius still belongs to the row marker, while its outlined paint
+// remains transparent. Framing the group must not change the surface axis.
+.table-of-contents--list-radius-0:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent) .table-of-contents__list[data-toc-current-marker]::before {
+  border-radius: var(--border-radius-0);
+}
+
+.table-of-contents--list-radius-0:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent, .table-of-contents--appearance-brand) .table-of-contents__list[data-toc-current-marker]::before {
+  border: var(--border-width-1) solid var(--border-a60);
+  background: transparent;
+}
+
+.table-of-contents.table-of-contents--appearance-brand:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent) .table-of-contents__list[data-toc-current-marker]::before {
+  border: var(--border-width-1) solid var(--brand-color-primary);
+  background: transparent;
+}
+
+:is(.table-of-contents--list-item-surface-filled):not(.table-of-contents--mode-rail) .table-of-contents__list[data-toc-current-marker]::before {
+  border: var(--border-width-1) solid transparent;
+  border-radius: var(--border-radius-800);
+  background: var(--state-hover-background);
+}
+
+:is(.table-of-contents--list-item-surface-filled).table-of-contents--list-radius-8:not(.table-of-contents--mode-rail) .table-of-contents__list[data-toc-current-marker]::before {
+  border-radius: var(--border-radius-8);
+}
+
+:is(.table-of-contents--list-item-surface-filled).table-of-contents--list-radius-size:not(.table-of-contents--mode-rail) .table-of-contents__list[data-toc-current-marker]::before {
+  border-radius: var(--_toc-row-radius);
+}
+
+:is(.table-of-contents--list-item-surface-filled).table-of-contents--list-radius-16:not(.table-of-contents--mode-rail) .table-of-contents__list[data-toc-current-marker]::before {
+  border-radius: var(--border-radius-16);
+}
+
+:is(.table-of-contents--list-item-surface-filled).table-of-contents--list-radius-0:not(.table-of-contents--mode-rail) .table-of-contents__list[data-toc-current-marker]::before {
+  border-radius: var(--border-radius-0);
+}
+
+.table-of-contents.table-of-contents--appearance-brand.table-of-contents--list-item-surface-filled:not(.table-of-contents--mode-rail) .table-of-contents__list[data-toc-current-marker]::before {
+  border: var(--border-width-1) solid transparent;
+  background: var(--state-hover-background);
+}
+
+.table-of-contents:not(.table-of-contents--mode-rail, .table-of-contents--no-animation, .table-of-contents--list-item-surface-transparent) .table-of-contents__list[data-toc-current-marker] .table-of-contents__link:is(.is-current, :target-current) {
+  box-shadow: none;
+  background: transparent;
+}
+
+// Framed grouped corners: inside the outlined frame the markers behave like an
+// iOS grouped list — the first row rounds only its top corners, the last row
+// only its bottom corners, and middle rows stay square — so the outline hugs
+// the frame's size-based corners instead of poking past them. Keyed per marker to the
+// row it tracks: ::before follows the current row, ::after the hovered or
+// focused row. The radius is part of the marker transition, so a marker
+// leaving an end row morphs square on the same clock as the slide. Brand and
+// neutral share the geometry; paint stays per-appearance. The :has() argument
+// includes .list__item (always present on these rows) so the rule outranks
+// every indicator-mixin emission, the brand variant included.
+.table-of-contents.table-of-contents--list-radius-0:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent, .table-of-contents--no-animation) .table-of-contents__list:has(.table-of-contents__link.list__item:is(.is-current, :target-current):first-child)::before {
+  border-start-start-radius: control-size.value("16", radius);
+  border-start-end-radius: control-size.value("16", radius);
+}
+
+.table-of-contents.table-of-contents--list-radius-0:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent, .table-of-contents--no-animation) .table-of-contents__list:has(.table-of-contents__link.list__item:is(.is-current, :target-current):last-child)::before {
+  border-end-start-radius: control-size.value("16", radius);
+  border-end-end-radius: control-size.value("16", radius);
+}
+
+.table-of-contents.table-of-contents--list-radius-0:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent, .table-of-contents--no-animation) .table-of-contents__list:has(.table-of-contents__link.list__item:is(:hover, :focus-visible):first-child)::after {
+  border-start-start-radius: control-size.value("16", radius);
+  border-start-end-radius: control-size.value("16", radius);
+}
+
+.table-of-contents.table-of-contents--list-radius-0:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent, .table-of-contents--no-animation) .table-of-contents__list:has(.table-of-contents__link.list__item:is(:hover, :focus-visible):last-child)::after {
+  border-end-start-radius: control-size.value("16", radius);
+  border-end-end-radius: control-size.value("16", radius);
+}
+
+.table-of-contents--no-animation .table-of-contents__link {
+  transition: none;
+}
+
+// Keep the navigation links separate from the compact disclosure rail. The
+// decorative ticks share one accessible target; opening never moves or hides it.
+.table-of-contents__panel,
+.table-of-contents__heading-slot {
+  display: contents;
+}
+
+.table-of-contents__heading-slot[hidden],
+.table-of-contents__rail[hidden],
+.table-of-contents__panel[hidden],
+.table-of-contents__preview[hidden],
+.table-of-contents__list[hidden] {
+  display: none;
+}
+
+.table-of-contents .table-of-contents__list.list,
+.table-of-contents .table-of-contents__list > .list {
+  padding: var(--spacing-8);
+  border-radius: var(--border-radius-0);
+  overflow: visible;
+}
+
+.table-of-contents .table-of-contents__list > .list:is([data-container-surface="outlined"], [data-container-surface="elevated"]) {
+  border-radius: control-size.value("16", radius);
+}
+
+@each $surface in ("outlined", "elevated", "transparent") {
+  .table-of-contents--surface-#{$surface} .table-of-contents__list > .list {
+    @include container-style.treatment($surface);
+
+    border-radius: control-size.value("16", radius);
+  }
+}
+
+n-table-of-contents:has(> .table-of-contents--mode-rail) {
+  display: block;
+  inline-size: var(--container-full);
+}
+
+// An anchored content rail narrows to the margin beside the text: the
+// positioner writes --toc-available-inline-size and hides the rail when the
+// margin cannot hold its resting tick column.
+.table-of-contents--mode-rail {
+  position: relative;
+  display: block;
+  inline-size: min(var(--container-96), var(--toc-available-inline-size, var(--container-96)));
+  max-inline-size: var(--container-full);
+  margin-inline-start: auto;
+  overflow: visible;
+  padding: var(--spacing-0);
+  border: none;
+  background: transparent;
+}
+
+.table-of-contents--mode-rail.table-of-contents--side-left {
+  margin-inline-start: var(--spacing-0);
+  margin-inline-end: auto;
+}
+
+// Extend the open panel's hover area across the full rail column. Painting
+// this before the rail keeps its disclosure and tick links above the bridge.
+.table-of-contents--mode-rail[data-rail-open]::before {
+  content: "";
+  position: absolute;
+  inset-inline: var(--spacing-0);
+  inset-block-start: var(--_toc-panel-top, var(--spacing-0));
+  block-size: var(--_toc-panel-height, var(--dimension-0));
+}
+
+.table-of-contents--position-fixed {
+  position: fixed;
+  z-index: var(--z-overlay);
+  inset: auto;
+  margin: var(--spacing-0);
+  max-block-size: var(--toc-available-height, var(--container-100dvh));
+}
+
+// An anchored rail or List is promoted to the top layer to escape an
+// ancestor's clipping and transformed containing blocks, and the top layer
+// paints above every sheet, whatever its z-index. A Dialog or Drawer shows
+// above the page (z-modal over z-overlay), so while one is open the rail steps
+// out of sight instead of painting over it. The document says once
+// that a sheet is open, as a value on itself, and the rail reads that value:
+// a `:has()` on the root that styled the rail made every element added to or
+// removed from the page a restyle of the whole page.
+:root:has(:is(.dialog-popup, .drawer-popup)[data-open]) {
+  --_toc-sheet: open;
+}
+
+@container style(--_toc-sheet: open) {
+  .table-of-contents--position-fixed {
+    visibility: hidden;
+  }
+}
+
+// An anchored List (mode=list with position) stays beside its reference while
+// the page scrolls. It narrows to the measured space beside the content, and
+// only a List taller than the visible area scrolls inside that area.
+.table-of-contents--position-fixed:not(.table-of-contents--mode-rail) {
+  // The anchored nav is promoted with popover="manual"; drop the UA popover
+  // frame so only the List's own container surface paints.
+  padding: var(--spacing-0);
+  border: none;
+  background: transparent;
+  color: var(--foreground-dim1);
+  overflow: visible;
+  inline-size: max-content;
+  max-inline-size: min(var(--container-320), var(--toc-available-inline-size, var(--container-full)));
+}
+
+.table-of-contents--position-fixed:not(.table-of-contents--mode-rail) .table-of-contents__list > .list {
+  max-block-size: var(--toc-available-height, var(--container-100dvh));
+  @include scroll-axis.block;
+  overscroll-behavior: contain;
+}
+
+.table-of-contents[data-toc-anchor-hidden] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+// position=sticky keeps the navigation in the page flow beside its content
+// and holds the host at the block start of its scrolling region, below the
+// region's scroll-padding-top (the runtime writes --_toc-sticky-start). It
+// aligns to the start of its line, or a stretching flex or grid parent would
+// hold it still. Where the content wraps under it (data-toc-stacked) it stays
+// in normal flow, so it never covers the content.
+n-table-of-contents:has(> .table-of-contents--position-sticky:not([data-toc-stacked])) {
+  position: sticky;
+  inset-block-start: var(--_toc-sticky-start, var(--spacing-0));
+  align-self: start;
+}
+
+// Never taller than the visible part of the region: the measured
+// --toc-available-height caps the List, which then scrolls inside itself.
+.table-of-contents--position-sticky:not([data-toc-stacked]) .table-of-contents__list > .list {
+  max-block-size: var(--toc-available-height, var(--container-100dvh));
+  @include scroll-axis.block;
+  overscroll-behavior: contain;
+}
+
+// The rail keeps its compact footprint. Its disclosure button fills the rail
+// behind the tick links: keyboard, assistive technology, and a tap use the
+// button, while fine pointers reach the section link painted above it. A
+// finger that slides along the rail scrubs it like a hovering pointer,
+// so the rail does not hand that slide to the page as a scroll.
+.table-of-contents--mode-rail .table-of-contents__rail {
+  touch-action: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  inline-size: min(var(--container-96), var(--toc-available-inline-size, var(--container-96)));
+  min-block-size: var(--container-96);
+  max-block-size: var(--toc-available-height, var(--container-100dvh));
+  padding: var(--spacing-0);
+  margin: var(--spacing-0);
+  border: none;
+  border-radius: control-size.value("16", radius);
+  background: transparent;
+  color: var(--foreground-default);
+}
+
+.table-of-contents--mode-rail .table-of-contents__rail-toggle {
+  @include focus.enforce-focus-visible;
+  @include target.enforce-target-size;
+
+  position: absolute;
+  inset: var(--spacing-0);
+  padding: var(--spacing-0);
+  margin: var(--spacing-0);
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.table-of-contents--side-left .table-of-contents__rail {
+  justify-content: flex-start;
+}
+
+.table-of-contents__ticks {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  inline-size: var(--container-full);
+  max-block-size: var(--toc-available-height, var(--container-100dvh));
+  overflow: hidden;
+  // Only the tick links take pointer input; the rest of the rail reaches the
+  // disclosure button underneath.
+  pointer-events: none;
+}
+
+.table-of-contents--side-left .table-of-contents__ticks {
+  align-items: flex-start;
+}
+
+// Content positions sit beside the text, so their ticks face the content edge.
+.table-of-contents--position-content-right .table-of-contents__rail {
+  justify-content: flex-start;
+}
+
+.table-of-contents--position-content-right .table-of-contents__ticks {
+  align-items: flex-start;
+}
+
+.table-of-contents--position-content-left .table-of-contents__rail {
+  justify-content: flex-end;
+}
+
+.table-of-contents--position-content-left .table-of-contents__ticks {
+  align-items: flex-end;
+}
+
+// Each tick link spans the rail width and half of the former 12px gap on
+// either side of its 6px mark, so the visible pitch stays 18px while every
+// pixel of the tick column belongs to exactly one section.
+.table-of-contents__tick {
+  display: flex;
+  flex: none;
+  inline-size: var(--container-full);
+  padding-block: var(--spacing-6);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.table-of-contents__ticks .table-of-contents__tick {
+  justify-content: flex-end;
+}
+
+.table-of-contents--side-left .table-of-contents__tick,
+.table-of-contents--position-content-right .table-of-contents__tick {
+  justify-content: flex-start;
+}
+
+.table-of-contents--position-content-left .table-of-contents__tick {
+  justify-content: flex-end;
+}
+
+.table-of-contents__tick-mark {
+  display: block;
+  flex: none;
+  inline-size: var(--_toc-tick-width, var(--spacing-24));
+  block-size: var(--spacing-6);
+  border-radius: var(--border-radius-800);
+  // a11y-contrast: user-selected decorative overview markers; the rail
+  // disclosure and full-size navigation carry accessible interaction meaning.
+  background: var(--foreground-dim6);
+  opacity: 1;
+  transition: inline-size var(--enter-150), background-color var(--enter-150);
+}
+
+.table-of-contents__tick.is-current .table-of-contents__tick-mark {
+  // a11y-contrast: non-text current marker also differs in width.
+  background: var(--foreground-dim4);
+}
+
+.table-of-contents__tick.is-pointed .table-of-contents__tick-mark {
+  // a11y-contrast: non-text preview marker also differs in width.
+  background: var(--foreground-dim4);
+}
+
+// Without hover, the rail is a disclosure: taps reach the button and the
+// opened List rows carry section navigation at full target size.
+@media (hover: none) {
+  .table-of-contents__ticks .table-of-contents__tick {
+    pointer-events: none;
+  }
+}
+
+.table-of-contents--mode-rail .table-of-contents__panel:not([hidden]) {
+  display: block;
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 100%;
+  inline-size: min(var(--container-320), var(--toc-available-width, var(--container-80vw)));
+  padding-inline-end: var(--spacing-8);
+  translate: 0 -50%;
+  z-index: var(--z-overlay);
+  transition: opacity var(--overlay-enter-150);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+// The runtime measures the explored tick and row and writes the aligned top.
+// Without the runtime the centred position above remains the fallback.
+.table-of-contents--mode-rail .table-of-contents__panel[data-panel-placed]:not([hidden]) {
+  inset-block-start: var(--_toc-panel-top);
+  translate: none;
+}
+
+.table-of-contents--mode-rail.table-of-contents--side-left .table-of-contents__panel {
+  inset-inline-end: auto;
+  inset-inline-start: 100%;
+  padding-inline-end: var(--spacing-0);
+  padding-inline-start: var(--spacing-8);
+}
+
+// Anchored rails choose the panel side at runtime (see panelSide): content
+// rails open outward into the margin, viewport rails open inward.
+.table-of-contents--mode-rail[data-panel-side="right"] .table-of-contents__panel {
+  inset-inline-start: 100%;
+  inset-inline-end: auto;
+  padding-inline-start: var(--spacing-8);
+  padding-inline-end: var(--spacing-0);
+}
+
+.table-of-contents--mode-rail[data-panel-side="left"] .table-of-contents__panel {
+  inset-inline-start: auto;
+  inset-inline-end: 100%;
+  padding-inline-start: var(--spacing-0);
+  padding-inline-end: var(--spacing-8);
+}
+
+.table-of-contents--mode-rail .table-of-contents__panel[data-panel="single"] {
+  inline-size: max-content;
+  max-inline-size: min(var(--container-320), var(--toc-available-width, var(--container-80vw)));
+}
+
+.table-of-contents--mode-rail .table-of-contents__preview {
+  @include typography.body-14-style;
+  @include container-style.treatment("elevated");
+
+  padding: var(--spacing-8) var(--spacing-12);
+  border-radius: control-size.value("16", radius);
+  color: var(--foreground-default);
+  overflow-wrap: anywhere;
+  max-block-size: var(--toc-available-height, var(--container-80dvh));
+  @include scroll-axis.block;
+}
+
+.table-of-contents.table-of-contents--mode-rail .table-of-contents__list {
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-full);
+}
+
+// All sections render at their natural height. The only bound is the visible
+// area itself: when the complete List is taller than it, the runtime marks
+// the panel and the List scrolls inside that area, aligned to the explored row.
+.table-of-contents.table-of-contents--mode-rail .table-of-contents__list > .list {
+  inline-size: var(--container-full);
+  max-inline-size: var(--container-full);
+  grid-template-columns: minmax(0, var(--track-1fr));
+}
+
+.table-of-contents.table-of-contents--mode-rail .table-of-contents__panel[data-panel-overflow] .table-of-contents__list > .list {
+  max-block-size: var(--_toc-panel-list-max);
+  @include scroll-axis.block;
+  overscroll-behavior: contain;
+}
+
+// List hierarchy belongs inside the panel and cannot influence the rail track.
+.table-of-contents--mode-rail .table-of-contents__list > .list > .table-of-contents__link {
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  margin-inline-start: var(--spacing-0);
+}
+
+// A sub-row indents its label inside the full-width row, so its hover fill
+// still spans the panel: the label starts 32 past the section titles, the same
+// indent the inline list gives a sub-row with its margin.
+.table-of-contents--mode-rail .table-of-contents__list > .list > .table-of-contents__link-sub {
+  padding-inline-start: var(--spacing-48);
+}
+
+.table-of-contents--mode-rail .list__item-label {
+  min-inline-size: var(--dimension-0);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+
+// Preserve the outlined row treatment in the separate rail panel.
+.table-of-contents--mode-rail:not(.table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent) .table-of-contents__link:is(:hover, :focus-visible, .is-current, [aria-current="location"]) {
+  box-shadow: inset 0 0 0 var(--border-width-1) var(--border-a60);
+  background: transparent;
+}
+
+.table-of-contents--mode-rail.table-of-contents--appearance-brand:not(.table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent) .table-of-contents__link:is(:hover, :focus-visible, .is-current, [aria-current="location"]) {
+  box-shadow: inset 0 0 0 var(--border-width-1) var(--brand-color-primary);
+}
+
+.table-of-contents--no-animation .table-of-contents__tick-mark,
+.table-of-contents--no-animation .table-of-contents__panel {
+  transition: none;
+}
+
+n-table-of-contents:not(.hydrated) {
+  visibility: hidden;
+}
+
+// The owned frame follows size; explicit row radii remain an independent axis.
+:where(.table-of-contents) {
+  @include size-context.branches($default: "16", $explicit: $toc-explicit, $omitted: $toc-omitted) using ($size) {
+    &.table-of-contents--list-radius-0:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent) .table-of-contents__link:first-child {
+      border-start-start-radius: control-size.value($size, radius);
+      border-start-end-radius: control-size.value($size, radius);
+    }
+
+    &.table-of-contents--list-radius-0:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent) .table-of-contents__link:last-child {
+      border-end-start-radius: control-size.value($size, radius);
+      border-end-end-radius: control-size.value($size, radius);
+    }
+
+    &.table-of-contents.table-of-contents--list-radius-0:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent, .table-of-contents--no-animation) .table-of-contents__list:has(.table-of-contents__link.list__item:is(.is-current, :target-current):first-child)::before {
+      border-start-start-radius: control-size.value($size, radius);
+      border-start-end-radius: control-size.value($size, radius);
+    }
+
+    &.table-of-contents.table-of-contents--list-radius-0:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent, .table-of-contents--no-animation) .table-of-contents__list:has(.table-of-contents__link.list__item:is(.is-current, :target-current):last-child)::before {
+      border-end-start-radius: control-size.value($size, radius);
+      border-end-end-radius: control-size.value($size, radius);
+    }
+
+    &.table-of-contents.table-of-contents--list-radius-0:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent, .table-of-contents--no-animation) .table-of-contents__list:has(.table-of-contents__link.list__item:is(:hover, :focus-visible):first-child)::after {
+      border-start-start-radius: control-size.value($size, radius);
+      border-start-end-radius: control-size.value($size, radius);
+    }
+
+    &.table-of-contents.table-of-contents--list-radius-0:not(.table-of-contents--mode-rail, .table-of-contents--list-item-surface-filled, .table-of-contents--list-item-surface-transparent, .table-of-contents--no-animation) .table-of-contents__list:has(.table-of-contents__link.list__item:is(:hover, :focus-visible):last-child)::after {
+      border-end-start-radius: control-size.value($size, radius);
+      border-end-end-radius: control-size.value($size, radius);
+    }
+
+    &.table-of-contents .table-of-contents__list > .list:is([data-container-surface="outlined"], [data-container-surface="elevated"]) {
+      border-radius: control-size.value($size, radius);
+    }
+
+    &.table-of-contents--mode-rail .table-of-contents__rail {
+      border-radius: control-size.value($size, radius);
+    }
+
+    &.table-of-contents--mode-rail .table-of-contents__preview {
+      border-radius: control-size.value($size, radius);
+    }
+
+    &.table-of-contents:is(.table-of-contents--surface-outlined, .table-of-contents--surface-elevated, .table-of-contents--surface-transparent) .table-of-contents__list > .list {
+      border-radius: control-size.value($size, radius);
+    }
+  }
+}
+
+// A rail without links draws nothing, so no empty control takes focus.
+.table-of-contents.table-of-contents--mode-rail[hidden] {
+  display: none;
+}
+
+// lines: the rail as a page outline, at Notion's measured sizes. The
+// component's top edge is the panel's; the first line stands 10 under it. One
+// 2px line per section on a 14 pitch (2 + 12), 16, 12 and 8 wide by level, the
+// start edges 4 apart and every end 20 from the column's end, at most 400 of
+// lines with the 24 under them. The disclosure button fills the lines' box (56
+// wide, 26 tall with one line: WCAG 2.5.8).
+.table-of-contents.table-of-contents--mode-rail[data-lines] {
+  inline-size: min(var(--container-56), var(--toc-available-inline-size, var(--container-56)));
+  padding-block-start: var(--spacing-10);
+}
+
+.table-of-contents.table-of-contents--mode-rail[data-lines] .table-of-contents__rail {
+  touch-action: manipulation;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  inline-size: var(--container-full);
+  min-block-size: var(--dimension-0);
+  max-block-size: var(--container-400);
+  padding-block-start: var(--spacing-0);
+  padding-block-end: var(--spacing-24);
+  padding-inline-start: var(--spacing-20);
+  padding-inline-end: var(--spacing-20);
+  opacity: 1;
+  transition: opacity var(--exit-200);
+}
+
+// The panel covers the lines, and they step back while it is open.
+.table-of-contents.table-of-contents--mode-rail[data-lines][data-rail-open] .table-of-contents__rail {
+  opacity: 0;
+  transition: opacity var(--enter-200);
+}
+
+.table-of-contents.table-of-contents--mode-rail[data-lines] .table-of-contents__ticks {
+  flex: 0 1 auto;
+  align-items: stretch;
+  gap: var(--spacing-12);
+  min-block-size: var(--dimension-0);
+  // The current line's glow stays whole at the clipped edges.
+  overflow: clip;
+  overflow-clip-margin: var(--spacing-3);
+}
+
+// The lines take no pointer of their own: pointing anywhere on them opens the
+// panel over them.
+.table-of-contents.table-of-contents--mode-rail[data-lines] .table-of-contents__tick {
+  justify-content: flex-start;
+  padding-block: var(--spacing-0);
+  pointer-events: none;
+}
+
+.table-of-contents.table-of-contents--mode-rail[data-lines] .table-of-contents__tick-mark {
+  inline-size: var(--dimension-16);
+  block-size: var(--dimension-2);
+  border-radius: var(--border-radius-2);
+  // Resting lines are a control's visible part: --border-a60 keeps 3:1 or
+  // more against the page in both themes (WCAG 1.4.11).
+  background: var(--border-a60);
+  transition: background-color var(--exit-200), box-shadow var(--exit-200);
+}
+
+.table-of-contents.table-of-contents--mode-rail[data-lines] .table-of-contents__tick[data-toc-level="2"] .table-of-contents__tick-mark {
+  inline-size: var(--dimension-12);
+  margin-inline-start: var(--spacing-4);
+}
+
+.table-of-contents.table-of-contents--mode-rail[data-lines] .table-of-contents__tick[data-toc-level="3"] .table-of-contents__tick-mark {
+  inline-size: var(--dimension-8);
+  margin-inline-start: var(--spacing-8);
+}
+
+// The current line: the full ink and a glow, so its ink is not the only cue
+// (WCAG 1.4.1); its shape stays the resting line's.
+.table-of-contents.table-of-contents--mode-rail[data-lines] .table-of-contents__tick.is-current .table-of-contents__tick-mark {
+  background: var(--border);
+  box-shadow: 0 0 var(--spacing-3) var(--border);
+  transition: background-color var(--enter-200), box-shadow var(--enter-200);
+}
+
+// The panel: 232 wide, its end edge 10 inside the column's end, over the
+// lines. It fades and slides 10 in from the end edge over 200ms, and back out
+// as it closes; reduced motion settles both at once (the Motion intent tokens).
+.table-of-contents.table-of-contents--mode-rail[data-lines] .table-of-contents__panel {
+  display: block;
+  position: absolute;
+  inset-block-start: var(--spacing-0);
+  inset-inline-start: auto;
+  inset-inline-end: var(--spacing-10);
+  inline-size: var(--container-232);
+  max-inline-size: none;
+  padding-block-start: var(--spacing-12);
+  padding-block-end: var(--spacing-12);
+  padding-inline-start: var(--spacing-12);
+  padding-inline-end: var(--spacing-12);
+  border-radius: var(--border-radius-14);
+  translate: none;
+  opacity: 1;
+  z-index: var(--z-overlay);
+  transition:
+    opacity var(--enter-200),
+    inset-inline-end var(--enter-200),
+    display var(--enter-200) allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+    inset-inline-end: var(--spacing-0);
+  }
+}
+
+.table-of-contents.table-of-contents--mode-rail[data-lines] .table-of-contents__panel[hidden] {
+  display: none;
+  opacity: 0;
+  inset-inline-end: var(--spacing-0);
+  pointer-events: none;
+  transition:
+    opacity var(--exit-200),
+    inset-inline-end var(--exit-200),
+    display var(--exit-200) allow-discrete;
+}
+
+// The panel is the painted card (surface), so a heading slot sits inside it;
+// the List inside is a bare 6 inset. The surface's edge is drawn as an outline,
+// outside the 232, as Notion's ring is, so the rows keep their 196.
+@each $surface in ("outlined", "elevated", "transparent") {
+  .table-of-contents.table-of-contents--surface-#{$surface}.table-of-contents--mode-rail[data-lines] .table-of-contents__panel {
+    @include container-style.treatment($surface);
+
+    border-style: none;
+    outline: var(--container-#{$surface}-border);
+  }
+}
+
+.table-of-contents.table-of-contents--mode-rail[data-lines] .table-of-contents__list > .list {
+  @include container-style.treatment("transparent");
+
+  padding-block-start: var(--spacing-6);
+  padding-block-end: var(--spacing-6);
+  padding-inline-start: var(--spacing-6);
+  padding-inline-end: var(--spacing-6);
+  border-radius: var(--border-radius-0);
+  row-gap: var(--spacing-0);
+}
+
+// Rows: 13 / 1.3 type, 4 padding, a 4 corner, indented 12 per level so the
+// hover fill steps in with the indent. 24.9 tall: above WCAG 2.5.8's 24.
+.table-of-contents.table-of-contents--mode-rail[data-lines] .table-of-contents__list > .list > .table-of-contents__link {
+  justify-self: stretch;
+  inline-size: auto;
+  min-block-size: var(--dimension-24);
+  margin-inline-start: var(--spacing-0);
+  padding-block-start: var(--spacing-4);
+  padding-block-end: var(--spacing-4);
+  padding-inline-start: var(--spacing-4);
+  padding-inline-end: var(--spacing-4);
+  border-radius: var(--border-radius-4);
+}
+
+.table-of-contents.table-of-contents--mode-rail[data-lines] .table-of-contents__list > .list > .table-of-contents__link[data-toc-level="2"] {
+  margin-inline-start: var(--spacing-12);
+}
+
+.table-of-contents.table-of-contents--mode-rail[data-lines] .table-of-contents__list > .list > .table-of-contents__link[data-toc-level="3"] {
+  margin-inline-start: var(--spacing-24);
+}
+
+// A long title wraps to two lines and ends there.
+.table-of-contents.table-of-contents--mode-rail[data-lines] .table-of-contents__list > .list > .table-of-contents__link > .list__item-label {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-13);
+  // The whole 16.9 line box stands in the row, as Notion's does (List trims it).
+  text-box: normal;
+}
+
+.table-of-contents.table-of-contents--mode-rail.table-of-contents--no-animation[data-lines] :is(.table-of-contents__rail, .table-of-contents__panel, .table-of-contents__tick-mark) {
+  transition: none;
+}
+
+// Forced colours drop the fills and the glow: the lines keep the text colour,
+// the current one the selection colour.
+@media (forced-colors: active) {
+  .table-of-contents.table-of-contents--mode-rail[data-lines] .table-of-contents__tick-mark {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .table-of-contents.table-of-contents--mode-rail[data-lines] .table-of-contents__tick.is-current .table-of-contents__tick-mark {
+    background: Highlight;
+    box-shadow: none;
+  }
+}

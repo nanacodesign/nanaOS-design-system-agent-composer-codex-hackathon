@@ -1,0 +1,312 @@
+{
+  "_generated": "Generated from src/components/scroll-area/scroll-area.recipe.ts. Do not edit by hand.",
+  "name": "Scroll Area",
+  "tag": "n-scroll-area",
+  "description": "Scrollable viewport for bounded content regions.",
+  "version": "3.2.0",
+  "props": [
+    {
+      "name": "surface",
+      "attribute": "surface",
+      "type": [
+        "outlined",
+        "elevated",
+        "transparent"
+      ],
+      "default": "elevated",
+      "description": "Shared container surface: outlined uses a border, elevated uses a quiet border and soft shadow, and transparent removes background, border, and shadow. Placement and item styling are independent."
+    },
+    {
+      "name": "orientation",
+      "attribute": "orientation",
+      "type": [
+        "vertical",
+        "horizontal",
+        "both"
+      ],
+      "default": "vertical",
+      "description": "Scroll axis exposed by the viewport."
+    },
+    {
+      "name": "padding",
+      "attribute": "padding",
+      "type": [
+        "0",
+        "10",
+        "16"
+      ],
+      "default": "0",
+      "description": "Optional viewport padding mapped to the spacing scale. Zero adds no outer spacing, including when edgeFade is enabled. Use 10 or 16 when slotted content does not provide its own inner spacing; 10 mirrors the Notion search scroller inline rhythm."
+    },
+    {
+      "name": "maxBlock",
+      "attribute": "max-block",
+      "type": [
+        "240",
+        "320",
+        "400",
+        "480",
+        "600",
+        "none"
+      ],
+      "default": "240",
+      "description": "Maximum block size for the scroll viewport."
+    },
+    {
+      "name": "edgeFade",
+      "attribute": "edge-fade",
+      "type": "boolean",
+      "default": false,
+      "description": "Fade only edges with more content to scroll. Uses the shared Scroll Edge capability with a compact spacing-8 top fade, wider spacing-40 bottom fade, and dimension-24 horizontal fades. A spacing-4 focus safety gutter is added only for padding 10 or 16; padding 0 adds no outer spacing. Reached edges and content that fits remain fully visible. Frames, native scrollbars, and focused rows stay clear."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "Scrollable content",
+      "description": "Accessible label for the scrollable region."
+    }
+  ],
+  "slots": {
+    "default": "Optional viewport content."
+  },
+  "tokens": {},
+  "states": [
+    "default",
+    "focus-visible"
+  ],
+  "variants": {
+    "surface": [
+      "outlined",
+      "elevated",
+      "transparent"
+    ],
+    "orientation": [
+      "vertical",
+      "horizontal",
+      "both"
+    ],
+    "padding": [
+      "0",
+      "10",
+      "16"
+    ],
+    "maxBlock": [
+      "240",
+      "320",
+      "400",
+      "480",
+      "600",
+      "none"
+    ]
+  },
+  "defaults": {
+    "surface": "elevated",
+    "orientation": "vertical",
+    "padding": "0",
+    "maxBlock": "240",
+    "edgeFade": false,
+    "label": "Scrollable content"
+  },
+  "capabilities": {
+    "surface": {
+      "containerStyle": {
+        "source": "src/capabilities/surface/container-style/_index.scss",
+        "tokenSource": "src/foundations/semantics/surface/container-style.json",
+        "attribute": "data-container-surface",
+        "values": [
+          "outlined",
+          "elevated",
+          "transparent"
+        ],
+        "default": "elevated",
+        "tokens": {
+          "outlined": [
+            "--container-outlined-border",
+            "--container-outlined-shadow"
+          ],
+          "elevated": [
+            "--container-elevated-border",
+            "--container-elevated-shadow"
+          ],
+          "transparent": [
+            "--container-transparent-border",
+            "--container-transparent-shadow"
+          ]
+        }
+      }
+    },
+    "interaction": {
+      "nativeControl": "scroll container",
+      "scrollEdge": {
+        "runtime": "interaction/scroll-edge",
+        "enabledBy": "edgeFade"
+      },
+      "focus": [
+        "focus-visible"
+      ],
+      "stateSync": [
+        "data-orientation",
+        "data-container-surface",
+        "data-padding",
+        "data-max-block",
+        "data-edge-fade",
+        "data-scroll-edge-top",
+        "data-scroll-edge-right",
+        "data-scroll-edge-bottom",
+        "data-scroll-edge-left"
+      ]
+    }
+  },
+  "examples": {
+    "default": {
+      "title": "Vertical",
+      "html": "<n-scroll-area orientation=\"vertical\" surface=\"outlined\" padding=\"0\" max-block=\"240\" label=\"Component directory\"><n-list label=\"Component directory\" size=\"16\" surface=\"transparent\" divider-style=\"solid\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Button</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Card</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dialog</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Input</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">List</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Popover</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Scroll Area</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Select</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Table</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Tooltip</span></a></n-list></n-scroll-area>",
+      "webComponentHtml": "<n-scroll-area orientation=\"vertical\" surface=\"outlined\" padding=\"0\" max-block=\"240\" label=\"Component directory\"><n-list label=\"Component directory\" size=\"16\" surface=\"transparent\" divider-style=\"solid\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Button</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Card</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dialog</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Input</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">List</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Popover</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Scroll Area</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Select</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Table</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Tooltip</span></a></n-list></n-scroll-area>"
+    },
+    "edge-fade": {
+      "title": "Edge fade",
+      "html": "<n-scroll-area surface=\"outlined\" edge-fade label=\"Fading component directory\"><n-list label=\"Component directory\" size=\"16\" surface=\"transparent\" divider-style=\"solid\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Button</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Card</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dialog</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Input</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">List</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Popover</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Scroll Area</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Select</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Table</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Tooltip</span></a></n-list></n-scroll-area>",
+      "webComponentHtml": "<n-scroll-area surface=\"outlined\" edge-fade label=\"Fading component directory\"><n-list label=\"Component directory\" size=\"16\" surface=\"transparent\" divider-style=\"solid\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Button</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Card</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dialog</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Input</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">List</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Popover</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Scroll Area</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Select</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Table</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Tooltip</span></a></n-list></n-scroll-area>"
+    },
+    "horizontal": {
+      "title": "Horizontal",
+      "html": "<n-scroll-area orientation=\"horizontal\" surface=\"outlined\" padding=\"16\" max-block=\"none\" label=\"CSS Grid reference gallery\"><div style=\"display: flex; gap: var(--spacing-64); inline-size: max-content\"><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Button</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Card</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Dialog</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Input</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">List</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Popover</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Scroll Area</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Select</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Table</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Tooltip</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Button</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Card</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Dialog</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Input</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">List</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Popover</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Scroll Area</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Select</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Table</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Tooltip</span></div></div></n-scroll-area>",
+      "webComponentHtml": "<n-scroll-area orientation=\"horizontal\" surface=\"outlined\" padding=\"16\" max-block=\"none\" label=\"CSS Grid reference gallery\"><div style=\"display: flex; gap: var(--spacing-64); inline-size: max-content\"><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Button</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Card</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Dialog</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Input</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">List</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Popover</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Scroll Area</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Select</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Table</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Tooltip</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Button</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Card</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Dialog</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Input</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">List</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Popover</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Scroll Area</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Select</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Table</span></div><div class=\"scroll-area__horizontal-item\" style=\"display: grid; place-items: center; flex: none; inline-size: 200px; block-size: 200px; border: var(--border-width-1) solid var(--border-a20); background: var(--background-default); color: var(--foreground-default)\"><span class=\"typography-body-16\">Tooltip</span></div></div></n-scroll-area>"
+    },
+    "both": {
+      "title": "Both axes",
+      "html": "<n-scroll-area orientation=\"both\" surface=\"outlined\" padding=\"0\" max-block=\"240\" label=\"Wide component directory\"><n-list label=\"Wide component directory\" size=\"16\" surface=\"transparent\" divider-style=\"solid\" style=\"min-inline-size: var(--container-1200)\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Button</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Card</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dialog</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Input</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">List</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Popover</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Scroll Area</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Select</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Table</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Tooltip</span></a></n-list></n-scroll-area>",
+      "webComponentHtml": "<n-scroll-area orientation=\"both\" surface=\"outlined\" padding=\"0\" max-block=\"240\" label=\"Wide component directory\"><n-list label=\"Wide component directory\" size=\"16\" surface=\"transparent\" divider-style=\"solid\" style=\"min-inline-size: var(--container-1200)\"><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Button</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Card</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Dialog</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Input</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">List</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Popover</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Scroll Area</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Select</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Table</span></a><a class=\"list__item\" href=\"#\"><span class=\"list__item-label\">Tooltip</span></a></n-list></n-scroll-area>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Scrollable region is focusable with tabindex='0' while its content overflows, so a keyboard user can scroll it; a region whose content fits takes no tab stop. Static markup keeps tabindex='0'.",
+      "Scrollable region has an accessible label.",
+      "Content remains reachable through native keyboard and assistive technology scrolling.",
+      "The focused row is revealed outside the fade; the frame focus ring and native scrollbar gutters remain unmasked. Forced colors disables masking."
+    ],
+    "requires-focus-visible": true
+  },
+  "constraints": [
+    "Use Scroll Area only when the region needs a bounded scroll viewport.",
+    "Use surface='transparent' when Scroll Area is embedded inside an existing surface such as Dialog.",
+    "Slot List directly inside Scroll Area when the scrollable content is a selectable or navigational result list.",
+    "Do not hide overflowing content without preserving keyboard access to the scroll container.",
+    "Opt into edge-fade on Scroll Area, independently of Radio Group or List. Keep fixed headers and actions outside its default slot.",
+    "Block-start focus clearance is consumer-set through the documented --scroll-area-scroll-padding-block-start runtime custom property, for example under sticky titles a host pins inside the viewport. Its fallback stays on the consuming declaration (auto, or the Scroll Edge top extent with edge-fade), so Scroll Area introduces no component token. Set it on the host — never override .scroll-area__scrollport or the Scroll Edge extents.",
+    "Components reference semantic tokens only — never primitives."
+  ],
+  "semantics": {
+    "root": {
+      "element": "div",
+      "class": "scroll-area",
+      "requiredAttributes": [
+        "data-orientation",
+        "data-container-surface",
+        "data-padding",
+        "data-max-block"
+      ]
+    },
+    "scrollport": {
+      "element": "div",
+      "class": "scroll-area__scrollport",
+      "requiredAttributes": [
+        "tabindex='0'",
+        "role='region'",
+        "aria-label"
+      ]
+    },
+    "viewport": {
+      "element": "div",
+      "class": "scroll-area__viewport"
+    }
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "scroll-area"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-scroll-area"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "surface",
+        "selector": "n-scroll-area",
+        "attribute": "surface",
+        "renders": null
+      },
+      {
+        "option": "orientation",
+        "selector": "n-scroll-area",
+        "attribute": "orientation",
+        "renders": null
+      },
+      {
+        "option": "padding",
+        "selector": "n-scroll-area",
+        "attribute": "padding",
+        "renders": null
+      },
+      {
+        "option": "maxBlock",
+        "selector": "n-scroll-area",
+        "attribute": "max-block",
+        "renders": null
+      },
+      {
+        "option": "edgeFade",
+        "selector": "n-scroll-area",
+        "attribute": "edge-fade",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-scroll-area",
+        "attribute": "label",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Scroll Area: Native scroll container with vertical, horizontal, or two-axis presentation and optional edge fades that indicate remaining content.",
+        "signals": [
+          "scroll-area",
+          "scrollarea",
+          "scroll-container",
+          "scrollbox"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Scrollable region is focusable with tabindex='0' while its content overflows, so a keyboard user can scroll it; a region whose content fits takes no tab stop. Static markup keeps tabindex='0'.",
+        "when": null
+      },
+      {
+        "check": "Scrollable region has an accessible label.",
+        "when": null
+      },
+      {
+        "check": "Content remains reachable through native keyboard and assistive technology scrolling.",
+        "when": null
+      },
+      {
+        "check": "n-scroll-area matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "scroll-area"
+    ]
+  }
+}

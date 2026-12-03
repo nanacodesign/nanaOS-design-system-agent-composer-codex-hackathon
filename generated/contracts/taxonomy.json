@@ -1,0 +1,102 @@
+{
+  "$description": "nanaOS — Token naming taxonomy. AI agents: use this to generate consistent new token names.",
+  "naming-pattern": {
+    "primitive": "--{group}-{lightness-or-value}",
+    "semantic": "--{category}-{role}",
+    "component": "--{component}-{property}",
+    "brand-primitive": "--{color}-{actual-L}[-a{alpha}]-{brandCode}",
+    "brand-semantic": "--{existing-system-semantic}-{brandCode}"
+  },
+  "categories": {
+    "foreground": {
+      "description": "Text and icon colors. Validate contrast against the intended rendered surface.",
+      "roles": [
+        "default",
+        "inverse",
+        "dim1",
+        "dim2",
+        "dim3",
+        "dim4",
+        "dim5"
+      ]
+    },
+    "background": {
+      "description": "Surface colors only. Interactive emphasis surfaces live in 'action'.",
+      "roles": [
+        "default",
+        "inverse",
+        "dim1",
+        "dim2",
+        "dim3",
+        "dim4",
+        "dim5"
+      ],
+      "sub-categories": {
+        "glass": {
+          "description": "Translucent surfaces. Background scope only.",
+          "scale": "ordinal (10, 20, 30, 40)"
+        }
+      }
+    },
+    "status": {
+      "description": "System-reported state signals (system tells the user). Pure signal colors only — no hover/active variants.",
+      "roles": [
+        "success",
+        "warning",
+        "error"
+      ]
+    },
+    "action": {
+      "description": "User-initiated interactive surfaces and foregrounds (user clicks/taps these). Distinct from 'status' (system-reported) and 'state' (cross-property interaction).",
+      "roles": [
+        "primary-bg",
+        "primary-bg-hover",
+        "primary-bg-active",
+        "link-fg",
+        "link-fg-hover",
+        "danger-bg",
+        "danger-bg-hover",
+        "danger-bg-active"
+      ],
+      "naming": "--action-{role}-{property}[-{state}] where property is bg|fg and state is hover|active",
+      "note": "action-danger-bg shares its color with status-error by intent — they are separate semantics for separate intents (Action = user does this; Status = system reports this)."
+    },
+    "state": {
+      "description": "Cross-property interaction state (hover, active, disabled, focus).",
+      "roles": [
+        "focus",
+        "hover-background",
+        "active-background",
+        "disabled-foreground",
+        "disabled-background"
+      ]
+    },
+    "brand": {
+      "description": "Brand-specific tokens."
+    }
+  },
+  "groups": {
+    "neutral": {
+      "range": "12–98",
+      "step": "non-uniform",
+      "description": "Grayscale. Number ≈ perceptual lightness."
+    },
+    "blue": {
+      "range": "30–92",
+      "description": "System blue. Links, focus, primary actions."
+    },
+    "red": {
+      "range": "30–62",
+      "description": "Error, danger."
+    },
+    "green": {
+      "range": "20–40",
+      "description": "Success."
+    },
+    "yellow": {
+      "range": "17–90",
+      "description": "Warning."
+    }
+  },
+  "scale-convention": "Numbers are ORDINAL (hierarchy), not literal values. Allows inserting intermediate values without renaming."
+}

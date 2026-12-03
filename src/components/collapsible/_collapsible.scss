@@ -1,0 +1,125 @@
+// =============================================================================
+// Collapsible Component
+// Bare inline disclosure: one Button trigger + one labelled region.
+// Button owns trigger surface, shape, focus, and interaction states.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/base/mixins";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/size-context" as size-context;
+@use "collapsible-sizes" as collapsible;
+
+n-collapsible {
+  display: block;
+}
+
+.collapsible {
+  display: block;
+  color: var(--foreground-default);
+}
+
+.collapsible[data-custom-trigger] {
+  display: contents;
+}
+
+// n-button owns the trigger presentation; Collapsible only rotates the
+// disclosure indicator and applies its open/close motion.
+.collapsible__indicator {
+  transform: rotate(90deg);
+  transition: transform var(--exit-200);
+}
+
+.collapsible__trigger[data-panel-open] .collapsible__indicator {
+  transform: rotate(var(--collapsible-indicator-open-rotation));
+  transition: transform var(--enter-200);
+}
+
+// An accessory shares the Button icon box with the chevron; center the taller
+// accessory (Tag, Avatar) and the glyph on one line with the Button's mark gap.
+.collapsible__trigger .button__icon:has(> .collapsible__accessory) {
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+// A closed panel is hidden once it has collapsed, so the controls inside it
+// take no focus and are not read. Visibility turns at the end of the collapse
+// and at the start of the expansion, on the same intents as the height.
+.collapsible__panel {
+  overflow: hidden;
+  height: 0;
+  visibility: hidden;
+  transition:
+    height var(--panel-collapse-500),
+    visibility var(--panel-collapse-500);
+}
+
+.collapsible__panel[data-open] {
+  height: var(--panel-height, auto);
+  visibility: visible;
+  transition:
+    height var(--panel-expand-500),
+    visibility var(--panel-expand-500);
+}
+
+// Panel text starts on the trigger's text edge: label-first triggers share the
+// Button label inset on every surface, leading-mark triggers share the Button
+// mark edge, and icon-only triggers sit flush with the root.
+.collapsible__content {
+  box-sizing: border-box;
+  color: var(--foreground-dim1);
+}
+
+// Sizes: one map, three branches. Explicit `[data-size="N"]`, the
+// omitted default 16 (also the base where style queries are missing), and
+// `@container style(--size-context: N)` for an omitted Collapsible.
+
+.collapsible {
+  @include size-context.branches($default: "16") using ($size) {
+    $padding: map.get(collapsible.$collapsible-panel-padding, $size);
+
+    .collapsible__content {
+      @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography"));
+
+      padding-inline-start: $padding;
+      padding-inline-end: $padding;
+      padding-block-start: $padding;
+      padding-block-end: $padding;
+    }
+
+    &:where([data-slots~="start-icon"]) .collapsible__content {
+      @include mixins.mark-edge-inline-padding($size, ("start"));
+    }
+  }
+}
+
+.collapsible[data-slots~="icon-only"] .collapsible__content {
+  padding-inline-start: var(--spacing-0);
+}
+
+// The transparent trigger's frame, padding and state box come from the Button
+// transparent surface itself.
+
+// Emphasis tints panel content only. Trigger accessories sit inside the Button
+// icon box and inherit its foreground on every surface, like the chevron.
+@mixin collapsible-emphasis($value, $foreground) {
+  .collapsible[data-emphasis="#{$value}"] .collapsible__content {
+    color: $foreground;
+  }
+}
+
+@include collapsible-emphasis("base", var(--foreground-default));
+@include collapsible-emphasis("dim1", var(--foreground-dim1));
+@include collapsible-emphasis("dim2", var(--foreground-dim2));
+// a11y-contrast: dim3 is the quietest readable semantic text rung.
+@include collapsible-emphasis("dim3", var(--foreground-dim3));
+
+// Keyboard-triggered toggles are intentionally instant. Pointer activation
+// keeps the established state and panel motion intents.
+n-collapsible[data-keyboard-activation] .collapsible__indicator,
+n-collapsible[data-keyboard-activation] .collapsible__panel,
+.collapsible[data-keyboard-activation] .collapsible__indicator,
+.collapsible[data-keyboard-activation] .collapsible__panel {
+  transition: none;
+}

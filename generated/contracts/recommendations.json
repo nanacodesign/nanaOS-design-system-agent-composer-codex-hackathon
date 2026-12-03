@@ -1,0 +1,423 @@
+{
+  "$description": "Consumer recommendation maps: recommendations preserves intent → component; patternRecommendations adds intent → composition pattern. Read both inventories before building product UI.",
+  "_note": "Generated from scripts/generate-recommendations.mjs. Do not hand-edit (invariant 8).",
+  "version": "1.1.0",
+  "decisionRule": [
+    {
+      "step": 1,
+      "title": "Check the inventory first",
+      "detail": "Look for an existing nanaOS component or composition pattern for the intent. Read contracts/components.json and contracts/patterns.json, then recommendations and patternRecommendations in contracts/recommendations.json. Match by intent, not only React export or element name."
+    },
+    {
+      "step": 2,
+      "title": "Consume the published surface",
+      "detail": "Use existing components through .../react, .../web-components or .../css. For a pattern such as Header, compose its published anatomy and component dependencies, read its product-owned slots and examples, and mount its public helper when required. Patterns need no React component export to be reusable."
+    },
+    {
+      "step": 3,
+      "title": "Build locally on nanaOS tokens",
+      "detail": "After checking both component and pattern inventories, if nothing fits and the need is product-specific, build it inside the product on nanaOS semantic tokens only — no raw hex/px. Use bare data-surface without a direct neutral resting background for a real neutral container; a background token alone does not adopt automatic levels. Layout wrappers stay transparent. data-surface-levels=off is a valid project/region/component design choice; nearest scope inherits and nested auto restores structural calculation. Strict audit covers statically resolvable evidence, so verify split-file/dynamic compositions and computed paint in both themes."
+    },
+    {
+      "step": 4,
+      "title": "Request upstream",
+      "detail": "If the gap is systemic — needed by many products, or a missing capability on an existing component — file an upstream ask rather than forking."
+    }
+  ],
+  "recommendations": [
+    {
+      "intent": "neutral-content-container",
+      "component": "card",
+      "use": "A framed neutral content container. Public Card/n-card supplies the automatic Surface marker; connect the canvas once and leave resting neutral paint to the package. For a custom Panel after inventory review, use bare data-surface on the real painted container.",
+      "avoid": "Every div, section, or grid wrapper becoming a surface; direct background-dim* on automatic neutral panels; number pins on every container. Use data-surface-levels=off for an intentional alternate design, with nested auto to restore levels.",
+      "a11y": "Keep readable foregrounds and normal focus/control states in both themes. Off scopes keep opaque neutral paint; test custom brand/media paint and portal destinations in the browser."
+    },
+    {
+      "intent": "non-interactive-hint",
+      "component": "tooltip",
+      "use": "A brief, non-interactive hint: an icon-button label, truncated text, or a terse explanation.",
+      "avoid": "A popover (too heavy). Never put a link or control inside a tooltip — role=tooltip content is not in the focus order.",
+      "a11y": "role=tooltip; opens on hover and focus; content is advisory only — essential meaning stays visible outside it."
+    },
+    {
+      "intent": "supplemental-hover",
+      "component": "hover-card",
+      "use": "Supplemental, richer hover-triggered content that is non-essential and has no required action (preview, profile card, inline definition). One narrow exception: an interactive Hover Card opened from a row of an open interactive overlay, with the row as its slot=trigger, may hold that overlay's further choices like a submenu (Composer More models); its positioner joins the top layer while shown.",
+      "avoid": "A tooltip (not for rich content) or a popover (no required action here). Outside the submenu exception, interactive content uses a popover, and a popover never nests inside another popover popup.",
+      "a11y": "Hover/focus triggered; the reader can ignore it; nothing essential lives only inside it. The interactive submenu opens on hover or press, never on focus alone; its row reports aria-expanded and aria-controls; focus inside keeps it open; Escape closes only the card and returns focus to the row."
+    },
+    {
+      "intent": "interactive-hover",
+      "component": "popover",
+      "use": "Interactive or essential floating content: focusable controls, menus, forms, and upsell CTAs such as a 'Get more ↗' affordance.",
+      "avoid": "A tooltip with interactive content — it strands keyboard/AT users and fails WCAG 1.4.13.",
+      "a11y": "role=dialog; aria-haspopup/expanded/controls on the trigger; supports a custom slot=trigger; Escape and outside-press dismiss."
+    },
+    {
+      "intent": "transient-confirmation",
+      "component": "toast",
+      "use": "A transient, auto-dismissing confirmation such as 'Saved' or 'Copied'.",
+      "avoid": "A dialog (blocking) or an inline banner (persistent).",
+      "a11y": "Announced politely; auto-dismisses; never the only place essential information appears."
+    },
+    {
+      "intent": "persistent-inline-message",
+      "component": "callout",
+      "use": "A persistent inline message in page flow: a trial banner, a pro nudge, a note/warning/danger advisory.",
+      "avoid": "A toast (transient). Destructive emphasis uses the destructive presence attr, not a status=danger axis.",
+      "a11y": "Lives in the document flow; tone conveyed by more than color."
+    },
+    {
+      "intent": "blocking-modal-flow",
+      "component": "dialog",
+      "use": "A blocking, modal flow that must be acknowledged before continuing.",
+      "avoid": "A popover (non-modal) for anything that must trap focus.",
+      "a11y": "role=dialog, modal focus trap, labelled by its heading, Escape to close."
+    },
+    {
+      "intent": "single-value-select",
+      "component": "select",
+      "use": "A single closed value chosen from a predefined list. Pass structured options via the React array / JSON-string prop when labels/values contain ':' or '|'.",
+      "avoid": "A combobox unless typing-to-filter is required.",
+      "a11y": "Native button trigger with role=combobox + listbox popup; full keyboard listbox navigation."
+    },
+    {
+      "intent": "command-menu",
+      "component": "dropdown-menu",
+      "use": "A command or action menu opened from a trigger.",
+      "avoid": "A select — that commits a value, this invokes a command.",
+      "a11y": "role=menu/menuitem with roving focus and type-ahead."
+    },
+    {
+      "intent": "ui-icon",
+      "component": "icon",
+      "use": "Any UI icon, rendered through .icon (font-backed Material Symbols).",
+      "avoid": "Inline SVG, or rotating a semantically-wrong glyph. Missing glyphs go through npm run icon:add.",
+      "a11y": "Decorative icons carry aria-hidden; meaningful ones get an accessible label."
+    }
+  ],
+  "patternRecommendations": [
+    {
+      "intent": "carousel",
+      "pattern": "carousel",
+      "use": "Move through consumer-owned slides with numbered or counter Pagination, or labeled Tabs.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "configuration",
+      "pattern": "configuration",
+      "use": "Keep the controls that configure a subject in one reusable region so catalogs and products share the same anatomy, control rhythm, and accessibility contract.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "content-blocks",
+      "pattern": "content-blocks",
+      "use": "Map document meaning to Typography Semantics and public components/patterns once; Content Layout owns the outer composition.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "document-blocks",
+      "pattern": "content-blocks",
+      "use": "Map document meaning to Typography Semantics and public components/patterns once; Content Layout owns the outer composition.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "article-blocks",
+      "pattern": "content-blocks",
+      "use": "Map document meaning to Typography Semantics and public components/patterns once; Content Layout owns the outer composition.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "reading-surface",
+      "pattern": "content-blocks",
+      "use": "Map document meaning to Typography Semantics and public components/patterns once; Content Layout owns the outer composition.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "content-layout",
+      "pattern": "content-layout",
+      "use": "Consume the shared Content Blocks source; select body size once, coordinate structural spacing, and preserve each child component contract.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "footer",
+      "pattern": "footer",
+      "use": "Provide a consistent low-emphasis closing surface that carries secondary destinations and legal or utility links without competing with the page's primary paths. An optional wordmark sets the product's own line as an outline above the legal row and holds no destination.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "form",
+      "pattern": "form",
+      "use": "Use Form to compose the independent Field family, existing controls, task introductions, and actions.",
+      "avoid": "Avoid duplicate visible labels, mandatory wrapper chains, nested forms, and implementing input or selection behavior in Field or Form.",
+      "a11y": "Name the form/groups, associate errors with focusable controls, preserve keyboard behavior, and announce results."
+    },
+    {
+      "intent": "form-layout",
+      "pattern": "form",
+      "use": "Use Form to compose the independent Field family, existing controls, task introductions, and actions.",
+      "avoid": "Avoid duplicate visible labels, mandatory wrapper chains, nested forms, and implementing input or selection behavior in Field or Form.",
+      "a11y": "Name the form/groups, associate errors with focusable controls, preserve keyboard behavior, and announce results."
+    },
+    {
+      "intent": "settings-form",
+      "pattern": "form",
+      "use": "Use Form to compose the independent Field family, existing controls, task introductions, and actions.",
+      "avoid": "Avoid duplicate visible labels, mandatory wrapper chains, nested forms, and implementing input or selection behavior in Field or Form.",
+      "a11y": "Name the form/groups, associate errors with focusable controls, preserve keyboard behavior, and announce results."
+    },
+    {
+      "intent": "contact-form",
+      "pattern": "form",
+      "use": "Use Form to compose the independent Field family, existing controls, task introductions, and actions.",
+      "avoid": "Avoid duplicate visible labels, mandatory wrapper chains, nested forms, and implementing input or selection behavior in Field or Form.",
+      "a11y": "Name the form/groups, associate errors with focusable controls, preserve keyboard behavior, and announce results."
+    },
+    {
+      "intent": "field-set-form",
+      "pattern": "form",
+      "use": "Use Form to compose the independent Field family, existing controls, task introductions, and actions.",
+      "avoid": "Avoid duplicate visible labels, mandatory wrapper chains, nested forms, and implementing input or selection behavior in Field or Form.",
+      "a11y": "Name the form/groups, associate errors with focusable controls, preserve keyboard behavior, and announce results."
+    },
+    {
+      "intent": "form-validation",
+      "pattern": "form",
+      "use": "Use Form to compose the independent Field family, existing controls, task introductions, and actions.",
+      "avoid": "Avoid duplicate visible labels, mandatory wrapper chains, nested forms, and implementing input or selection behavior in Field or Form.",
+      "a11y": "Name the form/groups, associate errors with focusable controls, preserve keyboard behavior, and announce results."
+    },
+    {
+      "intent": "gallery",
+      "pattern": "gallery",
+      "use": "Arrange reusable Media with equal-width columns, equal-height rows that keep a fixed height or fill their content lane, or one row shared out by a share per item.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "media-gallery",
+      "pattern": "gallery",
+      "use": "Arrange reusable Media with equal-width columns, equal-height rows that keep a fixed height or fill their content lane, or one row shared out by a share per item.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "image-gallery",
+      "pattern": "gallery",
+      "use": "Arrange reusable Media with equal-width columns, equal-height rows that keep a fixed height or fill their content lane, or one row shared out by a share per item.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "video-gallery",
+      "pattern": "gallery",
+      "use": "Arrange reusable Media with equal-width columns, equal-height rows that keep a fixed height or fill their content lane, or one row shared out by a share per item.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "mixed-media",
+      "pattern": "gallery",
+      "use": "Arrange reusable Media with equal-width columns, equal-height rows that keep a fixed height or fill their content lane, or one row shared out by a share per item.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "header",
+      "pattern": "header",
+      "use": "Use Header Pattern for a top-level site header, website navigation, or a marketing or documentation page shell. Compose its native header landmark and optional product-owned regions using the published component APIs.",
+      "avoid": "Do not search only React or Web Component exports: Header is a published composition pattern. Do not replace its structural classes and behavior with a product-specific lookalike.",
+      "a11y": "Keep the native header landmark, label any navigation region, mark current destination anchors with aria-current, name icon-only controls, and preserve Drawer focus return and reduced motion."
+    },
+    {
+      "intent": "site-header",
+      "pattern": "header",
+      "use": "Use Header Pattern for a top-level site header, website navigation, or a marketing or documentation page shell. Compose its native header landmark and optional product-owned regions using the published component APIs.",
+      "avoid": "Do not search only React or Web Component exports: Header is a published composition pattern. Do not replace its structural classes and behavior with a product-specific lookalike.",
+      "a11y": "Keep the native header landmark, label any navigation region, mark current destination anchors with aria-current, name icon-only controls, and preserve Drawer focus return and reduced motion."
+    },
+    {
+      "intent": "website-header",
+      "pattern": "header",
+      "use": "Use Header Pattern for a top-level site header, website navigation, or a marketing or documentation page shell. Compose its native header landmark and optional product-owned regions using the published component APIs.",
+      "avoid": "Do not search only React or Web Component exports: Header is a published composition pattern. Do not replace its structural classes and behavior with a product-specific lookalike.",
+      "a11y": "Keep the native header landmark, label any navigation region, mark current destination anchors with aria-current, name icon-only controls, and preserve Drawer focus return and reduced motion."
+    },
+    {
+      "intent": "marketing-header",
+      "pattern": "header",
+      "use": "Use Header Pattern for a top-level site header, website navigation, or a marketing or documentation page shell. Compose its native header landmark and optional product-owned regions using the published component APIs.",
+      "avoid": "Do not search only React or Web Component exports: Header is a published composition pattern. Do not replace its structural classes and behavior with a product-specific lookalike.",
+      "a11y": "Keep the native header landmark, label any navigation region, mark current destination anchors with aria-current, name icon-only controls, and preserve Drawer focus return and reduced motion."
+    },
+    {
+      "intent": "documentation-header",
+      "pattern": "header",
+      "use": "Use Header Pattern for a top-level site header, website navigation, or a marketing or documentation page shell. Compose its native header landmark and optional product-owned regions using the published component APIs.",
+      "avoid": "Do not search only React or Web Component exports: Header is a published composition pattern. Do not replace its structural classes and behavior with a product-specific lookalike.",
+      "a11y": "Keep the native header landmark, label any navigation region, mark current destination anchors with aria-current, name icon-only controls, and preserve Drawer focus return and reduced motion."
+    },
+    {
+      "intent": "lightbox",
+      "pattern": "lightbox",
+      "use": "Open selected media in the existing Dialog, provide bounded previous and next navigation, and return to its originating trigger.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "image-viewer",
+      "pattern": "lightbox",
+      "use": "Open selected media in the existing Dialog, provide bounded previous and next navigation, and return to its originating trigger.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "gallery-inspection",
+      "pattern": "lightbox",
+      "use": "Open selected media in the existing Dialog, provide bounded previous and next navigation, and return to its originating trigger.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "image-lightbox",
+      "pattern": "lightbox",
+      "use": "Open selected media in the existing Dialog, provide bounded previous and next navigation, and return to its originating trigger.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "video-viewer",
+      "pattern": "lightbox",
+      "use": "Open selected media in the existing Dialog, provide bounded previous and next navigation, and return to its originating trigger.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "media-lightbox",
+      "pattern": "lightbox",
+      "use": "Open selected media in the existing Dialog, provide bounded previous and next navigation, and return to its originating trigger.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "playground",
+      "pattern": "playground",
+      "use": "Compose a reusable workspace with a live Viewport, a Configuration panel, and optional copyable outputs.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "search",
+      "pattern": "search",
+      "use": "Reveal a local query field in place while preserving query, focus, clear behavior, and responsive layout.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "inline-search",
+      "pattern": "search",
+      "use": "Reveal a local query field in place while preserving query, focus, clear behavior, and responsive layout.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "expanding-search",
+      "pattern": "search",
+      "use": "Reveal a local query field in place while preserving query, focus, clear behavior, and responsive layout.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "search-dialog",
+      "pattern": "search-dialog",
+      "use": "Give users a focused search surface without inventing lookalike controls outside the component layer.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "site-search",
+      "pattern": "search-dialog",
+      "use": "Give users a focused search surface without inventing lookalike controls outside the component layer.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "command-palette",
+      "pattern": "search-dialog",
+      "use": "Give users a focused search surface without inventing lookalike controls outside the component layer.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "selection-list",
+      "pattern": "selection-list",
+      "use": "Compose selection panels with Radio choices, Button commands, frame width and scroll caps, fixed row geometry, optional sticky or Tag group titles, and optional solid slot dividers.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "selection-panel",
+      "pattern": "selection-list",
+      "use": "Compose selection panels with Radio choices, Button commands, frame width and scroll caps, fixed row geometry, optional sticky or Tag group titles, and optional solid slot dividers.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "project-selection",
+      "pattern": "selection-list",
+      "use": "Compose selection panels with Radio choices, Button commands, frame width and scroll caps, fixed row geometry, optional sticky or Tag group titles, and optional solid slot dividers.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "environment-selection",
+      "pattern": "selection-list",
+      "use": "Compose selection panels with Radio choices, Button commands, frame width and scroll caps, fixed row geometry, optional sticky or Tag group titles, and optional solid slot dividers.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "branch-selection",
+      "pattern": "selection-list",
+      "use": "Compose selection panels with Radio choices, Button commands, frame width and scroll caps, fixed row geometry, optional sticky or Tag group titles, and optional solid slot dividers.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "context-command-menu",
+      "pattern": "selection-list",
+      "use": "Compose selection panels with Radio choices, Button commands, frame width and scroll caps, fixed row geometry, optional sticky or Tag group titles, and optional solid slot dividers.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "sidebar",
+      "pattern": "sidebar",
+      "use": "Dock one Pane beside the page and own everything about the rail that is not the Pane's content: its surface, its width, how it collapses, how it resizes, and how it becomes a Drawer on a phone.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "subscribe",
+      "pattern": "subscribe",
+      "use": "Invite readers to subscribe through one shared Text Composition, coordinated controls, optional consent and supporting information, and the same mounted Input and Button through default, loading, and success.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    },
+    {
+      "intent": "worksheet",
+      "pattern": "worksheet",
+      "use": "Keep Worksheet as a pattern because the stored fields, row labels, note labels, schedule range, and review language are product-specific while Textarea, Checkbox, Form, Table, and Button already own the reusable interaction parts.",
+      "avoid": "Do not rebuild a matching published composition without reading its guide, component dependencies, and product-owned behavior first.",
+      "a11y": "Preserve the accessibility contracts of the composed components and follow the pattern guide for landmark, keyboard, focus, and motion requirements."
+    }
+  ]
+}

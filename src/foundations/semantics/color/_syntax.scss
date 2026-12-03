@@ -1,0 +1,23 @@
+// =============================================================================
+// Syntax Semantic Tokens — code grammar colors
+//
+// Syntax colors are stable system roles, independent of the product brand.
+// Components consume these semantics; only this layer maps them to primitives.
+// light-dark() pairs: (light, dark) — resolved via color-scheme.
+// =============================================================================
+
+:root {
+  --syntax-foreground: light-dark(var(--neutral-28), var(--neutral-94));
+  // rounded blue-57 fell below 4.5:1 on white while WCAG was a co-gate;
+  // reuse the neutral text anchor. WCAG is reference only since.
+  --syntax-comment:    light-dark(var(--neutral-52),  var(--blue-66));
+  // Dark is red-90: red-80 measured Lc 51.3 on background-default, under the
+  // Content tier every syntax role but comment is held to. red-90 measures
+  // 62.0, level with number and variable.
+  --syntax-keyword:    light-dark(var(--red-55),      var(--red-90));
+  --syntax-string:     light-dark(var(--blue-32),     var(--blue-86));
+  --syntax-number:     light-dark(var(--blue-45),     var(--blue-79));
+  --syntax-function:   light-dark(var(--purple-56),   var(--purple-81));
+  --syntax-variable:   light-dark(var(--orange-47),   var(--orange-80));
+  --syntax-type:       light-dark(var(--green-44),    var(--green-84));
+}

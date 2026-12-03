@@ -1,0 +1,363 @@
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../foundations/base/functions" as foundation;
+@use "../../foundations/base/mixins";
+@use "../../capabilities/size-context" as size-context;
+@use "../../capabilities/control-size" as control-size;
+@use "field-shared";
+
+n-field,
+.field-container {
+  display: block;
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  container-name: field;
+  container-type: inline-size;
+}
+
+.field {
+  // What the Field holds, said once on the Field and read by its children
+  // through style queries, so no rule on a child carries a :has().
+  // A Field can hold another Field, so every Field states each fact.
+  --_field-choice: none;
+  --_field-control-disabled: none;
+  --_field-text-frame: none;
+  --_field-option-text: none;
+
+  @include field-shared.field-item;
+
+  // Each boundary has one owner: the label block, supplemental help, or error.
+  row-gap: var(--spacing-0);
+  color: var(--foreground-default);
+}
+
+.field__content {
+  display: grid;
+  min-inline-size: var(--dimension-0);
+  gap: var(--spacing-12);
+  margin-block-end: var(--spacing-14);
+}
+
+.field > .field__content[hidden] {
+  display: none;
+}
+
+// A child that owns its question also owns its help position. Supplemental
+// Field help without a Field label stays after that complete control.
+.field__content:not(:has(> .field__label:not([hidden]))) {
+  order: 2;
+  margin-block-end: var(--spacing-0);
+}
+
+// A question above options (a base Radio Group, a Checkbox, a Switch) sits one
+// choice option gap above the first option, as a group legend does. Bordered
+// controls and card or list rows keep the label boundary above. The rule
+// weighs less than the horizontal Field layout, which keeps its own boundary.
+.field:has(> .field__control > :is(n-checkbox, n-switch, .checkbox-field, .switch-field, [role="radiogroup"]:not([data-kind="card"], [data-kind="list"]))) {
+  --_field-choice: present;
+}
+
+@container style(--_field-choice: present) {
+  .field > .field__content {
+    margin-block-end: var(#{field-shared.$choice-option-gap});
+  }
+}
+
+.field__label {
+  @include field-shared.question-type;
+  @include typography.text-box-trim;
+
+  order: 0;
+  color: var(--foreground-default);
+}
+
+// Disabled controls mute only their Field label.
+@mixin owned-label-color($color) {
+  > .field__content > .field__label {
+    color: var($color);
+  }
+}
+
+// Class-only Fields supply one control through these public anatomy paths.
+// Direct paths stop nested Field labels and supporting actions from matching.
+$text-control: ':is(input:not([type="hidden"], [type="button"], [type="submit"], [type="reset"], [type="image"], [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), textarea, select, [role="combobox"])';
+$text-owner: ':is(.input-field, .textarea-field, .select, .combobox)';
+$text-scope: ':is(.input-control, .combobox__control)';
+$choice-control: ':is(input[type="checkbox"], input[type="radio"], [role="switch"], [role="checkbox"])';
+$choice-owner: ':is(.checkbox-field, .radio-field, .switch-field)';
+$choice-part: ':is(.checkbox, .radio)';
+$unavailable: ':is(:disabled, [disabled], [data-disabled], [aria-disabled="true"])';
+$class-only-paths: (
+  '> #{$text-control}',
+  '> #{$text-owner} > #{$text-control}',
+  '> #{$text-scope} > #{$text-control}',
+  '> #{$text-owner} > #{$text-scope} > #{$text-control}',
+  '> #{$choice-control}',
+  '> #{$choice-owner} > #{$choice-control}',
+  '> #{$choice-owner} > #{$choice-part} > #{$choice-control}'
+);
+
+.field:has(> .field__control:not([data-field-control]) > [role="radiogroup"]#{$unavailable}) {
+  --_field-control-disabled: present;
+}
+
+@each $path in $class-only-paths {
+  .field:has(> .field__control:not([data-field-control]) #{$path}#{$unavailable}) {
+    --_field-control-disabled: present;
+  }
+}
+
+.field:has(> .field__control[data-field-control-disabled]) {
+  --_field-control-disabled: present;
+}
+
+@container style(--_field-control-disabled: present) {
+  .field {
+    @include owned-label-color(--state-disabled-foreground);
+  }
+}
+
+.field[data-disabled] {
+  @include owned-label-color(--state-disabled-foreground);
+}
+
+.field__required {
+  margin-inline-start: var(--spacing-4);
+}
+
+.field__control {
+  display: flex;
+  align-items: center;
+  order: 1;
+  min-inline-size: var(--dimension-0);
+}
+
+// A Radio Group is the whole control: its options, including cards, share the
+// Field's measure instead of shrinking to the longest option label.
+.field__control > .radio-group {
+  flex: 1 1 auto;
+  min-inline-size: var(--dimension-0);
+}
+
+.field__description {
+  @include typography.body-16-style;
+  @include typography.text-box-trim;
+
+  // Help stays with its question in both vertical and horizontal Fields. It
+  // shares the label's body size in dim3.
+  order: 0;
+  margin: var(--spacing-0);
+  color: var(--foreground-dim3);
+}
+
+.field__error {
+  @include typography.body-14-style;
+  @include typography.text-box-trim;
+  @include field-shared.field-feedback;
+
+  order: 3;
+}
+
+@mixin horizontal-field {
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr)) minmax(var(--dimension-0), var(--track-1fr));
+  column-gap: var(--spacing-24);
+  align-items: center;
+
+  > .field__content:not([hidden]) {
+    display: grid;
+    order: 0;
+    min-inline-size: var(--dimension-0);
+    margin-block-end: var(--spacing-0);
+  }
+
+  > .field__control {
+    justify-content: flex-end;
+  }
+
+  > .field__error {
+    grid-column: 1 / -1;
+  }
+}
+
+.field[data-orientation="horizontal"] {
+  @include horizontal-field;
+}
+
+@container field (inline-size >= #{foundation.breakpoint("600")}) {
+  .field[data-orientation="responsive"] {
+    @include horizontal-field;
+  }
+}
+
+// ── Supporting text alignment ───────────────────────────────────────────
+// Text after the control starts where the control's own text starts, as
+// Material's supporting text does under a text field: the error, and help a
+// child-owned question leaves there. A text frame gives its border and text
+// inset. An option row (Checkbox, a base Radio Group) gives its row padding,
+// mark and mark gap, which the Field repeats as columns, so that text sits in
+// the option text column. Only a stacked Field: a horizontal one keeps that
+// text under its label.
+$after-control: ':is(.field__error, .field__content:not(:has(> .field__label:not([hidden]))))';
+$text-frame: '> .field__control > :is(n-input, n-textarea, n-select, n-combobox, n-date-input, n-time-input, #{$text-control}, #{$text-owner}, #{$text-scope})';
+$option-text: '> .field__control > :is(n-checkbox, .checkbox-field) .checkbox-label:not(.checkbox-label--visually-hidden), > .field__control > [role="radiogroup"]:not([data-kind="card"], [data-kind="list"])';
+
+.field:has(#{$text-frame}) {
+  --_field-text-frame: present;
+}
+
+.field:has(#{$option-text}) {
+  --_field-option-text: present;
+}
+
+@mixin supporting-alignment($size) {
+  @container style(--_field-text-frame: present) {
+    > #{$after-control} {
+      @include control-size.supporting-inset($size);
+    }
+  }
+
+  // The option columns are the Field's own grid, so they keep their :has().
+  &:has(#{$option-text}) {
+    grid-template-columns:
+      var(#{field-shared.$choice-row-padding})
+      field-shared.choice-option($size, mark)
+      field-shared.choice-option($size, mark-gap)
+      minmax(var(--dimension-0), var(--track-1fr));
+    column-gap: var(--spacing-0);
+  }
+
+  @container style(--_field-option-text: present) {
+    > * { grid-column: 1 / -1; }
+    > #{$after-control} { grid-column: -2; }
+  }
+}
+
+// ── Sizes ─────────────────────────────────────────────────────
+// One map, three branches on .field: the explicit `[data-size="N"]` copy, the
+// omitted default 16 (the base that also paints where style queries are
+// missing), and `@container style(--size-context: N)` for an omitted Field
+// inside a context. An explicit Field size is also the context of its slotted
+// control, so an omitted control size matches the Field.
+// Label → description uses the Field-family metadata gap 10/12/14. Feedback
+// and help after the control keep their 6/8/10 cadence; the label block
+// above the control always owns a separate 14px boundary.
+$field-sizes: (
+  "14": (supporting: "body-12", metadata-gap: var(--spacing-10), feedback-gap: var(--spacing-6)),
+  "16": (supporting: "body-14", metadata-gap: var(--spacing-12), feedback-gap: var(--spacing-8)),
+  "18": (supporting: "body-16", metadata-gap: var(--spacing-14), feedback-gap: var(--spacing-10)),
+);
+
+.field {
+  @include size-context.branches($default: "16") using ($size) {
+    $values: map.get($field-sizes, $size);
+
+    > .field__content > .field__label { @include field-shared.question-type($size); }
+    > .field__error { @include meta.apply(meta.get-mixin("#{map.get($values, supporting)}-style", "typography")); }
+    > .field__content > .field__description { @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography")); }
+    > .field__content { gap: map.get($values, metadata-gap); }
+
+    > .field__error,
+    > .field__content:not(:has(> .field__label:not([hidden]))) {
+      margin-block-start: map.get($values, feedback-gap);
+    }
+
+    &:not([data-orientation="horizontal"], [data-orientation="responsive"]) { @include supporting-alignment($size); }
+
+    @container field (inline-size < #{foundation.breakpoint("600")}) {
+      &[data-orientation="responsive"] { @include supporting-alignment($size); }
+    }
+  }
+}
+
+// The class-only stack of Fields: one column, 32 between them. The
+// Configuration pattern and the Field family examples use it.
+.field-group {
+  @include field-shared.group-stack;
+
+  gap: var(--spacing-32);
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+  align-items: start;
+}
+
+// ── descriptionPlacement="tooltip" ─────────────────────────────────────────
+// The description moves into a Tooltip on an info Button beside the label. It
+// stays in the DOM, visually hidden, as the control's description
+// (aria-describedby). The Button stands outside the label element, on the
+// label's line, so a press on it never moves focus to the control.
+.field > .field__content[data-description-placement="tooltip"] {
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  column-gap: var(--spacing-4);
+}
+
+.field > .field__content[data-description-placement="tooltip"] > .field__description {
+  @include mixins.visually-hidden;
+}
+
+// The info Button and its Tooltip, shared by Field (beside the label) and
+// Field Set (after the legend's text), and by any label or legend that gives
+// a note on hover and keyboard focus, such as a Configuration control's.
+n-tooltip.field-description-tooltip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  line-height: var(--line-height-10);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+n-tooltip.field-description-tooltip > .tooltip {
+  display: inline-flex;
+}
+
+// The glyph rests at dim3 and takes the default ink while it is hovered,
+// pressed, or keyboard-focused, the moments its Tooltip opens. It is 14, the
+// frame's own size, through the Button's icon-only glyph input: the Button's
+// icon-only rule would otherwise draw it 20, past the frame.
+n-button.field-description-tooltip__trigger {
+  --button-foreground: var(--foreground-dim3);
+  --button-hover-foreground: var(--foreground-default);
+  --button-active-foreground: var(--foreground-default);
+  --button-icon-only-size: var(--dimension-14);
+
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+n-button.field-description-tooltip__trigger:has(:focus-visible) {
+  --button-foreground: var(--foreground-default);
+}
+
+// The frame stays a 14px square on the label's line, so the label text, the
+// row height and the glyph keep their place. Its state fill and its focus ring
+// stay on this frame.
+n-button.field-description-tooltip__trigger > .button {
+  inline-size: var(--dimension-14);
+  block-size: var(--dimension-14);
+  min-inline-size: var(--dimension-14);
+  min-block-size: var(--dimension-14);
+  padding: var(--spacing-0);
+  line-height: var(--line-height-10);
+}
+
+// The pressable target is a 24px square (WCAG 2.5.8 Target Size (Minimum)).
+// It starts where the label text ends, the frame's 4px gap before the glyph,
+// and is centred on the glyph's line, so it never covers the label, whose
+// press belongs to the label's own control. An empty ::after draws nothing
+// and takes no layout space; a press on it reaches the button itself, so
+// hover, click and the Tooltip answer across the whole square.
+n-button.field-description-tooltip__trigger > .button::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--spacing-negative-4);
+  inline-size: var(--dimension-24);
+  block-size: var(--dimension-24);
+  translate: 0 -50%;
+}
+
+n-button.field-description-tooltip__trigger .button__icon {
+  line-height: var(--line-height-10);
+}

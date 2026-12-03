@@ -1,0 +1,269 @@
+{
+  "_generated": "Generated from src/components/breadcrumb/breadcrumb.recipe.ts. Do not edit by hand.",
+  "name": "Breadcrumb",
+  "slug": "breadcrumb",
+  "reconciliation": {
+    "signals": [
+      "breadcrumb",
+      "crumbs"
+    ]
+  },
+  "tag": "n-breadcrumb",
+  "description": "Hierarchical trail for page ancestry and navigational context.",
+  "version": "2.0.0",
+  "source": "src/components/breadcrumb/breadcrumb.recipe.ts",
+  "summary": "Hierarchical navigation trail. Web Component renders a prop-driven trail when items is provided, or slots anchor/separator/current item markup for authored HTML.",
+  "previewCss": "\n[data-preview=\"truncate\"] n-breadcrumb .breadcrumb:is([data-truncate=\"ellipsis\"], [data-truncate=\"fade\"]),\n[data-playground-id=\"breadcrumb-playground\"] n-breadcrumb .breadcrumb:is([data-truncate=\"ellipsis\"], [data-truncate=\"fade\"]) {\n  --breadcrumb-truncate-item-max-inline-size: 4.75ch;\n}\n  ",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Breadcrumb",
+      "description": "Accessible label for the internal nav element."
+    },
+    {
+      "name": "truncate",
+      "typeName": "BreadcrumbTruncate",
+      "type": [
+        "none",
+        "ellipsis",
+        "fade"
+      ],
+      "default": "none",
+      "description": "Label overflow behavior. none lets item labels wrap. ellipsis keeps the trail on one line and cuts each capped item label with an ellipsis. fade keeps the trail on one line and fades out the end of each capped item label that runs past its cap, over --dimension-24. The full label stays the link's accessible name."
+    },
+    {
+      "name": "collapse",
+      "type": "boolean",
+      "default": false,
+      "description": "Trail overflow behavior. Shows only the first item, a hidden-count trigger, and the previous and current items until the trail is expanded."
+    },
+    {
+      "name": "underline",
+      "type": "boolean",
+      "default": false,
+      "description": "Hover affordance. Underlines interactive breadcrumb text so state does not rely on color alone."
+    },
+    {
+      "name": "items",
+      "type": "string",
+      "default": "",
+      "description": "Comma-separated breadcrumb labels. When empty, the default slot is rendered instead."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "default": "",
+      "description": "Comma-separated href matching items. Empty entries render non-link text. The last item is the current page while its href is empty; with an href it is a link, and the trail ends at a parent and names no current page."
+    }
+  ],
+  "variants": {
+    "truncate": [
+      "none",
+      "ellipsis",
+      "fade"
+    ]
+  },
+  "packageTypes": [
+    "BreadcrumbTruncate"
+  ],
+  "defaults": {
+    "label": "Breadcrumb",
+    "truncate": "none",
+    "collapse": "false",
+    "underline": "false",
+    "items": "",
+    "href": ""
+  },
+  "slots": [
+    {
+      "name": "default",
+      "description": "Fallback breadcrumb links, separator spans, and current-page item when items is empty.",
+      "className": "breadcrumb",
+      "element": "nav"
+    }
+  ],
+  "markup": {
+    "compositionTrees": [
+      {
+        "name": "Authored HTML",
+        "description": "Use the native nav composition when writing breadcrumb markup directly.",
+        "lines": [
+          "nav.breadcrumb[aria-label]",
+          "├─ a[href]",
+          "├─ .breadcrumb__separator[aria-hidden]",
+          "├─ a[href]",
+          "├─ .breadcrumb__separator[aria-hidden]",
+          "└─ [aria-current='page']"
+        ]
+      },
+      {
+        "name": "Web Component",
+        "description": "Use n-breadcrumb with items and matching href when the trail is data-driven.",
+        "lines": [
+          "n-breadcrumb[items][href]",
+          "└─ nav.breadcrumb",
+          "   ├─ a[href][]",
+          "   ├─ .breadcrumb__separator[]",
+          "   └─ [aria-current='page']"
+        ]
+      },
+      {
+        "name": "Collapsed Breadcrumb",
+        "description": "Collapsed mode inserts a native overflow trigger between the first and trailing items.",
+        "lines": [
+          "n-breadcrumb[collapse]",
+          "└─ nav.breadcrumb.breadcrumb--collapse",
+          "   ├─ a[href]",
+          "   ├─ button.breadcrumb__overflow-trigger[aria-expanded]",
+          "   ├─ a[href]",
+          "   └─ [aria-current='page']"
+        ]
+      }
+    ]
+  },
+  "tokens": {},
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "collapsed",
+    "expanded"
+  ],
+  "capabilities": {
+    "interaction": {
+      "nativeControl": "a/button",
+      "currentMarker": "aria-current='page'",
+      "keyboard": [
+        "Tab",
+        "Enter",
+        "Space"
+      ],
+      "scrollEdge": {
+        "runtime": "interaction/scroll-edge",
+        "enabledBy": "truncate=fade: installTextEdges marks each capped item label that runs past its cap"
+      }
+    }
+  },
+  "accessibility": {
+    "ariaRequirements": [
+      "Internal nav uses aria-label='Breadcrumb' by default.",
+      "Mark the current item with text only or aria-current='page'.",
+      "A trail that ends at a parent, its last item a link, marks no item current: the heading under it names the page.",
+      "Collapsed overflow trigger is a native button with aria-expanded.",
+      "underline provides a non-color hover affordance for users who cannot distinguish color changes reliably.",
+      "motion=false removes the moving indicator and keeps a static hover background for motion-sensitive users."
+    ],
+    "requiresFocusVisible": true,
+    "keyboard": {
+      "Tab": "Moves through each link or overflow trigger in document order.",
+      "Enter": "Follows the focused link or expands the collapsed trail.",
+      "Space": "Expands the collapsed trail when the overflow trigger is focused."
+    }
+  },
+  "constraints": [
+    "truncate is none by default: labels wrap. ellipsis and fade keep the trail on one line and cap each item label by rendered text width; ellipsis cuts a capped label with an ellipsis, and fade fades out the end of a capped label that runs past its cap, over --dimension-24, through the Scroll Edge text edge (installTextEdges). Any other value, the empty string of a bare truncate attribute included, reads as none.",
+    "truncate = label text width-based ellipsis or fade; collapse = segment overflow button.",
+    "Truncated ancestor labels use a font-relative inline-size cap below Notion's 160px ancestor label because nanaOS does not reserve a leading page icon.",
+    "CSS ellipsis and fade cut by rendered text width, not exact character count; proportional fonts can show different visible letter counts at the same cap.",
+    "Only the first breadcrumb item stays uncapped; the current page item still participates in truncate so narrow containers resolve with an ellipsis or a fade instead of container clipping.",
+    "A faded item drops its fade while it holds keyboard focus, so the whole focus ring shows; the full label stays the item's accessible name, and forced colors removes the fade.",
+    "Collapse mode keeps the first item, overflow trigger, previous item, and current item visible.",
+    "The last item is the current page while its href is empty. Give the last item an href and the trail ends at a parent: every item is a link and none carries aria-current, for a trail that stands over the page's own heading, as in a Page Header.",
+    "Hover indicator timing inherits app motion policy.",
+    "underline adds hover/focus-visible text underline to interactive breadcrumb text so hover state never relies on color alone.",
+    "Hover state uses an animated background surface limited to links and the overflow trigger; the current page and non-link items receive no hover affordance."
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "title": "*none",
+      "group": "truncate",
+      "props": {
+        "label": "Breadcrumb",
+        "truncate": "none",
+        "collapse": "false",
+        "underline": "false",
+        "items": "Home,Documentation,Components,Navigation patterns,Breadcrumb",
+        "href": "#,#,#,#,"
+      },
+      "html": "<nav class=\"breadcrumb\" aria-label=\"Breadcrumb\">\n  <a href=\"/\">nanaOS</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <a href=\"#\">Workspace</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <a href=\"#\">nanaOS</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <a href=\"#\">Component Recipes</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <span aria-current=\"page\">Breadcrumb</span>\n</nav>",
+      "webComponentHtml": "<n-breadcrumb label=\"Breadcrumb\" items=\"Home,Documentation,Components,Navigation patterns,Breadcrumb\" href=\"#,#,#,#,\"></n-breadcrumb>"
+    },
+    {
+      "id": "truncate-ellipsis",
+      "title": "ellipsis",
+      "group": "truncate",
+      "props": {
+        "label": "Breadcrumb",
+        "truncate": "ellipsis",
+        "collapse": "false",
+        "underline": "false",
+        "items": "Home,Documentation,Components,Navigation patterns,Breadcrumb",
+        "href": "#,#,#,#,"
+      },
+      "html": "<nav class=\"breadcrumb\" data-truncate=\"ellipsis\" aria-label=\"Breadcrumb\">\n  <a href=\"/\">nanaOS</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <a href=\"#\">Workspace</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <a href=\"#\">nanaOS</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <a href=\"#\">Component Recipes</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <span aria-current=\"page\">Breadcrumb</span>\n</nav>",
+      "webComponentHtml": "<n-breadcrumb label=\"Breadcrumb\" truncate=\"ellipsis\" items=\"Home,Documentation,Components,Navigation patterns,Breadcrumb\" href=\"#,#,#,#,\"></n-breadcrumb>"
+    },
+    {
+      "id": "truncate-fade",
+      "title": "fade",
+      "group": "truncate",
+      "props": {
+        "label": "Breadcrumb",
+        "truncate": "fade",
+        "collapse": "false",
+        "underline": "false",
+        "items": "Home,Documentation,Components,Navigation patterns,Breadcrumb",
+        "href": "#,#,#,#,"
+      },
+      "html": "<nav class=\"breadcrumb\" data-truncate=\"fade\" aria-label=\"Breadcrumb\">\n  <a href=\"/\">nanaOS</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <a href=\"#\">Workspace</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <a href=\"#\">nanaOS</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <a href=\"#\">Component Recipes</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <span aria-current=\"page\">Breadcrumb</span>\n</nav>",
+      "webComponentHtml": "<n-breadcrumb label=\"Breadcrumb\" truncate=\"fade\" items=\"Home,Documentation,Components,Navigation patterns,Breadcrumb\" href=\"#,#,#,#,\"></n-breadcrumb>"
+    },
+    {
+      "id": "collapse-off",
+      "title": "*off",
+      "group": "collapse",
+      "props": {
+        "label": "Breadcrumb",
+        "truncate": "none",
+        "collapse": "false",
+        "underline": "false",
+        "items": "Home,Documentation,Components,Navigation patterns,Breadcrumb",
+        "href": "#,#,#,#,"
+      },
+      "html": "<nav class=\"breadcrumb\" aria-label=\"Breadcrumb\">\n  <a href=\"/\">nanaOS</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <a href=\"#\">Workspace</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <a href=\"#\">nanaOS</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <a href=\"#\">Component Recipes</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <span aria-current=\"page\">Breadcrumb</span>\n</nav>",
+      "webComponentHtml": "<n-breadcrumb label=\"Breadcrumb\" items=\"Home,Documentation,Components,Navigation patterns,Breadcrumb\" href=\"#,#,#,#,\"></n-breadcrumb>"
+    },
+    {
+      "id": "collapsed",
+      "title": "on",
+      "group": "collapse",
+      "props": {
+        "label": "Breadcrumb",
+        "truncate": "none",
+        "collapse": "true",
+        "underline": "false",
+        "items": "Home,Documentation,Components,Navigation patterns,Breadcrumb",
+        "href": "#,#,#,#,"
+      },
+      "html": "<nav class=\"breadcrumb breadcrumb--collapse\" aria-label=\"Breadcrumb\">\n  <a href=\"/\">nanaOS</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <span class=\"breadcrumb__overflow\">\n    <button class=\"breadcrumb__overflow-trigger\" type=\"button\" aria-expanded=\"false\" aria-describedby=\"breadcrumb-overflow-static\" aria-label=\"Show 2 hidden breadcrumb items\">...</button>\n    <span class=\"breadcrumb__overflow-count\" id=\"breadcrumb-overflow-static\" role=\"tooltip\">2 more</span>\n  </span>\n  <span class=\"breadcrumb__separator\">/</span>\n  <a href=\"#\">Component Recipes</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <span aria-current=\"page\">Breadcrumb</span>\n</nav>",
+      "webComponentHtml": "<n-breadcrumb label=\"Breadcrumb\" collapse items=\"Home,Documentation,Components,Navigation patterns,Breadcrumb\" href=\"#,#,#,#,\"></n-breadcrumb>"
+    },
+    {
+      "id": "underline-on",
+      "title": "on",
+      "group": "underline",
+      "props": {
+        "label": "Breadcrumb",
+        "truncate": "none",
+        "collapse": "false",
+        "underline": "true",
+        "items": "Home,Documentation,Components,Navigation patterns,Breadcrumb",
+        "href": "#,#,#,#,"
+      },
+      "html": "<nav class=\"breadcrumb breadcrumb--underline\" aria-label=\"Breadcrumb\">\n  <a href=\"/\">nanaOS</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <a href=\"#\">Workspace</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <a href=\"#\">nanaOS</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <a href=\"#\">Component Recipes</a>\n  <span class=\"breadcrumb__separator\">/</span>\n  <span aria-current=\"page\">Breadcrumb</span>\n</nav>",
+      "webComponentHtml": "<n-breadcrumb label=\"Breadcrumb\" underline items=\"Home,Documentation,Components,Navigation patterns,Breadcrumb\" href=\"#,#,#,#,\"></n-breadcrumb>"
+    }
+  ]
+}

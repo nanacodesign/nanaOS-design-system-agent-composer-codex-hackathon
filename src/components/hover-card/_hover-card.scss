@@ -1,0 +1,308 @@
+// =============================================================================
+// Hover Card Component
+// Anatomy: root → trigger + positioner → popup → the overlay content regions
+// (media, head, body, actions); the body holds further choices when
+// interactive. Base UI presence attributes
+// ([data-popup-open], [data-open]). Visual rhythm uses existing nanaOS tokens.
+// =============================================================================
+
+@use "../../capabilities/surface/container-style" as container-style;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../rules/focus-visible.rules" as *;
+@use "../../capabilities/overlay/anchored-surface" as anchored;
+@use "../../capabilities/overlay/content";
+@use "../../capabilities/interaction/scroll-edge" as scroll-edge;
+
+// The host and the root flow with their text, so a link trigger in a sentence
+// wraps across lines like any other link. A consumer that lays the host out as
+// a block row sets the host's display, and its trigger fills the row.
+// align is reflected for placement, and Chromium reads an align attribute on
+// any element as a legacy text-align hint; the host passes its parent's on.
+n-hover-card {
+  display: inline;
+  text-align: inherit;
+}
+
+.hover-card {
+  position: relative;
+  display: inline;
+}
+
+// The inline card is the popup surface alone, in flow: it keeps a box.
+n-hover-card[inline] {
+  display: inline-block;
+  max-inline-size: var(--container-full);
+}
+
+.hover-card[data-inline] {
+  display: block;
+}
+
+.hover-card__trigger {
+  color: var(--action-primary);
+  text-decoration-line: underline;
+  text-underline-offset: 0.16em;
+
+  @include enforce-focus-visible;
+}
+
+.hover-card__trigger:hover,
+.hover-card__trigger[data-popup-open] {
+  color: var(--action-primary-hover);
+}
+
+:where([data-appearance="brand"], [data-brand-color~="brand"]) .hover-card__trigger:not(.button):is(:hover, [data-popup-open]) {
+  color: var(--brand-color-primary);
+}
+
+.hover-card__trigger.button {
+  color: var(--button-foreground);
+  text-decoration: none;
+}
+
+.hover-card__trigger.button:hover,
+.hover-card__trigger.button[data-popup-open] {
+  color: var(--button-hover-foreground);
+}
+
+.hover-card__positioner,
+.hover-card__positioner[data-side="bottom"] {
+  position: absolute;
+  top: 100%;
+  bottom: auto;
+  inset-inline-start: 50%;
+  inset-inline-end: auto;
+  z-index: var(--z-overlay);
+  // Width knob — consumers size the popup through the host custom property,
+  // never by overriding this selector.
+  inline-size: var(--hover-card-inline-size, min(var(--container-320), calc(var(--container-100vw) - var(--spacing-32))));
+  padding-top: var(--spacing-8);
+  padding-bottom: 0;
+  padding-inline: 0;
+  display: none;
+  translate: -50% 0;
+}
+
+.hover-card__positioner[data-side="top"] {
+  top: auto;
+  bottom: 100%;
+  padding-top: 0;
+  padding-bottom: var(--spacing-8);
+}
+
+.hover-card__positioner[data-side="right"] {
+  top: 50%;
+  bottom: auto;
+  inset-inline-start: 100%;
+  inset-inline-end: auto;
+  padding-top: 0;
+  padding-inline-start: var(--spacing-8);
+  translate: 0 -50%;
+}
+
+.hover-card__positioner[data-side="left"] {
+  top: 50%;
+  bottom: auto;
+  inset-inline-start: auto;
+  inset-inline-end: 100%;
+  padding-top: 0;
+  padding-inline-end: var(--spacing-8);
+  translate: 0 -50%;
+}
+
+.hover-card__positioner[data-open] {
+  display: block;
+}
+
+// Align axis for the absolute fallback used by raw recipe markup.
+.hover-card__positioner[data-side="bottom"][data-align="start"],
+.hover-card__positioner[data-side="top"][data-align="start"] {
+  inset-inline-start: 0;
+  translate: 0 0;
+}
+
+.hover-card__positioner[data-side="bottom"][data-align="end"],
+.hover-card__positioner[data-side="top"][data-align="end"] {
+  inset-inline-start: 100%;
+  translate: -100% 0;
+}
+
+.hover-card__positioner[data-side="right"][data-align="start"],
+.hover-card__positioner[data-side="left"][data-align="start"] {
+  top: 0;
+  translate: 0 0;
+}
+
+.hover-card__positioner[data-side="right"][data-align="end"],
+.hover-card__positioner[data-side="left"][data-align="end"] {
+  top: 100%;
+  translate: 0 -100%;
+}
+
+n-hover-card .hover-card__positioner {
+  @include anchored.fixed-positioner;
+}
+
+// --hover-card-offset: documented runtime gap between the trigger and the popup.
+n-hover-card .hover-card__positioner:is(:not([data-side]), [data-side="bottom"]) {
+  padding-top: var(--hover-card-offset, var(--spacing-8));
+}
+
+n-hover-card .hover-card__positioner[data-side="top"] {
+  padding-bottom: var(--hover-card-offset, var(--spacing-8));
+}
+
+n-hover-card .hover-card__positioner[data-side="right"] {
+  padding-inline-start: var(--hover-card-offset, var(--spacing-8));
+}
+
+n-hover-card .hover-card__positioner[data-side="left"] {
+  padding-inline-end: var(--hover-card-offset, var(--spacing-8));
+}
+
+// Right to left, the gap still faces the anchor.
+n-hover-card .hover-card__positioner[data-side="right"]:dir(rtl) {
+  padding-inline-start: 0;
+  padding-inline-end: var(--hover-card-offset, var(--spacing-8));
+}
+
+n-hover-card .hover-card__positioner[data-side="left"]:dir(rtl) {
+  padding-inline-start: var(--hover-card-offset, var(--spacing-8));
+  padding-inline-end: 0;
+}
+
+// Invisible safe triangles keep the hover path alive between trigger and popup.
+.hover-card__positioner::before {
+  content: "";
+  position: absolute;
+  pointer-events: auto;
+}
+
+.hover-card__positioner[data-side="bottom"]::before,
+.hover-card__positioner:not([data-side])::before {
+  inset-inline: 0;
+  inset-block-start: calc(var(--spacing-8) * -1);
+  block-size: var(--spacing-16);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.hover-card__positioner[data-side="top"]::before {
+  inset-inline: 0;
+  inset-block-end: calc(var(--spacing-8) * -1);
+  block-size: var(--spacing-16);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.hover-card__positioner[data-side="right"]::before {
+  inset-block: 0;
+  inset-inline-start: calc(var(--spacing-8) * -1);
+  inline-size: var(--spacing-16);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+
+.hover-card__positioner[data-side="left"]::before {
+  inset-block: 0;
+  inset-inline-end: calc(var(--spacing-8) * -1);
+  inline-size: var(--spacing-16);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+// Right to left the element's gap faces the anchor too, so the triangle
+// crosses it there. Without the element the positioner stands on logical
+// sides, and the triangle above is already right.
+n-hover-card .hover-card__positioner[data-side="right"]:dir(rtl)::before {
+  inset-inline-start: auto;
+  inset-inline-end: calc(var(--spacing-8) * -1);
+}
+
+n-hover-card .hover-card__positioner[data-side="left"]:dir(rtl)::before {
+  inset-inline-start: calc(var(--spacing-8) * -1);
+  inset-inline-end: auto;
+}
+
+.hover-card__popup {
+  @include anchored.popup-frame;
+  @include anchored.popup-presence;
+  @include content.regions;
+
+  position: relative;
+  padding: var(--hover-card-padding, var(--spacing-16));
+  // Resting surface background owned by the data-surface rule.
+
+  @include container-style.container("transparent");
+}
+
+// inline: the card alone, in flow and always visible, at the open card's width.
+.hover-card[data-inline] > .hover-card__popup {
+  inline-size: var(--hover-card-inline-size, var(--container-320));
+  max-inline-size: var(--container-full);
+}
+
+// Title and description (and a link preview's tag) are the compact overlay
+// head Text Composition; its typography utilities and foreground marks own
+// their type and color.
+.hover-card__head {
+  @include content.head(compact);
+}
+
+// The body takes the popup radius, as the link does, so content that paints
+// edge to edge in a padding-free card (--hover-card-padding: 0) can round with
+// border-radius: inherit instead of crossing the popup border at its corners.
+.hover-card__body {
+  @include typography.body-14-style;
+  @include content.body;
+
+  border-radius: inherit;
+}
+
+.hover-card__actions {
+  @include content.actions(compact);
+}
+
+// The card goes where its link trigger goes: one empty link covers it, and the
+// heading underlines like the trigger while the pointer is on it. Positioned,
+// it paints above the in-flow regions wherever it sits; it comes first so the
+// last region stays :last-child.
+.hover-card__link {
+  position: absolute;
+  inset: var(--spacing-0);
+  border-radius: inherit;
+}
+
+// The popup says while its link is hovered, and the heading reads it.
+// Every popup says it, so a hover card inside another's popup
+// reads its own.
+.hover-card__popup {
+  --_hover-card-link: none;
+}
+
+.hover-card__popup:has(> .hover-card__link:hover) {
+  --_hover-card-link: hover;
+}
+
+@container style(--_hover-card-link: hover) {
+  .hover-card__popup [data-composition-role="title"] {
+    text-decoration-line: underline;
+    text-underline-offset: 0.16em;
+  }
+}
+
+// truncate: the heading keeps to one line and ends in an ellipsis before it
+// would wrap, or fades its end where n-hover-card marks it as running past the
+// card (Scroll Edge text edge). Text Compositions trim their line box to the
+// glyphs, so the clip margin keeps ascenders and descenders while the inline
+// overflow still clips.
+.hover-card[data-truncate="ellipsis"] .hover-card__popup [data-composition-role="title"] {
+  @include scroll-edge.text-ellipsis;
+}
+
+.hover-card[data-truncate="fade"] .hover-card__popup [data-composition-role="title"] {
+  @include scroll-edge.text-fade;
+}
+
+@each $radius in (8, 12, 16, 20, 24) {
+  .hover-card__popup[data-radius="#{$radius}"] {
+    border-radius: var(--border-radius-#{$radius});
+  }
+}
+

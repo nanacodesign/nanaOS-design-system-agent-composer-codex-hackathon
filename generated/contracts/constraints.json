@@ -1,0 +1,610 @@
+{
+  "$description": "nanaOS — Machine-readable constraints for AI agents",
+  "rules": {
+    "token-usage": {
+      "description": "Components must use semantic tokens only",
+      "enforcement": "strict",
+      "rule": "Never reference primitive tokens (--neutral-*, --blue-*, --red-*, etc.) directly in component styles. Always use semantic tokens (--foreground-*, --background-*, --status-*, --action-*, --state-*, --brand-*).",
+      "lint": "stylelint: declaration-property-value-disallowed-list"
+    },
+    "font-longhand": {
+      "description": "CSS font shorthand is prohibited",
+      "enforcement": "strict",
+      "rule": "Always use longhand properties: font-family, font-size, font-weight, line-height, letter-spacing. Never use 'font:' shorthand.",
+      "reason": "Shorthand implicitly resets unspecified properties, breaking token overrides and dark mode.",
+      "lint": "stylelint: declaration-property-value-disallowed-list"
+    },
+    "target-size": {
+      "description": "Minimum touch target 44×44px (WCAG 2.5.5 AAA)",
+      "enforcement": "strict",
+      "rule": "All interactive elements must have min-width and min-height of 44px.",
+      "exception": "Compact variant (32px) allowed in dense UIs (toolbars)"
+    },
+    "focus-visible": {
+      "description": "Keyboard focus indicator required (WCAG 2.4.7)",
+      "enforcement": "strict",
+      "rule": "All interactive elements must include :focus-visible styles using --focus-ring-* tokens (color resolves to --state-focus)."
+    },
+    "reduced-motion": {
+      "description": "Respect prefers-reduced-motion (WCAG 2.3.3 AAA)",
+      "enforcement": "strict",
+      "rule": "All animations must use semantic motion tokens (which auto-resolve to 0ms) or be wrapped in @media (prefers-reduced-motion: no-preference)."
+    },
+    "color-scheme": {
+      "description": "Support light and dark themes",
+      "enforcement": "structural",
+      "rule": "Use semantic tokens so theme switching works by remapping semantic layer only. Never hardcode color values."
+    },
+    "surface-elevation": {
+      "description": "Neutral Surface roles calculate depth within the nearest independent painted boundary. Transparent wrappers preserve the tree.",
+      "enforcement": "structural",
+      "source": "src/rules/_surface-elevation.rules.scss",
+      "rule": "Use the public Card adapter or bare data-surface on genuine custom neutral panels. Filled Tag consumes a parent-relative neutral context without participating in structural depth; outlined Tag and tag-list wrappers do not add depth. Speech's tonal circles and Composer's streaming Stop consume the rung's tonal control candidate the same way. Text-entry interiors and their Combobox chips consume the rung's field candidates without becoming data-surface participants. Keep layout wrappers transparent. Establish one canvas (normally body data-surface=1); a patterned area sharing that canvas does not need another marker. Do not compete with automatic resting paint. Theme absence follows the OS color scheme, including before hydration. Every Surface State consumer reads the rung's selected, hover and pressing planes through the public state tokens the same way, two, three and seven rungs toward the opposite ink, so a control keeps its distance from the surface it sits on at every depth.",
+      "attributes": {
+        "data-surface": {
+          "values": [
+            "",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "purpose": "Surface role, or a Light-only pin"
+        },
+        "data-surface-part": {
+          "values": [
+            ""
+          ],
+          "purpose": "Set by Card, Code and Accordion on the root they render, never authored: the root paints its host’s rung without adding a level. A :has() argument names it instead of a child selector."
+        },
+        "data-surface-levels": {
+          "values": [
+            "auto",
+            "off"
+          ],
+          "default": "auto",
+          "inheritance": "Nearest DOM scope wins, including the element itself. auto re-enables inside off. Structural markers are retained; this does not rebase depth."
+        },
+        "data-surface-boundary": {
+          "values": [
+            ""
+          ],
+          "purpose": "Independent painted container: excludes its subtree from outside Dark depth and paint and starts a local Surface tree; an ancestor’s Light count still sees the surfaces inside it. Does not paint, change color-scheme, or turn levels off. Do not combine with data-surface on the same element."
+        }
+      },
+      "disabledPaint": "Marked neutral surfaces retain background-default in the local color scheme. Unmarked layout wrappers remain transparent. Direct intentional consumer paint is permitted in off scopes.",
+      "siblingEquality": {
+        "light": "Equal maximum marked-descendant depth",
+        "dark": "Equal marked-ancestor count",
+        "stableMixedDepth": "Use off on the comparison group for matching baseline surfaces, or equalize actual surface anatomy; do not pin every container."
+      },
+      "exceptions": [
+        "Brand/status with matching on-color",
+        "Glass",
+        "Recessed regions",
+        "Images/media",
+        "Consumer design choice via off",
+        "Dialog always-paint popup remains direct"
+      ],
+      "portal": "The shared Portal capability preserves its logical source color scope, theme, and current theme customizations when relocating; static markup owns its destination scope. Native top-layer display alone does not change ancestry.",
+      "auditBoundary": "Strict checks statically known roots, selectors and local component paths; zero critical findings does not prove complete surface adoption. Ambiguous neutral roles produce review warnings. Dynamic classes, unresolved imports, token aliases and runtime cascade require computed-style browser QA.",
+      "boundary": {
+        "mechanism": "CSS @scope with scope-relative ancestry and descendant guards; no JavaScript or generated numeric levels. Every ladder rule's subject names a key an engine can sort it by, the data-surface attribute or a host tag. A Light count is a :has() argument of compound selectors only, so an ancestor’s Light depth counts the surfaces inside a boundary it holds; their paint and Dark depth stay local.",
+        "inheritance": "Only depth topology is isolated. color-scheme and the nearest explicit data-surface-levels setting keep inheriting.",
+        "children": "Nested neutral surfaces remain valid and calculate a fresh local tree. A Filled Tag consumes the nearest painted context without changing its ancestor. A standalone Tag uses the dim2 fallback in both themes. The boundary itself never contributes a rung.",
+        "fallback": "Without CSS @scope, outside depth still excludes independent boundaries. Inside them, neutral surfaces keep opaque background-default and Filled Tags use their contextual light/dark fallback, respecting off. Local nested depth is progressively enhanced.",
+        "scope": "Exact registered painted parts below, plus custom data-surface-boundary roots. No inferred rule for every unmarked parent or arbitrary background declaration.",
+        "hydration": "Registered popup boundaries apply when painted popup anatomy exists, including server-rendered anatomy. Raw unhydrated Tooltip slots precede that anatomy and can still contribute outside depth until rendering; do not treat the mixed trigger host as a boundary."
+      },
+      "participation": [
+        {
+          "id": "automatic",
+          "title": "Automatic Surface participants",
+          "behavior": "Joins the nearest local Surface tree",
+          "entries": [
+            {
+              "name": "Card, Code, Accordion",
+              "selectors": [
+                "n-card",
+                "n-code",
+                "n-accordion"
+              ],
+              "reason": "The public host counts once before and after hydration. Its generated root, marked data-surface-part, paints the same rung. An Elevated Card rests on the Dark floating rung: one rung (4 L) over its own automatic resting rung, which is two rungs (8 L) over the surface it sits on because an elevated root is itself a rung; at depth 0 and in an off scope, where its rung is the canvas, it is dim1.",
+              "source": "src/rules/_surface-elevation.rules.scss"
+            },
+            {
+              "name": "Shared neutral containers",
+              "selectors": [
+                ".combobox__popup[data-surface]",
+                ".context-menu__popup[data-surface]",
+                ".dropdown-menu__popup[data-surface]",
+                ".select__popup[data-surface]",
+                ".popover__popup[data-surface]",
+                ".hover-card__popup[data-surface]",
+                ".drawer-popup[data-surface]",
+                ".list[data-surface]",
+                ".data-table-scroll[data-surface]",
+                ".scroll-area[data-surface]",
+                ".callout[data-surface]",
+                ".subscribe-pattern[data-surface]"
+              ],
+              "reason": "Only the painted container joins the tree. surface=transparent removes its marker; surface=plain keeps it and paints with no border and no shadow, and a plain Drawer paints the floating rung an elevated one paints. Callout's filled set and Subscribe's filled panel paint their rung too: filled and filled-hairline paint the same rung as outlined, and a filled status Callout paints its Status container over it. Triggers, positioners, and ToC navigation wrappers remain transparent. A Select's list renders inline as a floating layer, open or closed, so it never adds a rung to the surface that holds the Select ($surface-floating-entries in _surface-elevation.rules.scss). An elevated root paints the Dark floating rung: one rung (4 L) over its own automatic resting rung, which is two rungs (8 L) over the surface it sits on because an elevated root is itself a rung; at depth 0 and in an off scope, where its rung is the canvas, it is dim1; Light keeps its rung.",
+              "source": "src/components/popover/popover.recipe.ts"
+            },
+            {
+              "name": "Tooltip base and elevated",
+              "selectors": [
+                ".tooltip__popup--surface-base[data-surface]",
+                ".tooltip__arrow--surface-base[data-surface]",
+                ".tooltip__popup--surface-elevated[data-surface]",
+                ".tooltip__arrow--surface-elevated[data-surface]"
+              ],
+              "reason": "Base is the default: fixed white with an a20 edge in Light and borderless dim3 in Dark, without a shadow. Elevated retains its automatic Light background, a10 hairline, and floating shadow. Both retain Dark dim3 and local theme foreground. The arrow remains a marked sibling. Popup and arrow render inline as floating layers, open or closed, so they never add a rung to the surface that holds the Tooltip ($surface-floating-entries in _surface-elevation.rules.scss).",
+              "source": "src/components/tooltip/tooltip.recipe.ts"
+            },
+            {
+              "name": "Custom neutral panels and SVG geometry",
+              "selectors": [
+                "[data-surface]"
+              ],
+              "reason": "Use bare markers on actual neutral paint owners, including rect geometry. Numeric 1-8 pins are Light-only choices.",
+              "source": "src/rules/_surface-elevation.rules.scss"
+            }
+          ]
+        },
+        {
+          "id": "contextual",
+          "title": "Contextual neutral leaves",
+          "behavior": "Consumes the nearest painted context without joining structural depth",
+          "entries": [
+            {
+              "name": "Filled Tag",
+              "selectors": [
+                "n-tag:not([surface=\"outlined\"])",
+                ".tag:not(.tag--outlined)"
+              ],
+              "reason": "The Tag remains a passive metadata leaf. Its fill moves two rungs toward the opposite ink in both themes, while the nearest Card, panel, or Tooltip background remains unchanged. Standalone Tags use the dim2 contextual fallback in both themes.",
+              "source": "src/components/tag/tag.recipe.ts"
+            },
+            {
+              "name": "Text-entry field interiors",
+              "selectors": [
+                ".input",
+                ".textarea",
+                ".select__trigger",
+                ".combobox__control",
+                ".prompt-input",
+                ".combobox__chip"
+              ],
+              "reason": "Fields paint the rung's field candidate so a container that holds one keeps its Light rung. Light is background-default; Dark is the rung + 1, the rung + 2 on a floating rung, dim2 on the Dark Dialog sheet and the raised Sidebar panel, and dim1 in off scopes, boundaries, and outside any rung. Combobox chips sit one Dark rung over their field. Borderless Inputs and bare compositions stay transparent.",
+              "source": "src/rules/_surface-elevation.rules.scss"
+            }
+          ]
+        },
+        {
+          "id": "state",
+          "title": "State plane consumers",
+          "behavior": "Reads the nearest rung's selected, hover and pressing planes through the public state tokens without joining structural depth",
+          "entries": [
+            {
+              "name": "Tabs, Toggle, Toggle Group",
+              "selectors": [
+                ".tab",
+                ".toggle",
+                ".toggle-group"
+              ],
+              "reason": "A selected tab or toggle paints the rung's selected plane, two rungs toward the opposite ink; hover and pressing paint three and seven. Toggle Group's selected cell keeps the contextual leaf, the same two rungs.",
+              "source": "src/capabilities/surface/state/_index.scss"
+            },
+            {
+              "name": "Chip, Radio Card",
+              "selectors": [
+                ".chip",
+                ".radio"
+              ],
+              "reason": "The neutral choice shell paints the rung's selected, hover and pressing planes over its own rest fill.",
+              "source": "src/capabilities/surface/state/_index.scss"
+            },
+            {
+              "name": "Select, Combobox, Dropdown Menu, Context Menu",
+              "selectors": [
+                ".select",
+                ".combobox",
+                ".dropdown-menu",
+                ".context-menu"
+              ],
+              "reason": "Options and commands inside the popup paint the planes of the popup's own rung, so a highlighted option stays the same distance from the popup at every depth.",
+              "source": "src/capabilities/surface/state/_index.scss"
+            },
+            {
+              "name": "List, Table",
+              "selectors": [
+                ".list",
+                ".table"
+              ],
+              "reason": "Row hover, pressing and Table's selected row read the rung the list or table rests on.",
+              "source": "src/capabilities/surface/state/_index.scss"
+            },
+            {
+              "name": "Sidebar, Pagination, Breadcrumb, Table of Contents",
+              "selectors": [
+                ".sidebar",
+                ".pagination",
+                ".breadcrumb",
+                ".table-of-contents"
+              ],
+              "reason": "Current and hovered navigation items read the planes. Sidebar's shell is a boundary, so its items start from the canvas distances; the raised panel (dim1 in both themes, the default) moves them one rung with its leaf, as the Dark Dialog sheet does.",
+              "source": "src/capabilities/surface/state/_index.scss"
+            },
+            {
+              "name": "Accordion, Binary Selector, Pane Trigger, Drawer",
+              "selectors": [
+                ".accordion",
+                ".binary-selector",
+                ".pane-trigger",
+                ".drawer"
+              ],
+              "reason": "Disclosure triggers and drawer controls paint hover and pressing from the rung they sit on.",
+              "source": "src/capabilities/surface/state/_index.scss"
+            },
+            {
+              "name": "Button transparent and outlined",
+              "selectors": [
+                ".button"
+              ],
+              "reason": "The transparent surfaces take the rung's hover and pressing planes as their background; filled and tonal keep their own paint.",
+              "source": "src/capabilities/surface/state/_index.scss"
+            },
+            {
+              "name": "Calendar days",
+              "selectors": [
+                ".calendar__day"
+              ],
+              "reason": "Day hover and pressing read the planes inside the Calendar boundary, from the canvas distances.",
+              "source": "src/capabilities/surface/state/_index.scss"
+            },
+            {
+              "name": "Code, Toast, Dialog actions",
+              "selectors": [
+                ".code",
+                ".toast",
+                ".dialog-popup"
+              ],
+              "reason": "Copy and close actions inside these shells paint hover and pressing. Dialog's Dark sheet lifts the planes one rung with its leaf.",
+              "source": "src/capabilities/surface/state/_index.scss"
+            },
+            {
+              "name": "Header, Search Dialog, Composer",
+              "selectors": [
+                ".header",
+                ".search-dialog",
+                ".composer"
+              ],
+              "reason": "Header actions, Search Dialog results and the Composer drop target paint the planes of their own surface.",
+              "source": "src/capabilities/surface/state/_index.scss"
+            }
+          ]
+        },
+        {
+          "id": "boundary",
+          "title": "Independent component backgrounds",
+          "behavior": "Keeps its own paint and restarts child depth",
+          "entries": [
+            {
+              "name": "Tooltip inverse and outlined",
+              "selectors": [
+                ".tooltip__popup--surface-inverse",
+                ".tooltip__popup--surface-outlined"
+              ],
+              "reason": "Popup paint is independent; shortcut content uses its local theme. The trigger is outside this boundary.",
+              "source": "src/components/tooltip/_tooltip.scss"
+            },
+            {
+              "name": "Dialog",
+              "selectors": [
+                ".dialog-popup"
+              ],
+              "reason": "Opaque popup uses background-default in Light and background-dim1 in Dark; explicit glass retains its translucent treatment. Internal neutral surfaces start locally.",
+              "source": "src/components/dialog/_dialog.scss"
+            },
+            {
+              "name": "Toast",
+              "selectors": [
+                ".toast"
+              ],
+              "reason": "Notification body owns neutral or rich status paint.",
+              "source": "src/components/toast/_toast.scss"
+            },
+            {
+              "name": "Sidebar",
+              "selectors": [
+                ".sidebar-shell",
+                ".sidebar__inner",
+                ".sidebar__inset"
+              ],
+              "reason": "Each independently painted shell, panel, or content region starts its own subtree. At rest the panel sits one rung over the inset in both themes (raised, the default): white over a dim1 inset in Light, dim1 over the default inset in Dark. raised='false' paints the shell, the panel and the inset as one default surface; inset keeps its tray.",
+              "source": "src/patterns/sidebar/_sidebar.scss"
+            },
+            {
+              "name": "Calendar",
+              "selectors": [
+                ".calendar"
+              ],
+              "reason": "Calendar owns its fixed neutral panel background.",
+              "source": "src/components/calendar/_calendar.scss"
+            }
+          ]
+        },
+        {
+          "id": "boundary-pattern",
+          "title": "Independent painted parts in patterns",
+          "behavior": "Exact painted part is a boundary; composition alone adds no depth",
+          "entries": [
+            {
+              "name": "Header and Footer with background",
+              "selectors": [
+                ".header[data-background]",
+                ".footer[data-background]"
+              ],
+              "reason": "The optional background owns paint. Without this attribute, the same root remains transparent.",
+              "source": "src/patterns/header/_index.scss"
+            },
+            {
+              "name": "Playground",
+              "selectors": [
+                ".playground",
+                ".playground__outputs",
+                ".playground__prompt-output"
+              ],
+              "reason": "Chrome owns its tint. The marked viewport remains an automatic Surface within the local tree. The Configuration region is transparent and joins the Playground's tree. An iframe has its own document tree.",
+              "source": "src/patterns/playground/_index.scss"
+            },
+            {
+              "name": "Content Layout painted blocks",
+              "selectors": [
+                ".content-layout pre:not(.code, .doc-code__panel)",
+                ".content-layout blockquote:not(.quote)",
+                ".doc-code",
+                ".doc-code__toolbar",
+                ".doc-callout-list__callout",
+                ".doc-matrix",
+                ".doc-contract",
+                ".doc-overview-card",
+                ".doc-matrix-group",
+                ".doc-source__stage",
+                ".doc-source__code",
+                ".doc-preview",
+                ".doc-interaction-card"
+              ],
+              "reason": "Only the documented code, quote, callout, reference and preview blocks own paint. The editorial flow and inline code are not general Surface containers.",
+              "source": "src/patterns/content-layout/_index.scss"
+            },
+            {
+              "name": "Search Dialog preview",
+              "selectors": [
+                ".search-dialog-playground__preview"
+              ],
+              "reason": "Preview tint is independent; the actual Search Dialog inherits the Dialog popup boundary.",
+              "source": "src/patterns/search-dialog/_index.scss"
+            }
+          ]
+        },
+        {
+          "id": "custom-boundary",
+          "title": "Custom independent backgrounds",
+          "behavior": "Explicitly starts a local tree while preserving its chosen paint",
+          "entries": [
+            {
+              "name": "Consumer independent paint",
+              "selectors": [
+                "[data-surface-boundary]"
+              ],
+              "reason": "Opt into a boundary on a genuine custom brand, status, glass, recessed or media container when it owns child content. Paint and readable on-color remain the owner’s responsibility.",
+              "source": "src/rules/_surface-elevation.rules.scss"
+            }
+          ]
+        },
+        {
+          "id": "passthrough",
+          "title": "Transparent composition and direct leaf paint",
+          "behavior": "Does not create a Surface or a boundary",
+          "entries": [
+            {
+              "name": "Transparent component layouts",
+              "selectors": [
+                ".card-grid",
+                ".button-group",
+                ".chip-group",
+                ".radio-group",
+                ".collapsible",
+                ".empty",
+                ".tabs",
+                ".field",
+                ".scroll-area[data-container-surface=\"transparent\"]"
+              ],
+              "reason": "Layout, grouping and transparent framed variants preserve the surrounding tree.",
+              "source": "src/rules/_surface-elevation.rules.scss"
+            },
+            {
+              "name": "Transparent pattern layouts",
+              "selectors": [
+                ".content-layout",
+                ".content-blocks",
+                ".header:not([data-background])",
+                ".footer:not([data-background])"
+              ],
+              "reason": "The pattern name does not determine paint. Nested public Cards, Tags, menus, Dialogs and Tooltips retain their own roles.",
+              "source": "src/rules/_surface-elevation.rules.scss"
+            },
+            {
+              "name": "Controls, indicators and media",
+              "selectors": [],
+              "reason": "Button, Chip, Toggle, Binary Selector, input controls, Avatar, progress and switch state paint, images, inline code and decorative geometry are not nesting containers. Their own paint does not automatically isolate descendants.",
+              "source": "src/rules/_surface-elevation.rules.scss"
+            }
+          ]
+        }
+      ],
+      "brandScope": {
+        "attribute": "data-brand-color",
+        "values": [
+          "brand",
+          "system"
+        ],
+        "paint": "Brand scopes never repaint the Surface ladder; every scope keeps the System hierarchy. Brand scopes swap only action colors and hover, pressed, and selected state feedback.",
+        "roles": [],
+        "protected": "The System background hierarchy, focus, status, destructive, and syntax values remain System-owned."
+      }
+    },
+    "oklch-precision": {
+      "description": "Mandatory System and Brand color coordinates",
+      "enforcement": "strict",
+      "rule": "Round L/H half-up to integer percent/degrees modulo 360; truncate C to at most four decimals and alpha to whole percentages. Achromatic H is 0. Normalize seeds and custom colors before derivation, naming, deduplication, serialization, display, and validation.",
+      "lint": "npm run tokens:sync"
+    },
+    "color-family": {
+      "description": "Stable System anchors and adaptive Brand chroma",
+      "enforcement": "strict",
+      "rule": "Primitive color aliases are forbidden; each numeric token name must equal actual L. System families retain authored C/H anchors. Brand hue follows the normalized Seed; generated Brand C follows available gamut at the target L. Explicit custom L/C/alpha are retained after normalization. Brand tones and feedback planes are opaque and keep the Seed's relative gamut saturation at full strength in Light and 60% in Dark. Final emitted paint is checked for gamut and contrast.",
+      "systemFamilies": {
+        "white": {
+          "anchor": "white",
+          "C": 0,
+          "H": 0
+        },
+        "black": {
+          "anchor": "black",
+          "C": 0,
+          "H": 0
+        },
+        "neutral": {
+          "anchor": "neutral-50",
+          "C": 0,
+          "H": 0
+        },
+        "blue": {
+          "anchor": "blue-54",
+          "C": 0.17,
+          "H": 254
+        },
+        "orange": {
+          "anchor": "orange-47",
+          "C": 0.14,
+          "H": 43
+        },
+        "purple": {
+          "anchor": "purple-56",
+          "C": 0.21,
+          "H": 295
+        },
+        "red": {
+          "anchor": "red-53",
+          "C": 0.22,
+          "H": 29
+        },
+        "green": {
+          "anchor": "green-52",
+          "C": 0.16,
+          "H": 142
+        },
+        "yellow": {
+          "anchor": "yellow-80",
+          "C": 0.15,
+          "H": 73
+        },
+        "rose": {
+          "anchor": "rose-83",
+          "C": 0.1027,
+          "H": 350
+        },
+        "rose-vivid": {
+          "anchor": "rose-vivid-62",
+          "C": 0.14,
+          "H": 350
+        },
+        "butter": {
+          "anchor": "butter-90",
+          "C": 0.0978,
+          "H": 94
+        },
+        "butter-vivid": {
+          "anchor": "butter-vivid-63",
+          "C": 0.1189,
+          "H": 94
+        },
+        "mint": {
+          "anchor": "mint-88",
+          "C": 0.0879,
+          "H": 164
+        },
+        "mint-vivid": {
+          "anchor": "mint-vivid-54",
+          "C": 0.1059,
+          "H": 164
+        },
+        "sky": {
+          "anchor": "sky-86",
+          "C": 0.0799,
+          "H": 231
+        },
+        "sky-vivid": {
+          "anchor": "sky-vivid-62",
+          "C": 0.115,
+          "H": 231
+        },
+        "lilac": {
+          "anchor": "lilac-82",
+          "C": 0.0777,
+          "H": 299
+        },
+        "lilac-vivid": {
+          "anchor": "lilac-vivid-54",
+          "C": 0.14,
+          "H": 299
+        },
+        "peach": {
+          "anchor": "peach-85",
+          "C": 0.0651,
+          "H": 50
+        },
+        "peach-vivid": {
+          "anchor": "peach-vivid-54",
+          "C": 0.1315,
+          "H": 50
+        },
+        "coral": {
+          "anchor": "coral-80",
+          "C": 0.11,
+          "H": 18
+        }
+      },
+      "lint": "npm run tokens:sync"
+    },
+    "brand-primitive-naming": {
+      "description": "Color-first Brand Primitives with a final local brand code",
+      "enforcement": "strict",
+      "rule": "Use --{color}-{actual-L}[-c{C-times-10000}][-a{whole-percent}]-{brandCode}, e.g. --pink-77-a12-ba. Use a collision-only compact suffix with at least four digits: C0.0177 becomes c0177, C0.12 becomes c1200, and C0.0001 becomes c0001. Names are generated from saved colors, never stored. Save brandCode and explain its brand-name origin in exports. Codes are local to each download; consumers combining brands choose different codes, regenerate, and use separate theme scopes. Never emit Primitive aliases. Normalize integer L/H half-up, truncate C to four decimals, and alpha to whole percentages before naming.",
+      "lint": "npm run tokens:sync"
+    },
+    "brand-semantic-naming": {
+      "description": "Exact System Semantic name plus brandCode",
+      "enforcement": "strict",
+      "rule": "Use --{existing-system-semantic}-{brandCode}; strip the final suffix and require an exact authored System declaration. One System role and brand code own one editable value. A role/theme target belongs to one saved edit; a second edit of it fails explicitly without data loss. brand-color-* tokens are brandCode-free component bindings, never canonical names.",
+      "lint": "npm run tokens:sync"
+    }
+  },
+  "brand": {
+    "font-source": {
+      "description": "Geist font must be sourced from vercel.com/font or GitHub Releases",
+      "rule": "Never use Google Fonts — it does not preserve full glyph set and OpenType features."
+    },
+    "naming": {
+      "description": "Numeric ordinal naming for scales",
+      "rule": "Use numbers (10, 20, 30...) for scale values. Numbers represent order/hierarchy, not literal values."
+    }
+  }
+}

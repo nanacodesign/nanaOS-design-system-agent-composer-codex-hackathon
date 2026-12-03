@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/button/button.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Button - nanaOS</title>
+  <meta name="description" content="Action and navigation control with native button or anchor semantics, four visual surfaces, and labeled or icon compositions.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+  <style data-component-preview-style="button-fonts">
+      /*
+       * The catalog previews the full Material Symbols Outlined font: the pinned
+       * upstream bytes (icons.registry.json source), drawn at its default grade 0
+       * and optical size 24, where every subset pins them. Production
+       * loads a subset: nanaOS's from nanaos.css, or a product's own from
+       * nanaos-icons build.
+       */
+      @font-face {
+        font-family: "Material Symbols Outlined";
+        font-style: normal;
+        font-weight: 100 700;
+        src: url("../../src/components/icon/fonts/material-symbols-outlined.full.woff2") format("woff2");
+        font-display: block;
+      }
+    </style>
+</head>
+<body data-page="components-button" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Button</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Button</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Action and navigation control with native button or anchor semantics.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="button" data-pattern-live-preview-label="Button">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Button preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="button-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="legacy-build-template" data-playground-source="scripts/catalog/recipe-pages/buttons.mjs#buttonPlaygroundHtmlTemplate" data-mode="single" aria-label="Button playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+          <div class="playground__modes tab-group" role="tablist" aria-label="Playground mode">
+            <button type="button" class="playground__mode tab" data-mode-target="single" role="tab" aria-selected="true" tabindex="0">Single</button>
+            <button type="button" class="playground__mode tab" data-mode-target="group" role="tab" aria-selected="false" tabindex="-1">Group</button>
+            </div>
+                <div class="playground__preview recipe-playground-preview" data-playground-stage></div>
+          <div hidden data-catalog-handoff><n-button size="16" surface="filled" shape="round" slots="label"><span class="button__label">Label</span></n-button></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <div class="playground__mode-control" role="group" aria-label="mode"><n-radio-group label="mode" name="mode" value="single" orientation="horizontal"><n-radio size="14" name="mode" value="single" label="Single" checked><span>Single</span></n-radio>
+                  <n-radio size="14" name="mode" value="group" label="Group"><span>Group</span></n-radio></n-radio-group></div>
+
+                  <div class="configuration__fields field-group" data-mode-only="single" data-playground-section="button-props">
+                  <n-field data-mode-only="single" class="configuration__field" label="appearance" data-variant-note="appearance">
+                    <span slot="label" class="configuration__label">appearance</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="appearance"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="size"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="compact" orientation="horizontal"  data-playground-info="For a dense screen. The type size stays; the frame goes one rung down: 28/32/40 at 14/16/18 in place of 32/40/44, with no block padding and 8/12/16 inside its ends. Link and labeled transparent have no frame and ignore it.">
+                    <span slot="label" class="configuration__label">compact</span>
+                  <n-switch size="14" data-prop="compact" label=""></n-switch>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="surface">
+                    <span slot="label" class="configuration__label">surface</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="filled:filled|outlined:outlined|transparent:transparent|link:link" value="filled" default-value="filled" data-prop="surface"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="destructive" orientation="horizontal">
+                    <span slot="label" class="configuration__label">destructive</span>
+                  <n-switch size="14" data-prop="destructive" label=""></n-switch>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="shape" data-playground-info="Round icon-only buttons are circular.">
+                    <span slot="label" class="configuration__label">shape</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="rectangle:rectangle|round:round" value="round" default-value="round" data-prop="shape"></n-toggle-group>
+                  </n-field>
+
+                  <n-field-set data-mode-only="single" class="configuration__field-set" kind="question" data-content-slot-rules="{&quot;values&quot;:[&quot;label&quot;,&quot;start-icon&quot;,&quot;end-icon&quot;,&quot;end-shortcut&quot;,&quot;icon-only&quot;],&quot;defaults&quot;:[&quot;label&quot;],&quot;exclusive&quot;:[[&quot;end-icon&quot;,&quot;end-shortcut&quot;]],&quot;standalone&quot;:[&quot;icon-only&quot;]}" data-content-slot-owner="button" data-content-slot-trailing="trailing" data-playground-info="Choose label with optional start/end icons, or icon-only by itself. icon-only disables the other choices; turn it off to restore your previous composition. The icon glyph never supplies the accessible name.">
+                    <span slot="legend" class="configuration__legend">slots</span>
+                    <div class="field-set configuration__options" data-layout="inline">
+                    <n-checkbox size="14" data-prop="slots" data-value="label" data-separator=" " value="label" label="label" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="start-icon" data-separator=" " value="start-icon" label="start-icon"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="end-icon" data-separator=" " value="end-icon" label="end-icon"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="end-shortcut" data-separator=" " value="end-shortcut" label="end-shortcut"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="icon-only" data-separator=" " value="icon-only" label="icon-only"></n-checkbox>
+                    </div>
+                  </n-field-set>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="label">
+                    <span slot="label" class="configuration__label">label</span>
+                  <n-input size="14"
+                    type="text"
+                    input-id="button-playground-label"
+                    data-prop="label"
+                    label="Button label"
+                    show-label="false"
+                    value="Save changes"
+                    placeholder="Enter button text"
+                    autocomplete="off"
+                  ></n-input>
+                  <p class="field-description" id="button-label-error" data-button-label-error role="status" hidden>Choose a button name. Icon names are not used as accessible labels.</p>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="start-icon" data-button-icon-input="start-icon" data-playground-info="Enter a Material Symbols name for the icon before the visible label, such as add. The catalog preview uses the full Material Symbols font.">
+                    <span slot="label" class="configuration__label">start-icon</span>
+                  <n-input size="14"
+                    type="text"
+                    input-id="button-playground-start-icon"
+                    data-prop="startIcon"
+                    label="Start icon"
+                    show-label="false"
+                    value="add"
+                    placeholder="Material Symbols name, e.g. add"
+                    autocomplete="off"
+                  ></n-input>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="end-icon" data-button-icon-input="end-icon" data-playground-info="Enter a Material Symbols name for the icon after the visible label, such as arrow_forward. The catalog preview uses the full Material Symbols font.">
+                    <span slot="label" class="configuration__label">end-icon</span>
+                  <n-input size="14"
+                    type="text"
+                    input-id="button-playground-end-icon"
+                    data-prop="endIcon"
+                    label="End icon"
+                    show-label="false"
+                    value="arrow_forward"
+                    placeholder="Material Symbols name, e.g. arrow_forward"
+                    autocomplete="off"
+                  ></n-input>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="shortcut" data-playground-visible-when="slotsEndShortcut:true" hidden data-playground-info="Enter the passive key hint shown after the label, such as ⌘S. The product owns the key binding.">
+                    <span slot="label" class="configuration__label">shortcut</span>
+                  <n-input size="14"
+                    type="text"
+                    input-id="button-playground-shortcut"
+                    data-prop="shortcut"
+                    label="Shortcut"
+                    show-label="false"
+                    value="⌘S"
+                    placeholder="Key hint, e.g. ⌘S"
+                    autocomplete="off"
+                  ></n-input>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="icon" data-button-icon-input="icon-only" hidden data-playground-info="Enter a Material Symbols name for the single icon, such as add. It has no start/end position and does not supply the button name.">
+                    <span slot="label" class="configuration__label">icon</span>
+                  <n-input size="14"
+                    type="text"
+                    input-id="button-playground-icon"
+                    data-prop="icon"
+                    label="Icon name"
+                    show-label="false"
+                    value="add"
+                    placeholder="Material Symbols name, e.g. add"
+                    autocomplete="off"
+                  ></n-input>
+                  <p class="field-description" id="button-icon-error" data-button-icon-error role="status" hidden>Choose the icon for this button.</p>
+                  </n-field>
+                  </div>
+                  <div class="configuration__field-set-group" data-field-gap="24" data-mode-only="group">
+                  <n-field-set class="configuration__field-set" kind="section" data-mode-only="group" data-playground-section="button-group-example">
+                    <span slot="legend" class="configuration__legend">Example</span>
+                    <div class="field-group configuration__options">
+                  <n-field data-mode-only="group" class="configuration__field" label="button count">
+                    <span slot="label" class="configuration__label">button count</span>
+                  <n-input size="14" type="number" label="" value="3" min="1" max="100" step="1" inputmode="numeric" show-label="false" data-prop="childCount"></n-input>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-mode-only="group" data-playground-section="button-group-props">
+                    <span slot="legend" class="configuration__legend">Button Group Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field data-mode-only="group" class="configuration__field" label="orientation">
+                    <span slot="label" class="configuration__label">orientation</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="horizontal:horizontal|vertical:vertical" value="horizontal" default-value="horizontal" data-prop="groupOrientation"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="connection">
+                    <span slot="label" class="configuration__label">connection</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="standard:standard|connected:connected" value="standard" default-value="standard" data-prop="groupConnection"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="gap">
+                    <span slot="label" class="configuration__label">gap</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="0:0|4:4|8:8|16:16|32:32" value="8" default-value="8" data-prop="groupGap"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="wrap" orientation="horizontal">
+                    <span slot="label" class="configuration__label">wrap</span>
+                  <n-switch size="14" data-prop="groupWrap" label=""></n-switch>
+                  </n-field>
+
+                  <input type="hidden" data-prop="groupLabel" value="Route actions">
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-mode-only="group" data-playground-section="button-props">
+                    <span slot="legend" class="configuration__legend">Button Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field data-mode-only="group" class="configuration__field" label="appearance" data-variant-note="appearance">
+                    <span slot="label" class="configuration__label">appearance</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="childAppearance"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="childSize"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="surface">
+                    <span slot="label" class="configuration__label">surface</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="filled:filled|outlined:outlined|transparent:transparent" value="outlined" default-value="filled" data-prop="childSurface"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="shape" data-playground-info="Applies to standard groups. Connected groups use rounded outer ends and rectangular inner corners.">
+                    <span slot="label" class="configuration__label">shape</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="rectangle:rectangle|round:round" value="round" default-value="round" data-prop="childShape"></n-toggle-group>
+                  </n-field>
+
+                  <n-field-set data-mode-only="group" class="configuration__field-set" kind="question" data-content-slot-rules="{&quot;values&quot;:[&quot;label&quot;,&quot;start-icon&quot;,&quot;end-icon&quot;,&quot;end-shortcut&quot;,&quot;icon-only&quot;],&quot;defaults&quot;:[&quot;label&quot;],&quot;exclusive&quot;:[[&quot;end-icon&quot;,&quot;end-shortcut&quot;]],&quot;standalone&quot;:[&quot;icon-only&quot;]}" data-content-slot-owner="button" data-content-slot-trailing="trailing" data-playground-info="Choose label with optional start/end icons, or icon-only by itself. icon-only disables the other choices; turn it off to restore your previous composition. The icon glyph never supplies the accessible name.">
+                    <span slot="legend" class="configuration__legend">child-slots</span>
+                    <div class="field-set configuration__options" data-layout="inline">
+                    <n-checkbox size="14" data-prop="childSlots" data-value="label" data-separator=" " value="label" label="label" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="childSlots" data-value="start-icon" data-separator=" " value="start-icon" label="start-icon"></n-checkbox>
+                    <n-checkbox size="14" data-prop="childSlots" data-value="end-icon" data-separator=" " value="end-icon" label="end-icon"></n-checkbox>
+                    <n-checkbox size="14" data-prop="childSlots" data-value="end-shortcut" data-separator=" " value="end-shortcut" label="end-shortcut"></n-checkbox>
+                    <n-checkbox size="14" data-prop="childSlots" data-value="icon-only" data-separator=" " value="icon-only" label="icon-only"></n-checkbox>
+                    </div>
+                  </n-field-set>
+                    </div>
+                  </n-field-set>
+                  </div>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Button AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Button with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Button","tag":"n-button","hasSlot":true,"props":[{"name":"kind","attribute":"kind","description":"base retains ordinary Button styling.","default":"base","boolean":false},{"name":"appearance","attribute":"appearance","description":"neutral uses System actions; brand uses Brand action colors for filled, outlined, transparent, and link surfaces.","default":"neutral","boolean":false},{"name":"as","attribute":"as","description":"Render target.","default":"button","boolean":false},{"name":"size","attribute":"size","description":"Typography-anchored size axis.","default":"16","boolean":false},{"name":"compact","attribute":"compact","description":"Presence attribute for a dense screen.","default":"false","boolean":true},{"name":"surface","attribute":"surface","description":"Visual treatment axis.","default":"filled","boolean":false},{"name":"destructive","attribute":"destructive","description":"Presence attribute marking a destructive action (e.g.","default":"false","boolean":true},{"name":"shape","attribute":"shape","description":"Button frame and focus shape: rectangle or round.","default":"round","boolean":false},{"name":"icon","attribute":"icon","description":"Material Symbols glyph for the icon-only slot.","default":"","boolean":false},{"name":"slots","attribute":"slots","description":"Visible content: label with optional start-icon and end-icon or end-shortcut, or icon-only by itself.","default":"label","boolean":false},{"name":"label","attribute":"label","description":"Optional label payload.","default":"","boolean":false},{"name":"startIcon","attribute":"start-icon","description":"Leading Material Symbols glyph payload for slots=start-icon.","default":"","boolean":false},{"name":"endIcon","attribute":"end-icon","description":"Trailing Material Symbols glyph payload for slots=end-icon.","default":"","boolean":false},{"name":"shortcut","attribute":"shortcut","description":"Passive keyboard hint payload for slots=end-shortcut, such as ⌘S.","default":"","boolean":false},{"name":"type","attribute":"type","description":"Native button type.","default":"button","boolean":false},{"name":"href","attribute":"href","description":"Required when as=\"a\".","default":"","boolean":false},{"name":"state","attribute":"state","description":"Shared async state: default permits activation, loading retains normal paint with Spinner, and success uses a green check confirmation.","default":"default","boolean":false},{"name":"loadingLabel","attribute":"loading-label","description":"Loading text, falling back to the ordinary label.","default":"","boolean":false},{"name":"successLabel","attribute":"success-label","description":"Visible success confirmation after the public check Icon.","default":"Done","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Button playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="button-playground">&lt;n-button size=&quot;16&quot; surface=&quot;filled&quot; shape=&quot;round&quot; slots=&quot;label&quot;&gt;&lt;span class=&quot;button__label&quot;&gt;Label&lt;/span&gt;&lt;/n-button&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html">{{#modeSingle}}<n-button appearance="{{appearance}}" slots="{{slots}}" size="{{size}}"{{#compact}} compact{{/compact}} surface="{{surface}}" shape="{{shape}}" label="{{label}}"{{#slotsStartIcon}} start-icon="{{startIcon}}"{{/slotsStartIcon}}{{#slotsEndIcon}} end-icon="{{endIcon}}"{{/slotsEndIcon}}{{#slotsEndShortcut}}{{#shortcut}} shortcut="{{shortcut}}"{{/shortcut}}{{/slotsEndShortcut}}{{#slotsIconOnly}} icon="{{icon}}"{{/slotsIconOnly}}{{#surfaceLink}} as="a" href="#button-link-preview"{{/surfaceLink}}{{^surfaceLink}}{{#destructive}} destructive{{/destructive}}{{/surfaceLink}}></n-button>{{/modeSingle}}{{#modeGroup}}<n-button-group orientation="{{groupOrientation}}" connection="{{groupConnection}}" gap="{{groupGap}}"{{#groupWrap}} wrap{{/groupWrap}}{{#groupLabel}} label="{{groupLabel}}"{{/groupLabel}}>{{#childCountAtLeast1}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Comfort"{{#childSlotsStartIcon}} start-icon="menu"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="menu"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="menu"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast1}}{{#childCountAtLeast2}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Compact"{{#childSlotsStartIcon}} start-icon="tune"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="tune"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="tune"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast2}}{{#childCountAtLeast3}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Dense"{{#childSlotsStartIcon}} start-icon="visibility"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="visibility"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="visibility"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast3}}{{#childCountAtLeast4}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Quiet"{{#childSlotsStartIcon}} start-icon="link"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="link"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="link"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast4}}{{#childCountAtLeast5}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 5"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast5}}{{#childCountAtLeast6}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 6"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast6}}{{#childCountAtLeast7}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 7"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast7}}{{#childCountAtLeast8}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 8"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast8}}{{#childCountAtLeast9}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 9"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast9}}{{#childCountAtLeast10}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 10"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast10}}{{#childCountAtLeast11}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 11"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast11}}{{#childCountAtLeast12}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 12"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast12}}{{#childCountAtLeast13}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 13"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast13}}{{#childCountAtLeast14}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 14"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast14}}{{#childCountAtLeast15}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 15"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast15}}{{#childCountAtLeast16}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 16"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast16}}{{#childCountAtLeast17}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 17"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast17}}{{#childCountAtLeast18}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 18"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast18}}{{#childCountAtLeast19}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 19"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast19}}{{#childCountAtLeast20}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 20"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast20}}{{#childCountAtLeast21}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 21"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast21}}{{#childCountAtLeast22}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 22"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast22}}{{#childCountAtLeast23}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 23"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast23}}{{#childCountAtLeast24}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 24"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast24}}{{#childCountAtLeast25}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 25"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast25}}{{#childCountAtLeast26}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 26"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast26}}{{#childCountAtLeast27}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 27"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast27}}{{#childCountAtLeast28}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 28"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast28}}{{#childCountAtLeast29}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 29"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast29}}{{#childCountAtLeast30}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 30"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast30}}{{#childCountAtLeast31}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 31"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast31}}{{#childCountAtLeast32}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 32"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast32}}{{#childCountAtLeast33}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 33"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast33}}{{#childCountAtLeast34}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 34"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast34}}{{#childCountAtLeast35}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 35"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast35}}{{#childCountAtLeast36}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 36"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast36}}{{#childCountAtLeast37}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 37"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast37}}{{#childCountAtLeast38}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 38"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast38}}{{#childCountAtLeast39}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 39"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast39}}{{#childCountAtLeast40}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 40"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast40}}{{#childCountAtLeast41}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 41"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast41}}{{#childCountAtLeast42}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 42"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast42}}{{#childCountAtLeast43}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 43"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast43}}{{#childCountAtLeast44}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 44"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast44}}{{#childCountAtLeast45}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 45"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast45}}{{#childCountAtLeast46}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 46"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast46}}{{#childCountAtLeast47}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 47"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast47}}{{#childCountAtLeast48}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 48"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast48}}{{#childCountAtLeast49}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 49"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast49}}{{#childCountAtLeast50}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 50"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast50}}{{#childCountAtLeast51}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 51"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast51}}{{#childCountAtLeast52}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 52"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast52}}{{#childCountAtLeast53}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 53"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast53}}{{#childCountAtLeast54}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 54"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast54}}{{#childCountAtLeast55}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 55"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast55}}{{#childCountAtLeast56}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 56"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast56}}{{#childCountAtLeast57}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 57"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast57}}{{#childCountAtLeast58}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 58"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast58}}{{#childCountAtLeast59}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 59"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast59}}{{#childCountAtLeast60}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 60"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast60}}{{#childCountAtLeast61}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 61"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast61}}{{#childCountAtLeast62}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 62"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast62}}{{#childCountAtLeast63}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 63"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast63}}{{#childCountAtLeast64}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 64"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast64}}{{#childCountAtLeast65}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 65"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast65}}{{#childCountAtLeast66}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 66"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast66}}{{#childCountAtLeast67}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 67"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast67}}{{#childCountAtLeast68}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 68"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast68}}{{#childCountAtLeast69}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 69"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast69}}{{#childCountAtLeast70}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 70"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast70}}{{#childCountAtLeast71}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 71"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast71}}{{#childCountAtLeast72}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 72"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast72}}{{#childCountAtLeast73}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 73"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast73}}{{#childCountAtLeast74}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 74"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast74}}{{#childCountAtLeast75}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 75"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast75}}{{#childCountAtLeast76}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 76"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast76}}{{#childCountAtLeast77}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 77"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast77}}{{#childCountAtLeast78}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 78"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast78}}{{#childCountAtLeast79}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 79"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast79}}{{#childCountAtLeast80}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 80"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast80}}{{#childCountAtLeast81}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 81"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast81}}{{#childCountAtLeast82}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 82"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast82}}{{#childCountAtLeast83}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 83"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast83}}{{#childCountAtLeast84}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 84"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast84}}{{#childCountAtLeast85}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 85"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast85}}{{#childCountAtLeast86}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 86"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast86}}{{#childCountAtLeast87}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 87"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast87}}{{#childCountAtLeast88}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 88"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast88}}{{#childCountAtLeast89}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 89"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast89}}{{#childCountAtLeast90}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 90"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast90}}{{#childCountAtLeast91}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 91"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast91}}{{#childCountAtLeast92}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 92"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast92}}{{#childCountAtLeast93}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 93"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast93}}{{#childCountAtLeast94}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 94"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast94}}{{#childCountAtLeast95}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 95"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast95}}{{#childCountAtLeast96}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 96"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast96}}{{#childCountAtLeast97}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 97"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast97}}{{#childCountAtLeast98}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 98"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast98}}{{#childCountAtLeast99}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 99"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast99}}{{#childCountAtLeast100}}<n-button appearance="{{childAppearance}}" size="{{childSize}}" surface="{{childSurface}}" shape="{{childShape}}" slots="{{childSlots}}" label="Button 100"{{#childSlotsStartIcon}} start-icon="add"{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="add"{{/childSlotsEndIcon}}{{#childSlotsIconOnly}} icon="add"{{/childSlotsIconOnly}}></n-button>{{/childCountAtLeast100}}</n-button-group>{{/modeGroup}}</script>
+            <script type="text/plain" data-format="scss">@use "src/components/button/button.tokens";
+@use "src/components/button/button";
+@use "src/components/button-group/button-group.tokens";
+@use "src/components/button-group/button-group";
+
+.button-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{{#modeSingle}}{
+  "component": "Button",
+  "properties": {
+    "appearance": "{{appearance}}",
+    "size": "{{size}}",
+    "compact": {{compact}},
+    "surface": "{{surface}}",
+    "destructive": {{#surfaceLink}}false{{/surfaceLink}}{{^surfaceLink}}{{destructive}}{{/surfaceLink}},
+    "shape": "{{shape}}",
+    "slots": "{{slots}}"{{#slotsEndShortcut}},
+    "shortcut": "{{shortcut}}"{{/slotsEndShortcut}}
+  },
+  "element": "{{#surfaceLink}}a{{/surfaceLink}}{{^surfaceLink}}button{{/surfaceLink}}"
+}{{/modeSingle}}{{#modeGroup}}{
+  "component": "Button Group",
+  "properties": {
+    "orientation": "{{groupOrientation}}",
+    "connection": "{{groupConnection}}",
+    "gap": "{{groupGap}}",
+    "label": "{{groupLabel}}",
+    "count": "{{childCount}}"
+  },
+  "children": {
+    "appearance": "{{childAppearance}}",
+    "size": "{{childSize}}",
+    "surface": "{{childSurface}}",
+    "shape": "{{childShape}}",
+    "slots": "{{childSlots}}"
+  }
+}{{/modeGroup}}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Button</code>:</p>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Button composition tree" copy-label="Copy Button composition tree">Button&#10;├─ default slot&#10;├─ start&#10;├─ end&#10;└─ icon-only</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Button preview examples">
+            <section class="preview-table" aria-labelledby="button-default-style-title">
+              <h4 id="button-default-style-title" class="typography-title-16 preview-table__heading">Default surface</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Button default surface preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Preview</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="16" surface="filled" shape="round" slots="label"><span class="button__label">Label</span></n-button>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Properties</th>
+                    <td><dl class="data-table__preview-props" aria-label="Button default surface properties">
+                    <div><dt>size=</dt><dd>16</dd></div>
+                    <div><dt>surface=</dt><dd>filled</dd></div>
+                    <div><dt>shape=</dt><dd>round</dd></div>
+                    <div><dt>slots=</dt><dd>label</dd></div>
+                    </dl></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="filled" aria-labelledby="button-filled-preview-title">
+              <h4 id="button-filled-preview-title" class="typography-title-16 preview-table__heading">Filled</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Button filled preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">*Default surface</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="16" surface="filled" shape="round" slots="label"><span class="button__label">Label</span></n-button>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Icon start</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="16" surface="filled" shape="rectangle" slots="label start-icon"><span class="button__icon" aria-hidden="true"><span class="icon icon--symbol">arrow_upward</span></span><span class="button__label">Label</span></n-button>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="outlined" aria-labelledby="button-outlined-preview-title">
+              <h4 id="button-outlined-preview-title" class="typography-title-16 preview-table__heading">Outlined</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Button outlined preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Outlined</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="16" surface="outlined" shape="rectangle"><span class="button__label">Label</span></n-button>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="transparent" aria-labelledby="button-transparent-preview-title">
+              <h4 id="button-transparent-preview-title" class="typography-title-16 preview-table__heading">Transparent</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Button transparent preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Transparent</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="transparent" shape="rectangle" slots="label end-icon"><span class="button__label">Transparent action</span><span class="button__icon" aria-hidden="true"><span class="icon icon--symbol">arrow_forward</span></span></n-button>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="compact" aria-labelledby="button-compact-preview-title">
+              <h4 id="button-compact-preview-title" class="typography-title-16 preview-table__heading">Compact</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Button compact preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Compact, beside the default frame</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button-group gap="8" label="Compact actions"><n-button size="14" compact surface="outlined" shape="rectangle" label="Import"></n-button><n-button size="14" compact surface="outlined" shape="rectangle" slots="label start-icon" start-icon="download" label="Export"></n-button><n-button size="14" compact surface="transparent" shape="rectangle" slots="icon-only" icon="more_horiz" label="More"></n-button><n-button size="14" compact shape="rectangle" label="Publish"></n-button><n-button size="14" shape="rectangle" label="Default"></n-button></n-button-group>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Compact at 14, 16 and 18</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button-group gap="8" label="Compact sizes"><n-button size="14" compact label="Size 14"></n-button><n-button size="16" compact label="Size 16"></n-button><n-button size="18" compact label="Size 18"></n-button></n-button-group>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="icon-only" aria-labelledby="button-icon-only-preview-title">
+              <h4 id="button-icon-only-preview-title" class="typography-title-16 preview-table__heading">Icon only</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Button icon only preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Icon only</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="16" surface="transparent" shape="round" slots="icon-only" aria-label="Move up"><span class="button__icon" aria-hidden="true"><span class="icon icon--symbol">arrow_upward</span></span></n-button>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="states" aria-labelledby="button-states-preview-title">
+              <h4 id="button-states-preview-title" class="typography-title-16 preview-table__heading">States</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Button states preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Disabled</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button disabled><span class="button__label">Disabled</span></n-button>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Loading</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="16" surface="filled" shape="rectangle" slots="label" label="Save changes" loading-label="Saving changes…" state="loading"></n-button>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Success</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button size="16" surface="filled" shape="rectangle" slots="label" label="Save changes" loading-label="Saving changes…" success-label="Done" state="success"></n-button>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="destructive" aria-labelledby="button-destructive-preview-title">
+              <h4 id="button-destructive-preview-title" class="typography-title-16 preview-table__heading">Destructive</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Button destructive preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Destructive</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button destructive><span class="button__label">Delete button</span></n-button>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Destructive outlined</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button surface="outlined" destructive><span class="button__label">Delete button</span></n-button>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="appearance" aria-labelledby="button-appearance-preview-title">
+              <h4 id="button-appearance-preview-title" class="typography-title-16 preview-table__heading">Appearance</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Button appearance preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Brand outlined</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button appearance="brand" size="14" surface="outlined" shape="round"><span class="button__label">Plan your next goal</span></n-button>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">brand</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button appearance="brand">Create project</n-button>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="link" aria-labelledby="button-link-preview-title">
+              <h4 id="button-link-preview-title" class="typography-title-16 preview-table__heading">Link</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Button link preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Link surface</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button as="a" size="16" surface="link" shape="rectangle" href="https://github.com/nanacodesign/nanaOS-agentic-design-system"><span class="button__label">Read the docs</span></n-button>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">A link that opens a new tab</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button as="a" size="16" surface="link" shape="rectangle" href="https://github.com/nanacodesign/nanaOS-agentic-design-system" target="_blank" aria-description="Opens in a new tab"><span class="button__label">Read the docs</span></n-button>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="slots" aria-labelledby="button-slots-preview-title">
+              <h4 id="button-slots-preview-title" class="typography-title-16 preview-table__heading">Slots</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Button slots preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Label with both icons</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button slots="label start-icon end-icon" label="Continue" start-icon="add" end-icon="arrow_forward"></n-button>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Label with a shortcut hint</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button slots="label end-shortcut" label="Save" shortcut="⌘S"></n-button>
+                      <n-button slots="label end-shortcut" label="Save" shortcut="⌘S" surface="outlined"></n-button>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Icon with an accessible label</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button slots="icon-only" label="Add item" icon="add" surface="outlined"></n-button>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Icon with an explicit accessible name</th>
+                    <td><div class="data-table__preview-items">
+                      <n-button slots="icon-only" icon="search" aria-label="Search" surface="transparent"></n-button>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="form" aria-labelledby="button-form-preview-title">
+              <h4 id="button-form-preview-title" class="typography-title-16 preview-table__heading">Form</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Button form preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">form method=get</th>
+                    <td><div class="data-table__preview-items">
+                      <form class="button-demo-form" method="get" action="#saved" data-button-demo="native-form"><n-input label="Name"><input type="text" name="name" value="Ada Lovelace" aria-label="Name"></n-input><n-button-group gap="8" label="Form actions"><n-button type="submit" size="14" defer-hydration><button type="submit" name="intent" value="save">Save</button></n-button><n-button type="reset" size="14" surface="outlined" defer-hydration><button type="reset">Reset</button></n-button><n-button type="button" size="14" surface="outlined" data-demo-upgrade><span class="button__label">Run the script</span></n-button></n-button-group></form>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="capability-demos" aria-labelledby="preview-table-capability-demos">
+              <h4 id="preview-table-capability-demos" class="typography-title-16 preview-table__heading">Capability demos</h4>
+              <p class="preview-table__note">Each row sets data-focus on the example's container.</p>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Capability demos">
+                  <tbody>
+                  <tr>
+                    <th scope="row">focus=default</th>
+                    <td><div class="data-table__preview-items" data-focus="default"><button class="button button--filled button--16 button--round" type="button"><span class="button__label">Label</span></button></div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">focus=pulse</th>
+                    <td><div class="data-table__preview-items" data-focus="pulse"><button class="button button--filled button--16 button--round" type="button"><span class="button__label">Label</span></button></div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">focus=motion-reduce</th>
+                    <td><div class="data-table__preview-items" data-focus="motion-reduce"><button class="button button--filled button--16 button--round" type="button"><span class="button__label">Label</span></button></div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Button relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Button used in references">
+                      <a href="../patterns/carousel.html"><n-tag>Carousel</n-tag></a>
+                      <n-tag>Configuration</n-tag>
+                      <n-tag>Content Blocks</n-tag>
+                      <a href="../patterns/footer.html"><n-tag>Footer</n-tag></a>
+                      <n-tag>Form</n-tag>
+                      <a href="../patterns/header.html"><n-tag>Header</n-tag></a>
+                      <n-tag>Search</n-tag>
+                      <a href="../patterns/search-dialog.html"><n-tag>Search Dialog</n-tag></a>
+                      <n-tag>Selection List</n-tag>
+                      <a href="../patterns/subscribe.html"><n-tag>Subscribe</n-tag></a>
+                      <a href="../patterns/worksheet.html"><n-tag>Worksheet</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="button-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="button-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Button</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Action or navigation control. Web Component renders an internal &lt;button&gt; by default and an &lt;a&gt; when as=&quot;a&quot;. Static .button class markup remains supported on both elements.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Button API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>kind</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>base</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>list</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>appearance</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>neutral</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>brand</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>as</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>button</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>a</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>compact</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>surface</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>filled</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>outlined</code></span> <span class="recipe-api__value"><code>transparent</code></span> <span class="recipe-api__value"><code>link</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>destructive</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>shape</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>rectangle</code></span> <span class="recipe-api__value" data-default><code>round</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>icon</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>slots</code></td>
+                      <td class="recipe-api__values"><span>Space-separated selection:</span> <span class="recipe-api__value"><code>label</code></span> <span class="recipe-api__value"><code>start-icon</code></span> <span class="recipe-api__value"><code>end-icon</code></span> <span class="recipe-api__value"><code>end-shortcut</code></span> <span class="recipe-api__value"><code>icon-only</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>start-icon</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>end-icon</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>shortcut</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>type</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>button</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>submit</code></span> <span class="recipe-api__value"><code>reset</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>href</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>target</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>rel</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>state</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>default</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>loading</code></span> <span class="recipe-api__value"><code>success</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>loading-label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>success-label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Done</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>disabled</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>aria-description</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>aria-pressed</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>aria-expanded</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>aria-has-popup</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>aria-controls</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>aria-labelledby</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>aria-disabled</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="button-group-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="button-group-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Button Group</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Invisible structural grouping for Button children. Standard preserves each child&#39;s shape; connected uses matching small-radius rectangular inner corners and rounded exposed ends. Both connections honor the declared gap. Each child owns its size, surface, and content. Selection coordination belongs to Chip Group.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Button Group API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>orientation</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>horizontal</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>vertical</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>connection</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>standard</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>connected</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>gap</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>0</code></span> <span class="recipe-api__value"><code>4</code></span> <span class="recipe-api__value" data-default><code>8</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>16</code></span> <span class="recipe-api__value"><code>32</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>wrap</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Button group</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+  <script type="module">
+      // The mode radio the template reads exists only once the hidden carrier's
+      // Radio Group and Radios have rendered (each host is then hydrated). A sync
+      // that runs earlier, such as a ?mode= load or a tab chosen during
+      // hydration, checks the radio as soon as the carrier is ready.
+      function onModeCarrierReady(playground, sync) {
+        const hosts = Array.from(playground.querySelectorAll(".playground__mode-control :is(n-radio-group, n-radio)"));
+        const ready = () => hosts.every((host) => host.classList.contains("hydrated"));
+        if (ready()) {
+          sync();
+          return;
+        }
+        const observer = new MutationObserver(() => {
+          if (!ready()) return;
+          observer.disconnect();
+          sync();
+        });
+        hosts.forEach((host) => observer.observe(host, { attributes: true, attributeFilter: ["class"] }));
+      }
+
+      function syncPlaygroundMode(playground, mode) {
+        playground.dataset.mode = mode;
+        onModeCarrierReady(playground, () => {
+          // A later tab choice supersedes a sync that was still waiting.
+          if (playground.dataset.mode !== mode) return;
+          const radio = playground.querySelector(`input[name="mode"][value="${mode}"]`);
+          if (radio && !radio.checked) {
+            radio.checked = true;
+            radio.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        });
+        playground.querySelectorAll("[data-mode-target]").forEach((btn) => {
+          const active = btn.dataset.modeTarget === mode;
+          btn.setAttribute("aria-selected", String(active));
+          btn.tabIndex = active ? 0 : -1;
+        });
+      }
+
+      function initPlaygroundModes() {
+        const playground = document.querySelector('[data-playground-id="button-playground"]');
+        if (!playground) return;
+        const tabs = Array.from(playground.querySelectorAll("[data-mode-target]"));
+        playground.addEventListener("click", (event) => {
+          const btn = event.target.closest("[data-mode-target]");
+          if (!btn || !playground.contains(btn)) return;
+          syncPlaygroundMode(playground, btn.dataset.modeTarget);
+        });
+        playground.addEventListener("keydown", (event) => {
+          const btn = event.target.closest("[data-mode-target]");
+          if (!btn || !playground.contains(btn)) return;
+          const tabs = Array.from(playground.querySelectorAll("[data-mode-target]"));
+          const index = tabs.indexOf(btn);
+          const last = tabs.length - 1;
+          const orientation = btn.closest('[role="tablist"]')?.getAttribute("aria-orientation") || "horizontal";
+          let nextIndex = index;
+          if ((orientation === "horizontal" && event.key === "ArrowRight") || (orientation === "vertical" && event.key === "ArrowDown")) nextIndex = index === last ? 0 : index + 1;
+          else if ((orientation === "horizontal" && event.key === "ArrowLeft") || (orientation === "vertical" && event.key === "ArrowUp")) nextIndex = index === 0 ? last : index - 1;
+          else if (event.key === "Home") nextIndex = 0;
+          else if (event.key === "End") nextIndex = last;
+          else if (event.key === "Enter" || event.key === " ") nextIndex = index;
+          else return;
+          event.preventDefault();
+          const next = tabs[nextIndex];
+          syncPlaygroundMode(playground, next.dataset.modeTarget);
+          next.focus();
+        });
+        const checked = playground.querySelector('input[name="mode"]:checked');
+        const requested = new URLSearchParams(window.location.search).get("mode");
+        const requestedTab = tabs.find((tab) => tab.dataset.modeTarget === requested);
+        syncPlaygroundMode(playground, requestedTab ? requested : checked?.value || playground.dataset.mode || "single");
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initPlaygroundModes, { once: true });
+      } else {
+        initPlaygroundModes();
+      }
+    </script>
+  <script type="module">
+      /**
+   * Capture author-owned light DOM before the first render, before slot
+   * projection moves the authored nodes into the rendered tree.
+   */
+  function snapshotAuthoredChildNodes(host) {
+      const NodeType = host.ownerDocument?.defaultView?.Node;
+      const getter = NodeType && host instanceof NodeType
+          ? Object.getOwnPropertyDescriptor(NodeType.prototype, "childNodes")?.get
+          : undefined;
+      return Array.from(getter ? getter.call(host) : host.childNodes);
+  }
+  /** Returns null for a blank or missing selection; each component decides what null shows. */
+  function resolveContentSlots(value, rules) {
+      if (value == null || !value.trim())
+          return null;
+      if (value.trim() === "none" && rules.allowEmpty)
+          return [];
+      const incoming = value.trim().split(/[\s,]+/);
+      const unsupported = incoming.filter((slot) => !rules.values.includes(slot));
+      if (unsupported.length) {
+          throw new RangeError(`Unsupported content slots: ${unsupported.join(", ")}. Expected ${rules.values.join(", ")}.`);
+      }
+      const selected = new Set(incoming);
+      for (const slot of rules.standalone ?? []) {
+          if (selected.has(slot) && selected.size > 1) {
+              throw new RangeError(`Content slot "${slot}" must be used alone.`);
+          }
+      }
+      for (const group of rules.exclusive ?? []) {
+          const winner = incoming.filter((slot) => group.includes(slot)).pop();
+          if (winner)
+              for (const slot of group)
+                  if (slot !== winner)
+                      selected.delete(slot);
+      }
+      for (const slot of rules.required ?? [])
+          selected.add(slot);
+      if (rules.singleWhenLabelHidden && !selected.has("label") && selected.size > 1) {
+          const winner = incoming.filter((slot) => selected.has(slot)).pop();
+          selected.clear();
+          if (winner)
+              selected.add(winner);
+      }
+      return rules.values.filter((slot) => selected.has(slot));
+  }
+
+      const contentSlotsRoot = document.querySelector('[data-playground-id="button-playground"]');
+      const savedContentSelections = new WeakMap();
+      function syncContentSlotControls(event) {
+        if (!contentSlotsRoot || (event && !contentSlotsRoot.contains(event.target))) return;
+        contentSlotsRoot.querySelectorAll('[data-content-slot-rules]').forEach((fieldset) => {
+          const rules = JSON.parse(fieldset.dataset.contentSlotRules);
+          const owner = fieldset.dataset.contentSlotOwner;
+          const inputs = Array.from(fieldset.querySelectorAll('n-checkbox[data-value]'));
+          const changed = event?.composedPath?.().find((node) => node?.matches?.('n-checkbox[data-value]'))
+            || event?.target?.closest?.('n-checkbox[data-value]');
+          const target = inputs.includes(changed) ? changed : null;
+          let selected = inputs.filter((input) => input.checked === undefined ? input.hasAttribute("checked") : Boolean(input.checked)).map((input) => input.dataset.value);
+          if (target?.checked) selected = [...selected.filter((value) => value !== target.dataset.value), target.dataset.value];
+          const standalone = rules.standalone || [];
+          if (target && standalone.includes(target.dataset.value) && !target.checked) {
+            selected = savedContentSelections.get(fieldset) || selected;
+            savedContentSelections.delete(fieldset);
+          }
+          const trailingControl = contentSlotsRoot.querySelector('[data-playground-controls] [data-prop="' + fieldset.dataset.contentSlotTrailing + '"]');
+          const trailing = String(trailingControl?.value ?? trailingControl?.getAttribute("value") ?? "") || "none";
+          if (owner === "chip" && trailing !== "none") selected = selected.filter((value) => value !== "end-icon");
+          const solo = selected.find((value) => standalone.includes(value));
+          if (solo) {
+            const previous = selected.filter((value) => !standalone.includes(value));
+            if (previous.length) savedContentSelections.set(fieldset, previous);
+            selected = [solo];
+          } else if (owner === "button" && !selected.includes("label")) {
+            selected.unshift("label");
+          }
+          const normalized = !selected.length && rules.allowEmpty
+            ? []
+            : resolveContentSlots((selected.length ? selected : rules.defaults).join(" "), rules) || rules.defaults;
+          inputs.forEach((input) => {
+            const checked = normalized.includes(input.dataset.value);
+            const disabled = (rules.required || []).includes(input.dataset.value) || (solo && input.dataset.value !== solo) || (owner === "button" && !solo && input.dataset.value === "label") || (owner === "chip" && trailing !== "none" && input.dataset.value === "end-icon");
+            input.checked = checked;
+            input.toggleAttribute("checked", checked);
+            input.disabled = disabled;
+            input.toggleAttribute("disabled", disabled);
+          });
+        });
+      }
+      document.addEventListener("input", syncContentSlotControls, { capture: true });
+      document.addEventListener("change", syncContentSlotControls, { capture: true });
+      document.addEventListener("checkbox-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("toggle-group-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("select-change", syncContentSlotControls, { capture: true });
+      syncContentSlotControls();
+    </script>
+  <script type="module">
+      const initNativeForm = (form) => {
+        if (form.dataset.demoReady) return;
+        form.dataset.demoReady = "";
+        const status = document.createElement("p");
+        status.className = "preview-table__note";
+        status.setAttribute("role", "status");
+        form.after(status);
+        const masked = (form.dataset.demoMask || "").split(" ").filter(Boolean);
+        const query = (submitter) => Array.from(new FormData(form, submitter), ([name, value]) => masked.includes(name)
+          ? name + "=" + "•".repeat(String(value).length)
+          : new URLSearchParams([[name, String(value)]]).toString()).join("&");
+        const waiting = () => form.querySelectorAll("[defer-hydration]").length;
+        const say = (lead, submitter) => { status.textContent = lead + " The form holds: " + (query(submitter) || "nothing") + "."; };
+        // A rendered host adds its form controls on its first render: print
+        // once the element is defined and has drawn.
+        customElements.whenDefined("n-button").then(() => requestAnimationFrame(() => say(waiting() ? "Save and Reset wait for their script, so the native button inside each is the control." : "Every field has rendered.")));
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          say("Submitted (this page stopped the navigation).", event.submitter);
+        });
+        form.addEventListener("reset", () => setTimeout(() => say("Reset."), 50));
+        form.addEventListener("invalid", () => setTimeout(() => { status.textContent = "The form's own validation stopped the submission."; }, 50), true);
+        form.querySelector("[data-demo-upgrade]")?.addEventListener("click", () => {
+          form.querySelectorAll("[defer-hydration]").forEach((host) => host.removeAttribute("defer-hydration"));
+          setTimeout(() => say("The script ran: each native control was upgraded in place."), 100);
+        });
+      };
+      const initNativeForms = () => document.querySelectorAll('#examples form[data-button-demo="native-form"]').forEach(initNativeForm);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initNativeForms, { once: true });
+      } else {
+        initNativeForms();
+      }
+    </script>
+  <script type="module">
+      function syncButtonPlaygroundConstraints() {
+        const playground = document.querySelector('[data-playground-id="button-playground"]');
+        if (!playground) return;
+
+        const selected = Array.from(playground.querySelectorAll('n-checkbox[data-prop="slots"]'))
+          .filter((control) => control.checked)
+          .map((control) => control.dataset.value);
+        const iconOnly = selected.includes("icon-only");
+        playground.querySelectorAll('[data-button-icon-input]').forEach((fieldset) => {
+          const enabled = iconOnly
+            ? fieldset.dataset.buttonIconInput === "icon-only"
+            : fieldset.dataset.buttonIconInput !== "icon-only";
+          fieldset.hidden = !enabled;
+          const control = fieldset.querySelector('n-input[data-prop], input');
+          const required = enabled && fieldset.dataset.buttonIconInput === "icon-only";
+          if (control?.localName === "n-input") {
+            control.disabled = !enabled;
+            control.required = required;
+          } else if (control) {
+            control.disabled = !enabled;
+            control.required = required;
+          }
+        });
+        const labelControl = playground.querySelector('n-input[data-prop="label"]');
+        const labelInput = labelControl?.querySelector('input');
+        // Before Input renders, its authored value attribute is the value.
+        const labelValue = labelInput?.value ?? labelControl?.value ?? labelControl?.getAttribute("value") ?? "";
+        const missingLabel = !String(labelValue).trim();
+        labelInput?.setAttribute("aria-invalid", String(missingLabel));
+        labelControl?.toggleAttribute("invalid", missingLabel);
+        playground.querySelector('[data-button-label-error]')?.toggleAttribute("hidden", !missingLabel);
+        const icon = playground.querySelector('n-input[data-prop="icon"]');
+        const iconValue = icon?.querySelector("input")?.value ?? icon?.value ?? icon?.getAttribute("value") ?? "";
+        const missingIcon = iconOnly && !String(iconValue).trim();
+        icon?.querySelector("input")?.setAttribute("aria-invalid", String(missingIcon));
+        icon?.toggleAttribute("invalid", missingIcon);
+        playground.querySelector('[data-button-icon-error]')?.toggleAttribute("hidden", !missingIcon);
+      }
+
+      function syncButtonIconSlotFromInput(event, playground) {
+        const host = event.target instanceof Element
+          ? event.target.closest('n-input[data-prop="startIcon"], n-input[data-prop="endIcon"]')
+          : null;
+        if (!host) return;
+        const slotName = host.dataset.prop === "startIcon" ? "start-icon" : "end-icon";
+        const slot = playground.querySelector('n-checkbox[data-prop="slots"][data-value="' + slotName + '"]');
+        if (!slot) return;
+        const value = host.querySelector("input")?.value ?? host.value ?? "";
+        const shouldSelect = Boolean(String(value).trim());
+        if (slot.checked === shouldSelect) return;
+        slot.checked = shouldSelect;
+        slot.toggleAttribute("checked", shouldSelect);
+        slot.dispatchEvent(new CustomEvent("checkbox-change", { bubbles: true, composed: true, detail: { checked: shouldSelect, indeterminate: false } }));
+      }
+
+      function syncButtonGroupPlaygroundConstraints() {
+        const playground = document.querySelector('[data-playground-id="button-playground"]');
+        if (!playground) return;
+
+        const controls = playground.querySelector("[data-playground-controls]") || playground;
+        const connection = controls.querySelector('[data-prop="groupConnection"]');
+        const childShape = controls.querySelector('[data-prop="childShape"]');
+        const isConnected = String(connection?.value ?? connection?.getAttribute("value") ?? "") === "connected";
+
+        // A connected group owns its children's outer shape.
+        if (childShape) {
+          childShape.disabled = isConnected;
+          childShape.toggleAttribute("disabled", isConnected);
+        }
+      }
+
+      function syncAllConstraints() {
+        syncButtonPlaygroundConstraints();
+        syncButtonGroupPlaygroundConstraints();
+      }
+
+      function syncFromEvent(event) {
+        if (!event.target.closest?.('[data-playground-id="button-playground"]')) return;
+        syncButtonIconSlotFromInput(event, event.target.closest('[data-playground-id="button-playground"]'));
+        syncAllConstraints();
+      }
+
+      document.addEventListener("input", syncFromEvent, { capture: true });
+      document.addEventListener("change", syncFromEvent, { capture: true });
+      document.addEventListener("checkbox-change", syncFromEvent, { capture: true });
+      document.addEventListener("toggle-group-change", syncFromEvent, { capture: true });
+      document.addEventListener("select-change", syncFromEvent, { capture: true });
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(syncAllConstraints), { once: true });
+      } else {
+        requestAnimationFrame(syncAllConstraints);
+      }
+    </script>
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

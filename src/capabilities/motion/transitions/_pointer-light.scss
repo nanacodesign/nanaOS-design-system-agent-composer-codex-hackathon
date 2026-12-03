@@ -1,0 +1,106 @@
+// Pointer light (createPointerLightMotion, pointer-light.mjs) lights the
+// outlines near a mouse, a pen or a finger. The consumer draws the resting outline; these
+// rules draw only the glow inside a radial mask around the pointer and fade it
+// on the enter-300 and exit-300 intents. In Dark the glow is a halo under a
+// bright core. In Light ink cannot light a white page, so the glow is the
+// spectrum flowing along the outline on Spectrum cycle. The scheme
+// switches carry each pair, never a theme selector. An opted-in SVG fill
+// shares the same mask and fade in Light; it stays transparent in Dark.
+
+@use "../../../foundations/base/mixins" as mixins;
+@use "spectrum-cycle";
+
+// Registered so the runtime reads the radius back in pixels.
+@property --pointer-light-radius {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0;
+}
+
+// The scope pans only vertically, so a finger sliding sideways keeps the light
+// instead of handing the gesture to the browser. A vertical swipe
+// still scrolls the page, and pinch zoom stays.
+[data-pointer-light-scope] {
+  --pointer-light-radius: var(--container-240);
+
+  touch-action: pan-y pinch-zoom;
+}
+
+// SVG outlines: the runtime adds the mask and the two glow layers.
+.pointer-light__glow {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--exit-300);
+}
+
+.pointer-light__glow path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+// The fill sits below the two outline layers, inside their one pointer mask.
+// It is generated only for SVG data-pointer-light-fill="light". Scheme pairs
+// carry the gradient URL, which light-dark() cannot accept as a colour.
+.pointer-light__fill path {
+  fill: mixins.scheme-pair(var(--pointer-light-spectrum), transparent);
+  stroke: none;
+}
+
+// The runtime adds a six-stop spectrum gradient per SVG, one hue apart on
+// Spectrum cycle, and names it in --pointer-light-spectrum. In Light both glow
+// layers paint it, a 4px rainbow band; in Dark they stay white.
+.pointer-light__halo path {
+  stroke: mixins.scheme-pair(var(--pointer-light-spectrum), var(--border-a20));
+  stroke-width: mixins.scheme-pair(var(--border-width-4), var(--border-width-2));
+}
+
+.pointer-light__core path {
+  stroke: mixins.scheme-pair(var(--pointer-light-spectrum), var(--foreground-default));
+  stroke-width: mixins.scheme-pair(var(--border-width-2), var(--border-width-1));
+}
+
+.pointer-light__spectrum stop {
+  stop-color: var(--spectrum-cycle);
+}
+
+// Borders: a ring over the element's own border, rounded the same way. A
+// focus pulse keeps `::after` while it shows. A border takes one colour, so in
+// Light the ring cycles through the spectrum as one hue at a time.
+:where([data-pointer-light="border"]) {
+  position: relative;
+}
+
+[data-pointer-light="border"]:not(:focus-visible)::after {
+  @include spectrum-cycle.spectrum-cycle;
+
+  content: "";
+  position: absolute;
+  inset: var(--spacing-0);
+  border: mixins.scheme-pair(var(--border-width-2), var(--border-width-1)) solid mixins.scheme-pair(var(--spectrum-cycle), var(--foreground-default));
+  border-radius: inherit;
+  box-shadow:
+    var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) mixins.scheme-pair(var(--spectrum-cycle), var(--border-a20)),
+    inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) mixins.scheme-pair(var(--spectrum-cycle), var(--border-a20));
+  mask-image: radial-gradient(
+    circle var(--pointer-light-radius) at var(--pointer-light-x) var(--pointer-light-y),
+    var(--foreground-default) 40%,
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--exit-300);
+}
+
+// The cycle runs only while the light is on, and pauses rather than stops so
+// the exit fade keeps its last colour.
+[data-pointer-light-scope]:not([data-pointer-light-active]) .pointer-light__spectrum stop,
+[data-pointer-light-scope]:not([data-pointer-light-active]) [data-pointer-light="border"]:not(:focus-visible)::after {
+  animation-play-state: paused;
+}
+
+// A mouse, a pen or a finger lights the outlines; the runtime decides when.
+[data-pointer-light-active] .pointer-light__glow,
+[data-pointer-light-active] [data-pointer-light="border"]:not(:focus-visible)::after {
+  opacity: 1;
+  transition: opacity var(--enter-300);
+}

@@ -1,0 +1,324 @@
+{
+  "name": "Sidebar Pattern",
+  "description": "The frame around one Pane: a docked rail with its surfaces, the collapse runtime, the resize bar, the inset lane, and a Drawer on mobile.",
+  "enforcement": false,
+  "scope": "application shells, documentation sites, configuration panels beside a stage",
+  "intent": "Dock one Pane beside the page and own everything about the rail that is not the Pane's content: its surface, its width, how it collapses, how it resizes, and how it becomes a Drawer on a phone.",
+  "references": [
+    "src/components/pane/pane.recipe.ts",
+    "src/components/navigation-list/navigation-list.recipe.ts",
+    "src/components/pane-trigger/pane-trigger.recipe.ts",
+    "src/components/drawer/drawer.recipe.ts"
+  ],
+  "guidelines": {
+    "classification": {
+      "layer": "Pattern, not component.",
+      "reason": "The Sidebar composes a Pane, a Pane Trigger and a Drawer the way Content Layout composes Media. The rail frame, the collapse runtime and the inset lane are its own; the header, body and footer are the Pane's.",
+      "building-blocks": "One n-pane in the default slot holds the header, the body (a Navigation List or a Configuration) and the footer. The Sidebar places an n-pane-trigger in the Pane's pane-trigger region, sets the Pane's collapsed and triggerOnly modes, and moves the Pane into an n-drawer on mobile."
+    },
+    "pane": {
+      "one": "Exactly one Pane fills the rail. Author the header regions, the rows and the footer on the Pane and its Navigation Lists, never on the Sidebar.",
+      "trigger": "On desktop with trigger on, the Sidebar appends its Pane Trigger to the Pane as slot=\"pane-trigger\" and adds pane-trigger to the Pane's slots when they are listed; on a phone the Pane keeps no trigger and the Drawer's close Button fills its close region. A host that places its own toggle (an app titlebar) sets trigger=\"false\" and names the Sidebar through the Pane Trigger's controls and the Sidebar's id.",
+      "collapsed": "In the icon rail (collapsible=icon, closed) the Sidebar sets the Pane's collapsed, so the head keeps only the Pane Trigger and every Navigation List shows its glyphs with their names as aria-label.",
+      "triggerOnly": "In the toggle strip (collapsible=offcanvas or peek, closed, with the Sidebar's own trigger) the Sidebar sets the Pane's triggerOnly, so only the Pane Trigger stays while everything else fades and leaves the tab order.",
+      "kind": "A configuration Pane (kind=\"configuration\") defaults the rail to container-480, which is also its resize ceiling, and has no icon rail: icon collapses it to the toggle strip."
+    },
+    "surfaces": {
+      "raised": "The panel sits one rung dim of its inset in both themes: a dim1 panel beside a default inset.",
+      "flat": "raised=\"false\" paints the shell, the panel and the inset as one default surface; the keyline alone draws the edge.",
+      "floating": "floating detaches the panel as a card with a spacing-8 gap, a full border and rounded corners; combines with inset.",
+      "inset": "inset recesses the shell into one dim1 tray and sets the page on a default slab edged by its keyline; inset owns its tray, so raised does not apply."
+    },
+    "collapse": {
+      "offcanvas": "The panel slides out. With the Sidebar's own trigger it leaves the toggle strip (--sidebar-icon-width) so the toggle never strands; with a host toggle it collapses to zero width.",
+      "icon": "The panel narrows to the icon rail; the Pane and its Navigation Lists collapse with it.",
+      "peek": "The closed panel floats as a shell-contained card while the trigger or the card is hovered; a click pins it into the full-height rail, and Escape or the trigger slides it out.",
+      "none": "Always open on desktop with no toggle; the mobile Drawer still needs the trigger, so keep trigger on."
+    },
+    "mobile": {
+      "drawer": "Below 600px the Sidebar renders an n-drawer and moves the same Pane into it: nothing is re-authored. The Drawer owns the backdrop, the focus trap, the scroll lock, swipe and Escape; the Drawer places its close Button in the Pane's close region, and the inset chrome holds the Pane Trigger that opens it.",
+      "width": "The Drawer takes --sidebar-mobile-width.",
+      "modal": "mobileModal=\"false\" renders a non-modal Drawer; dismissOnBackdrop=\"false\" keeps outside presses from closing it; closeOnNavigate closes it after a link in the Pane."
+    },
+    "resize": {
+      "bar": "A role=separator bar on the panel's edge, the resize handle capability Split View's separator shares, drags the width between container-280 (or the Pane's head row, whichever is wider) and container-400 (container-480 for a configuration Pane); a drag past half the minimum collapses the panel. The arrow keys step it 8px in the direction on screen, Home and End go to the minimum and maximum, Enter closes and opens the panel, and a double press returns the default width; a single press does nothing.",
+      "separator": "separator=\"auto\" (default) shows the bar's line and grip only under the pointer, while held and on keyboard focus where the device can hover, and keeps them on a touch screen; separator=\"visible\" keeps them. The line brightens to --border-a60 under the pointer and while held; keyboard focus paints the line and the grip in the focus colour.",
+      "token": "The width lives in --sidebar-width on the host; app shells may set it per instance."
+    },
+    "shortcut": "shortcut names a Ctrl/Command key that toggles the panel; nested Sidebars yield the key to the innermost one that claims it.",
+    "accessibility": {
+      "landmarks": "The desktop panel is an aside named by label; the inset is the page's main landmark unless one already surrounds the host.",
+      "drawer": "The mobile Drawer is a dialog named by the Pane's heading.",
+      "trigger": "Every Pane Trigger carries aria-expanded and aria-controls for the panel."
+    }
+  },
+  "components-used": [
+    "pane",
+    "navigation-list",
+    "pane-trigger",
+    "drawer"
+  ],
+  "variants": [
+    {
+      "name": "Web shell",
+      "description": "The Sidebar's own trigger in the Pane's pane-trigger region; a collapse leaves the toggle strip."
+    },
+    {
+      "name": "Desktop app shell",
+      "description": "trigger=\"false\" with a Pane Trigger in the window titlebar naming the Sidebar through controls."
+    },
+    {
+      "name": "Configuration panel",
+      "description": "A configuration Pane beside a stage, defaulting to container-480."
+    }
+  ],
+  "compositionTrees": [
+    {
+      "name": "Sidebar",
+      "description": "The frame, one Pane, and the page beside it.",
+      "lines": [
+        "n-sidebar[open][side][floating][inset][raised][workspace][collapsible][trigger][resizable][separator]",
+        "├─ n-pane[kind][slots]",
+        "│  ├─ [slot='heading'] · [slot='actions'] · n-pane-trigger[slot='pane-trigger'] (placed by the Sidebar)",
+        "│  ├─ n-navigation-list[slot='pinned'] (pinned rows)",
+        "│  ├─ n-navigation-list | n-configuration (body)",
+        "│  └─ n-navigation-list[slot='footer']",
+        "└─ [slot='inset'] the page"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "name": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "default": "neutral",
+      "systemIndex": true,
+      "description": "neutral keeps System feedback in the Pane; brand gives its Navigation List rows Brand ink and planes. The rail surfaces stay System. Omitted follows the scope around the Sidebar.",
+      "binding": "attribute",
+      "attribute": "appearance"
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": true,
+      "description": "Desktop open state. Ignored when collapsible=\"none\".",
+      "binding": "attribute",
+      "attribute": "open"
+    },
+    {
+      "name": "mobileOpen",
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the mobile Drawer is open.",
+      "binding": "attribute",
+      "attribute": "mobile-open"
+    },
+    {
+      "name": "side",
+      "type": [
+        "start",
+        "end"
+      ],
+      "default": "start",
+      "systemIndex": true,
+      "description": "The edge the rail docks to, in the reading direction: start is the left in a left-to-right page and the right in a right-to-left one. The Drawer, the resize direction and the trigger glyph follow it.",
+      "binding": "attribute",
+      "attribute": "side"
+    },
+    {
+      "name": "floating",
+      "type": "boolean",
+      "default": false,
+      "description": "Detach the panel as a card with a spacing-8 gap, a full border and rounded corners. Combines with inset.",
+      "binding": "attribute",
+      "attribute": "floating"
+    },
+    {
+      "name": "inset",
+      "type": "boolean",
+      "default": false,
+      "description": "Recess the shell and the panel into one dim1 tray and set the page on a default slab beside the rail. Combines with floating.",
+      "binding": "attribute",
+      "attribute": "inset"
+    },
+    {
+      "name": "raised",
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the panel sits one rung dim of the inset beside it. raised=\"false\" paints shell, panel and inset as one default surface. inset owns its tray, so raised does not apply there.",
+      "binding": "attribute",
+      "attribute": "raised"
+    },
+    {
+      "name": "workspace",
+      "type": "boolean",
+      "default": false,
+      "description": "Frame an application: the Sidebar takes the viewport's height and the inset body becomes one full-bleed cell that the product's regions fill and scroll inside, so a dock at its end stays in view. Without it the inset grows with its content and the document scrolls.",
+      "binding": "attribute",
+      "attribute": "workspace"
+    },
+    {
+      "name": "collapsible",
+      "type": [
+        "offcanvas",
+        "icon",
+        "none",
+        "peek"
+      ],
+      "default": "offcanvas",
+      "systemIndex": true,
+      "description": "Desktop collapse behavior. offcanvas slides the panel out (to the toggle strip with the Sidebar's own trigger); icon narrows it to the icon rail; peek floats the closed panel as a hover card that a click pins; none keeps it open with no toggle. A configuration Pane has no icon rail.",
+      "binding": "attribute",
+      "attribute": "collapsible"
+    },
+    {
+      "name": "trigger",
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the Sidebar places its own Pane Trigger in the Pane's pane-trigger region (on desktop; on a phone only in the inset chrome, while the Drawer's close Button fills the Pane's close region). false when the host places the toggle, such as an app titlebar.",
+      "binding": "attribute",
+      "attribute": "trigger"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Sidebar",
+      "description": "Accessible name of the desktop panel.",
+      "binding": "attribute",
+      "attribute": "label"
+    },
+    {
+      "name": "triggerLabel",
+      "type": "string",
+      "default": "Toggle sidebar",
+      "description": "Accessible name of the Pane Trigger the Sidebar places.",
+      "binding": "attribute",
+      "attribute": "trigger-label"
+    },
+    {
+      "name": "resizable",
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the desktop panel renders a resize bar.",
+      "binding": "attribute",
+      "attribute": "resizable"
+    },
+    {
+      "name": "separator",
+      "type": [
+        "auto",
+        "visible"
+      ],
+      "default": "auto",
+      "systemIndex": true,
+      "description": "When the resize bar's line and grip show. auto: where the device can hover, only under the pointer, while held and on keyboard focus; a touch screen keeps them. visible: they stay. The same input as Split View's separator.",
+      "binding": "attribute",
+      "attribute": "separator"
+    },
+    {
+      "name": "resizeLabel",
+      "type": "string",
+      "default": "Resize sidebar",
+      "description": "Accessible name of the resize bar.",
+      "binding": "attribute",
+      "attribute": "resize-label"
+    },
+    {
+      "name": "shortcut",
+      "type": "string",
+      "default": "",
+      "description": "Ctrl/Command key that toggles the panel. Blank disables the shortcut.",
+      "binding": "attribute",
+      "attribute": "shortcut"
+    },
+    {
+      "name": "mobileModal",
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the mobile Drawer is modal: a backdrop, a focus trap and a scroll lock.",
+      "binding": "attribute",
+      "attribute": "mobile-modal"
+    },
+    {
+      "name": "dismissOnEscape",
+      "type": "boolean",
+      "default": true,
+      "description": "Close the mobile Drawer or a pinned peek panel on Escape.",
+      "binding": "attribute",
+      "attribute": "dismiss-on-escape"
+    },
+    {
+      "name": "dismissOnBackdrop",
+      "type": "boolean",
+      "default": true,
+      "description": "Close the mobile Drawer on a backdrop press.",
+      "binding": "attribute",
+      "attribute": "dismiss-on-backdrop"
+    },
+    {
+      "name": "closeOnNavigate",
+      "type": "boolean",
+      "default": true,
+      "description": "Close the mobile Drawer after following a link in the Pane.",
+      "binding": "attribute",
+      "attribute": "close-on-navigate"
+    }
+  ],
+  "adoption": {
+    "reconciliation": {
+      "capabilities": {
+        "supported": [
+          "app-shell-sidebar",
+          "navigation-rail",
+          "collapsible-panel",
+          "mobile-navigation-drawer"
+        ],
+        "excluded": []
+      },
+      "overlap": [
+        {
+          "description": "An application shell with a docked navigation rail beside the page.",
+          "signals": [
+            "sidebar",
+            "side-nav",
+            "sidenav",
+            "app-shell",
+            "navigation-rail",
+            "nav-rail",
+            "side-panel"
+          ],
+          "requires": []
+        },
+        {
+          "description": "A collapsible configuration panel beside a stage.",
+          "signals": [
+            "configuration-panel",
+            "settings-panel",
+            "inspector",
+            "properties-panel"
+          ],
+          "requires": [
+            "configuration"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "check": "The Sidebar holds exactly one Pane and no regions of its own; the Pane holds the header, the body and the footer.",
+          "when": null
+        },
+        {
+          "check": "With trigger on, the Pane's pane-trigger region holds the Sidebar's Pane Trigger with aria-expanded and aria-controls, and a collapse keeps it reachable.",
+          "when": null
+        },
+        {
+          "check": "Below 600px the same Pane sits in an n-drawer named by its heading, and the inset chrome holds the trigger that opens it.",
+          "when": null
+        }
+      ]
+    }
+  }
+}

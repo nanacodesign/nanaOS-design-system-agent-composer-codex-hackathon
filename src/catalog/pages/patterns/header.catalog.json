@@ -1,0 +1,154 @@
+{
+  "kind": "pattern",
+  "group": "patterns",
+  "slug": "header",
+  "title": "Header",
+  "description": "Top-level site landmark composing brand, destinations, and actions with shared 14 / 16 / 18 size scales and explicit responsive slot routing.",
+  "heroLede": "Try the 14, 16, and 18 Header size scales in the detached Live Preview. To test Adaptive Contrast, set Scroll to Fixed, enable the control, and scroll across the default, inverse, and brand-colored surfaces. Inspect the real responsive tiers too: above 700px keeps every slot in the Header, 700px and below moves Menu-routed navigation into the Drawer, and 400px and below moves every Menu-routed action with it.",
+  "dataPage": "patterns-header",
+  "output": "catalog/patterns/header.html",
+  "source": [
+    "src/patterns/header/header.guide.json",
+    "src/patterns/header/_index.scss"
+  ],
+  "metaTags": [
+    "updated: 2026-08-18",
+    "id: patterns-header",
+    "size: 14 / 16 / 18",
+    "away / fixed / retract",
+    "background true / false",
+    "src/patterns/header/"
+  ],
+  "preview": {
+    "section": "playground",
+    "chrome": "playground",
+    "source": [],
+    "livePreview": {
+      "adapter": "header"
+    },
+    "promptOwner": "header",
+    "initialPrompt": "Build a nanaOS Header with 7 slots using this configuration:\n\nOrder: Logo (left, mobile header) \u2192 Menu list (center, mobile menu) \u2192 Search (right, mobile menu) \u2192 Audience selector (right, mobile menu) \u2192 Theme selector (right, mobile menu) \u2192 Button (right, mobile menu) \u2192 Button (right, mobile header).\n- Slot 1 \u2014 Logo / Left / Mobile Header: logoStyle=wordmark.\n- Slot 2 \u2014 Menu list / Center / Mobile Menu: surface=transparent, size=14, shape=round, selectionIndicator=line.\n- Slot 3 \u2014 Search / Right / Mobile Menu: surface=transparent, size=14, shape=round.\n- Slot 4 \u2014 Audience selector / Right / Mobile Menu: surface=transparent, slots=start-icon, size=14, shape=round, prompt=none.\n- Slot 5 \u2014 Theme selector / Right / Mobile Menu: surface=transparent, slots=start-icon, size=14, shape=round.\n- Slot 6 \u2014 Button / Right / Mobile Menu: surface=transparent, size=14, shape=round, slots=label, label=Get started.\n- Slot 7 \u2014 Button / Right / Mobile Header: surface=outlined, size=14, shape=round, slots=label, label=Get started.\n- Scroll: retract.\n- Size: 14.\n- Border: false.\n- Background: false.\n- Adaptive Contrast: off.\n\nUse the public nanaOS components shown in the generated code.",
+    "controls": [
+      {
+        "name": "appearance",
+        "label": "appearance",
+        "type": "radio",
+        "default": "neutral",
+        "options": [
+          {
+            "value": "neutral",
+            "label": "neutral"
+          },
+          {
+            "value": "brand",
+            "label": "brand"
+          }
+        ]
+      },
+      {
+        "name": "slotCount",
+        "label": "slots",
+        "type": "radio",
+        "default": "7",
+        "options": [
+          {
+            "value": "1",
+            "label": "1"
+          },
+          {
+            "value": "2",
+            "label": "2"
+          },
+          {
+            "value": "3",
+            "label": "3"
+          },
+          {
+            "value": "4",
+            "label": "4"
+          },
+          {
+            "value": "5",
+            "label": "5"
+          },
+          {
+            "value": "6",
+            "label": "6"
+          },
+          {
+            "value": "7",
+            "label": "7"
+          },
+          {
+            "value": "8",
+            "label": "8"
+          }
+        ]
+      },
+      {
+        "name": "size",
+        "label": "size",
+        "type": "radio",
+        "default": "14",
+        "options": [
+          {
+            "value": "14",
+            "label": "14"
+          },
+          {
+            "value": "16",
+            "label": "16"
+          },
+          {
+            "value": "18",
+            "label": "18"
+          }
+        ]
+      },
+      {
+        "name": "scroll",
+        "label": "scroll",
+        "type": "radio",
+        "default": "retract",
+        "defaultValue": "away",
+        "options": [
+          {
+            "value": "away",
+            "label": "away"
+          },
+          {
+            "value": "fixed",
+            "label": "fixed"
+          },
+          {
+            "value": "retract",
+            "label": "retract"
+          }
+        ]
+      },
+      {
+        "name": "border",
+        "label": "border",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "name": "background",
+        "label": "background",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "name": "adaptiveContrast",
+        "label": "data-adaptive-contrast",
+        "type": "boolean",
+        "default": false
+      }
+    ]
+  },
+  "sections": {
+    "source": "src/catalog/pages/patterns/header.sections.html",
+    "head": "src/catalog/pages/patterns/header.head.html"
+  },
+  "toc": "auto"
+}

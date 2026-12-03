@@ -1,0 +1,546 @@
+// =============================================================================
+// Reorder Handle Interaction Capability
+//
+// Shared visual affordance for rows, cells, cards, and blocks that can be
+// reordered by a parent pattern. This capability owns handle styling,
+// movement-state chrome, pointer/keyboard movement, and announcements.
+// Consuming patterns own row placement and persistence.
+//
+// reorder-handle says what a person grabs: none (nothing moves), invisible (no
+// handle shows and the row itself is grabbed), auto-hide and visible (a
+// handle shows, and only it is grabbed). reorder-style says what a held row
+// looks like: live (the row follows the pointer and the other rows make room
+// at once) or indicator (the rows stay, a copy is carried and a line shows
+// where it will land).
+//
+// CONSUMER CONTRACT (so every surface stays consistent — List is the reference):
+//   1. Call `handle()` + `visibility()`, then `leading-slot()` with the layout
+//      primitive the row can use. auto-hide and visible share that slot and
+//      that look; auto-hide hides the handle at rest where the device can
+//      hover. visibility() also draws reorder-style="indicator":
+//      the held row dimmed, the carried copy and the line.
+//   2. A held row carries its ring OUTSIDE its box. A clipping container (a
+//      bordered/rounded/scrolling frame) must therefore, in reorder mode, DROP
+//      its clip (`overflow: visible`) so the ring is not sliced — and RE-ROUND
+//      its corner elements to the frame radius, because dropping the clip also
+//      drops the corner rounding it provided (see List first/last items, Table
+//      corner cells). A frame that must keep its clip paints the ring inside
+//      with `scroll-clipped-item-ring()`.
+// =============================================================================
+
+@use "sass:string";
+@use "../../../rules/focus-visible.rules" as focus;
+@use "../../../foundations/base/mixins" as base;
+@use "../../surface/container-style" as container-style;
+@use "../drop-place";
+
+// The values whose rows show a handle. Both draw it in the same leading slot
+// with the same look; auto-hide only hides it at rest.
+$shown: '[data-reorder-handle="auto-hide"], [data-reorder-handle="visible"], [reorder-handle="auto-hide"], [reorder-handle="visible"]';
+
+// Every value whose rows move: the two that show a handle, and invisible,
+// where no handle shows and the row itself is grabbed.
+$active: '[data-reorder-handle="invisible"], [data-reorder-handle="auto-hide"], [data-reorder-handle="visible"], [reorder-handle="invisible"], [reorder-handle="auto-hide"], [reorder-handle="visible"]';
+
+// The roots whose held row stays in place under a carried copy and a line.
+$indicator: '[data-reorder-style="indicator"], [reorder-style="indicator"]';
+
+// A handle in a grid or flex row centers on the row by default. A
+// consumer whose rows open with a visible heading (a Field Set legend) names
+// it through heading-anchor(); they then center on that heading line, so the
+// handle stays beside the title however tall the row grows. Rows without a
+// named heading, and engines without anchor positioning, keep the row center.
+$heading-anchor: --reorder-handle-heading;
+
+@mixin heading-center {
+  @supports (top: anchor(#{$heading-anchor} center, 50%)) {
+    inset-block-start: anchor(#{$heading-anchor} center, 50%);
+  }
+}
+
+@mixin heading-anchor($item-selector, $heading-selector) {
+  @supports (anchor-name: #{$heading-anchor}) and (anchor-scope: #{$heading-anchor}) {
+    // The scope keeps a nested row's heading from claiming an outer handle.
+    #{$item-selector} {
+      anchor-scope: #{$heading-anchor};
+    }
+
+    #{$item-selector} #{$heading-selector} {
+      anchor-name: #{$heading-anchor};
+    }
+  }
+}
+
+// $radius and $glyph: a composition may draw the handle at its own corner and
+// glyph size (a notes-style editor might draw a 4 corner and a 20 glyph); the
+// defaults are the handle's own.
+@mixin handle($selector, $radius: var(--border-radius-6), $glyph: var(--dimension-16)) {
+  #{$selector} {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--dimension-20);
+    min-inline-size: var(--dimension-20);
+    block-size: var(--dimension-24);
+    min-block-size: var(--dimension-24);
+    padding: var(--spacing-0);
+    border: var(--border-width-1) solid transparent;
+    border-radius: $radius;
+    background: transparent;
+    color: var(--foreground-dim1);
+    // Glyph must be smaller than the 20×24 hit box (1px border leaves an 18px
+    // inner box); equal sizing pins the icon to the start edge instead of centering.
+    font-size: $glyph;
+    line-height: 1;
+    opacity: 0;
+    appearance: none;
+    box-sizing: border-box;
+    user-select: none;
+    touch-action: none;
+    cursor: grab;
+    text-decoration: none;
+    transform: scale(0.88);
+    transition:
+      color var(--enter-150),
+      background-color var(--enter-150),
+      border-color var(--enter-150),
+      opacity var(--enter-150),
+      transform var(--enter-150);
+    will-change: color, background-color, border-color, opacity, transform;
+
+    @include focus.enforce-focus-visible;
+  }
+
+  // The handle is an .icon, which sets direction ltr for its ligature. Its
+  // place in the row is the row's, so it takes the row's direction back: every
+  // inline-start inset and margin a consumer or this capability gives it lands
+  // on the reading direction's start side (the right one in right-to-left).
+  #{$selector}.icon {
+    direction: inherit;
+  }
+
+  #{$selector}:where(:hover, .is-hover) {
+    border-color: var(--border-a20);
+    background: var(--state-hover-background);
+    color: var(--state-hover-foreground);
+    transform: scale(1);
+  }
+
+  #{$selector}:active {
+    background: var(--state-active-background);
+    transform: scale(0.84);
+    cursor: grabbing;
+  }
+}
+
+// The handle as it shows, for auto-hide and visible alike: one box,
+// one look, in one place. $inline-size and $block-size: the handle's box, the 32
+// target by default; a composition that paints a smaller handle (the Rich
+// Text Editor's 18 x 24) gives it a target of its own of at least
+// 24 x 24 (WCAG 2.5.8).
+@mixin shown($root-selector, $item-selector, $handle-selector, $inline-size: var(--target-size-32), $block-size: var(--target-size-32)) {
+  #{$root-selector}:where(#{$shown}) #{$handle-selector} {
+    // border-color: var(--border-a20);
+    // background: var(--background-dim2);
+    color: var(--foreground-dim1);
+    inline-size: $inline-size;
+    min-inline-size: $inline-size;
+    block-size: $block-size;
+    min-block-size: $block-size;
+    position: relative;
+    transform: scale(1);
+    opacity: 1;
+    transition:
+      color var(--enter-150),
+      background-color var(--enter-150),
+      border-color var(--enter-150),
+      opacity var(--enter-150);
+    will-change: color, background-color, border-color, opacity;
+  }
+
+  #{$root-selector}:where(#{$shown}) #{$handle-selector}:where(:hover, .is-hover) {
+    transform: scale(1);
+    border-color: transparent;
+    background: transparent;
+  }
+
+  #{$root-selector}:where(#{$shown}) #{$handle-selector}:active {
+    transform: scale(1);
+  }
+}
+
+// none and invisible show no handle: a handle the markup still holds is not
+// drawn and takes no room.
+@mixin inactive($root-selector, $handle-selector, $hide-absent: true) {
+  #{$root-selector}:where(
+    [data-reorder-handle="none"],
+    [reorder-handle="none"],
+    [data-reorder-handle="invisible"],
+    [reorder-handle="invisible"]
+  ) #{$handle-selector}.icon {
+    display: none;
+  }
+
+  @if $hide-absent {
+    #{$root-selector}:where(
+      :not([data-reorder-handle]):not([reorder-handle])
+    ) #{$handle-selector}.icon {
+      display: none;
+    }
+  }
+}
+
+// A native button remains in the Tab order without occupying a handle track.
+@mixin keyboard-handle($root, $row, $button) {
+  #{$root}:is([data-reorder-handle="invisible"], [reorder-handle="invisible"]) #{$row} #{$button}.icon {
+    @include base.visually-hidden;
+    display: block;
+    min-inline-size: var(--dimension-0);
+    min-block-size: var(--dimension-0);
+    inline-size: var(--border-width-1);
+    block-size: var(--border-width-1);
+    pointer-events: none;
+  }
+
+  #{$root}:is([data-reorder-handle="invisible"], [reorder-handle="invisible"]) #{$row}:has(#{$button}:focus-visible) {
+    @include focus.focus-ring-when-keyboard {
+      outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+      outline-offset: calc(-1 * var(--focus-ring-width));
+    }
+  }
+}
+
+// Shared leading-slot geometry of a shown handle, for auto-hide and visible
+// alike. Every consumer calls this one
+// public API and only chooses the layout primitive its row can safely use.
+// Regardless of that primitive, the 32px handle box ends exactly where content
+// begins and never makes the row taller than its auto-hide counterpart.
+@mixin leading-slot(
+  $root-selector,
+  $item-selector,
+  $handle-selector,
+  $layout,
+  $anchor-selector: null
+) {
+  @if $layout == cell {
+    @if not $anchor-selector {
+      @error "leading-slot cell layout requires $anchor-selector.";
+    }
+
+    #{$root-selector}:is(#{$shown}) #{$item-selector} #{$anchor-selector}:has(> #{$handle-selector}) {
+      padding-inline-start: var(--spacing-0);
+    }
+
+    #{$root-selector}:is(#{$shown}) #{$item-selector} #{$anchor-selector} > #{$handle-selector} {
+      margin-inline-end: var(--spacing-0);
+    }
+  } @else if $layout == grid or $layout == flex {
+    // The mode selector intentionally contributes specificity. Capability
+    // geometry must outrank consumer density insets declared later.
+    #{$root-selector}:is(#{$shown}) #{$item-selector}:has(> #{$handle-selector}) {
+      position: relative;
+      gap: var(--spacing-8);
+      padding-inline-start: var(--spacing-4);
+
+      @if $layout == grid {
+        grid-template-columns: var(--dimension-20) minmax(var(--dimension-0), var(--track-1fr));
+      }
+    }
+
+    #{$root-selector}:is(#{$shown}) #{$item-selector}:has(> #{$handle-selector})::before {
+      content: "";
+      pointer-events: none;
+
+      @if $layout == grid {
+        grid-column: 1;
+        grid-row: 1;
+      } @else {
+        flex: 0 0 var(--dimension-20);
+      }
+    }
+
+    #{$root-selector}:is(#{$shown}) #{$handle-selector}.icon {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: var(--spacing-0);
+      z-index: 1;
+      justify-self: center;
+      transform: translateY(-50%);
+      @include heading-center;
+    }
+
+    #{$root-selector}:is(#{$shown}) #{$handle-selector}.icon:active {
+      background: transparent;
+    }
+  } @else {
+    @error "leading-slot layout must be grid, flex, or cell.";
+  }
+}
+
+@mixin visible-frame($root-selector, $frame-selector: null) {
+  @if $frame-selector {
+    #{$root-selector}:is(#{$active}) #{$frame-selector} {
+      overflow: visible;
+    }
+  } @else {
+    #{$root-selector}:is(#{$active}) {
+      overflow: visible;
+    }
+  }
+}
+
+// Shared row/item chrome for movement state. The keyboard focus ring still
+// comes from focus-visible rules; pointer drag uses these data states because
+// focus rings are intentionally suppressed for pointer modality.
+@mixin item-states($root-selector, $item-selector, $state-target-selector: null) {
+  $state-target-suffix: "";
+
+  @if $state-target-selector {
+    $state-target-suffix: " #{$state-target-selector}";
+  }
+
+  #{$root-selector}:is(#{$active}) #{$item-selector}:is([data-drop-target])#{$state-target-suffix} {
+    background: var(--state-active-background);
+  }
+
+  #{$root-selector}:is(#{$active}) #{$item-selector}:is([data-dragged], [dragged])#{$state-target-suffix} {
+    position: relative;
+    z-index: 1;
+    // The dragged item follows the pointer over its neighbours, so it carries
+    // the default surface (no hover/pressed tint) and occludes the rows it
+    // crosses instead of showing their content through.
+    background: var(--background-default);
+    outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset-0);
+  }
+
+  #{$root-selector}:is(#{$active}) #{$item-selector}:is([data-dragged], [dragged]):active#{$state-target-suffix} {
+    background: var(--background-default);
+  }
+}
+
+// Movement ring for items inside a scroll window that must KEEP its clip
+// (overflow: auto) — the exception to the visible-frame contract. The default
+// ring sits outside the item and would be sliced by the scrollport, so the same
+// ring is painted inside the item's border box. It follows the item radius, so
+// re-rounded edge items keep their corner shape.
+@mixin scroll-clipped-item-ring($root-selector, $item-selector, $state-target-selector: null) {
+  $state-target-suffix: "";
+
+  @if $state-target-selector {
+    $state-target-suffix: " #{$state-target-selector}";
+  }
+
+  #{$root-selector}:is(#{$active}) #{$item-selector}:is([data-dragged], [dragged])#{$state-target-suffix} {
+    // a11y-focus: the outside ring is replaced by the inset ring below, not removed.
+    outline: none;
+    box-shadow: inset 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
+  }
+
+  // Forced colors drop box-shadow; fall back to an outline pulled inside the
+  // item so the scrollport still cannot slice it.
+  @media (forced-colors: active) {
+    #{$root-selector}:is(#{$active}) #{$item-selector}:is([data-dragged], [dragged])#{$state-target-suffix} {
+      outline: var(--focus-ring-width) solid Highlight;
+      outline-offset: calc(var(--focus-ring-width) * -1);
+    }
+  }
+}
+
+// auto-hide draws the handle exactly as visible does, in the same leading
+// slot, and only hides it at rest where the device can hover. It
+// shows while the pointer is over its row, while the row is held and while
+// keyboard focus is in the row; a device that cannot hover always shows it, as
+// every auto-hide control in the System does. No edge pill and no floating
+// handle: one handle, one place.
+@mixin auto-hide($root-selector, $item-selector, $handle-selector) {
+  @media (hover: hover) {
+    #{$root-selector}:where(
+      [data-reorder-handle="auto-hide"],
+      [reorder-handle="auto-hide"]
+    ) #{$item-selector} #{$handle-selector} {
+      opacity: 0;
+    }
+
+    #{$root-selector}:where(
+      [data-reorder-handle="auto-hide"],
+      [reorder-handle="auto-hide"]
+    ) #{$item-selector}:where(
+      :hover,
+      .is-hover,
+      .is-active,
+      [data-dragged],
+      [dragged]
+    ) #{$handle-selector} {
+      opacity: 1;
+    }
+
+    // Keyboard focus shows it too (WCAG 2.4.7), on the row or on anything in
+    // it, the handle button included. Focus a pointer left behind does not:
+    // after a press or a move the handle goes when the pointer leaves the row.
+    // A row says once that keyboard focus is inside it, and the handles in it
+    // read that through a style query. The value inherits, so the
+    // keyboard shows what the pointer shows: focus anywhere in a row also
+    // shows the handles of the rows nested in it. Each kind of handle reads a
+    // value of its own, named after the handle's block (`.list__reorder-handle`
+    // reads `--_list-reorder-handle-focus`), so the rows of another kind
+    // nested in the row keep theirs hidden, as under the pointer.
+    $block-end: string.index($handle-selector, "__");
+    @if string.slice($handle-selector, 1, 1) != "." or not $block-end {
+      @error "reorder-handle.auto-hide: `#{$handle-selector}` is not a block element class (.block__element).";
+    }
+    $focus: "--_#{string.slice($handle-selector, 2, $block-end - 1)}-reorder-handle-focus";
+
+    #{$root-selector}:where(
+      [data-reorder-handle="auto-hide"],
+      [reorder-handle="auto-hide"]
+    ) #{$item-selector}:has(:focus-visible) {
+      #{$focus}: visible;
+    }
+
+    :where(html:not([data-focus-source="pointer"])) #{$root-selector}:where(
+      [data-reorder-handle="auto-hide"],
+      [reorder-handle="auto-hide"]
+    ) #{$item-selector}:where(
+      :focus-visible,
+      .is-focus-visible
+    ) #{$handle-selector} {
+      opacity: 1;
+    }
+
+    @container style(#{$focus}: visible) {
+      :where(html:not([data-focus-source="pointer"])) #{$root-selector}:where(
+        [data-reorder-handle="auto-hide"],
+        [reorder-handle="auto-hide"]
+      ) #{$item-selector} #{$handle-selector} {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+// invisible: the row itself is grabbed, so a press that travels moves the row
+// and selects no text, and a held finger picks the row up instead of opening
+// the callout. A field inside a row keeps its own selection.
+@mixin grabbed-rows($root-selector, $item-selector) {
+  #{$root-selector}:where(
+    [data-reorder-handle="invisible"],
+    [reorder-handle="invisible"]
+  ) #{$item-selector} {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
+  #{$root-selector}:where([data-reorder-dragging]),
+  #{$root-selector}:where([data-reorder-dragging]) * {
+    cursor: grabbing;
+  }
+}
+
+// ── reorder-style="indicator" ───────────────────────────────────────────────
+// The rows stay where they are while one is held, so nothing shifts under the
+// pointer: the held row dims in place, a copy of it is carried by the
+// pointer, and a line shows where it will land. Nothing moves until the
+// release. Three parts, each one mixin, so a consumer that places its own
+// copy and line (Tree) draws them exactly as the capability's runtime does.
+
+// The held row, in place: dimmed, showing what will leave.
+@mixin held-source($selector) {
+  #{$selector} {
+    opacity: var(--opacity-40);
+  }
+}
+
+// The held copy: the held row's box carried by the pointer, which keeps the
+// point where the row was taken. It takes the Elevated treatment (the a10
+// hairline and the floating shadow) on the base background at 80%
+// (--background-a80), so the rows it crosses read faintly through it while
+// its own content stays opaque. It is a child of the root, so the row's own
+// rules reach the copied row; in the top layer it stands against the
+// viewport, so no box that clips the root cuts it.
+@mixin held-copy($selector, $row-selector) {
+  #{$selector} {
+    @include container-style.treatment("elevated");
+
+    position: absolute;
+    inset-block-start: var(--spacing-0);
+    inset-inline-start: var(--spacing-0);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+
+  #{$selector}:popover-open {
+    position: fixed;
+    inset: auto;
+    inset-block-start: var(--spacing-0);
+    inset-inline-start: var(--spacing-0);
+    margin: var(--spacing-0);
+    padding: var(--spacing-0);
+    overflow: visible;
+    color: inherit;
+  }
+
+  // Declared after the treatment's opaque surface paint, at its specificity.
+  #{$selector}:not([data-surface]) {
+    background: var(--background-a80);
+  }
+
+  #{$selector} #{$row-selector} {
+    background: transparent;
+  }
+}
+
+// The whole indicator style for a consumer whose copy and line the
+// capability's runtime adds: .reorder-ghost and .reorder-drop, children of
+// the root while a row is held.
+@mixin indicator($root-selector, $item-selector) {
+  @include held-source("#{$root-selector} #{$item-selector}:where([data-drag-source])");
+  @include held-copy("#{$root-selector} .reorder-ghost", $item-selector);
+  // Where the held row lands: the Drop place line.
+  @include drop-place.between("#{$root-selector} .reorder-drop");
+
+  // The line is placed against the viewport by the runtime.
+  #{$root-selector} .reorder-drop {
+    position: fixed;
+    inset: auto;
+    z-index: 3;
+    box-sizing: border-box;
+    margin: var(--spacing-0);
+    padding: var(--spacing-0);
+    border: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  // A table row is copied inside a table of its own, so its cells keep their
+  // widths; that table draws nothing but the row.
+  #{$root-selector} .reorder-ghost > table {
+    inline-size: 100%;
+    margin: var(--spacing-0);
+    border: 0;
+    background: transparent;
+    table-layout: fixed;
+  }
+}
+
+// One call wires a consumer into the full reorder affordance; leading-slot()
+// then gives the handle its place in the consumer's row. $indicator: false
+// for a consumer that places its own copy and line (Tree).
+@mixin visibility(
+  $root-selector,
+  $item-selector,
+  $handle-selector,
+  $state-target-selector: null,
+  $indicator: true
+) {
+  @include shown($root-selector, $item-selector, $handle-selector);
+  @include auto-hide($root-selector, $item-selector, $handle-selector);
+  @include item-states($root-selector, $item-selector, $state-target-selector);
+  @include grabbed-rows($root-selector, $item-selector);
+
+  @if $indicator {
+    @include indicator($root-selector, $item-selector);
+  }
+}

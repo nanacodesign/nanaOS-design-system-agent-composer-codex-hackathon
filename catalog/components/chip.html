@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/components/chip/chip.recipe.ts. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Chip - nanaOS</title>
+  <meta name="description" content="Compact chip for actions, selections, filters, and removable inputs.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+
+</head>
+<body data-page="components-chip" data-catalog-group="Components" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Components</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Chip</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/tag:14/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Chip</h1>
+            <div class="catalog-hero__meta typography-composition__tag-row" data-composition-role="tag" data-composition-slot="tag">
+              <n-tag emphasis="dim1">updated: 2026-05-13</n-tag>
+            </div>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Compact chip for actions, selection, filters, and removable inputs.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="component" data-pattern-live-preview-pattern="chip" data-pattern-live-preview-label="Chip">
+          <h2>Playground</h2>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Chip preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="chip-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="legacy-build-template" data-playground-source="scripts/catalog/recipe-pages/buttons.mjs#chipPlaygroundHtmlTemplate" data-mode="single" aria-label="Chip playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+          <div class="playground__modes tab-group" role="tablist" aria-label="Playground mode">
+            <button type="button" class="playground__mode tab" data-mode-target="single" role="tab" aria-selected="true" tabindex="0">Single</button>
+            <button type="button" class="playground__mode tab" data-mode-target="group" role="tab" aria-selected="false" tabindex="-1">Group</button>
+            </div>
+                <div class="playground__preview recipe-playground-preview" data-playground-stage data-layout="bounded"></div>
+          <div hidden data-catalog-handoff><n-chip appearance="brand" label="Design" selectable selected></n-chip></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <div class="playground__mode-control" role="group" aria-label="mode"><n-radio-group label="mode" name="mode" value="single" orientation="horizontal"><n-radio size="14" name="mode" value="single" label="Single" checked><span>Single</span></n-radio>
+                  <n-radio size="14" name="mode" value="group" label="Group"><span>Group</span></n-radio></n-radio-group></div>
+
+                  <div class="configuration__field-set-group" data-field-gap="24">
+                  <n-field-set class="configuration__field-set" kind="section" data-mode-only="single" data-playground-section="chip-example">
+                    <span slot="legend" class="configuration__legend">Example</span>
+                    <div class="field-group configuration__options">
+                  <n-field data-mode-only="single" class="configuration__field" label="body">
+                    <span slot="label" class="configuration__label">body</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="active:active|inert:inert" value="active" default-value="active" data-prop="bodyMode"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="selection">
+                    <span slot="label" class="configuration__label">selection</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="none:none|selectable:selectable|selected:selected" value="selected" default-value="none" data-prop="chipSelection"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="state">
+                    <span slot="label" class="configuration__label">state</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="default:default|elevated:elevated|dragged:dragged" value="default" default-value="default" data-prop="chipState"></n-toggle-group>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-mode-only="single" data-playground-section="chip-props">
+                    <span slot="legend" class="configuration__legend">Chip Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field data-mode-only="single" class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="size"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="appearance">
+                    <span slot="label" class="configuration__label">appearance</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="appearance"></n-toggle-group>
+                  </n-field>
+
+                  <n-field-set data-mode-only="single" class="configuration__field-set" kind="question" data-content-slot-rules="{&quot;values&quot;:[&quot;label&quot;,&quot;start-icon&quot;,&quot;end-icon&quot;,&quot;image&quot;],&quot;defaults&quot;:[&quot;label&quot;],&quot;exclusive&quot;:[[&quot;start-icon&quot;,&quot;image&quot;]],&quot;singleWhenLabelHidden&quot;:true}" data-content-slot-owner="chip" data-content-slot-trailing="trailing">
+                    <span slot="legend" class="configuration__legend">slots</span>
+                    <div class="field-set configuration__options" data-layout="inline">
+                    <n-checkbox size="14" data-prop="slots" data-value="label" data-separator=" " value="label" label="label" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="start-icon" data-separator=" " value="start-icon" label="start-icon"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="end-icon" data-separator=" " value="end-icon" label="end-icon"></n-checkbox>
+                    <n-checkbox size="14" data-prop="slots" data-value="image" data-separator=" " value="image" label="image"></n-checkbox>
+                    </div>
+                  </n-field-set>
+
+                  <input type="hidden" data-prop="endIcon" value="arrow_forward">
+
+                  <input type="hidden" data-prop="label" value="Design">
+
+                  <n-field data-mode-only="single" class="configuration__field" label="icon" data-playground-visible-when="slotsStartIcon:true" hidden>
+                    <span slot="label" class="configuration__label">icon</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" options="[{&quot;label&quot;:&quot;none&quot;,&quot;value&quot;:&quot;&quot;},{&quot;label&quot;:&quot;add&quot;,&quot;value&quot;:&quot;add&quot;},{&quot;label&quot;:&quot;check&quot;,&quot;value&quot;:&quot;check&quot;},{&quot;label&quot;:&quot;verified&quot;,&quot;value&quot;:&quot;verified&quot;},{&quot;label&quot;:&quot;bookmark&quot;,&quot;value&quot;:&quot;bookmark&quot;}]" value="add" default-value="none" data-prop="icon"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="single" class="configuration__field" label="trailing" data-playground-info="For selectable chips, remove replaces the leading check and appears only while selected. Non-selectable chips keep the remove control visible.">
+                    <span slot="label" class="configuration__label">trailing</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="none:none|remove:remove|menu:menu" value="none" default-value="none" data-prop="trailing"></n-toggle-group>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-mode-only="group" data-playground-section="chip-group-props">
+                    <span slot="legend" class="configuration__legend">Chip Group Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field data-mode-only="group" class="configuration__field" label="appearance" data-variant-note="appearance">
+                    <span slot="label" class="configuration__label">appearance</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="groupAppearance"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="nowrap" orientation="horizontal"  data-variant-note="layout">
+                    <span slot="label" class="configuration__label">nowrap</span>
+                  <n-switch size="14" data-prop="groupNowrap" label=""></n-switch>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="selection">
+                    <span slot="label" class="configuration__label">selection</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="none:none|single:single|multiple:multiple" value="none" default-value="none" data-prop="groupSelection"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="width">
+                    <span slot="label" class="configuration__label">width</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="content:content|full:full" value="content" default-value="content" data-prop="groupWidth"></n-toggle-group>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section" data-mode-only="group" data-playground-section="chip-props">
+                    <span slot="legend" class="configuration__legend">Chip Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field data-mode-only="group" class="configuration__field" label="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="childSize"></n-toggle-group>
+                  </n-field>
+
+                  <n-field-set data-mode-only="group" class="configuration__field-set" kind="question" data-content-slot-rules="{&quot;values&quot;:[&quot;label&quot;,&quot;start-icon&quot;,&quot;end-icon&quot;,&quot;image&quot;],&quot;defaults&quot;:[&quot;label&quot;],&quot;exclusive&quot;:[[&quot;start-icon&quot;,&quot;image&quot;]],&quot;singleWhenLabelHidden&quot;:true}" data-content-slot-owner="chip" data-content-slot-trailing="childTrailing">
+                    <span slot="legend" class="configuration__legend">child-slots</span>
+                    <div class="field-set configuration__options" data-layout="inline">
+                    <n-checkbox size="14" data-prop="childSlots" data-value="label" data-separator=" " value="label" label="label" checked></n-checkbox>
+                    <n-checkbox size="14" data-prop="childSlots" data-value="start-icon" data-separator=" " value="start-icon" label="start-icon"></n-checkbox>
+                    <n-checkbox size="14" data-prop="childSlots" data-value="end-icon" data-separator=" " value="end-icon" label="end-icon"></n-checkbox>
+                    <n-checkbox size="14" data-prop="childSlots" data-value="image" data-separator=" " value="image" label="image"></n-checkbox>
+                    </div>
+                  </n-field-set>
+
+                  <input type="hidden" data-prop="childEndIcon" value="arrow_forward">
+
+                  <n-field data-mode-only="group" class="configuration__field" label="icon" data-playground-visible-when="childSlotsStartIcon:true" hidden>
+                    <span slot="label" class="configuration__label">icon</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" options="[{&quot;label&quot;:&quot;none&quot;,&quot;value&quot;:&quot;&quot;},{&quot;label&quot;:&quot;add&quot;,&quot;value&quot;:&quot;add&quot;},{&quot;label&quot;:&quot;check&quot;,&quot;value&quot;:&quot;check&quot;},{&quot;label&quot;:&quot;verified&quot;,&quot;value&quot;:&quot;verified&quot;},{&quot;label&quot;:&quot;bookmark&quot;,&quot;value&quot;:&quot;bookmark&quot;}]" value="add" default-value="none" data-prop="childIcon"></n-toggle-group>
+                  </n-field>
+
+                  <n-field data-mode-only="group" class="configuration__field" label="trailing" data-playground-info="Applies to each child Chip. With remove, only selected selectable chips show the close control, replacing the leading check.">
+                    <span slot="label" class="configuration__label">trailing</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="none:none|remove:remove|menu:menu" value="none" default-value="none" data-prop="childTrailing"></n-toggle-group>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  </div>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Chip AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build a nanaOS Chip with every property left at its default.</n-code>
+                <script type="application/json" data-playground-prompt-meta>{"name":"Chip","tag":"n-chip","hasSlot":true,"props":[{"name":"appearance","attribute":"appearance","description":"neutral keeps System paint; brand uses primary text and outlines with subtle feedback when unselected, and the filled Button primary and inverse foreground pair when selected.","default":"neutral","boolean":false},{"name":"slots","attribute":"slots","description":"Space-separated visible content: label, start-icon, end-icon, or image.","default":"label","boolean":false},{"name":"size","attribute":"size","description":"Size axis.","default":"16","boolean":false},{"name":"label","attribute":"label","description":"Chip label, retained as its accessible name when slots hides the visible label.","default":"Design","boolean":false},{"name":"icon","attribute":"icon","description":"Optional leading Material Symbols ligature, shown when slots includes start-icon.","default":"","boolean":false},{"name":"endIcon","attribute":"end-icon","description":"Decorative trailing Material Symbols ligature for slots containing end-icon.","default":"","boolean":false},{"name":"selectable","attribute":"selectable","description":"Makes the chip a toggle: click toggles selected and exposes aria-pressed.","default":"true","boolean":true},{"name":"selected","attribute":"selected","description":"Selected state.","default":"true","boolean":true},{"name":"elevated","attribute":"elevated","description":"Adds protection when chips sit over busy imagery or elevated surfaces.","default":"false","boolean":true},{"name":"trailing","attribute":"trailing","description":"Trailing affordance.","default":"none","boolean":false},{"name":"bodyInert","attribute":"body-inert","description":"Input-chip mode where the primary chip body does not activate; only the trailing control does.","default":"false","boolean":true},{"name":"trailingLabel","attribute":"trailing-label","description":"Accessible label for the trailing remove control.","default":"Remove chip","boolean":false},{"name":"softDisabled","attribute":"soft-disabled","description":"Keeps the chip discoverable while preventing activation.","default":"false","boolean":true},{"name":"alwaysFocusable","attribute":"always-focusable","description":"Allows disabled chips to stay keyboard focusable inside a chip group.","default":"false","boolean":true},{"name":"dragged","attribute":"dragged","description":"Visual dragged state for chips being reordered.","default":"false","boolean":true},{"name":"href","attribute":"href","description":"Optional link destination for action chips.","default":"","boolean":false},{"name":"target","attribute":"target","description":"Optional link target when href is present.","default":"","boolean":false}]}</script>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Chip playground code" copy-label="Copy code" copy-feedback="confetti" data-code-for="chip-playground">&lt;n-chip appearance=&quot;brand&quot; label=&quot;Design&quot; selectable selected&gt;&lt;/n-chip&gt;</n-code>
+              </section>
+            </div>
+            <script type="text/plain" data-format="html">{{#modeSingle}}<n-chip size="{{size}}" appearance="{{appearance}}" label="{{label}}"{{#chipSelectionSelectable}}{{^bodyModeInert}} selectable{{/bodyModeInert}}{{/chipSelectionSelectable}}{{#chipSelectionSelected}}{{#bodyModeInert}} selected{{/bodyModeInert}}{{^bodyModeInert}} selectable selected{{/bodyModeInert}}{{/chipSelectionSelected}}{{#chipStateElevated}} elevated{{/chipStateElevated}}{{#chipStateDragged}} dragged{{/chipStateDragged}} slots="{{slots}}"{{#slotsStartIcon}}{{#icon}} icon="{{icon}}"{{/icon}}{{/slotsStartIcon}}{{#slotsEndIcon}} end-icon="{{endIcon}}"{{/slotsEndIcon}}{{^trailingNone}} trailing="{{trailing}}"{{/trailingNone}}{{#trailingRemove}}{{#bodyModeInert}} body-inert{{/bodyModeInert}} trailing-label="Remove {{label}}"{{/trailingRemove}}>{{#slotsImage}}<img slot="image" class="chip__image" src="/assets/placeholders/avatars/green.png" alt="{{label}}">{{/slotsImage}}</n-chip>{{/modeSingle}}{{#modeGroup}}<n-chip-group appearance="{{groupAppearance}}" label="Filters" selection="{{groupSelection}}" width="{{groupWidth}}"{{#groupNowrap}} nowrap{{/groupNowrap}}><n-chip size="{{childSize}}" selectable slots="{{childSlots}}" label="All" selected{{#childSlotsStartIcon}}{{#childIcon}} icon="{{childIcon}}"{{/childIcon}}{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="{{childEndIcon}}"{{/childSlotsEndIcon}}{{^childTrailingNone}} trailing="{{childTrailing}}"{{/childTrailingNone}}{{#childTrailingRemove}} trailing-label="Remove All"{{/childTrailingRemove}}>{{#childSlotsImage}}<img slot="image" class="chip__image" src="/assets/placeholders/avatars/green.png" alt="All">{{/childSlotsImage}}</n-chip><n-chip size="{{childSize}}" selectable slots="{{childSlots}}" label="Design"{{#childSlotsStartIcon}}{{#childIcon}} icon="{{childIcon}}"{{/childIcon}}{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="{{childEndIcon}}"{{/childSlotsEndIcon}}{{^childTrailingNone}} trailing="{{childTrailing}}"{{/childTrailingNone}}{{#childTrailingRemove}} trailing-label="Remove Design"{{/childTrailingRemove}}>{{#childSlotsImage}}<img slot="image" class="chip__image" src="/assets/placeholders/avatars/pink.png" alt="Design">{{/childSlotsImage}}</n-chip><n-chip size="{{childSize}}" selectable slots="{{childSlots}}" label="Engineering"{{#childSlotsStartIcon}}{{#childIcon}} icon="{{childIcon}}"{{/childIcon}}{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="{{childEndIcon}}"{{/childSlotsEndIcon}}{{^childTrailingNone}} trailing="{{childTrailing}}"{{/childTrailingNone}}{{#childTrailingRemove}} trailing-label="Remove Engineering"{{/childTrailingRemove}}>{{#childSlotsImage}}<img slot="image" class="chip__image" src="/assets/placeholders/avatars/yellow.png" alt="Engineering">{{/childSlotsImage}}</n-chip><n-chip size="{{childSize}}" selectable slots="{{childSlots}}" label="Product"{{#childSlotsStartIcon}}{{#childIcon}} icon="{{childIcon}}"{{/childIcon}}{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="{{childEndIcon}}"{{/childSlotsEndIcon}}{{^childTrailingNone}} trailing="{{childTrailing}}"{{/childTrailingNone}}{{#childTrailingRemove}} trailing-label="Remove Product"{{/childTrailingRemove}}>{{#childSlotsImage}}<img slot="image" class="chip__image" src="/assets/placeholders/avatars/green.png" alt="Product">{{/childSlotsImage}}</n-chip><n-chip size="{{childSize}}" selectable slots="{{childSlots}}" label="Research"{{#childSlotsStartIcon}}{{#childIcon}} icon="{{childIcon}}"{{/childIcon}}{{/childSlotsStartIcon}}{{#childSlotsEndIcon}} end-icon="{{childEndIcon}}"{{/childSlotsEndIcon}}{{^childTrailingNone}} trailing="{{childTrailing}}"{{/childTrailingNone}}{{#childTrailingRemove}} trailing-label="Remove Research"{{/childTrailingRemove}}>{{#childSlotsImage}}<img slot="image" class="chip__image" src="/assets/placeholders/avatars/pink.png" alt="Research">{{/childSlotsImage}}</n-chip></n-chip-group>{{/modeGroup}}</script>
+            <script type="text/plain" data-format="scss">@use "src/components/chip/chip.tokens";
+@use "src/components/chip/chip";
+@use "src/components/chip-group/chip-group.tokens";
+@use "src/components/chip-group/chip-group";
+@use "src/components/avatar/avatar.tokens";
+@use "src/components/avatar/avatar";
+
+.chip-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}</script>
+            <script type="text/plain" data-format="json">{{#modeSingle}}{
+  "component": "Chip",
+  "properties": {
+    "size": "{{size}}",
+    "appearance": "{{appearance}}",
+    "slots": "{{slots}}",
+    "label": "{{label}}",
+    "icon": "{{icon}}",
+    "endIcon": "{{endIcon}}",
+    "selectable": {{#chipSelectionNone}}false{{/chipSelectionNone}}{{^chipSelectionNone}}{{#bodyModeInert}}false{{/bodyModeInert}}{{^bodyModeInert}}true{{/bodyModeInert}}{{/chipSelectionNone}},
+    "selected": {{#chipSelectionSelected}}true{{/chipSelectionSelected}}{{^chipSelectionSelected}}false{{/chipSelectionSelected}},
+    "trailing": "{{trailing}}",
+    "body-inert": {{#bodyModeInert}}true{{/bodyModeInert}}{{^bodyModeInert}}false{{/bodyModeInert}},
+    "elevated": {{#chipStateElevated}}true{{/chipStateElevated}}{{^chipStateElevated}}false{{/chipStateElevated}},
+    "dragged": {{#chipStateDragged}}true{{/chipStateDragged}}{{^chipStateDragged}}false{{/chipStateDragged}}
+  }
+}{{/modeSingle}}{{#modeGroup}}{
+  "component": "Chip Group",
+  "properties": {
+    "appearance": "{{groupAppearance}}",
+    "label": "Filters",
+    "width": "{{groupWidth}}",
+    "nowrap": {{groupNowrap}},
+    "selection": "{{groupSelection}}"
+  },
+  "children": {
+    "size": "{{childSize}}",
+    "slots": "{{childSlots}}",
+    "icon": "{{childIcon}}",
+    "endIcon": "{{childEndIcon}}",
+    "trailing": "{{childTrailing}}"
+  }
+}{{/modeGroup}}</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <div class="typography-composition" data-gap="16" data-composition-id="g16/label:12">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-label-12" data-composition-role="label" data-composition-slot="label" data-composition-foreground="default">Label</span>
+              </div>
+            </div>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Chip composition tree" copy-label="Copy Chip composition tree">Chip&#10;├─ chip__action&#10;│  ├─ chip__image          (slots: image; slot: image — avatar / favicon / brand mark)&#10;│  ├─ chip__selected-icon  (selectable + selected + trailing != remove)&#10;│  ├─ chip__icon           (slots: start-icon; icon prop or slot: icon)&#10;│  ├─ chip__label&#10;│  └─ chip__end-icon       (trailing = menu)&#10;└─ chip__remove            (trailing = remove; always for non-selectable chips, selected-only for selectable chips)&#10;   └─ chip__end-icon       (close glyph)</n-code>
+            </div>
+
+            </div>
+            <div class="content-layout__composition-block">
+              <div class="typography-composition" data-gap="16" data-composition-id="g16/label:12">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-label-12" data-composition-role="label" data-composition-slot="label" data-composition-foreground="default">Label</span>
+              </div>
+            </div>
+              <div class="content-layout__composition-tree">
+              <n-code mode="read" actions="copy" language="Plain Text" label="Chip Group composition tree" copy-label="Copy Chip Group composition tree">ChipGroup&#10;└─ Chip[]</n-code>
+            </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Chip preview examples">
+            <section class="preview-table" data-preview="appearance" aria-labelledby="chip-appearance-preview-title">
+              <h4 id="chip-appearance-preview-title" class="typography-title-16 preview-table__heading">Appearance</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Chip appearance preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">brand</th>
+                    <td><div class="data-table__preview-items">
+                      <n-chip appearance="brand" label="Design" selectable selected></n-chip>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="layout" aria-labelledby="chip-layout-preview-title">
+              <h4 id="chip-layout-preview-title" class="typography-title-16 preview-table__heading">Layout</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Chip layout preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Label only</th>
+                    <td><div class="data-table__preview-items">
+                      <n-chip label="Components"></n-chip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Start icon</th>
+                    <td><div class="data-table__preview-items">
+                      <n-chip slots="label start-icon" label="Add to calendar" icon="add"></n-chip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">End icon</th>
+                    <td><div class="data-table__preview-items">
+                      <n-chip trailing="menu" label="Sort by"></n-chip><n-chip trailing="remove" body-inert label="Nana" trailing-label="Remove Nana"></n-chip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Avatar</th>
+                    <td><div class="data-table__preview-items">
+                      <n-chip slots="label image" label="nanaOS"><n-avatar slot="image" size="24" src="/assets/placeholders/avatars/green.png" alt="nanaOS avatar" fallback="NA"></n-avatar></n-chip>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="slots" aria-labelledby="chip-slots-preview-title">
+              <h4 id="chip-slots-preview-title" class="typography-title-16 preview-table__heading">Slots</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Chip slots preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Leading and trailing icons</th>
+                    <td><div class="data-table__preview-items">
+                      <n-chip slots="label start-icon end-icon" label="Travel" icon="flight" end-icon="arrow_forward"></n-chip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Icon only</th>
+                    <td><div class="data-table__preview-items">
+                      <n-chip slots="start-icon" label="Travel" icon="flight"></n-chip>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="surfaces" aria-labelledby="chip-surfaces-preview-title">
+              <h4 id="chip-surfaces-preview-title" class="typography-title-16 preview-table__heading">Surfaces</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Chip surfaces preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Outlined</th>
+                    <td><div class="data-table__preview-items">
+                      <n-chip label="Outlined"></n-chip>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="sizes" aria-labelledby="chip-sizes-preview-title">
+              <h4 id="chip-sizes-preview-title" class="typography-title-16 preview-table__heading">Sizes</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Chip sizes preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Size 14</th>
+                    <td><div class="data-table__preview-items">
+                      <n-chip size="14" label="Size 14"></n-chip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Size 16 (default)</th>
+                    <td><div class="data-table__preview-items">
+                      <n-chip size="16" label="Size 16"></n-chip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Size 18</th>
+                    <td><div class="data-table__preview-items">
+                      <n-chip size="18" label="Size 18"></n-chip>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="states" aria-labelledby="chip-states-preview-title">
+              <h4 id="chip-states-preview-title" class="typography-title-16 preview-table__heading">States</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Chip states preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Elevated</th>
+                    <td><div class="data-table__preview-items">
+                      <n-chip label="Share" elevated></n-chip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Soft disabled</th>
+                    <td><div class="data-table__preview-items">
+                      <n-chip label="Paste" soft-disabled></n-chip>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Dragged</th>
+                    <td><div class="data-table__preview-items">
+                      <n-chip label="Reorder me" dragged></n-chip>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+
+            <section class="preview-table" data-preview="chip-group" aria-labelledby="chip-chip-group-preview-title">
+              <h4 id="chip-chip-group-preview-title" class="typography-title-16 preview-table__heading">Chip Group</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Chip chip group preview">
+                  <tbody>
+                  <tr>
+                    <th scope="row">Single select</th>
+                    <td><div class="data-table__preview-items">
+                      <n-chip-group label="View density" selection="single"><n-chip selectable label="Relaxed"></n-chip><n-chip selectable label="Comfort"></n-chip><n-chip selectable label="Compact" selected></n-chip><n-chip selectable label="Dense"></n-chip><n-chip selectable label="Condensed"></n-chip></n-chip-group>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Multiple select</th>
+                    <td><div class="data-table__preview-items">
+                      <n-chip-group label="Quick settings" selection="multiple"><n-chip selectable label="Notifications" selected></n-chip><n-chip selectable label="Sound"></n-chip><n-chip selectable label="Vibration" selected></n-chip><n-chip selectable label="Bluetooth"></n-chip><n-chip selectable label="Location" selected></n-chip></n-chip-group>
+                    </div></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Chip relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Built with</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Chip built with references">
+                      <a href="icon.html"><n-tag>Icon</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Used in</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Chip used in references">
+                      <n-tag>Playground</n-tag>
+                      <a href="../patterns/search-dialog.html"><n-tag>Search Dialog</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="chip-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="chip-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Chip</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Compact control for actions, selection, filters, and removable inputs.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Chip API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>appearance</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>neutral</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>brand</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>slots</code></td>
+                      <td class="recipe-api__values"><span>Space-separated selection:</span> <span class="recipe-api__value"><code>label</code></span> <span class="recipe-api__value"><code>start-icon</code></span> <span class="recipe-api__value"><code>end-icon</code></span> <span class="recipe-api__value"><code>image</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>icon</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>end-icon</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>selectable</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>selected</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>elevated</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>trailing</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>none</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>remove</code></span> <span class="recipe-api__value"><code>menu</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>body-inert</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>trailing-label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Remove chip</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>disabled</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>soft-disabled</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>always-focusable</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>dragged</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>href</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>target</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>&quot;&quot;</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="chip-group-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <strong class="typography-headline-16" id="chip-group-api-title" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3" data-composition-foreground="default">Chip Group</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim1">Coordinates keyboard focus and single- or multi-selection across chips.</span>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+                <table class="data-table recipe-api__table" aria-label="Chip Group API reference">
+                  <colgroup>
+                    <col data-width="content">
+                    <col data-width="fill">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Prop</th><th scope="col">Type / value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>appearance</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>neutral</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>brand</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Chip group</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>nowrap</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>false</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>true</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>selection</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>none</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>single</code></span> <span class="recipe-api__value"><code>multiple</code></span></td>
+                    </tr>
+                    <tr>
+                      <td><code>width</code></td>
+                      <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>content</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>full</code></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+          </section>
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+  <script type="module">
+      // The mode radio the template reads exists only once the hidden carrier's
+      // Radio Group and Radios have rendered (each host is then hydrated). A sync
+      // that runs earlier, such as a ?mode= load or a tab chosen during
+      // hydration, checks the radio as soon as the carrier is ready.
+      function onModeCarrierReady(playground, sync) {
+        const hosts = Array.from(playground.querySelectorAll(".playground__mode-control :is(n-radio-group, n-radio)"));
+        const ready = () => hosts.every((host) => host.classList.contains("hydrated"));
+        if (ready()) {
+          sync();
+          return;
+        }
+        const observer = new MutationObserver(() => {
+          if (!ready()) return;
+          observer.disconnect();
+          sync();
+        });
+        hosts.forEach((host) => observer.observe(host, { attributes: true, attributeFilter: ["class"] }));
+      }
+
+      function syncPlaygroundMode(playground, mode) {
+        playground.dataset.mode = mode;
+        onModeCarrierReady(playground, () => {
+          // A later tab choice supersedes a sync that was still waiting.
+          if (playground.dataset.mode !== mode) return;
+          const radio = playground.querySelector(`input[name="mode"][value="${mode}"]`);
+          if (radio && !radio.checked) {
+            radio.checked = true;
+            radio.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        });
+        playground.querySelectorAll("[data-mode-target]").forEach((btn) => {
+          const active = btn.dataset.modeTarget === mode;
+          btn.setAttribute("aria-selected", String(active));
+          btn.tabIndex = active ? 0 : -1;
+        });
+      }
+
+      function initPlaygroundModes() {
+        const playground = document.querySelector('[data-playground-id="chip-playground"]');
+        if (!playground) return;
+        const tabs = Array.from(playground.querySelectorAll("[data-mode-target]"));
+        playground.addEventListener("click", (event) => {
+          const btn = event.target.closest("[data-mode-target]");
+          if (!btn || !playground.contains(btn)) return;
+          syncPlaygroundMode(playground, btn.dataset.modeTarget);
+        });
+        playground.addEventListener("keydown", (event) => {
+          const btn = event.target.closest("[data-mode-target]");
+          if (!btn || !playground.contains(btn)) return;
+          const tabs = Array.from(playground.querySelectorAll("[data-mode-target]"));
+          const index = tabs.indexOf(btn);
+          const last = tabs.length - 1;
+          const orientation = btn.closest('[role="tablist"]')?.getAttribute("aria-orientation") || "horizontal";
+          let nextIndex = index;
+          if ((orientation === "horizontal" && event.key === "ArrowRight") || (orientation === "vertical" && event.key === "ArrowDown")) nextIndex = index === last ? 0 : index + 1;
+          else if ((orientation === "horizontal" && event.key === "ArrowLeft") || (orientation === "vertical" && event.key === "ArrowUp")) nextIndex = index === 0 ? last : index - 1;
+          else if (event.key === "Home") nextIndex = 0;
+          else if (event.key === "End") nextIndex = last;
+          else if (event.key === "Enter" || event.key === " ") nextIndex = index;
+          else return;
+          event.preventDefault();
+          const next = tabs[nextIndex];
+          syncPlaygroundMode(playground, next.dataset.modeTarget);
+          next.focus();
+        });
+        const checked = playground.querySelector('input[name="mode"]:checked');
+        const requested = new URLSearchParams(window.location.search).get("mode");
+        const requestedTab = tabs.find((tab) => tab.dataset.modeTarget === requested);
+        syncPlaygroundMode(playground, requestedTab ? requested : checked?.value || playground.dataset.mode || "single");
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initPlaygroundModes, { once: true });
+      } else {
+        initPlaygroundModes();
+      }
+    </script>
+  <script type="module">
+      /**
+   * Capture author-owned light DOM before the first render, before slot
+   * projection moves the authored nodes into the rendered tree.
+   */
+  function snapshotAuthoredChildNodes(host) {
+      const NodeType = host.ownerDocument?.defaultView?.Node;
+      const getter = NodeType && host instanceof NodeType
+          ? Object.getOwnPropertyDescriptor(NodeType.prototype, "childNodes")?.get
+          : undefined;
+      return Array.from(getter ? getter.call(host) : host.childNodes);
+  }
+  /** Returns null for a blank or missing selection; each component decides what null shows. */
+  function resolveContentSlots(value, rules) {
+      if (value == null || !value.trim())
+          return null;
+      if (value.trim() === "none" && rules.allowEmpty)
+          return [];
+      const incoming = value.trim().split(/[\s,]+/);
+      const unsupported = incoming.filter((slot) => !rules.values.includes(slot));
+      if (unsupported.length) {
+          throw new RangeError(`Unsupported content slots: ${unsupported.join(", ")}. Expected ${rules.values.join(", ")}.`);
+      }
+      const selected = new Set(incoming);
+      for (const slot of rules.standalone ?? []) {
+          if (selected.has(slot) && selected.size > 1) {
+              throw new RangeError(`Content slot "${slot}" must be used alone.`);
+          }
+      }
+      for (const group of rules.exclusive ?? []) {
+          const winner = incoming.filter((slot) => group.includes(slot)).pop();
+          if (winner)
+              for (const slot of group)
+                  if (slot !== winner)
+                      selected.delete(slot);
+      }
+      for (const slot of rules.required ?? [])
+          selected.add(slot);
+      if (rules.singleWhenLabelHidden && !selected.has("label") && selected.size > 1) {
+          const winner = incoming.filter((slot) => selected.has(slot)).pop();
+          selected.clear();
+          if (winner)
+              selected.add(winner);
+      }
+      return rules.values.filter((slot) => selected.has(slot));
+  }
+
+      const contentSlotsRoot = document.querySelector('[data-playground-id="chip-playground"]');
+      const savedContentSelections = new WeakMap();
+      function syncContentSlotControls(event) {
+        if (!contentSlotsRoot || (event && !contentSlotsRoot.contains(event.target))) return;
+        contentSlotsRoot.querySelectorAll('[data-content-slot-rules]').forEach((fieldset) => {
+          const rules = JSON.parse(fieldset.dataset.contentSlotRules);
+          const owner = fieldset.dataset.contentSlotOwner;
+          const inputs = Array.from(fieldset.querySelectorAll('n-checkbox[data-value]'));
+          const changed = event?.composedPath?.().find((node) => node?.matches?.('n-checkbox[data-value]'))
+            || event?.target?.closest?.('n-checkbox[data-value]');
+          const target = inputs.includes(changed) ? changed : null;
+          let selected = inputs.filter((input) => input.checked === undefined ? input.hasAttribute("checked") : Boolean(input.checked)).map((input) => input.dataset.value);
+          if (target?.checked) selected = [...selected.filter((value) => value !== target.dataset.value), target.dataset.value];
+          const standalone = rules.standalone || [];
+          if (target && standalone.includes(target.dataset.value) && !target.checked) {
+            selected = savedContentSelections.get(fieldset) || selected;
+            savedContentSelections.delete(fieldset);
+          }
+          const trailingControl = contentSlotsRoot.querySelector('[data-playground-controls] [data-prop="' + fieldset.dataset.contentSlotTrailing + '"]');
+          const trailing = String(trailingControl?.value ?? trailingControl?.getAttribute("value") ?? "") || "none";
+          if (owner === "chip" && trailing !== "none") selected = selected.filter((value) => value !== "end-icon");
+          const solo = selected.find((value) => standalone.includes(value));
+          if (solo) {
+            const previous = selected.filter((value) => !standalone.includes(value));
+            if (previous.length) savedContentSelections.set(fieldset, previous);
+            selected = [solo];
+          } else if (owner === "button" && !selected.includes("label")) {
+            selected.unshift("label");
+          }
+          const normalized = !selected.length && rules.allowEmpty
+            ? []
+            : resolveContentSlots((selected.length ? selected : rules.defaults).join(" "), rules) || rules.defaults;
+          inputs.forEach((input) => {
+            const checked = normalized.includes(input.dataset.value);
+            const disabled = (rules.required || []).includes(input.dataset.value) || (solo && input.dataset.value !== solo) || (owner === "button" && !solo && input.dataset.value === "label") || (owner === "chip" && trailing !== "none" && input.dataset.value === "end-icon");
+            input.checked = checked;
+            input.toggleAttribute("checked", checked);
+            input.disabled = disabled;
+            input.toggleAttribute("disabled", disabled);
+          });
+        });
+      }
+      document.addEventListener("input", syncContentSlotControls, { capture: true });
+      document.addEventListener("change", syncContentSlotControls, { capture: true });
+      document.addEventListener("checkbox-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("toggle-group-change", syncContentSlotControls, { capture: true });
+      document.addEventListener("select-change", syncContentSlotControls, { capture: true });
+      syncContentSlotControls();
+    </script>
+  <script type="module">
+      // Configuration choices are Toggle Groups or Selects and slots are
+      // Checkbox hosts: read and write them through their own value contracts.
+      const choiceValue = (control) => String(control?.value ?? control?.getAttribute("value") ?? "");
+      const choiceItems = (control) => String(control.getAttribute("items") || "")
+        .split("|")
+        .filter(Boolean)
+        .map((entry) => {
+          const [label, value = label] = entry.split(":");
+          return { label, value };
+        });
+      // A constrained value stays visible but cannot be chosen.
+      const setDisabledChoices = (control, disabledValues) => {
+        if (!control) return;
+        if (!control.dataset.chipChoiceItems) control.dataset.chipChoiceItems = JSON.stringify(choiceItems(control));
+        const options = JSON.stringify(JSON.parse(control.dataset.chipChoiceItems).map((option) => (
+          disabledValues.includes(option.value) ? { ...option, disabled: true } : option
+        )));
+        if (control.dataset.chipChoiceOptions === options) return;
+        control.dataset.chipChoiceOptions = options;
+        control.options = options;
+      };
+      const setControlDisabled = (control, disabled) => {
+        if (!control) return;
+        control.disabled = disabled;
+        control.toggleAttribute("disabled", disabled);
+      };
+
+      function syncChipPlaygroundConstraints() {
+        const playground = document.querySelector('[data-playground-id="chip-playground"]');
+        if (!playground) return false;
+
+        let changed = false;
+        const controls = playground.querySelector("[data-playground-controls]") || playground;
+        const choice = (name) => controls.querySelector('[data-prop="' + name + '"]');
+        const select = (control, value) => {
+          if (!control || choiceValue(control) === value) return;
+          control.value = value;
+          control.setAttribute("value", value);
+          changed = true;
+        };
+
+        const iconSelect = choice("icon");
+        const bodyMode = choice("bodyMode");
+        const chipSelection = choice("chipSelection");
+        const selection = choiceValue(chipSelection) || "selectable";
+        const startIcon = controls.querySelector('n-checkbox[data-prop="slots"][data-value="start-icon"]');
+        const hasStartIcon = Boolean(startIcon && (startIcon.checked === undefined ? startIcon.hasAttribute("checked") : startIcon.checked));
+        setControlDisabled(iconSelect, !hasStartIcon || selection === "selected");
+
+        const trailing = choiceValue(choice("trailing")) || "none";
+        const canConfigureBody = trailing === "remove";
+        if (!canConfigureBody) select(bodyMode, "active");
+        setControlDisabled(bodyMode, !canConfigureBody);
+
+        const isBodyInert = canConfigureBody && choiceValue(bodyMode) === "inert";
+        if (isBodyInert && choiceValue(chipSelection) === "selectable") select(chipSelection, "selected");
+        setDisabledChoices(chipSelection, isBodyInert ? ["selectable"] : []);
+
+        return changed;
+      }
+
+      function syncFromEvent(event) {
+        if (!event.target.closest?.('[data-playground-id="chip-playground"]')) return;
+        syncChipPlaygroundConstraints();
+      }
+
+      async function initChipPlaygroundConstraints() {
+        const playground = document.querySelector('[data-playground-id="chip-playground"]');
+        if (!playground) return;
+        // Page readiness can precede the selective component loader. Wait for
+        // the choices' first render before constraining their items.
+        await customElements.whenDefined("n-toggle-group");
+        await Promise.all(Array.from(playground.querySelectorAll("[data-playground-controls] n-toggle-group"))
+          .map((host) => host.updateComplete));
+        await new Promise(requestAnimationFrame);
+        const changed = syncChipPlaygroundConstraints();
+        if (changed) {
+          document
+            .querySelector('[data-playground-id="chip-playground"]')
+            ?.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      }
+
+      document.addEventListener("input", syncFromEvent, { capture: true });
+      document.addEventListener("change", syncFromEvent, { capture: true });
+      document.addEventListener("checkbox-change", syncFromEvent, { capture: true });
+      document.addEventListener("toggle-group-change", syncFromEvent, { capture: true });
+      document.addEventListener("select-change", syncFromEvent, { capture: true });
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(initChipPlaygroundConstraints), { once: true });
+      } else {
+        requestAnimationFrame(initChipPlaygroundConstraints);
+      }
+    </script>
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+@use '../../foundations/semantics/typography/default' as typography;
+@use '../../foundations/base/mixins' as mixins;
+@use '../../capabilities/control-size' as control-size;
+@use '../../rules/focus-visible.rules' as *;
+@use '../../rules/text-entry-size.rules' as text-entry;
+@use '../../capabilities/interaction/scroll-axis' as scroll-axis;
+
+n-prompt-input {
+  display: block;
+  inline-size: var(--container-full);
+  min-inline-size: 0;
+}
+
+.prompt-input-field {
+  display: grid;
+  gap: var(--spacing-8);
+  min-inline-size: 0;
+}
+
+.prompt-input-label {
+  @include typography.body-16-style;
+  @include typography.text-box-trim;
+
+  color: var(--foreground-default);
+}
+
+.prompt-input-label--visually-hidden { @include mixins.visually-hidden; }
+
+.prompt-input {
+  @include typography.body-16-style;
+  @include enforce-focus-visible;
+
+  display: block;
+  box-sizing: border-box;
+  inline-size: var(--container-full);
+  min-inline-size: 0;
+  min-block-size: var(--prompt-input-min-block-size, var(--container-64));
+  max-block-size: var(--prompt-input-max-block-size, none);
+  padding-inline-start: var(--spacing-16);
+  padding-inline-end: var(--spacing-16);
+  padding-block: var(--spacing-10);
+  border: var(--border-width-1) solid var(--border-a20);
+  @include control-size.rectangle-radius('16');
+
+  outline-offset: 0;
+  // Surface field candidate; bare composition stays unfilled below.
+  background: var(--nanaos-internal-field-background, transparent);
+  color: var(--foreground-default);
+  caret-color: var(--foreground-default);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  @include scroll-axis.block;
+  cursor: text;
+
+  &[data-empty]::before {
+    content: attr(data-placeholder);
+    color: var(--foreground-dim3);
+    pointer-events: none;
+  }
+  &:hover:not([data-bare], [data-disabled]) { border-color: var(--border-a40); }
+  &:focus:not([data-bare], [data-disabled]) { border-color: var(--border-a60); }
+
+  &[data-bare] {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    min-block-size: var(--prompt-input-min-block-size, var(--target-size-32));
+  }
+
+  &[data-bare]:focus-visible {
+    // a11y-focus: the composing container supplies the visible focus ring.
+    outline: none;
+  }
+
+  &[data-disabled] {
+    color: var(--state-disabled-foreground);
+    background: var(--state-disabled-background);
+    cursor: not-allowed;
+  }
+}
+
+.prompt-input__reference {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--spacing-4);
+  max-inline-size: var(--container-full);
+  color: var(--action-primary);
+  white-space: normal;
+  vertical-align: baseline;
+}
+
+.prompt-input__reference-icon {
+  flex: none;
+  align-self: center;
+  font-size: inherit;
+}
+
+.prompt-input__reference-label {
+  @include typography.medium-weight;
+
+  overflow-wrap: anywhere;
+}
+
+.prompt-input__pending {
+  @include typography.inline-pending-style;
+}
+
+.prompt-input[data-disabled] .prompt-input__reference { color: var(--state-disabled-foreground); }
+
+.prompt-input-field[data-size='14'] {
+  gap: var(--spacing-6);
+  .prompt-input-label, .prompt-input { @include typography.body-14-style; }
+  .prompt-input { @include text-entry.enforce-text-entry-size; }
+
+  .prompt-input:not([data-bare]) {
+    @include control-size.rectangle-radius('14');
+
+    padding-inline-start: var(--spacing-12);
+    padding-inline-end: var(--spacing-12);
+    padding-block: var(--spacing-8);
+  }
+}
+
+.prompt-input-field[data-size='18'] {
+  gap: var(--spacing-10);
+  .prompt-input-label, .prompt-input { @include typography.body-18-style; }
+
+  .prompt-input:not([data-bare]) {
+    @include control-size.rectangle-radius('18');
+
+    min-block-size: var(--prompt-input-min-block-size, var(--container-80));
+    padding-inline-start: var(--spacing-20);
+    padding-inline-end: var(--spacing-20);
+    padding-block: var(--spacing-12);
+  }
+}

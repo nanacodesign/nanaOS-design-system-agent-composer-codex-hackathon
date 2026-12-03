@@ -1,0 +1,15 @@
+// =============================================================================
+// Blur Semantics — Filter blur radius scale
+// References primitive size tokens. Use for `blur()` inside backdrop-filter /
+// filter (overlay veils, frosted surfaces). Distinct from spacing (gap/padding)
+// and dimension (element intrinsic size) — a blur radius is a filter length,
+// not layout geometry. Default backdrop blur is `--blur-4`.
+// =============================================================================
+
+:root {
+  --blur-0:  var(--size-0);
+  --blur-2:  var(--size-2);
+  --blur-4:  var(--size-4);
+  --blur-8:  var(--size-8);
+  --blur-16: var(--size-16);
+}

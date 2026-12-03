@@ -1,0 +1,1210 @@
+// =============================================================================
+// Table Component
+// =============================================================================
+
+@use "../../capabilities/surface/container-style" as container-style;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/interaction/reorder-handle" as reorder-handle;
+@use "../../capabilities/surface/row-surface" as row-surface;
+@use "../../capabilities/surface/state" as surface-state;
+@use "../../capabilities/size-context" as size-context;
+@use "../../foundations/base/functions" as foundation;
+@use "../../foundations/base/mixins" as mixins;
+@use "../../rules/focus-visible.rules" as focus-visible;
+@use "sass:meta";
+@use "../../capabilities/interaction/drop-place";
+
+// A selected row: data-selected present with any value but "false" (the
+// literal false a framework writes means not selected). table-selection.ts
+// reads the same rule.
+$selected-row: '[data-selected]:not([data-selected="false"])';
+
+// Sizes. Two roots carry a size: the n-table wrapper
+// `.data-table-scroll` and a static `.data-table`. Each gets three branches:
+// explicit `[data-size="N"]`, the omitted default 16 (also the base where
+// style queries are missing), and `@container style(--size-context: N)` for an
+// omitted root. `@content` is written against the table element.
+@mixin table-size-branches {
+  .data-table-scroll {
+    @include size-context.branches($default: "16") using ($size) {
+      .data-table { @content($size); }
+    }
+  }
+
+  .data-table {
+    @include size-context.branches($default: "16") using ($size) {
+      @content($size);
+    }
+  }
+}
+
+@include reorder-handle.handle(".data-table__reorder-handle");
+// Scope inactive handles to this table's direct first-cell control. A preview
+// table can contain another n-table; a broad descendant selector would hide the
+// nested table's active handle through the outer table's default `none` state.
+@include reorder-handle.inactive(
+  ".data-table-scroll",
+  "> .data-table > tbody > tr > :first-child > .data-table__reorder-handle"
+);
+@include reorder-handle.inactive(
+  ".data-table",
+  "> tbody > tr > :first-child > .data-table__reorder-handle",
+  $hide-absent: false
+);
+@include reorder-handle.keyboard-handle(".data-table-scroll", "> .data-table > tbody > tr", "> .data-table__reorder > button.data-table__reorder-handle");
+@include reorder-handle.keyboard-handle(".data-table", "> tbody > tr", "> .data-table__reorder > button.data-table__reorder-handle");
+// The handle stands in the row's reorder cell, its first cell, for
+// auto-hide and visible alike.
+@include reorder-handle.visibility(":where(.data-table-scroll, n-table)", ".data-table tbody tr", ".data-table__reorder-handle");
+@include reorder-handle.visibility(".data-table", "tbody tr", ".data-table__reorder-handle");
+
+n-table {
+  display: block;
+  width: var(--track-full);
+  min-width: 0;
+  max-width: var(--track-full);
+  box-sizing: border-box;
+}
+
+n-table[width="content"] {
+  width: fit-content;
+}
+
+.data-table-scroll {
+  width: var(--track-full);
+  max-width: var(--track-full);
+  // A block surface, like Code, Media, and Callout: one 16 radius at every
+  // size, so a Table's corners match the blocks around it wherever it is placed.
+  // Inside a Content Layout that sets a border-radius, the layout's value
+  // (--border-radius-context) wins over the table's own; every frame, table
+  // and corner-cell radius below reads it the same way.
+  border-radius: var(--border-radius-context, var(--border-radius-16));
+  overflow-x: auto;
+  box-sizing: border-box;
+
+  @include container-style.container("transparent");
+  // Table opts into an outlined container by default; explicit surface
+  // values remain overrides from the shared capability. Keep the shared
+  // background selectors untouched so an explicit `transparent` paints nothing.
+  border: var(--container-outlined-border);
+  box-shadow: var(--container-outlined-shadow);
+}
+
+.data-table {
+  @include row-surface.text;
+
+  width: var(--track-full);
+  min-width: var(--track-720);
+  table-layout: fixed;
+  border-radius: var(--border-radius-context, var(--border-radius-16));
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  color: var(--foreground-default);
+
+  @include container-style.container("transparent");
+  // Keep the CSS-only class API aligned with the Table component default.
+  border: var(--container-outlined-border);
+  box-shadow: var(--container-outlined-shadow);
+}
+
+// The frame paints and clips the corners, so the table inside it stays square
+// whatever the frame's radius or the Content Layout's: no context here.
+.data-table-scroll > .data-table {
+  border: 0;
+  border-radius: var(--border-radius-0);
+  overflow: visible;
+  box-shadow: none;
+  background: transparent;
+}
+
+// Per-column sizing is opt-in and keeps <colgroup> as the public API. The
+// runtime measures content columns and writes the resolved allocation inline;
+// these pre-hydration rules remove the generic 720 minimum and let the native
+// table algorithm provide a stable fallback when JavaScript is unavailable.
+:where(
+  n-table[column-sizing],
+  .data-table-scroll[data-column-sizing]
+) .data-table,
+.data-table[data-column-sizing] {
+  min-width: 0;
+  table-layout: auto;
+}
+
+:where(
+  n-table[column-sizing],
+  .data-table-scroll[data-column-sizing]
+) .data-table[data-column-sizing-ready],
+.data-table[data-column-sizing][data-column-sizing-ready] {
+  table-layout: fixed;
+}
+
+@include reorder-handle.visible-frame(".data-table-scroll");
+@include reorder-handle.visible-frame("n-table", ".data-table-scroll");
+@include reorder-handle.visible-frame(".data-table");
+
+// Dropping the clip also drops the corner rounding it used to provide,
+// so the table's own background and the corner cell backgrounds would square off
+// past the rounded frame and cover the border at the corners. Re-round both the
+// table surface and the four corner cells to the frame's INNER radius (they sit
+// 1px inside the frame border) so they meet the border exactly — the same
+// container glue List applies to its first/last items while its handle is on.
+// Round the table surface itself (its own background) so its square corners do
+// not cover the frame border. (The scroll keeps its outer radius — only its
+// inner content rounds.)
+@mixin table-reorder-corner-radius($radius) {
+  thead tr:first-child > :is(th, td):first-child {
+    border-start-start-radius: $radius;
+  }
+
+  thead tr:first-child > :is(th, td):last-child {
+    border-start-end-radius: $radius;
+  }
+
+  // The dragged movement outline is painted on <tr>, not its corner cells.
+  // Keep the row target in the same trailing shape as the visible table edge.
+  tbody tr:last-child {
+    border-end-start-radius: $radius;
+    border-end-end-radius: $radius;
+  }
+
+  tbody tr:last-child > :is(th, td):first-child {
+    border-end-start-radius: $radius;
+  }
+
+  tbody tr:last-child > :is(th, td):last-child {
+    border-end-end-radius: $radius;
+  }
+
+  // A collapsed reorder cell (reorder-handle invisible: the rows move and no
+  // handle shows) has no width, so the cell after it meets the frame's
+  // leading corners.
+  &:where([data-reorder-handle="invisible"]) thead tr:first-child > .data-table__reorder + :is(th, td) {
+    border-start-start-radius: $radius;
+  }
+
+  &:where([data-reorder-handle="invisible"]) tbody tr:last-child > .data-table__reorder + :is(th, td) {
+    border-end-start-radius: $radius;
+  }
+}
+
+@mixin table-reorder-radius($radius) {
+  .data-table-scroll:where([data-reorder-handle="invisible"], [data-reorder-handle="auto-hide"], [data-reorder-handle="visible"]) > .data-table,
+  n-table:where([reorder-handle="invisible"], [reorder-handle="auto-hide"], [reorder-handle="visible"]) .data-table,
+  .data-table:where([data-reorder-handle="invisible"], [data-reorder-handle="auto-hide"], [data-reorder-handle="visible"]) {
+    border-radius: $radius;
+  }
+
+  :where(
+    .data-table-scroll[data-reorder-handle="invisible"],
+    .data-table-scroll[data-reorder-handle="auto-hide"],
+    .data-table-scroll[data-reorder-handle="visible"],
+    n-table[reorder-handle="invisible"] .data-table,
+    n-table[reorder-handle="auto-hide"] .data-table,
+    n-table[reorder-handle="visible"] .data-table,
+    .data-table[data-reorder-handle="invisible"],
+    .data-table[data-reorder-handle="auto-hide"],
+    .data-table[data-reorder-handle="visible"]
+  ) {
+    @include table-reorder-corner-radius($radius);
+  }
+}
+
+@mixin table-reorder-radius-variant($value, $radius) {
+    .data-table-scroll[data-radius="#{$value}"]:where([data-reorder-handle="invisible"], [data-reorder-handle="auto-hide"], [data-reorder-handle="visible"]) > .data-table,
+    .data-table[data-radius="#{$value}"]:where([data-reorder-handle="invisible"], [data-reorder-handle="auto-hide"], [data-reorder-handle="visible"]) {
+    border-radius: $radius;
+  }
+
+  :where(
+    .data-table-scroll[data-radius="#{$value}"][data-reorder-handle="invisible"],
+    .data-table-scroll[data-radius="#{$value}"][data-reorder-handle="auto-hide"],
+    .data-table-scroll[data-radius="#{$value}"][data-reorder-handle="visible"],
+    .data-table[data-radius="#{$value}"][data-reorder-handle="invisible"],
+    .data-table[data-radius="#{$value}"][data-reorder-handle="auto-hide"],
+    .data-table[data-radius="#{$value}"][data-reorder-handle="visible"]
+  ) {
+    @include table-reorder-corner-radius($radius);
+  }
+}
+
+// Reorder overflow exposes the same corners as the owning frame, so the table
+// surface and its corner cells read the Content Layout's border-radius first,
+// as the frame does, the capsule value 800 included.
+@include table-reorder-radius(var(--border-radius-context, var(--border-radius-16)));
+@include table-reorder-radius-variant("0", var(--border-radius-context, var(--border-radius-0)));
+@include table-reorder-radius-variant("4", var(--border-radius-context, var(--border-radius-4)));
+@include table-reorder-radius-variant("8", var(--border-radius-context, var(--border-radius-8)));
+@include table-reorder-radius-variant("12", var(--border-radius-context, var(--border-radius-12)));
+@include table-reorder-radius-variant("16", var(--border-radius-context, var(--border-radius-16)));
+@include table-reorder-radius-variant("24", var(--border-radius-context, var(--border-radius-24)));
+@include table-reorder-radius-variant("32", var(--border-radius-context, var(--border-radius-32)));
+@include table-reorder-radius-variant("800", var(--border-radius-context, var(--border-radius-800)));
+
+.data-table th,
+.data-table td {
+  @include row-surface.geometry("16");
+
+  @include row-surface.divider(inline-end, solid);
+  @include row-surface.divider(block-end, solid);
+
+  background: var(--background-default);
+  text-align: start;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.data-table :is(th, td)[data-column-content-overflow="wrap"] {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.data-table :is(th, td):where(
+  [data-column-content-overflow="clip"],
+  [data-column-content-overflow="ellipsis"]
+) {
+  min-inline-size: var(--dimension-0);
+  overflow: hidden;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+.data-table :is(th, td)[data-column-content-overflow="clip"] {
+  text-overflow: clip;
+}
+
+.data-table :is(th, td)[data-column-content-overflow="ellipsis"] {
+  text-overflow: ellipsis;
+}
+
+.data-table tr {
+  @include row-surface.track-size("16");
+}
+
+// The last cell a row shows ends at the frame, so it draws no ending divider.
+// A hidden column's cells do not count.
+.data-table :is(th, td):nth-last-child(1 of :not([data-column-hidden])) {
+  border-inline-end: 0;
+}
+
+// A hidden column. <col data-hidden> leaves the column model, and n-table
+// marks every cell that lies only in hidden columns, so header and cells
+// leave together and the remaining <col> elements line up with the cells
+// that stay.
+.data-table > colgroup > col[data-hidden]:not([data-hidden="false"]),
+.data-table :is(th, td)[data-column-hidden] {
+  display: none;
+}
+
+.data-table tbody :is(th, td) {
+  @include row-surface.text;
+}
+
+.data-table thead th {
+  @include typography.title-14-style;
+
+  background: var(--background-dim2);
+  color: var(--foreground-dim1);
+  font-size: inherit;
+  text-transform: uppercase;
+  vertical-align: middle;
+  // The header row stands on the same track as a body row (40, 48, 56): its
+  // line is trimmed to the capitals as a body cell's is. Untrimmed, the
+  // line's own spacing made the header 6, 9 and 12 taller than the rows.
+  text-box: trim-both cap alphabetic;
+}
+
+.data-table > tbody > tr:last-child > :is(th, td) {
+  border-block-end: 0;
+}
+
+// Sortable header. A <col data-sortable> makes n-table wrap the header label
+// in a native button and report the order through aria-sort on the cell. The
+// cell keeps its geometry: the button is only as large as its label and glyph,
+// and its ::before stretches the target, and the focus ring, over the whole
+// cell. Hover and press paint the cell itself.
+.data-table thead th[aria-sort] {
+  position: relative;
+  transition:
+    background-color var(--enter-150),
+    color var(--enter-150);
+}
+
+// The sorted column lifts one text rung; the arrow glyph is the cue that does
+// not depend on color.
+.data-table thead th:where([aria-sort="ascending"], [aria-sort="descending"]) {
+  color: var(--foreground-default);
+}
+
+.data-table__sort {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: var(--dimension-0);
+  max-inline-size: var(--container-full);
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  // The ring hugs the cell from the inside, so the scroll frame never clips it.
+  @include focus-visible.focus-ring-when-keyboard {
+    &:focus-visible::before {
+      outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+      outline-offset: calc(var(--focus-ring-width) * -1);
+    }
+  }
+
+  &:focus {
+    // a11y-focus: the keyboard ring is drawn on the cell-sized ::before target
+    // above, not on the label-sized button.
+    outline: none;
+  }
+}
+
+.data-table__sort-label {
+  min-inline-size: var(--dimension-0);
+}
+
+// An unsorted sortable column keeps its glyph in view as a quiet cue that the
+// header sorts. Hover, keyboard focus and press bring the label and the glyph
+// to foreground-default; the sorted column already reads default.
+.data-table thead th[aria-sort="none"] .data-table__sort-indicator {
+  // a11y-contrast: spot non-text cue; aria-sort carries the order and the
+  // header label names the button.
+  color: var(--foreground-dim4);
+  transition: color var(--enter-150);
+}
+
+@include focus-visible.focus-ring-when-keyboard {
+  .data-table thead th:has(> .data-table__sort:focus-visible) {
+    color: var(--foreground-default);
+  }
+}
+
+// The glyph is the sort button's own child (the class contract), so the
+// button's state reaches it without a :has() on the cell.
+.data-table thead th > .data-table__sort:is(:focus-visible, :active) .data-table__sort-indicator {
+  color: inherit;
+}
+
+// Frame corners. A sortable header in the first or last column meets the
+// frame's rounded top corners, so the frame radius is handed down to its
+// target and focus ring: frame, table, header group, first row, corner cell,
+// button, ::before. Only the cell paints with it, and the frame already clips
+// the cell to the same curve.
+.data-table-scroll > .data-table:has(> thead > tr > th[aria-sort]),
+.data-table > thead:has(> tr > th[aria-sort]),
+.data-table > thead > tr:first-child:has(> th[aria-sort]) {
+  border-radius: inherit;
+}
+
+.data-table > thead > tr:first-child > th[aria-sort]:nth-child(1 of :not([data-column-hidden])) {
+  border-start-start-radius: inherit;
+}
+
+.data-table > thead > tr:first-child > th[aria-sort]:nth-last-child(1 of :not([data-column-hidden])) {
+  border-start-end-radius: inherit;
+}
+
+.data-table__sort,
+.data-table__sort::before {
+  border-radius: inherit;
+}
+
+// A clipped or ellipsized column trims the label inside the button, so the
+// direction glyph stays in view.
+.data-table th:where(
+  [data-column-content-overflow="clip"],
+  [data-column-content-overflow="ellipsis"]
+) .data-table__sort-label {
+  overflow: hidden;
+}
+
+.data-table th[data-column-content-overflow="ellipsis"] .data-table__sort-label {
+  text-overflow: ellipsis;
+}
+
+@media (hover: hover) {
+  .data-table thead th:has(> .data-table__sort:hover) {
+    @include surface-state.hover;
+
+    color: var(--state-hover-foreground);
+  }
+
+  .data-table thead th > .data-table__sort:hover .data-table__sort-indicator {
+    color: inherit;
+  }
+}
+
+.data-table thead th:has(> .data-table__sort:active) {
+  @include surface-state.pressing;
+
+  color: var(--state-hover-foreground);
+}
+
+:where(.data-table-scroll[data-stripe="even"]) .data-table tbody tr:where(:nth-child(even)) :is(th, td),
+.data-table:where([data-stripe="even"]) tbody tr:where(:nth-child(even)) :is(th, td),
+:where(.data-table-scroll[data-stripe="odd"]) .data-table tbody tr:where(:nth-child(odd)) :is(th, td),
+.data-table:where([data-stripe="odd"]) tbody tr:where(:nth-child(odd)) :is(th, td) {
+  background: var(--background-dim1);
+}
+
+// A table row is informational by default, so hover must not imply an action.
+// Two table-level row interactions draw it: reordering, scoped to the explicit
+// reorder capability here, and interactive, for rows a person acts on (below).
+.data-table-scroll:where([data-reorder-handle="auto-hide"], [data-reorder-handle="visible"]) > .data-table tbody tr:where(:hover, .is-hover) :is(th, td),
+n-table:where([reorder-handle="auto-hide"], [reorder-handle="visible"]) .data-table tbody tr:where(:hover, .is-hover) :is(th, td),
+.data-table:where([data-reorder-handle="auto-hide"], [data-reorder-handle="visible"]) tbody tr:where(:hover, .is-hover) :is(th, td) {
+  @include surface-state.hover;
+}
+
+.data-table-scroll[data-stripe]:where([data-reorder-handle="auto-hide"], [data-reorder-handle="visible"]) > .data-table tbody tr:where(:hover, .is-hover) :is(th, td),
+n-table:where([reorder-handle="auto-hide"], [reorder-handle="visible"]) .data-table-scroll[data-stripe] > .data-table tbody tr:where(:hover, .is-hover) :is(th, td),
+.data-table[data-stripe]:where([data-reorder-handle="auto-hide"], [data-reorder-handle="visible"]) tbody tr:where(:hover, .is-hover) :is(th, td) {
+  @include surface-state.hover;
+}
+
+// A selected row is one step lighter than the header (dim1 under dim2), so a
+// Table whose rows are all selected still reads its header apart.
+.data-table tbody tr:where(#{$selected-row}) :is(th, td) {
+  background: var(--background-dim1);
+}
+
+.data-table-scroll:where([data-reorder-handle="auto-hide"], [data-reorder-handle="visible"]) > .data-table tbody tr:where(#{$selected-row}):where(:hover, .is-hover) :is(th, td),
+n-table:where([reorder-handle="auto-hide"], [reorder-handle="visible"]) .data-table tbody tr:where(#{$selected-row}):where(:hover, .is-hover) :is(th, td),
+.data-table:where([data-reorder-handle="auto-hide"], [data-reorder-handle="visible"]) tbody tr:where(#{$selected-row}):where(:hover, .is-hover) :is(th, td) {
+  @include surface-state.hover;
+}
+
+// interactive: a row a person acts on (selects, opens, or acts from) takes the
+// hover and press feedback Card's interactive gives. Visual feedback only: the
+// controls in the row keep the keyboard and the action. Hover waits for a
+// device that hovers, so a touch never leaves a row painted.
+@media (hover: hover) {
+  .data-table-scroll[data-interactive] > .data-table tbody tr:where(:hover, .is-hover) :is(th, td),
+  .data-table[data-interactive] tbody tr:where(:hover, .is-hover) :is(th, td) {
+    @include surface-state.hover;
+  }
+}
+
+.data-table-scroll[data-interactive] > .data-table tbody tr:active :is(th, td),
+.data-table[data-interactive] tbody tr:active :is(th, td) {
+  @include surface-state.pressing;
+}
+
+// Two classes outrank the generic `.data-table th, .data-table td` start
+// alignment, so a class API Checkbox centers in its cell.
+.data-table .data-table__select {
+  width: var(--track-48);
+  text-align: center;
+}
+
+.data-table__select .checkbox-field {
+  justify-content: center;
+  min-width: var(--target-size-32);
+  min-height: var(--target-size-32);
+  padding-inline-start: 0;
+  padding-inline-end: 0;
+}
+
+// Selection cell holding the Checkbox host (n-table selectable, or an
+// authored n-checkbox). The host becomes the cell's one block and centers its
+// box; the size branches below drop the cell padding, so the Checkbox's 32px
+// target fits every row track (40, 48, 56) and never grows a row.
+.data-table__select > n-checkbox {
+  display: flex;
+  justify-content: center;
+}
+
+// Reorder cell: the row's leading cell, holding the row's handle in
+// a column of its own. Open, it centers the handle's 32 target, as the
+// selection cell holds its Checkbox; the size branches below drop its
+// padding. The column is open whenever the handle is on: auto-hide hides the
+// handle at rest in its cell and visible keeps it in view.
+// Collapsed, while the handle is off, it keeps no width and no divider.
+// n-table renders the handle's value on the frame.
+// Two classes outrank the generic `.data-table th, .data-table td` start
+// alignment, as the selection cell does.
+.data-table .data-table__reorder {
+  width: var(--track-40);
+  text-align: center;
+}
+
+.data-table-scroll:not([data-reorder-handle="auto-hide"], [data-reorder-handle="visible"]) > .data-table > :is(thead, tbody, tfoot) > tr > .data-table__reorder,
+n-table:not([reorder-handle="auto-hide"], [reorder-handle="visible"]) > .data-table > :is(thead, tbody, tfoot) > tr > .data-table__reorder,
+:not(.data-table-scroll, n-table) > .data-table:not([data-reorder-handle="auto-hide"], [data-reorder-handle="visible"]) > :is(thead, tbody, tfoot) > tr > .data-table__reorder {
+  width: 0;
+  border-inline-end: 0;
+}
+
+// Row actions cell: the last cell of a row, holding one icon-only Button or
+// one Dropdown Menu. The one host becomes the cell's block and sits at the
+// inline end; it is never narrower than its content, so a content-sized
+// column measures a labeled trigger on one line. The size branches below give
+// the cell the embedded-control geometry (no block padding), so a 32, 40 or
+// 44px control fits the 40, 48 or 56px row track and never grows a row.
+.data-table__actions > * {
+  display: flex;
+  justify-content: flex-end;
+  min-inline-size: max-content;
+}
+
+.data-table--selection {
+  min-width: var(--track-600);
+}
+
+.data-table--selection .data-table__name {
+  width: var(--track-160);
+}
+
+.data-table--selection .data-table__email {
+  width: var(--track-240);
+}
+
+.data-table--selection .data-table__role {
+  width: var(--track-96);
+}
+
+@include table-size-branches using ($size) {
+  th,
+  td {
+    @include row-surface.geometry($size);
+  }
+}
+
+@include table-size-branches using ($size) {
+  tr {
+    @include row-surface.track-size($size);
+  }
+}
+
+// A selection cell around the Checkbox host has no padding at any size; the
+// rule lives in the size branches to outrank the cell geometry above.
+@include table-size-branches using ($size) {
+  .data-table__select:has(> n-checkbox) {
+    padding: 0;
+  }
+}
+
+// The reorder cell has no padding at any size: the handle's 32 target fits
+// every row track (40, 48, 56) and never grows a row.
+@include table-size-branches using ($size) {
+  .data-table__reorder {
+    padding: 0;
+  }
+}
+
+// The actions cell: embedded-control geometry, and a width that fits one
+// icon-only Button of the Table size (32, 40, 44) inside the cell inset, for
+// a table without a sized <col>.
+@include table-size-branches using ($size) {
+  .data-table__actions {
+    @include row-surface.control-geometry($size);
+
+    @if $size == "14" { width: var(--track-56); } @else if $size == "18" { width: var(--track-84); } @else { width: var(--track-72); }
+  }
+}
+
+// The gap between a sortable header's label and its direction glyph is the
+// Table's content gap: 6, 8 or 10 by size.
+@include table-size-branches using ($size) {
+  .data-table__sort {
+    @if $size == "14" { gap: var(--spacing-6); } @else if $size == "18" { gap: var(--spacing-10); } @else { gap: var(--spacing-8); }
+  }
+}
+
+.data-table-scroll[data-divider-style="dashed"] .data-table :is(th, td),
+.data-table[data-divider-style="dashed"] :is(th, td) {
+  border-inline-end-style: dashed;
+  border-block-end-style: dashed;
+}
+
+.data-table-scroll[data-divider-style="none"] .data-table :is(th, td),
+.data-table[data-divider-style="none"] :is(th, td) {
+  border-inline-end: 0;
+  border-block-end: 0;
+}
+
+// dividers rows: only the lines between rows; the columns read by their
+// alignment, as in a file list. The outer frame stays.
+.data-table-scroll[data-dividers="rows"] .data-table :is(th, td) {
+  border-inline-end: 0;
+}
+
+// actions-visibility auto-hide: a row's action control waits for the pointer
+// or the keyboard, as a Tree row's does. It shows while the row is
+// hovered, while the row has keyboard focus, and while the control's menu is
+// open; focus a pointer left behind does not keep it. Opacity keeps it in the
+// tab order, and a device without hover always shows it.
+@media (hover: hover) {
+  .data-table-scroll[data-actions-visibility="auto-hide"] .data-table > tbody > tr > .data-table__actions > * {
+    opacity: 0;
+  }
+
+  // A row says once that keyboard focus is in it or that its control's menu
+  // is open, and the control reads that through a style query.
+  .data-table-scroll[data-actions-visibility="auto-hide"] .data-table > tbody > tr:has(:focus-visible) {
+    --_table-row-focus: visible;
+  }
+
+  .data-table-scroll[data-actions-visibility="auto-hide"] .data-table > tbody > tr:has(> .data-table__actions [aria-expanded="true"]) {
+    --_table-row-menu: open;
+  }
+
+  .data-table-scroll[data-actions-visibility="auto-hide"] .data-table > tbody > tr:hover > .data-table__actions > * {
+    opacity: 1;
+  }
+
+  @container style(--_table-row-focus: visible) or style(--_table-row-menu: open) {
+    .data-table-scroll[data-actions-visibility="auto-hide"] .data-table > tbody > tr > .data-table__actions > * {
+      opacity: 1;
+    }
+  }
+}
+
+// The handle sits in the middle of its reorder cell's line,
+// so it centres in the row track.
+.data-table__reorder-handle.icon {
+  vertical-align: middle;
+}
+
+@include reorder-handle.leading-slot(
+  ":where(.data-table-scroll, n-table)",
+  ".data-table tbody tr",
+  ".data-table__reorder-handle",
+  $layout: cell,
+  $anchor-selector: "> :first-child"
+);
+@include reorder-handle.leading-slot(
+  ".data-table",
+  "tbody tr",
+  ".data-table__reorder-handle",
+  $layout: cell,
+  $anchor-selector: "> :first-child"
+);
+
+// An explicit frame radius; a Content Layout's border-radius overrides it.
+// The shared row-surface radius mixin knows no context, so each value is
+// written here.
+.data-table-scroll[data-radius="0"],
+.data-table[data-radius="0"] {
+  border-radius: var(--border-radius-context, var(--border-radius-0));
+}
+
+.data-table-scroll[data-radius="4"],
+.data-table[data-radius="4"] {
+  border-radius: var(--border-radius-context, var(--border-radius-4));
+}
+
+.data-table-scroll[data-radius="8"],
+.data-table[data-radius="8"] {
+  border-radius: var(--border-radius-context, var(--border-radius-8));
+}
+
+.data-table-scroll[data-radius="12"],
+.data-table[data-radius="12"] {
+  border-radius: var(--border-radius-context, var(--border-radius-12));
+}
+
+.data-table-scroll[data-radius="16"],
+.data-table[data-radius="16"] {
+  border-radius: var(--border-radius-context, var(--border-radius-16));
+}
+
+.data-table-scroll[data-radius="24"],
+.data-table[data-radius="24"] {
+  border-radius: var(--border-radius-context, var(--border-radius-24));
+}
+
+.data-table-scroll[data-radius="32"],
+.data-table[data-radius="32"] {
+  border-radius: var(--border-radius-context, var(--border-radius-32));
+}
+
+// The capsule value follows a Content Layout's border-radius like the others.
+.data-table-scroll[data-radius="800"],
+.data-table[data-radius="800"] {
+  border-radius: var(--border-radius-context, var(--border-radius-800));
+}
+
+.data-table-scroll[data-width="content"],
+.data-table[data-width="content"] {
+  width: fit-content;
+}
+
+.data-table-scroll[data-width="content"] > .data-table,
+.data-table[data-width="content"] {
+  min-width: 0;
+  table-layout: auto;
+}
+
+.data-table-scroll[data-width="content"] > .data-table.data-table--selection,
+.data-table[data-width="content"].data-table--selection {
+  min-width: var(--track-600);
+}
+
+// Size 16 keeps the row text recipe, the others the plain body role.
+@mixin table-body-type($size) {
+  @if $size == "16" {
+    @include row-surface.text;
+  } @else {
+    @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography"));
+  }
+}
+
+@include table-size-branches using ($size) {
+  & {
+    @include table-body-type($size);
+  }
+
+  tbody :is(th, td) {
+    @include table-body-type($size);
+  }
+}
+
+// fold: stack. The frame measures its own inline size, and below 600px the
+// table stops being columns: the header row leaves, every body row becomes a
+// block, its first row header leads the block, and every other cell is a line
+// of two parts, the column's header (data-column-label, which n-table writes
+// from the header row) and the value. A selection cell stands before the
+// leading row header. A header row with a selection cell keeps that one cell:
+// the select all Checkbox stands at the top of the rows with its label shown,
+// so a selection can still be made or cleared in one press. n-table also
+// states each part's table role, so the accessibility tree still holds a
+// table. The container is declared only with
+// the fold, and never for width=content, which inline-size containment would
+// collapse; the fold needs width=full.
+.data-table-scroll[data-fold="stack"]:not([data-width="content"]) {
+  container: table / inline-size;
+}
+
+@container table (inline-size < #{foundation.breakpoint("600")}) {
+  $table: '.data-table-scroll[data-fold="stack"] > .data-table';
+  $row: "#{$table} > :is(tbody, tfoot) > tr";
+
+  #{$table} {
+    display: block;
+    min-inline-size: var(--dimension-0);
+  }
+
+  #{$table} > colgroup,
+  #{$table} > thead:not(:has(> tr > .data-table__select)) {
+    display: none;
+  }
+
+  // The select all line: the header row's selection cell alone, on the
+  // header's fill, with the Checkbox's label shown beside its box.
+  #{$table} > thead {
+    display: block;
+  }
+
+  #{$table} > thead > tr:not(:has(> .data-table__select)),
+  #{$table} > thead > tr > :not(.data-table__select) {
+    display: none;
+  }
+
+  #{$table} > thead > tr {
+    @include row-surface.divider(block-end, solid);
+
+    display: flex;
+    align-items: center;
+    block-size: auto;
+    background: var(--background-dim2);
+  }
+
+  #{$table} > thead > tr > .data-table__select {
+    display: block;
+    inline-size: auto;
+    block-size: auto;
+    min-block-size: var(--dimension-0);
+    border: 0;
+    background: transparent;
+  }
+
+  #{$table} > thead > tr > .data-table__select .checkbox-label--visually-hidden {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+  }
+
+  #{$table} > :is(tbody, tfoot) {
+    display: block;
+  }
+
+  // The block: a gutter for the selection cell, the content, a gutter for a
+  // control at the end. An empty gutter takes no room.
+  #{$row} {
+    @include row-surface.divider(block-end, solid);
+
+    display: grid;
+    grid-template-columns: auto minmax(var(--dimension-0), var(--track-1fr)) auto;
+    align-items: center;
+    block-size: auto;
+    background: var(--background-default);
+  }
+
+  #{$table} > :is(tbody, tfoot):last-child > tr:last-child {
+    border-block-end: 0;
+  }
+
+  .data-table-scroll[data-fold="stack"][data-divider-style="dashed"] > .data-table > :is(tbody, tfoot) > tr {
+    border-block-end-style: dashed;
+  }
+
+  .data-table-scroll[data-fold="stack"][data-divider-style="none"] > .data-table > :is(tbody, tfoot) > tr {
+    border-block-end: 0;
+  }
+
+  // The row paints the block; its cells carry no fill, edge or geometry.
+  .data-table-scroll[data-fold="stack"]:where([data-stripe="even"]) > .data-table > tbody > tr:where(:nth-child(even)),
+  .data-table-scroll[data-fold="stack"]:where([data-stripe="odd"]) > .data-table > tbody > tr:where(:nth-child(odd)) {
+    background: var(--background-dim1);
+  }
+
+  #{$row}:is(#{$selected-row}) {
+    background: var(--background-dim1);
+  }
+
+  // One line per cell: the column's header, then the value.
+  #{$row} > :is(th, td) {
+    display: grid;
+    grid-column: 2;
+    grid-template-columns: minmax(var(--dimension-0), var(--track-2fr)) minmax(var(--dimension-0), var(--track-3fr));
+    inline-size: auto;
+    min-block-size: var(--dimension-0);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+  }
+
+  // A line reads as a name and value pair, the way a Description List reads
+  // one: the value starts on the value column's start edge, the same edge for
+  // every value of the block, numbers included, and keeps its own width, so a
+  // Tag, Badge, Button or Avatar never stretches across the column. Figures
+  // are tabular, so the digits of a number line up from block to block.
+  #{$row} > :is(th, td)[data-column-label] {
+    justify-items: start;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #{$row} > :is(th, td)[data-column-label]::before {
+    content: attr(data-column-label);
+    color: var(--foreground-dim3);
+  }
+
+  // A cell without a label (the leading row header, a column with no header)
+  // is one part across the line.
+  #{$row} > :is(th, td):not([data-column-label]) {
+    display: block;
+    text-box: normal;
+  }
+
+  #{$row} > th:first-of-type:not([data-column-label]) {
+    grid-row: 1;
+    color: var(--foreground-default);
+  }
+
+  #{$row} > .data-table__select {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  // Reordering is not offered while rows are stacked, so the reorder cell
+  // leaves the block.
+  #{$row} > .data-table__reorder {
+    display: none;
+  }
+
+  // The row's control stands at the end of the first line; a hidden column's
+  // cells stay hidden in the stacked layout too.
+  #{$row} > .data-table__actions {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  #{$row} > :is(th, td)[data-column-hidden] {
+    display: none;
+  }
+
+  // Block padding, the gap between lines, the gap between a label and its
+  // value, and the leading row header's type follow the Table size.
+  .data-table-scroll[data-fold="stack"] {
+    @include size-context.branches($default: "16") using ($size) {
+      $inset: var(--spacing-16);
+      $gap: var(--spacing-8);
+      @if $size == "14" {
+        $inset: var(--spacing-12);
+        $gap: var(--spacing-6);
+      } @else if $size == "18" {
+        $inset: var(--spacing-20);
+        $gap: var(--spacing-10);
+      }
+
+      > .data-table > :is(tbody, tfoot) > tr {
+        row-gap: $gap;
+        padding: $inset;
+      }
+
+      > .data-table > thead > tr {
+        padding-block: $gap;
+        padding-inline: $inset;
+      }
+
+      > .data-table > :is(tbody, tfoot) > tr > :is(th, td) {
+        column-gap: $inset;
+      }
+
+      > .data-table > :is(tbody, tfoot) > tr > th:first-of-type:not([data-column-label]) {
+        @include meta.apply(meta.get-mixin("title-#{$size}-style", "typography"));
+      }
+
+      // The title stands apart from its details: the first detail line adds
+      // one more line gap, so title to details is twice the line gap (12, 16,
+      // 20), the block's own inset. The margin sits on the details, so the
+      // first line, with the selection and action cells, keeps its height.
+      > .data-table > :is(tbody, tfoot) > tr > th:first-of-type:not([data-column-label]) ~ :nth-child(1 of [data-column-label]:not([data-column-hidden])) {
+        margin-block-start: $gap;
+      }
+
+      > .data-table > :is(tbody, tfoot) > tr > .data-table__select {
+        padding-inline-end: $inset;
+      }
+
+      // The control cell gives up its table geometry: the control ends at
+      // the block's own inset and the first line is as tall as the control.
+      > .data-table > :is(tbody, tfoot) > tr > .data-table__actions {
+        inline-size: auto;
+        min-block-size: var(--dimension-0);
+        padding-inline-start: $inset;
+        padding-inline-end: 0;
+      }
+    }
+  }
+}
+
+.data-table--matrix {
+  min-width: var(--track-1000);
+  table-layout: fixed;
+}
+
+.data-table--matrix th,
+.data-table--matrix td {
+  width: var(--track-200);
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.data-table--matrix thead th {
+  padding: var(--spacing-14) var(--spacing-16);
+}
+
+.data-table--tokens .col-token {
+  width: var(--track-36-percent);
+}
+
+.data-table--tokens .col-intent {
+  width: var(--track-38-percent);
+}
+
+.data-table--tokens .col-preview {
+  width: var(--track-26-percent);
+}
+
+.data-table__token {
+  @include typography.mono-14-style;
+
+  color: var(--foreground-default);
+  overflow-wrap: anywhere;
+}
+
+.data-table__muted {
+  color: var(--foreground-dim1);
+}
+
+// Documentation previews use native rows without a column-heading band. The
+// surrounding H4 provides the section title; each row names one rendered value.
+.preview-table {
+  display: grid;
+  gap: var(--spacing-8);
+  width: var(--track-full);
+  min-width: 0;
+  margin: 0;
+}
+
+.preview-table__heading {
+  margin: 0;
+  color: var(--foreground-default);
+}
+
+.preview-table__note {
+  @include typography.body-14-style;
+
+  margin: 0;
+  color: var(--foreground-dim1);
+}
+
+.data-table--preview {
+  min-width: 0;
+  table-layout: auto;
+}
+
+.data-table--preview > tbody > tr > th[scope="row"] {
+  @include typography.mono-14-style;
+
+  width: var(--track-1-percent);
+  color: var(--foreground-dim1);
+  white-space: nowrap;
+}
+
+.data-table__preview-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+  align-items: center;
+  min-height: var(--target-size-32);
+  min-width: 0;
+}
+
+.data-table__preview-items > .field-group {
+  flex: 1 1 var(--track-full);
+}
+
+.data-table__preview-props {
+  @include typography.mono-14-style;
+
+  display: grid;
+  grid-template-columns: max-content minmax(0, var(--track-1fr));
+  gap: var(--spacing-2) var(--spacing-8);
+  margin: 0;
+  color: var(--foreground-default);
+}
+
+.data-table__preview-props div {
+  display: contents;
+}
+
+.data-table__preview-props dd {
+  margin: 0;
+}
+
+.data-table__preview-label-stack {
+  display: grid;
+  gap: var(--spacing-2);
+}
+
+.data-table__preview-label-value {
+  @include typography.title-16-style;
+
+  color: var(--foreground-default);
+}
+
+.data-table__preview-label-caption {
+  @include typography.mono-14-style;
+
+  color: var(--foreground-dim1);
+  white-space: normal;
+}
+
+@media (width <= 599px) {
+  .data-table--preview > tbody > tr,
+  .data-table--preview:is([data-size], :not([data-size])) > tbody > tr,
+  .data-table-scroll:is([data-size], :not([data-size])) .data-table--preview > tbody > tr {
+    display: grid;
+    // Stacked preview rows must grow with multiline or nested component demos.
+    // Native table track hints cannot remain fixed after switching to grid.
+    block-size: auto;
+  }
+
+  .data-table--preview > tbody > tr > :is(th, td) {
+    display: block;
+    width: auto;
+    block-size: auto;
+  }
+
+  .data-table--preview > tbody > tr > th[scope="row"] {
+    border-inline-end: 0;
+    border-bottom: var(--border-width-1) solid var(--border-a20);
+  }
+}
+
+@include table-size-branches using ($size) {
+  :is(th, td) {
+    @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography"));
+  }
+}
+
+// ── Empty ────────────────────────────────────────────────────────────────
+// A Table with no rows keeps its header and says so under it. The region
+// stands inside the frame, after the table, so nothing is written into the
+// product's rows: it holds the product's content from the empty slot (an
+// Empty with border="false"), else the Table's own label. It is at least as
+// tall as a few rows, so the frame never closes down to its header, and it
+// keeps to the frame while a wider table scrolls beside it. It takes scripted
+// focus, so focus handed to an empty Table has a place to land; the ring hugs
+// the region from the inside, where the frame cannot clip it.
+.data-table-scroll > .data-table__empty {
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  position: sticky;
+  inset-inline-start: var(--spacing-0);
+  inline-size: var(--container-full);
+  min-block-size: var(--container-160);
+  // The frame's own bottom corners, so the focus ring turns with them.
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+  color: var(--foreground-dim1);
+  text-align: center;
+
+  @include focus-visible.focus-ring-when-keyboard {
+    &:focus-visible {
+      outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+      outline-offset: calc(var(--focus-ring-width) * -1);
+    }
+  }
+}
+
+.data-table__empty-label {
+  margin: var(--spacing-0);
+}
+
+// The region's text and inset follow the Table's size, as a cell's do.
+.data-table-scroll {
+  @include size-context.branches($default: "16") using ($size) {
+    > .data-table__empty {
+      @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography"));
+
+      @if $size == "14" { padding: var(--spacing-12); } @else if $size == "18" { padding: var(--spacing-20); } @else { padding: var(--spacing-16); }
+    }
+  }
+}
+
+// What a Table that has just become empty says once, for assistive technology.
+.data-table__status {
+  @include mixins.visually-hidden;
+}
+
+// The dots of the line where a held row lands: the Table's drop-dot, reflected on its host (Drop place).
+@include drop-place.dot-style("n-table");

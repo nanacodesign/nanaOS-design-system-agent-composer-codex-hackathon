@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <title>nanaOS</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="nanaOS is a design system authored in code: CSS, Web Components, React wrappers and JSON contracts from one source.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="assets/css/catalog.css">
+
+  <script type="module" src="./assets/js/catalog.js"></script>
+</head>
+<body data-page="home">
+  <div data-content>
+    <div class="catalog-page no-toc">
+      <article class="catalog-article content-layout">
+        <section class="content-layout__section" id="welcome">
+          <h1>nanaOS</h1>
+          <p class="content-layout__intent">A design system authored in code. One source produces the CSS, the Web Components, the React wrappers and the JSON contracts that describe them.</p>
+          <ul>
+            <li>{{components}} components</li>
+            <li>{{patterns}} patterns</li>
+            <li>{{tokens}} design tokens</li>
+          </ul>
+          <p>Version {{version}}, released under the MIT License.</p>
+          <ul>
+            <li><a href="./about/">Get started</a>: install the package and use your first component.</li>
+            <li><a href="./about/changelog.html">Changelog</a>: what each release changed.</li>
+            <li><a href="https://github.com/nanacodesign/nanaOS-agentic-design-system">Source on GitHub</a>: code, issues and contributions.</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </div>
+</body>
+</html>

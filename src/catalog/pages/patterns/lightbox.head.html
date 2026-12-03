@@ -1,0 +1,8 @@
+<link rel="stylesheet" href="../../src/patterns/lightbox/lightbox-example.css">
+<script type="module">
+  import { initLightboxExamples } from "../../src/patterns/lightbox/lightbox-example.mjs";
+  const boot = () => requestAnimationFrame(() => initLightboxExamples());
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+  document.addEventListener('catalog:playground-rendered', boot);
+</script>

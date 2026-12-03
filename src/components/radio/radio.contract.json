@@ -1,0 +1,975 @@
+{
+  "_generated": "Generated from src/components/radio/radio.recipe.ts. Do not edit by hand.",
+  "name": "Radio",
+  "tag": "n-radio",
+  "description": "Single selectable option with explicit state and validation attributes.",
+  "version": "2.0.0",
+  "props": [
+    {
+      "name": "slots",
+      "attribute": "slots",
+      "type": "string",
+      "default": "",
+      "description": "Optional list-row content selection. Blank preserves authored regions; label and the system check remain available."
+    },
+    {
+      "name": "compact",
+      "attribute": "compact",
+      "type": "boolean",
+      "default": false,
+      "description": "List rows only. Use compact 8/12/16 all-side padding when choice is false."
+    },
+    {
+      "name": "choice",
+      "attribute": "choice",
+      "type": "boolean",
+      "default": true,
+      "description": "List rows only. Preserve Radio List block padding 10 and inline padding 12; takes precedence over compact."
+    },
+    {
+      "name": "emphasis",
+      "attribute": "emphasis",
+      "type": [
+        "base",
+        "dim1",
+        "dim2",
+        "dim3"
+      ],
+      "default": "base",
+      "description": "List-row foreground emphasis. Base uses default ink; dim1, dim2, and dim3 use their matching semantic roles."
+    },
+    {
+      "name": "borderRadius",
+      "attribute": "border-radius",
+      "type": [
+        "0",
+        "8",
+        "16",
+        "24",
+        "32",
+        "800"
+      ],
+      "default": "",
+      "description": "Optional list-row corner radius. Omitted follows size 14/16/18 with semantic radii 6/8/8. Explicit border-radius values override that default; base and card geometry stay unchanged."
+    },
+    {
+      "name": "accessory",
+      "attribute": "accessory",
+      "type": [
+        "none",
+        "start",
+        "end",
+        "both"
+      ],
+      "default": "start",
+      "description": "List-row accessory layout. Explicit slots selection derives rails from the visible optional regions; the selected check is independent."
+    },
+    {
+      "name": "startAccessoryVerticalAlign",
+      "attribute": "start-accessory-vertical-align",
+      "type": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "center",
+      "description": "Vertical alignment for list-row start icons, avatars, and tags."
+    },
+    {
+      "name": "endAccessoryVerticalAlign",
+      "attribute": "end-accessory-vertical-align",
+      "type": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "center",
+      "description": "Vertical alignment for list-row end icons, tags, and metadata."
+    },
+    {
+      "name": "width",
+      "attribute": "width",
+      "type": [
+        "full",
+        "content"
+      ],
+      "default": "full",
+      "description": "List-row width: full follows the parent and content follows intrinsic content."
+    },
+    {
+      "name": "dividerStyle",
+      "attribute": "divider-style",
+      "type": [
+        "solid",
+        "dashed",
+        "none"
+      ],
+      "default": "none",
+      "description": "List-row separators coordinated by Radio Group. Set with divider-style."
+    },
+    {
+      "name": "truncate",
+      "attribute": "truncate",
+      "type": [
+        "none",
+        "ellipsis",
+        "fade"
+      ],
+      "default": "none",
+      "description": "List rows only. How list-row text ends when it is longer than the row: none wraps it, ellipsis keeps it to one line and cuts it with an ellipsis, and fade keeps it to one line and fades its end out over --dimension-24 when it runs past the row. The full text stays accessible."
+    },
+    {
+      "name": "reorderHandle",
+      "attribute": "reorder-handle",
+      "type": [
+        "none",
+        "invisible",
+        "auto-hide",
+        "visible"
+      ],
+      "default": "none",
+      "description": "Whether list rows move, and what a person grabs to move one. none: nothing moves. invisible: no handle shows and the row itself is grabbed (a press that travels moves it, a press that does not chooses the option). auto-hide and visible show a dedicated handle outside the native label, and then only the handle is grabbed. In all but none, Alt with ArrowUp or ArrowDown moves the focused row. The HTML attribute is reorder-handle."
+    },
+    {
+      "name": "reorderStyle",
+      "attribute": "reorder-style",
+      "type": [
+        "live",
+        "indicator"
+      ],
+      "default": "live",
+      "description": "List rows only. What a held row looks like. live: the row follows the pointer and the other rows make room at once. indicator: the rows stay where they are, the held row dims, a copy of it follows the pointer and a line shows where it will land; Escape puts it back. The HTML attribute is reorder-style."
+    },
+    {
+      "name": "dropDot",
+      "attribute": "drop-dot",
+      "type": [
+        "start",
+        "both",
+        "none"
+      ],
+      "default": "start",
+      "description": "List rows only. The dots of the line that shows where a held row will land, with reorder-style indicator: start, a dot at the line's start that names the level it lands at (the default); both, a dot at each end; none, the line alone. It is the Drop place line. The HTML attribute is drop-dot."
+    },
+    {
+      "name": "appearance",
+      "attribute": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "default": "neutral",
+      "description": "neutral uses System selection; brand uses Brand action colors for base/card markers and rings. List checks use foreground-default like their labels in either appearance. Focus, invalid, and disabled paint remain System-owned."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "Option",
+      "description": "Visible option label (card title). It names this option and keeps --foreground-default; the question above the options belongs to the Radio Group legend."
+    },
+    {
+      "name": "description",
+      "attribute": "description",
+      "type": "string",
+      "default": "",
+      "description": "Optional option description below the label in every kind. List help uses foreground-dim3 and one smaller body size. Connected as the accessible description, never the accessible name. Blank or whitespace-only values render nothing."
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Radio control and label size in pixels. Card titles and descriptions use the same typography size; list descriptions use body-12/14/16 for sizes 14/16/18. An omitted size follows the nearest size context, else 16."
+    },
+    {
+      "name": "kind",
+      "attribute": "kind",
+      "type": [
+        "base",
+        "card",
+        "list"
+      ],
+      "default": "base",
+      "description": "Option structure. base pairs a ring with the label; card uses a selectable bordered surface; list uses a borderless row with supporting text below the label and a trailing selected check centered against the complete row."
+    },
+    {
+      "name": "showLabel",
+      "attribute": "show-label",
+      "type": "boolean",
+      "default": true,
+      "description": "Shows the label visibly. False keeps the label text visually hidden for accessibility, as in a Table's selection cell where the row header already prints the name; the description is not drawn. The HTML attribute is show-label."
+    },
+    {
+      "name": "checked",
+      "attribute": "checked",
+      "type": "boolean",
+      "default": false,
+      "description": "Current checked state."
+    },
+    {
+      "name": "disabled",
+      "attribute": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable user interaction."
+    },
+    {
+      "name": "readOnly",
+      "attribute": "read-only",
+      "type": "boolean",
+      "default": false,
+      "description": "Prevent user mutation while preserving the current value."
+    },
+    {
+      "name": "required",
+      "attribute": "required",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark the control required for forms."
+    },
+    {
+      "name": "invalid",
+      "attribute": "invalid",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark the radio invalid; emits [data-invalid] and aria-invalid='true'."
+    },
+    {
+      "name": "name",
+      "attribute": "name",
+      "type": "string",
+      "default": "",
+      "description": "Native form field name. Usually propagated by the parent <n-radio-group>."
+    },
+    {
+      "name": "value",
+      "attribute": "value",
+      "type": "string",
+      "default": "on",
+      "description": "Submitted value when checked."
+    }
+  ],
+  "slots": {
+    "default": "Optional replacement label content. List rows vertically center the complete authored label composition and selected check."
+  },
+  "tokens": {},
+  "states": [
+    "unchecked",
+    "checked",
+    "focus-visible",
+    "disabled",
+    "readonly",
+    "required",
+    "invalid"
+  ],
+  "variants": {
+    "emphasis": [
+      "base",
+      "dim1",
+      "dim2",
+      "dim3"
+    ],
+    "borderRadius": [
+      "0",
+      "8",
+      "16",
+      "24",
+      "32",
+      "800"
+    ],
+    "accessory": [
+      "none",
+      "start",
+      "end",
+      "both"
+    ],
+    "startAccessoryVerticalAlign": [
+      "start",
+      "center",
+      "end"
+    ],
+    "endAccessoryVerticalAlign": [
+      "start",
+      "center",
+      "end"
+    ],
+    "width": [
+      "full",
+      "content"
+    ],
+    "dividerStyle": [
+      "solid",
+      "dashed",
+      "none"
+    ],
+    "truncate": [
+      "none",
+      "ellipsis",
+      "fade"
+    ],
+    "reorderHandle": [
+      "none",
+      "invisible",
+      "auto-hide",
+      "visible"
+    ],
+    "reorderStyle": [
+      "live",
+      "indicator"
+    ],
+    "dropDot": [
+      "start",
+      "both",
+      "none"
+    ],
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "state": [
+      "unchecked",
+      "checked"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "kind": [
+      "base",
+      "card",
+      "list"
+    ]
+  },
+  "defaults": {
+    "slots": "",
+    "compact": false,
+    "choice": true,
+    "emphasis": "base",
+    "borderRadius": "",
+    "accessory": "start",
+    "startAccessoryVerticalAlign": "center",
+    "endAccessoryVerticalAlign": "center",
+    "width": "full",
+    "dividerStyle": "none",
+    "truncate": "none",
+    "reorderHandle": "none",
+    "reorderStyle": "live",
+    "dropDot": "start",
+    "appearance": "neutral",
+    "label": "Option",
+    "description": "",
+    "showLabel": "true",
+    "size": "16",
+    "kind": "base",
+    "checked": "false"
+  },
+  "capabilities": {
+    "surface": {
+      "surfaceState": {
+        "source": "src/capabilities/surface/state/_index.scss",
+        "selector": ".radio-field[data-kind='card']",
+        "states": [
+          "unchecked",
+          "checked",
+          "hover",
+          "pressing",
+          "focus-visible",
+          "disabled",
+          "readonly"
+        ],
+        "selection": "The card adapts the descendant Radio data-checked state and preserves its native checked dot.",
+        "focus": "The native input owns focus; the card shell owns the single visible keyboard ring. Pointer focus gives an enabled card a single 1px border-a60 boundary without an outer outline, including while checked; its selected fill, neutral dot, and inner ring remain visible. Keyboard focus keeps the border-a60 edge and adds the keyboard ring.",
+        "validation": "Invalid feedback remains owned by the radio glyph and its group or form."
+      }
+    },
+    "interaction": {
+      "nativeControl": "input[type=radio]",
+      "keyboard": [
+        "Space"
+      ],
+      "event": "radio-change",
+      "scrollEdge": {
+        "runtime": "interaction/scroll-edge",
+        "enabledBy": "kind=list with truncate=fade: installTextEdges marks each row text that runs past the row"
+      },
+      "stateSync": [
+        "data-checked",
+        "data-unchecked",
+        "data-disabled",
+        "data-readonly",
+        "data-required",
+        "data-invalid",
+        "aria-checked",
+        "aria-invalid"
+      ]
+    },
+    "motion": {
+      "enter": {
+        "hook": "presence-attr",
+        "semantic": "enter-150"
+      },
+      "exit": {
+        "hook": "presence-attr",
+        "semantic": "exit-150"
+      },
+      "reducedMotion": "instant"
+    }
+  },
+  "examples": {
+    "default": {
+      "title": "Selected",
+      "html": "<label class=\"radio-field\"><span class=\"radio\" data-size=\"16\" data-checked><input class=\"radio__native\" type=\"radio\" checked aria-checked=\"true\"><span class=\"radio__ring\" aria-hidden=\"true\"><span class=\"radio__indicator\" data-checked></span></span></span><span class=\"radio-label\">Pro</span></label>",
+      "webComponentHtml": "<n-radio checked label=\"Pro\"></n-radio>"
+    },
+    "unchecked": {
+      "title": "Unchecked",
+      "html": "<label class=\"radio-field\"><span class=\"radio\" data-size=\"16\" data-unchecked><input class=\"radio__native\" type=\"radio\" aria-checked=\"false\"><span class=\"radio__ring\" aria-hidden=\"true\"><span class=\"radio__indicator\" data-unchecked></span></span></span><span class=\"radio-label\">Free</span></label>",
+      "webComponentHtml": "<n-radio label=\"Free\"></n-radio>"
+    },
+    "description": {
+      "title": "With description",
+      "html": "<label class=\"radio-field\"><span class=\"radio\" data-size=\"16\" data-unchecked><input class=\"radio__native\" type=\"radio\" aria-checked=\"false\" aria-labelledby=\"radio-pro-label\" aria-describedby=\"radio-pro-description\"><span class=\"radio__ring\" aria-hidden=\"true\"><span class=\"radio__indicator\" data-unchecked></span></span></span><span class=\"radio-content typography-composition\" data-gap=\"12\" data-composition-id=\"g12/body:16/body:16:dim3\"><span class=\"typography-composition__line\" data-composition-line=\"0\" data-composition-gap-before=\"0\" data-composition-inline-gap=\"12\" data-composition-wrap-gap=\"12\"><span class=\"radio-label typography-body-16\" id=\"radio-pro-label\" data-composition-role=\"body\" data-composition-slot=\"composition-item-1\" data-composition-foreground=\"default\">Pro</span></span><span class=\"typography-composition__line\" data-composition-line=\"1\" data-composition-gap-before=\"12\" data-composition-inline-gap=\"12\" data-composition-wrap-gap=\"12\"><span class=\"radio-description typography-body-16\" id=\"radio-pro-description\" data-composition-role=\"body\" data-composition-slot=\"composition-item-2\" data-composition-foreground=\"dim3\">For advanced teams.</span></span></span></label>",
+      "webComponentHtml": "<n-radio label=\"Pro\" description=\"For advanced teams.\"></n-radio>"
+    },
+    "card": {
+      "title": "Card option",
+      "html": "<label class=\"radio-field\" data-kind=\"card\"><span class=\"radio\" data-size=\"16\" data-checked><input class=\"radio__native\" type=\"radio\" checked aria-checked=\"true\" aria-labelledby=\"radio-kubernetes-label\" aria-describedby=\"radio-kubernetes-description\"><span class=\"radio__ring\" aria-hidden=\"true\"><span class=\"radio__indicator\" data-checked></span></span></span><span class=\"typography-composition\" data-gap=\"12\" data-composition-id=\"g12/title:16/body:16:dim3\"><strong class=\"typography-title-16\" id=\"radio-kubernetes-label\" data-composition-role=\"title\" data-composition-slot=\"title\">Kubernetes</strong><span class=\"typography-body-16\" id=\"radio-kubernetes-description\" data-composition-role=\"body\" data-composition-slot=\"body\" data-composition-foreground=\"dim3\">Run GPU workloads on a K8s cluster.</span></span></label>",
+      "webComponentHtml": "<n-radio kind=\"card\" checked label=\"Kubernetes\" description=\"Run GPU workloads on a K8s cluster.\"></n-radio>"
+    },
+    "list": {
+      "title": "List options",
+      "html": "<n-radio-group label=\"Workspace\" name=\"radio-list-workspace\" value=\"team\" kind=\"list\"><n-radio value=\"team\" label=\"Team\" description=\"Shared\"></n-radio><n-radio value=\"personal\" label=\"Personal\" description=\"Free\"></n-radio></n-radio-group>",
+      "webComponentHtml": "<n-radio-group label=\"Workspace\" name=\"radio-list-workspace\" value=\"team\" kind=\"list\"><n-radio value=\"team\" label=\"Team\" description=\"Shared\"></n-radio><n-radio value=\"personal\" label=\"Personal\" description=\"Free\"></n-radio></n-radio-group>"
+    },
+    "content-contract": {
+      "title": "Question, base, card and list options · click or Tab",
+      "html": "<div class=\"field-group\"><n-radio-group legend=\"Which plan?\" description=\"Each option keeps its own label and optional description.\" name=\"radio-content-plan\" value=\"team\"><n-radio value=\"personal\" label=\"Personal\" description=\"One member and private projects.\"></n-radio><n-radio value=\"team\" label=\"Team\" description=\"Shared projects and roles.\"></n-radio></n-radio-group><n-radio-group legend=\"Which plan card?\" description=\"Card options share the same label and description contract.\" name=\"radio-content-cards\" value=\"team\" kind=\"card\"><n-radio value=\"personal\" label=\"Personal\" description=\"One member and private projects.\"></n-radio><n-radio value=\"team\" label=\"Team\" description=\"Shared projects and roles.\"></n-radio></n-radio-group><n-radio-group legend=\"Which plan list?\" description=\"List options place smaller supporting text below the label and show a trailing check.\" name=\"radio-content-list\" value=\"team\" kind=\"list\"><n-radio value=\"personal\" label=\"Personal\" description=\"One member and private projects.\"></n-radio><n-radio value=\"team\" label=\"Team\" description=\"Shared projects and roles.\"></n-radio></n-radio-group></div>",
+      "webComponentHtml": "<div class=\"field-group\"><n-radio-group legend=\"Which plan?\" description=\"Each option keeps its own label and optional description.\" name=\"radio-content-plan\" value=\"team\"><n-radio value=\"personal\" label=\"Personal\" description=\"One member and private projects.\"></n-radio><n-radio value=\"team\" label=\"Team\" description=\"Shared projects and roles.\"></n-radio></n-radio-group><n-radio-group legend=\"Which plan card?\" description=\"Card options share the same label and description contract.\" name=\"radio-content-cards\" value=\"team\" kind=\"card\"><n-radio value=\"personal\" label=\"Personal\" description=\"One member and private projects.\"></n-radio><n-radio value=\"team\" label=\"Team\" description=\"Shared projects and roles.\"></n-radio></n-radio-group><n-radio-group legend=\"Which plan list?\" description=\"List options place smaller supporting text below the label and show a trailing check.\" name=\"radio-content-list\" value=\"team\" kind=\"list\"><n-radio value=\"personal\" label=\"Personal\" description=\"One member and private projects.\"></n-radio><n-radio value=\"team\" label=\"Team\" description=\"Shared projects and roles.\"></n-radio></n-radio-group></div>"
+    },
+    "size-14": {
+      "title": "Size 14",
+      "html": "<label class=\"radio-field\"><span class=\"radio\" data-size=\"14\" data-unchecked><input class=\"radio__native\" type=\"radio\" aria-checked=\"false\"><span class=\"radio__ring\" aria-hidden=\"true\"><span class=\"radio__indicator\" data-unchecked></span></span></span><span class=\"radio-label\">Compact option</span></label>",
+      "webComponentHtml": "<n-radio size=\"14\" label=\"Compact option\"></n-radio>"
+    },
+    "size-16": {
+      "title": "Size 16",
+      "html": "<label class=\"radio-field\"><span class=\"radio\" data-size=\"16\" data-unchecked><input class=\"radio__native\" type=\"radio\" aria-checked=\"false\"><span class=\"radio__ring\" aria-hidden=\"true\"><span class=\"radio__indicator\" data-unchecked></span></span></span><span class=\"radio-label\">Default option</span></label>",
+      "webComponentHtml": "<n-radio size=\"16\" label=\"Default option\"></n-radio>"
+    },
+    "size-18": {
+      "title": "Size 18",
+      "html": "<label class=\"radio-field\"><span class=\"radio\" data-size=\"18\" data-unchecked><input class=\"radio__native\" type=\"radio\" aria-checked=\"false\"><span class=\"radio__ring\" aria-hidden=\"true\"><span class=\"radio__indicator\" data-unchecked></span></span></span><span class=\"radio-label\">Large option</span></label>",
+      "webComponentHtml": "<n-radio size=\"18\" label=\"Large option\"></n-radio>"
+    },
+    "disabled": {
+      "title": "Disabled",
+      "html": "<label class=\"radio-field\"><span class=\"radio\" data-size=\"16\" data-unchecked data-disabled><input class=\"radio__native\" type=\"radio\" disabled aria-checked=\"false\"><span class=\"radio__ring\" aria-hidden=\"true\"><span class=\"radio__indicator\" data-unchecked></span></span></span><span class=\"radio-label\">Unavailable</span></label>",
+      "webComponentHtml": "<n-radio disabled label=\"Unavailable\"></n-radio>"
+    },
+    "invalid": {
+      "title": "Invalid",
+      "html": "<label class=\"radio-field\"><span class=\"radio\" data-size=\"16\" data-unchecked data-invalid><input class=\"radio__native\" type=\"radio\" aria-checked=\"false\" aria-invalid=\"true\"><span class=\"radio__ring\" aria-hidden=\"true\"><span class=\"radio__indicator\" data-unchecked></span></span></span><span class=\"radio-label\">Choose one</span></label>",
+      "webComponentHtml": "<n-radio invalid label=\"Choose one\"></n-radio>"
+    },
+    "brand-appearance": {
+      "title": "brand",
+      "html": "<n-radio appearance=\"brand\" label=\"Team\" value=\"team\" checked></n-radio>",
+      "webComponentHtml": "<n-radio appearance=\"brand\" label=\"Team\" value=\"team\" checked></n-radio>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "The native radio input is named by its option label or card title through aria-labelledby.",
+      "The option description is referenced through aria-describedby in every kind and never joins the accessible name. The control adds and removes only its own references.",
+      "The question above the options names the radiogroup (Radio Group legend or Field label), not the individual radio.",
+      "Disabled controls use native disabled plus [data-disabled].",
+      "Readonly controls prevent mutation and expose aria-readonly='true'.",
+      "Invalid controls set aria-invalid='true' on the native input and mirror [data-invalid] on the visual root.",
+      "Radios participate in a single tab stop via their parent <n-radio-group>; the group coordinates arrow-key focus.",
+      "Card and list options retain native input focus and show one keyboard focus ring around the complete row; base options show it around the radio glyph."
+    ],
+    "min-target-size": "{target-size.semantic.32}",
+    "requires-focus-visible": true,
+    "keyboard": {
+      "input.Space": "Select the radio; activating an already selected standalone radio clears it unless disabled or readonly."
+    }
+  },
+  "constraints": [
+    "Enabled radio rings have transparent interiors on every parent surface; the selected dot retains its semantic ink. Disabled glyphs and card/list row state fills remain component-owned.",
+    "appearance defaults to neutral. neutral uses System selection; brand uses Brand action colors for base/card markers and rings. List checks use foreground-default like their labels in either appearance. Focus, invalid, and disabled paint remain System-owned.",
+    "Boolean interaction state and validation status are exposed through presence attributes, not is-* classes.",
+    "Base and card use an inner CSS dot with border-radius circular; list uses the shared Material Symbols check glyph in foreground-default, matching its option label.",
+    "The size axis scales the ring or list check, indicator, label typography, and control-label gap while preserving the 32px activation target.",
+    "Option geometry: a base row is as tall as its visible mark (at least the ring), so a parent's gap is the visible gap; the native input is the 32px activation target and reaches past the row without taking layout space (target-size outset). Stack options at least 32px apart (pitch) so targets never overlap.",
+    "kind=card presents the labelled option as a selectable bordered surface; selection coordination remains owned by <n-radio-group>.",
+    "kind=list presents a borderless row that follows its parent's width with a trailing Material Symbols check when selected. Its optional description appears below the label through sizeRelations.compositions.listContent: body-12/14/16 in foreground-dim3 for label sizes 14/16/18, with the shared label-to-description gap 10/12/14. Rows use spacing-10 block padding, spacing-12 inline padding, size-based corner radii 6/8/8 for sizes 14/16/18 unless borderRadius is explicit, and a minimum target-size-32. The group uses spacing-0 between rows at every size; each row keeps its own internal padding. Neutral hover and pressing fills and the keyboard focus ring belong to the entire row; selected rows stay transparent at rest. Hover/pressing promotes the dim2 description to dim1 like card options. Disabled and readonly rows suppress transient paint; disabled rows take the disabled fill. Only the catalog demonstration constrains list width to container-320.",
+    "Card options place the radio at inline-end on the first title line while keeping the full card as the activation target. A single title line centers in the card with no space reserved for an absent description.",
+    "Base options with descriptions resolve their Text Composition through sizeRelations.compositions.singleContent. The size-16 address is g12/body:16/body:16:dim3; the shared size capability scales both body slots together (label and description share body-S) with label → description gaps 10/12/14 and the description at foreground-dim3. The Radio size branches paint each role's type in every kind, so an omitted size follows the nearest size context.",
+    "Card option padding follows Radio size: 14 uses 12px 16px, 16 uses 16px 20px, and 18 uses 20px 24px (block, inline).",
+    "Card options with descriptions resolve their Text Composition through sizeRelations.compositions.cardContent. The shared size capability scales title and body from the size 16 baseline; the composition gap follows the shared label → description gap 10/12/14 and the body foreground is dim2 at rest. A card without a description uses the same title-S typography for its title. Hover/pressing promotes the owned dim2 body copy to foreground-dim1 for contrast; the title keeps foreground-default; disabled card content uses --state-disabled-foreground.",
+    "Content roles (static label ink recorded): label and description describe this option. Option labels and card titles keep --foreground-default in every usable state. The unchecked ring (base) or card shell (card) is the neutral boundary: border-a20 at rest and border-a60 throughout pointer or keyboard focus. Checked base radios keep their action-primary ring and dot; checked cards use neutral selection paint. Question labels and legends use --foreground-default in every usable state; focus appears on the focused control boundary.",
+    "Base and card option geometry: the radio box is exactly one first option-label line tall (1cap where text-box trimming applies, otherwise 1lh; a card uses its title typography) and centers its ring in it. List rows instead center the trailing check against the complete content block, including wrapped labels, descriptions, and authored inline label compositions. The list label wrapper owns composition layout; its default text leaf owns text-box trimming.",
+    "Card options consume the shared Surface State fills: background-default at rest and background-dim2 in both themes when checked. Hover and pressing change fill without clearing the checked dot. An unchecked card edge rests at border-a20 and a checked edge at border-a60; pointer focus uses a single 1px border-a60 boundary without an outer outline, while keyboard focus uses border-a60 and its keyboard ring. A checked card glyph uses a border-a60 ring and foreground-default dot; base radios keep their action-primary selection. The selected fill, dot, and ring remain visible during pointer focus. Titles keep the default ink; descriptions keep their help ink.",
+    "Disabled and readonly card options suppress transient hover and pressing paint. Disabled cards use the shared disabled treatment and preserve the checked dot; readonly cards preserve their current surface state.",
+    "Card validation remains on the radio glyph and owning group/form feedback; invalid status does not turn every card shell into an error boundary.",
+    "When enabled, [data-invalid] with [data-checked] gives the ring and dot --status-error. Disabled suppresses error paint and retains the checked dot in unavailable colors.",
+    "Selection coordination lives on <n-radio-group>; individual radios only own their own checked state and standalone clear-on-second-activation behavior.",
+    "Components reference semantic tokens only — never primitives, no synthetic spacing calc()."
+  ],
+  "contentSlots": {
+    "values": [
+      "label",
+      "start-icon",
+      "end-icon",
+      "avatar",
+      "start-tag",
+      "end-tag",
+      "meta"
+    ],
+    "defaults": [
+      "label"
+    ],
+    "required": [
+      "label"
+    ],
+    "exclusive": [
+      [
+        "start-icon",
+        "avatar",
+        "start-tag"
+      ],
+      [
+        "end-icon",
+        "end-tag",
+        "meta"
+      ]
+    ]
+  },
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "control",
+    "compositions": {
+      "singleContent": {
+        "address": "g12/body:16/body:16:dim3",
+        "gap": {
+          "14": "10",
+          "16": "12",
+          "18": "14"
+        },
+        "baseSize": "16",
+        "anchor": "body"
+      },
+      "cardContent": {
+        "address": "g12/title:16/body:16:dim3",
+        "gap": {
+          "14": "10",
+          "16": "12",
+          "18": "14"
+        },
+        "baseSize": "16",
+        "anchor": "body"
+      },
+      "listContent": {
+        "address": "g12/body:16/body:14:dim3",
+        "gap": {
+          "14": "10",
+          "16": "12",
+          "18": "14"
+        },
+        "baseSize": "16",
+        "anchor": "body"
+      }
+    },
+    "relations": {
+      "cornerRadius": {
+        "kind": "semantic-token",
+        "family": "border-radius",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--border-radius-6",
+          "16": "--border-radius-8",
+          "18": "--border-radius-8"
+        },
+        "note": "Card exteriors and list rows without explicit borderRadius follow size 14/16/18 with radii 6/8/8. Circular radio controls and explicit list-row radii are unchanged."
+      },
+      "control": {
+        "kind": "semantic-token",
+        "family": "dimension",
+        "progression": "strict",
+        "values": {
+          "14": "--dimension-14",
+          "16": "--dimension-16",
+          "18": "--dimension-18"
+        }
+      },
+      "labelTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        }
+      },
+      "descriptionTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        },
+        "note": "Base kind only; card and list descriptions use their respective Text Compositions. List descriptions use one smaller body size below the label in foreground-dim3."
+      },
+      "indicator": {
+        "kind": "semantic-token",
+        "family": "dimension",
+        "progression": "strict",
+        "values": {
+          "14": "--dimension-6",
+          "16": "--dimension-8",
+          "18": "--dimension-10"
+        }
+      },
+      "contentGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-8",
+          "16": "--spacing-10",
+          "18": "--spacing-12"
+        },
+        "note": "Inline spacing between the indicator and option text; vertical label-to-description spacing belongs to compositions.singleContent."
+      },
+      "cardPaddingBlock": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-12",
+          "16": "--spacing-16",
+          "18": "--spacing-20"
+        },
+        "note": "Card kind only; maps to top and bottom padding."
+      },
+      "cardPaddingInline": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-16",
+          "16": "--spacing-20",
+          "18": "--spacing-24"
+        },
+        "note": "Card kind only; maps to left and right padding."
+      },
+      "groupOptionGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--spacing-24",
+          "16": "--spacing-24",
+          "18": "--spacing-24"
+        },
+        "note": "Radio Group base kind only: the visible gap between options in a column, and from the owned question block to the first option. Option rows are as tall as their marks and their 32px targets reach past them, so one gap at every size keeps the targets 32px apart or more."
+      },
+      "groupOptionInlineGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-6",
+          "16": "--spacing-8",
+          "18": "--spacing-10"
+        },
+        "note": "Radio Group base options on one line, and card options on both axes (the card question block ends spacing-14 above the first card). The largest direct option size selects it; an omitted option size is 16. List rows use spacing-0 between options at every size."
+      }
+    },
+    "invariants": {
+      "activationTarget": "--target-size-32",
+      "fieldInlinePadding": "--spacing-4",
+      "listInlinePadding": "--spacing-12",
+      "listOptionGap": "--spacing-0"
+    },
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the radio: ring or list check, option label and description, card and list row geometry",
+      "markers": [
+        ".radio[data-size=\"{size}\"]",
+        ".radio-field[data-size=\"{size}\"]"
+      ]
+    },
+    "resolvedCompositions": {
+      "singleContent": {
+        "14": "g10/body:14/body:14:dim3",
+        "16": "g12/body:16/body:16:dim3",
+        "18": "g14/body:18/body:18:dim3"
+      },
+      "cardContent": {
+        "14": "g10/title:14/body:14:dim3",
+        "16": "g12/title:16/body:16:dim3",
+        "18": "g14/title:18/body:18:dim3"
+      },
+      "listContent": {
+        "14": "g10/body:14/body:12:dim3",
+        "16": "g12/body:16/body:14:dim3",
+        "18": "g14/body:18/body:16:dim3"
+      }
+    }
+  },
+  "semantics": {
+    "root": {
+      "element": "label",
+      "requiredAttributes": [
+        "data-checked | data-unchecked"
+      ]
+    },
+    "input": {
+      "element": "input",
+      "requiredAttributes": [
+        "type='radio'",
+        "aria-checked"
+      ],
+      "activation": [
+        "Space"
+      ],
+      "disabledPattern": "disabled + data-disabled"
+    }
+  },
+  "events": [
+    {
+      "name": "radio-change",
+      "detail": "{ checked: boolean; value: string }",
+      "description": "Fires when the radio selection changes."
+    }
+  ],
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "radio"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-radio"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "slots",
+        "selector": "n-radio",
+        "attribute": "slots",
+        "renders": null
+      },
+      {
+        "option": "compact",
+        "selector": "n-radio",
+        "attribute": "compact",
+        "renders": null
+      },
+      {
+        "option": "choice",
+        "selector": "n-radio",
+        "attribute": "choice",
+        "renders": null
+      },
+      {
+        "option": "emphasis",
+        "selector": "n-radio",
+        "attribute": "emphasis",
+        "renders": null
+      },
+      {
+        "option": "borderRadius",
+        "selector": "n-radio",
+        "attribute": "border-radius",
+        "renders": null
+      },
+      {
+        "option": "accessory",
+        "selector": "n-radio",
+        "attribute": "accessory",
+        "renders": null
+      },
+      {
+        "option": "startAccessoryVerticalAlign",
+        "selector": "n-radio",
+        "attribute": "start-accessory-vertical-align",
+        "renders": null
+      },
+      {
+        "option": "endAccessoryVerticalAlign",
+        "selector": "n-radio",
+        "attribute": "end-accessory-vertical-align",
+        "renders": null
+      },
+      {
+        "option": "width",
+        "selector": "n-radio",
+        "attribute": "width",
+        "renders": null
+      },
+      {
+        "option": "dividerStyle",
+        "selector": "n-radio",
+        "attribute": "divider-style",
+        "renders": null
+      },
+      {
+        "option": "truncate",
+        "selector": "n-radio",
+        "attribute": "truncate",
+        "renders": null
+      },
+      {
+        "option": "reorderHandle",
+        "selector": "n-radio",
+        "attribute": "reorder-handle",
+        "renders": null
+      },
+      {
+        "option": "reorderStyle",
+        "selector": "n-radio",
+        "attribute": "reorder-style",
+        "renders": null
+      },
+      {
+        "option": "dropDot",
+        "selector": "n-radio",
+        "attribute": "drop-dot",
+        "renders": null
+      },
+      {
+        "option": "appearance",
+        "selector": "n-radio",
+        "attribute": "appearance",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-radio",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "description",
+        "selector": "n-radio",
+        "attribute": "description",
+        "renders": null
+      },
+      {
+        "option": "size",
+        "selector": "n-radio",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "kind",
+        "selector": "n-radio",
+        "attribute": "kind",
+        "renders": null
+      },
+      {
+        "option": "showLabel",
+        "selector": "n-radio",
+        "attribute": "show-label",
+        "renders": null
+      },
+      {
+        "option": "checked",
+        "selector": "n-radio",
+        "attribute": "checked",
+        "renders": null
+      },
+      {
+        "option": "disabled",
+        "selector": "n-radio",
+        "attribute": "disabled",
+        "renders": null
+      },
+      {
+        "option": "readOnly",
+        "selector": "n-radio",
+        "attribute": "read-only",
+        "renders": null
+      },
+      {
+        "option": "required",
+        "selector": "n-radio",
+        "attribute": "required",
+        "renders": null
+      },
+      {
+        "option": "invalid",
+        "selector": "n-radio",
+        "attribute": "invalid",
+        "renders": null
+      },
+      {
+        "option": "name",
+        "selector": "n-radio",
+        "attribute": "name",
+        "renders": null
+      },
+      {
+        "option": "value",
+        "selector": "n-radio",
+        "attribute": "value",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Radio: Single selectable input with native labeling and explicit state attributes.",
+        "signals": [
+          "radio",
+          "radio-button"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "The native radio input is named by its option label or card title through aria-labelledby.",
+        "when": null
+      },
+      {
+        "check": "The option description is referenced through aria-describedby in every kind and never joins the accessible name. The control adds and removes only its own references.",
+        "when": null
+      },
+      {
+        "check": "The question above the options names the radiogroup (Radio Group legend or Field label), not the individual radio.",
+        "when": null
+      },
+      {
+        "check": "Keyboard input.Space behave as documented.",
+        "when": null
+      },
+      {
+        "check": "Interactive targets meet {target-size.semantic.32}.",
+        "when": null
+      },
+      {
+        "check": "n-radio matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "radio-field"
+    ]
+  }
+}

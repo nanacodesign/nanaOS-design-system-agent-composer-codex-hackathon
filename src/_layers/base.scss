@@ -1,0 +1,13 @@
+// =============================================================================
+// nanaOS — `nanaos.base` layer entry
+//
+// Currently emits only @font-face declarations. The `$font-path` is overridden
+// to `../fonts` so that compiled `dist/nanaos.css` resolves font URLs relative
+// to the published package layout (dist/ beside fonts/). The catalog dev build
+// keeps the default `../../assets/fonts` via src/index.scss.
+// =============================================================================
+
+@use "../foundations/base/variables" with (
+  $font-path: "../fonts"
+);
+@use "../foundations/base/font-face";

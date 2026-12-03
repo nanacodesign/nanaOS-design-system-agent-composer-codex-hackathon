@@ -1,0 +1,29 @@
+// =============================================================================
+// Spectrum Semantic Tokens — seven hues that carry no meaning
+//
+// Spectrum colors tell things apart and decorate: illustration marks,
+// confetti, and the hues of chart series. They never mean success, error,
+// brand or a code grammar, and they are never text or the only signal.
+// A chart series takes Spectrum's hue through the chart colors (_chart.scss),
+// which add the contrast-gated tones a mark needs; a chart mark never uses
+// these ungated pastels directly. The tones come from the infographic
+// recipe's category fills (its Dark tones), so a picture and the product
+// share one set of hues.
+//
+// One value in both themes: these are pastel marks that read on the white
+// page and the dark one. A filled container with ink on it is a separate
+// rung, not authored yet; it needs a dark ink role the System does not have.
+//
+// Order is the confetti and chart series order: rose, butter, mint, sky,
+// lilac, peach, then gray (gray is not a series).
+// =============================================================================
+
+:root {
+  --spectrum-rose:   var(--rose-83);
+  --spectrum-butter: var(--butter-90);
+  --spectrum-mint:   var(--mint-88);
+  --spectrum-sky:    var(--sky-86);
+  --spectrum-lilac:  var(--lilac-82);
+  --spectrum-peach:  var(--peach-85);
+  --spectrum-gray:   var(--neutral-86);
+}

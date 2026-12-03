@@ -1,0 +1,62 @@
+
+export const CATALOG_PAGE_STATUS = {
+  philosophy: "in_progress",
+  changelog: "done",
+  "foundations-base": "in_progress",
+  color: "done",
+  "typography-group": "done",
+  typography: "done",
+  accessibility: "done",
+  "components-accordion": "done",
+  "components-binary-selector": "done",
+  "components-breadcrumb": "done",
+  "components-button": "done",
+  "components-button-group": "in_progress",
+  "components-calendar": "in_progress",
+  "components-callout": "done",
+  "components-card": "done",
+  "components-card-grid": "done",
+  "components-checkbox": "done",
+  "components-chip": "done",
+  "components-chip-group": "in_progress",
+  "components-combobox": "done",
+  "components-drawer": "done",
+  "components-dropdown-menu": "done",
+  "components-field": "done",
+  "components-field-set": "in_progress",
+  "components-hover-card": "done",
+  "components-icon": "done",
+  "components-table": "done",
+  "components-table-of-contents": "done",
+  "components-tabs": "done",
+  "components-input": "done",
+  "components-list": "done",
+  "components-pagination": "done",
+  "components-popover": "done",
+  "components-progress": "done",
+  "components-radio": "done",
+  "components-radio-group": "in_progress",
+  "components-select": "done",
+  "components-spinner": "done",
+  "components-switch": "done",
+  "components-tag": "done",
+  "components-textarea": "done",
+  "components-toast": "done",
+  "components-toggle": "done",
+  "components-toggle-group": "in_progress",
+  "components-tooltip": "done",
+  "patterns-header": "done",
+  "patterns-footer": "in_progress",
+  "patterns-lightbox": "done",
+  "patterns-search-dialog": "in_progress",
+  "patterns-subscribe": "done",
+  "patterns-worksheet": "in_progress",
+};
+
+export function normalizeCatalogStatus(value) {
+  return value === "done" ? "done" : "in_progress";
+}
+
+export function catalogStatusLabel(value) {
+  return normalizeCatalogStatus(value) === "done" ? "DONE" : "PROCESS";
+}

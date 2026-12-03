@@ -1,0 +1,1844 @@
+// =============================================================================
+// Card Component
+// Card concepts mapped directly to nanaOS semantic tokens.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../foundations/base/mixins" as base;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../foundations/semantics/shape/shape";
+@use "../../capabilities/size-context" as size-context;
+@use "../../capabilities/media/frame" as mediaFrame;
+@use "../../capabilities/interaction/scroll-edge" as scroll-edge;
+@use "../../capabilities/surface/container-style" as container-style;
+@use "../../rules/focus-visible.rules" as focus;
+
+// ── Sizes ─────────────────────────────────────────────────────
+// One map feeds every size rule below. Each group emits three branches at its
+// own place in the cascade: explicit `[data-size="N"]`, the omitted default 16
+// (also the base where style queries are missing), and
+// `@container style(--size-context: N)` for an omitted Card.
+$card-sizes: (
+  "14": (
+    space: 12, media: var(--container-120), leading: var(--dimension-40),
+    content-gap: var(--spacing-6), footer-gap: var(--spacing-8), row-gap: var(--spacing-12), row-padding: var(--spacing-8),
+    split-gap: var(--spacing-4), title: "title-18",
+  ),
+  "16": (
+    space: 16, media: var(--container-140), leading: var(--dimension-44),
+    content-gap: var(--spacing-8), footer-gap: var(--spacing-12), row-gap: var(--spacing-16), row-padding: var(--spacing-12),
+    split-gap: var(--spacing-8), title: "title-20",
+  ),
+  "18": (
+    space: 20, media: var(--container-160), leading: var(--dimension-48),
+    content-gap: var(--spacing-10), footer-gap: var(--spacing-16), row-gap: var(--spacing-20), row-padding: var(--spacing-16),
+    split-gap: var(--spacing-12), title: "title-22",
+  ),
+);
+
+@function card-size($size, $key) {
+  @return map.get($card-sizes, $size, $key);
+}
+
+// The card's padding: a pixel number in the map, so the inner media radius can
+// read it (shape.nested-radius subtracts half of it), and this token everywhere
+// else.
+@function card-space($size) {
+  @return var(--spacing-#{card-size($size, space)});
+}
+
+// Separate placements: the media and the copy are two parts with no frame
+// round them. They share the inner placements' structure with no outer gutter.
+$card-separate: '[data-media-placement="top-separate"], [data-media-placement="bottom-separate"], [data-media-placement="inline-start-separate"], [data-media-placement="inline-end-separate"]';
+$card-stacked-separate: '[data-media-placement="top-separate"], [data-media-placement="bottom-separate"]';
+
+@mixin card-stack-space($space) {
+  grid-template-columns: $space minmax(var(--dimension-0), var(--track-1fr)) $space;
+  // gap: $space var(--spacing-0);
+  padding-block: $space;
+}
+
+@mixin card-stack-action-space($space) {
+  grid-template-columns:
+    $space
+    minmax(var(--dimension-0), var(--track-1fr))
+    var(--dimension-44)
+    $space;
+}
+
+// Full media placements: the card's own grid (written on the card, which says
+// that it holds a media), and the regions' padding inside it (read from the
+// card's --_card-media through a style query).
+@mixin card-full-media-space {
+  row-gap: var(--spacing-0);
+  padding-block: var(--spacing-0);
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+}
+
+@mixin card-full-media-action-space {
+  row-gap: var(--spacing-0);
+  padding-block: var(--spacing-0);
+  grid-template-columns:
+    minmax(var(--dimension-0), var(--track-1fr))
+    var(--dimension-44);
+}
+
+// The media runs edge to edge, so the regions carry the card's space as
+// padding. Beside a leading, the leading's grid holds the inline space in its
+// tracks, so the regions take only the block space.
+@mixin card-full-media-region-padding($space) {
+  > :where(
+    .card__content,
+    .typography-composition
+  ) {
+    box-sizing: border-box;
+    padding-block-start: $space;
+    padding-block-end: $space;
+  }
+
+  > :where(.card__footer, .card__actions) {
+    box-sizing: border-box;
+    padding-block-end: $space;
+  }
+
+  > .card__media + :where(.card__footer, .card__actions) {
+    padding-block-start: $space;
+  }
+
+  @container style(--_card-leading: none) {
+    > :where(
+      .card__content,
+      .typography-composition,
+      .card__footer,
+      .card__actions
+    ) {
+      padding-inline-start: $space;
+      padding-inline-end: $space;
+    }
+  }
+}
+
+// A flush inline media runs to the card's top and bottom edges, so the card has
+// no block padding and its first and last parts carry the space instead. Every
+// card with the placement matches the placement's own rule, so the rule for a
+// top action (below) only adds the action track.
+//
+// Without a media a leading is one of those parts: it carries the top space
+// when it comes first, and the bottom space when it comes last and the action
+// does not sit at the top. Beside a media it carries none: its top space is a
+// margin (the leading rules at the end of the file).
+@mixin card-inline-flush-rhythm($space) {
+  padding-block: var(--spacing-0);
+
+  > :not(.card__media, .card__action, .card__leading):first-of-type {
+    padding-block-start: $space;
+  }
+
+  > :not(
+    .card__media,
+    .card__action,
+    .card__leading,
+    :has(~ :not(.card__media, .card__action))
+  ) {
+    padding-block-end: $space;
+  }
+
+  @container style(--_card-media: none) {
+    > .card__leading:first-of-type {
+      padding-block-start: $space;
+    }
+
+    &:not([data-action-placement="top"], [data-action-placement="both"]) > .card__leading:not(:has(~ :not(.card__media, .card__action))) {
+      padding-block-end: $space;
+    }
+  }
+}
+
+@mixin card-inline-start-region-end-padding($space) {
+  > :where(
+    .card__content,
+    .card__footer,
+    .card__actions,
+    .typography-composition
+  ) {
+  box-sizing: border-box;
+  padding-inline-end: $space;
+}
+}
+
+@mixin card-inline-start-flush-space($space, $media-size) {
+  @include card-inline-flush-rhythm($space);
+  @include card-inline-start-region-end-padding($space);
+
+  grid-template-columns:
+    var(--card-media-size, #{$media-size})
+    $space
+    minmax(var(--dimension-0), var(--track-1fr));
+  min-block-size: var(--card-media-size, #{$media-size});
+}
+
+@mixin card-inline-end-flush-space($space, $media-size) {
+  @include card-inline-flush-rhythm($space);
+
+  grid-template-columns:
+    $space
+    minmax(var(--dimension-0), var(--track-1fr))
+    $space
+    var(--card-media-size, #{$media-size});
+  min-block-size: var(--card-media-size, #{$media-size});
+}
+
+@mixin card-inline-start-action-space($space, $media-size) {
+  grid-template-columns:
+    var(--card-media-size, #{$media-size})
+    $space
+    minmax(var(--dimension-0), var(--track-1fr))
+    var(--dimension-44);
+  min-block-size: var(--card-media-size, #{$media-size});
+}
+
+@mixin card-inline-end-action-space($space, $media-size) {
+  grid-template-columns:
+    $space
+    minmax(var(--dimension-0), var(--track-1fr))
+    var(--dimension-44)
+    $space
+    var(--card-media-size, #{$media-size});
+  min-block-size: var(--card-media-size, #{$media-size});
+}
+
+@mixin card-inline-start-flush-media($media-size) {
+  grid-column: 1;
+  align-self: center;
+  inline-size: var(--card-media-size, #{$media-size});
+  block-size: auto;
+}
+
+@mixin card-inline-end-flush-media($media-size) {
+  grid-column: 4;
+  align-self: center;
+  inline-size: var(--card-media-size, #{$media-size});
+  block-size: auto;
+}
+
+@mixin card-inline-start-space($space, $media-size) {
+  grid-template-columns:
+    $space
+    var(--card-media-size, #{$media-size})
+    $space
+    minmax(var(--dimension-0), var(--track-1fr))
+    $space;
+}
+
+@mixin card-inline-end-space($space, $media-size) {
+  grid-template-columns:
+    $space
+    minmax(var(--dimension-0), var(--track-1fr))
+    $space
+    var(--card-media-size, #{$media-size})
+    $space;
+}
+
+@mixin card-inline-start-inner-action-space($space, $media-size) {
+  grid-template-columns:
+    $space
+    var(--card-media-size, #{$media-size})
+    $space
+    minmax(var(--dimension-0), var(--track-1fr))
+    var(--dimension-44)
+    $space;
+}
+
+@mixin card-inline-end-inner-action-space($space, $media-size) {
+  grid-template-columns:
+    $space
+    minmax(var(--dimension-0), var(--track-1fr))
+    var(--dimension-44)
+    $space
+    var(--card-media-size, #{$media-size})
+    $space;
+}
+
+@mixin card-density-rhythm($content-gap, $footer-gap, $row-gap, $row-padding) {
+  .card__content {
+    gap: $content-gap;
+  }
+
+  .card__footer,
+  .card__actions {
+    gap: $footer-gap;
+  }
+
+  .card__row {
+  gap: $row-gap;
+  padding-block: $row-padding;
+}
+}
+
+@mixin card-compact-action($button) {
+  .card__action#{$button},
+  .card__action > #{$button} {
+    inline-size: var(--target-size-32);
+    block-size: var(--target-size-32);
+    padding-inline-start: var(--spacing-0);
+    padding-inline-end: var(--spacing-0);
+    padding-top: var(--spacing-0);
+    padding-bottom: var(--spacing-0);
+  }
+
+  .card__action#{$button} .button__icon,
+  .card__action > #{$button} .button__icon {
+    inline-size: var(--dimension-24);
+    block-size: var(--dimension-24);
+    font-size: var(--dimension-24);
+  }
+
+  .card__action#{$button}::before,
+  .card__action > #{$button}::before {
+    inset-inline-start: var(--spacing-0);
+    inset-inline-end: var(--spacing-0);
+    inset-block-start: var(--spacing-0);
+    inset-block-end: var(--spacing-0);
+  }
+}
+
+@mixin card-stacked-surface {
+  .card__leading {
+  @include typography.label-14-style;
+
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  inline-size: var(--dimension-44);
+  block-size: var(--dimension-44);
+  overflow: hidden;
+  border-radius: var(--border-radius-circular);
+  background: var(--background-dim3);
+  color: var(--foreground-dim1);
+  text-transform: uppercase;
+}
+
+  .card__leading > img {
+  display: block;
+  inline-size: var(--container-full);
+  block-size: var(--container-full);
+  object-fit: cover;
+}
+
+  .card__meta {
+  @include typography.label-14-style;
+
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-inline-size: var(--dimension-0);
+  color: var(--foreground-dim1);
+  overflow-wrap: anywhere;
+}
+
+  .card__meta > :is(.icon, n-icon) {
+  flex: 0 0 auto;
+  font-size: var(--dimension-18);
+  line-height: 1;
+}
+
+  .card__content {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-8);
+  color: var(--foreground-default);
+}
+
+  .card__action {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: auto;
+  margin-inline-end: var(--spacing-0);
+}
+
+  .card__action:not(.button) {
+  justify-content: flex-end;
+  inline-size: var(--dimension-44);
+  block-size: var(--dimension-44);
+}
+
+  // An icon-only action at 14 or 16 sits on a 32 target with a 24 glyph. The
+  // explicit classes say so, and an omitted Button reads the card's context
+  // (none paints Button's 16), so the same rules apply there.
+  @include card-compact-action(".button--14.button--icon-only");
+  @include card-compact-action(".button--16.button--icon-only");
+
+  @container style(--size-context: 14) or style(--size-context: 16) or style(--size-context: none) {
+    @include card-compact-action(".button--icon-only:not(.button--14, .button--16, .button--18)");
+  }
+
+  .card__drag-handle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--dimension-40);
+  block-size: var(--dimension-40);
+  color: var(--foreground-default);
+  cursor: grab;
+  touch-action: none;
+}
+
+  .card__drag-handle:active {
+    cursor: grabbing;
+  }
+
+  .card__footer,
+  .card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-12);
+  flex-wrap: wrap;
+}
+
+  .card__list {
+  display: grid;
+  gap: var(--spacing-0);
+  inline-size: var(--container-full);
+}
+
+  .card__row {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  inline-size: var(--container-full);
+  padding-block: var(--spacing-12);
+  padding-inline-start: var(--spacing-16);
+  padding-inline-end: var(--spacing-16);
+  border-block-start: var(--border-width-1) solid var(--border-a20);
+}
+
+  .card__row:first-child {
+    border-block-start: 0;
+  }
+
+  .card__row > strong {
+    color: var(--foreground-default);
+  }
+
+  .card > :where(.typography-body-14),
+  .card__content > :where(.typography-body-14) {
+  display: block;
+  color: var(--foreground-dim1);
+  overflow-wrap: anywhere;
+}
+}
+
+n-card {
+  display: block;
+}
+
+.card {
+  @include card-stack-space(var(--spacing-16));
+
+  row-gap: var(--spacing-8);
+  display: grid;
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  inline-size: var(--container-full);
+  // A block surface, like Code, Media, and Callout: one 16 radius at every
+  // size, so a Card's corners match the blocks around it wherever it is placed.
+  // Inside a Content Layout that sets a border-radius, the layout's value
+  // (--border-radius-context) wins over the card's own. --_card-radius is the
+  // painted value, said once so the inner media can read it (below).
+  --_card-radius: var(--border-radius-context, var(--border-radius-16));
+  border-radius: var(--_card-radius);
+  // Border, shadow and resting background come from Container style below.
+  color: var(--foreground-default);
+  text-align: start;
+  text-decoration: none;
+  // What the card holds, said once on the card and read by the rules for its
+  // children through a style query. Every card says both, so a card
+  // in another card's content never reads the outer card's.
+  --_card-media: none;
+  --_card-leading: none;
+}
+
+.card:has(> .card__media) {
+  --_card-media: present;
+}
+
+// Explicit radius attributes override the block default; a Content Layout's
+// border-radius overrides them.
+$card-radii: (0, 4, 8, 12, 16, 24, 32);
+
+@each $value in $card-radii {
+  .card[data-radius="#{$value}"] {
+    --_card-radius: var(--border-radius-context, var(--border-radius-#{$value}));
+  }
+}
+
+// Inner media follow the card's corner (the shape nested radius rule): the
+// painted card radius minus half the card's padding, stepped down to a radius
+// token. The media read the card's --_card-radius through a style query, so a
+// Content Layout's radius moves them too. The plain rule is the default card
+// (radius 16, size 16) where style queries are missing.
+.card:is([data-media-placement="top-inner"], [data-media-placement="bottom-inner"]) > .card__media,
+.card:is([data-media-placement="inline-start-inner"], [data-media-placement="inline-end-inner"]) .card__media {
+  --_card-media-radius: #{shape.nested-radius(16, 16)};
+}
+
+.card {
+  @include size-context.branches($default: "16") using ($size) {
+    @each $outer in $card-radii {
+      @container style(--_card-radius: var(--border-radius-#{$outer})) {
+        &:is([data-media-placement="top-inner"], [data-media-placement="bottom-inner"]) > .card__media,
+        &:is([data-media-placement="inline-start-inner"], [data-media-placement="inline-end-inner"]) .card__media {
+          --_card-media-radius: #{shape.nested-radius($outer, card-size($size, space))};
+        }
+      }
+    }
+  }
+}
+
+// Container style, the filled set: outlined, elevated, filled and
+// filled-hairline (the default). Every value keeps a 1px border, so
+// switching surface never moves the content. The card always carries
+// data-surface, so the Surface rule paints its resting background; filled
+// paints the same rung as outlined, and in Dark elevated and filled-hairline
+// paint the floating rung.
+//
+// Static markup with no value draws the default: filled-hairline's border and
+// shadow here, while the container's fallback floats it in Dark, as the
+// Surface rule floats an explicit filled-hairline.
+.card {
+  @include container-style.container("filled");
+
+  &:not([data-container-surface]) {
+    border: var(--container-filled-hairline-border);
+    box-shadow: var(--container-filled-hairline-shadow);
+  }
+}
+
+// Elevated takes the shared a10 floating hairline. Media dividers inherit the
+// card edge, so they keep their a40 rule.
+.card[data-container-surface="elevated"] .card__media {
+  border-color: var(--border-a40);
+}
+
+// A separate placement draws no frame, whatever the surface: the card paints
+// no edge, fill or shadow and has no corner or overflow clip of its own. Its
+// trimmed text boxes (text-box-trim) let ascenders and descenders run past
+// the copy's box, so a clip would cut the glyphs. The media is its own shape
+// (every corner takes the card radius, read from --_card-radius) and crops its
+// own zoom. A stacked separate media runs the card's whole width, and the copy
+// stands in from its edges by that radius, where the corner's curve ends, so
+// the words sit inside the picture's line instead of hanging past its round
+// corners; it stands one card space from the media, as in every other
+// placement (the gutter rules at the end of the file). Border and shadow feedback have no frame to draw on.
+.card:is(#{$card-separate}) {
+  overflow: visible;
+  border-style: none;
+  border-radius: var(--border-radius-0);
+  box-shadow: none;
+}
+
+// Container style paints the resting background from a branch that names the
+// card's surface attribute (.card[data-container-surface][data-surface]), so
+// the unframed background names the attribute too, present or absent, and
+// comes after it.
+.card[data-container-surface]:is(#{$card-separate}),
+.card:not([data-container-surface]):is(#{$card-separate}) {
+  background: transparent;
+}
+
+.card:is(#{$card-separate}) .card__media {
+  --_card-media-radius: var(--_card-radius);
+  border-color: var(--border-a20);
+}
+
+// A card is selected when selected is set, or when the Checkbox in its select
+// slot is checked; the card and its layer each read that on themselves. A
+// framed card draws a persistent primary border on its surface. A separate
+// placement has no frame: the media layer outlines its picture.
+.card[data-selected],
+.card:has(> .card__media-layer > .card__select :checked) {
+  border-color: var(--action-primary);
+}
+
+// ── The media layer ─────────────────────────────────────────────────────────
+// What stands over the picture: the select slot, the media tag, the Spinner
+// of a file still arriving, and the selected outline of a separate
+// placement. The layer is
+// anchored to .card__media, so it follows the picture in every placement;
+// without anchor positioning, or without a picture, it covers the card. It
+// takes no pointer; only the select slot does.
+.card__media-layer {
+  position: absolute;
+  inset: var(--dimension-0);
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+@supports (anchor-name: --card-media) and (anchor-scope: --card-media) {
+  .card {
+    anchor-scope: --card-media;
+  }
+
+  .card > .card__media {
+    anchor-name: --card-media;
+  }
+
+  .card > .card__media-layer {
+    position-anchor: --card-media;
+    inset:
+      anchor(top, var(--dimension-0))
+      anchor(right, var(--dimension-0))
+      anchor(bottom, var(--dimension-0))
+      anchor(left, var(--dimension-0));
+  }
+}
+
+.card:is(#{$card-separate}) > .card__media-layer {
+  border-radius: var(--_card-radius);
+}
+
+.card:is(#{$card-separate})[data-selected] > .card__media-layer::after,
+.card:is(#{$card-separate}) > .card__media-layer:has(> .card__select :checked)::after {
+  content: "";
+  position: absolute;
+  inset: var(--dimension-0);
+  border: var(--border-width-2) solid var(--action-primary);
+  border-radius: inherit;
+}
+
+// The select slot: the card's selection control, a floating Checkbox, at a
+// corner of the picture: top-start, as a file grid shows it, or bottom-end,
+// as a photo grid shows it. The Checkbox is its own 32 target and draws its
+// own surface, so the slot adds no plate.
+.card__select {
+  position: absolute;
+  inset-block-start: var(--spacing-12);
+  inset-inline-start: var(--spacing-12);
+  display: grid;
+  pointer-events: auto;
+  transition: opacity var(--enter-200);
+}
+
+.card[data-select-placement="bottom-end"] .card__select {
+  inset-block: auto var(--spacing-12);
+  inset-inline: auto var(--spacing-12);
+}
+
+// The media tag: one Tag at the picture's bottom start corner, such as a
+// video's length, the same inset as the select slot. It is the picture's
+// passive metadata, so it takes no pointer and never hides with the select
+// slot.
+.card__media-tag {
+  position: absolute;
+  inset-block-end: var(--spacing-12);
+  inset-inline: var(--spacing-12);
+  display: flex;
+  justify-content: flex-start;
+  min-inline-size: var(--dimension-0);
+  pointer-events: none;
+}
+
+// The card paints the media tag, a light plate over any picture in both
+// themes: the page's default surface under its default text in Light, the
+// inverse pair in Dark (nana, 2026-11-22). The Tag's surface, appearance and
+// emphasis do not repaint it.
+.card > .card__media-layer > .card__media-tag > .tag {
+  border-color: transparent;
+  background-color: light-dark(var(--background-default), var(--background-inverse));
+  color: light-dark(var(--foreground-default), var(--foreground-inverse));
+}
+
+// auto-hide: the slot waits for the pointer, keyboard focus or its own check.
+// Opacity keeps it in the tab order. Where nothing can hover it takes no touch
+// while hidden: a touch held on the card presses it instead.
+.card[data-select-visibility="auto-hide"]:where(:not([data-selected])) .card__select:where(:not(:has(:checked))) {
+  opacity: 0;
+  transition: opacity var(--exit-200);
+}
+
+@media (hover: hover) {
+  .card[data-select-visibility="auto-hide"]:hover .card__select {
+    opacity: 1;
+    transition: opacity var(--enter-200);
+  }
+}
+
+.card[data-select-visibility="auto-hide"] .card__select:has(:focus-visible) {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .card[data-select-visibility="auto-hide"]:where(:not([data-selected])) .card__select:where(:not(:has(:checked), :has(:focus-visible))) {
+    pointer-events: none;
+  }
+}
+
+// A selectable picture keeps the page's own long-press callout and text
+// selection out of the hold that selects it.
+.card[data-select-placement] > .card__media {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+// Feedback for a card a person acts on: clickArea="card" (its marked primary
+// action is the link or Button) or interactive (an action composition). The
+// card is never wrapped in a link: a link around the article gets no
+// accessible name. The nested action stays the keyboard activation path.
+@mixin interactive-card($state: "") {
+  n-card#{$state} > .card[data-action-feedback]:not([data-dragged]) {
+    @content;
+  }
+}
+
+@include interactive-card {
+  transition:
+    border-color var(--exit-200),
+    outline-color var(--exit-200),
+    background-color var(--exit-200),
+    box-shadow var(--exit-200);
+}
+
+@include interactive-card {
+  // Custom illustration media use the same fixed viewport as images and video.
+  &:where(:not([data-hover-effects]), [data-hover-effects~="media-zoom"]) > .card__media {
+    scale: 1;
+    clip-path: inset(0);
+    transition: scale var(--exit-200), clip-path var(--exit-200);
+  }
+
+  &:where([data-media-placement$="-inner"], [data-media-placement$="-separate"]):where(:not([data-hover-effects]), [data-hover-effects~="media-zoom"]) > .card__media {
+    clip-path: inset(0 round var(--_card-media-radius));
+  }
+
+  // A grayscale tone fades its colour with the zoom; the full list keeps
+  // both transitions on the one property.
+  &[data-media-tone="grayscale"]:where(:not([data-hover-effects]), [data-hover-effects~="media-zoom"]) > .card__media {
+    transition: scale var(--exit-200), clip-path var(--exit-200), filter var(--exit-200);
+  }
+
+  // An image or a video zooms its picture inside its own box (object-view-box),
+  // so its edge, corners and border hold still and only the picture moves.
+  // Other media, and browsers without object-view-box, scale their box under
+  // the crop above.
+  @supports (object-view-box: inset(0)) {
+    &:where(:not([data-hover-effects]), [data-hover-effects~="media-zoom"]) > .card__media:is(img, video) {
+      scale: 1;
+      clip-path: none;
+      object-view-box: inset(0);
+      transition: object-view-box var(--exit-200);
+    }
+
+    &[data-media-tone="grayscale"]:where(:not([data-hover-effects]), [data-hover-effects~="media-zoom"]) > .card__media:is(img, video) {
+      transition: object-view-box var(--exit-200), filter var(--exit-200);
+    }
+  }
+}
+
+@mixin card-feedback($pressed: false) {
+  $edge: var(--border-a60);
+  $shadow: var(--shadow-floating);
+  $timing: var(--enter-200);
+  @if $pressed {
+    $edge: var(--state-hover-border);
+    $shadow: none;
+    $timing: var(--enter-150);
+  }
+
+  transition:
+    border-color $timing,
+    outline-color $timing,
+    background-color $timing,
+    box-shadow $timing;
+
+  // A separate placement has no frame for the border or the shadow to draw on.
+  &:where([data-hover-effects~="border"]):where(:not(#{$card-separate})) {
+    // An inset outline covers the 1px edge of every surface without layout shift.
+    outline: var(--border-width-1) solid $edge;
+    outline-offset: var(--spacing-negative-1);
+  }
+
+  &:where(:not([data-hover-effects]), [data-hover-effects~="shadow"]):where(:not(#{$card-separate})) {
+    box-shadow: $shadow;
+  }
+
+  &:where(:not([data-hover-effects]), [data-hover-effects~="media-zoom"]) > .card__media {
+    @if $pressed {
+      scale: 1;
+      clip-path: inset(0);
+      transition: scale var(--enter-150), clip-path var(--enter-150);
+    } @else {
+      scale: var(--interaction-media-hover-scale);
+      // Inverse-scale cropping holds the image viewport fixed, including the
+      // content-facing edge; this is image geometry, not layout spacing.
+      clip-path: inset(calc(50% - 50% / var(--interaction-media-hover-scale)));
+      transition: scale var(--enter-200), clip-path var(--enter-200);
+    }
+  }
+
+  &:where([data-media-placement$="-inner"], [data-media-placement$="-separate"]):where(:not([data-hover-effects]), [data-hover-effects~="media-zoom"]) > .card__media {
+    @if $pressed {
+      clip-path: inset(0 round var(--_card-media-radius));
+    } @else {
+      // Keep the inset frame's corners fixed while its image scales beneath it.
+      clip-path: inset(calc(50% - 50% / var(--interaction-media-hover-scale)) round calc(var(--_card-media-radius) / var(--interaction-media-hover-scale)));
+    }
+  }
+
+  &[data-media-tone="grayscale"]:where(:not([data-hover-effects]), [data-hover-effects~="media-zoom"]) > .card__media {
+    transition: scale $timing, clip-path $timing, filter $timing;
+  }
+
+  // An image or a video zooms its picture, not its box: the inset view box
+  // shows the middle 1 / scale of the picture, so the edge never moves.
+  @supports (object-view-box: inset(0)) {
+    &:where(:not([data-hover-effects]), [data-hover-effects~="media-zoom"]) > .card__media:is(img, video) {
+      scale: 1;
+      clip-path: none;
+      @if $pressed {
+        object-view-box: inset(0);
+        transition: object-view-box var(--enter-150);
+      } @else {
+        object-view-box: inset(calc(50% - 50% / var(--interaction-media-hover-scale)));
+        transition: object-view-box var(--enter-200);
+      }
+    }
+
+    &[data-media-tone="grayscale"]:where(:not([data-hover-effects]), [data-hover-effects~="media-zoom"]) > .card__media:is(img, video) {
+      transition: object-view-box $timing, filter $timing;
+    }
+  }
+}
+
+@media (hover: hover) {
+  @include interactive-card(':where(:hover):not(:where([aria-disabled="true"], [data-disabled], [inert]))') {
+    @include card-feedback;
+  }
+
+  // Dark lift: a shadow alone barely separates dark surfaces, so the
+  // shadow effect also paints the Surface rule's raised rung while hovered:
+  // the next brighter Dark rung, and the resting rung in Light. The lift
+  // names only the card and the two surface attributes Container style's
+  // painted branch names, and comes after it, so it replaces only the
+  // automatic paint; authored state, brand, glass, and consumer backgrounds
+  // that out-specify the resting treatment still win. Press
+  // releases the lift together with the shadow. Elevated already rests on its
+  // floating rung, above the raised one, so its hover keeps that paint. A
+  // separate placement paints nothing, so it never lifts.
+  .card[data-container-surface][data-surface]:where(
+    n-card:hover:not(:active, [aria-disabled="true"], [data-disabled], [inert]) > .card[data-action-feedback]
+  ):where(:not([data-dragged], [data-container-surface="elevated"], #{$card-separate})):where(:not([data-hover-effects]), [data-hover-effects~="shadow"]) {
+    background-color: var(--nanaos-internal-surface-raised);
+  }
+}
+
+// Card text (nana, 2026-11-22): every card paints its own title and
+// description, whatever foreground the Text Composition gave them. The title
+// rests on dim1 and the description on dim3; while the card is hovered they
+// lift to default and dim2, on the card's feedback timing, so every card
+// reads the same and its words stand out under the pointer. The description
+// stops at dim2, one rung under the title's resting dim1, so the title leads
+// in both states (nana's eye, 2026-11-22); that dim2 is a deliberate
+// exception to the text rungs. Only the card's own text takes it: the
+// Text Composition standing in the card or in .card__content, and
+// .card__title / .card__description. A List, a Table or another component
+// inside keeps its own colors. Without a hovering pointer the text stays at
+// rest.
+@function card-text($part, $state: "") {
+  $card: ".card#{$state}";
+  $role: "body";
+  $class: ".card__description";
+  @if $part == "title" {
+    $role: "title";
+    $class: ".card__title";
+  }
+
+  @return '#{$card} > .typography-composition [data-composition-role="#{$role}"], #{$card} > .card__content > .typography-composition [data-composition-role="#{$role}"], #{$card} > .card__content > #{$class}';
+}
+
+$card-text-hover: ':hover:not(:is([aria-disabled="true"], [data-disabled], [inert]) > .card)';
+
+#{card-text("title")},
+#{card-text("description")} {
+  transition: color var(--exit-200);
+}
+
+#{card-text("title")} {
+  color: var(--foreground-dim1);
+}
+
+#{card-text("description")} {
+  color: var(--foreground-dim3);
+}
+
+@media (hover: hover) {
+  #{card-text("title", $card-text-hover)},
+  #{card-text("description", $card-text-hover)} {
+    transition: color var(--enter-200);
+  }
+
+  #{card-text("title", $card-text-hover)} {
+    color: var(--foreground-default);
+  }
+
+  #{card-text("description", $card-text-hover)} {
+    color: var(--foreground-dim2);
+  }
+}
+
+@include interactive-card(':where(:active):not(:where([aria-disabled="true"], [data-disabled], [inert]))') {
+  @include card-feedback($pressed: true);
+}
+
+// clickArea="card": the whole card is the primary action's target, so its
+// keyboard ring stands on the card's rounded edge while that action (or the
+// native control inside a host marked data-card-primary-action) has keyboard
+// focus, and the action draws none of its own: one ring round the area a
+// press follows (WCAG 2.4.7, 2.4.11). In forced colors the outline takes the
+// system colour like every other ring.
+.card[data-click-area="card"]:not([data-dragged]):has([data-card-primary-action]:focus-visible, [data-card-primary-action] :focus-visible) {
+  @include focus.focus-ring-when-keyboard {
+    outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset-2);
+  }
+}
+
+.card[data-click-area="card"]:not([data-dragged]) :is([data-card-primary-action], [data-card-primary-action] :is(a[href], button)):focus-visible {
+  // a11y-focus: delegated to the card's edge above, which draws the one ring.
+  outline: none;
+  // A Button paints its ring on ::before through this property.
+  --button-visual-outline: none;
+}
+
+// truncate="ellipsis": every line of the copy keeps to one line and ends in
+// an ellipsis before it would wrap (Scroll Edge text-ellipsis, as Hover Card,
+// List and Radio do). A tag row keeps its Tags on one line at their own width;
+// the last Tag shrinks and its label ends in the ellipsis, and what still does
+// not fit is clipped at the row's end. The clip margin keeps the
+// ascenders and descenders a trimmed Text Composition paints outside its line
+// box, and the whole text stays in the DOM for assistive technology. A Tag
+// ends its own label in the ellipsis once it may shrink.
+.card[data-truncate="ellipsis"] :where(
+  .typography-composition [data-composition-role]:not([data-composition-role="tag"]),
+  .card__title,
+  .card__description,
+  .card__body
+) {
+  @include scroll-edge.text-ellipsis;
+}
+
+.card[data-truncate="ellipsis"] .typography-composition__tag-row {
+  flex-wrap: nowrap;
+  justify-self: stretch;
+  min-inline-size: var(--dimension-0);
+  overflow: clip;
+  overflow-clip-margin: var(--spacing-4);
+}
+
+.card[data-truncate="ellipsis"] .typography-composition__tag-row > :where(*) {
+  flex: none;
+}
+
+.card[data-truncate="ellipsis"] .typography-composition__tag-row > :where(:last-child),
+.card[data-truncate="ellipsis"] .typography-composition__tag-row > n-tag:last-child > .tag {
+  flex: 0 1 auto;
+  min-inline-size: var(--dimension-0);
+}
+
+.card__media {
+  @include mediaFrame.media-frame-base;
+  --card-media-comfort-filter-light: brightness(1) contrast(1) saturate(1);
+  --card-media-comfort-filter-dark: brightness(0.72) contrast(0.92) saturate(0.8);
+
+  grid-column: 1 / -1;
+  aspect-ratio: var(--media-frame-ratio-16-9);
+  block-size: auto;
+  // --_card-media-tone-filter is the mediaTone runtime value; empty unless a
+  // tone is set, so it composes ahead of the theme's comfort filter.
+  filter: var(--_card-media-tone-filter,) var(--card-media-comfort-filter-light);
+  box-sizing: border-box;
+  border: 0 solid;
+  border-color: inherit;
+}
+
+// A photograph or video takes the comfort filter in Dark. The theme switch
+// is read on the element itself, so a nested theme scope flips it.
+.card__media:is(img, video) {
+  filter: var(--_card-media-tone-filter,) base.scheme-pair(var(--card-media-comfort-filter-light), var(--card-media-comfort-filter-dark));
+}
+
+// A video inside a media wrapper fills the frame the way a direct one does.
+.card__media > video {
+  display: block;
+  inline-size: var(--container-full);
+  block-size: var(--container-full);
+  object-fit: cover;
+}
+
+// Media tone: grayscale media rest grey, so a set of cards reads as one, and
+// a card regains its colour while hovered, focused within, or playing its
+// preview. grayscale(0) keeps the same filter list, so the colour fades in
+// instead of snapping.
+.card[data-media-tone="grayscale"] > .card__media {
+  --_card-media-tone-filter: grayscale(var(--interaction-media-rest-grayscale));
+  transition: filter var(--exit-200);
+}
+
+.card[data-media-tone="grayscale"]:is(:focus-within, [data-media-playing]) > .card__media {
+  --_card-media-tone-filter: grayscale(0);
+  transition: filter var(--enter-200);
+}
+
+@media (hover: hover) {
+  .card[data-media-tone="grayscale"]:hover > .card__media {
+    --_card-media-tone-filter: grayscale(0);
+    transition: filter var(--enter-200);
+  }
+}
+
+// clickArea="card": the whole card answers the pointer while it is available.
+:where(n-card:not([aria-disabled="true"], [data-disabled], [inert])) > .card[data-click-area="card"] {
+  cursor: pointer;
+}
+
+@media (forced-colors: active) {
+  .card__media:is(img, video) {
+    filter: none;
+  }
+}
+
+.card[data-media-ratio="16-9"] .card__media {
+  aspect-ratio: var(--media-frame-ratio-16-9);
+  block-size: auto;
+}
+
+.card[data-media-ratio="3-2"] .card__media {
+  aspect-ratio: var(--media-frame-ratio-3-2);
+  block-size: auto;
+}
+
+.card[data-media-ratio="1-1"] .card__media {
+  aspect-ratio: var(--media-frame-ratio-1-1);
+  block-size: auto;
+}
+
+.card[data-media-placement^="inline"] .card__media {
+  aspect-ratio: var(--media-frame-ratio-1-1);
+  block-size: auto;
+}
+
+// Inline media and the content beside them center on each other: the media
+// stays square and keeps the card's padding however tall the content grows.
+.card[data-media-placement^="inline"] {
+  align-items: center;
+}
+
+.card[data-media-placement="inline-start"] {
+  @include card-inline-start-flush-space(var(--spacing-16), var(--container-140));
+}
+
+.card[data-media-placement="inline-end"] {
+  @include card-inline-end-flush-space(var(--spacing-16), var(--container-140));
+}
+
+.card:is([data-media-placement="inline-start-inner"], [data-media-placement="inline-start-separate"]) {
+  @include card-inline-start-space(var(--spacing-16), var(--container-120));
+}
+
+.card:is([data-media-placement="inline-end-inner"], [data-media-placement="inline-end-separate"]) {
+  @include card-inline-end-space(var(--spacing-16), var(--container-120));
+}
+
+.card[data-media-placement="inline-start"] .card__media {
+  @include card-inline-start-flush-media(var(--container-140));
+}
+
+.card[data-media-placement="inline-end"] .card__media {
+  @include card-inline-end-flush-media(var(--container-140));
+}
+
+.card[data-media-border="auto"][data-media-placement="inline-start"] .card__media {
+  border-inline-end-width: var(--border-width-1);
+}
+
+.card[data-media-border="auto"][data-media-placement="inline-end"] .card__media {
+  border-inline-start-width: var(--border-width-1);
+}
+
+// Inner and separate media have no card edge beside them, so an auto border
+// runs round the whole media.
+.card[data-media-border="auto"]:is([data-media-placement$="-inner"], [data-media-placement$="-separate"]) .card__media {
+  border-width: var(--border-width-1);
+}
+
+.card[data-media-border="auto"][data-media-placement="top"] .card__media {
+  border-block-end-width: var(--border-width-1);
+}
+
+.card[data-media-border="auto"][data-media-placement="bottom"] .card__media {
+  border-block-start-width: var(--border-width-1);
+}
+
+.card:is([data-media-placement="inline-start-inner"], [data-media-placement="inline-start-separate"]) .card__media {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  inline-size: var(--container-full);
+  block-size: auto;
+  min-block-size: var(--dimension-0);
+}
+
+.card:is([data-media-placement="inline-end-inner"], [data-media-placement="inline-end-separate"]) .card__media {
+  grid-column: 4;
+  grid-row: 1;
+  align-self: center;
+  inline-size: var(--container-full);
+  block-size: auto;
+  min-block-size: var(--dimension-0);
+}
+
+.card:is([data-media-placement$="-inner"], [data-media-placement$="-separate"]) .card__media {
+  border-radius: var(--_card-media-radius);
+}
+
+// Stacked inner media share the content gutter, spanning the action rail when
+// present; the regular size grid owns all four outer insets. A stacked
+// separate media runs the card's whole width, and the copy stands one card
+// space from it, the gap every placement keeps between a picture and its
+// words (nana, 2026-11-22; it was half a space). DOM order owns top versus
+// bottom so reading order remains the same as visual order.
+.card:is([data-media-placement="top-inner"], [data-media-placement="bottom-inner"], #{$card-stacked-separate}):has(> .card__media) {
+  row-gap: var(--spacing-16);
+}
+
+.card {
+  @include size-context.branches($default: "16") using ($size) {
+    &:is([data-media-placement="top-inner"], [data-media-placement="bottom-inner"], #{$card-stacked-separate}):has(> .card__media) {
+      row-gap: card-space($size);
+    }
+  }
+}
+
+.card:is([data-media-placement="top-inner"], [data-media-placement="bottom-inner"]) > .card__media {
+  grid-column: 2 / -2;
+}
+
+.card:is(#{$card-stacked-separate}) > .card__media {
+  grid-column: 1 / -1;
+}
+
+.card[data-media-size="match-content"][data-media-placement^="inline"] .card__media {
+  block-size: var(--card-media-size, auto);
+}
+
+// ── Where the parts sit ────────────────────────────────────────────────────
+// The card's own rules set its tracks for each media placement, leading,
+// action placement and size (a :has() on the card is allowed there). The rules
+// for the parts below set the column each part takes. Columns never change
+// with size, so these rules stand outside the size branches; only the media's
+// own rules (above) restate a flush media's column with its size.
+//
+// They run from the general case to the specific one: every part, a list,
+// each inline media placement, a leading, the top action, the full media and,
+// at the end of the file, a leading beside a top action or a media. A later
+// rule never weighs less than an earlier one it takes over from: an inline
+// placement or an action placement only picks its case, so it sits in a
+// :where(), and each leading rule states its whole case. Read top to bottom,
+// the later rule wins for a card's own parts.
+.card > :not(.card__media) {
+  grid-column: 2;
+}
+
+.card > .card__list {
+  grid-column: 1 / -1;
+}
+
+// Beside an inline media the parts take the column next to it.
+.card:where([data-media-placement="inline-start"]) > :not(.card__media) {
+  grid-column: 3;
+}
+
+.card:where([data-media-placement="inline-start-inner"], [data-media-placement="inline-start-separate"]) > :not(.card__media) {
+  grid-column: 4;
+}
+
+.card:where([data-media-placement="inline-end"], [data-media-placement="inline-end-inner"], [data-media-placement="inline-end-separate"]) > :not(.card__media) {
+  grid-column: 2;
+}
+
+.card[data-media-placement^="inline"] > :where(
+  .card__content,
+  .typography-composition
+) {
+  min-inline-size: var(--dimension-0);
+}
+
+.card:has(> .card__leading) {
+  --_card-leading: present;
+
+  grid-template-columns:
+    var(--spacing-16)
+    var(--dimension-44)
+    var(--spacing-16)
+    minmax(var(--dimension-0), var(--track-1fr))
+    var(--spacing-16);
+}
+
+// A leading takes column 2, the content after it column 4, and every other
+// part runs from the leading's line to the content's end. The card says that
+// it holds a leading (--_card-leading, above), and the parts read it. A top
+// action or a media moves these lines: the leading rules at the end of the
+// file say where, after the action and media rules they take over from.
+@container style(--_card-leading: present) {
+  .card > :not(.card__media, .card__leading, .card__action) {
+    grid-column: 2 / 5;
+  }
+}
+
+.card > .card__leading {
+  grid-column: 2;
+}
+
+.card > .card__leading + :where(
+  .card__content,
+  .typography-composition
+) {
+  grid-column: 4;
+  min-inline-size: var(--dimension-0);
+}
+
+@include card-stacked-surface;
+
+// A content block that holds a list spans the card, so its rows run edge to
+// edge; beside a leading it drops to the row below the leading. A full media,
+// and a leading beside a top action or a media, keep it in their content
+// column (below).
+.card > .card__content:has(> .card__list) {
+  grid-column: 1 / -1;
+}
+
+// A content block that holds a list says so, and its other children and the
+// list's rows read it. Every content block says it, so a card nested
+// in a content block reads its own.
+.card > .card__content {
+  --_card-content-list: none;
+}
+
+.card > .card__content:has(> .card__list) {
+  --_card-content-list: present;
+}
+
+@container style(--_card-content-list: present) {
+  .card > .card__content > :not(.card__list) {
+    padding-inline-start: var(--spacing-16);
+    padding-inline-end: var(--spacing-16);
+  }
+
+  .card > .card__content .card__row {
+    padding-inline-start: var(--spacing-16);
+    padding-inline-end: var(--spacing-16);
+  }
+}
+
+.card:is(
+  [data-action-placement="top"],
+  [data-action-placement="both"]
+):not([data-media-placement^="inline"]) {
+  @include card-stack-action-space(var(--spacing-16));
+}
+
+// A top action takes the action track; with both, the footer spans the
+// content and the action tracks. The action placement only picks the case.
+.card:where(:is(
+  [data-action-placement="top"],
+  [data-action-placement="both"]
+):not([data-media-placement^="inline"])) > .card__action {
+  grid-column: 3;
+  align-self: start;
+  justify-self: end;
+  margin-block-start: var(--spacing-negative-8);
+  margin-inline-start: var(--spacing-0);
+  margin-inline-end: var(--spacing-0);
+  translate: var(--spacing-10) var(--spacing-0);
+  z-index: 1;
+}
+
+.card:where([data-action-placement="both"]:not([data-media-placement^="inline"])) > .card__footer,
+.card:where([data-action-placement="both"]:not([data-media-placement^="inline"])) > .card__actions {
+  grid-column: 2 / 4;
+}
+
+.card {
+  @include size-context.branches($default: "16") using ($size) {
+    $space: card-space($size);
+    $media: card-size($size, media);
+
+    &:is(
+      [data-action-placement="top"],
+      [data-action-placement="both"]
+    ):not([data-media-placement^="inline"]) {
+      @include card-stack-action-space($space);
+    }
+
+    &[data-media-placement="inline-start"] {
+      @include card-inline-start-flush-space($space, $media);
+    }
+
+    &[data-media-placement="inline-end"] {
+      @include card-inline-end-flush-space($space, $media);
+    }
+
+    &[data-media-placement="inline-start"] .card__media {
+      @include card-inline-start-flush-media($media);
+    }
+
+    &[data-media-placement="inline-end"] .card__media {
+      @include card-inline-end-flush-media($media);
+    }
+
+    &:is([data-media-placement="inline-start-inner"], [data-media-placement="inline-start-separate"]) {
+      @include card-inline-start-space($space, var(--container-120));
+    }
+
+    &:is([data-media-placement="inline-end-inner"], [data-media-placement="inline-end-separate"]) {
+      @include card-inline-end-space($space, var(--container-120));
+    }
+
+    > .card__list .card__row {
+      padding-inline-start: $space;
+      padding-inline-end: $space;
+    }
+
+    @container style(--_card-content-list: present) {
+      > .card__content > :not(.card__list),
+      > .card__content .card__row {
+        padding-inline-start: $space;
+        padding-inline-end: $space;
+      }
+    }
+
+    .card__leading {
+      inline-size: card-size($size, leading);
+      block-size: card-size($size, leading);
+    }
+
+    // The leading sits one padding from the content, as the card edge does.
+    &:has(> .card__leading) {
+      grid-template-columns:
+        $space
+        card-size($size, leading)
+        $space
+        minmax(var(--dimension-0), var(--track-1fr))
+        $space;
+    }
+  }
+}
+
+.card:is(
+  [data-action-placement="top"],
+  [data-action-placement="both"]
+)[data-media-placement="inline-start"] {
+  @include card-inline-start-action-space(var(--spacing-16), var(--container-140));
+}
+
+.card:is(
+  [data-action-placement="top"],
+  [data-action-placement="both"]
+)[data-media-placement="inline-end"] {
+  @include card-inline-end-action-space(var(--spacing-16), var(--container-140));
+}
+
+.card:is(
+  [data-action-placement="top"],
+  [data-action-placement="both"]
+):is([data-media-placement="inline-start-inner"], [data-media-placement="inline-start-separate"]) {
+  @include card-inline-start-inner-action-space(var(--spacing-16), var(--container-120));
+}
+
+.card:is(
+  [data-action-placement="top"],
+  [data-action-placement="both"]
+):is([data-media-placement="inline-end-inner"], [data-media-placement="inline-end-separate"]) {
+  @include card-inline-end-inner-action-space(var(--spacing-16), var(--container-120));
+}
+
+.card {
+  @include size-context.branches($default: "16") using ($size) {
+    $space: card-space($size);
+    $media: card-size($size, media);
+
+    &:is(
+      [data-action-placement="top"],
+      [data-action-placement="both"]
+    )[data-media-placement="inline-start"] {
+      @include card-inline-start-action-space($space, $media);
+    }
+
+    &:is(
+      [data-action-placement="top"],
+      [data-action-placement="both"]
+    )[data-media-placement="inline-end"] {
+      @include card-inline-end-action-space($space, $media);
+    }
+
+    &:is(
+      [data-action-placement="top"],
+      [data-action-placement="both"]
+    ):is([data-media-placement="inline-start-inner"], [data-media-placement="inline-start-separate"]) {
+      @include card-inline-start-inner-action-space($space, var(--container-120));
+    }
+
+    &:is(
+      [data-action-placement="top"],
+      [data-action-placement="both"]
+    ):is([data-media-placement="inline-end-inner"], [data-media-placement="inline-end-separate"]) {
+      @include card-inline-end-inner-action-space($space, var(--container-120));
+    }
+  }
+}
+
+// Inline media paired with a footer (or both): the media stays a strict 1:1
+// square (rail width is fixed, so the square cannot also stretch to a taller
+// card without becoming a rectangle). Spanning the content rows means the media
+// no longer forces a single tall row, and distributing the content rows with
+// space-between fills the card height — so a short content stack pins its footer
+// to the bottom (square = full height, no empty gap) while a taller stack still
+// keeps the square 1:1 with only the trailing rail strip below it.
+.card:is(
+  [data-action-placement="footer"],
+  [data-action-placement="both"]
+)[data-media-placement^="inline"] {
+  row-gap: var(--spacing-8);
+  align-content: space-between;
+}
+
+.card {
+  @include size-context.branches($default: "16") using ($size) {
+    &:is(
+      [data-action-placement="footer"],
+      [data-action-placement="both"]
+    )[data-media-placement^="inline"] {
+      row-gap: card-size($size, split-gap);
+    }
+  }
+}
+
+.card:is(
+  [data-action-placement="footer"],
+  [data-action-placement="both"]
+)[data-media-placement^="inline"] .card__media {
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+// Beside an inline media the top action centers on the content row, as the
+// media and the content center on each other.
+.card:is(
+  [data-action-placement="top"],
+  [data-action-placement="both"]
+)[data-media-placement^="inline"] > .card__action {
+  grid-row: 1;
+  align-self: center;
+  justify-self: end;
+  position: static;
+  padding-block-start: var(--spacing-0);
+  padding-block-end: var(--spacing-0);
+  margin-block-start: var(--spacing-0);
+  margin-inline-start: var(--spacing-0);
+  margin-inline-end: var(--spacing-0);
+  z-index: 1;
+}
+
+// Beside an inline media the footer's actions start on the content's edge, so
+// the copy and its actions read as one column next to the media.
+.card[data-media-placement^="inline"] > :where(.card__footer, .card__actions),
+.card[data-media-placement^="inline"] > .card__content > :where(.card__footer, .card__actions) {
+  justify-content: flex-start;
+}
+
+// The action and the footer beside an inline media: the action placement and
+// the media placement only pick the case.
+.card:where(:is(
+  [data-action-placement="top"],
+  [data-action-placement="both"]
+)[data-media-placement="inline-start"]) > .card__action {
+  grid-column: 4;
+}
+
+.card:where(:is(
+  [data-action-placement="top"],
+  [data-action-placement="both"]
+):is([data-media-placement="inline-start-inner"], [data-media-placement="inline-start-separate"])) > .card__action {
+  grid-column: 5;
+}
+
+.card:where(:is(
+  [data-action-placement="top"],
+  [data-action-placement="both"]
+):is(
+  [data-media-placement="inline-end"],
+  [data-media-placement="inline-end-inner"],
+  [data-media-placement="inline-end-separate"]
+)) > .card__action {
+  grid-column: 3;
+}
+
+.card:is(
+  [data-action-placement="top"],
+  [data-action-placement="both"]
+)[data-media-placement="inline-end"] .card__media,
+.card:is(
+  [data-action-placement="top"],
+  [data-action-placement="both"]
+):is([data-media-placement="inline-end-inner"], [data-media-placement="inline-end-separate"]) .card__media {
+  grid-column: 5;
+}
+
+.card:where([data-action-placement="both"][data-media-placement="inline-start"]) > .card__footer,
+.card:where([data-action-placement="both"][data-media-placement="inline-start"]) > .card__actions {
+  grid-column: 3 / 5;
+}
+
+.card:where([data-action-placement="both"]:is([data-media-placement="inline-start-inner"], [data-media-placement="inline-start-separate"])) > .card__footer,
+.card:where([data-action-placement="both"]:is([data-media-placement="inline-start-inner"], [data-media-placement="inline-start-separate"])) > .card__actions {
+  grid-column: 4 / 6;
+}
+
+.card:where([data-action-placement="both"]:is(
+  [data-media-placement="inline-end"],
+  [data-media-placement="inline-end-inner"],
+  [data-media-placement="inline-end-separate"]
+)) > .card__footer,
+.card:where([data-action-placement="both"]:is(
+  [data-media-placement="inline-end"],
+  [data-media-placement="inline-end-inner"],
+  [data-media-placement="inline-end-separate"]
+)) > .card__actions {
+  grid-column: 2 / 4;
+}
+
+.card:is(
+  [data-media-placement="top"],
+  [data-media-placement="bottom"]
+):has(> .card__media) {
+  @include card-full-media-space;
+}
+
+.card:is(
+  [data-media-placement="top"],
+  [data-media-placement="bottom"]
+):is(
+  [data-action-placement="top"],
+  [data-action-placement="both"]
+):has(> .card__media) {
+  @include card-full-media-action-space;
+}
+
+// A full media runs edge to edge, so the card's grid is the content (and the
+// action) only, and every other part takes the content column. The regions'
+// padding depends on size (below).
+@container style(--_card-media: present) {
+  .card:is(
+    [data-media-placement="top"],
+    [data-media-placement="bottom"]
+  ) > :not(.card__media, .card__action) {
+    grid-column: 1;
+  }
+
+  .card:is(
+    [data-media-placement="top"],
+    [data-media-placement="bottom"]
+  ):is(
+    [data-action-placement="top"],
+    [data-action-placement="both"]
+  ) > .card__action {
+    grid-column: 2;
+    align-self: start;
+    justify-self: end;
+    margin-block-start: var(--spacing-0);
+    margin-inline-start: var(--spacing-0);
+    margin-inline-end: var(--spacing-0);
+    translate: var(--spacing-0) var(--spacing-0);
+  }
+}
+
+.card {
+  @include size-context.branches($default: "16") using ($size) {
+    &:is(
+      [data-media-placement="top"],
+      [data-media-placement="bottom"]
+    ):has(> .card__media) {
+      @include card-full-media-space;
+    }
+
+    &:is(
+      [data-media-placement="top"],
+      [data-media-placement="bottom"]
+    ):is(
+      [data-action-placement="top"],
+      [data-action-placement="both"]
+    ):has(> .card__media) {
+      @include card-full-media-action-space;
+    }
+
+    @container style(--_card-media: present) {
+      &:is(
+        [data-media-placement="top"],
+        [data-media-placement="bottom"]
+      ) {
+        @include card-full-media-region-padding(card-space($size));
+      }
+    }
+  }
+}
+
+.card[data-dragged] {
+  // Keep movement feedback distinct without another shadow strength or layout shift.
+  outline: var(--border-width-1) solid var(--border-a60);
+  box-shadow: var(--shadow-floating);
+  cursor: grabbing;
+}
+
+.card[data-dragged] .card__drag-handle {
+  cursor: grabbing;
+}
+
+// Outer rhythm, root and copy type. The rhythm sits under every placement and
+// action rule above on specificity, so its place in the cascade is free.
+.card {
+  @include size-context.branches($default: "16") using ($size) {
+    @include card-stack-space(card-space($size));
+    @include card-density-rhythm(
+      card-size($size, content-gap),
+      card-size($size, footer-gap),
+      card-size($size, row-gap),
+      card-size($size, row-padding)
+    );
+    @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography"));
+
+    .card__description,
+    .card__body { @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography")); }
+    .card__title { @include meta.apply(meta.get-mixin("#{card-size($size, title)}-style", "typography")); }
+  }
+}
+
+// Leading beside the content with no media or a stacked media. Inline media
+// placements take no leading. Each placement keeps its media and action tracks
+// and gains a leading track and one card padding before the content, so the
+// leading never lands flush against the card edge or takes the action's
+// column. The leading grid without media or action is the size rules' own
+// (above).
+$card-leading-no-top-action: ':not([data-action-placement="top"], [data-action-placement="both"])';
+$card-leading-action: ':is([data-action-placement="top"], [data-action-placement="both"])';
+$card-leading-media: ':has(> .card__media):has(> .card__leading)';
+// The same fact for the rules that place the card's children: read from the
+// card through a style query, never a :has() on the card.
+$card-leading-media-query: "style(--_card-media: present) and style(--_card-leading: present)";
+$card-leading-stacked: ':is([data-media-placement="top"], [data-media-placement="bottom"])';
+
+.card {
+  @include size-context.branches($default: "16") using ($size) {
+    $space: card-space($size);
+    $lead: card-size($size, leading);
+    $content: minmax(var(--dimension-0), var(--track-1fr));
+    $action: var(--dimension-44);
+
+    &:is(:not(:has(> .card__media)), [data-media-placement="top-inner"], [data-media-placement="bottom-inner"], #{$card-stacked-separate}):has(> .card__leading)#{$card-leading-action} {
+      grid-template-columns: $space $lead $space $content $action $space;
+    }
+
+    // Beside a full media the card has no block padding, so the leading takes
+    // its top space as a margin. Beside a full media and a top action the
+    // leading's grid ends on the action track, so the parts keep the card's
+    // end space as padding.
+    @container #{$card-leading-media-query} {
+      &#{$card-leading-stacked} > .card__leading {
+        margin-block-start: $space;
+      }
+
+      &#{$card-leading-stacked}#{$card-leading-action} > :not(.card__media, .card__leading, .card__action) {
+        padding-inline-end: $space;
+      }
+    }
+
+    &#{$card-leading-stacked}#{$card-leading-media}#{$card-leading-no-top-action} {
+      grid-template-columns: $space $lead $space $content $space;
+    }
+
+    &#{$card-leading-stacked}#{$card-leading-media}#{$card-leading-action} {
+      grid-template-columns: $space $lead $space $content $action;
+    }
+  }
+}
+
+// The leading's columns beside a top action or a media. They do not change
+// with size. Each rule states its case (the leading, the media, the placement,
+// the action) in full, so it weighs at least as much as the placement, action
+// or full media rule it takes over from, and it comes after them.
+//
+// The arguments are the column of the leading, of the content after it, of the
+// action and of the media, and the span of every other part.
+@mixin card-leading-columns($lead, $content, $action: null, $media: null, $rest) {
+  > :not(.card__media, .card__leading, .card__action) {
+    grid-column: #{$rest};
+  }
+
+  > .card__leading {
+    grid-column: $lead;
+    align-self: start;
+  }
+
+  > .card__leading + :where(.card__content, .typography-composition) {
+    grid-column: $content;
+  }
+
+  @if $action {
+    > .card__action {
+      grid-column: $action;
+    }
+  }
+
+  @if $media {
+    > .card__media {
+      grid-column: #{$media};
+    }
+  }
+}
+
+// No media, or an inner stacked media, beside a top action: the action track
+// follows the content.
+@container style(--_card-leading: present) and style(--_card-media: none) {
+  .card#{$card-leading-action} {
+    @include card-leading-columns(2, 4, 5, null, "2 / 6");
+  }
+}
+
+@container style(--_card-leading: present) {
+  .card:is([data-media-placement="top-inner"], [data-media-placement="bottom-inner"], #{$card-stacked-separate})#{$card-leading-action} {
+    @include card-leading-columns(2, 4, 5, null, "2 / 6");
+  }
+}
+
+// A full media: the media spans the card, and the leading and the content
+// take the row below (or above) it.
+@container #{$card-leading-media-query} {
+  .card#{$card-leading-stacked}#{$card-leading-no-top-action} {
+    @include card-leading-columns(2, 4, null, "1 / -1", "2 / 5");
+  }
+
+  .card#{$card-leading-stacked}#{$card-leading-action} {
+    @include card-leading-columns(2, 4, 5, "1 / -1", "2 / -1");
+  }
+}
+
+// Separate placements: the inner placements' grids with no block padding. An
+// inline separate media and its copy stand on the card's edges. A stacked
+// separate media spans the card (above), and the outer tracks are the corner
+// radius it is drawn with (--_card-radius), so the copy, a leading and an
+// action stand in from the picture's edges by that radius and follow a
+// Content Layout's radius with it. Each rule restates its case's whole grid
+// and weighs at least as much as the inner, action or leading rule it takes
+// over from, and comes after it.
+.card {
+  @include size-context.branches($default: "16") using ($size) {
+    $space: card-space($size);
+    $lead: card-size($size, leading);
+    $content: minmax(var(--dimension-0), var(--track-1fr));
+    $action: var(--dimension-44);
+    $edge: var(--spacing-0);
+    $inset: var(--_card-radius);
+    $media: var(--card-media-size, var(--container-120));
+
+    &:is(#{$card-separate}) {
+      padding-block: $edge;
+    }
+
+    &:is(#{$card-stacked-separate}) {
+      grid-template-columns: $inset $content $inset;
+    }
+
+    &:is(#{$card-stacked-separate})#{$card-leading-action} {
+      grid-template-columns: $inset $content $action $inset;
+    }
+
+    &:is(#{$card-stacked-separate}):has(> .card__leading) {
+      grid-template-columns: $inset $lead $space $content $inset;
+    }
+
+    &:is(#{$card-stacked-separate}):has(> .card__leading)#{$card-leading-action} {
+      grid-template-columns: $inset $lead $space $content $action $inset;
+    }
+
+    &[data-media-placement="inline-start-separate"] {
+      grid-template-columns: $edge $media $space $content $edge;
+    }
+
+    &[data-media-placement="inline-start-separate"]#{$card-leading-action} {
+      grid-template-columns: $edge $media $space $content $action $edge;
+    }
+
+    &[data-media-placement="inline-end-separate"] {
+      grid-template-columns: $edge $content $space $media $edge;
+    }
+
+    &[data-media-placement="inline-end-separate"]#{$card-leading-action} {
+      grid-template-columns: $edge $content $action $space $media $edge;
+    }
+  }
+}
+
+// The top action beside a stacked separate media mirrors the copy (nana,
+// 2026-11-22): the title starts where the picture's corner ends, in from its
+// edge by the radius, and the action's drawn mark ends the same distance in
+// from the other edge. The mark is what lines up, not the 40 target round it:
+// the target's track already ends on that line, and the Button is drawn 13
+// past it (9 and 4 below), 8 for the target's room round its 24 glyph and 5
+// for the room a cross keeps inside the glyph. It stands on the copy's first
+// line: the box keeps no height, so the Button's middle stands on the box's
+// own line, set at the middle of a trimmed title line (half a cap height, 6
+// at the three card sizes), and the Button reaches over the copy's row above
+// and below. A framed card nudges its action into its padding instead; that
+// nudge is taken back here.
+.card:is(#{$card-stacked-separate}) > .card__action {
+  position: relative;
+  inset-inline-end: var(--spacing-negative-4);
+  align-self: start;
+  block-size: var(--dimension-0);
+  margin-block-start: var(--spacing-6);
+  margin-inline-end: var(--spacing-negative-9);
+  translate: var(--spacing-0) var(--spacing-0);
+}
+
+// media-loading: a file still arriving rests grey and still, whatever the
+// pointer does, and a 24 Spinner turns at its centre on a round 40 plate of
+// the page's default surface, the plate File Upload gives the Spinner on an
+// uploading tile one size up, so it reads over any picture; the card's words
+// say how far the file is. Last in the file, so it outlasts the media tone's hover colour.
+.card[data-media-loading] > .card__media,
+.card[data-media-loading]:is(:hover, :focus-within, [data-media-playing]) > .card__media {
+  --_card-media-tone-filter: grayscale(var(--interaction-media-rest-grayscale));
+}
+
+.card__media-spinner {
+  position: absolute;
+  inset: var(--dimension-0);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--dimension-40);
+  block-size: var(--dimension-40);
+  margin: auto;
+  border: var(--border-width-1) solid var(--border-a20);
+  border-radius: var(--border-radius-800);
+  background: var(--background-default);
+  color: var(--foreground-default);
+}

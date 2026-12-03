@@ -1,0 +1,38 @@
+import * as React from "react";
+export type GalleryLayout = "equal-width" | "equal-height" | "shared-row";
+export type GalleryColumns = "1" | "2" | "3" | "4" | "5";
+export type GalleryRowSizing = "fixed" | "fill";
+export type GalleryItemHeight = "240" | "320" | "480";
+export type GalleryGap = "8" | "12" | "16" | "24" | "32";
+export type GalleryAlignItems = "start" | "center" | "end" | "stretch";
+export type GalleryJustifyContent = "start" | "center" | "end";
+export type GalleryMediaTone = "color" | "grayscale";
+export type GalleryMediaPlayback = "none" | "hover";
+export type GalleryProps = React.HTMLAttributes<HTMLElement> & {
+    layout?: GalleryLayout;
+    columns?: GalleryColumns;
+    shares?: string;
+    rowSizing?: GalleryRowSizing;
+    itemHeight?: GalleryItemHeight;
+    gap?: GalleryGap;
+    alignItems?: GalleryAlignItems;
+    justifyContent?: GalleryJustifyContent;
+    mediaTone?: GalleryMediaTone;
+    mediaPlayback?: GalleryMediaPlayback;
+    label?: string;
+    description?: string;
+};
+export declare const Gallery: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLElement> & {
+    layout?: GalleryLayout;
+    columns?: GalleryColumns;
+    shares?: string;
+    rowSizing?: GalleryRowSizing;
+    itemHeight?: GalleryItemHeight;
+    gap?: GalleryGap;
+    alignItems?: GalleryAlignItems;
+    justifyContent?: GalleryJustifyContent;
+    mediaTone?: GalleryMediaTone;
+    mediaPlayback?: GalleryMediaPlayback;
+    label?: string;
+    description?: string;
+} & React.RefAttributes<HTMLElement>>;

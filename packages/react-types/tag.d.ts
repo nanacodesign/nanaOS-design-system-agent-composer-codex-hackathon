@@ -1,0 +1,30 @@
+import * as React from "react";
+export type TagSurface = "filled" | "outlined" | "inverse";
+export type TagAppearance = "neutral" | "brand" | "success" | "warning" | "error";
+export type TagEmphasis = "base" | "dim1" | "dim2" | "dim3";
+export type TagShape = "round" | "rectangle";
+export type TagSize = "12" | "14" | "16" | "18";
+export type TagProps = React.HTMLAttributes<HTMLElement> & {
+    slots?: string;
+    surface?: TagSurface;
+    appearance?: TagAppearance;
+    emphasis?: TagEmphasis;
+    shape?: TagShape;
+    size?: TagSize;
+    startIcon?: string;
+    startNumber?: string;
+    endIcon?: string;
+    endNumber?: string;
+};
+export declare const Tag: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLElement> & {
+    slots?: string;
+    surface?: TagSurface;
+    appearance?: TagAppearance;
+    emphasis?: TagEmphasis;
+    shape?: TagShape;
+    size?: TagSize;
+    startIcon?: string;
+    startNumber?: string;
+    endIcon?: string;
+    endNumber?: string;
+} & React.RefAttributes<HTMLElement>>;

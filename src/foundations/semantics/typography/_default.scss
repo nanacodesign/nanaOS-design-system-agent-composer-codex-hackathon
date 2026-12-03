@@ -1,0 +1,790 @@
+// =============================================================================
+// Typography Semantics — Composite typography styles
+//
+// ⚠️ ALL styles use longhand properties ONLY
+//    NEVER use font shorthand.
+//
+// Theme values are explicit per semantic role.
+//
+// Mixins are unprefixed inside this namespace — components call them as
+// `typography.body-16-style`, etc. The emitted utility classes still carry
+// the public `.typography-*` prefix.
+//
+// Role guide:
+// - Display: screen-level protagonist for page heroes and large empty states.
+// - Headline: message signpost for claims, summaries, and primary content.
+// - Title: object or region label for cards, items, panels, and lists.
+// - Body: supporting copy and readable details.
+// - Label: eyebrows, categories, compact metadata, and control labels.
+// - Mono: code, identifiers, and technical values.
+// Keep HTML heading levels semantic; these roles are visual.
+// =============================================================================
+
+@use "sass:meta";
+@use "../../base/mixins" as *;
+
+:root {
+  --typography-display-fluid-min: var(--font-size-28);
+  --typography-display-fluid-max: var(--font-size-64);
+  --typography-display-fluid-container-min: var(--font-fluid-container-320);
+  --typography-display-fluid-container-max: var(--font-fluid-container-960);
+  --typography-display-fluid-preferred: calc(var(--font-fluid-intercept-10) + var(--font-fluid-slope-5625));
+  // A fluid title leads like the role its size belongs to: Headline 28's 1.3 at
+  // the 28 floor, easing to Display's 1.1 at 64, so a phone title is not set
+  // at Display's tight 1.1.
+  --typography-display-fluid-line-height-min: calc(var(--typography-display-fluid-min) * var(--line-height-13));
+  --typography-display-fluid-line-height-max: calc(var(--typography-display-fluid-max) * var(--line-height-11));
+  --typography-display-fluid-line-height-preferred: calc(var(--font-fluid-line-height-intercept-194) + var(--font-fluid-line-height-slope-53125));
+}
+
+// Shared text-box treatment for Text Composition and form-owned text parts.
+// Keep this separate from semantic font utilities so consumers opt in by role.
+@mixin text-box-trim {
+  text-box: trim-both cap alphabetic;
+}
+
+// Increase emphasis without changing a text role's size, leading, or tracking.
+@mixin medium-weight {
+  font-weight: var(--font-weight-500);
+}
+
+// Internal helper so semantic classes and component mixins share the same source.
+// The irradiation compensation (lighter weight, wider tracking in Dark) rides
+// on the scheme switches in one declaration per axis, never on a
+// [data-theme="dark"] selector, so a nested theme scope compensates on its own.
+@mixin semantic-role(
+  $family,
+  $size,
+  $weight,
+  $line-height,
+  $dark-weight,
+  $letter-spacing: var(--letter-spacing-0),
+  $dark-letter-spacing: var(--letter-spacing-012)
+) {
+  @include typography-style(
+    $family,
+    $size,
+    scheme-pair($weight, $dark-weight),
+    $line-height,
+    scheme-pair($letter-spacing, $dark-letter-spacing)
+  );
+}
+
+// Label — one weight pair for every label size (500 in Light, 400 in Dark),
+// named once so a control that overrides its label's weight with a fallback
+// (Button's --button-font-weight) falls back to the label style's own pair.
+$label-weight: var(--font-weight-500);
+$label-dark-weight: var(--font-weight-400);
+
+/// The weight a label style declares, as one value: its Light and Dark weights
+/// joined by the scheme switches, as the label style writes it.
+@function label-weight() {
+  @return scheme-pair($label-weight, $label-dark-weight);
+}
+
+// Display — Extra bold in light, bold in dark, tight leading, shared tracking
+@mixin display-64-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-64),
+    var(--font-weight-800),
+    var(--line-height-11),
+    var(--font-weight-700),
+    var(--letter-spacing-negative-04),
+    var(--letter-spacing-negative-04)
+  );
+}
+
+@mixin display-56-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-56),
+    var(--font-weight-800),
+    var(--line-height-11),
+    var(--font-weight-700),
+    var(--letter-spacing-negative-04),
+    var(--letter-spacing-negative-04)
+  );
+}
+
+@mixin display-48-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-48),
+    var(--font-weight-800),
+    var(--line-height-11),
+    var(--font-weight-700),
+    var(--letter-spacing-negative-04),
+    var(--letter-spacing-negative-04)
+  );
+}
+
+// Headline — Extra bold in light, bold in dark, balanced leading; 20 and 16 step down to Bold / SemiBold
+@mixin headline-48-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-48),
+    var(--font-weight-800),
+    var(--line-height-13),
+    var(--font-weight-700),
+    var(--letter-spacing-negative-035),
+    var(--letter-spacing-negative-03)
+  );
+}
+
+@mixin headline-40-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-40),
+    var(--font-weight-800),
+    var(--line-height-13),
+    var(--font-weight-700),
+    var(--letter-spacing-negative-035),
+    var(--letter-spacing-negative-03)
+  );
+}
+
+@mixin headline-36-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-36),
+    var(--font-weight-800),
+    var(--line-height-13),
+    var(--font-weight-700),
+    var(--letter-spacing-negative-035),
+    var(--letter-spacing-negative-03)
+  );
+}
+
+@mixin headline-28-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-28),
+    var(--font-weight-800),
+    var(--line-height-13),
+    var(--font-weight-700),
+    var(--letter-spacing-negative-035),
+    var(--letter-spacing-negative-03)
+  );
+}
+
+@mixin headline-24-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-24),
+    var(--font-weight-800),
+    var(--line-height-13),
+    var(--font-weight-700),
+    var(--letter-spacing-negative-035),
+    var(--letter-spacing-negative-03)
+  );
+}
+
+@mixin headline-20-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-20),
+    var(--font-weight-700),
+    var(--line-height-13),
+    var(--font-weight-600),
+    var(--letter-spacing-negative-035),
+    var(--letter-spacing-negative-03)
+  );
+}
+
+@mixin headline-16-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-16),
+    var(--font-weight-700),
+    var(--line-height-13),
+    var(--font-weight-600),
+    var(--letter-spacing-negative-035),
+    var(--letter-spacing-negative-03)
+  );
+}
+
+// Title — one weight step under Headline at the same size: Bold 700 / Dark 600 at 24 and
+// above, SemiBold 600 at 20 and 22, Medium 500 below; leading 1.2 from 20 up; never tracked in
+@mixin title-36-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-36),
+    var(--font-weight-700),
+    var(--line-height-12),
+    var(--font-weight-600)
+  );
+}
+
+@mixin title-28-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-28),
+    var(--font-weight-700),
+    var(--line-height-12),
+    var(--font-weight-600)
+  );
+}
+
+@mixin title-24-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-24),
+    var(--font-weight-700),
+    var(--line-height-12),
+    var(--font-weight-600)
+  );
+}
+
+@mixin title-22-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-22),
+    var(--font-weight-600),
+    var(--line-height-12),
+    var(--font-weight-600)
+  );
+}
+
+@mixin title-20-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-20),
+    var(--font-weight-600),
+    var(--line-height-12),
+    var(--font-weight-600)
+  );
+}
+
+@mixin title-18-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-18),
+    var(--font-weight-500),
+    var(--line-height-16),
+    var(--font-weight-500)
+  );
+}
+
+@mixin title-16-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-16),
+    var(--font-weight-500),
+    var(--line-height-16),
+    var(--font-weight-500)
+  );
+}
+
+@mixin title-14-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-14),
+    var(--font-weight-500),
+    var(--line-height-16),
+    var(--font-weight-500)
+  );
+}
+
+// Body — Regular, relaxed leading
+@mixin body-20-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-20),
+    var(--font-weight-400),
+    var(--line-height-15),
+    var(--font-weight-400)
+  );
+}
+
+@mixin body-18-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-18),
+    var(--font-weight-400),
+    var(--line-height-15),
+    var(--font-weight-400)
+  );
+}
+
+@mixin body-16-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-16),
+    var(--font-weight-400),
+    var(--line-height-15),
+    var(--font-weight-400)
+  );
+}
+
+@mixin body-14-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-14),
+    var(--font-weight-400),
+    var(--line-height-15),
+    var(--font-weight-400)
+  );
+}
+
+@mixin body-12-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-12),
+    var(--font-weight-400),
+    var(--line-height-15),
+    var(--font-weight-400)
+  );
+}
+
+// Label — Medium weight
+@mixin label-24-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-24),
+    $label-weight,
+    var(--line-height-10),
+    $label-dark-weight
+  );
+}
+
+@mixin label-20-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-20),
+    $label-weight,
+    var(--line-height-10),
+    $label-dark-weight
+  );
+}
+
+@mixin label-18-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-18),
+    $label-weight,
+    var(--line-height-10),
+    $label-dark-weight
+  );
+}
+
+@mixin label-16-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-16),
+    $label-weight,
+    var(--line-height-10),
+    $label-dark-weight
+  );
+}
+
+@mixin label-14-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-14),
+    $label-weight,
+    var(--line-height-10),
+    $label-dark-weight
+  );
+}
+
+// Label, regular weight — editable input value text. See.
+@mixin label-14-style-400 {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-14),
+    var(--font-weight-400),
+    var(--line-height-10),
+    var(--font-weight-400)
+  );
+}
+
+// Editable values keep regular weight across the public control size ladder.
+@mixin label-16-style-400 {
+  @include semantic-role(var(--font-family-geist), var(--font-size-16), var(--font-weight-400), var(--line-height-10), var(--font-weight-400));
+}
+
+@mixin label-18-style-400 {
+  @include semantic-role(var(--font-family-geist), var(--font-size-18), var(--font-weight-400), var(--line-height-10), var(--font-weight-400));
+}
+
+@mixin label-12-style {
+  @include semantic-role(
+    var(--font-family-geist),
+    var(--font-size-12),
+    $label-weight,
+    var(--line-height-10),
+    $label-dark-weight
+  );
+}
+
+// Mono — compact metadata and code-oriented copy
+@mixin mono-20-style {
+  @include semantic-role(
+    var(--font-family-geist-mono),
+    var(--font-size-20),
+    var(--font-weight-400),
+    var(--line-height-16),
+    var(--font-weight-400)
+  );
+}
+
+@mixin mono-18-style {
+  @include semantic-role(
+    var(--font-family-geist-mono),
+    var(--font-size-18),
+    var(--font-weight-400),
+    var(--line-height-16),
+    var(--font-weight-400)
+  );
+}
+
+@mixin mono-16-style {
+  @include semantic-role(
+    var(--font-family-geist-mono),
+    var(--font-size-16),
+    var(--font-weight-400),
+    var(--line-height-16),
+    var(--font-weight-400)
+  );
+}
+
+@mixin mono-14-style {
+  @include semantic-role(
+    var(--font-family-geist-mono),
+    var(--font-size-14),
+    var(--font-weight-400),
+    var(--line-height-16),
+    var(--font-weight-400)
+  );
+}
+
+@mixin mono-12-style {
+  @include semantic-role(
+    var(--font-family-geist-mono),
+    var(--font-size-12),
+    var(--font-weight-500),
+    var(--line-height-12),
+    var(--font-weight-400)
+  );
+}
+
+@mixin mono-12-strong-style {
+  @include semantic-role(
+    var(--font-family-geist-mono),
+    var(--font-size-12),
+    var(--font-weight-600),
+    var(--line-height-12),
+    var(--font-weight-500)
+  );
+}
+
+// Inline — treatments for text-level elements inside a running text role.
+// Unlike the roles above they are not complete text styles: code,
+// link, strong, and emphasis keep the surrounding role's size and leading, so a
+// heading's code stays heading-sized. Superscript keeps 's fixed
+// Label-14 marker. They stay out of `$utilities`, whose classes are complete
+// composite typography tokens; CSS-only consumers reach them through the
+// `.inline-text-roles` scope class instead.
+// Block padding stays zero: inline padding does not grow the line box, so any
+// block padding paints past the line and chips on wrapped lines touch. Each
+// wrapped fragment closes as its own chip.
+// The fill is the contextual neutral leaf a Filled Tag paints: two rungs over
+// the nearest painted owner, so code on a dim1 Callout or blockquote keeps the
+// same lift it has on the page. Outside any owner it stays dim3.
+@mixin inline-code-style {
+  padding: var(--spacing-0) var(--spacing-6);
+  border-radius: var(--border-radius-4);
+  background: var(
+    --nanaos-internal-scheme-light,
+    var(--nanaos-internal-tag-levels-light, var(--nanaos-internal-tag-light, var(--background-dim2)))
+  ) var(
+    --nanaos-internal-scheme-dark,
+    var(--nanaos-internal-tag-levels-dark, var(--nanaos-internal-tag-dark, var(--background-dim2)))
+  );
+  font-family: var(--font-family-geist-mono);
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+// Underline geometry is font-relative so it scales with the inherited size.
+@mixin inline-link-style {
+  color: var(--action-primary);
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: none;
+  transition: color var(--enter-150);
+
+  &:hover {
+    color: var(--action-primary-hover);
+  }
+
+  // In a Brand scope, on the link or any ancestor, hover keeps the resting
+  // colour. There --action-primary-hover is the Brand's hover fill, which
+  // fails APCA Lc 60 as text on most seeds. :where() adds no
+  // specificity, so this rule wins only by coming after the plain hover, and
+  // outside a Brand scope the plain hover is unchanged.
+  &:hover:where(
+    [data-appearance="brand"],
+    [data-brand-color~="brand"],
+    :is([data-appearance="brand"], [data-brand-color~="brand"]) *
+  ) {
+    color: var(--brand-color-primary);
+  }
+}
+
+@mixin inline-strong-style {
+  font-weight: var(--font-weight-600);
+}
+
+@mixin inline-emphasis-style {
+  font-style: italic;
+}
+
+// Line height 0 keeps the raised marker out of the line box; with the Label-14
+// leading it grew a Body-16 line by 1.33px.
+@mixin inline-superscript-style {
+  @include label-14-style;
+
+  color: var(--foreground-dim1);
+  line-height: 0;
+}
+
+// Marks and atoms. A mark is part of the sentence: it flows, wraps,
+// keeps the surrounding size, and adds no block padding. An atom labels the
+// sentence from outside: one box kept shorter than the line (the Tag in text).
+// Every role below is a mark.
+
+// The superscript's mirror for formulas and indices.
+@mixin inline-subscript-style {
+  @include label-14-style;
+
+  color: var(--foreground-dim1);
+  line-height: 0;
+}
+
+// One key. A combo nests keys inside an outer `kbd` that stays unstyled. The
+// sans family and Medium weight set a key apart from the code chip's fill.
+@mixin inline-kbd-style {
+  padding: var(--spacing-0) var(--spacing-6);
+  border-radius: var(--border-radius-4);
+  background: var(--background-dim2);
+  font-family: inherit;
+  font-weight: var(--font-weight-500);
+  white-space: nowrap;
+}
+
+// Text marked for relevance: a search hit, quoted evidence, a changed word.
+@mixin inline-highlight-style {
+  padding: var(--spacing-0) var(--spacing-2);
+  border-radius: var(--border-radius-4);
+  background: var(--background-highlight);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+
+  @media (forced-colors: active) {
+    background: Mark;
+    color: MarkText;
+  }
+}
+
+// An annotated range inside text that may be editable: a suggestion, text its
+// author locked, a suggestion that overlaps it. The plane says there is a mark
+// and the line says which kind (an underline's style, or a box round locked
+// text), so the kind never depends on hue. No inline padding and no wrapper
+// box, so marking and unmarking never moves the text; the reader's current
+// mark takes the current plane and a heavier line.
+@mixin inline-range-mark-style($plane: var(--background-highlight), $line: dashed) {
+  border-radius: var(--border-radius-4);
+  background: $plane;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: $line;
+  text-decoration-color: var(--foreground-dim1);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+
+  @media (forced-colors: active) {
+    background: Mark;
+    color: MarkText;
+  }
+}
+
+@mixin inline-range-mark-current-style {
+  background: var(--background-highlight-current);
+  text-decoration-thickness: 0.16em;
+}
+
+// Locked text: a box round the range in place of an underline. An outline
+// takes no room and forced colours keep it, where a box-shadow would vanish.
+// The words get room inside the box at the sides: padding, given back by an
+// equal negative margin, so the text never moves. Each line of a wrapped range
+// gets its own box.
+@mixin inline-range-mark-box-style {
+  margin-inline-start: var(--spacing-negative-2);
+  margin-inline-end: var(--spacing-negative-2);
+  padding-inline-start: var(--spacing-2);
+  padding-inline-end: var(--spacing-2);
+  text-decoration-line: none;
+  outline: var(--border-width-1) solid var(--foreground-dim1);
+  outline-offset: var(--spacing-negative-1);
+}
+
+@mixin inline-range-mark-box-current-style {
+  outline-width: var(--border-width-2);
+}
+
+// A mark inside an underlined mark. The outer line is drawn under the inner
+// words too, and no element can remove a line its ancestor draws, so the inner
+// line sits below the outer one and both kinds read. A box does not reach
+// into the words inside it, so a mark inside locked text keeps its place.
+@mixin inline-range-mark-nested-style {
+  text-underline-offset: 0.5em;
+}
+
+// A term that has an explanation. `title` alone is hover-only, so a term that
+// must be explained also needs its expansion in the text or a Hover Card.
+@mixin inline-term-style {
+  font-style: normal;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  // a11y-contrast: decorative underline; the term keeps the surrounding ink.
+  text-decoration-color: var(--foreground-dim4);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+  cursor: help;
+}
+
+// A placeholder the reader replaces; inside code it keeps the mono family.
+@mixin inline-variable-style {
+  font-style: italic;
+}
+
+// dim1, not dim3: deleted words sit in body copy, which keeps the Body tier.
+@mixin inline-deletion-style {
+  color: var(--foreground-dim1);
+  text-decoration-line: line-through;
+  text-decoration-color: currentColor;
+}
+
+// Reads like strong; beside its deletion or in context it reads as an edit.
+@mixin inline-insertion-style {
+  text-decoration-line: none;
+  font-weight: var(--font-weight-600);
+}
+
+@mixin inline-figures-style {
+  font-variant-numeric: tabular-nums;
+}
+
+// Words not committed yet: live dictation, a streaming answer. No HTML element
+// carries it, so the scope class does not apply it.
+@mixin inline-pending-style {
+  color: var(--foreground-dim3);
+  font-style: italic;
+}
+
+// Running-text containers the scope class guards with.
+$inline-text-containers: "p, li, dt, dd, blockquote, figcaption, caption, td, th, h1, h2, h3, h4, h5, h6";
+
+// The element rules every inline-text scope applies inside its running-text
+// containers: `.inline-text-roles` and Content Layout prose. Only
+// unclassed elements take a role; a classed element belongs to its component
+// or author.
+@mixin inline-text-roles-rules {
+  code:not([class]) { @include inline-code-style; }
+  a:not([class]) { @include inline-link-style; }
+  strong:not([class]) { @include inline-strong-style; }
+  em:not([class]) { @include inline-emphasis-style; }
+  sup:not([class]) { @include inline-superscript-style; }
+  sub:not([class]) { @include inline-subscript-style; }
+
+  kbd:not([class], :has(kbd)) { @include inline-kbd-style; }
+
+  kbd:not([class]):has(kbd) {
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  kbd:not([class]) + kbd:not([class]) { margin-inline-start: var(--spacing-2); }
+
+  mark:not([class]) { @include inline-highlight-style; }
+  :is(abbr[title], dfn):not([class]) { @include inline-term-style; }
+  var:not([class]) { @include inline-variable-style; }
+  :is(del, s):not([class]) { @include inline-deletion-style; }
+  ins:not([class]) { @include inline-insertion-style; }
+  :is(data, time):not([class]) { @include inline-figures-style; }
+}
+
+// =============================================================================
+// Published `.typography-*` utility surface
+//
+// Single source of truth for the utility classes. Both compilation entries —
+// `src/index.scss` (dev bundle + catalog) and `src/_layers/tokens.scss` (the
+// published package, built by scripts/build-package.mjs) — emit them by
+// including `typography.utilities`, so neither list can drift from the other.
+// Before this map existed the two were hand-maintained and
+// `.typography-headline-20` shipped to the catalog but not to consumers.
+//
+// Each entry is `role: (variant, ...)`, where the variant is the suffix after
+// the role name. It is not a plain size axis: `"12-strong"` is a real weight
+// variant, so it is listed explicitly rather than derived from a role × size
+// loop. The variant must name an existing `<role>-<variant>-style` mixin above.
+//
+// Mixins with no public utility class stay out of the map on purpose —
+// `label-14-style-400` is component-only.
+//
+// Guarded bidirectionally against the built bundle by
+// scripts/lib/typography-utilities.mjs: a class in the map but missing from
+// the bundle fails the build, and so does a `.typography-*` class in the
+// bundle that the map does not declare.
+// =============================================================================
+$utilities: (
+  "display": ("64", "56", "48"),
+  "headline": ("48", "40", "36", "28", "24", "20", "16"),
+  "title": ("36", "28", "24", "22", "20", "18", "16", "14"),
+  "body": ("20", "18", "16", "14", "12"),
+  "label": ("24", "20", "18", "16", "14", "12"),
+  "mono": ("20", "18", "16", "14", "12", "12-strong"),
+);
+
+@mixin utilities {
+  @each $role, $variants in $utilities {
+    @each $variant in $variants {
+      .typography-#{$role}-#{$variant} {
+        @include meta.apply(meta.get-mixin("#{$role}-#{$variant}-style"));
+      }
+    }
+  }
+
+  // The public inline-text scope: CSS-only consumers put this class
+  // on a text container and its plain semantic elements take the inline
+  // roles. It sets no block layout; paragraph rhythm stays with Content Layout.
+  // The roles apply inside running-text containers in the scope, or on one
+  // that carries the class, so unclassed markup a component renders outside
+  // a sentence keeps its own styling.
+  .inline-text-roles:where(#{$inline-text-containers}),
+  .inline-text-roles :where(#{$inline-text-containers}) {
+    @include inline-text-roles-rules;
+  }
+
+  // Opt in on an outer box whose width is provided by layout, never on the
+  // title or an intrinsic shrink-to-fit box. This attribute does not own width.
+  [data-type-container="display"] {
+    container: nanaos-type / inline-size;
+  }
+
+  @supports (container-type: inline-size) and (font-size: 1cqi) {
+    @container nanaos-type (inline-size >= 0) {
+      :is(.typography-display-48, .typography-display-56, .typography-display-64)[data-type-scale="fluid-28-64"] {
+        font-size: clamp(var(--typography-display-fluid-min), var(--typography-display-fluid-preferred), var(--typography-display-fluid-max));
+        line-height: clamp(var(--typography-display-fluid-line-height-min), var(--typography-display-fluid-line-height-preferred), var(--typography-display-fluid-line-height-max));
+      }
+    }
+  }
+}

@@ -1,0 +1,584 @@
+{
+  "_generated": "Generated from src/components/tooltip/tooltip.recipe.ts. Do not edit by hand.",
+  "name": "Tooltip",
+  "slug": "tooltip",
+  "reconciliation": {
+    "signals": [
+      "tooltip",
+      "tool-tip",
+      "hint"
+    ]
+  },
+  "tag": "n-tooltip",
+  "description": "Non-interactive hint shown on hover or focus.",
+  "version": "2.3.0",
+  "source": "src/components/tooltip/tooltip.recipe.ts",
+  "summary": "Non-interactive hint with delayed opening, dismissal, anchored positioning, and visual axes.",
+  "props": [
+    {
+      "name": "slots",
+      "type": "string",
+      "default": "",
+      "description": "Space-separated popup content: label, start-icon, end-icon, end-shortcut. label keeps the complete text/default content and is required. Native start/end insertion slots supply the optional content; trigger is independent. Blank or omitted slots shows the authored start and end content as written."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Hover me",
+      "description": "Trigger button label."
+    },
+    {
+      "name": "content",
+      "type": "string",
+      "default": "Helpful context",
+      "description": "Tooltip text."
+    },
+    {
+      "name": "side",
+      "type": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ],
+      "default": "top",
+      "description": "Preferred tooltip side."
+    },
+    {
+      "name": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Popup typography and padding scale. An omitted size follows the nearest size context, else 16."
+    },
+    {
+      "name": "shape",
+      "type": [
+        "rectangle",
+        "round"
+      ],
+      "default": "round",
+      "description": "Popup corner treatment."
+    },
+    {
+      "name": "arrow",
+      "type": "boolean",
+      "default": true,
+      "description": "Show the arrow pointing toward the trigger. Set false to hide it while preserving popup spacing."
+    },
+    {
+      "name": "surface",
+      "type": [
+        "base",
+        "inverse",
+        "elevated",
+        "outlined"
+      ],
+      "default": "base",
+      "description": "Base is the default: fixed white with a quiet a20 edge in Light, fixed borderless dim3 in Dark, and no shadow. Elevated keeps the surrounding Surface tree's neutral background in Light and fixed dim3 in Dark, with the floating hairline and shadow. Inverse and outlined own their popup background and isolate child Surface depth. Filled shortcut Tags follow their painted context: Base uses dim2 in Light and dim5 in Dark. Unsupported surface values resolve to Base."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the tooltip is open."
+    },
+    {
+      "name": "delay",
+      "type": "string",
+      "default": "0",
+      "description": "Open delay in milliseconds."
+    },
+    {
+      "name": "closeDelay",
+      "type": "string",
+      "default": "100",
+      "description": "Close delay in milliseconds."
+    },
+    {
+      "name": "dismissOnPress",
+      "type": "boolean",
+      "default": false,
+      "description": "Immediately dismiss the hint when its trigger is pressed, without blocking the action. Prevent reopening during the same hover or focus visit. Useful for buttons that open menus."
+    }
+  ],
+  "contentSlots": {
+    "values": [
+      "label",
+      "start-icon",
+      "end-icon",
+      "end-shortcut"
+    ],
+    "defaults": [
+      "label"
+    ],
+    "required": [
+      "label"
+    ],
+    "exclusive": [
+      [
+        "end-icon",
+        "end-shortcut"
+      ]
+    ]
+  },
+  "variants": {
+    "state": [
+      "closed",
+      "open"
+    ],
+    "side": [
+      "top",
+      "right",
+      "bottom",
+      "left"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "shape": [
+      "rectangle",
+      "round"
+    ],
+    "surface": [
+      "base",
+      "inverse",
+      "elevated",
+      "outlined"
+    ]
+  },
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "popupTypography",
+    "relations": {
+      "cornerRadius": {
+        "kind": "semantic-token",
+        "family": "border-radius",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--border-radius-6",
+          "16": "--border-radius-8",
+          "18": "--border-radius-8"
+        },
+        "note": "Rectangle popup follows size 14/16/18 with radii 6/8/8. Round keeps its existing size-dependent radii."
+      },
+      "popupTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        }
+      },
+      "inlinePadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-12",
+          "16": "--spacing-16",
+          "18": "--spacing-20"
+        }
+      },
+      "blockPadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-6",
+          "16": "--spacing-8",
+          "18": "--spacing-10"
+        }
+      }
+    },
+    "invariants": {
+      "triggerTypography": "label-14-style",
+      "popupMaxWidth": "--container-240"
+    },
+    "context": {
+      "participates": true,
+      "boundary": "root",
+      "fallback": "16",
+      "governs": "the popup: text, padding and corner radius",
+      "markers": [
+        ".tooltip__popup--size-{size}"
+      ]
+    }
+  },
+  "defaults": {
+    "slots": "",
+    "label": "Hover me",
+    "content": "Helpful context",
+    "side": "top",
+    "size": "16",
+    "shape": "round",
+    "arrow": true,
+    "surface": "base",
+    "open": "false",
+    "delay": "0",
+    "closeDelay": "100"
+  },
+  "slots": [
+    {
+      "name": "default",
+      "description": "Optional non-interactive custom popup content, including structured text such as a Bulleted list. When present, it replaces the content prop inside .tooltip__content.",
+      "className": "tooltip__content",
+      "element": "div"
+    },
+    {
+      "name": "trigger",
+      "description": "Optional custom trigger that replaces the built-in button. It may be a focusable Button or a wrapper containing one; the trigger and its native button receive aria-describedby while the tooltip is visible.",
+      "className": "",
+      "element": "button"
+    },
+    {
+      "name": "start",
+      "description": "Optional leading content inside the popup, e.g. a decorative icon.",
+      "className": "tooltip__start",
+      "element": "span"
+    },
+    {
+      "name": "end",
+      "description": "Optional trailing content inside the popup, e.g. a shortcut tag.",
+      "className": "tooltip__end",
+      "element": "span"
+    }
+  ],
+  "previewGroupOrder": [
+    "Tooltip",
+    "Side",
+    "Size",
+    "Shape",
+    "Arrow",
+    "Surface",
+    "Slots"
+  ],
+  "tokens": {},
+  "previewCss": "\n.preview-table {\n  overflow: visible;\n}\n\n.data-table__preview-items,\n.data-table__preview-items {\n  justify-content: center;\n}\n  ",
+  "states": [
+    "closed",
+    "open",
+    "hover",
+    "focus-visible",
+    "starting",
+    "ending"
+  ],
+  "capabilities": {
+    "interaction": {
+      "nativeControl": "button",
+      "roles": [
+        "tooltip"
+      ],
+      "keyboard": [
+        "Tab",
+        "Escape",
+        "Enter",
+        "Space"
+      ],
+      "event": "tooltip-change",
+      "stateSync": [
+        "data-popup-open",
+        "data-open",
+        "data-side",
+        "data-starting-style",
+        "data-ending-style",
+        "aria-describedby"
+      ]
+    },
+    "overlay": {
+      "positioning": {
+        "strategy": "absolute",
+        "anchor": "trigger",
+        "placement": "top-center",
+        "matchWidth": false,
+        "firstFrame": "measure-before-open"
+      },
+      "modal": false
+    },
+    "motion": {
+      "enter": {
+        "hook": "presence-attr",
+        "semantic": "overlay-presence"
+      },
+      "exit": {
+        "hook": "presence-attr",
+        "semantic": "overlay-presence"
+      },
+      "reducedMotion": "instant"
+    }
+  },
+  "accessibility": {
+    "ariaRequirements": [
+      "Trigger is keyboard reachable and points to the popup through aria-describedby while visible.",
+      "Popup uses role='tooltip'.",
+      "Tooltip content is advisory only; essential task information must be visible outside it."
+    ],
+    "minTargetSize": "{target-size.semantic.32}",
+    "requiresFocusVisible": true,
+    "keyboard": {
+      "trigger.Tab": "Focus opens the tooltip after delay.",
+      "trigger.Escape": "Close the tooltip.",
+      "trigger.Enter": "With dismissOnPress, dismiss the hint immediately while preserving the trigger action.",
+      "trigger.Space": "With dismissOnPress, dismiss the hint immediately while preserving the trigger action."
+    }
+  },
+  "packageTypes": [
+    "TooltipChangeDetail",
+    "TooltipSide",
+    "TooltipSize",
+    "TooltipShape",
+    "TooltipSurface"
+  ],
+  "constraints": [
+    "slots selects popup accessories, never the trigger or individual roles inside the opaque default content. label is required. end-shortcut uses the existing end insertion slot. Consumer hidden state and popup lifecycle remain unchanged.",
+    "Tooltip content must be non-interactive. Use Popover for interactive floating content.",
+    "Tooltip appears on mouse or pen hover and on keyboard focus, not click-only. A touch never shows a hint: a tap's emulated hover has no leave, and the focus it places is pointer focus (html[data-focus-source=\"pointer\"]).",
+    "side is preferred: preserve it when its main axis fits, shift along the cross axis at viewport or overflow-clipping ancestor edges, and flip to the opposite side only when it has more visible main-axis space. Intersect the visible viewport with clipping ancestors' client boxes on each clipped axis, commit measured geometry before opening, and keep the arrow anchored to the trigger during shifts. Open hints track viewport, scroll, clipping ancestor size, anchor size, and content size changes; closed or disconnected hints release tracking.",
+    "arrow defaults to true. arrow=false omits the decorative arrow without changing side, shape, popup spacing, or hover/focus behavior. In HTML, use arrow=\"false\" to disable the default-true boolean; in React, pass arrow={false}.",
+    "dismissOnPress closes the hint immediately on trigger activation and cancels pending hover timers. A fresh pointer or keyboard visit can show it again; an expanded menu trigger suppresses the hint while its menu is open.",
+    "A custom trigger replaces the built-in button via slot='trigger'; it inherits hover/focus open and receives aria-describedby while visible. The slotted element may be a Button or one non-interactive wrapper around a focusable Button.",
+    "Tooltips start closed; examples never hardcode the open state.",
+    "Slot content is supplementary and non-interactive; decorative marks carry aria-hidden, and essential meaning stays in the tooltip text or default slot text.",
+    "Base is the default: popup and arrow paint fixed white with an a20 edge in Light and borderless dim3 in Dark, without shadow. Its Filled shortcuts use Light dim2 / Dark dim5. Its arrow joins the Light edge by one semantic pixel and keeps borderless alignment in Dark. Elevated keeps automatic neutral Light Surface paint. Both follow the ambient content color scheme, including OS defaults and nested theme boundaries, and retain Dark dim3 / dim5. Tooltip supports only base, inverse, elevated, and outlined; unsupported surface values resolve to Base. Inverse popup content resolves semantic colors in the opposite local color scheme while its popup and arrow retain the ambient scheme to avoid double inversion. Shortcut Tags retain their public Filled/Outlined behavior and readable foreground.",
+    "The default slot accepts non-interactive structured text such as the Content Blocks Bulleted list; use Popover instead when slotted content contains controls.",
+    ".tooltip__list composes compact command rows inside the default slot; use existing n-tag with class .tooltip__tag for shortcut pills instead of styling a new tag shape.",
+    "Components reference semantic tokens only — never primitives, no synthetic spacing calc()."
+  ],
+  "events": [
+    {
+      "name": "tooltip-change",
+      "detail": "{ open: boolean }",
+      "description": "Fires when the tooltip shows or hides."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "title": "Default",
+      "group": "Tooltip",
+      "props": {},
+      "html": "<n-tooltip label=\"Hover me\"><span>Hello, world</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip label=\"Hover me\"><span>Hello, world</span></n-tooltip>"
+    },
+    {
+      "id": "side-top",
+      "title": "Top",
+      "previewLabel": "*side=top",
+      "group": "Side",
+      "props": {
+        "side": "top"
+      },
+      "html": "<n-tooltip side=\"top\" label=\"Top\"><span>Tooltip on top</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip side=\"top\" label=\"Top\"><span>Tooltip on top</span></n-tooltip>"
+    },
+    {
+      "id": "side-right",
+      "title": "Right",
+      "previewLabel": "side=right",
+      "group": "Side",
+      "props": {
+        "side": "right"
+      },
+      "html": "<n-tooltip side=\"right\" label=\"Right\"><span>Tooltip on right</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip side=\"right\" label=\"Right\"><span>Tooltip on right</span></n-tooltip>"
+    },
+    {
+      "id": "side-bottom",
+      "title": "Bottom",
+      "previewLabel": "side=bottom",
+      "group": "Side",
+      "props": {
+        "side": "bottom"
+      },
+      "html": "<n-tooltip side=\"bottom\" label=\"Bottom\"><span>Tooltip on bottom</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip side=\"bottom\" label=\"Bottom\"><span>Tooltip on bottom</span></n-tooltip>"
+    },
+    {
+      "id": "side-left",
+      "title": "Left",
+      "previewLabel": "side=left",
+      "group": "Side",
+      "props": {
+        "side": "left"
+      },
+      "html": "<n-tooltip side=\"left\" label=\"Left\"><span>Tooltip on left</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip side=\"left\" label=\"Left\"><span>Tooltip on left</span></n-tooltip>"
+    },
+    {
+      "id": "size-14",
+      "title": "14",
+      "previewLabel": "size=14",
+      "group": "Size",
+      "props": {
+        "size": "14"
+      },
+      "html": "<n-tooltip size=\"14\" label=\"Size 14\"><span>Body 14 tooltip</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip size=\"14\" label=\"Size 14\"><span>Body 14 tooltip</span></n-tooltip>"
+    },
+    {
+      "id": "size-16",
+      "title": "16",
+      "previewLabel": "*size=16",
+      "group": "Size",
+      "props": {
+        "size": "16"
+      },
+      "html": "<n-tooltip size=\"16\" label=\"Size 16\"><span>Body 16 tooltip</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip size=\"16\" label=\"Size 16\"><span>Body 16 tooltip</span></n-tooltip>"
+    },
+    {
+      "id": "size-18",
+      "title": "18",
+      "previewLabel": "size=18",
+      "group": "Size",
+      "props": {
+        "size": "18"
+      },
+      "html": "<n-tooltip size=\"18\" label=\"Size 18\"><span>Body 18 tooltip</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip size=\"18\" label=\"Size 18\"><span>Body 18 tooltip</span></n-tooltip>"
+    },
+    {
+      "id": "shape-rectangle",
+      "title": "Rectangle",
+      "previewLabel": "shape=rectangle",
+      "group": "Shape",
+      "props": {
+        "shape": "rectangle"
+      },
+      "html": "<n-tooltip shape=\"rectangle\" label=\"Rectangle\"><span>Rectangular tooltip</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip shape=\"rectangle\" label=\"Rectangle\"><span>Rectangular tooltip</span></n-tooltip>"
+    },
+    {
+      "id": "shape-round",
+      "title": "Round",
+      "previewLabel": "*shape=round",
+      "group": "Shape",
+      "props": {
+        "shape": "round"
+      },
+      "html": "<n-tooltip shape=\"round\" label=\"Round\"><span>Pill-shaped tooltip</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip shape=\"round\" label=\"Round\"><span>Pill-shaped tooltip</span></n-tooltip>"
+    },
+    {
+      "id": "arrow-true",
+      "title": "true",
+      "previewLabel": "*arrow=true",
+      "group": "Arrow",
+      "props": {
+        "arrow": "true"
+      },
+      "html": "<n-tooltip arrow=\"true\" label=\"With arrow\"><span>Tooltip with an arrow</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip arrow=\"true\" label=\"With arrow\"><span>Tooltip with an arrow</span></n-tooltip>"
+    },
+    {
+      "id": "arrow-false",
+      "title": "false",
+      "previewLabel": "arrow=false",
+      "group": "Arrow",
+      "props": {
+        "arrow": "false"
+      },
+      "html": "<n-tooltip arrow=\"false\" label=\"Without arrow\"><span>Tooltip without an arrow</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip arrow=\"false\" label=\"Without arrow\"><span>Tooltip without an arrow</span></n-tooltip>"
+    },
+    {
+      "id": "surface-base",
+      "title": "Base",
+      "previewLabel": "*surface=base",
+      "group": "Surface",
+      "props": {
+        "surface": "base"
+      },
+      "html": "<n-tooltip surface=\"base\" label=\"Base\"><span>Base tooltip</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip surface=\"base\" label=\"Base\"><span>Base tooltip</span></n-tooltip>"
+    },
+    {
+      "id": "surface-inverse",
+      "title": "Inverse",
+      "previewLabel": "surface=inverse",
+      "group": "Surface",
+      "props": {
+        "surface": "inverse"
+      },
+      "html": "<n-tooltip surface=\"inverse\" label=\"Inverse\"><span>Inverse tooltip</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip surface=\"inverse\" label=\"Inverse\"><span>Inverse tooltip</span></n-tooltip>"
+    },
+    {
+      "id": "surface-elevated",
+      "title": "Elevated",
+      "previewLabel": "surface=elevated",
+      "group": "Surface",
+      "props": {
+        "surface": "elevated"
+      },
+      "html": "<n-tooltip surface=\"elevated\" label=\"Elevated\"><span>Elevated tooltip</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip surface=\"elevated\" label=\"Elevated\"><span>Elevated tooltip</span></n-tooltip>"
+    },
+    {
+      "id": "surface-outlined",
+      "title": "Outlined",
+      "previewLabel": "surface=outlined",
+      "group": "Surface",
+      "props": {
+        "surface": "outlined"
+      },
+      "html": "<n-tooltip surface=\"outlined\" label=\"Outlined\"><span>Outlined tooltip</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip surface=\"outlined\" label=\"Outlined\"><span>Outlined tooltip</span></n-tooltip>"
+    },
+    {
+      "id": "slot-start",
+      "title": "Start",
+      "previewLabel": "slot=start",
+      "group": "Slots",
+      "props": {},
+      "html": "<n-tooltip label=\"Favorite\"><span slot=\"start\" class=\"icon icon--symbol\" aria-hidden=\"true\">star</span><span>Starred shortcut</span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip label=\"Favorite\"><span slot=\"start\" class=\"icon icon--symbol\" aria-hidden=\"true\">star</span><span>Starred shortcut</span></n-tooltip>"
+    },
+    {
+      "id": "slot-end",
+      "title": "End",
+      "previewLabel": "slot=end",
+      "group": "Slots",
+      "props": {},
+      "html": "<n-tooltip label=\"Search\"><span>Search commands</span><n-tag slot=\"end\" surface=\"filled\" size=\"14\" shape=\"rectangle\">⌘K</n-tag></n-tooltip>",
+      "webComponentHtml": "<n-tooltip label=\"Search\"><span>Search commands</span><n-tag slot=\"end\" surface=\"filled\" size=\"14\" shape=\"rectangle\">⌘K</n-tag></n-tooltip>"
+    },
+    {
+      "id": "command-list",
+      "title": "Command list",
+      "previewLabel": "tooltip__list",
+      "group": "Slots",
+      "props": {},
+      "html": "<n-tooltip label=\"Resize\" side=\"right\"><span class=\"tooltip__list\"><span class=\"tooltip__row\"><span class=\"tooltip__label\">Close</span><n-tag class=\"tooltip__tag\" surface=\"filled\" size=\"14\" shape=\"rectangle\">Click or ⌘\\</n-tag></span><span class=\"tooltip__row\"><span class=\"tooltip__label\">Resize</span><span class=\"tooltip__value\">Drag</span></span></span></n-tooltip>",
+      "webComponentHtml": "<n-tooltip label=\"Resize\" side=\"right\"><span class=\"tooltip__list\"><span class=\"tooltip__row\"><span class=\"tooltip__label\">Close</span><n-tag class=\"tooltip__tag\" surface=\"filled\" size=\"14\" shape=\"rectangle\">Click or ⌘\\</n-tag></span><span class=\"tooltip__row\"><span class=\"tooltip__label\">Resize</span><span class=\"tooltip__value\">Drag</span></span></span></n-tooltip>"
+    },
+    {
+      "id": "slot-trigger",
+      "title": "Custom trigger",
+      "previewLabel": "slot=trigger",
+      "group": "Slots",
+      "props": {},
+      "html": "<n-tooltip><span>Saved to your library</span><button slot=\"trigger\" class=\"button button--outlined button--14\" type=\"button\"><span class=\"button__label\">Saved</span></button></n-tooltip>",
+      "webComponentHtml": "<n-tooltip><span>Saved to your library</span><button slot=\"trigger\" class=\"button button--outlined button--14\" type=\"button\"><span class=\"button__label\">Saved</span></button></n-tooltip>"
+    },
+    {
+      "id": "slots-icon-shortcut",
+      "title": "Icon and shortcut",
+      "previewLabel": "label start-icon end-shortcut",
+      "previewCustomElement": true,
+      "group": "Slots",
+      "props": {
+        "slots": "label start-icon end-shortcut"
+      },
+      "html": "<n-tooltip slots=\"label start-icon end-shortcut\" label=\"Save\" content=\"Save changes\"><span slot=\"start\" class=\"icon\" data-content-slot=\"start-icon\" aria-hidden=\"true\">save</span><n-tag slot=\"end\" data-content-slot=\"end-shortcut\" size=\"14\">⌘S</n-tag></n-tooltip>",
+      "webComponentHtml": "<n-tooltip slots=\"label start-icon end-shortcut\" label=\"Save\" content=\"Save changes\"><span slot=\"start\" class=\"icon\" data-content-slot=\"start-icon\" aria-hidden=\"true\">save</span><n-tag slot=\"end\" data-content-slot=\"end-shortcut\" size=\"14\">⌘S</n-tag></n-tooltip>"
+    }
+  ]
+}

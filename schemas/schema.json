@@ -1,0 +1,452 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$description": "JSON Schema for nanaOS Design Token validation. AI agents: use this to validate token references.",
+  "type": "object",
+  "definitions": {
+    "color-token": {
+      "type": "object",
+      "required": [
+        "$type",
+        "$value"
+      ],
+      "properties": {
+        "$type": {
+          "const": "color"
+        },
+        "$value": {
+          "description": "A color value/reference, or a light/dark semantic pair",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "light",
+                "dark"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "light": {
+                  "type": "string"
+                },
+                "dark": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "$description": {
+          "type": "string"
+        },
+        "$extensions": {
+          "type": "object",
+          "properties": {
+            "intent": {
+              "type": "string"
+            },
+            "usage": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "constraints": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "accessibility": {
+              "type": "object"
+            },
+            "brandSemantic": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "systemToken",
+                "brandCode"
+              ],
+              "properties": {
+                "systemToken": {
+                  "type": "string",
+                  "pattern": "^--[a-z][a-z0-9-]*$"
+                },
+                "brandCode": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*$"
+                }
+              }
+            },
+            "brandScope": {
+              "type": "object",
+              "description": "Values this role takes at each Brand/System scope boundary. $value remains the :root default; value/light/dark retain the preferred Brand mapping for older readers.",
+              "additionalProperties": false,
+              "required": [
+                "attribute",
+                "values",
+                "value",
+                "light",
+                "dark"
+              ],
+              "properties": {
+                "attribute": {
+                  "const": "data-brand-color"
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "brand",
+                      "system"
+                    ]
+                  }
+                },
+                "value": {
+                  "enum": [
+                    "brand",
+                    "system"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                },
+                "light": {
+                  "type": "string"
+                },
+                "dark": {
+                  "type": "string"
+                },
+                "mappings": {
+                  "type": "object",
+                  "propertyNames": {
+                    "enum": [
+                      "brand",
+                      "system"
+                    ]
+                  },
+                  "additionalProperties": {
+                    "type": "object",
+                    "required": [
+                      "light",
+                      "dark"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "light": {
+                        "type": "string"
+                      },
+                      "dark": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "paint": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "properties",
+                "mode",
+                "state",
+                "interaction",
+                "legalBackgrounds",
+                "onColor",
+                "measuredTier"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "solid",
+                    "ink",
+                    "tone",
+                    "feedback"
+                  ]
+                },
+                "properties": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "background-color",
+                      "color",
+                      "border-color",
+                      "fill",
+                      "stroke"
+                    ]
+                  }
+                },
+                "mode": {
+                  "enum": [
+                    "solid"
+                  ]
+                },
+                "state": {
+                  "type": "string"
+                },
+                "interaction": {
+                  "enum": [
+                    "identity",
+                    "identity-state"
+                  ]
+                },
+                "legalBackgrounds": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "onColor": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "token",
+                    "required",
+                    "composed"
+                  ],
+                  "properties": {
+                    "token": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "composed": {
+                      "type": "boolean"
+                    },
+                    "byTheme": {
+                      "type": "object",
+                      "required": [
+                        "light",
+                        "dark"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "light": {
+                          "type": "string"
+                        },
+                        "dark": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "measuredTier": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "apca",
+                    "wcag"
+                  ],
+                  "properties": {
+                    "name": {
+                      "enum": [
+                        "body",
+                        "large",
+                        "ui"
+                      ]
+                    },
+                    "apca": {
+                      "type": "number"
+                    },
+                    "wcag": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "edgeTier": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "apca",
+                    "wcag"
+                  ],
+                  "properties": {
+                    "name": {
+                      "const": "ui"
+                    },
+                    "apca": {
+                      "type": "number"
+                    },
+                    "wcag": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "allOf": [
+                {
+                  "properties": {
+                    "properties": {
+                      "type": "array",
+                      "minItems": 1
+                    },
+                    "legalBackgrounds": {
+                      "type": "array",
+                      "minItems": 1
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "kind": {
+                        "const": "solid"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "mode": {
+                        "const": "solid"
+                      },
+                      "onColor": {
+                        "type": "object",
+                        "properties": {
+                          "token": {
+                            "type": "string"
+                          },
+                          "required": {
+                            "const": true
+                          },
+                          "composed": {
+                            "const": false
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "tone",
+                          "feedback"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "mode": {
+                        "const": "solid"
+                      },
+                      "onColor": {
+                        "type": "object",
+                        "properties": {
+                          "token": {
+                            "type": "string"
+                          },
+                          "required": {
+                            "const": true
+                          },
+                          "composed": {
+                            "const": false
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "kind": {
+                        "const": "ink"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "mode": {
+                        "const": "solid"
+                      },
+                      "onColor": {
+                        "type": "object",
+                        "properties": {
+                          "token": {
+                            "type": "null"
+                          },
+                          "required": {
+                            "const": false
+                          },
+                          "composed": {
+                            "const": false
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "dimension-token": {
+      "type": "object",
+      "required": [
+        "$type",
+        "$value"
+      ],
+      "properties": {
+        "$type": {
+          "const": "dimension"
+        },
+        "$value": {
+          "type": "string"
+        },
+        "$description": {
+          "type": "string"
+        }
+      }
+    },
+    "font-family-token": {
+      "type": "object",
+      "required": [
+        "$type",
+        "$value"
+      ],
+      "properties": {
+        "$type": {
+          "const": "fontFamily"
+        },
+        "$value": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "validation-rules": {
+    "primitive-not-in-components": {
+      "description": "Component SCSS files must not reference primitive token names",
+      "forbidden-patterns": [
+        "--neutral-",
+        "--blue-",
+        "--red-",
+        "--green-",
+        "--yellow-",
+        "--pink-",
+        "--white",
+        "--black"
+      ]
+    }
+  }
+}

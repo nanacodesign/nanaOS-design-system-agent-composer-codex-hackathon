@@ -1,0 +1,615 @@
+{
+  "_generated": "Generated from src/components/select/select.recipe.ts. Do not edit by hand.",
+  "name": "Select",
+  "tag": "n-select",
+  "description": "Button-triggered listbox for selecting one predefined value.",
+  "version": "3.0.0",
+  "props": [
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Base text size; padding and internal spacing grow with the selected size. An omitted size follows the nearest size context, else 16."
+    },
+    {
+      "name": "surface",
+      "attribute": "surface",
+      "type": [
+        "outlined",
+        "elevated",
+        "transparent"
+      ],
+      "default": "outlined",
+      "description": "Listbox surface. Outlined is the Select default; elevated adds a soft shadow and transparent removes the popup frame."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "Choose a fruit",
+      "description": "Visible field label."
+    },
+    {
+      "name": "ariaLabel",
+      "attribute": "aria-label",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name for the trigger and listbox when the visible label is blank. Set with aria-label in HTML."
+    },
+    {
+      "name": "items",
+      "attribute": "items",
+      "type": "string",
+      "default": "Apple:apple|Banana:banana|Orange:orange|Mango:mango",
+      "description": "Pipe-separated label:value items. Simple HTML fallback; breaks on labels/values containing ':' or '|' — use options for those."
+    },
+    {
+      "name": "options",
+      "attribute": "options",
+      "type": "Array<{ label: string; value?: string; disabled?: boolean }>",
+      "default": [],
+      "description": "Structured options for framework consumers — React passes an array, HTML can pass a JSON string. When non-empty it takes precedence over items. Each option's value defaults to a slug of its label; disabled adds it to the disabled set."
+    },
+    {
+      "name": "placeholder",
+      "attribute": "placeholder",
+      "type": "string",
+      "default": "Select an option",
+      "description": "Placeholder text when no value is selected."
+    },
+    {
+      "name": "value",
+      "attribute": "value",
+      "type": "string",
+      "default": "",
+      "description": "Selected item value."
+    },
+    {
+      "name": "defaultValue",
+      "attribute": "default-value",
+      "type": "string",
+      "default": "",
+      "description": "Initial selected value or label. The matching option carries data-default."
+    },
+    {
+      "name": "name",
+      "attribute": "name",
+      "type": "string",
+      "default": "",
+      "description": "Form field name. The value submits under it through the native select inside the host: the one the author wrote there, or the one the component renders. An authored select's own name is used when this is blank."
+    },
+    {
+      "name": "required",
+      "attribute": "required",
+      "type": "boolean",
+      "default": false,
+      "description": "Require a choice before the form submits. Forwarded to the native select inside, so the form's own validation blocks the submission; the Select then shows the browser's message as its supporting text, marks the trigger invalid and takes focus when it is the first invalid control. An authored select's required attribute turns it on."
+    },
+    {
+      "name": "description",
+      "attribute": "description",
+      "type": "string",
+      "default": "",
+      "description": "Optional help that describes the choice. Rendered below the label and before the trigger, and connected as the trigger's accessible description. Blank or whitespace-only values render nothing."
+    },
+    {
+      "name": "supporting",
+      "attribute": "supporting",
+      "type": "string",
+      "default": "",
+      "description": "Optional supporting text. While invalid it is the validation message, rendered after description. Otherwise it is help text used only when description is blank."
+    },
+    {
+      "name": "disabledItems",
+      "attribute": "disabled-items",
+      "type": "string",
+      "default": "",
+      "description": "Comma-separated disabled item values."
+    },
+    {
+      "name": "open",
+      "attribute": "open",
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the listbox popup is open."
+    },
+    {
+      "name": "invalid",
+      "attribute": "invalid",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark the trigger invalid."
+    },
+    {
+      "name": "disabled",
+      "attribute": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the trigger."
+    },
+    {
+      "name": "readOnly",
+      "attribute": "read-only",
+      "type": "boolean",
+      "default": false,
+      "description": "Shows and submits the value while the listbox does not open: the trigger stays focusable, is announced as read-only (aria-readonly) and takes no click, key or typeahead change. It paints state-readonly-background and keeps the resting edge, as a read-only Input does, and the chevron hides, since nothing opens. A read-only field is not checked by the form's validation."
+    }
+  ],
+  "slots": {
+    "default": "Optional authored native select element, with its option elements, as the host's child; give it a name and an aria-label. Before the script runs, and without it, that select is the control: it shows, submits, resets and validates as any native select. Once the host renders it stays the form control, in place and out of sight, and its options, name, selected value, required and disabled state become the Select's.",
+    "item": "Selectable row in static markup using .select__item with role='option'.",
+    "label": "Option-group label in static markup using .select__label-row.",
+    "separator": "Visual divider between option groups using .select__separator."
+  },
+  "tokens": {},
+  "states": [
+    "closed",
+    "open",
+    "selected",
+    "highlighted",
+    "focus-visible",
+    "invalid",
+    "disabled",
+    "read-only"
+  ],
+  "variants": {
+    "size": [
+      "14",
+      "16",
+      "18"
+    ],
+    "surface": [
+      "outlined",
+      "elevated",
+      "transparent"
+    ],
+    "state": [
+      "closed",
+      "open"
+    ]
+  },
+  "defaults": {
+    "size": "16",
+    "surface": "outlined",
+    "label": "Choose a fruit",
+    "ariaLabel": "",
+    "items": "Apple:apple|Banana:banana|Orange:orange|Mango:mango",
+    "placeholder": "Select an option",
+    "value": "",
+    "defaultValue": "",
+    "description": "",
+    "open": "false",
+    "invalid": "false",
+    "disabled": "false",
+    "readOnly": "false"
+  },
+  "capabilities": {
+    "surface": {
+      "containerStyle": {
+        "source": "src/capabilities/surface/container-style/_index.scss",
+        "tokenSource": "src/foundations/semantics/surface/container-style.json",
+        "attribute": "data-container-surface",
+        "values": [
+          "outlined",
+          "elevated",
+          "transparent"
+        ],
+        "default": "elevated",
+        "tokens": {
+          "outlined": [
+            "--container-outlined-border",
+            "--container-outlined-shadow"
+          ],
+          "elevated": [
+            "--container-elevated-border",
+            "--container-elevated-shadow"
+          ],
+          "transparent": [
+            "--container-transparent-border",
+            "--container-transparent-shadow"
+          ]
+        }
+      },
+      "surfaceState": {
+        "source": "src/capabilities/surface/state/_index.scss",
+        "selector": ".select__item",
+        "states": [
+          "selected",
+          "hover",
+          "pressing",
+          "disabled"
+        ],
+        "selection": "data-selected is the committed value; the check marker persists during highlighted navigation.",
+        "validation": "The trigger error border is independent of its standard keyboard focus ring."
+      }
+    },
+    "interaction": {
+      "nativeControl": "button",
+      "roles": [
+        "combobox",
+        "listbox",
+        "option"
+      ],
+      "keyboard": [
+        "Enter",
+        "Space",
+        "ArrowDown",
+        "ArrowUp",
+        "Home",
+        "End",
+        "Escape",
+        "Typeahead"
+      ],
+      "event": "select-change",
+      "stateSync": [
+        "data-open",
+        "data-popup-open",
+        "data-selected",
+        "data-highlighted",
+        "data-invalid",
+        "data-disabled",
+        "data-readonly",
+        "aria-expanded",
+        "aria-controls",
+        "aria-selected",
+        "aria-invalid",
+        "aria-readonly"
+      ]
+    },
+    "overlay": {
+      "positioning": {
+        "strategy": "fixed",
+        "anchor": "trigger",
+        "placement": "bottom-start",
+        "matchWidth": true,
+        "firstFrame": "measure-before-open"
+      },
+      "dismiss": {
+        "escapeKey": true,
+        "outsidePress": true
+      },
+      "modal": false
+    },
+    "motion": {
+      "enter": {
+        "hook": "presence-attr",
+        "semantic": "enter-150"
+      },
+      "exit": {
+        "hook": "presence-attr",
+        "semantic": "exit-150"
+      },
+      "reducedMotion": "instant"
+    }
+  },
+  "examples": {
+    "default": {
+      "title": "Default",
+      "html": "<div class=\"select\"><label class=\"select__label\" id=\"fruit-select-label\" for=\"fruit-select-trigger\">Choose a fruit</label><button class=\"select__trigger\" id=\"fruit-select-trigger\" type=\"button\" role=\"combobox\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-labelledby=\"fruit-select-label\"><span class=\"select__value\" data-placeholder>Select an option</span><span class=\"icon select__indicator\" aria-hidden=\"true\">chevron_right</span></button></div>",
+      "webComponentHtml": "<n-select label=\"Choose a fruit\" items=\"Apple:apple|Banana:banana|Orange:orange|Mango:mango\"></n-select>"
+    },
+    "open": {
+      "title": "Open",
+      "html": "<div class=\"select\" data-open><label class=\"select__label\" id=\"fruit-select-open-label\" for=\"fruit-select-open-trigger\">Choose a fruit</label><button class=\"select__trigger\" id=\"fruit-select-open-trigger\" type=\"button\" role=\"combobox\" aria-haspopup=\"listbox\" aria-expanded=\"true\" aria-controls=\"fruit-select-open-list\" aria-labelledby=\"fruit-select-open-label\" data-popup-open><span class=\"select__value\">Banana</span><span class=\"icon select__indicator\" aria-hidden=\"true\">chevron_right</span></button><div class=\"select__positioner\" data-open><div class=\"select__popup\"><div class=\"select__listbox\" role=\"listbox\" id=\"fruit-select-open-list\" aria-labelledby=\"fruit-select-open-label\"><button class=\"select__item\" type=\"button\" role=\"option\" aria-selected=\"false\">Apple</button><button class=\"select__item\" type=\"button\" role=\"option\" aria-selected=\"true\" data-selected data-highlighted>Banana<span class=\"icon select__item-indicator\" aria-hidden=\"true\">check</span></button><button class=\"select__item\" type=\"button\" role=\"option\" aria-selected=\"false\">Orange</button></div></div></div></div>",
+      "webComponentHtml": "<n-select open label=\"Choose a fruit\" value=\"banana\" items=\"Apple:apple|Banana:banana|Orange:orange|Mango:mango\"></n-select>"
+    },
+    "grouped": {
+      "title": "Grouped anatomy",
+      "html": "<div class=\"select\" data-open><label class=\"select__label\" id=\"timezone-select-label\" for=\"timezone-select-trigger\">Timezone</label><button class=\"select__trigger\" id=\"timezone-select-trigger\" type=\"button\" role=\"combobox\" aria-haspopup=\"listbox\" aria-expanded=\"true\" aria-controls=\"timezone-select-list\" aria-labelledby=\"timezone-select-label\" data-popup-open><span class=\"select__value\" data-placeholder>Select timezone</span><span class=\"icon select__indicator\" aria-hidden=\"true\">chevron_right</span></button><div class=\"select__positioner\" data-open><div class=\"select__popup\"><div class=\"select__listbox\" role=\"listbox\" id=\"timezone-select-list\" aria-labelledby=\"timezone-select-label\"><div class=\"select__label-row\" role=\"presentation\">Americas</div><button class=\"select__item\" type=\"button\" role=\"option\" aria-selected=\"false\">Pacific</button><button class=\"select__item\" type=\"button\" role=\"option\" aria-selected=\"false\">Eastern</button><div class=\"select__separator\" role=\"separator\"></div><div class=\"select__label-row\" role=\"presentation\">Europe</div><button class=\"select__item\" type=\"button\" role=\"option\" aria-selected=\"false\">London</button><button class=\"select__item\" type=\"button\" role=\"option\" aria-selected=\"false\" data-disabled aria-disabled=\"true\">Berlin</button></div></div></div></div>",
+      "webComponentHtml": "<n-select label=\"Timezone\" placeholder=\"Select timezone\" items=\"Pacific:pacific|Eastern:eastern|London:london|Berlin:berlin\" disabled-items=\"berlin\" open></n-select>"
+    },
+    "readonly": {
+      "title": "Read only",
+      "html": "<div class=\"select\" data-readonly><label class=\"select__label\" id=\"fruit-select-readonly-label\" for=\"fruit-select-readonly-trigger\">Choose a fruit</label><button class=\"select__trigger\" id=\"fruit-select-readonly-trigger\" type=\"button\" role=\"combobox\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-readonly=\"true\" aria-labelledby=\"fruit-select-readonly-label\" data-readonly><span class=\"select__value\">Banana</span><span class=\"icon select__indicator\" aria-hidden=\"true\">chevron_right</span></button></div>",
+      "webComponentHtml": "<n-select read-only label=\"Choose a fruit\" value=\"banana\" items=\"Apple:apple|Banana:banana|Orange:orange|Mango:mango\"></n-select>"
+    },
+    "native-form": {
+      "title": "In a native form: an authored native select, and required",
+      "html": "<form class=\"select-demo-form\" method=\"get\" action=\"#filtered\" data-select-demo=\"native-form\"><n-select label=\"Status\" defer-hydration><select name=\"status\" aria-label=\"Status\"><option value=\"\">Any status</option><option value=\"draft\" selected>Draft</option><option value=\"published\">Published</option><option value=\"archived\" disabled>Archived</option></select></n-select><n-select label=\"Section\" name=\"section\" required placeholder=\"Choose a section\" items=\"Guides:guides|Notes:notes|News:news\"></n-select><n-button-group gap=\"8\" label=\"Form actions\"><n-button type=\"submit\" size=\"14\" defer-hydration><button type=\"submit\">Filter</button></n-button><n-button type=\"reset\" size=\"14\" surface=\"outlined\" defer-hydration><button type=\"reset\">Reset</button></n-button><n-button type=\"button\" size=\"14\" surface=\"outlined\" data-demo-upgrade><span class=\"button__label\">Run the script</span></n-button></n-button-group></form>",
+      "webComponentHtml": "<form class=\"select-demo-form\" method=\"get\" action=\"#filtered\" data-select-demo=\"native-form\"><n-select label=\"Status\" defer-hydration><select name=\"status\" aria-label=\"Status\"><option value=\"\">Any status</option><option value=\"draft\" selected>Draft</option><option value=\"published\">Published</option><option value=\"archived\" disabled>Archived</option></select></n-select><n-select label=\"Section\" name=\"section\" required placeholder=\"Choose a section\" items=\"Guides:guides|Notes:notes|News:news\"></n-select><n-button-group gap=\"8\" label=\"Form actions\"><n-button type=\"submit\" size=\"14\" defer-hydration><button type=\"submit\">Filter</button></n-button><n-button type=\"reset\" size=\"14\" surface=\"outlined\" defer-hydration><button type=\"reset\">Reset</button></n-button><n-button type=\"button\" size=\"14\" surface=\"outlined\" data-demo-upgrade><span class=\"button__label\">Run the script</span></n-button></n-button-group></form>"
+    },
+    "invalid": {
+      "title": "Invalid",
+      "html": "<div class=\"select\"><label class=\"select__label\" id=\"required-select-label\" for=\"required-select-trigger\">Project</label><button class=\"select__trigger\" id=\"required-select-trigger\" type=\"button\" role=\"combobox\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-labelledby=\"required-select-label\" aria-invalid=\"true\" data-invalid><span class=\"select__value\" data-placeholder>Select a project</span><span class=\"icon select__indicator\" aria-hidden=\"true\">chevron_right</span></button><p class=\"select__supporting\" data-invalid>Choose a value before continuing.</p></div>",
+      "webComponentHtml": "<n-select label=\"Project\" placeholder=\"Select a project\" invalid supporting=\"Choose a value before continuing.\"></n-select>"
+    },
+    "description": {
+      "title": "Label and description",
+      "html": "<n-select label=\"Team\" items=\"Design:design|Engineering:engineering|Product:product\" description=\"Used to route requests to the right people.\"></n-select>",
+      "webComponentHtml": "<n-select label=\"Team\" items=\"Design:design|Engineering:engineering|Product:product\" description=\"Used to route requests to the right people.\"></n-select>"
+    },
+    "focus-label-owners": {
+      "title": "Focus follows the input · click or Tab",
+      "html": "<div class=\"field-group\"><n-select label=\"Team\" items=\"Design:design|Engineering:engineering|Product:product\"></n-select><n-field label=\"Department\"><n-select label=\"\" items=\"Design:design|Engineering:engineering|Product:product\"></n-select></n-field></div>",
+      "webComponentHtml": "<div class=\"field-group\"><n-select label=\"Team\" items=\"Design:design|Engineering:engineering|Product:product\"></n-select><n-field label=\"Department\"><n-select label=\"\" items=\"Design:design|Engineering:engineering|Product:product\"></n-select></n-field></div>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Visible trigger is a native button with role='combobox', aria-haspopup='listbox', aria-expanded, and aria-controls; its accessible name comes from the visible field label or, when that label is blank, aria-label.",
+      "Popup listbox is labelled by the visible field label or, when that label is blank, by aria-label.",
+      "Items use role='option' and aria-selected.",
+      "Disabled options use aria-disabled='true' and [data-disabled].",
+      "A read-only trigger stays a focusable native button with aria-readonly='true': it keeps its name, value and description, Enter, Space, the arrow keys, typeahead and a click do not open the listbox or change the value, and Tab moves on.",
+      "Invalid triggers retain the error border while keyboard focus uses the independent standard focus ring.",
+      "Description and the validation message are connected to the trigger with aria-describedby in that order. The control adds and removes only its own references and preserves Field or consumer references."
+    ],
+    "min-target-size": "{target-size.semantic.32}",
+    "requires-focus-visible": true,
+    "keyboard": {
+      "trigger.Enter": "Open the listbox.",
+      "trigger.Space": "Open the listbox.",
+      "trigger.ArrowDown": "Open the listbox and highlight the next option.",
+      "listbox.ArrowDown": "Move to the next enabled option.",
+      "listbox.ArrowUp": "Move to the previous enabled option.",
+      "listbox.Home": "Move to the first enabled option.",
+      "listbox.End": "Move to the last enabled option.",
+      "listbox.Enter": "Commit the highlighted option.",
+      "listbox.Escape": "Close and return focus to the trigger.",
+      "trigger.Typeahead": "Type a label or value prefix to select the first matching enabled option.",
+      "listbox.Typeahead": "Type a label or value prefix to highlight the first matching enabled option."
+    }
+  },
+  "constraints": [
+    "The enabled trigger paints the Surface field candidate at rest, hover, focus, while open and read-only: background-default in Light, one rung (4 L) over the composing rung in Dark. Disabled keeps its semantic fill. The floating listbox retains its own opaque surface.",
+    "Use Select for closed predefined choices. Use Combobox when filtering/searching is required.",
+    "Content contract: label names the trigger by default; when label is blank, ariaLabel (aria-label in HTML) names the trigger and listbox. Optional description is help. Blank description renders no node, spacing, or reference. description wins over non-validation supporting; while invalid, supporting remains the validation message after the description.",
+    "Select owns a single committed value, form participation through a native select inside the host, disabled item handling, listbox option navigation, and label/value typeahead.",
+    "Form participation is a real native select element inside the host, never a hidden input: the trigger and the listbox are the interface, and the native select (visually hidden, out of the tab order, aria-hidden) carries the value. It joins FormData under name, a form reset returns it and the Select to the value the field started with, and required blocks the form's submission through native constraint validation: the Select then shows its own words under the trigger, in the page's language (the nearest lang attribute; English, marked with its lang, where the Select has no words in that language), never the browser's message, which follows the browser's language, and the product's supporting words win over them. The component renders it when name or required is set; with neither the Select holds no form control. An empty first option stands for no choice, so an unset Select still submits an empty value under its name, as a native select does: the server reads an empty value as no choice. A read-only Select submits its value too; its native select drops required while read-only, so the form's validation passes it, as it passes a read-only input.",
+    "An authored native select element as the host's child is that control from the first paint: without script, or before it runs, it is a working native select in the trigger's frame at the host's size, with the trigger's chevron, and the host's label attribute shown as text above it where the rendered label will stand, so nothing moves on upgrade. That text is not the control's name: the authored select carries an aria-label with the same words. A validation message before the script is the browser's own, in the browser's language. A host with no native select inside shows nothing until it renders. On upgrade it is kept in place as the form control: its options become the items (items and options are ignored while it is present), its selected option the value unless the host carries value, and its name, required and disabled state the Select's. Options the author changes later are read again.",
+    "Select shares the picker visual family with Combobox, Dropdown Menu, and Popover, but keeps combobox/listbox/option semantics for value selection.",
+    "The fixed popup measures its trigger and commits top/left/width before exposing [data-open], matching Combobox first-frame positioning without adopting Combobox filtering.",
+    "Trigger indicator uses the Material Symbols 'chevron_right' ligature through .icon and rotates with CSS.",
+    "Selected item indicator uses the Material Symbols 'check' ligature through .icon.",
+    "Options consume the shared Surface State selected fill, hover, and pressing paint while retaining borderless row geometry and their selected check marker. Highlighted navigation does not change the committed value.",
+    "Components reference semantic tokens only — never primitives, no synthetic spacing calc()."
+  ],
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "textTypography",
+    "relations": {
+      "rectangleRadius": {
+        "kind": "semantic-token",
+        "family": "border-radius",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--border-radius-6",
+          "16": "--border-radius-8",
+          "18": "--border-radius-8"
+        },
+        "note": "Default rectangular corners follow size; explicit radius, round shapes, and joined interior corners retain their own geometry."
+      },
+      "frame": {
+        "kind": "semantic-token",
+        "family": "dimension",
+        "progression": "strict",
+        "values": {
+          "14": "--dimension-32",
+          "16": "--dimension-40",
+          "18": "--dimension-44"
+        }
+      },
+      "textTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        }
+      },
+      "contentGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-6",
+          "16": "--spacing-8",
+          "18": "--spacing-10"
+        },
+        "note": "Outer grid row gap for metadata and supporting text; the label block uses additional semantic margins to keep its control boundary fixed."
+      },
+      "labelControlGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--spacing-14",
+          "16": "--spacing-14",
+          "18": "--spacing-14"
+        },
+        "note": "The visible label block, including an optional description, sits 14px above the trigger at every public size."
+      }
+    },
+    "invariants": {
+      "activationTarget": "--target-size-32"
+    },
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the select: label, description, trigger frame and text, popup and option rectangles, and supporting text",
+      "markers": [
+        ".select[data-size=\"{size}\"]"
+      ]
+    }
+  },
+  "events": [
+    {
+      "name": "select-change",
+      "detail": "{ value: string; label: string }",
+      "description": "Fires when the select value changes."
+    }
+  ],
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "select"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-select"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "size",
+        "selector": "n-select",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "surface",
+        "selector": "n-select",
+        "attribute": "surface",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-select",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "ariaLabel",
+        "selector": "n-select",
+        "attribute": "aria-label",
+        "renders": null
+      },
+      {
+        "option": "items",
+        "selector": "n-select",
+        "attribute": "items",
+        "renders": null
+      },
+      {
+        "option": "options",
+        "selector": "n-select",
+        "attribute": "options",
+        "renders": null
+      },
+      {
+        "option": "placeholder",
+        "selector": "n-select",
+        "attribute": "placeholder",
+        "renders": null
+      },
+      {
+        "option": "value",
+        "selector": "n-select",
+        "attribute": "value",
+        "renders": null
+      },
+      {
+        "option": "defaultValue",
+        "selector": "n-select",
+        "attribute": "default-value",
+        "renders": null
+      },
+      {
+        "option": "name",
+        "selector": "n-select",
+        "attribute": "name",
+        "renders": null
+      },
+      {
+        "option": "required",
+        "selector": "n-select",
+        "attribute": "required",
+        "renders": null
+      },
+      {
+        "option": "description",
+        "selector": "n-select",
+        "attribute": "description",
+        "renders": null
+      },
+      {
+        "option": "supporting",
+        "selector": "n-select",
+        "attribute": "supporting",
+        "renders": null
+      },
+      {
+        "option": "disabledItems",
+        "selector": "n-select",
+        "attribute": "disabled-items",
+        "renders": null
+      },
+      {
+        "option": "open",
+        "selector": "n-select",
+        "attribute": "open",
+        "renders": null
+      },
+      {
+        "option": "invalid",
+        "selector": "n-select",
+        "attribute": "invalid",
+        "renders": null
+      },
+      {
+        "option": "disabled",
+        "selector": "n-select",
+        "attribute": "disabled",
+        "renders": null
+      },
+      {
+        "option": "readOnly",
+        "selector": "n-select",
+        "attribute": "read-only",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Select: Trigger and listbox for keyboard-accessible single-option selection.",
+        "signals": [
+          "select",
+          "picker",
+          "dropdown-select",
+          "listbox"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Visible trigger is a native button with role='combobox', aria-haspopup='listbox', aria-expanded, and aria-controls; its accessible name comes from the visible field label or, when that label is blank, aria-label.",
+        "when": null
+      },
+      {
+        "check": "Popup listbox is labelled by the visible field label or, when that label is blank, by aria-label.",
+        "when": null
+      },
+      {
+        "check": "Items use role='option' and aria-selected.",
+        "when": null
+      },
+      {
+        "check": "Keyboard trigger.Enter, trigger.Space, trigger.ArrowDown, listbox.ArrowDown, listbox.ArrowUp, listbox.Home, listbox.End, listbox.Enter, listbox.Escape, trigger.Typeahead, listbox.Typeahead behave as documented.",
+        "when": null
+      },
+      {
+        "check": "Interactive targets meet {target-size.semantic.32}.",
+        "when": null
+      },
+      {
+        "check": "n-select matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "select"
+    ]
+  }
+}

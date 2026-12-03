@@ -1,0 +1,10 @@
+// =============================================================================
+// Resize Frame — Component-level tokens
+//
+// One private value, written at runtime:
+//   --resize-frame-width  the frame's width in pixels, which n-resize-frame
+//                         writes inline from width or default-width (never
+//                         under min-width) as a person moves the edge.
+// Unset, the frame fills its line.
+// It has no declaration here: the frame reads it with the line as fallback.
+// =============================================================================

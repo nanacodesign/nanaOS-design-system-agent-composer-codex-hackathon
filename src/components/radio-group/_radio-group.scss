@@ -1,0 +1,282 @@
+// =============================================================================
+// Radio Group Component
+// ARIA radiogroup container. Provides layout (vertical / horizontal) and the
+// hook surface for the element to wire roving focus + value
+// coordination across child radios.
+// =============================================================================
+
+@use "sass:map";
+@use "../field/field-shared-mixins" as shared;
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../capabilities/surface/row-surface" as row-surface;
+
+n-radio-group {
+  display: block;
+}
+
+// Base options are as tall as their visible marks, so the group gap is the
+// visible gap: the choice option gap in a column, the option inline gap on one
+// line. Size 16 is the baseline; direct option sizes select the inline gap.
+.radio-group {
+  // What the group holds, said once on it and read by its question and
+  // options through style queries, so no rule on a child carries a :has().
+  // A group can sit inside another group's option, so every group
+  // states each fact.
+  --_radio-group-question: none;
+  --_radio-group-option-14: none;
+  --_radio-group-option-16: none;
+  --_radio-group-option-18: none;
+  --_radio-group-omitted-option: none;
+  --_radio-group-focus: none;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(#{shared.$choice-option-gap}) var(--spacing-8);
+}
+
+.radio-group[data-orientation="horizontal"] {
+  flex-flow: row wrap;
+}
+
+.radio-group[data-kind="list"] {
+  @include row-surface.choice-group;
+
+  inline-size: var(--container-full);
+}
+
+// A zero option gap does not compress the group's independent question/help
+// cadence. These existing insets replace only the former question-side gap.
+.radio-group[data-kind="list"] > .radio-group__legend + .radio-group__description {
+  margin-block-start: var(--spacing-12);
+}
+
+.radio-group[data-kind="list"] > :is(.radio-group__legend, .radio-group__description):not([hidden], :has(~ .radio-group__description:not([hidden]))) {
+  padding-block-end: var(--spacing-0);
+  margin-block-end: var(--spacing-14);
+}
+
+.radio-group[data-disabled] {
+  color: var(--state-disabled-foreground);
+}
+
+.radio-group:is([data-kind="card"], [data-kind="list"]) n-radio {
+  display: block;
+  inline-size: var(--container-full);
+}
+
+.radio-group[data-orientation="horizontal"][data-kind="card"] {
+  display: grid;
+  // Share Card Grid's readable automatic column measure; narrow groups stack.
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--track-full), var(--track-240)), var(--track-1fr)));
+}
+
+.radio-group[data-orientation="horizontal"][data-kind="card"] > :is(n-radio, .radio-field) {
+  min-inline-size: var(--dimension-0);
+  inline-size: var(--container-full);
+}
+
+// Question text and option rows share the Field metadata cadence. Radio Group
+// owns these direct relationships; options own only their internal geometry.
+// Native Checkbox legends use one margin because a legend sits outside its
+// fieldset's grid/flex formatting context.
+$question: ":has(> .radio-group__legend, > .radio-group__description)";
+$sizes: (
+  "14": (body: "body-14", card-inset: "8"),
+  "16": (body: "body-16", card-inset: "6"),
+  "18": (body: "body-18", card-inset: "4"),
+);
+
+.radio-group__legend {
+  @include shared.question-type;
+  @include typography.text-box-trim;
+
+  color: var(--foreground-default);
+}
+
+.radio-group__description {
+  @include typography.body-16-style;
+  @include typography.text-box-trim;
+
+  color: var(--foreground-dim3);
+}
+
+.radio-group#{$question} {
+  --_radio-group-question: present;
+}
+
+// A base question block keeps its own label → description gap, so the group
+// gap steps aside: each option carries the option gap above it instead, which
+// also separates wrapped lines in a horizontal group.
+.radio-group:not([data-kind="card"], [data-kind="list"])#{$question} {
+  row-gap: var(--spacing-0);
+}
+
+@container style(--_radio-group-question: present) {
+  .radio-group:not([data-kind="card"], [data-kind="list"]) > :is(n-radio, .radio-field) {
+    margin-block-start: var(#{shared.$choice-option-gap});
+  }
+}
+
+// Cards: the group gap plus this inset gives the Field-family label →
+// description gap (6/8/10 + 4 = 10/12/14).
+.radio-group[data-kind="card"] > .radio-group__legend + .radio-group__description {
+  margin-block-start: var(--spacing-4);
+}
+
+// The owned question block ends spacing-14 above the first card.
+.radio-group[data-kind="card"] > :is(.radio-group__legend, .radio-group__description):not([hidden], :has(~ .radio-group__description:not([hidden]))) {
+  margin-block-end: var(--spacing-6);
+}
+
+@mixin question-type($size, $body) {
+  > .radio-group__legend {
+    @include shared.question-type($size);
+  }
+
+  // The group help shares the question's body size in dim3.
+  > .radio-group__description {
+    @if $body == "body-14" { @include typography.body-14-style; }
+    @if $body == "body-16" { @include typography.body-16-style; }
+    @if $body == "body-18" { @include typography.body-18-style; }
+  }
+}
+
+// A legend or a description is the question these rules lay out.
+.radio-group[data-orientation="horizontal"] {
+  > .radio-group__legend,
+  > .radio-group__description {
+    flex-basis: var(--track-full);
+  }
+}
+
+.radio-group[data-orientation="horizontal"][data-kind="card"] {
+  > .radio-group__legend,
+  > .radio-group__description {
+    grid-column: 1 / -1;
+  }
+}
+
+// The group follows its largest option size by source order, so every rule
+// keeps one specificity. An omitted option counts the group's own size, else
+// the context, else 16; the omitted base sits after the 14 rule so a
+// context or a larger option still outranks it. The group says which options
+// it holds; its question reads that in the same order, and reads the context
+// the group's own children read, as it did through :has().
+$-option-omitted: "> n-radio > .radio-field > .radio:not([data-size]), > .radio-field > .radio:not([data-size])";
+
+.radio-group:has(#{$-option-omitted}) {
+  --_radio-group-omitted-option: present;
+}
+
+@mixin -group-gaps($size) {
+  $spacing: map.get(shared.$choice-group-sizes, $size);
+
+  &:not([data-kind="list"]) {
+    column-gap: var(#{map.get($spacing, option-inline-gap)});
+  }
+
+  // Cards are bordered surfaces: they keep the compact gap on both axes.
+  &[data-kind="card"] {
+    row-gap: var(#{map.get($spacing, option-inline-gap)});
+  }
+}
+
+// A legend or a description is the question these rules size.
+@mixin -group-question($size) {
+  $spec: map.get($sizes, $size);
+  $spacing: map.get(shared.$choice-group-sizes, $size);
+
+  &:not([data-kind="card"], [data-kind="list"]) > .radio-group__legend + .radio-group__description {
+    margin-block-start: var(#{map.get($spacing, metadata-gap)});
+  }
+
+  @include question-type($size, map.get($spec, body));
+
+  // These insets complete the cards' 6/8/10 gap to one fixed boundary.
+  &[data-kind="card"] > :is(.radio-group__legend, .radio-group__description):not([hidden], :has(~ .radio-group__description:not([hidden]))) {
+    margin-block-end: var(--spacing-#{map.get($spec, card-inset)});
+  }
+}
+
+@each $size in map.keys($sizes) {
+  .radio-group:has(> n-radio > .radio-field > .radio[data-size="#{$size}"], > .radio-field > .radio[data-size="#{$size}"]),
+  .radio-group:where([data-size="#{$size}"]):has(#{$-option-omitted}) {
+    --_radio-group-option-#{$size}: present;
+
+    @include -group-gaps($size);
+  }
+
+  @container style(--_radio-group-option-#{$size}: present) {
+    .radio-group {
+      @include -group-question($size);
+    }
+  }
+
+  @if $size == "14" {
+    .radio-group:where(:not([data-size])):has(#{$-option-omitted}) {
+      @include -group-gaps("16");
+    }
+
+    @container style(--_radio-group-omitted-option: present) {
+      .radio-group:where(:not([data-size])) {
+        @include -group-question("16");
+      }
+    }
+  }
+
+  @if $size != "16" {
+    @container style(--size-context: #{$size}) {
+      .radio-group:where(:not([data-size])):has(#{$-option-omitted}) {
+        @include -group-gaps($size);
+      }
+    }
+
+    @container style(--size-context: #{$size}) and style(--_radio-group-omitted-option: present) {
+      .radio-group:where(:not([data-size])) {
+        @include -group-question($size);
+      }
+    }
+  }
+}
+
+.radio-group[data-orientation="horizontal"][data-kind="list"] > :is(n-radio, .radio-field) {
+  flex: 1 1 auto;
+  inline-size: auto;
+  min-inline-size: var(--dimension-0);
+}
+
+// Group question ink follows actual focus on the group's own radios only.
+.radio-group:has(> n-radio > .radio-field > .radio > .radio__native:focus:not(:disabled), > .radio-field > .radio > .radio__native:focus:not(:disabled)) {
+  --_radio-group-focus: present;
+}
+
+.radio-group[data-disabled] > .radio-group__legend {
+  color: var(--state-disabled-foreground);
+}
+
+// Focus ink outranked the disabled group's ink by the weight of its :has().
+// A style query adds none, so this rule follows that one and names the
+// disabled group too.
+@container style(--_radio-group-focus: present) {
+  .radio-group > .radio-group__legend,
+  .radio-group[data-disabled] > .radio-group__legend {
+    color: var(--foreground-default);
+  }
+}
+
+// List row presentation does not alter base/card question or option layouts.
+.radio-group[data-kind="list"]:not([data-choice]) {
+  gap: var(--spacing-0);
+}
+
+.radio-group[data-kind="list"][data-width="content"] {
+  inline-size: fit-content;
+  max-inline-size: var(--container-full);
+}
+
+@each $divider in (solid, dashed) {
+  .radio-group[data-kind="list"][data-divider-style="#{$divider}"] > n-radio ~ n-radio > .radio-field,
+  .radio-group[data-kind="list"][data-divider-style="#{$divider}"] > n-radio ~ n-radio > .radio-list-row > .radio-field {
+    @include row-surface.divider(block-start, $divider);
+  }
+}

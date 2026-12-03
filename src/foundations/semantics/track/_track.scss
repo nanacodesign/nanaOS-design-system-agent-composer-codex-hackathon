@@ -1,0 +1,54 @@
+// =============================================================================
+// Track Semantics — Grid, table and flex column sizes
+// References primitive size tokens. A track is one column or row of a grid,
+// a table column, or the basis of a flex column. Use in grid-template-*,
+// grid-auto-*, minmax(), flex-basis and table column widths. The distance
+// between tracks is --spacing-*.
+// =============================================================================
+:root {
+  --track-full: var(--size-full);
+  --track-24: var(--size-24);
+  --track-28: var(--size-28);
+  --track-32: var(--size-32);
+  --track-40: var(--size-40);
+  --track-44: var(--size-44);
+  --track-48: var(--size-48);
+  --track-56: var(--size-56);
+  --track-64: var(--size-64);
+  --track-72: var(--size-72);
+  --track-80: var(--size-80);
+  --track-84: var(--size-84);
+  --track-96: var(--size-96);
+  --track-120: var(--size-120);
+  --track-140: var(--size-140);
+  --track-160: var(--size-160);
+  --track-200: var(--size-200);
+  --track-240: var(--size-240);
+  --track-280: var(--size-280);
+  --track-320: var(--size-320);
+  --track-360: var(--size-360);
+  --track-400: var(--size-400);
+  --track-480: var(--size-480);
+  --track-520: var(--size-520);
+  --track-600: var(--size-600);
+  --track-720: var(--size-720);
+  --track-800: var(--size-800);
+  --track-1000: var(--size-1000);
+  --track-1200: var(--size-1200);
+  --track-1600: var(--size-1600);
+
+  // Fractions of the free space.
+  --track-0fr: var(--size-0fr);
+  --track-1fr: var(--size-1fr);
+  --track-2fr: var(--size-2fr);
+  --track-3fr: var(--size-3fr);
+  --track-40fr: var(--size-40fr);
+  --track-60fr: var(--size-60fr);
+
+  // Share of the table or flex line.
+  --track-1-percent: var(--size-1-percent);
+  --track-26-percent: var(--size-26-percent);
+  --track-36-percent: var(--size-36-percent);
+  --track-38-percent: var(--size-38-percent);
+  --track-40-percent: var(--size-40-percent);
+}

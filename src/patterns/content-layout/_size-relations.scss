@@ -1,0 +1,87 @@
+@use "sass:map";
+@use "../content-blocks/presentation" as blocks;
+@use "../../capabilities/size-context" as size-context;
+
+// Layout owns composition spacing. Content Blocks owns the shared text scale
+// selected by this context; Text Composition prose leaves consume the same
+// source as blocks.
+//
+// Size is a context. The root resolves its size: an explicit
+// data-size on a root written without the n-content-layout host, else the
+// nearest --size-context above it
+// (the n-content-layout host or a region), else 16. Every branch exports the
+// resolved value on the root, so every rule below keys on it through a style
+// query: the nearest style container of a block or a leaf is its parent, and
+// the parent inherits the root's value.
+$root-gaps: (
+  "14": (group: var(--spacing-48), content: var(--spacing-20)),
+  "16": (group: var(--spacing-64), content: var(--spacing-24)),
+  "18": (group: var(--spacing-80), content: var(--spacing-32)),
+);
+
+@mixin root-values($size) {
+  --size-context: #{$size};
+  --content-layout-group-gap: #{map.get($root-gaps, $size, group)};
+  --content-layout-content-gap: #{map.get($root-gaps, $size, content)};
+}
+
+.content-layout {
+  @include size-context.branches($default: "16") using ($size) {
+    @include root-values($size);
+  }
+}
+
+// A size 18 layout 600px or narrower is a 16 context: the root
+// resolves 16 and everything inside follows. The query runs on the host, since
+// a root is never its own container. A root written without the host, with an
+// explicit data-size, cannot query itself, so it hands 16 to its direct
+// children instead; a participant or a region among them keeps its own value.
+@container content-layout (width <= 600px) and style(--size-context: 18) {
+  .content-layout:not([data-size]) { @include root-values("16"); }
+}
+
+@container content-layout (width <= 600px) {
+  .content-layout[data-size="18"] > :not([data-size], [data-size-context]) { --size-context: 16; }
+}
+
+@each $size in blocks.$text-sizes {
+  @container style(--size-context: #{$size}) {
+    // Layout-owned text follows the root's resolved size, including leaves
+    // rendered separately before insertion. The text is matched by both of its
+    // classes, so these rules outrank the lane's dim1 text rule in _index.scss
+    // and Body keeps its dim2 reading rung.
+    @each $kind in blocks.$text-kinds {
+      .content-layout > .content-layout__block:is([data-content-kind="#{$kind}"], [data-content-flow="#{$kind}"]) > .content-block.content-layout__text,
+      .content-layout > .content-layout__section > .content-layout__block:is([data-content-kind="#{$kind}"], [data-content-flow="#{$kind}"]) > .content-block.content-layout__text,
+      .content-layout__column > .content-layout__block:is([data-content-kind="#{$kind}"], [data-content-flow="#{$kind}"]) > .content-block.content-layout__text {
+        @include blocks.text($kind, $size);
+
+        margin: var(--spacing-0);
+        overflow-wrap: anywhere;
+      }
+    }
+
+    @each $heading-size, $rank in blocks.$heading-sizes {
+      .content-layout > .content-layout__block[data-heading-size="#{$heading-size}"] > .content-block.content-layout__text,
+      .content-layout > .content-layout__section > .content-layout__block[data-heading-size="#{$heading-size}"] > .content-block.content-layout__text,
+      .content-layout__column > .content-layout__block[data-heading-size="#{$heading-size}"] > .content-block.content-layout__text {
+        @include blocks.heading-size($heading-size, $size);
+      }
+    }
+
+    // The root selects body size once. A direct document list follows it like
+    // the text above, whatever data-content-size the list itself carries.
+    .content-layout > .content-layout__block > .content-block:is([data-kind="bulleted-list"], [data-kind="numbered-list"]),
+    .content-layout > .content-layout__section > .content-layout__block > .content-block:is([data-kind="bulleted-list"], [data-kind="numbered-list"]),
+    .content-layout__column > .content-layout__block > .content-block:is([data-kind="bulleted-list"], [data-kind="numbered-list"]) {
+      @include blocks.text(body, $size);
+      @include blocks.list-values($size);
+    }
+
+    .content-layout > .content-layout__block > .content-block[data-kind="illustrated-list"],
+    .content-layout > .content-layout__section > .content-layout__block > .content-block[data-kind="illustrated-list"],
+    .content-layout__column > .content-layout__block > .content-block[data-kind="illustrated-list"] {
+      @include blocks.text(body, $size);
+    }
+  }
+}

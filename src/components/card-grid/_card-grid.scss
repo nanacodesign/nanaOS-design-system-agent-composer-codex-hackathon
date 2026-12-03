@@ -1,0 +1,112 @@
+// =============================================================================
+// Card Grid Component
+// Responsive CSS Grid wrapper for sibling Card surfaces.
+//
+// One track recipe serves every column setting through two private custom
+// properties: --_card-grid-min-track, the narrowest a track may be
+// (minTrackSize), and --_card-grid-column-gap, the inline gap in force (gap,
+// or columnGap when it is set). `auto` fits as many tracks of at least the min
+// track as the width holds. A fixed count N draws N equal tracks while each
+// would be at least the min track, and fewer where it would not, down to one:
+// a two column grid on a phone is one column of whole cards, not two columns
+// of slivers. The count is reached through auto-fill with a floor of
+// (width - gaps) / N, less one pixel so the fixed-point division never rounds
+// the Nth track away. auto-fill keeps a track with no card, so a grid of four
+// holding one card draws it a quarter wide, as wide as a card in a full row.
+// =============================================================================
+
+n-card-grid {
+  display: block;
+  inline-size: var(--container-full);
+}
+
+.card-grid {
+  --_card-grid-min-track: var(--track-240);
+  --_card-grid-column-gap: var(--spacing-16);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--track-full), var(--_card-grid-min-track)), var(--track-1fr)));
+  grid-auto-rows: auto;
+  align-items: stretch;
+  gap: var(--spacing-16);
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+  margin: var(--spacing-0);
+  padding: var(--spacing-0);
+  list-style: none;
+}
+
+@each $track in ("160", "200", "240", "320") {
+  .card-grid[data-min-track-size="#{$track}"] {
+    --_card-grid-min-track: var(--track-#{$track});
+  }
+}
+
+.card-grid[data-grid-template-columns="1"] {
+  grid-template-columns: minmax(var(--dimension-0), var(--track-1fr));
+}
+
+@for $count from 2 through 12 {
+  .card-grid[data-grid-template-columns="#{$count}"] {
+    grid-template-columns: repeat(auto-fill, minmax(max(min(var(--track-full), var(--_card-grid-min-track)), calc((var(--track-full) - #{$count - 1} * var(--_card-grid-column-gap)) / #{$count} - var(--dimension-1))), var(--track-1fr)));
+  }
+}
+
+.card-grid[data-grid-auto-rows="1fr"] {
+  grid-auto-rows: var(--track-1fr);
+}
+
+// The spacing scale's zero is a bare 0, which a calc() with lengths rejects,
+// so the gap property carries 0px for that one step.
+$card-grid-gaps: ("0", "4", "8", "12", "16", "20", "24", "32", "40");
+
+@each $gap in $card-grid-gaps {
+  .card-grid[data-gap="#{$gap}"] {
+    @if $gap == "0" {
+      --_card-grid-column-gap: 0px;
+    } @else {
+      --_card-grid-column-gap: var(--spacing-#{$gap});
+    }
+
+    gap: var(--spacing-#{$gap});
+  }
+}
+
+@each $gap in $card-grid-gaps {
+  .card-grid[data-column-gap="#{$gap}"] {
+    @if $gap == "0" {
+      --_card-grid-column-gap: 0px;
+    } @else {
+      --_card-grid-column-gap: var(--spacing-#{$gap});
+    }
+
+    column-gap: var(--spacing-#{$gap});
+  }
+}
+
+@each $gap in $card-grid-gaps {
+  .card-grid[data-row-gap="#{$gap}"] {
+    row-gap: var(--spacing-#{$gap});
+  }
+}
+
+.card-grid[data-align-items="start"] {
+  align-items: start;
+}
+
+.card-grid[data-align-items="center"] {
+  align-items: center;
+}
+
+.card-grid[data-align-items="end"] {
+  align-items: end;
+}
+
+.card-grid > :is(.card, n-card) {
+  min-inline-size: var(--dimension-0);
+}
+
+.card-grid[data-align-items="stretch"] > :is(.card, n-card),
+.card-grid[data-align-items="stretch"] > n-card > .card {
+  block-size: var(--container-full);
+}

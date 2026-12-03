@@ -1,0 +1,118 @@
+<style>
+    #overview .data-table thead :is(th, th *) {
+      color: inherit;
+      font-family: var(--font-family-geist);
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-10);
+      font-weight: var(--font-weight-500);
+      letter-spacing: var(--letter-spacing-0);
+      text-transform: uppercase;
+    }
+
+    #overview .data-table tbody :is(th, td, th *, td *) {
+      color: inherit;
+      font-family: var(--font-family-geist);
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-14);
+      font-weight: var(--font-weight-400);
+      letter-spacing: var(--letter-spacing-0);
+      text-transform: none;
+    }
+
+    #overview .data-table {
+      table-layout: auto;
+    }
+
+    #overview .data-table :is(th, td):nth-child(-n + 2) {
+      inline-size: 1%;
+      overflow-wrap: normal;
+      white-space: nowrap;
+    }
+
+    #overview .data-table :is(th, td):last-child {
+      inline-size: 100%;
+    }
+
+    #overview .data-table :is(code, .tag) {
+      padding: var(--dimension-0);
+      border-width: var(--dimension-0);
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .typography-value-list {
+      display: grid;
+      gap: var(--spacing-4);
+      margin: var(--dimension-0);
+      padding: var(--dimension-0);
+      list-style: none;
+    }
+
+    .semantic-preview-stack {
+      display: grid;
+      gap: var(--spacing-24);
+      margin-block-start: var(--spacing-16);
+    }
+
+    .semantic-preview-group {
+      display: grid;
+      gap: var(--spacing-12);
+      align-items: start;
+    }
+
+    .semantic-preview-group > h3 {
+      margin: var(--dimension-0);
+    }
+
+    n-table.semantic-preview-table .data-table {
+      min-width: var(--dimension-0);
+      table-layout: auto;
+    }
+
+    n-table.semantic-preview-table .data-table :is(th, td):first-child {
+      white-space: nowrap;
+    }
+
+    n-table.semantic-preview-table .sample,
+    n-table.semantic-reference-table .sample {
+      margin: var(--dimension-0);
+      color: var(--foreground-default);
+    }
+
+    n-table.semantic-preview-table .sample {
+      white-space: nowrap;
+    }
+
+    n-table.semantic-reference-table {
+      margin-block-start: var(--spacing-16);
+      justify-self: center;
+    }
+
+    n-table.semantic-reference-table .data-table tbody :is(th, td) {
+      vertical-align: top;
+    }
+
+    n-table.semantic-reference-table .data-table thead th {
+      white-space: nowrap;
+    }
+
+    n-table.semantic-reference-table .semantic-reference-table__role {
+      color: var(--foreground-dim1);
+    }
+
+    n-table.semantic-reference-table .data-table tbody tr.semantic-reference-table__group-start > :is(th, td) {
+      border-block-start: var(--border-width-1) solid var(--border-a40);
+    }
+
+    .semantic-reference-table__metric {
+      display: grid;
+      gap: var(--spacing-4);
+    }
+
+    .semantic-reference-table__metric code {
+      color: var(--foreground-dim1);
+    }
+    .semantic-reference-table__fluid-container {
+      min-inline-size: var(--dimension-0);
+    }
+  </style>

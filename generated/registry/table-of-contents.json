@@ -1,0 +1,685 @@
+{
+  "_generated": "Generated from src/components/table-of-contents/table-of-contents.recipe.ts. Do not edit by hand.",
+  "name": "Table of Contents",
+  "slug": "table-of-contents",
+  "reconciliation": {
+    "signals": [
+      "table-of-contents",
+      "tableofcontents",
+      "toc",
+      "on-this-page",
+      "article-outline"
+    ]
+  },
+  "tag": "n-table-of-contents",
+  "description": "In-page navigation composed from the List component.",
+  "version": "7.0.0",
+  "source": "src/components/table-of-contents/table-of-contents.recipe.ts",
+  "previewCustomElement": true,
+  "livePreview": {
+    "adapter": "table-of-contents"
+  },
+  "catalogTags": [
+    "list component"
+  ],
+  "summary": "In-page navigation landmark for docs pages. Native examples compose n-list directly; Web Component renders an internal nav and wraps anchor rows in n-list so row rhythm, emphasis, surface, and icon stay owned by List while rows use the List label shape. listItemSurface names the current and hover treatment for each List item; surface uses the same outlined, elevated, and transparent treatments as menus and panels. Row dividers stay off by design.",
+  "previewGroupOrder": [
+    "Mode",
+    "Position",
+    "Surface",
+    "List Item Surface",
+    "List Size",
+    "List Slots",
+    "Structure"
+  ],
+  "previewCss": "\n.preview-table :where(.data-table__preview-items, .data-table__preview-items):has(> :is(n-table-of-contents, .table-of-contents)) {\n  inline-size: min(var(--container-full), var(--container-480));\n}\n[data-playground-id=\"table-of-contents-playground\"] .recipe-playground-preview {\n  inline-size: min(var(--container-full), var(--container-1200));\n}\n.preview-table .data-table__preview-items > n-table-of-contents[mode=\"rail\"] {\n  margin-inline-start: auto;\n}\n.data-table--preview > tbody > tr:has(:is(n-table-of-contents, .table-of-contents)) {\n  block-size: var(--container-400);\n}\n[data-playground-id=\"table-of-contents-playground\"] .recipe-playground-preview {\n  min-block-size: var(--container-400);\n}\n[data-playground-id=\"table-of-contents-playground\"] .playground__viewport {\n  aspect-ratio: 3 / 2;\n  min-block-size: var(--dimension-0);\n  overflow: auto;\n}\n[data-playground-id=\"table-of-contents-playground\"] .playground__stage {\n  min-block-size: var(--dimension-0);\n  place-items: start center;\n}\n.toc-playground-layout {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(var(--track-96), var(--track-240));\n  align-items: start;\n  gap: var(--spacing-32);\n  inline-size: min(var(--container-full), var(--container-1200));\n  margin-inline: auto;\n}\n.toc-playground-article {\n  grid-column: 1 / -1;\n  inline-size: min(var(--container-full), var(--container-720));\n  min-inline-size: var(--dimension-0);\n  max-inline-size: var(--container-720);\n  justify-self: center;\n}\n.toc-playground-layout > n-table-of-contents {\n  grid-column: 2;\n  grid-row: 1;\n  min-inline-size: var(--dimension-0);\n}\n.toc-sticky-example {\n  display: flex;\n  align-items: start;\n  gap: var(--spacing-32);\n  inline-size: var(--container-full);\n  block-size: var(--container-280);\n  overflow-y: auto;\n  padding: var(--spacing-8);\n}\n.toc-sticky-example__sections {\n  display: grid;\n  flex: 1 1 var(--container-240);\n  gap: var(--spacing-48);\n  min-inline-size: var(--dimension-0);\n}\n.toc-sticky-example__section {\n  display: grid;\n  align-content: start;\n  gap: var(--spacing-8);\n  min-block-size: var(--container-240);\n}\n.toc-lines-example {\n  display: grid;\n  grid-template-columns: minmax(0, var(--track-1fr)) var(--track-56);\n  align-items: start;\n  inline-size: var(--container-full);\n  block-size: var(--container-400);\n  overflow-y: auto;\n  scroll-padding-top: var(--spacing-16);\n}\n.toc-lines-example--short {\n  block-size: var(--container-240);\n}\n.toc-lines-example__article {\n  grid-column: 1;\n  grid-row: 1;\n  display: grid;\n  align-content: start;\n  gap: var(--spacing-8);\n  inline-size: min(var(--container-full), var(--container-480));\n  justify-self: center;\n  padding-block-start: var(--spacing-16);\n  padding-block-end: var(--spacing-320);\n  padding-inline-start: var(--spacing-24);\n  padding-inline-end: var(--spacing-24);\n}\n.toc-lines-example--short .toc-lines-example__article {\n  padding-block-end: var(--spacing-24);\n}\n.toc-lines-example__article :is(h2, h3, h4, p) {\n  margin: var(--spacing-0);\n}\n.toc-lines-example__article :is(h2, h3, h4) {\n  margin-block-start: var(--spacing-16);\n  color: var(--foreground-default);\n}\n.toc-lines-example__article > :first-child {\n  margin-block-start: var(--spacing-0);\n}\n.toc-lines-example__article p {\n  color: var(--foreground-dim1);\n}\n.toc-lines-example > n-table-of-contents {\n  grid-column: 2;\n  grid-row: 1;\n  position: sticky;\n  inset-block-start: var(--spacing-16);\n}\n  ",
+  "props": [
+    {
+      "name": "slots",
+      "type": "string",
+      "default": "",
+      "description": "Select row content such as start-icon, end-icon, avatar, tags, and meta. List positions selected start-side and end-side content automatically. The navigation landmark name is independent. Blank or omitted slots preserves authored row content."
+    },
+    {
+      "name": "surface",
+      "attribute": "surface",
+      "type": [
+        "outlined",
+        "elevated",
+        "transparent"
+      ],
+      "default": "outlined",
+      "description": "Container surface for the internal List and the rail panel. outlined (default) uses a border, elevated uses a quiet border and soft shadow, and transparent removes background, border, and shadow. Placement and item styling are independent."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "On this page",
+      "description": "Accessible name for the navigation landmark and internal List group."
+    },
+    {
+      "name": "mode",
+      "type": [
+        "list",
+        "rail"
+      ],
+      "default": "rail",
+      "description": "Display mode. list shows the List rows directly; rail keeps one compact tick per section beside a panel. Each tick is a link to its section, and the panel shows the section being explored."
+    },
+    {
+      "name": "panel",
+      "type": [
+        "single",
+        "all"
+      ],
+      "default": "all",
+      "description": "Rail mode only. Panel content while the pointer explores the rail. single (Single section) shows the title of the explored section; all (All sections) shows every section link at its natural height, with the explored row aligned to its tick. A finger sliding along the rail explores it the same way. Keyboard focus and a tap always open all sections so every link stays reachable."
+    },
+    {
+      "name": "lines",
+      "type": "boolean",
+      "default": false,
+      "description": "Rail mode only. Draws the rail as a page outline, at Notion's measured sizes: one 2px line per section, 12 apart, in a 56 column, each line as wide as its heading's level (16, 12, 8 for the shallowest heading the links point to and the two under it), their ends 20 from the column's end; the current section's line is stronger and glows. Pointing at the lines, or Enter or Space on them, opens every section link in a 232 panel over the lines (13px rows, indented 12 per level), and Enter or Space also moves focus to the current section's link. A link followed with the keyboard moves focus to its heading. panel does not apply. Without links nothing is drawn."
+    },
+    {
+      "name": "position",
+      "type": [
+        "viewport-left",
+        "viewport-right",
+        "content-left",
+        "content-right",
+        "sticky"
+      ],
+      "default": "",
+      "description": "Rail placement reference and edge. viewport-left and viewport-right sit inside the visible scrollport edge (the browser viewport, or the nearest scroll container). content-left and content-right sit --spacing-32 outside the edge of the content the links point to: the widest block of the Content Layout when the sections live in one (a full lane excepted, since it runs edge to edge), otherwise the element that contains every linked section. Every value keeps the navigation vertically centred in the visible scrollport while the page scrolls, in both rail and list mode; an anchored list narrows to the space beside the content. A content rail never covers the content, wide media included: it narrows to the margin beside the content, and a margin narrower than its resting tick column hides it. sticky (list mode; a rail takes an anchored position) keeps the navigation in the page flow where it stands beside the content, and holds it at the block start of its scrolling region (below the region's scroll-padding-top) while the content scrolls; it is never taller than the visible part of that region, and its List scrolls inside itself when it would be. Where the content stands under or over it (a narrow container wraps it), it scrolls away with the content as in normal flow. Omit it to keep the navigation in normal page flow."
+    },
+    {
+      "name": "listItemSurface",
+      "attribute": "list-item-surface",
+      "type": [
+        "filled",
+        "outlined",
+        "transparent"
+      ],
+      "default": "filled",
+      "description": "Current and hover treatment for each List item: filled background, outlined keyline, or transparent, where the text alone shows it."
+    },
+    {
+      "name": "appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "default": "neutral",
+      "description": "Hover and current treatment appearance for List items. Neutral uses the dim/state ramp; brand uses the scope-swapped Brand hover plane (--state-hover-background) with brand ink and a brand-primary current edge."
+    },
+    {
+      "name": "borderRadius",
+      "attribute": "border-radius",
+      "type": [
+        "0",
+        "8",
+        "16",
+        "800"
+      ],
+      "default": "",
+      "description": "Border radius for each Table of Contents List item. Omitted follows size: 14 uses 6, while 16 and 18 use 8. An explicit value overrides the size default; 0 is square, 8 and 16 are rounded, and 800 makes a capsule shape. Multiline labels grow inside the row without clipping; 8 is recommended for dense two- or three-line labels. The value is forwarded to the internal List as border-radius; it does not set the parent nav or expanded Rail panel radius."
+    },
+    {
+      "name": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Base text size in pixels. Padding, internal spacing, and related anatomy follow the selected size. An omitted size follows the nearest size context, else 16; the internal List always reads the Table of Contents context."
+    },
+    {
+      "name": "animation",
+      "type": "boolean",
+      "default": true,
+      "description": "Uses standard motion for the current marker and rail panel where supported. Set false to disable component motion; reduced-motion preferences still collapse semantic motion safely."
+    }
+  ],
+  "axisVisibleWhen": {
+    "panel": {
+      "axis": "mode",
+      "values": [
+        "rail"
+      ]
+    }
+  },
+  "contentSlots": {
+    "values": [
+      "label",
+      "start-icon",
+      "end-icon",
+      "avatar",
+      "start-tag",
+      "end-tag",
+      "meta"
+    ],
+    "defaults": [
+      "label"
+    ],
+    "required": [
+      "label"
+    ],
+    "exclusive": [
+      [
+        "start-icon",
+        "avatar",
+        "start-tag"
+      ],
+      [
+        "end-icon",
+        "end-tag",
+        "meta"
+      ]
+    ]
+  },
+  "variants": {
+    "surface": [
+      "outlined",
+      "elevated",
+      "transparent"
+    ],
+    "mode": [
+      "list",
+      "rail"
+    ],
+    "panel": [
+      "single",
+      "all"
+    ],
+    "position": [
+      "viewport-left",
+      "viewport-right",
+      "content-left",
+      "content-right",
+      "sticky"
+    ],
+    "listItemSurface": [
+      "filled",
+      "outlined",
+      "transparent"
+    ],
+    "appearance": [
+      "neutral",
+      "brand"
+    ],
+    "borderRadius": [
+      "0",
+      "8",
+      "16",
+      "800"
+    ],
+    "size": [
+      "14",
+      "16",
+      "18"
+    ]
+  },
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "listForward",
+    "compositions": {
+      "listContent": {
+        "address": "g16/label:12",
+        "baseSize": "16",
+        "overflow": "clamp",
+        "gap": {
+          "14": "14",
+          "16": "16",
+          "18": "20"
+        }
+      }
+    },
+    "relations": {
+      "rectangleRadius": {
+        "kind": "semantic-token",
+        "family": "border-radius",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--border-radius-6",
+          "16": "--border-radius-8",
+          "18": "--border-radius-8"
+        },
+        "note": "Default rectangular corners follow size; explicit radius overrides retain their selected geometry."
+      },
+      "listForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "list.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        },
+        "note": "The internal List reads the Table of Contents size context (its explicit size or the nearest region); no size is forwarded."
+      }
+    },
+    "invariants": {
+      "activationTarget": "--target-size-32"
+    },
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the table of contents: its internal List rows, the default row radius, and the frame, rail and preview corners",
+      "markers": [
+        ".table-of-contents[data-size=\"{size}\"]"
+      ]
+    },
+    "resolvedCompositions": {
+      "listContent": {
+        "14": "g14/label:12",
+        "16": "g16/label:12",
+        "18": "g20/label:14"
+      }
+    }
+  },
+  "playgroundDefaults": {
+    "surface": "outlined",
+    "panel": "all",
+    "position": "content-right",
+    "size": "16"
+  },
+  "defaults": {
+    "slots": "",
+    "surface": "outlined",
+    "label": "On this page",
+    "mode": "rail",
+    "panel": "all",
+    "lines": "false",
+    "position": "",
+    "listItemSurface": "filled",
+    "appearance": "neutral",
+    "borderRadius": "",
+    "size": "16",
+    "animation": "true"
+  },
+  "slots": [
+    {
+      "name": "heading",
+      "description": "Optional visible content at the top of the panel, before the anchor list, such as an On this page label. Use .table-of-contents__heading with a Typography Text Composition such as `g16/label:12/title:16`. The nav's accessible name always comes from label.",
+      "className": "table-of-contents__heading",
+      "element": "div",
+      "textComposition": "g16/label:12/title:16"
+    },
+    {
+      "name": "default",
+      "description": "Anchor rows consumed by the internal n-list. Use .table-of-contents__link with .list__item and a .list__item-label child.",
+      "className": "table-of-contents__link list__item",
+      "element": "a"
+    }
+  ],
+  "tokens": {},
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "current"
+  ],
+  "capabilities": {
+    "motion": {
+      "enter": {
+        "hook": "@starting-style",
+        "semantic": "overlay-presence"
+      },
+      "exit": {
+        "hook": "@starting-style",
+        "semantic": "overlay-presence"
+      },
+      "reducedMotion": "instant"
+    },
+    "surface": {
+      "containerStyle": {
+        "source": "src/capabilities/surface/container-style/_index.scss",
+        "tokenSource": "src/foundations/semantics/surface/container-style.json",
+        "attribute": "data-container-surface",
+        "values": [
+          "outlined",
+          "elevated",
+          "transparent"
+        ],
+        "default": "elevated",
+        "tokens": {
+          "outlined": [
+            "--container-outlined-border",
+            "--container-outlined-shadow"
+          ],
+          "elevated": [
+            "--container-elevated-border",
+            "--container-elevated-shadow"
+          ],
+          "transparent": [
+            "--container-transparent-border",
+            "--container-transparent-shadow"
+          ]
+        }
+      }
+    },
+    "interaction": {
+      "nativeControl": "a",
+      "landmark": "nav",
+      "currentMarker": ".is-current",
+      "currentStyles": [
+        "filled",
+        "outlined",
+        "transparent"
+      ],
+      "composedComponent": "n-list",
+      "listStateSync": [
+        "size",
+        "borderRadius",
+        "surface"
+      ]
+    }
+  },
+  "accessibility": {
+    "ariaRequirements": [
+      "Use a nav landmark with an accessible label.",
+      "Anchor text must match the destination heading.",
+      "Current section state must not rely on color alone.",
+      "Pair the current .is-current link with aria-current='location'. Only the reading position moves it; hover and focus previews never do.",
+      "Rail ticks are aria-hidden pointer shortcuts with tabindex=-1. The disclosure button and the List links are the single keyboard and assistive-technology path, so each section is announced once."
+    ],
+    "requiresFocusVisible": true,
+    "keyboard": {
+      "Tab": "Focuses the rail disclosure, which opens all sections (with lines, focus alone does not open them), then moves through the section links in document order and out, which closes the panel. Focus never scrolls the page.",
+      "Escape": "Closes the panel and returns focus to the rail disclosure. The panel stays closed until the pointer leaves or the disclosure is used again. A panel the pointer opened also closes on Escape while focus is elsewhere.",
+      "Enter": "On the disclosure, toggles all sections; with lines, opening also moves focus to the current section link. On a section link, follows it to the section; with lines, focus then moves to the section's heading, except a heading inside an editing host, where the product places the caret.",
+      "Space": "With lines, on the disclosure, opens all sections and focuses the current section link, as Enter does.",
+      "ArrowDown": "From the disclosure, opens all sections and focuses the current section link."
+    }
+  },
+  "constraints": [
+    "slots forwards the List row content contract without taking ownership of row markup, anchor behavior, or Text Composition internals. The nav label and current-section marker remain independent of optional accessories.",
+    "Use only for same-page section navigation.",
+    "Use Breadcrumb for page ancestry and Tabs for adjacent panel switching.",
+    "Nested anchors use indentation for hierarchy, not lower-contrast text.",
+    "The current anchor keeps the resting List label weight; its selected List Item Surface treatment is shared with hover and current meaning never relies on font weight alone.",
+    "Use label for the nav landmark and internal List accessible name. The component never inserts a heading; the heading slot adds visible content at the top of the panel.",
+    "Do not expose a title prop on the Web Component; title is a native HTML tooltip attribute.",
+    "listItemSurface values choose the current and hover treatment for each List item: filled, outlined, or transparent.",
+    "appearance values choose the shared hover/current backgrounds: both use --state-hover-background for hover and current; the brand appearance boundary swaps it to the Brand hover plane.",
+    "List row size, emphasis, border-radius, and surface values are owned by List and passed through as its canonical size, emphasis, borderRadius, and surface props. The internal List reserves its side rails from the selected start and end row slots, or from the rows' own start and end regions when slots is blank. border-radius applies to each navigation row, while surface applies to the internal List container and the parent nav remains separate. outlined is line-only, elevated adds the raised shadow panel, and transparent removes the container frame. Table of Contents keeps row dividers off and does not expose a divider axis.",
+    "Rows must use List row classes with .list__item-label content; ToC has no row Text Composition axis.",
+    "mode=rail keeps a 96px rail with one decorative 6px tick per section link and a 12px pitch. Each tick is a same-page link to its section for fine pointers; one disclosure button behind the ticks serves keyboard, assistive technology, and a tap; a sliding finger scrubs the rail. Resting ticks use foreground-dim6; the current tick and the explored tick use foreground-dim4, and the explored tick is the widest.",
+    "Rail and panel share one section state. Exploring a tick highlights the matching List row; hovering or focusing a row highlights the matching tick. Exploration never scrolls, changes the hash, or moves aria-current; leaving the rail and panel returns both to the current section.",
+    "While the rail panel is open, its full visible height extends the hover area across the rail column. The panel and rail form one rectangular hover area, including the empty space above and below the ticks; the closed trigger keeps its compact footprint.",
+    "The current section follows the reading position: the last linked section whose top, minus its scroll-margin-top, has reached the scrollport's scroll-padding-top line. At the document end, a requested section that is visible stays current; otherwise the last visible section is current.",
+    "Clicking a tick activates the matching List row, so rail and panel share native anchor navigation, hash history, and any consumer click handling. Offsets come only from CSS scroll-margin-top or scroll-padding-top.",
+    "panel=all centres the whole List on the rail's tick stack and keeps it still while the pointer moves along the rail; only the highlighted row follows the explored tick. The panel is clamped inside the visible area with the --spacing-8 inset. The List keeps its natural height; only when the whole list is taller than the visible area does the List scroll inside that area, and rail exploration scrolls the List (never the panel) to keep the explored row visible.",
+    "panel=single shows the explored section title level with its tick. Keyboard focus, the disclosure, and a tap open all sections in either panel mode. Escape dismisses until the pointer leaves or the user opens again.",
+    "Touch scrubs the rail: a finger that slides more than 6px along the rail explores it exactly as a hovering pointer does, in the configured panel mode, and lifting it activates the explored section's List row, as a click on its tick does. A tap without that slide opens all sections through the disclosure. The rail sets touch-action: none, so a slide that starts on the rail scrubs instead of scrolling the page; pointercancel ends the scrub without navigating.",
+    "position=viewport-left and viewport-right sit inside the visible scrollport edge. position=content-left and content-right sit outside the edge of the linked content (the widest block of the Content Layout, a full lane excepted, or the element containing every linked section) and stay inside the visible scrollport. A content rail never covers the content, wide media included: it narrows from --container-96 to the margin beside the content, keeping the --spacing-32 gap, and hides when that margin is narrower than its resting --spacing-24 tick column (a phone-width article, or a wide lane that leaves no margin). Every anchored position centres the rail, or the whole List in list mode, vertically in the visible scrollport; omitting position keeps the navigation in page flow. List rows are separated by --spacing-2 in both modes.",
+    "position=sticky is the in-flow way to stay in view, for a list (mode=list; a rail ignores it and takes an anchored position) of sections beside a long column (a settings page): the host keeps its place in the layout and sticks to the block start of its nearest scrolling region, offset by that region's scroll-padding-top, and aligns to the start of its line so a stretching parent cannot hold it still. It is never taller than the visible part of the region less --spacing-8: a longer List scrolls inside itself. While the linked content stands under or over it rather than beside it (the layout has wrapped in a narrow container), it does not stick and scrolls away with the content. The current section is marked as the region scrolls, as in every position.",
+    "viewport-left and viewport-right open the panel inward, toward the page. content-left and content-right open it outward, away from the text, narrowing it to the margin; only a margin narrower than --container-160 with more room on the other side opens inward. The panel fades in with overlay presence motion and never replaces or covers the rail. In list mode, position anchors the whole List the same way (content positions narrow it to the margin) and panel does not apply.",
+    "mode=rail needs n-table-of-contents: the rail, disclosure and measured positioning are runtime features.",
+    "lines (mode=rail) is the page outline at Notion's measured sizes: the component's top edge is the panel's, the first line 10 under it; lines 2 tall with a 2 corner on a 14 pitch, 16, 12 and 8 wide by level with their start edges 4 apart and their ends 20 from the column's end, at most 400 of lines, each level read from the heading the link points to (h1 to h6 or role=heading, counted from the shallowest; a link to anything else is level 2 as a .table-of-contents__link-sub, else 1). Resting lines take --border-a60 (3:1 or more against the page, WCAG 1.4.11); the current line takes --border and a 3 glow, a second cue beside its ink (1.4.1). The panel is 232 wide with a 14 corner and 12 padding, its List 6 padding, rows 13 / 1.3 type with 4 padding and a 4 corner, indented 12 per level, 24 tall at the least (2.5.8); it stands 10 inside the column's end and covers the lines, which fade while it is open; it fades and slides 10 in over 200ms, at once under reduced motion. The fine pointer opens it at once and it stays while the pointer is over the lines or the panel; ticks are never explored and a finger does not scrub. Without links the nav is not drawn. A product places it: omit position and make the host sticky in its own layout.",
+    "Rail preserves the selected List Item Surface and appearance when expanded; its collapsed edge bars remain compact navigation chrome.",
+    "border-radius=800 gives compact one-line labels a capsule shape. Multiline rows remain readable because the row grows with its content and keeps overflow visible; use border-radius=8 when a dense multi-line navigation list is expected.",
+    "Public appearance uses existing semantic tokens and List variants. Private --toc-available-* and --_toc-panel-* properties contain measured positioning bounds and are not consumer styling APIs."
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "title": "rail (default)",
+      "group": "Mode",
+      "props": {
+        "label": "On this page",
+        "listItemSurface": "filled",
+        "appearance": "neutral",
+        "animation": "true",
+        "mode": "rail",
+        "size": "14",
+        "borderRadius": "16",
+        "surface": "outlined"
+      },
+      "html": "<n-table-of-contents label=\"On this page\" list-item-surface=\"filled\" appearance=\"neutral\" mode=\"rail\" size=\"14\" border-radius=\"16\">\n  <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#anatomy\" aria-current=\"location\"><span class=\"list__item-label\">Anatomy</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#full-width-dividers\"><span class=\"list__item-label\">Full-width dividers</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#inset-dividers\"><span class=\"list__item-label\">Inset dividers</span></a>\n</n-table-of-contents>",
+      "webComponentHtml": "<n-table-of-contents label=\"On this page\" list-item-surface=\"filled\" appearance=\"neutral\" mode=\"rail\" size=\"14\" border-radius=\"16\">\n  <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#anatomy\" aria-current=\"location\"><span class=\"list__item-label\">Anatomy</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#full-width-dividers\"><span class=\"list__item-label\">Full-width dividers</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#inset-dividers\"><span class=\"list__item-label\">Inset dividers</span></a>\n</n-table-of-contents>"
+    },
+    {
+      "id": "filled",
+      "title": "filled",
+      "group": "List Item Surface",
+      "props": {
+        "label": "On this page",
+        "listItemSurface": "filled",
+        "appearance": "neutral",
+        "animation": "true",
+        "mode": "list",
+        "size": "16",
+        "borderRadius": "16",
+        "surface": "transparent"
+      },
+      "html": "<nav class=\"table-of-contents table-of-contents--surface-transparent table-of-contents--list-item-surface-filled table-of-contents--list-radius-16\" data-size=\"16\" aria-label=\"On this page\">\n  <n-list class=\"table-of-contents__list\" label=\"On this page\" size=\"16\" emphasis=\"dim1\" border-radius=\"16\" start-accessory-vertical-align=\"center\" end-accessory-vertical-align=\"center\" surface=\"transparent\" divider-style=\"none\">\n    <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#anatomy\"><span class=\"list__item-label\">Anatomy</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#full-width-dividers\" aria-current=\"location\"><span class=\"list__item-label\">Full-width dividers</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#inset-dividers\"><span class=\"list__item-label\">Inset dividers</span></a>\n  </n-list>\n</nav>",
+      "webComponentHtml": "<n-table-of-contents label=\"On this page\" list-item-surface=\"filled\" surface=\"transparent\" appearance=\"neutral\" mode=\"list\" size=\"16\" border-radius=\"16\">\n  <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#anatomy\"><span class=\"list__item-label\">Anatomy</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#full-width-dividers\" aria-current=\"location\"><span class=\"list__item-label\">Full-width dividers</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#inset-dividers\"><span class=\"list__item-label\">Inset dividers</span></a>\n</n-table-of-contents>"
+    },
+    {
+      "id": "text",
+      "title": "text",
+      "group": "List Item Surface",
+      "props": {
+        "label": "On this page",
+        "listItemSurface": "transparent",
+        "appearance": "neutral",
+        "animation": "true",
+        "mode": "list",
+        "size": "16",
+        "borderRadius": "16",
+        "surface": "transparent"
+      },
+      "html": "<nav class=\"table-of-contents table-of-contents--surface-transparent table-of-contents--list-item-surface-transparent table-of-contents--list-radius-16\" data-size=\"16\" aria-label=\"On this page\">\n  <n-list class=\"table-of-contents__list\" label=\"On this page\" size=\"16\" emphasis=\"dim1\" border-radius=\"16\" start-accessory-vertical-align=\"center\" end-accessory-vertical-align=\"center\" surface=\"transparent\" divider-style=\"none\">\n    <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#anatomy\" aria-current=\"location\"><span class=\"list__item-label\">Anatomy</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#full-width-dividers\"><span class=\"list__item-label\">Full-width dividers</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#inset-dividers\"><span class=\"list__item-label\">Inset dividers</span></a>\n  </n-list>\n</nav>",
+      "webComponentHtml": "<n-table-of-contents label=\"On this page\" list-item-surface=\"transparent\" surface=\"transparent\" appearance=\"neutral\" mode=\"list\" size=\"16\" border-radius=\"16\">\n  <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#anatomy\" aria-current=\"location\"><span class=\"list__item-label\">Anatomy</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#full-width-dividers\"><span class=\"list__item-label\">Full-width dividers</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#inset-dividers\"><span class=\"list__item-label\">Inset dividers</span></a>\n</n-table-of-contents>"
+    },
+    {
+      "id": "brand-appearance",
+      "title": "brand appearance",
+      "group": "List Item Surface",
+      "props": {
+        "label": "On this page",
+        "listItemSurface": "outlined",
+        "appearance": "brand",
+        "animation": "true",
+        "mode": "list",
+        "size": "16",
+        "borderRadius": "16",
+        "surface": "transparent"
+      },
+      "html": "<nav class=\"table-of-contents table-of-contents--surface-transparent table-of-contents--appearance-brand table-of-contents--list-radius-16\" data-size=\"16\" data-appearance=\"brand\" aria-label=\"On this page\">\n  <n-list appearance=\"brand\" class=\"table-of-contents__list\" label=\"On this page\" size=\"16\" emphasis=\"dim1\" border-radius=\"16\" start-accessory-vertical-align=\"center\" end-accessory-vertical-align=\"center\" surface=\"transparent\" divider-style=\"none\">\n    <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#anatomy\" aria-current=\"location\"><span class=\"list__item-label\">Anatomy</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#full-width-dividers\"><span class=\"list__item-label\">Full-width dividers</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#inset-dividers\"><span class=\"list__item-label\">Inset dividers</span></a>\n  </n-list>\n</nav>",
+      "webComponentHtml": "<n-table-of-contents label=\"On this page\" appearance=\"brand\" surface=\"transparent\" list-item-surface=\"outlined\" mode=\"list\" size=\"16\" border-radius=\"16\">\n  <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#anatomy\" aria-current=\"location\"><span class=\"list__item-label\">Anatomy</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#full-width-dividers\"><span class=\"list__item-label\">Full-width dividers</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#inset-dividers\"><span class=\"list__item-label\">Inset dividers</span></a>\n</n-table-of-contents>"
+    },
+    {
+      "id": "rail-mode",
+      "title": "rail mode",
+      "group": "Mode",
+      "props": {
+        "label": "On this page",
+        "listItemSurface": "transparent",
+        "appearance": "neutral",
+        "animation": "true",
+        "mode": "rail",
+        "size": "14",
+        "borderRadius": "16",
+        "surface": "outlined"
+      },
+      "html": "<n-table-of-contents label=\"On this page\" mode=\"rail\" size=\"14\" surface=\"outlined\" list-item-surface=\"transparent\" appearance=\"neutral\" border-radius=\"16\">\n  <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#anatomy\"><span class=\"list__item-label\">Anatomy</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#full-width-dividers\" aria-current=\"location\"><span class=\"list__item-label\">Full-width dividers</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#inset-dividers\"><span class=\"list__item-label\">Inset dividers</span></a>\n</n-table-of-contents>",
+      "webComponentHtml": "<n-table-of-contents label=\"On this page\" mode=\"rail\" size=\"14\" surface=\"outlined\" list-item-surface=\"transparent\" appearance=\"neutral\" border-radius=\"16\">\n  <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#anatomy\"><span class=\"list__item-label\">Anatomy</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#full-width-dividers\" aria-current=\"location\"><span class=\"list__item-label\">Full-width dividers</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#inset-dividers\"><span class=\"list__item-label\">Inset dividers</span></a>\n</n-table-of-contents>"
+    },
+    {
+      "id": "rail-lines",
+      "title": "lines beside a long text",
+      "previewLabel": "lines",
+      "group": "Mode",
+      "props": {
+        "label": "On this page",
+        "mode": "rail",
+        "lines": "true",
+        "surface": "elevated"
+      },
+      "html": "<div class=\"toc-lines-example\" role=\"region\" aria-label=\"Guide, scrolling\" tabindex=\"0\"><article class=\"toc-lines-example__article\"><h2 class=\"typography-title-20\" id=\"toc-lines-start\">Before you start</h2><p class=\"typography-body-14\">A workspace holds your pages, the people who write them and the places they are published.</p><h3 class=\"typography-title-16\" id=\"toc-lines-account\">Your account</h3><p class=\"typography-body-14\">Sign in with the address your team invited. The first page you open is the workspace's home.</p><h4 class=\"typography-title-14\" id=\"toc-lines-roles\">Roles and access</h4><p class=\"typography-body-14\">Writers draft and edit; editors also publish. An owner adds people and decides what each one may change.</p><h3 class=\"typography-title-16\" id=\"toc-lines-workspace\">Your workspace</h3><p class=\"typography-body-14\">The sidebar lists every page you can open, grouped by section, with the ones you visit most at the top.</p><h2 class=\"typography-title-20\" id=\"toc-lines-writing\">Writing a page</h2><p class=\"typography-body-14\">A page is a title and a column of blocks. Type to add text; type a slash to choose another kind of block.</p><h3 class=\"typography-title-16\" id=\"toc-lines-blocks\">Blocks</h3><p class=\"typography-body-14\">Each paragraph, heading, list, image and quote is a block you can move, turn into another kind or delete.</p><h4 class=\"typography-title-14\" id=\"toc-lines-headings\">Headings</h4><p class=\"typography-body-14\">Three heading levels give a long page its shape. The outline at the edge of the page draws one line for each.</p><h4 class=\"typography-title-14\" id=\"toc-lines-lists\">Lists</h4><p class=\"typography-body-14\">Bulleted, numbered and to-do lists nest when you indent an item under the one before it.</p><h3 class=\"typography-title-16\" id=\"toc-lines-links\">Links between pages</h3><p class=\"typography-body-14\">Link a word to another page, or to a heading on this one, so a reader can follow the thought.</p><h2 class=\"typography-title-20\" id=\"toc-lines-publishing\">Publishing</h2><p class=\"typography-body-14\">Publish when the page is ready. Readers see the published page; your later edits stay drafts until you publish again.</p><p class=\"typography-body-14\">That is the whole guide. Scroll back up, or point at the lines to jump to a section.</p></article><n-table-of-contents label=\"On this page\" mode=\"rail\" lines surface=\"elevated\"><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-start\"><span class=\"list__item-label\">Before you start</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-account\"><span class=\"list__item-label\">Your account</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-roles\"><span class=\"list__item-label\">Roles and access</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-workspace\"><span class=\"list__item-label\">Your workspace</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-writing\"><span class=\"list__item-label\">Writing a page</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-blocks\"><span class=\"list__item-label\">Blocks</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-headings\"><span class=\"list__item-label\">Headings</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-lists\"><span class=\"list__item-label\">Lists</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-links\"><span class=\"list__item-label\">Links between pages</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-publishing\"><span class=\"list__item-label\">Publishing</span></a></n-table-of-contents></div>",
+      "webComponentHtml": "<div class=\"toc-lines-example\" role=\"region\" aria-label=\"Guide, scrolling\" tabindex=\"0\"><article class=\"toc-lines-example__article\"><h2 class=\"typography-title-20\" id=\"toc-lines-start\">Before you start</h2><p class=\"typography-body-14\">A workspace holds your pages, the people who write them and the places they are published.</p><h3 class=\"typography-title-16\" id=\"toc-lines-account\">Your account</h3><p class=\"typography-body-14\">Sign in with the address your team invited. The first page you open is the workspace's home.</p><h4 class=\"typography-title-14\" id=\"toc-lines-roles\">Roles and access</h4><p class=\"typography-body-14\">Writers draft and edit; editors also publish. An owner adds people and decides what each one may change.</p><h3 class=\"typography-title-16\" id=\"toc-lines-workspace\">Your workspace</h3><p class=\"typography-body-14\">The sidebar lists every page you can open, grouped by section, with the ones you visit most at the top.</p><h2 class=\"typography-title-20\" id=\"toc-lines-writing\">Writing a page</h2><p class=\"typography-body-14\">A page is a title and a column of blocks. Type to add text; type a slash to choose another kind of block.</p><h3 class=\"typography-title-16\" id=\"toc-lines-blocks\">Blocks</h3><p class=\"typography-body-14\">Each paragraph, heading, list, image and quote is a block you can move, turn into another kind or delete.</p><h4 class=\"typography-title-14\" id=\"toc-lines-headings\">Headings</h4><p class=\"typography-body-14\">Three heading levels give a long page its shape. The outline at the edge of the page draws one line for each.</p><h4 class=\"typography-title-14\" id=\"toc-lines-lists\">Lists</h4><p class=\"typography-body-14\">Bulleted, numbered and to-do lists nest when you indent an item under the one before it.</p><h3 class=\"typography-title-16\" id=\"toc-lines-links\">Links between pages</h3><p class=\"typography-body-14\">Link a word to another page, or to a heading on this one, so a reader can follow the thought.</p><h2 class=\"typography-title-20\" id=\"toc-lines-publishing\">Publishing</h2><p class=\"typography-body-14\">Publish when the page is ready. Readers see the published page; your later edits stay drafts until you publish again.</p><p class=\"typography-body-14\">That is the whole guide. Scroll back up, or point at the lines to jump to a section.</p></article><n-table-of-contents label=\"On this page\" mode=\"rail\" lines surface=\"elevated\"><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-start\"><span class=\"list__item-label\">Before you start</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-account\"><span class=\"list__item-label\">Your account</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-roles\"><span class=\"list__item-label\">Roles and access</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-workspace\"><span class=\"list__item-label\">Your workspace</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-writing\"><span class=\"list__item-label\">Writing a page</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-blocks\"><span class=\"list__item-label\">Blocks</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-headings\"><span class=\"list__item-label\">Headings</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-lists\"><span class=\"list__item-label\">Lists</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-links\"><span class=\"list__item-label\">Links between pages</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-publishing\"><span class=\"list__item-label\">Publishing</span></a></n-table-of-contents></div>"
+    },
+    {
+      "id": "rail-lines-one",
+      "title": "lines with one heading",
+      "previewLabel": "lines, one heading",
+      "group": "Mode",
+      "props": {
+        "label": "On this page",
+        "mode": "rail",
+        "lines": "true",
+        "surface": "elevated"
+      },
+      "html": "<div class=\"toc-lines-example toc-lines-example--short\" role=\"region\" aria-label=\"Note with one heading\" tabindex=\"0\"><article class=\"toc-lines-example__article\"><h2 class=\"typography-title-20\" id=\"toc-lines-one-summary\">Summary</h2><p class=\"typography-body-14\">One heading draws one line.</p><p class=\"typography-body-14\">The rest of the note is plain text, so the outline has nothing more to draw.</p></article><n-table-of-contents label=\"On this page\" mode=\"rail\" lines surface=\"elevated\"><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-one-summary\"><span class=\"list__item-label\">Summary</span></a></n-table-of-contents></div>",
+      "webComponentHtml": "<div class=\"toc-lines-example toc-lines-example--short\" role=\"region\" aria-label=\"Note with one heading\" tabindex=\"0\"><article class=\"toc-lines-example__article\"><h2 class=\"typography-title-20\" id=\"toc-lines-one-summary\">Summary</h2><p class=\"typography-body-14\">One heading draws one line.</p><p class=\"typography-body-14\">The rest of the note is plain text, so the outline has nothing more to draw.</p></article><n-table-of-contents label=\"On this page\" mode=\"rail\" lines surface=\"elevated\"><a class=\"table-of-contents__link list__item\" href=\"#toc-lines-one-summary\"><span class=\"list__item-label\">Summary</span></a></n-table-of-contents></div>"
+    },
+    {
+      "id": "rail-lines-none",
+      "title": "lines without headings",
+      "previewLabel": "lines, no heading",
+      "group": "Mode",
+      "props": {
+        "label": "On this page",
+        "mode": "rail",
+        "lines": "true",
+        "surface": "elevated"
+      },
+      "html": "<div class=\"toc-lines-example toc-lines-example--short\" role=\"region\" aria-label=\"Note without headings\" tabindex=\"0\"><article class=\"toc-lines-example__article\"><p class=\"typography-body-14\">A note without headings: the outline draws nothing and is not in the tab order.</p></article><n-table-of-contents label=\"On this page\" mode=\"rail\" lines surface=\"elevated\"></n-table-of-contents></div>",
+      "webComponentHtml": "<div class=\"toc-lines-example toc-lines-example--short\" role=\"region\" aria-label=\"Note without headings\" tabindex=\"0\"><article class=\"toc-lines-example__article\"><p class=\"typography-body-14\">A note without headings: the outline draws nothing and is not in the tab order.</p></article><n-table-of-contents label=\"On this page\" mode=\"rail\" lines surface=\"elevated\"></n-table-of-contents></div>"
+    },
+    {
+      "id": "position-sticky",
+      "title": "sticky beside its sections",
+      "previewLabel": "position=sticky",
+      "group": "Position",
+      "props": {
+        "label": "Settings sections",
+        "mode": "list",
+        "surface": "transparent",
+        "position": "sticky"
+      },
+      "html": "<div class=\"toc-sticky-example\" role=\"region\" aria-label=\"Settings, scrolling\" tabindex=\"0\"><n-table-of-contents label=\"Settings sections\" mode=\"list\" surface=\"transparent\" position=\"sticky\"><a class=\"table-of-contents__link list__item\" href=\"#toc-sticky-general\"><span class=\"list__item-label\">General</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-sticky-notifications\"><span class=\"list__item-label\">Notifications</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-sticky-security\"><span class=\"list__item-label\">Security</span></a></n-table-of-contents><div class=\"toc-sticky-example__sections\"><section class=\"toc-sticky-example__section\" id=\"toc-sticky-general\"><p class=\"typography-title-16\">General</p><p class=\"typography-body-14\">The workspace name, its address and its language.</p></section><section class=\"toc-sticky-example__section\" id=\"toc-sticky-notifications\"><p class=\"typography-title-16\">Notifications</p><p class=\"typography-body-14\">What the workspace sends, and to whom.</p></section><section class=\"toc-sticky-example__section\" id=\"toc-sticky-security\"><p class=\"typography-title-16\">Security</p><p class=\"typography-body-14\">Sign in, sessions and the keys the workspace trusts.</p></section></div></div>",
+      "webComponentHtml": "<div class=\"toc-sticky-example\" role=\"region\" aria-label=\"Settings, scrolling\" tabindex=\"0\"><n-table-of-contents label=\"Settings sections\" mode=\"list\" surface=\"transparent\" position=\"sticky\"><a class=\"table-of-contents__link list__item\" href=\"#toc-sticky-general\"><span class=\"list__item-label\">General</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-sticky-notifications\"><span class=\"list__item-label\">Notifications</span></a><a class=\"table-of-contents__link list__item\" href=\"#toc-sticky-security\"><span class=\"list__item-label\">Security</span></a></n-table-of-contents><div class=\"toc-sticky-example__sections\"><section class=\"toc-sticky-example__section\" id=\"toc-sticky-general\"><p class=\"typography-title-16\">General</p><p class=\"typography-body-14\">The workspace name, its address and its language.</p></section><section class=\"toc-sticky-example__section\" id=\"toc-sticky-notifications\"><p class=\"typography-title-16\">Notifications</p><p class=\"typography-body-14\">What the workspace sends, and to whom.</p></section><section class=\"toc-sticky-example__section\" id=\"toc-sticky-security\"><p class=\"typography-title-16\">Security</p><p class=\"typography-body-14\">Sign in, sessions and the keys the workspace trusts.</p></section></div></div>"
+    },
+    {
+      "id": "size-14",
+      "title": "size 14",
+      "group": "List Size",
+      "props": {
+        "label": "On this page",
+        "listItemSurface": "outlined",
+        "appearance": "neutral",
+        "animation": "true",
+        "mode": "list",
+        "size": "14",
+        "borderRadius": "16",
+        "surface": "transparent"
+      },
+      "html": "<nav class=\"table-of-contents table-of-contents--surface-transparent table-of-contents--list-radius-16\" data-size=\"14\" aria-label=\"On this page\">\n  <n-list class=\"table-of-contents__list\" label=\"On this page\" size=\"14\" emphasis=\"dim1\" border-radius=\"16\" start-accessory-vertical-align=\"center\" end-accessory-vertical-align=\"center\" surface=\"transparent\" divider-style=\"none\">\n    <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#keyboard-navigation\" aria-current=\"location\"><span class=\"list__item-label\">Keyboard navigation</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#labeling-elements\"><span class=\"list__item-label\">Labeling elements</span></a>\n  </n-list>\n</nav>",
+      "webComponentHtml": "<n-table-of-contents label=\"On this page\" size=\"14\" surface=\"transparent\" list-item-surface=\"outlined\" appearance=\"neutral\" mode=\"list\" border-radius=\"16\">\n  <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#keyboard-navigation\" aria-current=\"location\"><span class=\"list__item-label\">Keyboard navigation</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#labeling-elements\"><span class=\"list__item-label\">Labeling elements</span></a>\n</n-table-of-contents>"
+    },
+    {
+      "id": "size-18",
+      "title": "size 18",
+      "group": "List Size",
+      "props": {
+        "label": "On this page",
+        "listItemSurface": "outlined",
+        "appearance": "neutral",
+        "animation": "true",
+        "mode": "list",
+        "size": "18",
+        "borderRadius": "16",
+        "surface": "transparent"
+      },
+      "html": "<nav class=\"table-of-contents table-of-contents--surface-transparent table-of-contents--list-radius-16\" data-size=\"18\" aria-label=\"On this page\">\n  <n-list class=\"table-of-contents__list\" label=\"On this page\" size=\"18\" emphasis=\"dim1\" border-radius=\"16\" start-accessory-vertical-align=\"center\" end-accessory-vertical-align=\"center\" surface=\"transparent\" divider-style=\"none\">\n    <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#keyboard-navigation\" aria-current=\"location\"><span class=\"list__item-label\">Keyboard navigation</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#labeling-elements\"><span class=\"list__item-label\">Labeling elements</span></a>\n  </n-list>\n</nav>",
+      "webComponentHtml": "<n-table-of-contents label=\"On this page\" size=\"18\" surface=\"transparent\" list-item-surface=\"outlined\" appearance=\"neutral\" mode=\"list\" border-radius=\"16\">\n  <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#keyboard-navigation\" aria-current=\"location\"><span class=\"list__item-label\">Keyboard navigation</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#labeling-elements\"><span class=\"list__item-label\">Labeling elements</span></a>\n</n-table-of-contents>"
+    },
+    {
+      "id": "start-icon",
+      "title": "start icon",
+      "group": "List Slots",
+      "props": {
+        "label": "On this page",
+        "listItemSurface": "outlined",
+        "appearance": "neutral",
+        "animation": "true",
+        "mode": "list",
+        "size": "16",
+        "borderRadius": "16",
+        "slots": "label start-icon",
+        "surface": "transparent"
+      },
+      "html": "<nav class=\"table-of-contents table-of-contents--surface-transparent table-of-contents--list-radius-16\" data-size=\"16\" aria-label=\"On this page\">\n  <n-list class=\"table-of-contents__list\" label=\"On this page\" size=\"16\" emphasis=\"dim1\" border-radius=\"16\" start-accessory-vertical-align=\"center\" end-accessory-vertical-align=\"center\" surface=\"transparent\" divider-style=\"none\">\n    <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">article</span><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#anatomy\" aria-current=\"location\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">account_tree</span><span class=\"list__item-label\">Anatomy</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#examples\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">view_list</span><span class=\"list__item-label\">Examples</span></a>\n  </n-list>\n</nav>",
+      "webComponentHtml": "<n-table-of-contents label=\"On this page\" slots=\"label start-icon\" surface=\"transparent\" list-item-surface=\"outlined\" appearance=\"neutral\" mode=\"list\" size=\"16\" border-radius=\"16\">\n  <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">article</span><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#anatomy\" aria-current=\"location\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">account_tree</span><span class=\"list__item-label\">Anatomy</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#examples\"><span class=\"list__item-icon icon\" aria-hidden=\"true\">view_list</span><span class=\"list__item-label\">Examples</span></a>\n</n-table-of-contents>"
+    },
+    {
+      "id": "surface-outlined",
+      "title": "outlined container",
+      "group": "Surface",
+      "props": {
+        "label": "On this page",
+        "listItemSurface": "outlined",
+        "appearance": "neutral",
+        "animation": "true",
+        "mode": "list",
+        "size": "16",
+        "borderRadius": "0",
+        "surface": "outlined"
+      },
+      "html": "<nav class=\"table-of-contents table-of-contents--surface-outlined table-of-contents--list-radius-0\" data-size=\"16\" aria-label=\"On this page\">\n  <n-list class=\"table-of-contents__list\" label=\"On this page\" size=\"16\" emphasis=\"dim1\" border-radius=\"0\" start-accessory-vertical-align=\"center\" end-accessory-vertical-align=\"center\" surface=\"outlined\" divider-style=\"none\">\n    <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#keyboard-navigation\" aria-current=\"location\"><span class=\"list__item-label\">Keyboard navigation</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#labeling-elements\"><span class=\"list__item-label\">Labeling elements</span></a>\n  </n-list>\n</nav>",
+      "webComponentHtml": "<n-table-of-contents label=\"On this page\" border-radius=\"0\" surface=\"outlined\" list-item-surface=\"outlined\" appearance=\"neutral\" mode=\"list\" size=\"16\">\n  <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#keyboard-navigation\" aria-current=\"location\"><span class=\"list__item-label\">Keyboard navigation</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#labeling-elements\"><span class=\"list__item-label\">Labeling elements</span></a>\n</n-table-of-contents>"
+    },
+    {
+      "id": "surface-elevated",
+      "title": "elevated container",
+      "group": "Surface",
+      "props": {
+        "label": "On this page",
+        "listItemSurface": "outlined",
+        "appearance": "neutral",
+        "animation": "true",
+        "mode": "list",
+        "size": "16",
+        "borderRadius": "16",
+        "surface": "elevated"
+      },
+      "html": "<nav class=\"table-of-contents table-of-contents--surface-elevated table-of-contents--list-radius-16\" data-size=\"16\" aria-label=\"On this page\">\n  <n-list class=\"table-of-contents__list\" label=\"On this page\" size=\"16\" emphasis=\"dim1\" border-radius=\"16\" start-accessory-vertical-align=\"center\" end-accessory-vertical-align=\"center\" surface=\"transparent\" divider-style=\"none\">\n    <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#anatomy\" aria-current=\"location\"><span class=\"list__item-label\">Anatomy</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#full-width-dividers\"><span class=\"list__item-label\">Full-width dividers</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#inset-dividers\"><span class=\"list__item-label\">Inset dividers</span></a>\n  </n-list>\n</nav>",
+      "webComponentHtml": "<n-table-of-contents label=\"On this page\" surface=\"elevated\" list-item-surface=\"outlined\" appearance=\"neutral\" mode=\"list\" size=\"16\" border-radius=\"16\">\n  <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item is-current\" href=\"#anatomy\" aria-current=\"location\"><span class=\"list__item-label\">Anatomy</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#full-width-dividers\"><span class=\"list__item-label\">Full-width dividers</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#inset-dividers\"><span class=\"list__item-label\">Inset dividers</span></a>\n</n-table-of-contents>"
+    },
+    {
+      "id": "nested",
+      "title": "nested anchors",
+      "group": "Structure",
+      "props": {
+        "label": "On this page",
+        "listItemSurface": "outlined",
+        "appearance": "neutral",
+        "animation": "true",
+        "mode": "list",
+        "size": "16",
+        "borderRadius": "16",
+        "surface": "transparent"
+      },
+      "html": "<nav class=\"table-of-contents table-of-contents--surface-transparent table-of-contents--list-radius-16\" data-size=\"16\" aria-label=\"On this page\">\n  <n-list class=\"table-of-contents__list\" label=\"On this page\" size=\"16\" emphasis=\"dim1\" border-radius=\"16\" start-accessory-vertical-align=\"center\" end-accessory-vertical-align=\"center\" surface=\"transparent\" divider-style=\"none\">\n    <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#anatomy\"><span class=\"list__item-label\">Anatomy</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#types\"><span class=\"list__item-label\">Types</span></a>\n    <a class=\"table-of-contents__link table-of-contents__link-sub list__item is-current\" href=\"#types-inset\" aria-current=\"location\"><span class=\"list__item-label\">Inset dividers</span></a>\n    <a class=\"table-of-contents__link table-of-contents__link-sub list__item\" href=\"#types-vertical\"><span class=\"list__item-label\">Vertical divider</span></a>\n  </n-list>\n</nav>",
+      "webComponentHtml": "<n-table-of-contents label=\"On this page\" surface=\"transparent\" list-item-surface=\"outlined\" appearance=\"neutral\" mode=\"list\" size=\"16\" border-radius=\"16\">\n  <a class=\"table-of-contents__link list__item\" href=\"#usage\"><span class=\"list__item-label\">Usage</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#anatomy\"><span class=\"list__item-label\">Anatomy</span></a>\n    <a class=\"table-of-contents__link list__item\" href=\"#types\"><span class=\"list__item-label\">Types</span></a>\n    <a class=\"table-of-contents__link table-of-contents__link-sub list__item is-current\" href=\"#types-inset\" aria-current=\"location\"><span class=\"list__item-label\">Inset dividers</span></a>\n    <a class=\"table-of-contents__link table-of-contents__link-sub list__item\" href=\"#types-vertical\"><span class=\"list__item-label\">Vertical divider</span></a>\n</n-table-of-contents>"
+    },
+    {
+      "id": "slots-icon-tag",
+      "title": "Anchor icon and tag",
+      "previewLabel": "label start-icon end-tag",
+      "previewCustomElement": true,
+      "group": "Slots",
+      "props": {
+        "slots": "label start-icon end-tag"
+      },
+      "html": "<n-table-of-contents slots=\"label start-icon end-tag\" label=\"On this page\" mode=\"list\"><a class=\"table-of-contents__link list__item\" href=\"#overview\"><span class=\"list__item-icon icon\" data-content-slot=\"start-icon\" aria-hidden=\"true\">article</span><span class=\"list__item-label\">Overview</span><n-tag class=\"list__item-end\" data-content-slot=\"end-tag\" size=\"14\">New</n-tag></a></n-table-of-contents>",
+      "webComponentHtml": "<n-table-of-contents slots=\"label start-icon end-tag\" label=\"On this page\" mode=\"list\"><a class=\"table-of-contents__link list__item\" href=\"#overview\"><span class=\"list__item-icon icon\" data-content-slot=\"start-icon\" aria-hidden=\"true\">article</span><span class=\"list__item-label\">Overview</span><n-tag class=\"list__item-end\" data-content-slot=\"end-tag\" size=\"14\">New</n-tag></a></n-table-of-contents>"
+    }
+  ]
+}

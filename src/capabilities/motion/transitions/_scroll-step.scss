@@ -1,0 +1,10 @@
+// Scroll stepping (createScrollStepMotion, scroll-step.mjs) drives the scroll
+// position itself while a step animates. Native snapping must stand aside for
+// exactly that long, or the browser re-snaps every frame the controller writes;
+// it returns the moment the attribute is removed, at a stop, so nothing moves.
+// `!important` is deliberate: the consumer owns its scroll-snap rule and its
+// specificity, and this one must win for the duration of the step only.
+[data-motion-scroll-step="animating"] {
+  scroll-snap-type: none !important;
+  scroll-behavior: auto !important;
+}

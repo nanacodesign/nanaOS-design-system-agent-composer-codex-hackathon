@@ -1,0 +1,237 @@
+{
+  "kind": "pattern",
+  "group": "patterns",
+  "slug": "footer",
+  "title": "Footer",
+  "description": "Closing site landmark composing an ordered Directory of content columns with a first-column Brand identity block, height-based link-group flow, an optional outline wordmark lit around the pointer, and a configurable baseline.",
+  "heroLede": "Footer composes destination links, an optional oversized outline wordmark, and legal or utility closure through any list of Directory, Wordmark, and Baseline.",
+  "dataPage": "patterns-footer",
+  "output": "catalog/patterns/footer.html",
+  "source": [
+    "src/patterns/footer/footer.guide.json",
+    "src/patterns/footer/_index.scss",
+    "src/patterns/footer/examples/footer.html",
+    "src/patterns/footer/examples/footer.tsx",
+    "src/patterns/footer/examples/README.md"
+  ],
+  "metaTags": [
+    "updated: 2026-08-24",
+    "id: patterns-footer",
+    "regions: directory wordmark baseline",
+    "directory: height-based link-group flow",
+    "baseline: start / end / center / space-between",
+    "desktop / tablet / mobile",
+    "src/patterns/footer/"
+  ],
+  "preview": {
+    "section": "playground",
+    "chrome": "playground",
+    "promptOwner": "footer",
+    "showIntent": false,
+    "source": [],
+    "livePreview": {
+      "adapter": "footer"
+    },
+    "controls": [
+      {
+        "name": "appearance",
+        "label": "appearance",
+        "type": "radio",
+        "default": "neutral",
+        "options": [
+          {
+            "value": "neutral",
+            "label": "neutral"
+          },
+          {
+            "value": "brand",
+            "label": "brand"
+          }
+        ]
+      },
+      {
+        "name": "regions",
+        "label": "regions",
+        "type": "checkbox",
+        "default": [
+          "directory",
+          "baseline"
+        ],
+        "options": [
+          {
+            "value": "directory",
+            "label": "directory"
+          },
+          {
+            "value": "wordmark",
+            "label": "wordmark"
+          },
+          {
+            "value": "baseline",
+            "label": "baseline"
+          }
+        ]
+      },
+      {
+        "name": "baseline-layout",
+        "label": "baseline-layout",
+        "type": "radio",
+        "default": "center",
+        "options": [
+          {
+            "value": "start",
+            "label": "start"
+          },
+          {
+            "value": "end",
+            "label": "end"
+          },
+          {
+            "value": "center",
+            "label": "center"
+          },
+          {
+            "value": "space-between",
+            "label": "space-between"
+          }
+        ]
+      },
+      {
+        "name": "baselineSlotCount",
+        "label": "Baseline slots",
+        "type": "radio",
+        "default": "3",
+        "options": [
+          {
+            "value": "1",
+            "label": "1"
+          },
+          {
+            "value": "2",
+            "label": "2"
+          },
+          {
+            "value": "3",
+            "label": "3"
+          },
+          {
+            "value": "4",
+            "label": "4"
+          },
+          {
+            "value": "5",
+            "label": "5"
+          },
+          {
+            "value": "6",
+            "label": "6"
+          },
+          {
+            "value": "7",
+            "label": "7"
+          },
+          {
+            "value": "8",
+            "label": "8"
+          }
+        ]
+      },
+      {
+        "name": "directoryColumnCount",
+        "label": "Directory columns",
+        "type": "number",
+        "default": 3,
+        "min": 1,
+        "max": 5,
+        "step": 1,
+        "infoNote": "Number of ordered Directory columns to create. Each column gets its own size, item count, and ordered item list; the first Brand item can carry its slogan."
+      },
+      {
+        "name": "directoryColumnSize",
+        "label": "data-column-size",
+        "type": "radio",
+        "default": "content",
+        "options": [
+          {
+            "value": "content",
+            "label": "content"
+          },
+          {
+            "value": "160",
+            "label": "160"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "240",
+            "label": "240"
+          },
+          {
+            "value": "320",
+            "label": "320"
+          }
+        ],
+        "infoNote": "Per-column inline size. Content follows intrinsic content up to --track-320; numeric values map directly to the --track-* semantic tokens."
+      },
+      {
+        "name": "directoryListHeight",
+        "label": "data-directory-list-height",
+        "type": "radio",
+        "default": "320",
+        "options": [
+          {
+            "value": "240",
+            "label": "240"
+          },
+          {
+            "value": "320",
+            "label": "320"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "480",
+            "label": "480"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          }
+        ],
+        "infoNote": "Fixed block size for a multi-item link-group column. The list fills top-to-bottom, then continues in the next visual column using track tokens."
+      },
+      {
+        "name": "directoryColumnItemCount",
+        "label": "Items per column",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "infoNote": "Number of ordered content items inside each Directory column. Each item chooses its own content type."
+      },
+      {
+        "name": "leading-divider",
+        "label": "data-leading-divider",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "name": "background",
+        "label": "data-background",
+        "type": "boolean",
+        "default": false
+      }
+    ]
+  },
+  "sections": {
+    "source": "src/catalog/pages/patterns/footer.sections.html",
+    "head": "src/catalog/pages/patterns/footer.head.html",
+    "examples": "src/catalog/pages/patterns/footer.examples.html"
+  },
+  "toc": "auto"
+}

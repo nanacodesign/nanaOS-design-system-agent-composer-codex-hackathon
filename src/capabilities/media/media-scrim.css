@@ -1,0 +1,53 @@
+/*! nanaOS Media Scrim | contract: nanaos.media-scrim */
+
+@layer nanaos.tokens {
+  :root {
+    --media-scrim-color: light-dark(
+      rgb(0 0 0 / 0%),
+      rgb(0 0 0 / 16%)
+    );
+    --media-scrim-duration: 160ms;
+    --media-scrim-easing: ease-out;
+  }
+}
+
+@layer nanaos.capabilities {
+  :where(
+    [data-media-treatment="scrim"],
+    [data-media-treatment="none"]
+  ) {
+    position: relative;
+    isolation: isolate;
+  }
+
+  :where([data-media-treatment="scrim"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background-color: var(--media-scrim-color, transparent);
+    pointer-events: none;
+    transition:
+      background-color
+      var(--media-scrim-duration, 160ms)
+      var(--media-scrim-easing, ease-out);
+  }
+
+  :where([data-media-treatment="none"])::after {
+    content: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-media-treatment="scrim"])::after {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active), print {
+    :where([data-media-treatment="scrim"])::after {
+      content: none;
+      transition: none;
+    }
+  }
+}

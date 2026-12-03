@@ -1,0 +1,608 @@
+{
+  "_generated": "Generated from src/components/tag/tag.recipe.ts. Do not edit by hand.",
+  "name": "Tag",
+  "tag": "n-tag",
+  "description": "Passive metadata tag for categories, built on semantic tokens.",
+  "version": "4.0.0",
+  "props": [
+    {
+      "name": "slots",
+      "attribute": "slots",
+      "type": "string",
+      "default": "",
+      "description": "Space-separated content selection: label, start-icon, end-icon, start-number, end-number. The visible label is required for passive metadata. Omitted or blank shows the label only."
+    },
+    {
+      "name": "surface",
+      "attribute": "surface",
+      "type": [
+        "filled",
+        "outlined",
+        "inverse"
+      ],
+      "default": "filled",
+      "description": "Filled tags consume a parent-relative neutral fill from the nearest painted Surface context and do not change that parent's level. Both themes move two rungs toward the opposite ink, with a minimum visible separation at the black endpoint. Independent painted containers, including Tooltip popups, provide a fresh context. Outlined tags stay transparent and do not add a level. Inverse tags paint --background-inverse with the label and marks in --foreground-inverse, the same pair on every Surface and in every appearance, for a short mark such as a single letter."
+    },
+    {
+      "name": "appearance",
+      "attribute": "appearance",
+      "type": [
+        "neutral",
+        "brand",
+        "success",
+        "warning",
+        "error"
+      ],
+      "default": "neutral",
+      "description": "neutral uses the System contextual fill; brand paints filled tags with the Brand primary fill and the inverse label through --brand-color-tag-background, the same pair as the filled Button. Outlined tags keep System colors. success, warning, and error mark a passed result, a result that needs attention, or a failed result with --status-success, --status-warning, or --status-error in place of the emphasis foreground: a filled tag takes the status fill and the inverse label, the same pair as the Brand fill, and an outlined tag turns its keyline, label, and marks the status color."
+    },
+    {
+      "name": "emphasis",
+      "attribute": "emphasis",
+      "type": [
+        "base",
+        "dim1",
+        "dim2",
+        "dim3"
+      ],
+      "default": "base",
+      "description": "Foreground emphasis for passive metadata hierarchy. base, dim1, dim2, and dim3 use the default, secondary, reading, and quietest readable semantic foregrounds."
+    },
+    {
+      "name": "shape",
+      "attribute": "shape",
+      "type": [
+        "round",
+        "rectangle"
+      ],
+      "default": "round",
+      "description": "Corner shape axis. Rectangle uses size-based semantic radii 4/6/8/8 for sizes 12/14/16/18."
+    },
+    {
+      "name": "size",
+      "attribute": "size",
+      "type": [
+        "12",
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "description": "Label text size. 12 is the metadata-only step under the 14 control floor, such as a Callout meta Tag at callout size 14. An omitted size follows the nearest size context, else 16; 12 is never a context value, so it is always explicit."
+    },
+    {
+      "name": "startIcon",
+      "attribute": "start-icon",
+      "type": "string",
+      "default": "",
+      "description": "Leading Material Symbols ligature, shown when slots includes start-icon."
+    },
+    {
+      "name": "startNumber",
+      "attribute": "start-number",
+      "type": "string",
+      "default": "",
+      "description": "Leading compact number or count text, shown when slots includes start-number."
+    },
+    {
+      "name": "endIcon",
+      "attribute": "end-icon",
+      "type": "string",
+      "default": "",
+      "description": "Trailing Material Symbols ligature, shown when slots includes end-icon."
+    },
+    {
+      "name": "endNumber",
+      "attribute": "end-number",
+      "type": "string",
+      "default": "",
+      "description": "Trailing compact number or count text, such as CSS + 6, shown when slots includes end-number."
+    }
+  ],
+  "slots": {
+    "default": "Metadata text. A plain label centers its cap height inside the Tag's full label line. Authored rich content retains its own layout.",
+    "start": "Optional authored leading mark, shown when slots selects a start mark and its payload prop is empty. Use .tag__mark and .icon for icon glyphs.",
+    "end": "Optional authored trailing mark, shown when slots selects an end mark and its payload prop is empty. Use .tag__mark for compact counts."
+  },
+  "tokens": {},
+  "states": [
+    "default",
+    "start-icon",
+    "start-number",
+    "end-icon",
+    "end-number",
+    "both-marks"
+  ],
+  "variants": {
+    "surface": [
+      "filled",
+      "outlined",
+      "inverse"
+    ],
+    "appearance": [
+      "neutral",
+      "brand",
+      "success",
+      "warning",
+      "error"
+    ],
+    "emphasis": [
+      "base",
+      "dim1",
+      "dim2",
+      "dim3"
+    ],
+    "shape": [
+      "round",
+      "rectangle"
+    ],
+    "size": [
+      "12",
+      "14",
+      "16",
+      "18"
+    ]
+  },
+  "defaults": {
+    "slots": "",
+    "surface": "filled",
+    "appearance": "neutral",
+    "emphasis": "base",
+    "shape": "round",
+    "size": "16",
+    "startIcon": "",
+    "startNumber": "",
+    "endIcon": "",
+    "endNumber": ""
+  },
+  "capabilities": {
+    "surface": {
+      "role": "automatic",
+      "rootClass": "tag",
+      "mode": "contextual",
+      "structural": false,
+      "standaloneBackground": "--background-dim2",
+      "contextualBackground": {
+        "light": "--background-dim2",
+        "dark": "--background-dim2"
+      },
+      "variants": {
+        "surface": {
+          "default": "filled",
+          "values": [
+            "filled"
+          ],
+          "excludedClasses": [
+            "tag--outlined"
+          ]
+        }
+      }
+    }
+  },
+  "examples": {
+    "slots-both-marks": {
+      "title": "Label, start icon, and end number",
+      "html": "<span class=\"tag tag--outlined tag--rectangle tag--16 tag--has-start tag--has-end\" data-slots=\"label start-icon end-number\"><span class=\"tag__mark tag__mark--start tag__icon icon\" aria-hidden=\"true\">palette</span><span class=\"tag__label\">Design</span><span class=\"tag__mark tag__mark--end tag__number\">12</span></span>",
+      "webComponentHtml": "<n-tag slots=\"label start-icon end-number\" start-icon=\"palette\" end-number=\"12\" surface=\"outlined\" shape=\"rectangle\" size=\"16\">Design</n-tag>"
+    },
+    "slots-label-only": {
+      "title": "Label only",
+      "html": "<span class=\"tag\" data-slots=\"label\">Design</span>",
+      "webComponentHtml": "<n-tag slots=\"label\" start-icon=\"palette\" end-number=\"12\">Design</n-tag>"
+    },
+    "automatic-surface": {
+      "title": "Contextual surface",
+      "html": "<article class=\"card\" data-surface><div class=\"card__content\"><aside class=\"card\" data-surface><div class=\"card__content\">Related panel</div></aside><div class=\"tag-list\"><span class=\"tag tag--14\">Design</span><span class=\"tag tag--14\">Systems</span></div></div></article>",
+      "webComponentHtml": "<n-card><div class=\"card__content\"><n-card><div class=\"card__content\">Related panel</div></n-card><div class=\"tag-list\"><n-tag size=\"14\">Design</n-tag><n-tag size=\"14\">Systems</n-tag></div></div></n-card>"
+    },
+    "default": {
+      "title": "Default",
+      "html": "<span class=\"tag\">tag</span>",
+      "webComponentHtml": "<n-tag>tag</n-tag>"
+    },
+    "tag-group-default": {
+      "title": "Group default style",
+      "html": "<div class=\"tag-list tag-list--gap-12\">\n  <span class=\"tag\">design</span>\n  <span class=\"tag\">tokens</span>\n  <span class=\"tag\">catalog</span>\n  <span class=\"tag\">system</span>\n</div>",
+      "webComponentHtml": "<div class=\"tag-list tag-list--gap-12\">\n  <n-tag surface=\"filled\" emphasis=\"base\" shape=\"round\" size=\"14\">design</n-tag>\n  <n-tag surface=\"filled\" emphasis=\"base\" shape=\"round\" size=\"14\">tokens</n-tag>\n  <n-tag surface=\"filled\" emphasis=\"base\" shape=\"round\" size=\"14\">catalog</n-tag>\n  <n-tag surface=\"filled\" emphasis=\"base\" shape=\"round\" size=\"14\">system</n-tag>\n</div>"
+    },
+    "style-filled": {
+      "title": "Filled",
+      "html": "<span class=\"tag\">tag</span>\n<span class=\"tag tag--rectangle\">rectangle</span>\n<span class=\"tag tag--16\">16</span>",
+      "webComponentHtml": "<n-tag surface=\"filled\" emphasis=\"base\" shape=\"round\" size=\"14\">tag</n-tag>\n<n-tag surface=\"filled\" emphasis=\"base\" shape=\"rectangle\" size=\"14\">rectangle</n-tag>\n<n-tag surface=\"filled\" emphasis=\"base\" shape=\"round\" size=\"16\">16</n-tag>"
+    },
+    "style-outlined": {
+      "title": "Outlined",
+      "html": "<span class=\"tag tag--outlined\">tag</span>\n<span class=\"tag tag--outlined tag--rectangle\">rectangle</span>\n<span class=\"tag tag--outlined tag--16\">16</span>",
+      "webComponentHtml": "<n-tag surface=\"outlined\" emphasis=\"base\" shape=\"round\" size=\"14\">tag</n-tag>\n<n-tag surface=\"outlined\" emphasis=\"base\" shape=\"rectangle\" size=\"14\">rectangle</n-tag>\n<n-tag surface=\"outlined\" emphasis=\"base\" shape=\"round\" size=\"16\">16</n-tag>"
+    },
+    "style-inverse": {
+      "title": "Inverse",
+      "html": "<span class=\"tag tag--inverse tag--rectangle tag--14\">V</span>\n<span class=\"tag tag--inverse tag--14\">inverse</span>\n<span class=\"tag tag--inverse tag--rectangle tag--16\">16</span>",
+      "webComponentHtml": "<n-tag surface=\"inverse\" shape=\"rectangle\" size=\"14\">V</n-tag>\n<n-tag surface=\"inverse\" size=\"14\">inverse</n-tag>\n<n-tag surface=\"inverse\" shape=\"rectangle\" size=\"16\">16</n-tag>"
+    },
+    "appearance-neutral": {
+      "title": "neutral",
+      "html": "<span class=\"tag tag--14\" data-appearance=\"neutral\">design</span>\n<span class=\"tag tag--outlined tag--14\" data-appearance=\"neutral\">outlined</span>",
+      "webComponentHtml": "<n-tag appearance=\"neutral\" size=\"14\">design</n-tag>\n<n-tag appearance=\"neutral\" surface=\"outlined\" size=\"14\">outlined</n-tag>"
+    },
+    "appearance-brand": {
+      "title": "brand",
+      "html": "<span class=\"tag tag--14\" data-appearance=\"brand\">design</span>\n<span class=\"tag tag--outlined tag--14\" data-appearance=\"brand\">outlined</span>",
+      "webComponentHtml": "<n-tag appearance=\"brand\" size=\"14\">design</n-tag>\n<n-tag appearance=\"brand\" surface=\"outlined\" size=\"14\">outlined</n-tag>"
+    },
+    "appearance-success": {
+      "title": "success",
+      "html": "<span class=\"tag tag--14 tag--has-start tag--start-icon\" data-appearance=\"success\" data-slots=\"label start-icon\"><span class=\"tag__mark tag__mark--start tag__icon icon\" aria-hidden=\"true\">check</span><span class=\"tag__label\">passed</span></span>\n<span class=\"tag tag--outlined tag--14 tag--has-start tag--start-icon\" data-appearance=\"success\" data-slots=\"label start-icon\"><span class=\"tag__mark tag__mark--start tag__icon icon\" aria-hidden=\"true\">check</span><span class=\"tag__label\">outlined</span></span>",
+      "webComponentHtml": "<n-tag appearance=\"success\" size=\"14\" slots=\"label start-icon\" start-icon=\"check\">passed</n-tag>\n<n-tag appearance=\"success\" surface=\"outlined\" size=\"14\" slots=\"label start-icon\" start-icon=\"check\">outlined</n-tag>"
+    },
+    "appearance-warning": {
+      "title": "warning",
+      "html": "<span class=\"tag tag--14 tag--has-start tag--start-icon\" data-appearance=\"warning\" data-slots=\"label start-icon\"><span class=\"tag__mark tag__mark--start tag__icon icon\" aria-hidden=\"true\">warning</span><span class=\"tag__label\">stale</span></span>\n<span class=\"tag tag--outlined tag--14 tag--has-start tag--start-icon\" data-appearance=\"warning\" data-slots=\"label start-icon\"><span class=\"tag__mark tag__mark--start tag__icon icon\" aria-hidden=\"true\">warning</span><span class=\"tag__label\">outlined</span></span>",
+      "webComponentHtml": "<n-tag appearance=\"warning\" size=\"14\" slots=\"label start-icon\" start-icon=\"warning\">stale</n-tag>\n<n-tag appearance=\"warning\" surface=\"outlined\" size=\"14\" slots=\"label start-icon\" start-icon=\"warning\">outlined</n-tag>"
+    },
+    "appearance-error": {
+      "title": "error",
+      "html": "<span class=\"tag tag--14 tag--has-start tag--start-icon\" data-appearance=\"error\" data-slots=\"label start-icon\"><span class=\"tag__mark tag__mark--start tag__icon icon\" aria-hidden=\"true\">error</span><span class=\"tag__label\">failed</span></span>\n<span class=\"tag tag--outlined tag--14 tag--has-start tag--start-icon\" data-appearance=\"error\" data-slots=\"label start-icon\"><span class=\"tag__mark tag__mark--start tag__icon icon\" aria-hidden=\"true\">error</span><span class=\"tag__label\">outlined</span></span>",
+      "webComponentHtml": "<n-tag appearance=\"error\" size=\"14\" slots=\"label start-icon\" start-icon=\"error\">failed</n-tag>\n<n-tag appearance=\"error\" surface=\"outlined\" size=\"14\" slots=\"label start-icon\" start-icon=\"error\">outlined</n-tag>"
+    },
+    "emphasis-base": {
+      "title": "Base",
+      "html": "<span class=\"tag tag--emphasis-base\">base</span>\n<span class=\"tag tag--outlined tag--emphasis-base\">outlined</span>",
+      "webComponentHtml": "<n-tag emphasis=\"base\">base</n-tag>\n<n-tag surface=\"outlined\" emphasis=\"base\">outlined</n-tag>"
+    },
+    "emphasis-dim1": {
+      "title": "Dim 1",
+      "html": "<span class=\"tag tag--emphasis-dim1\">dim1</span>\n<span class=\"tag tag--outlined tag--emphasis-dim1\">outlined</span>",
+      "webComponentHtml": "<n-tag emphasis=\"dim1\">dim1</n-tag>\n<n-tag surface=\"outlined\" emphasis=\"dim1\">outlined</n-tag>"
+    },
+    "emphasis-dim2": {
+      "title": "Dim 2",
+      "html": "<span class=\"tag tag--emphasis-dim2\">dim2</span>\n<span class=\"tag tag--outlined tag--emphasis-dim2\">outlined</span>",
+      "webComponentHtml": "<n-tag emphasis=\"dim2\">dim2</n-tag>\n<n-tag surface=\"outlined\" emphasis=\"dim2\">outlined</n-tag>"
+    },
+    "emphasis-dim3": {
+      "title": "Dim 3",
+      "html": "<span class=\"tag tag--emphasis-dim3\">dim3</span>\n<span class=\"tag tag--outlined tag--emphasis-dim3\">outlined</span>",
+      "webComponentHtml": "<n-tag emphasis=\"dim3\">dim3</n-tag>\n<n-tag surface=\"outlined\" emphasis=\"dim3\">outlined</n-tag>"
+    },
+    "shape-round": {
+      "title": "Round",
+      "html": "<span class=\"tag\">round</span>\n<span class=\"tag tag--outlined\">outlined</span>\n<span class=\"tag tag--18\">large</span>",
+      "webComponentHtml": "<n-tag surface=\"filled\" shape=\"round\" size=\"14\">round</n-tag>\n<n-tag surface=\"outlined\" shape=\"round\" size=\"14\">outlined</n-tag>\n<n-tag surface=\"filled\" shape=\"round\" size=\"18\">large</n-tag>"
+    },
+    "shape-rectangle": {
+      "title": "Rectangle",
+      "html": "<span class=\"tag tag--rectangle\">rectangle</span>\n<span class=\"tag tag--outlined tag--rectangle\">outlined</span>\n<span class=\"tag tag--rectangle tag--18\">large</span>",
+      "webComponentHtml": "<n-tag surface=\"filled\" shape=\"rectangle\" size=\"14\">rectangle</n-tag>\n<n-tag surface=\"outlined\" shape=\"rectangle\" size=\"14\">outlined</n-tag>\n<n-tag surface=\"filled\" shape=\"rectangle\" size=\"18\">large</n-tag>"
+    },
+    "size-filled": {
+      "title": "Filled scale",
+      "html": "<span class=\"tag tag--12\">12</span>\n<span class=\"tag tag--14\">14</span>\n<span class=\"tag tag--16\">16</span>\n<span class=\"tag tag--18\">18</span>",
+      "webComponentHtml": "<n-tag surface=\"filled\" shape=\"round\" size=\"12\">12</n-tag>\n<n-tag surface=\"filled\" shape=\"round\" size=\"14\">14</n-tag>\n<n-tag surface=\"filled\" shape=\"round\" size=\"16\">16</n-tag>\n<n-tag surface=\"filled\" shape=\"round\" size=\"18\">18</n-tag>"
+    },
+    "size-outlined": {
+      "title": "Outlined scale",
+      "html": "<span class=\"tag tag--outlined tag--12\">12</span>\n<span class=\"tag tag--outlined tag--14\">14</span>\n<span class=\"tag tag--outlined tag--16\">16</span>\n<span class=\"tag tag--outlined tag--18\">18</span>",
+      "webComponentHtml": "<n-tag surface=\"outlined\" shape=\"round\" size=\"12\">12</n-tag>\n<n-tag surface=\"outlined\" shape=\"round\" size=\"14\">14</n-tag>\n<n-tag surface=\"outlined\" shape=\"round\" size=\"16\">16</n-tag>\n<n-tag surface=\"outlined\" shape=\"round\" size=\"18\">18</n-tag>"
+    },
+    "size-rectangle": {
+      "title": "Rectangle scale",
+      "html": "<span class=\"tag tag--rectangle tag--12\">12</span>\n<span class=\"tag tag--rectangle tag--14\">14</span>\n<span class=\"tag tag--rectangle tag--16\">16</span>\n<span class=\"tag tag--rectangle tag--18\">18</span>",
+      "webComponentHtml": "<n-tag surface=\"filled\" shape=\"rectangle\" size=\"12\">12</n-tag>\n<n-tag surface=\"filled\" shape=\"rectangle\" size=\"14\">14</n-tag>\n<n-tag surface=\"filled\" shape=\"rectangle\" size=\"16\">16</n-tag>\n<n-tag surface=\"filled\" shape=\"rectangle\" size=\"18\">18</n-tag>"
+    },
+    "filled-12": {
+      "title": "Filled 12",
+      "html": "<span class=\"tag tag--12\">12</span>",
+      "webComponentHtml": "<n-tag surface=\"filled\" shape=\"round\" size=\"12\">12</n-tag>"
+    },
+    "outlined-12": {
+      "title": "Outlined 12",
+      "html": "<span class=\"tag tag--outlined tag--12\">12</span>",
+      "webComponentHtml": "<n-tag surface=\"outlined\" shape=\"round\" size=\"12\">12</n-tag>"
+    },
+    "size-14": {
+      "title": "14",
+      "html": "<span class=\"tag tag--14\">14</span>",
+      "webComponentHtml": "<n-tag surface=\"filled\" shape=\"round\" size=\"14\">14</n-tag>"
+    },
+    "filled-16": {
+      "title": "Filled 16",
+      "html": "<span class=\"tag tag--16\">16</span>",
+      "webComponentHtml": "<n-tag surface=\"filled\" shape=\"round\" size=\"16\">16</n-tag>"
+    },
+    "size-18": {
+      "title": "18",
+      "html": "<span class=\"tag tag--18\">18</span>",
+      "webComponentHtml": "<n-tag surface=\"filled\" shape=\"round\" size=\"18\">18</n-tag>"
+    },
+    "outlined-18": {
+      "title": "Outlined 18",
+      "html": "<span class=\"tag tag--outlined tag--18\">18</span>",
+      "webComponentHtml": "<n-tag surface=\"outlined\" shape=\"round\" size=\"18\">18</n-tag>"
+    },
+    "mark-none": {
+      "title": "None",
+      "html": "<span class=\"tag\">metadata</span>\n<span class=\"tag tag--outlined\">static</span>",
+      "webComponentHtml": "<n-tag surface=\"filled\" shape=\"round\" size=\"14\">metadata</n-tag>\n<n-tag surface=\"outlined\" shape=\"round\" size=\"14\">static</n-tag>"
+    },
+    "start-icon": {
+      "title": "Start icon",
+      "html": "<span class=\"tag tag--has-start tag--start-icon\" data-slots=\"label start-icon\"><span class=\"tag__mark tag__mark--start tag__icon icon\" aria-hidden=\"true\">code</span><span class=\"tag__label\">CSS</span></span>",
+      "webComponentHtml": "<n-tag slots=\"label start-icon\" start-icon=\"code\">CSS</n-tag>"
+    },
+    "start-number": {
+      "title": "Start number",
+      "html": "<span class=\"tag tag--has-start tag--start-number\" data-slots=\"label start-number\"><span class=\"tag__mark tag__mark--start tag__number\">3</span><span class=\"tag__label\">Refs</span></span>",
+      "webComponentHtml": "<n-tag slots=\"label start-number\" start-number=\"3\">Refs</n-tag>"
+    },
+    "end-icon": {
+      "title": "End icon",
+      "html": "<span class=\"tag tag--outlined tag--has-end tag--end-icon\" data-slots=\"label end-icon\"><span class=\"tag__label\">Docs</span><span class=\"tag__mark tag__mark--end tag__icon icon\" aria-hidden=\"true\">chevron_right</span></span>",
+      "webComponentHtml": "<n-tag surface=\"outlined\" slots=\"label end-icon\" end-icon=\"chevron_right\">Docs</n-tag>"
+    },
+    "end-number": {
+      "title": "End number",
+      "html": "<span class=\"tag tag--has-end tag--end-number\" data-slots=\"label end-number\"><span class=\"tag__label\">CSS</span><span class=\"tag__mark tag__mark--end tag__number\">6</span></span>",
+      "webComponentHtml": "<n-tag slots=\"label end-number\" end-number=\"6\">CSS</n-tag>"
+    },
+    "start-icon-end-number": {
+      "title": "Start icon + count",
+      "html": "<span class=\"tag tag--outlined tag--rectangle tag--16 tag--has-start tag--start-icon tag--has-end tag--end-number\" data-slots=\"label start-icon end-number\"><span class=\"tag__mark tag__mark--start tag__icon icon\" aria-hidden=\"true\">palette</span><span class=\"tag__label\">Tokens</span><span class=\"tag__mark tag__mark--end tag__number\">12</span></span>",
+      "webComponentHtml": "<n-tag surface=\"outlined\" shape=\"rectangle\" size=\"16\" slots=\"label start-icon end-number\" start-icon=\"palette\" end-number=\"12\">Tokens</n-tag>"
+    },
+    "tag-list": {
+      "title": "Filled list",
+      "html": "<div class=\"tag-list tag-list--gap-12\">\n  <span class=\"tag tag--14\">design</span>\n  <span class=\"tag tag--14\">tokens</span>\n  <span class=\"tag tag--14\">catalog</span>\n  <span class=\"tag tag--14\">passive</span>\n</div>",
+      "webComponentHtml": "<div class=\"tag-list tag-list--gap-12\">\n  <n-tag size=\"14\">design</n-tag>\n  <n-tag size=\"14\">tokens</n-tag>\n  <n-tag size=\"14\">catalog</n-tag>\n  <n-tag size=\"14\">passive</n-tag>\n</div>"
+    },
+    "tag-list-mixed": {
+      "title": "Mixed list",
+      "html": "<div class=\"tag-list tag-list--gap-12\">\n  <span class=\"tag tag--rectangle\">filled</span>\n  <span class=\"tag tag--outlined tag--rectangle\">outlined</span>\n  <span class=\"tag tag--16\">round</span>\n  <span class=\"tag tag--outlined tag--16\">static</span>\n</div>",
+      "webComponentHtml": "<div class=\"tag-list tag-list--gap-12\">\n  <n-tag shape=\"rectangle\">filled</n-tag>\n  <n-tag surface=\"outlined\" shape=\"rectangle\">outlined</n-tag>\n  <n-tag size=\"16\">round</n-tag>\n  <n-tag surface=\"outlined\" size=\"16\">static</n-tag>\n</div>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "No role required for static metadata tags.",
+      "If the tag becomes interactive, use button semantics via the Filter Pattern, Chip, or Button instead of .tag."
+    ]
+  },
+  "constraints": [
+    "Round is the default shape; use semantic tokens only.",
+    "Static metadata only; do not apply interactive target-size rules to .tag.",
+    "Filled Tag is a contextual paint leaf before and after hydration. Surface rules provide its nearest painted context; the Tag never adds a structural level or changes its parent. Do not assign levels per instance. Tag lists are transparent layout, and outlined tags do not change parent depth.",
+    "Must remain single-line.",
+    "Brand appearance changes the filled Tag's background and label only, through --brand-color-tag-background and --foreground-inverse. Do not paint Tags with Brand state tokens: a Tag is passive metadata, not a selected or interactive item.",
+    "Status appearances replace the emphasis foreground. --status-error stays under the label's APCA Content tier (Lc 60) in Dark: Lc 53 as a fill under the inverse label and Lc 48 to 51 as outlined text, a known gap nana accepted on 2026-10-27. Warning passes the Content tier in both themes as a fill and as outlined text. Pair the color with a check, warning, or error mark and words that say the result.",
+    "surface=inverse is one fixed pair, --background-inverse under --foreground-inverse, for a short mark that must stand out from the neutral Tags beside it. It is not a status and not a selected state; appearance and emphasis do not repaint it.",
+    "Emphasis maps the label and passive start/end marks to base (--foreground-default), dim1 (--foreground-dim1), dim2 (--foreground-dim2), or dim3 (--foreground-dim3).",
+    "Size scale maps to 12px, 14px, 16px, and 18px label text. 12 is for passive metadata beside smaller text, such as a Callout meta Tag at callout size 14; it sits under the 14 control floor.",
+    "Shape values mirror Button naming: round or rectangle. Tag does not expose circle because it is text metadata.",
+    "Mark values are passive metadata only. Use Tag counts for short, visible counts; interactive affordances belong to the Filter Pattern, Chip, or Button.",
+    "The slots selection controls mark presence without changing payloads. label is always retained, and each edge accepts one mark. Blank or omitted slots shows the label only.",
+    "When a mark is present, reduce inline padding on that side by one 4px spacing step from the size's normal inline padding and keep the label-mark gap at --spacing-4.",
+    "UI icons render through .icon and the approved Material Symbols registry."
+  ],
+  "contentSlots": {
+    "values": [
+      "label",
+      "start-icon",
+      "end-icon",
+      "start-number",
+      "end-number"
+    ],
+    "defaults": [
+      "label"
+    ],
+    "required": [
+      "label"
+    ],
+    "exclusive": [
+      [
+        "start-icon",
+        "start-number"
+      ],
+      [
+        "end-icon",
+        "end-number"
+      ]
+    ]
+  },
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "labelTypography",
+    "relations": {
+      "cornerRadius": {
+        "kind": "semantic-token",
+        "family": "border-radius",
+        "progression": "nondecreasing",
+        "values": {
+          "12": "--border-radius-4",
+          "14": "--border-radius-6",
+          "16": "--border-radius-8",
+          "18": "--border-radius-8"
+        },
+        "note": "Rectangle follows size 12/14/16/18 with radii 4/6/8/8. Round keeps its existing semantic radius."
+      },
+      "blockPadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "12": "--spacing-2",
+          "14": "--spacing-4",
+          "16": "--spacing-6",
+          "18": "--spacing-8"
+        }
+      },
+      "labelTypography": {
+        "kind": "typography-style",
+        "family": "label",
+        "progression": "strict",
+        "values": {
+          "12": "label-12-style",
+          "14": "label-14-style",
+          "16": "label-16-style",
+          "18": "label-18-style"
+        }
+      },
+      "inlinePadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "12": "--spacing-8",
+          "14": "--spacing-10",
+          "16": "--spacing-12",
+          "18": "--spacing-14"
+        }
+      },
+      "markEdgePadding": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "12": "--spacing-4",
+          "14": "--spacing-6",
+          "16": "--spacing-8",
+          "18": "--spacing-10"
+        }
+      }
+    },
+    "invariants": {
+      "markCondition": "Mark-edge padding applies only when a mark is present; external tag-list gaps remain consumer-owned."
+    },
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the tag: label, padding, mark edges and rectangle radius at 14, 16 and 18; 12 stays an explicit local step",
+      "markers": [
+        ".tag--{size}"
+      ]
+    }
+  },
+  "semantics": {
+    "default": {
+      "element": "span"
+    }
+  },
+  "markup": {
+    "overview": [
+      "Use Tag for passive metadata only; interactive filtering belongs to the Filter Pattern, Chip, or Button.",
+      "The catalog presents the surface axis as Style with filled, outlined, and inverse values. surface=inverse paints --background-inverse with the label and marks in --foreground-inverse; it ignores appearance and emphasis and does not follow the nearest Surface.",
+      "Appearance defaults to neutral. appearance=brand paints filled tags with --brand-color-tag-background, the resting Brand primary, and sets the label and icons to --foreground-inverse, the same pair as the filled Button. The Brand fill does not follow nested Surface depth. Outlined tags keep System colors.",
+      "appearance=success, appearance=warning, and appearance=error mark a passed result, a result that needs attention, or a failed result with the System status colors. A filled tag takes --status-success, --status-warning, or --status-error as its fill with the label and marks in --foreground-inverse; an outlined tag turns its keyline, label, and marks the same status color. Both replace the emphasis foreground. Pair the color with the check, warning, or error icon and words that say the result, so it never reads from color alone.",
+      "Filled tags automatically follow the nearest painted context without joining the structural Surface ladder or requiring numeric level props. Both themes move two rungs toward the opposite ink, including independent Tooltip shells. Outlined tags and tag-list wrappers remain transparent. Standalone filled tags use the same page-relative fallback.",
+      "Emphasis accepts four levels and applies the selected semantic foreground to the label and passive start/end marks: base uses --foreground-default, dim1 uses --foreground-dim1, dim2 uses --foreground-dim2, and dim3 uses --foreground-dim3.",
+      "Shape defaults to round. Rectangle uses semantic radii 4/6/8/8 for sizes 12/14/16/18.",
+      "Size classes change the label text size, not just the surrounding padding.",
+      "Start and end marks are passive. Use icon props for Material Symbols glyphs and number props for compact counts."
+    ]
+  },
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "tag"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-tag"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "slots",
+        "selector": "n-tag",
+        "attribute": "slots",
+        "renders": null
+      },
+      {
+        "option": "surface",
+        "selector": "n-tag",
+        "attribute": "surface",
+        "renders": null
+      },
+      {
+        "option": "appearance",
+        "selector": "n-tag",
+        "attribute": "appearance",
+        "renders": null
+      },
+      {
+        "option": "emphasis",
+        "selector": "n-tag",
+        "attribute": "emphasis",
+        "renders": null
+      },
+      {
+        "option": "shape",
+        "selector": "n-tag",
+        "attribute": "shape",
+        "renders": null
+      },
+      {
+        "option": "size",
+        "selector": "n-tag",
+        "attribute": "size",
+        "renders": null
+      },
+      {
+        "option": "startIcon",
+        "selector": "n-tag",
+        "attribute": "start-icon",
+        "renders": null
+      },
+      {
+        "option": "startNumber",
+        "selector": "n-tag",
+        "attribute": "start-number",
+        "renders": null
+      },
+      {
+        "option": "endIcon",
+        "selector": "n-tag",
+        "attribute": "end-icon",
+        "renders": null
+      },
+      {
+        "option": "endNumber",
+        "selector": "n-tag",
+        "attribute": "end-number",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Tag: Passive metadata tag.",
+        "signals": [
+          "tag",
+          "label-chip",
+          "category-label",
+          "topic"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "No role required for static metadata tags.",
+        "when": null
+      },
+      {
+        "check": "If the tag becomes interactive, use button semantics via the Filter Pattern, Chip, or Button instead of .tag.",
+        "when": null
+      },
+      {
+        "check": "n-tag matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "tag"
+    ]
+  }
+}

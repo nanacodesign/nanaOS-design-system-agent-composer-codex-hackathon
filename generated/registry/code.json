@@ -1,0 +1,550 @@
+{
+  "_generated": "Generated from src/components/code/code.recipe.ts. Do not edit by hand.",
+  "name": "Code",
+  "slug": "code",
+  "reconciliation": {
+    "signals": [
+      "code-block",
+      "codeblock",
+      "syntax-highlight",
+      "snippet"
+    ]
+  },
+  "tag": "n-code",
+  "description": "Notion-style code surface with independent read/edit, copy/language-copy, and optional disclosure behavior; grammar-aware syntax color, copy feedback, responsive read-mode wrapping, and keyboard-accessible editing overflow.",
+  "version": "3.0.0",
+  "source": "src/components/code/code.recipe.ts",
+  "summary": "Recipe-backed Code component with independent read/edit, copy/language-copy, and optional disclosure behavior. Read mode starts any collapsible source behind a native View code button; edit mode remains a syntax-colored native textarea. Code owns Mono Typography, surface, an always-on a10 hairline border, symmetric Notion-style content padding, an overlaid hover/focus action toolbar, an optional searchable language listbox, lazy grammar-aware syntax highlighting, clipboard action, and copy announcement.",
+  "props": [
+    {
+      "name": "mode",
+      "type": [
+        "read",
+        "edit"
+      ],
+      "default": "read",
+      "description": "Surface behavior. read renders a semantic pre/code pair; edit renders a native textarea inside the same Code shell."
+    },
+    {
+      "name": "actions",
+      "type": [
+        "copy",
+        "language-copy"
+      ],
+      "default": "copy",
+      "description": "Toolbar composition. copy renders only the icon-only copy action; language-copy prepends the language trigger and divider."
+    },
+    {
+      "name": "copyFeedback",
+      "type": [
+        "check",
+        "confetti"
+      ],
+      "default": "check",
+      "description": "Copy success feedback. check turns the copy icon into a check; confetti also shows the copied label beside it and bursts spectrum confetti from the action through the shared transitions library."
+    },
+    {
+      "name": "collapsible",
+      "type": "boolean",
+      "default": false,
+      "description": "When collapsible=true in read mode, source starts collapsed behind View code regardless of source line count; edit mode never collapses."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Code block",
+      "description": "Accessible label for the active read or edit surface."
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "default": "JavaScript",
+      "description": "Selected language label. Reflected to the host and internal code element and updated by the language picker."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the language picker is open."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "",
+      "description": "Placeholder for the language filter input."
+    },
+    {
+      "name": "copyLabel",
+      "type": "string",
+      "default": "Copy code",
+      "description": "Accessible label for the copy action."
+    },
+    {
+      "name": "copiedLabel",
+      "type": "string",
+      "default": "Copied",
+      "description": "Accessible copy-success announcement."
+    },
+    {
+      "name": "expandLabel",
+      "type": "string",
+      "default": "View code",
+      "description": "Visible label for the collapsed source disclosure button."
+    },
+    {
+      "name": "collapseLabel",
+      "type": "string",
+      "default": "Collapse code",
+      "description": "Visible label for the expanded long-code disclosure button."
+    }
+  ],
+  "variants": {
+    "mode": [
+      "read",
+      "edit"
+    ],
+    "actions": [
+      "copy",
+      "language-copy"
+    ],
+    "copyFeedback": [
+      "check",
+      "confetti"
+    ]
+  },
+  "defaults": {
+    "mode": "read",
+    "actions": "copy",
+    "copyFeedback": "check",
+    "collapsible": "false",
+    "label": "Code block",
+    "language": "JavaScript",
+    "open": "false",
+    "placeholder": "",
+    "copyLabel": "Copy code",
+    "copiedLabel": "Copied",
+    "expandLabel": "View code",
+    "collapseLabel": "Collapse code"
+  },
+  "playgroundStage": {
+    "web": "<n-code mode=\"{{mode}}\" actions=\"{{actions}}\" copy-feedback=\"{{copyFeedback}}\"{{#collapsible}} collapsible{{/collapsible}} language=\"{{language}}\">const block = {&#10;  kind: \"code\",&#10;  layer: \"patterns\",&#10;  behavior: {&#10;    collapsible: true,&#10;    visibleLines: 5,&#10;  },&#10;};</n-code>"
+  },
+  "previewGroupOrder": [
+    "Combinations",
+    "Collapsible",
+    "States",
+    "Wrapping",
+    "Before its script"
+  ],
+  "previewGroupNotes": {
+    "Before its script": "The frames hold only nanaos.css and the n-code markup, so the element is never defined there: the source reads as Mono 14 in the block's frame, and the collapsible block keeps its collapsed height and scrolls. Below them the same two blocks wait through defer-hydration; Run the script renders them and prints each block's height before and after.",
+    "Collapsible": "In read mode, View code appears whenever collapsible=true; edit mode never collapses."
+  },
+  "previewCss": "\n.preview-table {\n  overflow: visible;\n}\n\n.playground__stage:has(> .recipe-playground-preview) {\n  grid-template-columns: minmax(var(--dimension-0), 1fr);\n}\n\n.recipe-playground-preview {\n  justify-self: stretch;\n  width: auto;\n  max-width: var(--container-full);\n  min-width: var(--container-full);\n  inline-size: auto;\n  max-inline-size: var(--container-full);\n  min-inline-size: var(--container-full);\n}\n\n.recipe-playground-preview > n-code {\n  inline-size: var(--container-full);\n  max-inline-size: var(--container-full);\n}\n\n.code-before-script {\n  display: grid;\n  gap: var(--spacing-16);\n  justify-items: start;\n  inline-size: var(--container-full);\n}\n\n.code-before-script > n-code {\n  inline-size: var(--container-full);\n}\n\n.data-table__preview-items:has(.code[data-open]),\n.data-table__preview-items:has(.code[data-open]) {\n  align-items: flex-start;\n  min-block-size: var(--container-520);\n}\n  ",
+  "slots": [
+    {
+      "name": "default",
+      "description": "Plain source text that seeds both modes. read renders grammar-highlighted code; edit layers the same highlighting behind a native textarea and copy uses the textarea's current value.",
+      "className": "code__source",
+      "element": "span"
+    }
+  ],
+  "tokens": {
+    "collapsed-block-size": "calc(5lh + var(--spacing-36))"
+  },
+  "states": [
+    "resting",
+    "read",
+    "edit",
+    "highlighted",
+    "hover",
+    "focus-visible",
+    "collapsible",
+    "collapsed",
+    "expanded",
+    "open",
+    "filtered",
+    "copied"
+  ],
+  "markup": {
+    "compositionTrees": [
+      {
+        "name": "Read mode",
+        "description": "Semantic read surface with an overlaid toolbar that always includes copy.",
+        "lines": [
+          "Code[data-surface][data-mode='read'][data-actions]",
+          "├─ pre.code__scroll",
+          "│  └─ code.code__content",
+          "└─ div.code__toolbar",
+          "   ├─ button.code__language-trigger (language-copy only)",
+          "   └─ button.code__copy"
+        ]
+      },
+      {
+        "name": "Edit mode",
+        "description": "Native textarea over an aria-hidden syntax mirror inside the same shell and toolbar composition.",
+        "lines": [
+          "Code[data-surface][data-mode='edit'][data-actions]",
+          "├─ div.code__edit-surface",
+          "│  ├─ pre.code__edit-highlight[aria-hidden='true']",
+          "│  └─ textarea.code__editor",
+          "└─ div.code__toolbar",
+          "   ├─ button.code__language-trigger (language-copy only)",
+          "   └─ button.code__copy"
+        ]
+      },
+      {
+        "name": "Collapsible read mode",
+        "description": "Read-mode source starts collapsed and can reveal its full content from a local disclosure button.",
+        "lines": [
+          "Code[data-surface][data-mode='read'][data-collapsible]",
+          "├─ div.code__collapse-panel[id]",
+          "│  └─ pre.code__scroll",
+          "│     └─ code.code__content",
+          "├─ div.code__collapse-actions",
+          "│  └─ button.code__collapse-trigger[aria-expanded][aria-controls]",
+          "└─ div.code__toolbar"
+        ]
+      }
+    ]
+  },
+  "capabilities": {
+    "interaction": {
+      "nativeControl": "pre scroll container in read mode, textarea in edit mode, copy button, optional long-code disclosure button, and optional language trigger and search input",
+      "roles": [
+        "combobox",
+        "listbox",
+        "option",
+        "status"
+      ],
+      "keyboard": [
+        "Enter",
+        "Space",
+        "ArrowDown",
+        "ArrowUp",
+        "Home",
+        "End",
+        "Escape"
+      ],
+      "events": [
+        "code-language-change",
+        "code-copy"
+      ],
+      "stateSync": [
+        "data-mode",
+        "data-actions",
+        "data-open",
+        "data-copied",
+        "data-copy-feedback",
+        "data-highlighted",
+        "data-collapsible",
+        "data-expanded",
+        "aria-expanded",
+        "aria-activedescendant",
+        "aria-selected"
+      ]
+    },
+    "motion": {
+      "enter": {
+        "hook": "panel-dimension",
+        "semantic": "panel-expand-500",
+        "dimension": "height"
+      },
+      "exit": {
+        "hook": "panel-dimension",
+        "semantic": "panel-collapse-500",
+        "dimension": "height"
+      },
+      "reducedMotion": "instant"
+    },
+    "overlay": {
+      "portal": "self",
+      "positioning": {
+        "strategy": "absolute",
+        "anchor": "trigger",
+        "placement": "bottom-start",
+        "matchWidth": false
+      },
+      "initialFocus": "first-tabbable",
+      "returnFocus": true,
+      "dismiss": {
+        "escapeKey": true,
+        "outsidePress": true
+      },
+      "modal": false
+    }
+  },
+  "accessibility": {
+    "ariaRequirements": [
+      "read mode renders a keyboard-reachable pre/code pair with tabindex='0'. The pre has role='group', so its label is announced when it takes the focus and the block adds no landmark to the page.",
+      "edit mode renders a native textarea with the same accessible label and preserves authored whitespace; its syntax mirror is aria-hidden.",
+      "The active read or edit surface always has an accessible label.",
+      "When collapsible=true in read mode, the View code button exposes aria-expanded and aria-controls for the disclosure panel; the collapsed pre leaves tab order until expanded.",
+      "The language trigger exists only when actions='language-copy' and exposes aria-haspopup='listbox', aria-expanded, and aria-controls while open.",
+      "The search input uses role='combobox', aria-autocomplete='list', and aria-activedescendant for the highlighted option.",
+      "Language rows use role='option' with aria-selected, while focus remains on the search input.",
+      "Escape and outside press close the language picker and keyboard dismissal returns focus to the trigger.",
+      "Copy success is announced through a polite status region and represented by a temporary check icon. copy-feedback='confetti' adds the visible copied label (aria-hidden; the status region carries the announcement) and a decorative confetti burst that reduced motion skips.",
+      "Hover-only chrome remains reachable: focus-within and non-hover input devices reveal the action toolbar.",
+      "The action toolbar has role='group' and the label 'Code actions', so its name is announced when the focus enters it. Its buttons stay separate Tab stops."
+    ],
+    "minTargetSize": "{target-size.semantic.32}",
+    "requiresFocusVisible": true,
+    "keyboard": {
+      "pre.Arrow keys": "Scroll overflowing code in the corresponding direction.",
+      "collapse trigger.Enter": "Expand or collapse long code instantly without spatial motion.",
+      "collapse trigger.Space": "Expand or collapse long code instantly without spatial motion.",
+      "language trigger.Enter": "Open the language picker and focus its search input.",
+      "language trigger.Space": "Open the language picker and focus its search input.",
+      "search.ArrowDown": "Move the active descendant to the next filtered language.",
+      "search.ArrowUp": "Move the active descendant to the previous filtered language.",
+      "search.Home": "Move to the first filtered language.",
+      "search.End": "Move to the last filtered language.",
+      "search.Enter": "Select the highlighted language and close the picker.",
+      "search.Escape": "Close the picker and return focus to the language trigger."
+    }
+  },
+  "semantics": {
+    "root": {
+      "element": "div",
+      "class": "code",
+      "requiredAttributes": [
+        "data-mode",
+        "data-actions"
+      ],
+      "requiredChildren": [
+        ".code__toolbar"
+      ]
+    },
+    "readSurface": {
+      "element": "pre",
+      "class": "code__scroll",
+      "requiredAttributes": [
+        "role='group'",
+        "tabindex",
+        "aria-label"
+      ],
+      "requiredChildren": [
+        ".code__content"
+      ]
+    },
+    "collapsePanel": {
+      "element": "div",
+      "class": "code__collapse-panel",
+      "requiredAttributes": [
+        "id"
+      ],
+      "requiredChildren": [
+        ".code__scroll"
+      ]
+    },
+    "collapseTrigger": {
+      "element": "button",
+      "class": "code__collapse-trigger",
+      "requiredAttributes": [
+        "type",
+        "aria-expanded",
+        "aria-controls"
+      ]
+    },
+    "content": {
+      "element": "code",
+      "class": "code__content",
+      "requiredAttributes": [
+        "data-language"
+      ]
+    },
+    "editSurface": {
+      "element": "div",
+      "class": "code__edit-surface",
+      "requiredChildren": [
+        ".code__edit-highlight",
+        ".code__editor"
+      ]
+    },
+    "editMirror": {
+      "element": "pre",
+      "class": "code__edit-highlight",
+      "requiredAttributes": [
+        "aria-hidden='true'",
+        "data-language"
+      ],
+      "requiredChildren": [
+        ".code__content"
+      ]
+    },
+    "editControl": {
+      "element": "textarea",
+      "class": "code__editor",
+      "requiredAttributes": [
+        "aria-label",
+        "data-language"
+      ]
+    },
+    "toolbar": {
+      "element": "div",
+      "class": "code__toolbar",
+      "requiredAttributes": [
+        "role='group'",
+        "aria-label='Code actions'"
+      ]
+    },
+    "languagePicker": {
+      "element": "div",
+      "class": "code__language-popup",
+      "requiredChildren": [
+        ".code__language-search",
+        ".code__language-listbox"
+      ]
+    }
+  },
+  "constraints": [
+    "Code owns its Mono Typography, surface, border, radius, padding, responsive read-mode wrapping, toolbar, picker, and focus treatment. Its neutral host counts once before and after rendering; the rendered data-surface root paints the same automatic rung in OS or explicit themes. Use inherited data-surface-levels=\"off|auto\" to choose opaque baseline paint or automatic levels. Composing patterns configure it only through public props and events.",
+    "mode and actions are independent axes. Every read/edit × copy/language-copy combination is supported; read + copy is the default.",
+    "read mode uses a native pre/code pair and wraps long or unbroken content at narrow inline sizes. edit mode keeps a native textarea as the only interactive control and layers an aria-hidden syntax mirror behind it.",
+    "collapsible=false is the default. When collapsible=true, read-mode source starts collapsed regardless of source line count; a native disclosure button expands or collapses the measured panel. Edit mode is never collapsed.",
+    "The toolbar remains an absolute overlay and never reserves content space. Read and edit surfaces keep equal block-start and block-end padding, matching Notion's symmetric code-block inset.",
+    "The language trigger and divider render only for actions='language-copy'. Copy always renders as an icon-only Button action.",
+    "copy-feedback='check' is the default. copy-feedback='confetti' is for a rare, celebrated copy, such as a generated prompt or a Playground's code: it fires only after a successful clipboard write, never on press.",
+    "actions='copy' keeps its chrome-less copy icon visible at rest; actions='language-copy' retains a flat grouped toolbar surface without a shadow and follows hover/focus visibility.",
+    "Code always draws the 1px --border-a10 hairline around its surface, so the block keeps its shape where its automatic rung matches the page tone. There is no border prop.",
+    "Keep authored whitespace meaningful; do not use Code for prose or inline technical terms.",
+    "Before the element renders (not defined yet, or waiting through defer-hydration), the authored source shows as the read surface would: the same 1px a10 frame, 36/24 padding, Mono 14 type and pre-wrap whitespace on the host's surface rung; an edit block keeps its lines unwrapped and a collapsible block takes its collapsed height and scrolls. Rendering changes no block's size.",
+    "Code maps grammar token classes to the shared foreground syntax semantics; it never references primitive color tokens.",
+    "The highlighter grammar registry loads on demand as one deferred module for both modes. Unsupported or failed grammars render safe plain text without guessing another language.",
+    "Every default picker label resolves to an upstream or nanaOS grammar. Custom language labels without a registered mapping use the plain-text fallback.",
+    "Clipboard output comes from the plain source in read mode and the textarea's current value in edit mode, never generated highlight markup.",
+    "The language popup stays absolutely positioned inside the Code host so standalone and framed previews contain the interaction.",
+    "Toolbar icon actions reuse Button classes and render registered Material Symbols through .icon.",
+    "Code uses semantic tokens directly except for --code-collapsed-block-size, a component-specific composite that expresses five visible line boxes plus Code's block-start padding."
+  ],
+  "events": [
+    {
+      "name": "code-language-change",
+      "detail": "{ value: string }",
+      "description": "Fires after the user chooses a language from the picker."
+    },
+    {
+      "name": "code-copy",
+      "detail": "{ text: string; success: boolean }",
+      "description": "Fires after a clipboard copy attempt."
+    }
+  ],
+  "packageTypes": [
+    "CodeMode",
+    "CodeActions",
+    "CodeCopyFeedback",
+    "CodeLanguageChangeDetail",
+    "CodeCopyDetail"
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "title": "Read + copy",
+      "previewLabel": "*mode=read · actions=copy",
+      "group": "Combinations",
+      "props": {
+        "mode": "read",
+        "actions": "copy",
+        "language": "JavaScript"
+      },
+      "html": "<div class=\"code\" data-surface data-mode=\"read\" data-actions=\"copy\" data-language=\"JavaScript\"><pre class=\"code__scroll\" role=\"group\" tabindex=\"0\" aria-label=\"Code block\"><code class=\"code__content\" data-language=\"JavaScript\">const block = {&#10;  kind: \"code\",&#10;  layer: \"patterns\",&#10;};</code></pre><div class=\"code__toolbar\" role=\"group\" aria-label=\"Code actions\"><button class=\"button button--transparent button--16 button--round button--icon-only code__copy\" type=\"button\" aria-label=\"Copy code\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">content_copy</span></span></button></div></div>",
+      "webComponentHtml": "<n-code language=\"JavaScript\">const block = {&#10;  kind: \"code\",&#10;  layer: \"patterns\",&#10;};</n-code>"
+    },
+    {
+      "id": "read-language-copy",
+      "title": "Read + language and copy",
+      "previewLabel": "mode=read · actions=language-copy",
+      "group": "Combinations",
+      "props": {
+        "mode": "read",
+        "actions": "language-copy",
+        "language": "JavaScript"
+      },
+      "html": "<div class=\"code\" data-surface data-mode=\"read\" data-actions=\"language-copy\" data-language=\"JavaScript\"><pre class=\"code__scroll\" role=\"group\" tabindex=\"0\" aria-label=\"Code block\"><code class=\"code__content\" data-language=\"JavaScript\">const block = {&#10;  kind: \"code\",&#10;  layer: \"patterns\",&#10;};</code></pre><div class=\"code__toolbar\" role=\"group\" aria-label=\"Code actions\"><button class=\"button button--transparent button--14 button--rectangle button--icon-end code__language-trigger\" type=\"button\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><span class=\"button__label\">JavaScript</span><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol code__language-indicator\">chevron_right</span></span></button><span class=\"code__toolbar-divider\" aria-hidden=\"true\"></span><button class=\"button button--transparent button--16 button--round button--icon-only code__copy\" type=\"button\" aria-label=\"Copy code\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">content_copy</span></span></button></div></div>",
+      "webComponentHtml": "<n-code actions=\"language-copy\" language=\"JavaScript\">const block = {&#10;  kind: \"code\",&#10;  layer: \"patterns\",&#10;};</n-code>"
+    },
+    {
+      "id": "edit-copy",
+      "title": "Edit + copy",
+      "previewLabel": "mode=edit · actions=copy",
+      "group": "Combinations",
+      "props": {
+        "mode": "edit",
+        "actions": "copy",
+        "language": "JavaScript"
+      },
+      "html": "<div class=\"code\" data-surface data-mode=\"edit\" data-actions=\"copy\" data-language=\"JavaScript\"><div class=\"code__edit-surface\"><pre class=\"code__edit-highlight\" data-language=\"JavaScript\" data-highlight-language=\"javascript\" aria-hidden=\"true\"><code class=\"code__content\" data-language=\"JavaScript\"><span class=\"code__highlight\"><span class=\"hljs-keyword\">const</span> block = {&#10;  <span class=\"hljs-attr\">kind</span>: <span class=\"hljs-string\">\"code\"</span>,&#10;  <span class=\"hljs-attr\">layer</span>: <span class=\"hljs-string\">\"patterns\"</span>,&#10;};</span></code></pre><textarea class=\"code__editor\" data-language=\"JavaScript\" aria-label=\"Code block\" rows=\"4\" wrap=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"off\">const block = {&#10;  kind: \"code\",&#10;  layer: \"patterns\",&#10;};</textarea></div><div class=\"code__toolbar\" role=\"group\" aria-label=\"Code actions\"><button class=\"button button--transparent button--16 button--round button--icon-only code__copy\" type=\"button\" aria-label=\"Copy code\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">content_copy</span></span></button></div></div>",
+      "webComponentHtml": "<n-code mode=\"edit\" language=\"JavaScript\">const block = {&#10;  kind: \"code\",&#10;  layer: \"patterns\",&#10;};</n-code>"
+    },
+    {
+      "id": "edit-language-copy",
+      "title": "Edit + language and copy",
+      "previewLabel": "mode=edit · actions=language-copy",
+      "group": "Combinations",
+      "props": {
+        "mode": "edit",
+        "actions": "language-copy",
+        "language": "JavaScript"
+      },
+      "html": "<div class=\"code\" data-surface data-mode=\"edit\" data-actions=\"language-copy\" data-language=\"JavaScript\"><div class=\"code__edit-surface\"><pre class=\"code__edit-highlight\" data-language=\"JavaScript\" data-highlight-language=\"javascript\" aria-hidden=\"true\"><code class=\"code__content\" data-language=\"JavaScript\"><span class=\"code__highlight\"><span class=\"hljs-keyword\">const</span> block = {&#10;  <span class=\"hljs-attr\">kind</span>: <span class=\"hljs-string\">\"code\"</span>,&#10;  <span class=\"hljs-attr\">layer</span>: <span class=\"hljs-string\">\"patterns\"</span>,&#10;};</span></code></pre><textarea class=\"code__editor\" data-language=\"JavaScript\" aria-label=\"Code block\" rows=\"4\" wrap=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"off\">const block = {&#10;  kind: \"code\",&#10;  layer: \"patterns\",&#10;};</textarea></div><div class=\"code__toolbar\" role=\"group\" aria-label=\"Code actions\"><button class=\"button button--transparent button--14 button--rectangle button--icon-end code__language-trigger\" type=\"button\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><span class=\"button__label\">JavaScript</span><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol code__language-indicator\">chevron_right</span></span></button><span class=\"code__toolbar-divider\" aria-hidden=\"true\"></span><button class=\"button button--transparent button--16 button--round button--icon-only code__copy\" type=\"button\" aria-label=\"Copy code\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">content_copy</span></span></button></div></div>",
+      "webComponentHtml": "<n-code mode=\"edit\" actions=\"language-copy\" language=\"JavaScript\">const block = {&#10;  kind: \"code\",&#10;  layer: \"patterns\",&#10;};</n-code>"
+    },
+    {
+      "id": "open",
+      "title": "Language picker open",
+      "previewLabel": "open",
+      "group": "States",
+      "props": {
+        "mode": "read",
+        "actions": "language-copy",
+        "language": "Makefile",
+        "open": "true"
+      },
+      "html": "<div class=\"code\" data-surface data-mode=\"read\" data-actions=\"language-copy\" data-language=\"Makefile\" data-open><pre class=\"code__scroll\" role=\"group\" tabindex=\"0\" aria-label=\"Code block\"><code class=\"code__content\" data-language=\"Makefile\">const block = {&#10;  kind: \"code\",&#10;  layer: \"patterns\",&#10;};</code></pre><div class=\"code__toolbar\" role=\"group\" aria-label=\"Code actions\"><button class=\"button button--transparent button--14 button--rectangle button--icon-end code__language-trigger\" type=\"button\" aria-haspopup=\"listbox\" aria-expanded=\"true\" data-popup-open><span class=\"button__label\">Makefile</span><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol code__language-indicator\">chevron_right</span></span></button><span class=\"code__toolbar-divider\" aria-hidden=\"true\"></span><button class=\"button button--transparent button--16 button--round button--icon-only code__copy\" type=\"button\" aria-label=\"Copy code\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">content_copy</span></span></button></div><div class=\"code__language-positioner\" data-open><div class=\"code__language-popup\"><input class=\"input code__language-search\" data-size=\"14\" type=\"search\" role=\"combobox\" aria-label=\"Search languages\" aria-autocomplete=\"list\" aria-expanded=\"true\" placeholder=\"Search for a language…\"><div class=\"code__language-listbox\" role=\"listbox\" aria-label=\"Code language\"><button class=\"code__language-option\" type=\"button\" role=\"option\" aria-selected=\"false\">JSON</button><button class=\"code__language-option\" type=\"button\" role=\"option\" aria-selected=\"false\">Julia</button><button class=\"code__language-option\" type=\"button\" role=\"option\" aria-selected=\"true\" data-selected data-highlighted>Makefile<span class=\"icon icon--symbol code__language-check\" aria-hidden=\"true\">check</span></button><button class=\"code__language-option\" type=\"button\" role=\"option\" aria-selected=\"false\">Markdown</button></div></div></div></div>",
+      "webComponentHtml": "<n-code actions=\"language-copy\" language=\"Makefile\" open>const block = {&#10;  kind: \"code\",&#10;  layer: \"patterns\",&#10;};</n-code>"
+    },
+    {
+      "id": "collapsible",
+      "title": "View code",
+      "previewLabel": "collapsible=true",
+      "previewCustomElement": true,
+      "group": "Collapsible",
+      "props": {
+        "mode": "read",
+        "actions": "copy",
+        "collapsible": "true",
+        "language": "JavaScript"
+      },
+      "html": "<div class=\"code\" data-surface data-mode=\"read\" data-actions=\"copy\" data-collapsible data-language=\"JavaScript\"><div class=\"code__collapse-panel\" id=\"code-collapse-preview\"><pre class=\"code__scroll\" role=\"group\" tabindex=\"-1\" aria-label=\"Code block\"><code class=\"code__content\" data-language=\"JavaScript\">const output = {&#10;  name: \"Code\",&#10;  mode: \"read\",&#10;  lines: 15,&#10;  collapsible: true,&#10;  language: \"JavaScript\",&#10;  copy: true,&#10;  fallback: \"View code\",&#10;  theme: \"semantic\",&#10;  status: \"ready\",&#10;  owner: \"nanaOS\",&#10;  source: \"recipe\",&#10;  expanded: false,&#10;};</code></pre></div><div class=\"code__collapse-actions\"><button class=\"button button--outlined button--14 button--round code__collapse-trigger\" type=\"button\" aria-expanded=\"false\" aria-controls=\"code-collapse-preview\"><span class=\"button__label\">View code</span></button></div><div class=\"code__toolbar\" role=\"group\" aria-label=\"Code actions\"><button class=\"button button--transparent button--16 button--round button--icon-only code__copy\" type=\"button\" aria-label=\"Copy code\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">content_copy</span></span></button></div></div>",
+      "webComponentHtml": "<n-code collapsible language=\"JavaScript\">const output = {&#10;  name: \"Code\",&#10;  mode: \"read\",&#10;  lines: 15,&#10;  collapsible: true,&#10;  language: \"JavaScript\",&#10;  copy: true,&#10;  fallback: \"View code\",&#10;  theme: \"semantic\",&#10;  status: \"ready\",&#10;  owner: \"nanaOS\",&#10;  source: \"recipe\",&#10;  expanded: false,&#10;};</n-code>"
+    },
+    {
+      "id": "before-script",
+      "title": "Before its script",
+      "previewLabel": "not defined, then rendered",
+      "group": "Before its script",
+      "props": {
+        "mode": "read",
+        "actions": "copy",
+        "language": "JavaScript"
+      },
+      "html": "<n-code language=\"JavaScript\">const block = {&#10;  kind: \"code\",&#10;  layer: \"patterns\",&#10;};</n-code><n-code language=\"JavaScript\" collapsible>import \"nanaos/web-components/n-code\";&#10;&#10;const blocks = [&#10;  { kind: \"heading\", text: \"Release notes\" },&#10;  { kind: \"body\", text: \"Code reads before its script.\" },&#10;  { kind: \"code\", language: \"JavaScript\" },&#10;  { kind: \"divider\" },&#10;  { kind: \"body\", text: \"Nothing moves when it renders.\" },&#10;];&#10;&#10;export default blocks;</n-code>",
+      "webComponentHtml": "<div class=\"no-script-frames\"><iframe class=\"no-script-frame\" data-block-size=\"480\" title=\"Code before its script, Light\" srcdoc=\"&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Code before its script, Light&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../../generated/dist/nanaos.css&quot;&gt;&lt;style&gt;body{display:grid;gap:var(--spacing-16);margin:0;padding:var(--spacing-24)}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;n-code language=&quot;JavaScript&quot;&gt;const block = {&amp;#10;  kind: &quot;code&quot;,&amp;#10;  layer: &quot;patterns&quot;,&amp;#10;};&lt;/n-code&gt;&lt;n-code language=&quot;JavaScript&quot; collapsible&gt;import &quot;nanaos/web-components/n-code&quot;;&amp;#10;&amp;#10;const blocks = [&amp;#10;  { kind: &quot;heading&quot;, text: &quot;Release notes&quot; },&amp;#10;  { kind: &quot;body&quot;, text: &quot;Code reads before its script.&quot; },&amp;#10;  { kind: &quot;code&quot;, language: &quot;JavaScript&quot; },&amp;#10;  { kind: &quot;divider&quot; },&amp;#10;  { kind: &quot;body&quot;, text: &quot;Nothing moves when it renders.&quot; },&amp;#10;];&amp;#10;&amp;#10;export default blocks;&lt;/n-code&gt;&lt;/body&gt;&lt;/html&gt;\"></iframe><iframe class=\"no-script-frame\" data-block-size=\"480\" title=\"Code before its script, Dark\" srcdoc=\"&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Code before its script, Dark&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../../generated/dist/nanaos.css&quot;&gt;&lt;style&gt;body{display:grid;gap:var(--spacing-16);margin:0;padding:var(--spacing-24)}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;n-code language=&quot;JavaScript&quot;&gt;const block = {&amp;#10;  kind: &quot;code&quot;,&amp;#10;  layer: &quot;patterns&quot;,&amp;#10;};&lt;/n-code&gt;&lt;n-code language=&quot;JavaScript&quot; collapsible&gt;import &quot;nanaos/web-components/n-code&quot;;&amp;#10;&amp;#10;const blocks = [&amp;#10;  { kind: &quot;heading&quot;, text: &quot;Release notes&quot; },&amp;#10;  { kind: &quot;body&quot;, text: &quot;Code reads before its script.&quot; },&amp;#10;  { kind: &quot;code&quot;, language: &quot;JavaScript&quot; },&amp;#10;  { kind: &quot;divider&quot; },&amp;#10;  { kind: &quot;body&quot;, text: &quot;Nothing moves when it renders.&quot; },&amp;#10;];&amp;#10;&amp;#10;export default blocks;&lt;/n-code&gt;&lt;/body&gt;&lt;/html&gt;\"></iframe></div><div class=\"code-before-script\" data-code-demo=\"before-script\"><n-code language=\"JavaScript\" defer-hydration>const block = {&#10;  kind: \"code\",&#10;  layer: \"patterns\",&#10;};</n-code><n-code language=\"JavaScript\" collapsible defer-hydration>import \"nanaos/web-components/n-code\";&#10;&#10;const blocks = [&#10;  { kind: \"heading\", text: \"Release notes\" },&#10;  { kind: \"body\", text: \"Code reads before its script.\" },&#10;  { kind: \"code\", language: \"JavaScript\" },&#10;  { kind: \"divider\" },&#10;  { kind: \"body\", text: \"Nothing moves when it renders.\" },&#10;];&#10;&#10;export default blocks;</n-code><n-button surface=\"outlined\" size=\"14\" label=\"Run the script\" data-code-demo-upgrade></n-button></div>"
+    },
+    {
+      "id": "wrapping",
+      "title": "Responsive wrapping",
+      "previewLabel": "Long line wraps",
+      "group": "Wrapping",
+      "props": {
+        "mode": "read",
+        "actions": "copy",
+        "language": "TypeScript",
+        "label": "Long code line"
+      },
+      "html": "<div class=\"code\" data-surface data-mode=\"read\" data-actions=\"copy\" data-language=\"TypeScript\"><pre class=\"code__scroll\" role=\"group\" tabindex=\"0\" aria-label=\"Long code line\"><code class=\"code__content\" data-language=\"TypeScript\">const componentContract = \"Code wraps this intentionally long line at narrow widths so every character remains visible.\";</code></pre><div class=\"code__toolbar\" role=\"group\" aria-label=\"Code actions\"><button class=\"button button--transparent button--16 button--round button--icon-only code__copy\" type=\"button\" aria-label=\"Copy code\"><span class=\"button__icon\" aria-hidden=\"true\"><span class=\"icon icon--symbol\">content_copy</span></span></button></div></div>",
+      "webComponentHtml": "<n-code language=\"TypeScript\" label=\"Long code line\">const componentContract = \"Code wraps this intentionally long line at narrow widths so every character remains visible.\";</n-code>"
+    }
+  ]
+}

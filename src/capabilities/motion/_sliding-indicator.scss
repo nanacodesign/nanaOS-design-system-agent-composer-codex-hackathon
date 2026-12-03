@@ -1,0 +1,388 @@
+// =============================================================================
+// Capability: Anchored Selection Indicators
+//
+// Pure CSS marker movement via CSS Anchor Positioning. When anchor positioning
+// is unsupported, consumers retain their static selected/current styling.
+//
+// These are reusable Motion capabilities, not a published composition pattern.
+// Consumers own semantics, input behavior, and surface styling.
+//   - sliding-indicator       → one full-item block follows selected/current
+//                               state or an interaction-preview target
+//   - line-indicator          → one keyline follows selected/current state or
+//                               an interaction-preview target
+//   - dual-track-indicator    → current and hover/focus preview markers can
+//                               occupy separate positions at the same time
+//
+// Why not the View Transitions API? Selected state changes via attribute toggle
+// (not DOM update), require hover/focus preview that interrupts mid-flight,
+// and may be driven by scroll. startViewTransition() per click loses all
+// three properties. See.
+// =============================================================================
+
+/// Emit the sliding indicator machinery for a container/item pair.
+/// Call ONCE at the top level of a component SCSS — pass selectors as strings.
+///
+/// @param {String} $container - Container selector (e.g., ".tab-group")
+/// @param {String} $item      - Item selector (e.g., ".tab")
+/// @param {String | Null} $active - Selected or current state selector (e.g., '[aria-selected="true"]').
+///   Pass null for an interaction-preview-only marker.
+/// @param {String} $scope     - Anchor name (e.g., "--tab-target")
+/// @param {String | Null} $interactive - Pseudo-class group that previews the
+///   indicator on hover/focus. Defaults to :is(:hover, :focus-visible).
+///   Pass null to disable interactive preview (current-only marker).
+/// @param {Bool} $neutralize-item - Remove the target item's own background
+///   and shadow while the shared block paints. Keep true for selection controls;
+///   pass false when a composed Button must retain its public surface.
+/// @content Visual styling for the indicator pseudo-element
+///   (background, border-radius, border, etc.)
+@mixin sliding-indicator(
+  $container,
+  $item,
+  $active,
+  $scope,
+  $interactive: ":is(:hover, :focus-visible)",
+  $neutralize-item: true
+) {
+  @supports (
+    (anchor-name: #{$scope}) and
+    (position-anchor: #{$scope}) and
+    (left: anchor(left)) and
+    (width: anchor-size(width))
+  ) {
+    #{$container} {
+      position: relative;
+      anchor-scope: #{$scope};
+
+      @if $active and $interactive {
+        // Every container says whether one of its items previews, so a
+        // container in another's item reads its own.
+        --_selection-indicator-preview: none;
+      }
+    }
+
+    #{$container}::before {
+      content: "";
+      position: absolute;
+      position-anchor: #{$scope};
+      inset-inline: anchor(start) anchor(end);
+      inset-block-start: anchor(top);
+      block-size: anchor-size(height);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        inset-inline-start var(--move-300),
+        inset-inline-end var(--move-300),
+        inset-block-start var(--move-300),
+        block-size var(--move-300),
+        opacity var(--move-300);
+
+      @content;
+    }
+
+    #{$container} #{$item} {
+      position: relative;
+      z-index: 1;
+    }
+
+    @if $active {
+      #{$container}:has(#{$item}#{$active})::before {
+        opacity: 1;
+      }
+
+      #{$container} #{$item}#{$active} {
+        anchor-name: #{$scope};
+
+        @if $neutralize-item {
+          background: transparent;
+          box-shadow: none;
+        }
+      }
+    }
+
+    @if $interactive {
+      #{$container}:has(#{$item}#{$interactive})::before {
+        opacity: 1;
+      }
+
+      #{$container} #{$item}#{$interactive} {
+        anchor-name: #{$scope};
+
+        @if $neutralize-item {
+          background: transparent;
+          box-shadow: none;
+        }
+      }
+
+      @if $active {
+        // The container says once that an item previews, and the active item
+        // reads it through a style query.
+        #{$container}:has(#{$item}#{$interactive}) {
+          --_selection-indicator-preview: present;
+        }
+
+        @container style(--_selection-indicator-preview: present) {
+          #{$container} #{$item}#{$active}:not(#{$interactive}) {
+            anchor-name: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+/// Emit a keyline that reveals from inline-start, then follows current and
+/// interactive targets through the same anchor-positioned geometry as the block
+/// indicator. The consumer supplies paint and any static offset through
+/// @content; the capability owns line geometry and motion.
+///
+/// @param {String} $container - Container selector
+/// @param {String} $item - Item selector
+/// @param {String | Null} $active - Current/selected selector, or null
+/// @param {String} $scope - Anchor name
+/// @param {String | Null} $interactive - Hover/focus preview selector, or null
+/// @param {String | Null} $anchor - Optional descendant selector that supplies
+///   the line geometry. The item remains the interaction target; items without
+///   that descendant fall back to their own box.
+/// @param {Bool} $active-visible - Paint the active marker when no interactive
+///   target is present. When false, the active target remains as a hidden
+///   geometry origin so the next interactive target can still receive motion.
+/// @content Visual styling for the line (background, translate, radius, etc.)
+@mixin line-indicator(
+  $container,
+  $item,
+  $active,
+  $scope,
+  $interactive: ":is(:hover, :focus-visible)",
+  $anchor: null,
+  $active-visible: true
+) {
+  @supports (
+    (anchor-name: #{$scope}) and
+    (position-anchor: #{$scope}) and
+    (left: anchor(left)) and
+    (width: anchor-size(width))
+  ) {
+    #{$container} {
+      position: relative;
+      anchor-scope: #{$scope};
+
+      @if $active and $interactive {
+        // Every container says whether one of its items previews, so a
+        // container in another's item reads its own.
+        --_selection-indicator-preview: none;
+      }
+    }
+
+    #{$container}::before {
+      content: "";
+      position: absolute;
+      position-anchor: #{$scope};
+      inset-inline: anchor(start) anchor(end);
+      inset-block-start: anchor(bottom);
+      block-size: var(--border-width-1);
+      opacity: 0;
+      scale: 0 1;
+      transform-origin: 0 50%;
+      pointer-events: none;
+      transition:
+        inset-inline-start var(--move-300),
+        inset-inline-end var(--move-300),
+        inset-block-start var(--move-300),
+        opacity var(--move-300),
+        scale var(--move-300);
+
+      @content;
+    }
+
+    :dir(rtl) #{$container}::before {
+      transform-origin: 100% 50%;
+    }
+
+    #{$container} #{$item} {
+      position: relative;
+      z-index: 1;
+    }
+
+    @if $active {
+      #{$container}:has(#{$item}#{$active})::before {
+        @if $active-visible {
+          opacity: 1;
+          scale: 1 1;
+        } @else {
+          opacity: 0;
+          scale: 0 1;
+        }
+      }
+
+      #{$container} #{$item}#{$active} {
+        @if $anchor {
+          anchor-name: none;
+        } @else {
+          anchor-name: #{$scope};
+        }
+      }
+
+      @if $anchor {
+        #{$container} #{$item}#{$active}:not(:has(#{$anchor})) {
+          anchor-name: #{$scope};
+        }
+
+        #{$container} #{$item}#{$active} #{$anchor} {
+          anchor-name: #{$scope};
+        }
+      }
+    }
+
+    @if $interactive {
+      #{$container}:has(#{$item}#{$interactive})::before {
+        opacity: 1;
+        scale: 1 1;
+      }
+
+      #{$container} #{$item}#{$interactive} {
+        @if $anchor {
+          anchor-name: none;
+        } @else {
+          anchor-name: #{$scope};
+        }
+      }
+
+      @if $anchor {
+        #{$container} #{$item}#{$interactive}:not(:has(#{$anchor})) {
+          anchor-name: #{$scope};
+        }
+
+        #{$container} #{$item}#{$interactive} #{$anchor} {
+          anchor-name: #{$scope};
+        }
+      }
+
+      @if $active {
+        // The container says once that an item previews, and the active item
+        // and its anchor read it through a style query.
+        #{$container}:has(#{$item}#{$interactive}) {
+          --_selection-indicator-preview: present;
+        }
+
+        @container style(--_selection-indicator-preview: present) {
+          #{$container} #{$item}#{$active}:not(#{$interactive}) {
+            anchor-name: none;
+          }
+
+          @if $anchor {
+            #{$container} #{$item}#{$active}:not(#{$interactive}) #{$anchor} {
+              anchor-name: none;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/// Emit two independently positioned markers for the same item set: a current
+/// pseudo (::before) and a hover/focus preview pseudo (::after). Table of
+/// Contents uses this when both markers can occupy different items at once.
+///
+/// Use this when current and preview states should be visually distinct AND
+/// coexist at different positions. Use the single `sliding-indicator` when one
+/// indicator should handle both (tabs).
+///
+/// @param {String} $container - Container selector
+/// @param {String} $item - Item selector
+/// @param {String} $current - Current state class (e.g., ".is-current")
+/// @param {String} $hover - Hover/focus selector. Default :is(:hover, :focus-visible).
+///   Pass null to suppress the hover marker.
+/// @param {String} $current-scope - Anchor name for the current marker.
+/// @param {String} $hover-scope - Anchor name for the hover marker.
+/// @param {Map | Null} $current-style - Visual props for ::before (passed as Sass map).
+/// @param {Map | Null} $hover-style - Visual props for ::after (passed as Sass map).
+@mixin dual-track-indicator(
+  $container,
+  $item,
+  $current,
+  $hover: ":is(:hover, :focus-visible)",
+  $current-scope: "--marker-current",
+  $hover-scope: "--marker-hover",
+  $current-style: null,
+  $hover-style: null
+) {
+  @supports (
+    (anchor-name: #{$current-scope}) and
+    (position-anchor: #{$current-scope}) and
+    (left: anchor(left)) and
+    (width: anchor-size(width))
+  ) {
+    #{$container} {
+      position: relative;
+      // anchor-scope only reliably honors a single name in current
+      // implementations; `all` isolates every anchor-name declared inside this
+      // container so the two markers (current + hover) coexist without leaking
+      // to or from other instances on the page.
+      anchor-scope: all;
+    }
+
+    #{$container} #{$item} {
+      position: relative;
+      z-index: 1;
+    }
+
+    #{$container}::before,
+    #{$container}::after {
+      content: "";
+      position: absolute;
+      inset-inline: anchor(start) anchor(end);
+      inset-block-start: anchor(top);
+      block-size: anchor-size(height);
+      opacity: 0;
+      pointer-events: none;
+      // border-radius rides the same clock so consumers with position-dependent
+      // corner rounding (ToC framed grouped corners) morph mid-slide instead of
+      // snapping a rounded corner onto a row it has not reached yet.
+      transition:
+        inset-inline-start var(--move-300),
+        inset-inline-end var(--move-300),
+        inset-block-start var(--move-300),
+        block-size var(--move-300),
+        border-radius var(--move-300),
+        opacity var(--move-300);
+    }
+
+    #{$container}::before {
+      position-anchor: #{$current-scope};
+      @if $current-style {
+        @each $prop, $val in $current-style {
+          #{$prop}: #{$val};
+        }
+      }
+    }
+
+    #{$container}::after {
+      position-anchor: #{$hover-scope};
+      @if $hover-style {
+        @each $prop, $val in $hover-style {
+          #{$prop}: #{$val};
+        }
+      }
+    }
+
+    #{$container}:has(#{$item}#{$current})::before {
+      opacity: 1;
+    }
+
+    #{$container} #{$item}#{$current} {
+      anchor-name: #{$current-scope};
+    }
+
+    @if $hover {
+      #{$container}:has(#{$item}#{$hover})::after {
+        opacity: 1;
+      }
+
+      #{$container} #{$item}#{$hover} {
+        anchor-name: #{$hover-scope};
+      }
+    }
+
+  }
+}

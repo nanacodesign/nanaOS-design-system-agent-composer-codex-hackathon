@@ -1,0 +1,20 @@
+// =============================================================================
+// Rule: Focus modality — pointer suppression of the UA focus-visible outline
+//
+// Rule (emits globally): when the active modality is pointer, suppress the
+// UA's default :focus-visible outline as well — without this, gating the
+// author ring in _focus-visible.rules.scss would re-expose the browser's
+// built-in ring on clicked text fields. :where() keeps the subject at zero
+// specificity; html + the attribute still outweigh UA defaults. This is the
+// one sanctioned removal of a :focus-visible outline; everywhere else rings
+// must stay visible.
+//
+// Emit this module only from the rules entries (src/index.scss and
+// src/_layers/rules.scss). In the layered package it then sits in
+// nanaos.rules, below component-owned outlines such as validation status,
+// matching the unlayered catalog cascade.
+// =============================================================================
+
+html[data-focus-source="pointer"] :where(:focus-visible) {
+  outline: none;
+}

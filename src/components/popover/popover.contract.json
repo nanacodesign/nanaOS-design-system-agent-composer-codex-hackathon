@@ -1,0 +1,455 @@
+{
+  "_generated": "Generated from src/components/popover/popover.recipe.ts. Do not edit by hand.",
+  "name": "Popover",
+  "tag": "n-popover",
+  "description": "Non-modal floating surface opened by a button trigger.",
+  "version": "3.0.0",
+  "props": [
+    {
+      "name": "surface",
+      "attribute": "surface",
+      "type": [
+        "outlined",
+        "elevated",
+        "transparent"
+      ],
+      "default": "elevated",
+      "description": "Shared container surface: outlined uses a border, elevated uses a quiet border and soft shadow, and transparent removes background, border, and shadow. Placement and item styling are independent."
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "Click here",
+      "description": "Trigger button label."
+    },
+    {
+      "name": "heading",
+      "attribute": "heading",
+      "type": "string",
+      "default": "",
+      "description": "Optional popup title. A non-empty value labels the dialog and renders the shared overlay head, Text Composition g14/title:16/body:14:dim1: a title-14 caption in foreground-default, not a section heading."
+    },
+    {
+      "name": "description",
+      "attribute": "description",
+      "type": "string",
+      "default": "",
+      "description": "Optional supporting copy below the title, body-14 in foreground-dim1. It also describes the dialog through aria-describedby."
+    },
+    {
+      "name": "ariaLabel",
+      "attribute": "aria-label",
+      "type": "string",
+      "default": "Popover",
+      "description": "Accessible dialog name used when heading is empty. Set with aria-label in HTML."
+    },
+    {
+      "name": "side",
+      "attribute": "side",
+      "type": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ],
+      "default": "bottom",
+      "description": "Preferred side of the trigger."
+    },
+    {
+      "name": "align",
+      "attribute": "align",
+      "type": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "center",
+      "description": "Cross-axis alignment against the anchor. center centers the popup on the anchor; start and end line it up with the anchor's leading or trailing edge."
+    },
+    {
+      "name": "borderRadius",
+      "attribute": "border-radius",
+      "type": [
+        "8",
+        "10",
+        "12",
+        "14",
+        "16",
+        "20",
+        "24"
+      ],
+      "default": "16",
+      "description": "Popup corner radius from semantic border-radius tokens. The trigger keeps its own shape."
+    },
+    {
+      "name": "anchor",
+      "attribute": "anchor",
+      "type": "string",
+      "default": "",
+      "description": "Optional ancestor selector resolved with closest(). The popup positions against that element instead of the trigger, e.g. an input group that contains the trigger."
+    },
+    {
+      "name": "anchorRect",
+      "attribute": "anchor-rect",
+      "type": "{ x: number; y: number; width?: number; height?: number }",
+      "default": "",
+      "description": "Rectangle in viewport coordinates (x, y, width, height, as getBoundingClientRect() reports them) the popup anchors to instead of a trigger: a text selection or the caret inside an editor. Set it as a property (a DOMRect works) or as JSON in the anchor-rect attribute, and set it again while the popup is open when the text scrolls or the selection moves. While it is set no built-in trigger renders: the consumer sets open, and popover-change reports a dismissal. side, align, flipping and the top layer work as they do with a trigger. Focus stays where it was when the popup opens and returns there when the popup closes with focus inside it."
+    },
+    {
+      "name": "width",
+      "attribute": "width",
+      "type": [
+        "fixed",
+        "content"
+      ],
+      "default": "fixed",
+      "description": "Popup width. fixed is --popover-inline-size (320 by default). content ends at the content's longest line, even where text wraps, and --popover-inline-size is then the most it takes. Both stop 16px short of each viewport edge."
+    },
+    {
+      "name": "open",
+      "attribute": "open",
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the popover is open."
+    }
+  ],
+  "slots": {
+    "trigger": "Optional custom trigger that replaces the built-in button. Must be a focusable, button-like element; the popover anchors to it and wires aria-haspopup/expanded/controls and toggle-on-activation. A Navigation List row can be the trigger, such as the account row at the foot of a Pane: it keeps its row box, and in a Sidebar collapsed to the icon rail it shrinks to its avatar.",
+    "default": "Body region after the head: what the person sets or reads, such as a Radio Group, a Field, or a sentence with a link. Commands that finish the popover go in actions.",
+    "actions": "Commands that finish the popover with the body's values, such as Reset / Apply: put slot=\"actions\" on each n-button. They render last, end-aligned."
+  },
+  "tokens": {},
+  "states": [
+    "closed",
+    "open",
+    "focus-visible",
+    "starting",
+    "ending"
+  ],
+  "variants": {
+    "surface": [
+      "outlined",
+      "elevated",
+      "transparent"
+    ],
+    "side": [
+      "top",
+      "right",
+      "bottom",
+      "left"
+    ],
+    "align": [
+      "start",
+      "center",
+      "end"
+    ],
+    "borderRadius": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "20",
+      "24"
+    ]
+  },
+  "defaults": {
+    "surface": "elevated",
+    "label": "Click here",
+    "heading": "",
+    "description": "",
+    "ariaLabel": "Popover",
+    "side": "bottom",
+    "align": "center",
+    "borderRadius": "16",
+    "open": "false"
+  },
+  "capabilities": {
+    "surface": {
+      "containerStyle": {
+        "source": "src/capabilities/surface/container-style/_index.scss",
+        "tokenSource": "src/foundations/semantics/surface/container-style.json",
+        "attribute": "data-container-surface",
+        "values": [
+          "outlined",
+          "elevated",
+          "transparent"
+        ],
+        "default": "elevated",
+        "tokens": {
+          "outlined": [
+            "--container-outlined-border",
+            "--container-outlined-shadow"
+          ],
+          "elevated": [
+            "--container-elevated-border",
+            "--container-elevated-shadow"
+          ],
+          "transparent": [
+            "--container-transparent-border",
+            "--container-transparent-shadow"
+          ]
+        }
+      }
+    },
+    "interaction": {
+      "nativeControl": "button",
+      "roles": [
+        "dialog"
+      ],
+      "keyboard": [
+        "Enter",
+        "Space",
+        "Escape"
+      ],
+      "event": "popover-change",
+      "stateSync": [
+        "data-popup-open",
+        "data-open",
+        "data-side",
+        "data-starting-style",
+        "data-ending-style",
+        "aria-expanded"
+      ]
+    },
+    "overlay": {
+      "positioning": {
+        "strategy": "fixed",
+        "anchor": "trigger",
+        "placement": "bottom-center",
+        "matchWidth": false,
+        "firstFrame": "measure-before-open"
+      },
+      "dismiss": {
+        "escapeKey": true,
+        "outsidePress": true
+      },
+      "modal": false
+    },
+    "motion": {
+      "enter": {
+        "hook": "presence-attr",
+        "semantic": "overlay-presence"
+      },
+      "exit": {
+        "hook": "presence-attr",
+        "semantic": "overlay-presence"
+      },
+      "reducedMotion": "instant"
+    }
+  },
+  "examples": {
+    "default": {
+      "title": "Default",
+      "html": "<n-popover label=\"Click here\" heading=\"Popover\" description=\"Place supporting controls or compact content here.\"></n-popover>",
+      "webComponentHtml": "<n-popover label=\"Click here\" heading=\"Popover\" description=\"Place supporting controls or compact content here.\"></n-popover>"
+    },
+    "filter-panel": {
+      "title": "Filter panel",
+      "html": "<n-popover label=\"Filters\" heading=\"Filters\" description=\"Refine visible results.\" style=\"--popover-max-block-size: var(--container-480)\"><n-field-set kind=\"question\" size=\"14\" legend=\"Status\"><n-checkbox checked label=\"Ready\"></n-checkbox><n-checkbox label=\"In progress\"></n-checkbox><n-checkbox label=\"Needs review\"></n-checkbox></n-field-set><n-field size=\"14\" label=\"Due date\"><n-date-input size=\"14\" label=\"\" value=\"2026-06-12\"></n-date-input></n-field><n-field size=\"14\" label=\"Match score\"><n-slider size=\"14\" label=\"\" value=\"64\"></n-slider></n-field><n-button slot=\"actions\" size=\"14\" surface=\"outlined\"><span class=\"button__label\">Reset</span></n-button><n-button slot=\"actions\" size=\"14\" surface=\"filled\"><span class=\"button__label\">Apply</span></n-button></n-popover>",
+      "webComponentHtml": "<n-popover label=\"Filters\" heading=\"Filters\" description=\"Refine visible results.\" style=\"--popover-max-block-size: var(--container-480)\"><n-field-set kind=\"question\" size=\"14\" legend=\"Status\"><n-checkbox checked label=\"Ready\"></n-checkbox><n-checkbox label=\"In progress\"></n-checkbox><n-checkbox label=\"Needs review\"></n-checkbox></n-field-set><n-field size=\"14\" label=\"Due date\"><n-date-input size=\"14\" label=\"\" value=\"2026-06-12\"></n-date-input></n-field><n-field size=\"14\" label=\"Match score\"><n-slider size=\"14\" label=\"\" value=\"64\"></n-slider></n-field><n-button slot=\"actions\" size=\"14\" surface=\"outlined\"><span class=\"button__label\">Reset</span></n-button><n-button slot=\"actions\" size=\"14\" surface=\"filled\"><span class=\"button__label\">Apply</span></n-button></n-popover>"
+    },
+    "container": {
+      "title": "Content only",
+      "html": "<n-popover aria-label=\"Task actions\" label=\"Actions\" style=\"--popover-inline-size: var(--container-240); --popover-padding: var(--spacing-6)\"><n-button surface=\"transparent\" size=\"14\"><span class=\"button__label\">Edit task</span></n-button><n-button surface=\"transparent\" size=\"14\"><span class=\"button__label\">Duplicate</span></n-button><n-button surface=\"transparent\" size=\"14\" destructive><span class=\"button__label\">Delete</span></n-button></n-popover>",
+      "webComponentHtml": "<n-popover aria-label=\"Task actions\" label=\"Actions\" style=\"--popover-inline-size: var(--container-240); --popover-padding: var(--spacing-6)\"><n-button surface=\"transparent\" size=\"14\"><span class=\"button__label\">Edit task</span></n-button><n-button surface=\"transparent\" size=\"14\"><span class=\"button__label\">Duplicate</span></n-button><n-button surface=\"transparent\" size=\"14\" destructive><span class=\"button__label\">Delete</span></n-button></n-popover>"
+    },
+    "custom-trigger": {
+      "title": "Custom trigger",
+      "html": "<n-popover heading=\"Upgrade to Pro\" description=\"Unlock shared workspaces and advanced filters.\"><button slot=\"trigger\" class=\"button button--filled button--16\" type=\"button\"><span class=\"button__label\">Get more</span></button></n-popover>",
+      "webComponentHtml": "<n-popover heading=\"Upgrade to Pro\" description=\"Unlock shared workspaces and advanced filters.\"><button slot=\"trigger\" class=\"button button--filled button--16\" type=\"button\"><span class=\"button__label\">Get more</span></button></n-popover>"
+    },
+    "anchor-rect-selection": {
+      "title": "Toolbar above a selection (anchorRect)",
+      "html": "<div class=\"popover-demo-editor\" data-popover-demo=\"selection\"><n-prompt-input label=\"Article body\" value=\"Select a few words in this sentence, and a toolbar opens above them.\"></n-prompt-input><n-popover aria-label=\"Text formatting\" side=\"top\" width=\"content\" border-radius=\"12\" anchor-rect='{\"x\":0,\"y\":0,\"width\":0,\"height\":0}' style=\"--popover-padding: var(--spacing-6)\"><n-toolbar size=\"14\" label=\"Text formatting\"><n-toggle slots=\"start-icon\" surface=\"transparent\" label=\"Bold\" start-icon=\"format_bold\"></n-toggle><n-toggle slots=\"start-icon\" surface=\"transparent\" label=\"Italic\" start-icon=\"format_italic\"></n-toggle><n-button slots=\"icon-only\" icon=\"link\" surface=\"transparent\" shape=\"rectangle\" label=\"Link\"></n-button></n-toolbar></n-popover></div>",
+      "webComponentHtml": "<div class=\"popover-demo-editor\" data-popover-demo=\"selection\"><n-prompt-input label=\"Article body\" value=\"Select a few words in this sentence, and a toolbar opens above them.\"></n-prompt-input><n-popover aria-label=\"Text formatting\" side=\"top\" width=\"content\" border-radius=\"12\" anchor-rect='{\"x\":0,\"y\":0,\"width\":0,\"height\":0}' style=\"--popover-padding: var(--spacing-6)\"><n-toolbar size=\"14\" label=\"Text formatting\"><n-toggle slots=\"start-icon\" surface=\"transparent\" label=\"Bold\" start-icon=\"format_bold\"></n-toggle><n-toggle slots=\"start-icon\" surface=\"transparent\" label=\"Italic\" start-icon=\"format_italic\"></n-toggle><n-button slots=\"icon-only\" icon=\"link\" surface=\"transparent\" shape=\"rectangle\" label=\"Link\"></n-button></n-toolbar></n-popover></div>"
+    },
+    "sides": {
+      "title": "Sides",
+      "html": "<n-popover side=\"top\" label=\"Top\" heading=\"Top popover\" description=\"Placed above the trigger.\"></n-popover>",
+      "webComponentHtml": "<n-popover side=\"top\" label=\"Top\" heading=\"Top popover\" description=\"Placed above the trigger.\"></n-popover>"
+    },
+    "account-panel-pane": {
+      "title": "Account panel in a Pane",
+      "html": "<div class=\"sidebar-demo-frame\"><n-sidebar label=\"Admin navigation\" collapsible=\"icon\"><n-pane slots=\"heading pane-trigger footer\"><h2 slot=\"heading\">Admin</h2><n-navigation-list label=\"Content\"><ul class=\"navigation-list__list\"><li class=\"navigation-list__item\"><a class=\"navigation-list__row\" href=\"#articles\" aria-current=\"page\"><span class=\"icon\" aria-hidden=\"true\">article</span><span class=\"navigation-list__label\">Articles</span></a></li><li class=\"navigation-list__item\"><a class=\"navigation-list__row\" href=\"#media\"><span class=\"icon\" aria-hidden=\"true\">image</span><span class=\"navigation-list__label\">Media</span></a></li><li class=\"navigation-list__item\"><a class=\"navigation-list__row\" href=\"#scheduled\"><span class=\"icon\" aria-hidden=\"true\">schedule</span><span class=\"navigation-list__label\">Scheduled</span></a></li></ul></n-navigation-list><n-navigation-list slot=\"footer\" slots=\"label avatar end-icon\"><ul class=\"navigation-list__list\"><li class=\"navigation-list__item\"><n-popover side=\"top\" align=\"start\" aria-label=\"Account\"><button slot=\"trigger\" class=\"navigation-list__row\" type=\"button\"><n-avatar data-content-slot=\"avatar\" size=\"24\" fallback=\"YN\" alt=\"\"></n-avatar><span class=\"navigation-list__label\">Your name</span><span class=\"icon navigation-list__end-icon\" aria-hidden=\"true\">unfold_more</span></button><n-selection-list surface=\"transparent\" options='{\"titleKind\":\"text\",\"slots\":[{\"type\":\"single-selection\",\"title\":\"you@example.com\",\"items\":[{\"label\":\"My account\",\"icon\":\"account_circle\",\"attributes\":{\"as\":\"a\",\"href\":\"#account\"}},{\"label\":\"Log out\",\"icon\":\"logout\"}]}]}'></n-selection-list></n-popover></li></ul></n-navigation-list></n-pane><section slot=\"inset\"><div class=\"sidebar-demo-canvas typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:14/body:14\"><strong class=\"typography-title-14\" data-composition-role=\"title\" data-composition-slot=\"title\">The account row opens the account panel</strong><span class=\"typography-body-14\" data-composition-role=\"body\" data-composition-slot=\"body\">Press the row at the foot of the Pane. Collapse the Sidebar with its toggle: the row shrinks to the avatar and the panel still opens beside it.</span></div></section></n-sidebar></div>",
+      "webComponentHtml": "<div class=\"sidebar-demo-frame\"><n-sidebar label=\"Admin navigation\" collapsible=\"icon\"><n-pane slots=\"heading pane-trigger footer\"><h2 slot=\"heading\">Admin</h2><n-navigation-list label=\"Content\"><ul class=\"navigation-list__list\"><li class=\"navigation-list__item\"><a class=\"navigation-list__row\" href=\"#articles\" aria-current=\"page\"><span class=\"icon\" aria-hidden=\"true\">article</span><span class=\"navigation-list__label\">Articles</span></a></li><li class=\"navigation-list__item\"><a class=\"navigation-list__row\" href=\"#media\"><span class=\"icon\" aria-hidden=\"true\">image</span><span class=\"navigation-list__label\">Media</span></a></li><li class=\"navigation-list__item\"><a class=\"navigation-list__row\" href=\"#scheduled\"><span class=\"icon\" aria-hidden=\"true\">schedule</span><span class=\"navigation-list__label\">Scheduled</span></a></li></ul></n-navigation-list><n-navigation-list slot=\"footer\" slots=\"label avatar end-icon\"><ul class=\"navigation-list__list\"><li class=\"navigation-list__item\"><n-popover side=\"top\" align=\"start\" aria-label=\"Account\"><button slot=\"trigger\" class=\"navigation-list__row\" type=\"button\"><n-avatar data-content-slot=\"avatar\" size=\"24\" fallback=\"YN\" alt=\"\"></n-avatar><span class=\"navigation-list__label\">Your name</span><span class=\"icon navigation-list__end-icon\" aria-hidden=\"true\">unfold_more</span></button><n-selection-list surface=\"transparent\" options='{\"titleKind\":\"text\",\"slots\":[{\"type\":\"single-selection\",\"title\":\"you@example.com\",\"items\":[{\"label\":\"My account\",\"icon\":\"account_circle\",\"attributes\":{\"as\":\"a\",\"href\":\"#account\"}},{\"label\":\"Log out\",\"icon\":\"logout\"}]}]}'></n-selection-list></n-popover></li></ul></n-navigation-list></n-pane><section slot=\"inset\"><div class=\"sidebar-demo-canvas typography-composition\" data-gap=\"14\" data-composition-id=\"g14/title:14/body:14\"><strong class=\"typography-title-14\" data-composition-role=\"title\" data-composition-slot=\"title\">The account row opens the account panel</strong><span class=\"typography-body-14\" data-composition-role=\"body\" data-composition-slot=\"body\">Press the row at the foot of the Pane. Collapse the Sidebar with its toggle: the row shrinks to the avatar and the panel still opens beside it.</span></div></section></n-sidebar></div>"
+    }
+  },
+  "accessibility": {
+    "aria-requirements": [
+      "Trigger is a native button with aria-haspopup='dialog' and aria-expanded.",
+      "Trigger uses aria-controls while open to reference the popup dialog.",
+      "Popup uses role='dialog' and is labelled by the optional visible title.",
+      "When title is empty, aria-label names the popup dialog.",
+      "Escape and outside press dismiss the popup. When the popup closes with focus inside it, focus returns to where it was when the popup opened: the trigger, for a person who opened it from the keyboard.",
+      "Anchored to a rectangle (anchorRect) the popup has no trigger: focus stays in the text that had it, the popup follows it in the tab order where the host stands in the document, and focus returns to that text when the popup closes with focus inside it."
+    ],
+    "min-target-size": "{target-size.semantic.32}",
+    "requires-focus-visible": true,
+    "keyboard": {
+      "trigger.Enter": "Toggle the popover.",
+      "trigger.Space": "Toggle the popover.",
+      "document.Escape": "Close the popover; focus inside it returns to the trigger."
+    }
+  },
+  "constraints": [
+    "Popover is non-modal; use Dialog for blocking flows.",
+    "Popover owns arbitrary compact panel content such as checkboxes, ranges, date fields, match-mode controls, and Apply / Reset actions.",
+    "Heading and description are content inputs, not a visual axis. Empty values render no title or description rows; ariaLabel must still name the dialog.",
+    "Content follows the shared overlay anatomy (src/capabilities/overlay/content): head, body, actions, in that order, the same regions Hover Card, Dialog, and Drawer use, so one body moves between them unchanged. Body holds what the person sets or reads; actions hold commands that finish the popover.",
+    "The head is the shared overlay head, Text Composition g14/title:16/body:14:dim1. The title is a plain caption, not an h2/h3 section heading. Regions sit spacing-12 apart and the head adds spacing-4, so head → body measures the spacing-16 inset; body content keeps its spacing-8 cadence; actions sit last, end-aligned with spacing-8.",
+    "Popup width, padding, and max-height are consumer-set through the documented --popover-inline-size / --popover-padding / --popover-max-block-size runtime custom properties, and the least distance from the viewport's edges through --popover-viewport-inset (16 by default, 8 for a row trigger). Their semantic fallbacks stay directly on the consuming CSS properties, so Popover introduces no pure-alias component tokens. Set overrides on the host — never override .popover__popup or .popover__positioner.",
+    "The popup never grows past the viewport less the 16px collision inset on each side, the same cap Hover Card keeps, so a 320 popup on a 320 phone narrows instead of running off the screen. width=content measures where the content ends (every text line box and every empty leaf element, through the overlay fit capability) when the popup opens and when the viewport width changes, and ends the popup there: a wrapped description keeps its line breaks and loses the empty strip after its longest line. Content that fills its line, such as a full-width field or end-aligned actions, keeps the popup at --popover-inline-size.",
+    "side (top | right | bottom | left) represents the preferred placement. align (start | center | end) composes with side and defaults to center, matching Hover Card; a field-anchored Popover such as a date picker sets align=\"start\" so the panel drops from the field's leading edge. Popups flip to the opposite side when the preferred axis cannot fit, and shift only along the alignment axis so they never cover the trigger.",
+    "border-radius maps to --border-radius-{8,10,12,14,16,20,24} on the popup (10 and 14: the Rich Text Editor's block menu and selection menu, Notion's measured corners). The default is 16; set the public border-radius attribute instead of overriding the popup selector.",
+    "Use Popover for complex filter panels. Use Select for a single closed value, Dropdown Menu for command/menu choices, and Combobox when typing filters predefined options.",
+    "Popover may share anchored popup treatment with Combobox, Select, and Dropdown Menu, but its built-in trigger remains an outlined round Button and its popup keeps dialog semantics for arbitrary controls.",
+    "The fixed popup measures its trigger and commits side-specific top/left before exposing [data-open], matching Combobox first-frame positioning without adopting listbox or menu semantics.",
+    "Popover and Hover Card share the anchored-overlay capability for geometry, collision correction, dismissal, and presence motion; their activation and accessibility contracts remain separate.",
+    "While visible, the positioner (popover=\"manual\") is promoted to the native top layer, so a Popover inside a contained, transformed, or scrolling ancestor (a container-type page column, a Drawer, a Dialog) anchors in viewport coordinates and is not clipped. It stays in place in the DOM, so events, focus order, outside-press containment, and inherited tokens are unchanged; z-index does not apply there.",
+    "Expose boolean state through presence attributes.",
+    "The built-in trigger reuses the outlined round Button presentation instead of picker-field styling.",
+    "A custom trigger replaces the built-in button via slot='trigger'; the popover anchors to it and synchronizes aria-haspopup/expanded/controls. The slotted element must be focusable and button-like so Enter/Space activate it.",
+    "A Navigation List row used as the trigger (the account row at the foot of a Pane) keeps its row box: the host and its root step out of the layout (display: contents), so the row fills its item and, in a Sidebar collapsed to the icon rail, shrinks to its avatar while the popup still opens beside it. Every other authored trigger keeps the inline-block host. The account panel holds one transparent Selection List: the account's email as its title, then the account's commands; the row already shows the avatar and the name, so the panel does not repeat them. Its popup lines up with the row: a row trigger shifts the popup only to the spacing-8 inset the Sidebar row keeps from the viewport edge, not to 16.",
+    "anchorRect anchors the popup to a rectangle the consumer supplies in viewport coordinates, for a toolbar above a text selection or a link editor at the caret. The rectangle stands in for the trigger in the anchored-overlay capability, so placement, flipping, the viewport inset and the top layer are the same. The Popover does not watch the text: the consumer sets the rectangle again when the selection moves or the text scrolls, sets open, and listens for popover-change to learn about Escape and an outside press. The host takes no box while it has no trigger.",
+    "Components reference semantic tokens only — never primitives, no synthetic spacing calc()."
+  ],
+  "events": [
+    {
+      "name": "popover-change",
+      "detail": "{ open: boolean }",
+      "description": "Fires when the popover opens or closes."
+    }
+  ],
+  "reconciliation": {
+    "capabilities": {
+      "supported": [
+        "popover"
+      ],
+      "excluded": []
+    },
+    "registration": {
+      "consumer": [
+        "n-popover"
+      ],
+      "pattern": []
+    },
+    "bindings": [
+      {
+        "option": "surface",
+        "selector": "n-popover",
+        "attribute": "surface",
+        "renders": null
+      },
+      {
+        "option": "label",
+        "selector": "n-popover",
+        "attribute": "label",
+        "renders": null
+      },
+      {
+        "option": "heading",
+        "selector": "n-popover",
+        "attribute": "heading",
+        "renders": null
+      },
+      {
+        "option": "description",
+        "selector": "n-popover",
+        "attribute": "description",
+        "renders": null
+      },
+      {
+        "option": "ariaLabel",
+        "selector": "n-popover",
+        "attribute": "aria-label",
+        "renders": null
+      },
+      {
+        "option": "side",
+        "selector": "n-popover",
+        "attribute": "side",
+        "renders": null
+      },
+      {
+        "option": "align",
+        "selector": "n-popover",
+        "attribute": "align",
+        "renders": null
+      },
+      {
+        "option": "borderRadius",
+        "selector": "n-popover",
+        "attribute": "border-radius",
+        "renders": null
+      },
+      {
+        "option": "anchor",
+        "selector": "n-popover",
+        "attribute": "anchor",
+        "renders": null
+      },
+      {
+        "option": "anchorRect",
+        "selector": "n-popover",
+        "attribute": "anchor-rect",
+        "renders": null
+      },
+      {
+        "option": "width",
+        "selector": "n-popover",
+        "attribute": "width",
+        "renders": null
+      },
+      {
+        "option": "open",
+        "selector": "n-popover",
+        "attribute": "open",
+        "renders": null
+      }
+    ],
+    "recommendations": [],
+    "overlap": [
+      {
+        "description": "A local implementation of Popover: Recipe-backed click Popover with dialog semantics, a single side placement axis, and the shared overlay content anatomy (head, body, actions), [data-popup-open], [data-open], [data-side], [data-starting-style], [data-ending-style], Escape dismissal, and outside-press dismissal.",
+        "signals": [
+          "popover",
+          "popup",
+          "flyout",
+          "overlay-panel"
+        ],
+        "requires": []
+      }
+    ],
+    "verification": [
+      {
+        "check": "Trigger is a native button with aria-haspopup='dialog' and aria-expanded.",
+        "when": null
+      },
+      {
+        "check": "Trigger uses aria-controls while open to reference the popup dialog.",
+        "when": null
+      },
+      {
+        "check": "Popup uses role='dialog' and is labelled by the optional visible title.",
+        "when": null
+      },
+      {
+        "check": "Keyboard trigger.Enter, trigger.Space, document.Escape behave as documented.",
+        "when": null
+      },
+      {
+        "check": "Interactive targets meet {target-size.semantic.32}.",
+        "when": null
+      },
+      {
+        "check": "n-popover matches :defined wherever it renders.",
+        "when": null
+      }
+    ],
+    "styleRoots": [
+      "popover-demo-editor"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+@layer nanaos.capabilities {
+  /* The ring, and the pieces that draw a wrapped link's further lines. */
+  [data-global-focus-ring],
+  [data-global-focus-ring-piece] {
+    position: fixed;
+    /* The runtime measures physical viewport coordinates in every writing mode. */
+    direction: ltr;
+    writing-mode: horizontal-tb;
+    inset: auto;
+    inset-block-start: var(--spacing-0);
+    inset-inline-start: var(--spacing-0);
+    margin: var(--spacing-0);
+    padding: var(--spacing-0);
+    box-sizing: border-box;
+    border: var(--focus-ring-move-width) solid var(--focus-ring-move-color);
+    border-radius: var(--border-radius-8);
+    background: transparent;
+    /* Decoration must never become a pointer target, including in the top layer. */
+    pointer-events: none !important;
+    z-index: var(--z-tooltip);
+    max-inline-size: none;
+    max-block-size: none;
+    transition:
+      transform var(--focus-ring-move-1000),
+      width var(--focus-ring-move-1000),
+      height var(--focus-ring-move-1000),
+      border-radius var(--focus-ring-move-1000);
+  }
+
+  [data-global-focus-ring][hidden],
+  [data-global-focus-ring-piece][hidden] { display: none; }
+  [data-global-focus-ring]::backdrop,
+  [data-global-focus-ring-piece]::backdrop { background: transparent; pointer-events: none; }
+
+  @media (forced-colors: none) {
+    [data-global-focus-ring-target]:focus-visible,
+    [data-global-focus-ring-target]:focus-visible ~ [data-focus-ring-proxy] {
+      /* a11y-focus: the runtime marks a target only while the global ring is
+         painted for it (from the first frame of its move), and unmarks it
+         before hiding the ring, so the local outline returns whenever the ring
+         is gone. A hidden native input's marked proxy (the Checkbox's box)
+         hands over its outline the same way. */
+      outline-color: transparent !important;
+    }
+  }
+
+  @media (forced-colors: active), print {
+    [data-global-focus-ring],
+    [data-global-focus-ring-piece] { display: none; }
+  }
+}
+
+/* The ring's public choices (nana, 2026-11-25): data-focus-ring-gap 4 (default)
+   or 8, data-focus-ring-width 2 (default) or 4. A page sets them on html, a
+   region on any ancestor of its controls; the runtime reads the tokens from the
+   focused control, so the nearest choice wins. Unlayered on purpose: the
+   defaults are unlayered :root declarations in the Interaction semantics
+   (_focus.scss), and a choice set on html must override them: :root[...]
+   outweighs :root whatever the load order, and a region's own choice is
+   nearer. */
+:root[data-focus-ring-gap="4"], [data-focus-ring-gap="4"] { --focus-ring-move-padding: var(--size-4); }
+:root[data-focus-ring-gap="8"], [data-focus-ring-gap="8"] { --focus-ring-move-padding: var(--size-8); }
+:root[data-focus-ring-width="2"], [data-focus-ring-width="2"] { --focus-ring-move-width: var(--size-2); }
+:root[data-focus-ring-width="4"], [data-focus-ring-width="4"] { --focus-ring-move-width: var(--size-4); }

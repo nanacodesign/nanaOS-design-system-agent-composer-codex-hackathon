@@ -1,0 +1,310 @@
+@use "sass:map";
+@use "sass:meta";
+@use "../field/field-shared" as shared;
+@use "../../foundations/base/mixins";
+@use "../../foundations/semantics/typography/default" as typography;
+@use "../../foundations/base/functions" as foundation;
+@use "../../capabilities/size-context" as size-context;
+
+$field-set-gap-values: (20, 24, 32, 40);
+
+// Token Use Plan: reset -> spacing-0; the selected Field Set gap sets the
+// header → content boundary and the spacing between Fields (spacing-20/24/32/40);
+// direct Checkbox and Switch rows use the shared choice option gap.
+n-field-set {
+  display: block;
+  inline-size: var(--container-full);
+  min-inline-size: var(--dimension-0);
+}
+
+n-field-set,
+fieldset.field-set:not([data-checkbox-group]) {
+  container: field-set / inline-size;
+}
+
+// Choice groups keep their content's intrinsic width when a consumer centers
+// them. Inline-size containment would erase that width and wrap every word.
+
+.field-set {
+  // What the Field Set holds, said once on it and read by its children through
+  // style queries, so no rule on a child carries a :has(). A Field
+  // Set can hold another, so every Field Set states each fact.
+  --_field-set-question: none;
+  --_field-set-empty-legend: none;
+  --_field-set-choice: none;
+
+  @include shared.group-stack;
+  @include shared.fieldset-reset;
+}
+
+.field-set:has(> .field-legend[data-composition-role="body"]) {
+  --_field-set-question: present;
+}
+
+// Header block = legend + optional description. A native legend must stay the
+// fieldset's first child to name the group, so the block cannot have its own
+// wrapper element. Instead the block keeps no outer margin and the element
+// after the header carries the one header → content boundary, so the content
+// sits the same distance below the header with or without a description.
+// Inside the header, legend → description follows the composition. An
+// omitted size with no gap prop writes no data-field-set-gap; its size branch
+// below sets --field-set-gap.
+.field-set.typography-composition:is([data-field-set-gap], :not([data-size])) {
+  display: flow-root;
+  gap: var(--spacing-0);
+
+  > .field-legend,
+  > .field-description {
+    margin-block-end: var(--spacing-0);
+  }
+
+  @each $gap in $field-set-gap-values {
+    &[data-field-set-gap="#{$gap}"] {
+      --field-set-gap: var(--spacing-#{$gap});
+    }
+  }
+
+  > :is(.field-legend, .field-description) + :not(.field-description) {
+    margin-block-start: var(--field-set-gap);
+  }
+
+  @each $gap in (4, 6, 8, 10, 12, 14, 16, 20, 24, 32, 40) {
+    &[data-gap="#{$gap}"][data-has-description] > .field-legend {
+      margin-block-end: var(--spacing-#{$gap});
+    }
+  }
+}
+
+.field-set:not(.typography-composition, [data-checkbox-group]) > .field-legend {
+  margin-block-end: var(--spacing-16);
+}
+
+.field-set__content {
+  display: grid;
+  align-items: start;
+  min-inline-size: var(--dimension-0);
+  gap: var(--field-set-gap, var(--spacing-24));
+
+  @each $gap in $field-set-gap-values {
+    &[data-gap="#{$gap}"] {
+      gap: var(--field-set-gap, var(--spacing-#{$gap}));
+    }
+  }
+}
+
+// Direct option rows (Checkbox and Switch) are options of one group, not
+// Fields: they keep the shared option gap in every Field Set kind, while
+// Fields keep the Field Set gap.
+$option-row: ":is(n-checkbox, .checkbox-field, n-switch, .switch-field)";
+
+// ── Sizes ─────────────────────────────────────────────────────
+// Three branches on .field-set: the explicit `[data-size="N"]` copy, the
+// omitted default 16 (the base that also paints where style queries are
+// missing), and `@container style(--size-context: N)` for an omitted Field
+// Set inside a context. Header and question typography come from the
+// composition roles here, so an omitted Field Set renders no per size
+// classes. Child Fields and controls with no size of their own read the
+// Field Set's size as their context; nothing is forwarded.
+$field-set-sizes: (
+  "14": (title: "title-16", body: "body-14", gap: var(--spacing-24)),
+  "16": (title: "title-18", body: "body-16", gap: var(--spacing-32)),
+  "18": (title: "title-20", body: "body-18", gap: var(--spacing-40)),
+);
+
+.field-set {
+  @include size-context.branches($default: "16") using ($size) {
+    $values: map.get($field-set-sizes, $size);
+    $spacing: map.get(shared.$choice-group-sizes, $size);
+
+    > .field-set__content:has(> #{$option-row}):not(:has(> :not(#{$option-row}, [hidden]))) {
+      gap: var(#{shared.$choice-option-gap}) var(#{map.get($spacing, option-inline-gap)});
+    }
+
+    &.typography-composition {
+      > .field-legend[data-composition-role="title"] { @include meta.apply(meta.get-mixin("#{map.get($values, title)}-style", "typography")); }
+      > :is(.field-legend, .field-description)[data-composition-role="body"] { @include meta.apply(meta.get-mixin("#{map.get($values, body)}-style", "typography")); }
+
+      // The default Field Set gap when no gap prop is written.
+      &:not([data-field-set-gap]) { --field-set-gap: #{map.get($values, gap)}; }
+
+      // kind="question": a compact choice question uses the same metadata as
+      // Field and Radio Group. The question (or its help) sits one option gap
+      // above the first option; a description sits the label → description
+      // gap below the legend.
+      @container style(--_field-set-question: present) {
+        > :is(.field-legend, .field-description) + :not(.field-description) {
+          margin-block-start: var(#{shared.$choice-option-gap});
+        }
+      }
+
+      // The question legend is the Field Set's one legend, so it names itself.
+      &[data-has-description] > .field-legend[data-composition-role="body"] {
+        margin-block-end: var(#{map.get($spacing, metadata-gap)});
+      }
+    }
+  }
+}
+
+// An intentionally empty legend slot has no visible heading to separate.
+// Consumers can still name the group with aria-label on the host.
+.field-set:has(> .field-legend > [slot="legend"]:empty) {
+  --_field-set-empty-legend: present;
+}
+
+@container style(--_field-set-empty-legend: present) {
+  .field-set.typography-composition:is([data-field-set-gap], :not([data-size])):not([data-has-description]) > .field-legend ~ * {
+    margin-block-start: var(--spacing-0);
+  }
+}
+
+.field-set > .field-description {
+  margin: var(--spacing-0);
+}
+
+.field-set > .field-description[hidden] {
+  display: none;
+}
+
+.field-set__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(var(--dimension-0), var(--track-1fr)));
+  gap: var(--spacing-16);
+}
+
+.field-set__row > * {
+  min-inline-size: var(--dimension-0);
+}
+
+// -----------------------------------------------------------------------------
+// Group question. A Fieldset has two uses, told apart by
+// the anatomy it contains, never by its wording or its number of children:
+//
+//   question — content directly groups choices (Checkbox, Switch, Radio Group,
+//              or a [role="radiogroup"]), so the legend is the question above
+//              those options.
+//   section  — content is Fields (each owning its own question), so the legend
+//              is a form-section title and never tracks focus. Wrap a lone
+//              choice in n-field to turn a question group back into a section.
+//
+// Question legends and section titles keep --foreground-default. Focus feedback
+// belongs to the choice boundary and keyboard ring.
+// -----------------------------------------------------------------------------
+
+$choice: ':is(n-checkbox, .checkbox-field, n-switch, .switch-field, n-radio-group, [role="radiogroup"])';
+$choice-paths: (
+  '> #{$choice}',
+  '> .field-set__content > #{$choice}',
+  '> .field-set__content > [data-checkbox-group] > #{$choice}'
+);
+
+@each $path in $choice-paths {
+  .field-set:has(#{$path}) {
+    --_field-set-choice: present;
+  }
+}
+
+@container style(--_field-set-choice: present) {
+  .field-set:is(:disabled, [data-disabled]) > .field-legend {
+    color: var(--state-disabled-foreground);
+  }
+}
+
+// A native checkbox group Fieldset writes its question and group description in
+// the shared Field label/help format for the option size S: legend body-S, then
+// the group description body-S in dim3 at the shared 10/12/14 metadata gap,
+// then the option gap above the options.
+// Checkbox's group composition owns those boundaries;
+// n-field-set keeps its separate header composition.
+
+.field-set[data-checkbox-group] > .field-description:not([data-composition-role]) {
+  @include typography.body-16-style;
+
+  color: var(--foreground-dim3);
+}
+
+// The group states its options' sizes once; its legend and help read them
+// through style queries. A group can hold another group, so every
+// group states each fact.
+$option-14: '> n-checkbox > .checkbox-field > .checkbox[data-size="14"], > .checkbox-field > .checkbox[data-size="14"], > n-field > .field > .field__control > n-checkbox > .checkbox-field > .checkbox[data-size="14"]';
+$option-18: '> n-checkbox > .checkbox-field > .checkbox[data-size="18"], > .checkbox-field > .checkbox[data-size="18"], > n-field > .field > .field__control > n-checkbox > .checkbox-field > .checkbox[data-size="18"]';
+
+.field-set[data-checkbox-group] {
+  --_field-set-option-14: none;
+  --_field-set-option-18: none;
+  --_field-set-sized-option: none;
+  --_field-set-omitted-option: none;
+  --_field-set-any-option-18: none;
+}
+
+.field-set[data-checkbox-group]:has(#{$option-14}) { --_field-set-option-14: present; }
+.field-set[data-checkbox-group]:has(#{$option-18}) { --_field-set-option-18: present; }
+.field-set[data-checkbox-group]:has(.checkbox[data-size]) { --_field-set-sized-option: present; }
+.field-set[data-checkbox-group]:has(.checkbox:not([data-size])) { --_field-set-omitted-option: present; }
+.field-set[data-checkbox-group]:has(.checkbox[data-size="18"]) { --_field-set-any-option-18: present; }
+
+// Options with no size of their own carry no data-size and read the size
+// context, so the question and help read the same context.
+@container style(--_field-set-sized-option: none) {
+  .field-set[data-checkbox-group] {
+    @include size-context.contextual($sizes: ("14", "18")) using ($size) {
+      > .field-legend:not([data-composition-role]) { @include shared.question-type($size); }
+      > .field-description:not([data-composition-role]) { @include meta.apply(meta.get-mixin("body-#{$size}-style", "typography")); }
+    }
+  }
+}
+
+// The largest option still wins when sizes mix: an omitted option counts at
+// the context (16 with none), so a group holding an explicit 14 and an
+// omitted option reads 16 in a 16 context and 18 in an 18 context.
+@container (style(--size-context: none) or style(--size-context: 16)) and style(--_field-set-omitted-option: present) and style(--_field-set-any-option-18: none) {
+  .field-set[data-checkbox-group] {
+    > .field-legend:not([data-composition-role]) { @include shared.question-type("16"); }
+    > .field-description:not([data-composition-role]) { @include typography.body-16-style; }
+  }
+}
+
+@container style(--size-context: 18) and style(--_field-set-omitted-option: present) {
+  .field-set[data-checkbox-group] {
+    > .field-legend:not([data-composition-role]) { @include shared.question-type("18"); }
+    > .field-description:not([data-composition-role]) { @include typography.body-18-style; }
+  }
+}
+
+// An explicit option size outranks the context rules above, as it did by
+// weight while these rules carried :has(). A style query adds no weight, so
+// these rules come after them; 18 after 14, so the larger wins.
+@container style(--_field-set-option-14: present) {
+  .field-set[data-checkbox-group] {
+    > .field-legend:not([data-composition-role]) {
+      @include shared.question-type("14");
+    }
+
+    > .field-description:not([data-composition-role]) {
+      @include typography.body-14-style;
+    }
+  }
+}
+
+@container style(--_field-set-option-18: present) {
+  .field-set[data-checkbox-group] {
+    > .field-legend:not([data-composition-role]) {
+      @include shared.question-type("18");
+    }
+
+    > .field-description:not([data-composition-role]) {
+      @include typography.body-18-style;
+    }
+  }
+}
+
+// descriptionPlacement="tooltip": the info Button stands in the legend after
+// its text, and the description stays in the DOM, visually hidden, as the
+// group's description. With no visible description the header ends at the
+// legend, so the content sits one Field Set gap under it.
+.field-set > .field-legend > .field-description-tooltip {
+  margin-inline-start: var(--spacing-4);
+}
+
+.field-set[data-description-placement="tooltip"] > .field-description {
+  @include mixins.visually-hidden;
+}

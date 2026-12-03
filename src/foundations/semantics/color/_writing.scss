@@ -1,0 +1,54 @@
+// =============================================================================
+// Writing Semantic Tokens — the colours a writer gives text
+//
+// Purpose: The text colours and background colours a person chooses for words
+// and blocks in a document (the Rich Text Editor's Text color and Background
+// color, as a notes app offers them). They mean "the writer chose this
+// colour" and nothing else: never status, a diff, a link, syntax, a chart mark
+// or the only signal. Default is no token: it takes the colour away.
+//
+// Naming: --writing-{hue} is the text ink; --writing-{hue}-container is the
+// plane under the words, the ink's own primitive at 20% in Light and 24% in
+// Dark, so each background is visibly a tint of its hue. Hues in
+// the order a notes app lists them: gray, brown, orange, yellow, green, blue,
+// purple, pink, red.
+//
+// Contrast (WCAG 2.2 and APCA, measured from the primitives):
+// - each ink keeps 4.5:1 and Lc 60 (Content) on background-default, dim1 and
+//   dim2 (a selected block) in both themes, and 4.5:1 on the menus' dim3 in
+//   Dark, where its swatch letter is drawn; the least are Light pink 4.59:1
+//   on dim3 and Dark orange Lc 59.7 on dim2 (within the gate's 0.5).
+// - --foreground-default keeps 13.65:1 and Lc 78.9 or more on every
+//   container over background-default and dim1, and --foreground-dim2 (a
+//   page's body) 5.96:1 and Lc 64.1 or more.
+// - an ink on another hue's container is not guaranteed in Light (3.75:1 to
+//   5.69:1); in Dark every pair keeps 5.19:1 or more.
+//
+// Light inks reach their contrast low on the ladder, so yellow is the
+// butter-vivid hue (the yellow family clips toward orange there) and Dark red
+// is coral (the red family clips toward orange at Dark text lightness).
+//
+// light-dark() pairs: (light, dark) — resolved via color-scheme.
+// =============================================================================
+
+:root {
+  --writing-gray:   light-dark(var(--neutral-52),      var(--neutral-78));
+  --writing-brown:  light-dark(var(--peach-50),        var(--peach-80));
+  --writing-orange: light-dark(var(--orange-47),       var(--orange-80));
+  --writing-yellow: light-dark(var(--butter-vivid-52), var(--butter-vivid-80));
+  --writing-green:  light-dark(var(--green-44),        var(--green-80));
+  --writing-blue:   light-dark(var(--blue-45),         var(--blue-81));
+  --writing-purple: light-dark(var(--purple-52),       var(--purple-84));
+  --writing-pink:   light-dark(var(--rose-vivid-54),   var(--rose-83));
+  --writing-red:    light-dark(var(--red-53),          var(--coral-80));
+
+  --writing-gray-container:   light-dark(var(--neutral-52-a20),      var(--neutral-78-a24));
+  --writing-brown-container:  light-dark(var(--peach-50-a20),        var(--peach-80-a24));
+  --writing-orange-container: light-dark(var(--orange-47-a20),       var(--orange-80-a24));
+  --writing-yellow-container: light-dark(var(--butter-vivid-52-a20), var(--butter-vivid-80-a24));
+  --writing-green-container:  light-dark(var(--green-44-a20),        var(--green-80-a24));
+  --writing-blue-container:   light-dark(var(--blue-45-a20),         var(--blue-81-a24));
+  --writing-purple-container: light-dark(var(--purple-52-a20),       var(--purple-84-a24));
+  --writing-pink-container:   light-dark(var(--rose-vivid-54-a20),   var(--rose-83-a24));
+  --writing-red-container:    light-dark(var(--red-53-a20),          var(--coral-80-a24));
+}

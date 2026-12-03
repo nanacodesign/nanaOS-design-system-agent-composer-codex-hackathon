@@ -1,0 +1,59 @@
+// =============================================================================
+// Accessibility wins over local scheme and tempo settings. Reduced/none finish
+// finite motion immediately and stop loops. A descendant cannot re-enable a
+// reduced ancestor. Geometry endpoints remain owned by their components.
+// =============================================================================
+
+@use "../motion/policy.generated" as policy;
+
+@mixin stop-motion {
+  @include policy.reduced-intents;
+
+  // Zero-duration infinite animations still execute; remove the animation.
+  animation: none !important;
+  transition-delay: 0ms !important;
+}
+
+:where(
+  [data-motion-preference="reduced"],
+  [data-motion-preference="none"],
+  [data-motion-inherited-preference="reduced"],
+  [data-motion-inherited-preference="none"]
+) {
+  &,
+  *,
+  &::before,
+  &::after,
+  &::backdrop,
+  *::before,
+  *::after,
+  *::backdrop {
+    @include stop-motion;
+  }
+
+  // View Transition pseudo-elements hang off the document element and carry
+  // browser-generated animations; a reduced root settles them at once.
+  &::view-transition-group(*),
+  &::view-transition-image-pair(*),
+  &::view-transition-old(*),
+  &::view-transition-new(*) {
+    @include stop-motion;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    @include stop-motion;
+  }
+
+  :root::view-transition-group(*),
+  :root::view-transition-image-pair(*),
+  :root::view-transition-old(*),
+  :root::view-transition-new(*) {
+    @include stop-motion;
+  }
+}

@@ -1,0 +1,652 @@
+{
+  "name": "Content Layout Pattern",
+  "description": "Long-form composition of shared Content Blocks with body-anchored sizes 14, 16, and 18, independent width lanes, and calibrated outer rhythm.",
+  "enforcement": false,
+  "scope": "documentation, editorial pages, reference surfaces, guides, and other long-form reading experiences",
+  "intent": "Consume the shared Content Blocks source; select body size once, coordinate structural spacing, and preserve each child component contract.",
+  "references": [
+    "src/patterns/content-layout/_index.scss",
+    "src/patterns/content-layout/content-layout.mjs",
+    "src/patterns/content-layout/content-layout.d.ts",
+    "src/patterns/lightbox/lightbox.guide.json",
+    "src/patterns/carousel/carousel.guide.json",
+    "archived/experiments/content-layout-rhythm-cascade/README.md",
+    "src/patterns/content-blocks/content-blocks.guide.json",
+    "src/foundations/semantics/typography/text-composition/",
+    "src/components/card-grid/card-grid.recipe.ts",
+    "src/components/table/table.recipe.ts",
+    "https://primer.style/product/components/page-layout/",
+    "https://shopify.dev/docs/api/app-home/web-components/layout-and-structure/page",
+    "https://carbondesignsystem.com/elements/2x-grid/usage/",
+    "src/patterns/content-layout/_rhythm.scss",
+    "src/patterns/content-blocks/content-blocks.mjs",
+    "src/components/media/media.recipe.ts"
+  ],
+  "guidelines": {
+    "classification": {
+      "layer": "Pattern, not component or Typography Text Composition.",
+      "reason": "The composition coordinates multiple content blocks and public component APIs across responsive widths. It has no independent role, state, or interaction contract that would justify a custom element.",
+      "boundary": "Content Blocks owns the shared document vocabulary, native text renderer, typography, and foreground mapping. Content Layout consumes that source and owns order, width, size-related outer rhythm, sections, and breakouts. Existing Text Compositions and rich components retain their authored internals and behavior.",
+      "distribution": "Import the framework-neutral renderer and declarations from nanaos/patterns/content-layout and styles from nanaos/css. Sass and guide hooks remain public. The renderer accepts trusted, opaque consumer markup; validation and escaping of user content belong to the consumer adapter. It does not import catalog helpers, an editor, or a CMS."
+    },
+    "anatomy": {
+      "root": "Use .content-layout as the responsive flow root and container-query scope. The public renderer creates a full-width, centered root; its default inherited block lane is 720.",
+      "header": "A document's head is an n-page-header placed first in the layout: its eyebrow, its title as the page's one h1, its lead, its tags and its meta line, drawn as the registered Text Composition Content Header - spacious with the title in Display, fluid from 28 to 64. Page Header owns everything inside the header, the layout's dim1 reading colour included; Content Layout owns the outer lane and margin. A Content Layout that is not the page's main document leaves the header out. Native h1-h4 Content Layout leaves remain available for separate body content.",
+      "section": "Use one .content-layout__section level for each semantic section. The authoring block requires a stable id, passes introMarkup through unchanged, and accepts leaf blocks and columns blocks only; nested section blocks are invalid. Give the intro a native sequential heading and connect the section to that heading with aria-labelledby.",
+      "sectionHeading": "Use .content-layout__section-heading when a section heading is nested inside a heading row instead of being a direct child. .content-layout__section-heading-row aligns the heading with passive metadata such as Tag without changing the heading role.",
+      "columns": "Use .content-layout__columns[data-content-layout-columns][data-content-kind=columns][data-content-flow=block] for two or three columns of content inside one block, at the root or in a section. Each .content-layout__column is a flow of leaf blocks with the same relationships as the layout, and takes a share of the width from --content-layout-column-share (a number set inline, 2 beside 1; one share when absent). The gap between columns is the block relationship of the resolved size (24, 32, 40). The block takes a lane like any other block; a leaf inside a column fills its column and its own lane is ignored. A column holds leaf blocks only, never a section or another columns block. renderContentLayout takes { kind: 'columns', lane, alignItems, columns: [{ share, blocks }] }; static markup writes the same classes and the inline share. alignItems is start (default) or center, written as data-align-items=center: center puts a shorter column at the middle of a taller one.",
+      "imageWithText": "An image beside its words is a columns block with alignItems center, not a pattern of its own: one column holds one Media leaf (kind image), the other holds the heading, the text and a button-group leaf. The side is the source order: write the Media column first for an image at the start, second for an image at the end. Equal shares are the default; give the columns shares to weight one side. In a layout 600px or narrower the columns stack in that same order, so an image written second follows its words. Give the image real alternative text, or alt=\"\" when the words beside it say the same; the heading keeps its rank in the page's outline. Use a wider lane (1000 or 1200) so each column keeps a readable measure.",
+      "actions": "A row of buttons in the flow is one leaf of kind button-group (relationship block), holding the public Button Group with wrap: <n-button-group wrap label=\"…\"> with n-button children, or on a page with no script div.button-group[role=group][aria-label][data-orientation=horizontal][data-connection=standard][data-gap=8][data-wrap] with a.button or button.button class markup. The group keeps its default gap of 8, starts on the text edge and wraps onto more lines where the lane is narrow, with the same gap between lines. The main action comes first with the filled surface; the others are outlined. The block takes the Block margin on both sides, like every rich block. Inside a column of a columns block it follows the column's words the same way.",
+      "prose": "A text-composition leaf places an address-backed Text Composition as an opaque child that keeps its saved gaps. With slot=prose the renderer adds content-layout__block--prose and data-content-layout-slot=prose; a child that carries typography-composition[data-composition-format=prose] then takes the layout's article typography and relationship margins at the layout's size. The Typography Compositions page previews every composition this way. Article copy uses native text leaves or Content Blocks.",
+      "flow": "Use .content-layout__flow only when several sibling blocks need a local vertical stack inside one selected layout width.",
+      "examples": "Use .content-layout__examples to group multiple public component preview surfaces with shared vertical rhythm.",
+      "composition": "Use .content-layout__composition, .content-layout__composition-block, .content-layout__composition-tree, and .content-layout__composition-list for source-backed anatomy references. Code presentation remains owned by Code.",
+      "reference": "Generated documentation may use the Content Layout-owned doc-code, doc-contract, doc-overview, doc-matrix, doc-source, doc-preview, and doc-interaction anatomy for reference-only blocks. Descendant components keep ownership of their own visuals and behavior.",
+      "breakout": "Add .content-layout__breakout for author clarity and select the block's layout width with data-lane. The namespaced data attribute avoids collisions with descendant component size APIs.",
+      "block": "Framework-neutral renderers wrap public child markup in .content-layout__block[data-content-layout-block][data-content-kind]. Typed content blocks use zero wrapper padding and participate in a flow root whose sibling margins collapse. The selected body size resolves paragraph and heading margins; child components retain their public APIs and internal padding. A document shell, a root or section with no typed child (native headings, paragraphs and lists, as catalog pages write), keeps its grid and the size-related row gaps; .content-layout__flow uses the margin flow.",
+      "media": "Image and video blocks consume Media; gallery blocks consume Gallery through public APIs. Media owns frame radius (the layout's border-radius wins when one is written), fit, and caption presentation. A figure placed directly in a block keeps the 16px figure gap and a Body 14 caption at the reading measure. Content Layout does not restyle n-media anatomy.",
+      "carousel": "Use the Carousel Pattern for ordered, horizontally navigable slides. Content Layout treats its authored root as an opaque content block and continues to own the surrounding page flow and width.",
+      "lightbox": "Image triggers may mount the Lightbox Pattern from nanaos/patterns/lightbox with an authored Dialog and explicit items and triggers. Keep Dialog outside the content grid; destroy the controller before replacing its markup. Dialog owns modal lifecycle and Lightbox owns image navigation and thumbnail transitions. The Content Layout media examples consume this runtime.",
+      "diagram": "Use the public n-diagram component for self-contained diagrams and evidence frames. Keep the default surface=outlined and pass the label and optional meta attributes (its corners follow the layout's border-radius when one is written), then keep diagram or interactive evidence as opaque child markup inside n-diagram. The component owns its semantic figure/figcaption shell, framing, and scroll-safe body. Image and video figures remain Content Layout media kinds.",
+      "text": "Kinds h1, h2, h3, h4, body, and caption use the shared Content Blocks native renderer. Text is escaped and renders .content-block[data-kind][data-content-size] together with Content Layout's own hooks .content-layout__text[data-content-layout-text]; the n-content-layout host reads data-content-layout-text to find the text it rendered. The native heading and all semantic kind/text markers agree. An optional headingSize selects appearance independently. Content Blocks owns typography and foreground; Content Layout forwards size and owns outer rhythm. Inside a Content Layout the root size wins for every text leaf, list, and illustrated list, whatever data-content-size the leaf carries, so hand-authored leaves need none. Native headings retain trim-both cap alphabetic and line-height 1.3, while body and caption retain normal text boxes; caption stays Typography Body 14 with foreground-dim3 at every selected size.",
+      "code": "Use kind=code with trusted n-code markup. Code owns code semantics, language, highlighting, clipboard actions, and internal spacing; Content Layout supplies the same surrounding relationship as any rich block.",
+      "quote": "Use kind=quote with trusted n-quote markup and an optional figure caption. Quote retains its component contract; Content Layout owns the surrounding width and rhythm.",
+      "video": "Use kind=video with n-media containing native video content. Preserve controls, poster, dimensions, and timed tracks; Gallery can combine images and videos."
+    },
+    "gap": {
+      "default": "Typed content uses margin relationships inside flow roots. Adjacent sibling margins collapse, so the larger touching margin sets the gap. Consecutive headings resolve to max(previous heading-after, next heading-before), and a rich block next to a heading resolves the same way. One calibrated pair exists: an H3 directly under an H2 uses its own start margin, because both touching heading edges are trimmed and collapse alone cannot reproduce the reference's visual gap. Every list and rich block (media, table, code, quote, callout, card grid, diagram, carousel, divider) uses one block relationship to text and to other blocks. A header's trailing edge uses the H1-after relation; a following section or H2 still wins by collapse. First and last child margins trim at the flow root. The wrapper has zero padding. A document shell, a root or section with no typed child, keeps its grid row gaps: groupGap between root children and contentGap inside a section.",
+      "values": "Desktop size 14: paragraph 12; list item 10; H1 64/40 before/after; H2 56/32; H3 directly under H2 36; H3 48/24; H4 40/16; block 24; header/section 56. Size 16: paragraph 16; list item 12; H1 80/48; H2 72/40; H3 directly under H2 44; H3 64/32; H4 56/24; block 32; header/section 72. Size 18: paragraph 20; list item 14; H1 96/56; H2 80/44; H3 directly under H2 48; H3 72/36; H4 64/28; block 40; header/section 80. Below H2 each heading rank steps down 8 on both edges at every size. In a container at or below 600px only three relationships relax, matching the measured reference: size 14 uses H3-before 24, H4-before 20, and block 20; size 16 uses 32, 24, and 24; size 18 uses 40, 32, and 32. H1, H2, H3-under-H2, section, heading-after, paragraph, and list-item values stay at their desktop values.",
+      "ownership": "Content Layout owns size-aware outer margins for native text, marked prose, headers, sections, and rich block wrappers. The root remains full width and centered; blocks select their own maximum lane through lane. Text Composition owns UI stack gaps and inline/wrap/group spacing. H1-H4 and Body use foreground-dim1, and the Page Header placed as the document's head reads the same dim1. Native Caption blocks stay at Body 14 with foreground-dim3; Content Layout sets media figure captions to foreground-dim3 and owns their reading-lane placement. Other child component internals retain their own contracts. Gap is not an independent Playground control.",
+      "presets": "shares canonical Display 64 H1 and the body-sized Headline H2-H4 ladder across Content Blocks and Content Layout. Existing semantic spacing tokens back the margin ladder; private Content Layout variables carry the resolved relationships. calibrates the size 16 ladder to the visual (baseline to cap-top) distances measured on the Anthropic Claude Opus 5.5 article: heading edges are trimmed in nanaOS, so H2-before and the section boundary are 72 (visible 79px), H2-after is 40 (visible 46px), and an H3 directly under an H2 is 44 (visible 44px against the reference's 45px). Body and prose text keep their semantic foreground mapping, including dim1 by default. The wrapper has zero padding."
+    },
+    "rhythm": "The prose handshake: a text-composition block declares slot=prose and its child carries typography-composition[data-composition-format=prose], so the composition takes the article flow. Container width 600px is the narrow-rhythm breakpoint. UI Text Composition leaves without the prose markers keep their saved address, group gaps, and internal layout. Header and section outer margins use the section relation. The values in sizeRelations describe the desktop size axis; the narrow tier is listed in the gap guideline because responsive size relations are not a separate public axis. Source implementation: _rhythm.scss. Rationale: and.",
+    "border-radius": {
+      "values": "0 | 4 | 8 | 12 | 16 | 24 | 32",
+      "default": "none (not written; every block keeps its own radius)",
+      "ownership": "border-radius is the composition's one corner radius, set only when it is written. The root then carries data-border-radius and sets the inherited --border-radius-context to the matching --border-radius-* token. Media, Card, Callout, Table, and Diagram paint var(--border-radius-context, <their own radius>), so the layout's value wins over a block's own border-radius, and changing the layout's value changes them all. A nested Content Layout with its own value sets it again for its blocks; one without a value passes the outer value on. The property is not registered with @property, so outside any Content Layout with a value each block keeps its own radius. It needs no script and works for class-only markup and before hydration. Content Layout CSS selects only its root, never a component host or internals; figure and gallery containers stay unclipped. Outlined component surfaces use the shared 1px --container-outlined-border; Callout message tones retain their semantic status-color accents."
+    },
+    "responsive": {
+      "intrinsic": "Every numeric layout width is a maximum. A block uses the available width below that maximum and never forces the container to become wider.",
+      "sharedCenter": "Every block is centered on the Content Layout inline axis. Wider and full blocks expand evenly from the same center as the reading lane.",
+      "container-aware": "Small-layout changes use the pattern's own inline size instead of the viewport, so the same composition works in full pages, previews, and split panes.",
+      "columns-stack": "In a layout 600px or narrower a columns block stacks its columns in source order, one narrow block gap (20, 24, 32) apart: the reader meets the first column's blocks, then the next column's. The switch reads the layout's own width, like every other narrow rule here.",
+      "breakout-collapse": "At narrow widths, 600, 720, 800, 1000, 1200, 1600, 2000, and full resolve to the same available column. Tables keep their component-owned horizontal scroll behavior.",
+      "shell-order": "A documentation shell should remove the optional right rail before compressing the article and collapse the primary sidebar afterward.",
+      "related-tables": "Related tables are sequential table blocks in one column, matching the measured reference, which never places article tables side by side. Each table block chooses its own lane (a compact table stays in the reading lane; a dense comparison breaks out) and adjacent tables use the block relationship. Each n-table owns its own horizontal scroll container; the page never scrolls horizontally."
+    },
+    "composition": {
+      "typography": "Use semantic Typography roles and canonical text compositions. Do not add width or section spacing to a Typography composition.",
+      "cards": "Use n-card-grid with grid-template-columns=\"auto\" and role=\"listitem\" on each related n-card.",
+      "tables": "Use n-table with a native table, caption, thead, tbody, scope=col and scope=row headers, and a description linked with aria-describedby when the table needs context. Width lanes do not replace table semantics.",
+      "blocks": "Use the shared Content Blocks source for native text, lists, media, and rich blocks. The renderer forwards size for text appearance and wraps each child for layout. The diagram kind remains reserved for its public Diagram contract.",
+      "divider": "Use the public n-divider component for a meaningful separator in document flow. Divider owns separator semantics, orientation, thickness, and line style; Content Layout owns the block width and surrounding rhythm.",
+      "components": "Configure every component through its public API. Never override component internals from this pattern, with one exception: the reading colour. Content Layout sets --foreground-dim1 on Card, Callout and Table roots and on the Card and Table text parts it names.",
+      "forwarding": "A leaf-block renderer treats child markup as opaque. A text-composition leaf holds address-backed Text Composition markup; optional slot=prose adds the data-content-layout-slot marker and requires typography-composition[data-composition-format=prose]. Article copy uses native text leaves or Content Blocks. Pass Media ratio/tone, Divider orientation/divider-style, Diagram surface/label/meta and body markup, Callout messageTone/surface/size, Card Grid layout axes and each Card surface, and Table size/surface/reorderHandle through their own public markup. Write one border-radius on the layout instead of on each surface: the layout's value wins over a block's own. Section introMarkup is also opaque. Content Layout adds only semantic section, lane, block, and opted-in prose slot identity hooks. Native text leaves accept text rather than markup. Layout size never forwards a size attribute into opaque child components."
+    },
+    "sizeForwarding": "The selected body size is the single Content Layout axis. The adapter forwards it as the public size value for Callout, each Card in Card Grid or Diagram, and Table. The Header example is a Page Header, which takes the layout's size as its context: its eyebrow, lead, Tag and meta sizes and its line gap follow it, its title stays Display fluid 28-64, and its text is dim1. The text-composition leaf is not a Playground content type; the Typography Compositions page previews it. Typed content margins follow the size relations; a text-composition leaf without the prose slot keeps its address-owned gaps. Native Caption blocks stay at Body 14 with foreground-dim3, independent of selected body size; media figure captions use Body 14 and foreground-dim3. Generic Content Layout markup remains opaque apart from the media figure caption treatment, and this handoff never overrides other child internals.",
+    "accessibility": {
+      "landmarks": "Use semantic article, header, section, figure, figcaption, and sequential native heading structure appropriate to the product. A Text Composition visual role does not choose the document heading rank; select h2–h6 at render time for the consumer context and use aria-labelledby to name each section.",
+      "reading-order": "Block layout widths change presentation only. DOM order remains the reading and focus order. A columns block adds no role: it reads column by column in source order, side by side or stacked, so write each column to stand on its own and never split one sentence or one list across columns.",
+      "reflow": "Verify 320px content width, browser zoom, long words, code, and table overflow.",
+      "motion": "The pattern adds no motion. Interactive descendants continue to use component-owned Motion intent tokens."
+    },
+    "content-selection": "The catalog content checkbox includes the shared Content Blocks kinds, with caption directly after body in the Text group. Caption renders as a paragraph in Typography Body 14 at every selected size. The h2, h3, and h4 examples use their matching semantic kinds without headingSize, preserving their canonical typography and outer margins. The header's Page Header supplies the page h1. No extra h1 sample or h5 sample is added. Renderer input uses blocks[].kind and optional blocks[].headingSize.",
+    "lane": {
+      "600": "A compact block maximum using --lane-600 for short notes, narrow comparisons, or a tighter reading lane.",
+      "720": "The default root and inherited block maximum uses --lane-720 for headings, paragraphs, lists, and explanatory Callouts.",
+      "800": "The documentation reading lane uses --lane-800 on a documentation root, so headings, prose, code, and tables share one left edge at about 106 to 111 Geist 16 characters per line, the measure of the reference documentation sites. Code and tables on a documentation page stay in this lane instead of breaking out across the on-page table of contents.",
+      "1000": "The editorial breakout maximum using --lane-1000 for figures, charts, and tables that need more room than prose. 1000/720 ≈ 1.39 reproduces the reference's 880/640 ≈ 1.375 breakout ratio with an existing token.",
+      "1200": "The intermediate block maximum uses --lane-1200 for code, moderate comparisons, and two-column evidence that needs more room than prose but does not need a wide breakout.",
+      "1600": "The broader block maximum uses --lane-1600 for images, comparisons, Card Grid, and data.",
+      "2000": "The largest bounded block maximum uses --lane-2000 for primary content canvases and high-density evidence.",
+      "full": "Uses 100% of the space available to the pattern root through --container-full; it is never an alias for a fixed numeric width. Reserve it for intentionally immersive or edge-reaching content.",
+      "naming": "Lane values are explicit numbers that name their --lane-* token; Content Layout does not use adjective width names. lane selects the inherited block default through data-lane; a direct block can override its lane with lane."
+    },
+    "size": {
+      "values": "14 | 16 | 18",
+      "default": "16",
+      "ownership": "size forwards the shared Content Blocks H1–H4 and Body reading scale while coordinating outer margins, the Page Header placed as the header, and participating child APIs. Native Caption blocks stay at Body 14 with foreground-dim3; media figure captions use Body 14 and foreground-dim3. Other native text and the Page Header placed as the header use foreground-dim1; rich components keep their own internal contracts."
+    },
+    "mediaOwnership": {
+      "single": "Image and Video compose the Media component.",
+      "gallery": "Gallery is the reusable Media collection pattern.",
+      "carousel": "Media can be slide content; Carousel also accepts other authoritative consumer content."
+    }
+  },
+  "components-used": [
+    "card-grid",
+    "card",
+    "table",
+    "callout",
+    "divider",
+    "list",
+    "tag",
+    "code",
+    "media"
+  ],
+  "variants": [
+    {
+      "name": "Size",
+      "description": "Body-anchored 14, 16, and 18 coordinate H1–H4 typography, typed article margins, and document-shell row gaps."
+    },
+    {
+      "name": "Layout width",
+      "description": "Numeric block maximums map directly to lane tokens: 600, 720, 800, 1000, 1200, 1600, and 2000 are bounded lanes, while full uses 100% of the available pattern width."
+    },
+    {
+      "name": "Border radius",
+      "description": "One composition border-radius from the semantic border-radius scale: 0, 4, 8, 12, 16, 24, or 32. Media, Card, Callout, Table, and Diagram inside paint it in place of their own radius; omitted, each keeps its own."
+    }
+  ],
+  "props": [
+    {
+      "name": "appearance",
+      "attribute": "data-appearance",
+      "type": [
+        "neutral",
+        "brand"
+      ],
+      "owner": "pattern",
+      "default": "neutral",
+      "systemIndex": true,
+      "description": "Selects System neutral or Brand colors. Forward the same appearance to composed public components; an explicitly authored child appearance remains independent.",
+      "binding": "attribute"
+    },
+    {
+      "name": "size",
+      "type": [
+        "14",
+        "16",
+        "18"
+      ],
+      "default": "16",
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "data-size",
+      "description": "size anchors body font size and forwards the Content Blocks reading scale for H1–H4 and body, and coordinates document-shell row gaps, typed article margins, header/section margins, the size context of the Page Header placed as the header, text-composition leaf addresses, and participating child component size APIs through Size Relations. Caption text remains Body 14 with foreground-dim3 at every size; media figure captions use Body 14 and foreground-dim3. Other native text and the Page Header placed as the header use foreground-dim1, and the root carries foreground-dim1 as the lane's reading colour, so a child that paints no colour of its own (an inline figure, an illustration, a demo) inherits it; child internals remain owned by their components.",
+      "binding": "attribute"
+    },
+    {
+      "name": "lane",
+      "type": [
+        "600",
+        "720",
+        "800",
+        "1000",
+        "1200",
+        "1600",
+        "2000",
+        "full"
+      ],
+      "default": "720",
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "data-lane",
+      "valueLabels": {
+        "600": "600",
+        "720": "720",
+        "800": "800",
+        "1000": "1000",
+        "1200": "1200",
+        "1600": "1600",
+        "2000": "2000",
+        "full": "full"
+      },
+      "description": "lane selects the inherited block default through data-lane; a direct block can override its lane with lane.",
+      "binding": "attribute"
+    },
+    {
+      "name": "borderRadius",
+      "type": [
+        "0",
+        "4",
+        "8",
+        "12",
+        "16",
+        "24",
+        "32"
+      ],
+      "owner": "pattern",
+      "attribute": "data-border-radius",
+      "description": "Sets the composition's one corner radius; there is no default. Numeric values map directly to --border-radius-* tokens. When written, Media, Card, Callout, Table, and Diagram inside paint this value in place of their own border-radius (the layout wins); when omitted, each keeps its own. Figure and gallery containers stay unclipped.",
+      "systemIndex": true,
+      "binding": "attribute"
+    },
+    {
+      "name": "slot",
+      "type": [
+        "prose"
+      ],
+      "owner": "pattern",
+      "attribute": "data-content-layout-slot",
+      "description": "prose gives a text-composition leaf the layout's article typography and relationship margins. Set slot=prose only on a text-composition leaf whose child carries typography-composition[data-composition-format=prose].",
+      "systemIndex": true
+    },
+    {
+      "name": "kind",
+      "type": [
+        "header",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "body",
+        "caption",
+        "bulleted-list",
+        "numbered-list",
+        "to-do-list",
+        "collapsible-list",
+        "illustrated-list",
+        "code",
+        "quote",
+        "callout",
+        "table",
+        "divider",
+        "image",
+        "video",
+        "gallery",
+        "carousel",
+        "card-grid",
+        "diagram",
+        "button-group",
+        "subscribe",
+        "text-composition",
+        "section",
+        "columns"
+      ],
+      "owner": "pattern",
+      "systemIndex": true,
+      "attribute": "data-content-kind",
+      "description": "Leaf kinds consume the shared Content Blocks registry. Native text accepts text; opaque rich content accepts markup; section adds one layout-owned level of leaf blocks; columns places two or three flows of leaf blocks side by side; text-composition places an address-backed Text Composition, optionally with the prose slot.",
+      "valueLabels": {
+        "header": "header",
+        "h1": "h1",
+        "h2": "h2",
+        "h3": "h3",
+        "h4": "h4",
+        "body": "body",
+        "caption": "caption",
+        "bulleted-list": "bulleted-list",
+        "numbered-list": "numbered-list",
+        "to-do-list": "to-do-list",
+        "collapsible-list": "collapsible-list",
+        "illustrated-list": "illustrated-list",
+        "code": "code",
+        "quote": "quote",
+        "callout": "callout",
+        "table": "table",
+        "divider": "divider",
+        "image": "image",
+        "video": "video",
+        "gallery": "gallery",
+        "carousel": "carousel",
+        "card-grid": "card-grid",
+        "diagram": "diagram",
+        "button-group": "button-group",
+        "subscribe": "subscribe",
+        "text-composition": "text-composition",
+        "section": "section",
+        "columns": "columns"
+      }
+    },
+    {
+      "name": "headingSize",
+      "type": [
+        "large",
+        "medium",
+        "small"
+      ],
+      "owner": "pattern",
+      "binding": "runtime",
+      "systemIndex": true,
+      "description": "Optional large, medium, or small heading size. Typography and outer spacing use the selected size; kind and all semantic DOM markers continue to match the native h1-h4 element.",
+      "valueLabels": {
+        "large": "large",
+        "medium": "medium",
+        "small": "small"
+      }
+    },
+    {
+      "name": "options",
+      "type": "object",
+      "owner": "pattern",
+      "binding": "attribute",
+      "attribute": "options",
+      "systemIndex": true,
+      "description": "Structured pattern content and runtime options. Scalar host properties take precedence when supplied."
+    }
+  ],
+  "note": "Existing semantic tokens and Typography styles supply all sizes. size controls native text and typed article margin rhythm, sets document-shell row gaps, is the size context of the Page Header placed as its header, resolves text-composition leaves, and forwards the canonical value through Callout, Card, and Table public size APIs; H1-H4, Body, and header typography use foreground-dim1, while native Caption blocks remain fixed at Body 14 with foreground-dim3 and media figure captions use Body 14 and foreground-dim3; native heading text uses text-box trimming while body and caption text keep normal text boxes; lane controls width; border-radius, when written, is painted by Media, Card, Callout, Table, and Diagram through the inherited --border-radius-context. Child markup remains structurally opaque and authoritative except for the fixed media figure caption treatment.",
+  "sizeRelations": {
+    "axis": "size",
+    "anchor": "bodyTypography",
+    "context": {
+      "participates": true,
+      "fallback": "16",
+      "governs": "the layout: text roles, lists, rhythm and every omitted participant inside; the host carries the requested size and the inner root exports the resolved one",
+      "markers": [
+        ".content-layout[data-size=\"{size}\"]"
+      ]
+    },
+    "relations": {
+      "bodyTypography": {
+        "kind": "typography-style",
+        "family": "body",
+        "progression": "strict",
+        "values": {
+          "14": "body-14-style",
+          "16": "body-16-style",
+          "18": "body-18-style"
+        },
+        "note": "Forwarded Content Blocks presentation; the shared mapping is owned by src/patterns/content-blocks/_presentation.scss. At 600px or narrower, size 18 body, lists and illustrated lists read at body-16-style."
+      },
+      "h1Typography": {
+        "kind": "typography-style",
+        "family": "display",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "display-64-style",
+          "16": "display-64-style",
+          "18": "display-64-style"
+        },
+        "note": "Forwarded Content Blocks presentation; the shared mapping is owned by src/patterns/content-blocks/_presentation.scss."
+      },
+      "h2Typography": {
+        "kind": "typography-style",
+        "family": "headline",
+        "progression": "strict",
+        "values": {
+          "14": "headline-28-style",
+          "16": "headline-36-style",
+          "18": "headline-48-style"
+        },
+        "note": "Forwarded Content Blocks presentation; the shared mapping is owned by src/patterns/content-blocks/_presentation.scss. At 600px or narrower, size 18 H2 keeps headline-40-style."
+      },
+      "h3Typography": {
+        "kind": "typography-style",
+        "family": "headline",
+        "progression": "strict",
+        "values": {
+          "14": "headline-24-style",
+          "16": "headline-28-style",
+          "18": "headline-36-style"
+        },
+        "note": "Forwarded Content Blocks presentation; the shared mapping is owned by src/patterns/content-blocks/_presentation.scss."
+      },
+      "h4Typography": {
+        "kind": "typography-style",
+        "family": "headline",
+        "progression": "strict",
+        "values": {
+          "14": "headline-20-style",
+          "16": "headline-24-style",
+          "18": "headline-28-style"
+        },
+        "note": "Forwarded Content Blocks presentation; the shared mapping is owned by src/patterns/content-blocks/_presentation.scss."
+      },
+      "groupGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-48",
+          "16": "--spacing-64",
+          "18": "--spacing-80"
+        }
+      },
+      "contentGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-20",
+          "16": "--spacing-24",
+          "18": "--spacing-32"
+        }
+      },
+      "paragraphMargin": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-12",
+          "16": "--spacing-16",
+          "18": "--spacing-20"
+        },
+        "note": "Paragraph block-end margin; lists use blockMargin on both sides."
+      },
+      "listItemGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-10",
+          "16": "--spacing-12",
+          "18": "--spacing-14"
+        },
+        "note": "Space between list items in native and prose lists; maps to --content-layout-margin-list-item."
+      },
+      "h2Before": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-96",
+          "16": "--spacing-120",
+          "18": "--spacing-160"
+        },
+        "note": "H2 block-start margin at every container width, the same break as sectionBreak; maps to --content-layout-margin-h2-before. An H2 that opens a section is its first child, so this margin trims to zero and the section's margin makes the gap."
+      },
+      "h2After": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-32",
+          "16": "--spacing-40",
+          "18": "--spacing-44"
+        },
+        "note": "H2 block-end margin at every container width. Calibrated to the reference's visual gap because nanaOS trims heading boxes; maps to --content-layout-margin-h2-after."
+      },
+      "h3AfterH2": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-36",
+          "16": "--spacing-44",
+          "18": "--spacing-48"
+        },
+        "note": "Start margin of an H3 directly under an H2 at every container width. Both touching heading edges are trimmed, so this pair is calibrated to the reference's visual gap; maps to --content-layout-margin-h3-after-h2."
+      },
+      "h3Before": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-48",
+          "16": "--spacing-64",
+          "18": "--spacing-72"
+        },
+        "note": "Desktop H3 block-start margin, 8 below H2-before; the ≤600px container uses 24/32/40. Maps to --content-layout-margin-h3-before."
+      },
+      "h3After": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-24",
+          "16": "--spacing-32",
+          "18": "--spacing-36"
+        },
+        "note": "H3 block-end margin, 8 below H2-after; maps to --content-layout-margin-h3-after."
+      },
+      "h4Before": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-40",
+          "16": "--spacing-56",
+          "18": "--spacing-64"
+        },
+        "note": "Desktop H4 block-start margin, 8 below H3-before; the ≤600px container uses 20/24/32. Maps to --content-layout-margin-h4-before."
+      },
+      "h4After": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-16",
+          "16": "--spacing-24",
+          "18": "--spacing-28"
+        },
+        "note": "H4 block-end margin, 8 below H3-after; maps to --content-layout-margin-h4-after."
+      },
+      "blockMargin": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "nondecreasing",
+        "values": {
+          "14": "--spacing-24",
+          "16": "--spacing-40",
+          "18": "--spacing-40"
+        },
+        "note": "Desktop margin around lists and rich blocks; size 18 intentionally caps at 40. The <=600px container uses 20/24/32. Maps to --content-layout-margin-block."
+      },
+      "sectionMargin": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-56",
+          "16": "--spacing-72",
+          "18": "--spacing-80"
+        },
+        "note": "Margin around sections and before headers at every container width; maps to --content-layout-margin-section. A section directly after a section opens on sectionBreak instead. Header trailing space uses --content-layout-margin-h1-after, and outer first/last margins are zero."
+      },
+      "sectionBreak": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-96",
+          "16": "--spacing-120",
+          "18": "--spacing-160"
+        },
+        "note": "Block-end margin of a section directly before a section, so a section directly after a section opens on this break, at every container width; maps to --content-layout-margin-section-break. The header and the first section keep sectionMargin, a section that a call to action closes ends on sectionMargin, and collapse resolves the larger touching margin."
+      },
+      "cardGridGap": {
+        "kind": "semantic-token",
+        "family": "spacing",
+        "progression": "strict",
+        "values": {
+          "14": "--spacing-12",
+          "16": "--spacing-16",
+          "18": "--spacing-20"
+        }
+      },
+      "calloutForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "callout.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        }
+      },
+      "cardForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "card.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        }
+      },
+      "tableForward": {
+        "kind": "component-size",
+        "resolution": "inherit",
+        "family": "table.size",
+        "progression": "strict",
+        "values": {
+          "14": "14",
+          "16": "16",
+          "18": "18"
+        }
+      }
+    }
+  },
+  "adoption": {
+    "dependencies": {
+      "patterns": [
+        "content-blocks"
+      ]
+    },
+    "runtime": {
+      "import": "nanaos/patterns/content-layout",
+      "export": "renderContentLayout",
+      "setup": "Pass native text blocks or complete public child markup to renderContentLayout. Content Blocks supplies native text presentation.",
+      "cleanup": "No cleanup is needed for the pure markup renderer.",
+      "ownership": "Content Layout owns lanes, sections, and outer rhythm. Content Blocks owns document presets and text presentation; the optional header is a Page Header.",
+      "requiredWhen": [
+        "Rendering a Content Layout from structured block input."
+      ]
+    },
+    "reconciliation": {
+      "capabilities": {
+        "supported": [
+          "article-layout"
+        ],
+        "excluded": []
+      },
+      "registration": {
+        "consumer": [],
+        "pattern": []
+      },
+      "bindings": [],
+      "recommendations": [
+        {
+          "pattern": "lightbox",
+          "intent": "image-inspection",
+          "when": "Article or portfolio images need focused inspection. Mount Lightbox with an authored Dialog outside the content grid; keep hero media, passive media, and video out of its items."
+        }
+      ],
+      "overlap": [
+        {
+          "description": "A local article or prose layout that sets its own measure, lanes, and block rhythm.",
+          "signals": [
+            "article-layout",
+            "articlelayout",
+            "prose-layout",
+            "post-layout",
+            "postbody",
+            "post-body",
+            "article-body"
+          ],
+          "requires": []
+        }
+      ],
+      "verification": [
+        {
+          "check": "Rendered markup uses the public content-layout classes, and no local rule overrides them.",
+          "when": null
+        },
+        {
+          "check": "Media interaction is not activated by the layout root; image inspection appears only where Lightbox is mounted.",
+          "when": null
+        }
+      ],
+      "styleRoots": [
+        "content-layout"
+      ]
+    }
+  },
+  "defaults": {
+    "appearance": "neutral"
+  }
+}

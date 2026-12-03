@@ -1,0 +1,87 @@
+// =============================================================================
+// Size context branches
+//
+// A participant keeps one per-size map and emits three branches from it:
+//   explicit    `&[data-size="N"]` (or the component's own marker)
+//   base        the omitted guard at the component's documented default,
+//               which also paints where style queries are unsupported
+//   contextual  `@container style(--size-context: N) { &<omitted> }`
+// A style query reads the parent's computed value, never the element's own,
+// so an omitted host resolves the nearest context above it. An explicit host
+// carries its marker, so the contextual branch never matches it.
+// =============================================================================
+
+@use "sass:string";
+@use "sass:list";
+
+$sizes: ("14", "16", "18");
+
+/// Replace `{size}` in a marker template.
+@function marker($template, $size) {
+  $index: string.index($template, "{size}");
+  @if not $index {
+    @error "size-context: marker template `#{$template}` has no {size} placeholder.";
+  }
+  @return string.slice($template, 1, $index - 1) + $size + string.slice($template, $index + 6);
+}
+
+/// The container a style query reads. Unnamed, it is the parent; a part deep
+/// inside an owner (under a mapped wrapper, a Tooltip or a child host) names
+/// the owner's `container-name` so it reads the owner's resolved size instead.
+@function query($container) {
+  @if $container {
+    @return "#{$container} style(--size-context: {size})";
+  }
+  @return "style(--size-context: {size})";
+}
+
+/// The three branches. `@content` receives the size to paint.
+/// `$explicit` is the marker template on the current selector;
+/// `$omitted` is the guard that matches only a host with no explicit size;
+/// `$container` names the query container when it is not the parent.
+@mixin branches(
+  $default: "16",
+  $explicit: '[data-size="{size}"]',
+  $omitted: ':not([data-size])',
+  $sizes: $sizes,
+  $container: null
+) {
+  @each $size in $sizes {
+    &#{marker($explicit, $size)} { @content($size); }
+  }
+  &#{$omitted} { @content($default); }
+  @each $size in $sizes {
+    @if $size != $default {
+      @container #{marker(query($container), $size)} {
+        &#{$omitted} { @content($size); }
+      }
+    }
+  }
+}
+
+/// Only the omitted branches (base and contextual), for rules whose explicit
+/// branch is written elsewhere or does not exist.
+@mixin omitted(
+  $default: "16",
+  $omitted: ':not([data-size])',
+  $sizes: $sizes,
+  $container: null
+) {
+  &#{$omitted} { @content($default); }
+  @each $size in $sizes {
+    @if $size != $default {
+      @container #{marker(query($container), $size)} {
+        &#{$omitted} { @content($size); }
+      }
+    }
+  }
+}
+
+/// Contextual branch only, for a selector that already excludes explicit hosts.
+@mixin contextual($sizes: $sizes, $container: null) {
+  @each $size in $sizes {
+    @container #{marker(query($container), $size)} {
+      & { @content($size); }
+    }
+  }
+}

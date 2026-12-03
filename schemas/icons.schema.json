@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$description": "A product's Material Symbols glyph list, icons.json at the product root. `nanaos-icons build` unions `icons` with nanaOS's registry, cuts the Outlined face from the pinned upstream font with fill and weight variable and grade and optical size pinned, and writes material-symbols-outlined.subset.woff2, material-symbols.css and material-symbols.subset.json into `out`. `nanaos-icons check` fails on a glyph the product names in source that the subset lacks.",
+  "type": "object",
+  "required": ["icons", "out"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "icons": {
+      "type": "array",
+      "description": "Material Symbols names the product draws, exactly as Google Fonts spells them (https://fonts.google.com/icons). nanaOS's own glyphs are added on build; listing one keeps it if nanaOS drops it.",
+      "items": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+      "uniqueItems": true
+    },
+    "out": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Directory, relative to icons.json, that receives the subset font, material-symbols.css and material-symbols.subset.json. Commit it; build again after editing icons or updating nanaOS."
+    }
+  }
+}

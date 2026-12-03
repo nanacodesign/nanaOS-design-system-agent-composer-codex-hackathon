@@ -1,0 +1,70 @@
+// =============================================================================
+// Chart Semantic Tokens — series colors for data marks
+//
+// Purpose: paint the marks of a Chart (lines, markers, bars, legend keys).
+// They are fixed System colors, independent of the product brand, and they are
+// never text: labels, values and legends keep the foreground tokens.
+//
+// Categorical: Spectrum's six hues (_spectrum.scss), in Spectrum's order,
+// rose, butter, mint, sky, lilac, peach. The series order is the declaration
+// order and is never cycled: a seventh series is not drawn. A series may name
+// its hue instead (Chart's series hue), and a lone series is sky.
+// - --chart-categorical-<hue> is the mark: a line, a marker, a legend or
+//   readout key. Dark is the Spectrum pastel. Light is the <hue>-vivid
+//   primitive: the same hue at the chroma its lightness allows, so the mark
+//   reads vivid, not grey. Its lightness is spread per hue (54 to
+//   63) so the six stay apart for colour-blind viewers; every Light mark is
+//   3:1 or more and Lc 54 or more on background-default, dim1 and dim2
+//   (butter on dim2 binds, 3.11:1, Lc 54).
+// - --chart-categorical-<hue>-fill is the inside of a bar: the Spectrum pastel
+//   in both themes, inside a 1px hairline (border-a10). It is not gated
+//   (Light 1.3 to 1.8:1 on background-default): nana accepted on 2026-11-17
+//   that a Light bar whose value label is hidden has no 3:1 boundary (WCAG
+//   1.4.11). No text sits on a fill: the System has no dark ink for
+//   a pastel.
+// Colour-vision separation, OKLab ΔE ×100, Machado 2009 at full severity,
+// closest pairs:
+//   Light marks: full vision butter/peach 13.1, rose/lilac 14.5; deuteranopia
+//   sky/lilac 8.4, rose/sky 8.6; protanopia rose/mint 9.0, rose/lilac 9.2.
+//   Dark marks: full vision rose/lilac 8.1; deuteranopia sky/lilac 3.8,
+//   mint/peach 4.3; protanopia rose/lilac 4.5.
+// Hue alone still does not tell the six apart for every viewer, so Chart
+// gives every series a marker shape, the legend order and the readout, and a
+// dash or a fill in forced colors. A change reruns this check and npm run
+// audit:contrast.
+//
+// Sequential: one ramp on sky, Spectrum's blue, for ordered series or
+// magnitude. Sky is the hue least likely to read as a status (rose reads as
+// error, mint as success, butter and peach as warning), it keeps "more is
+// deeper blue", its family stays in sRGB from L 40 to 86, the whole range the
+// ramp needs in both themes, and the Dark ramp ends on the Spectrum pastel.
+// 1 is the least and sits nearest the surface (lightest in Light, darkest in
+// Dark); 5 is the most. The number is the position on the ramp, as on the dim
+// ladders, because each step names a different Primitive per theme. Steps are
+// 8 L or more apart; step 1 keeps about 2:1 against the surface, so a value
+// drawn with it also needs its label or the data table.
+//
+// light-dark() pairs: (light, dark) — resolved via color-scheme.
+// =============================================================================
+
+:root {
+  --chart-categorical-rose:   light-dark(var(--rose-vivid-62),   var(--rose-83));
+  --chart-categorical-butter: light-dark(var(--butter-vivid-63), var(--butter-90));
+  --chart-categorical-mint:   light-dark(var(--mint-vivid-54),   var(--mint-88));
+  --chart-categorical-sky:    light-dark(var(--sky-vivid-62),    var(--sky-86));
+  --chart-categorical-lilac:  light-dark(var(--lilac-vivid-54),  var(--lilac-82));
+  --chart-categorical-peach:  light-dark(var(--peach-vivid-54),  var(--peach-85));
+
+  --chart-categorical-rose-fill:   light-dark(var(--rose-83),   var(--rose-83));
+  --chart-categorical-butter-fill: light-dark(var(--butter-90), var(--butter-90));
+  --chart-categorical-mint-fill:   light-dark(var(--mint-88),   var(--mint-88));
+  --chart-categorical-sky-fill:    light-dark(var(--sky-86),    var(--sky-86));
+  --chart-categorical-lilac-fill:  light-dark(var(--lilac-82),  var(--lilac-82));
+  --chart-categorical-peach-fill:  light-dark(var(--peach-85),  var(--peach-85));
+
+  --chart-sequential-1: light-dark(var(--sky-74), var(--sky-48));
+  --chart-sequential-2: light-dark(var(--sky-65), var(--sky-56));
+  --chart-sequential-3: light-dark(var(--sky-56), var(--sky-65));
+  --chart-sequential-4: light-dark(var(--sky-48), var(--sky-74));
+  --chart-sequential-5: light-dark(var(--sky-40), var(--sky-86));
+}

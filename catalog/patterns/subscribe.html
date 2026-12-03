@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from src/patterns/subscribe/subscribe.guide.json. Do not edit by hand. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Subscribe - nanaOS</title>
+  <meta name="description" content="Newsletter conversion composition with stacked, inline text action and inline icon action layouts, optional consent and supporting information, a width axis, and canonical default, loading, and success states with independent error feedback.">
+  <script data-catalog-theme-bootstrap>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get("theme");
+      const saved = (() => {
+        try {
+          return localStorage.getItem("catalog-theme");
+        } catch {
+          return null;
+        }
+      })();
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      const theme =
+        forced === "light" || forced === "dark"
+          ? forced
+          : saved === "light" || saved === "dark"
+            ? saved
+            : prefersDark
+              ? "dark"
+              : "light";
+
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../generated/dist/nanaos.css">
+  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <script type="module" src="../assets/js/catalog.js"></script>
+
+</head>
+<body data-page="patterns-subscribe" data-catalog-group="Patterns" data-catalog-page-family="reference">
+  <div data-content>
+    <div class="catalog-page">
+      <article class="catalog-article content-layout">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">nanaOS</a>
+          <span class="breadcrumb__separator">/</span>
+          <span>Patterns</span>
+          <span class="breadcrumb__separator">/</span>
+          <span>Subscribe</span>
+        </nav>
+
+        <header class="catalog-hero">
+          <div class="catalog-hero__composition typography-composition" data-gap="24" data-composition-id="g24/display:56/body:16">
+            <h1 class="catalog-hero__title typography-display-56" data-composition-role="display" data-composition-slot="display">Subscribe</h1>
+            <p class="catalog-hero__lede typography-body-16" data-composition-role="body" data-composition-slot="body">Invite readers to subscribe through one shared Text Composition, coordinated controls, optional consent and supporting information, and the same mounted Input and Button through default, loading, and success.</p>
+          </div>
+        </header>
+
+        <section class="content-layout__section" id="playground" data-pattern-live-preview="subscribe" data-pattern-live-preview-pattern="subscribe" data-pattern-live-preview-label="Subscribe">
+          <h2>Playground</h2>
+          <p class="content-layout__intent">Compare newsletter layouts, compact, base, and spacious scales, the capped and full widths, the transparent and filled surfaces, optional consent and supporting copy, default/loading/success states, and independent error feedback. Loading and success preserve mounted controls and Button geometry; save errors use the Input message directly below the email field. Press Subscribe with the box unticked or the field empty to see the pattern's own check.</p>
+          <div class="pattern-live-preview-launcher" data-pattern-live-preview-launcher>
+            <n-button surface="outlined" size="14" shape="round" slots="label start-icon" start-icon="arrow_outward" label="Live Preview" data-pattern-live-preview-open></n-button>
+            <span class="pattern-live-preview-launcher__status typography-body-14" role="status" aria-live="polite" data-pattern-live-preview-status>Ready to open a synchronized Subscribe preview.</span>
+          </div>
+          <section class="playground" data-playground data-playground-id="subscribe-pattern-playground" data-side="bottom" data-border-radius="16" data-configuration-kind="controls" data-playground-source-kind="authored-pattern-section" data-playground-source="generated pattern guide" data-pattern-playground-source="inline" data-width="720" data-lane="720" aria-label="Subscribe playground configuration">
+            <div class="playground__viewport"  role="group" aria-label="Viewport">
+              <div class="playground__stage">
+                <div class="playground__preview recipe-playground-preview" data-playground-stage><n-subscribe appearance="neutral" layout="stacked" size="16" width="480" surface="transparent" validation="ready" state="default" placeholder="you@example.com" consent-label="I’d like to receive nanaOS updates by email.">
+
+            <div class="typography-composition" data-gap="20" data-composition-id="g20/headline:24/body:16:dim2/b24;checkbox:16">
+              <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="20" data-composition-wrap-gap="20">
+                <strong class="typography-headline-24" data-composition-role="headline" data-composition-slot="headline" data-composition-foreground="default">Design system Newsletter</strong>
+              </div>
+              <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="20" data-composition-inline-gap="20" data-composition-wrap-gap="20">
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim2">Be the first to discover what’s next in AI-native design. Subscribe for fresh insights and nanaOS updates.</span>
+              </div>
+              <div class="typography-composition__line" data-composition-line="2" data-composition-gap-before="24" data-composition-inline-gap="20" data-composition-wrap-gap="20">
+                <span class="typography-composition__checkbox" data-composition-role="checkbox" data-composition-slot="consent" data-composition-foreground="dim2"><n-checkbox appearance="neutral" size="16" name="newsletter-consent" value="updates" label="I’d like to receive nanaOS updates by email." required></n-checkbox></span>
+              </div>
+            </div>
+
+            <p slot="supporting">You can unsubscribe at any time. Read nanaOS’s <a href="#privacy-policy">Privacy Policy</a>.</p>
+          </n-subscribe></div>
+              </div>
+            </div>
+            <n-configuration data-pattern-adopt class="configuration" role="group" aria-label="Configuration" data-size="14">
+                <div class="configuration__fields field-group" data-playground-controls>
+                  <div class="configuration__field-set-group" data-field-gap="24">
+                  <n-field-set class="configuration__field-set" kind="section">
+                    <span slot="legend" class="configuration__legend">Subscribe Props</span>
+                    <div class="field-group configuration__options">
+                  <n-field class="configuration__field" label="appearance" data-pattern-playground-control="appearance">
+                    <span slot="label" class="configuration__label">appearance</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="neutral:neutral|brand:brand" value="neutral" default-value="neutral" data-prop="appearance"></n-toggle-group>
+                  </n-field>
+                  <n-field class="configuration__field" label="size" description="14: 14 · Compact. 16: 16 · Base. 18: 18 · Spacious." description-placement="tooltip" data-pattern-playground-control="size">
+                    <span slot="label" class="configuration__label">size</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="14:14|16:16|18:18" value="16" default-value="16" data-prop="size"></n-toggle-group>
+                  </n-field>
+                  <n-field class="configuration__field" label="layout" description="inline: Inline button. inline-icon: Inline arrow." description-placement="tooltip" data-pattern-playground-control="layout">
+                    <span slot="label" class="configuration__label">layout</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="stacked:stacked|inline:inline|inline-icon:inline-icon" value="stacked" default-value="stacked" data-prop="layout"></n-toggle-group>
+                  </n-field>
+                  <n-field class="configuration__field" label="width" data-pattern-playground-control="width">
+                    <span slot="label" class="configuration__label">width</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="480:480|full:full" value="480" default-value="480" data-prop="width"></n-toggle-group>
+                  </n-field>
+                  <n-field class="configuration__field" label="surface" description="transparent: no panel. filled: a background-dim1 panel; the email field and consent box share one fill." description-placement="tooltip" data-pattern-playground-control="surface">
+                    <span slot="label" class="configuration__label">surface</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="transparent:transparent|filled:filled" value="transparent" default-value="transparent" data-prop="surface"></n-toggle-group>
+                  </n-field>
+                  <n-field class="configuration__field" label="validation" description="ready: Default. error: Invalid." description-placement="tooltip" data-pattern-playground-control="validation">
+                    <span slot="label" class="configuration__label">validation</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="ready:ready|error:error" value="ready" default-value="ready" data-prop="validation"></n-toggle-group>
+                  </n-field>
+                  <n-field class="configuration__field" label="consent" description="With checkbox" description-placement="tooltip" data-pattern-playground-control="consent" orientation="horizontal">
+                    <span slot="label" class="configuration__label">consent</span>
+                  <n-switch data-prop="consent" label checked></n-switch>
+                  </n-field>
+                  <n-field class="configuration__field" label="state" data-pattern-playground-control="state">
+                    <span slot="label" class="configuration__label">state</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="default:default|loading:loading|success:success|error:error" value="default" default-value="default" data-prop="state"></n-toggle-group>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  <n-field-set class="configuration__field-set" kind="section">
+                    <span slot="legend" class="configuration__legend">Examples</span>
+                    <div class="field-group configuration__options">
+                  <n-field class="configuration__field" label="content" description="supporting adds withdrawal copy and underlined noninteractive Privacy Policy text in the named slot. none omits it. A product may supply its actual policy link." description-placement="tooltip" data-pattern-playground-control="content">
+                    <span slot="label" class="configuration__label">content</span>
+                  <n-toggle-group label layout="grouped" surface="filled" overflow="joined" items="none:none|supporting:supporting" value="supporting" default-value="supporting" data-prop="content"></n-toggle-group>
+                  </n-field>
+                    </div>
+                  </n-field-set>
+                  </div>
+                </div>
+            </n-configuration>
+            <div class="playground__outputs" role="group" aria-label="Outputs">
+              <section class="playground__output" data-playground-prompt>
+                <h3 class="playground__output-title">Prompt for AI</h3>
+                <n-code collapsible expand-label="View prompt" collapse-label="Collapse prompt" language="Plain Text" label="Subscribe AI prompt" copy-label="Copy prompt" copy-feedback="confetti" data-playground-prompt-output>Build the nanaOS Subscribe Pattern with its default configuration.</n-code>
+              </section>
+              <section class="playground__output" data-playground-code>
+                <h3 class="playground__output-title">Code</h3>
+                <n-code collapsible expand-label="View code" collapse-label="Collapse code" language="HTML" label="Subscribe pattern code" copy-label="Copy code" copy-feedback="confetti" data-code-for="subscribe-pattern-playground">&lt;n-subscribe appearance=&quot;neutral&quot; layout=&quot;stacked&quot; size=&quot;16&quot; width=&quot;480&quot; surface=&quot;transparent&quot; validation=&quot;ready&quot; state=&quot;default&quot; placeholder=&quot;you@example.com&quot; consent-label=&quot;I’d like to receive nanaOS updates by email.&quot;&gt;
+
+                &lt;div class=&quot;typography-composition&quot; data-gap=&quot;20&quot; data-composition-id=&quot;g20/headline:24/body:16:dim2/b24;checkbox:16&quot;&gt;
+                  &lt;div class=&quot;typography-composition__line&quot; data-composition-line=&quot;0&quot; data-composition-gap-before=&quot;0&quot; data-composition-inline-gap=&quot;20&quot; data-composition-wrap-gap=&quot;20&quot;&gt;
+                    &lt;strong class=&quot;typography-headline-24&quot; data-composition-role=&quot;headline&quot; data-composition-slot=&quot;headline&quot; data-composition-foreground=&quot;default&quot;&gt;Design system Newsletter&lt;/strong&gt;
+                  &lt;/div&gt;
+                  &lt;div class=&quot;typography-composition__line&quot; data-composition-line=&quot;1&quot; data-composition-gap-before=&quot;20&quot; data-composition-inline-gap=&quot;20&quot; data-composition-wrap-gap=&quot;20&quot;&gt;
+                    &lt;span class=&quot;typography-body-16&quot; data-composition-role=&quot;body&quot; data-composition-slot=&quot;body&quot; data-composition-foreground=&quot;dim2&quot;&gt;Be the first to discover what’s next in AI-native design. Subscribe for fresh insights and nanaOS updates.&lt;/span&gt;
+                  &lt;/div&gt;
+                  &lt;div class=&quot;typography-composition__line&quot; data-composition-line=&quot;2&quot; data-composition-gap-before=&quot;24&quot; data-composition-inline-gap=&quot;20&quot; data-composition-wrap-gap=&quot;20&quot;&gt;
+                    &lt;span class=&quot;typography-composition__checkbox&quot; data-composition-role=&quot;checkbox&quot; data-composition-slot=&quot;consent&quot; data-composition-foreground=&quot;dim2&quot;&gt;&lt;n-checkbox appearance=&quot;neutral&quot; size=&quot;16&quot; name=&quot;newsletter-consent&quot; value=&quot;updates&quot; label=&quot;I’d like to receive nanaOS updates by email.&quot; required&gt;&lt;/n-checkbox&gt;&lt;/span&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;p slot=&quot;supporting&quot;&gt;You can unsubscribe at any time. Read nanaOS’s &lt;a href=&quot;#privacy-policy&quot;&gt;Privacy Policy&lt;/a&gt;.&lt;/p&gt;
+              &lt;/n-subscribe&gt;</n-code>
+              </section>
+            </div>
+          <script type="text/plain" data-format="html">
+<n-subscribe appearance="{{appearance}}" layout="{{layout}}" size="{{size}}" width="{{width}}" surface="{{surface}}" validation="{{validation}}"{{^consent}} consent="false"{{/consent}} state="{{state}}" placeholder="you@example.com" consent-label="I’d like to receive nanaOS updates by email.">
+{{#size14}}{{#consent}}  <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:20/body:14:dim2/b20;checkbox:14">
+    <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+      <strong class="typography-headline-20" data-composition-role="headline" data-composition-slot="headline" data-composition-foreground="default">Design system Newsletter</strong>
+    </div>
+    <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+      <span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim2">Be the first to discover what’s next in AI-native design. Subscribe for fresh insights and nanaOS updates.</span>
+    </div>
+    <div class="typography-composition__line" data-composition-line="2" data-composition-gap-before="20" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+      <span class="typography-composition__checkbox" data-composition-role="checkbox" data-composition-slot="consent" data-composition-foreground="dim2"><n-checkbox appearance="neutral" size="14" name="newsletter-consent" value="updates" label="I’d like to receive nanaOS updates by email." required></n-checkbox></span>
+    </div>
+  </div>{{/consent}}{{^consent}}  <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:20/body:14:dim2/b20;checkbox:14">
+    <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+      <strong class="typography-headline-20" data-composition-role="headline" data-composition-slot="headline" data-composition-foreground="default">Design system Newsletter</strong>
+    </div>
+    <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="16" data-composition-inline-gap="16" data-composition-wrap-gap="16">
+      <span class="typography-body-14" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim2">Be the first to discover what’s next in AI-native design. Subscribe for fresh insights and nanaOS updates.</span>
+    </div>
+  </div>{{/consent}}{{/size14}}
+{{#size16}}{{#consent}}  <div class="typography-composition" data-gap="20" data-composition-id="g20/headline:24/body:16:dim2/b24;checkbox:16">
+    <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="20" data-composition-wrap-gap="20">
+      <strong class="typography-headline-24" data-composition-role="headline" data-composition-slot="headline" data-composition-foreground="default">Design system Newsletter</strong>
+    </div>
+    <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="20" data-composition-inline-gap="20" data-composition-wrap-gap="20">
+      <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim2">Be the first to discover what’s next in AI-native design. Subscribe for fresh insights and nanaOS updates.</span>
+    </div>
+    <div class="typography-composition__line" data-composition-line="2" data-composition-gap-before="24" data-composition-inline-gap="20" data-composition-wrap-gap="20">
+      <span class="typography-composition__checkbox" data-composition-role="checkbox" data-composition-slot="consent" data-composition-foreground="dim2"><n-checkbox appearance="neutral" size="16" name="newsletter-consent" value="updates" label="I’d like to receive nanaOS updates by email." required></n-checkbox></span>
+    </div>
+  </div>{{/consent}}{{^consent}}  <div class="typography-composition" data-gap="20" data-composition-id="g20/headline:24/body:16:dim2/b24;checkbox:16">
+    <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="20" data-composition-wrap-gap="20">
+      <strong class="typography-headline-24" data-composition-role="headline" data-composition-slot="headline" data-composition-foreground="default">Design system Newsletter</strong>
+    </div>
+    <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="20" data-composition-inline-gap="20" data-composition-wrap-gap="20">
+      <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim2">Be the first to discover what’s next in AI-native design. Subscribe for fresh insights and nanaOS updates.</span>
+    </div>
+  </div>{{/consent}}{{/size16}}
+{{#size18}}{{#consent}}  <div class="typography-composition" data-gap="24" data-composition-id="g24/headline:28/body:18:dim2/b28;checkbox:18">
+    <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="24" data-composition-wrap-gap="24">
+      <strong class="typography-headline-28" data-composition-role="headline" data-composition-slot="headline" data-composition-foreground="default">Design system Newsletter</strong>
+    </div>
+    <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="24" data-composition-inline-gap="24" data-composition-wrap-gap="24">
+      <span class="typography-body-18" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim2">Be the first to discover what’s next in AI-native design. Subscribe for fresh insights and nanaOS updates.</span>
+    </div>
+    <div class="typography-composition__line" data-composition-line="2" data-composition-gap-before="28" data-composition-inline-gap="24" data-composition-wrap-gap="24">
+      <span class="typography-composition__checkbox" data-composition-role="checkbox" data-composition-slot="consent" data-composition-foreground="dim2"><n-checkbox appearance="neutral" size="18" name="newsletter-consent" value="updates" label="I’d like to receive nanaOS updates by email." required></n-checkbox></span>
+    </div>
+  </div>{{/consent}}{{^consent}}  <div class="typography-composition" data-gap="24" data-composition-id="g24/headline:28/body:18:dim2/b28;checkbox:18">
+    <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="24" data-composition-wrap-gap="24">
+      <strong class="typography-headline-28" data-composition-role="headline" data-composition-slot="headline" data-composition-foreground="default">Design system Newsletter</strong>
+    </div>
+    <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="24" data-composition-inline-gap="24" data-composition-wrap-gap="24">
+      <span class="typography-body-18" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim2">Be the first to discover what’s next in AI-native design. Subscribe for fresh insights and nanaOS updates.</span>
+    </div>
+  </div>{{/consent}}{{/size18}}
+{{#contentSupporting}}  <p slot="supporting">You can unsubscribe at any time. Read nanaOS’s <a href="#privacy-policy">Privacy Policy</a>.</p>{{/contentSupporting}}
+</n-subscribe>
+</script>
+          </section>
+        </section>
+
+        <section class="content-layout__section" id="composition">
+          <h2>Composition</h2>
+          <div class="content-layout__composition">
+            <div class="content-layout__composition-block">
+              <p class="content-layout__intent">Use the following composition to build a <code>Subscribe</code> Pattern. Every part is a public component instance or a pattern region:</p>
+              <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+                <strong class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Subscribe</strong>
+                <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">One Text Composition preserves the newsletter headline, body, and optional consent Checkbox through default, loading, and success. Input and Button remain mounted in the same positions. Button owns loading and success feedback; a single compact polite thanks paragraph and optional supporting content follow the controls. Save errors appear directly below the email field through Input.</span>
+              </div>
+              <div class="content-layout__composition-tree">
+                <n-code mode="read" actions="copy" language="Plain Text" label="Subscribe composition tree" copy-label="Copy Subscribe composition tree">form.subscribe-pattern[data-layout][data-size][data-width][data-container-surface=transparent | filled][data-surface (filled)][data-consent][data-state=default | loading | success | error][novalidate]&#10;├─ .typography-composition[data-composition-id=g16/headline:20/body:14:dim2/b20;checkbox:14 | g20/headline:24/body:16:dim2/b24;checkbox:16 | g24/headline:28/body:18:dim2/b28;checkbox:18][data-gap=16 | 20 | 24]&#10;│  ├─ .typography-headline-20 | .typography-headline-24 | .typography-headline-28&#10;│  ├─ .typography-body-14 | .typography-body-16 | .typography-body-18 (dim2)&#10;│  └─ [data-composition-slot=consent] [data-consent=true] (visible; read-only in loading and success)&#10;│     └─ Checkbox, reads the form size (required, initially unchecked; copy matches Body size and dim2; consentError while invalid)&#10;├─ .subscribe-pattern__controls (same mounted controls and positions in every state)&#10;│  ├─ Input, reads the form size (show-label=false; invalid + supporting=errorText on save error, emailError on validation error; read-only in loading and success)&#10;│  └─ Button, reads the form size; state=default | loading | success (fixed box; submitLabel / loadingLabel / successLabel; focus retained)&#10;├─ p.subscribe-pattern__done[role=status] [data-state=success] (compact thanks; same paragraph is visually hidden for consentError otherwise)&#10;└─ .subscribe-pattern__supporting.inline-text-roles (optional supporting named slot; Body 14 / 14 / 16, dim2)</n-code>
+              </div>
+            </div>
+            <div class="content-layout__composition-block content-layout__flow">
+              <div class="content-layout__flow" data-pattern-composition-detail="variants">
+                <h3 class="content-layout__subheading">Variants</h3>
+                <p class="content-layout__intent">Named variants from the pattern guide.</p>
+                <div class="doc-overview-grid">
+                  <div class="doc-overview-card">
+                    <h3>Stacked</h3>
+                    <p>layout=stacked. Input and a full width Subscribe button are arranged vertically with the selected size rhythm.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>Inline Button</h3>
+                    <p>layout=inline. Input and a deliberately long Subscribe text button share one horizontal row.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>Inline Arrow</h3>
+                    <p>layout=inline-icon. Input and a compact arrow only Subscribe button share one horizontal row.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>Full width</h3>
+                    <p>width=full. The form fills its container instead of capping itself at Layout 480, for a reading lane.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>Transparent</h3>
+                    <p>surface=transparent. The form paints no panel and sits on its container, with the outlined email Input.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>Filled</h3>
+                    <p>surface=filled. The form paints Container style's filled panel, its Surface rung with a transparent 1px border, with the 16 block radius and the size's inset. The email Input keeps its a20 hairline and takes the rung's field fill: white in Light, one rung over the panel in Dark. The empty consent box takes the same fill.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>With Consent</h3>
+                    <p>consent=true. An unchecked, required consent Checkbox follows the selected Subscribe size, labelled by consentLabel. The label states what the reader would like to receive and by which channel; supporting-slot content can explain withdrawal and privacy.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>Without Consent</h3>
+                    <p>consent=false. Omits the consent Checkbox for contexts where permission is collected elsewhere.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>With supporting content</h3>
+                    <p>An authored supporting named slot adds product-owned running text below controls and feedback. nanaOS examples use underlined noninteractive “Privacy Policy” text with no href; consumers may provide actual inline links.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>Without supporting content</h3>
+                    <p>Omitting the supporting named slot renders no supporting wrapper or additional layout gap.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>Failed check</h3>
+                    <p>The reader pressed Subscribe with the box unticked or the address incomplete. The failing controls mark themselves, the first takes focus, the Input shows emailError, and the status line reads the messages, with no browser bubble.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>Loading</h3>
+                    <p>state=loading. Input and Checkbox remain mounted, visible and read-only with normal paint and retained values. The same Button uses public state=loading and loadingLabel in its fixed box and blocks repeated activation.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>Success</h3>
+                    <p>state=success. The same Input, Checkbox, and Button remain mounted in their original positions. Input and consent are read-only; Button shows its public success check and successLabel in the same box, retains focus, and blocks activation. A compact polite thanks line appears below the controls without taking focus.</p>
+
+
+
+                  </div>
+                  <div class="doc-overview-card">
+                    <h3>Error</h3>
+                    <p>state=error. The email Input shows its invalid boundary and errorText directly underneath, with aria-describedby and its own alert. Address validation takes precedence through emailError. Controls stay mounted, focus stays with the reader and the form takes a retry.</p>
+
+
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="examples">
+          <h2>Preview</h2>
+          <div class="content-layout__examples recipe-preview-examples" aria-label="Subscribe preview examples">
+            <section class="preview-table" aria-labelledby="subscribe-default-preview-title">
+              <h4 id="subscribe-default-preview-title" class="typography-title-16 preview-table__heading">Default composition</h4>
+              <n-table class="content-layout__breakout" data-lane="1200">
+                <table class="data-table data-table--preview" aria-label="Subscribe default composition preview">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Preview</th>
+                      <td><div class="data-table__preview-items">
+                        <n-subscribe appearance="neutral" layout="stacked" size="16" width="480" surface="transparent" validation="ready" state="default" placeholder="you@example.com" consent-label="I’d like to receive nanaOS updates by email.">
+
+                          <div class="typography-composition" data-gap="20" data-composition-id="g20/headline:24/body:16:dim2/b24;checkbox:16">
+                            <div class="typography-composition__line" data-composition-line="0" data-composition-gap-before="0" data-composition-inline-gap="20" data-composition-wrap-gap="20">
+                              <strong class="typography-headline-24" data-composition-role="headline" data-composition-slot="headline" data-composition-foreground="default">Design system Newsletter</strong>
+                            </div>
+                            <div class="typography-composition__line" data-composition-line="1" data-composition-gap-before="20" data-composition-inline-gap="20" data-composition-wrap-gap="20">
+                              <span class="typography-body-16" data-composition-role="body" data-composition-slot="body" data-composition-foreground="dim2">Be the first to discover what’s next in AI-native design. Subscribe for fresh insights and nanaOS updates.</span>
+                            </div>
+                            <div class="typography-composition__line" data-composition-line="2" data-composition-gap-before="24" data-composition-inline-gap="20" data-composition-wrap-gap="20">
+                              <span class="typography-composition__checkbox" data-composition-role="checkbox" data-composition-slot="consent" data-composition-foreground="dim2"><n-checkbox appearance="neutral" size="16" name="newsletter-consent" value="updates" label="I’d like to receive nanaOS updates by email." required></n-checkbox></span>
+                            </div>
+                          </div>
+
+                          <p slot="supporting">You can unsubscribe at any time. Read nanaOS’s <a href="#privacy-policy">Privacy Policy</a>.</p>
+                        </n-subscribe>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Properties</th>
+                      <td>
+                        <dl class="data-table__preview-props" aria-label="Subscribe default pattern properties">
+                              <div><dt>appearance=</dt><dd>neutral</dd></div>
+                              <div><dt>size=</dt><dd>16</dd></div>
+                              <div><dt>layout=</dt><dd>stacked</dd></div>
+                              <div><dt>width=</dt><dd>480</dd></div>
+                              <div><dt>surface=</dt><dd>transparent</dd></div>
+                              <div><dt>validation=</dt><dd>ready</dd></div>
+                              <div><dt>consent=</dt><dd>true</dd></div>
+                              <div><dt>state=</dt><dd>default</dd></div>
+                              <div><dt>content=</dt><dd>supporting</dd></div>
+                            </dl>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </n-table>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-layout__section" id="relationships">
+          <h2>Relationships</h2>
+          <n-table data-lane="720" column-sizing>
+            <table class="data-table" aria-label="Subscribe relationships">
+              <colgroup>
+                <col data-width="content">
+                <col data-width="fill">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Relationship</th>
+                  <th scope="col">References</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Built with</th>
+                  <td>
+                    <div class="tag-list tag-list--gap-12" aria-label="Subscribe built with references">
+                      <a href="../components/input.html"><n-tag>Input</n-tag></a>
+                      <a href="../components/checkbox.html"><n-tag>Checkbox</n-tag></a>
+                      <a href="../components/button.html"><n-tag>Button</n-tag></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </n-table>
+        </section>
+
+        <section class="content-layout__section recipe-api" id="contract">
+          <div class="content-layout__section-heading-row">
+            <h2 class="content-layout__section-heading">API Reference</h2>
+            <n-tag size="14">* default</n-tag>
+          </div>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="subscribe-pattern-api-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <strong id="subscribe-pattern-api-title" class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Subscribe Pattern</strong>
+              <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Pattern API describes composition and product-owned configuration. It does not introduce a custom element.</span>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+              <table class="data-table recipe-api__table" aria-label="Subscribe Pattern API reference">
+                <colgroup>
+                  <col data-width="content">
+                  <col data-width="fill">
+                  <col data-width="fill">
+                </colgroup>
+                <thead>
+                  <tr><th scope="col">API</th><th scope="col">Type / value</th><th scope="col">Responsibility</th></tr>
+                </thead>
+                <tbody>
+                <tr>
+                  <td><code>appearance</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>neutral</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>brand</code></span></td>
+                  <td>Selects System neutral or Brand colors. Forward the same appearance to composed public components, an explicitly authored child appearance remains independent.</td>
+                </tr>
+                <tr>
+                  <td><code>size</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value"><code>14</code></span> <span class="recipe-api__value" data-default><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>18</code></span></td>
+                  <td>Size 14, 16, or 18 anchors the base text and coordinates padding, internal spacing, and related anatomy. An omitted size follows the nearest size context, else 16, and is the context of the omitted Input, Button and Checkbox.</td>
+                </tr>
+                <tr>
+                  <td><code>layout</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>stacked</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>inline</code></span> <span class="recipe-api__value"><code>inline-icon</code></span></td>
+                  <td>Controls whether the email field and action stack, share a row with a text action, or share a row with an icon-only action.</td>
+                </tr>
+                <tr>
+                  <td><code>width</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>480</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>full</code></span></td>
+                  <td>480 caps the form at Layout 480 and centres it. full fills the container.</td>
+                </tr>
+                <tr>
+                  <td><code>surface</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>transparent</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>filled</code></span></td>
+                  <td>transparent paints nothing, so the form sits on its container. filled paints Container style's filled panel, the Surface rung with a transparent 1px border and no shadow, with the 16 block radius and the size's inset (24, 32 or 40), and the empty consent box takes the email Input's fill, beside the same a20 hairline. The width still measures the panel.</td>
+                </tr>
+                <tr>
+                  <td><code>validation</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>ready</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>error</code></span></td>
+                  <td>The product's own verdict on the address: error marks the Input invalid with emailError as its message, without changing the selected layout. The pattern's own check on submit marks the same state on its own.</td>
+                </tr>
+                <tr>
+                  <td><code>consent</code></td>
+                  <td class="recipe-api__values"><code>boolean</code> <span class="recipe-api__value" data-default><code>true</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Controls whether this Subscribe instance renders the explicit, unchecked newsletter consent Checkbox.</td>
+                </tr>
+                <tr>
+                  <td><code>state</code></td>
+                  <td class="recipe-api__values"><span class="recipe-api__value" data-default><code>default</code><span class="recipe-api__default-marker" aria-label="default">*</span></span> <span class="recipe-api__value"><code>loading</code></span> <span class="recipe-api__value"><code>success</code></span> <span class="recipe-api__value"><code>error</code></span></td>
+                  <td>default takes a submit; loading and success keep Input and Checkbox read-only while the same mounted Button displays its public state in a fixed box. Success adds a compact polite thanks line below the controls without moving focus. error marks the Input invalid with errorText below it and takes a retry, with the Button at rest.</td>
+                </tr>
+                <tr>
+                  <td><code>label</code></td>
+                  <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Subscribe to updates</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Pattern-owned. The form's accessible name.</td>
+                </tr>
+                <tr>
+                  <td><code>emailLabel</code></td>
+                  <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Email address</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Pattern-owned. The email Input's accessible name, the label is visually hidden.</td>
+                </tr>
+                <tr>
+                  <td><code>placeholder</code></td>
+                  <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code></code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Pattern-owned. The hint inside the email field, such as an example address. Empty shows none.</td>
+                </tr>
+                <tr>
+                  <td><code>consentLabel</code></td>
+                  <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>I’d like to receive updates by email.</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Pattern-owned. The consent Checkbox’s label: what the reader would like to receive and by which channel. Put withdrawal information and privacy links in the optional supporting named slot.</td>
+                </tr>
+                <tr>
+                  <td><code>submitLabel</code></td>
+                  <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Subscribe</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Pattern-owned. The submit Button's label, and its accessible name in the arrow only layout.</td>
+                </tr>
+                <tr>
+                  <td><code>loadingLabel</code></td>
+                  <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Subscribing…</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Pattern-owned. The same submit Button’s loading label while state=loading; Button retains its fixed box and focus.</td>
+                </tr>
+                <tr>
+                  <td><code>successLabel</code></td>
+                  <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Request sent</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Pattern-owned. The same submit Button’s success label while state=success; Button owns its success check and stable box.</td>
+                </tr>
+                <tr>
+                  <td><code>thanks</code></td>
+                  <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Check your inbox to confirm your subscription.</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Pattern-owned. The compact confirmation line below the controls while state=success. The single polite status paragraph announces it without taking focus.</td>
+                </tr>
+                <tr>
+                  <td><code>errorText</code></td>
+                  <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Your address did not save. Try again in a moment.</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Pattern-owned. The Input’s validation message directly below the email field while state=error. emailError takes precedence when the address itself is invalid.</td>
+                </tr>
+                <tr>
+                  <td><code>emailError</code></td>
+                  <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Enter a complete email address.</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Pattern-owned. The Input's validation message while the address fails the check, and the status line's words for it.</td>
+                </tr>
+                <tr>
+                  <td><code>consentError</code></td>
+                  <td class="recipe-api__values"><code>string</code> <span class="recipe-api__value" data-default><code>Tick the box to agree.</code><span class="recipe-api__default-marker" aria-label="default">*</span></span></td>
+                  <td>Pattern-owned. The status line's words while the consent Checkbox is unticked on submit.</td>
+                </tr>
+                </tbody>
+              </table>
+            </n-table>
+          </section>
+          <section class="recipe-api__block content-layout__flow" aria-labelledby="subscribe-pattern-slots-title">
+            <div class="typography-composition" data-gap="16" data-composition-id="g16/headline:16/body:16:dim1">
+              <strong id="subscribe-pattern-slots-title" class="typography-headline-16" data-composition-role="headline" data-composition-slot="headline" role="heading" aria-level="3">Slots</strong>
+              <span class="typography-body-16" data-composition-role="body" data-composition-slot="body">Where the product's elements go, each with slot=&quot;name&quot;. A region shows only when its slot has content.</span>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+              <table class="data-table recipe-api__table" aria-label="Subscribe Pattern slots">
+                <colgroup>
+                  <col data-width="content">
+                  <col data-width="content">
+                  <col data-width="fill">
+                </colgroup>
+                <thead>
+                  <tr><th scope="col">Slot</th><th scope="col">Region</th><th scope="col">Responsibility</th></tr>
+                </thead>
+                <tbody>
+                <tr>
+                  <td><code>default</code></td>
+                  <td><code>div.subscribe__content</code></td>
+                  <td>The product's Text Composition, including an optional consent Checkbox named newsletter-consent, before the email controls. Copy-only content keeps the pattern's default consent row.</td>
+                </tr>
+                <tr>
+                  <td><code>supporting</code></td>
+                  <td><code>div.subscribe-pattern__supporting</code></td>
+                  <td>Optional product-owned supporting text after the controls and compact success confirmation. Save errors use the Input validation message below the email field. Use running text with an unclassed anchor for an always-underlined policy link. Omission creates no region or gap.</td>
+                </tr>
+                </tbody>
+              </table>
+            </n-table>
+          </section>
+        <section class="recipe-api__block content-layout__flow size-relations size-relations--pattern" data-size-relations data-size-relations-kind="pattern" aria-labelledby="subscribe-size-relations-title">
+            <div class="size-relations__heading">
+              <div>
+                <h3 id="subscribe-size-relations-title">Size Relations</h3>
+                <p class="content-layout__intent">Pattern-owned geometry and forwarded child-component sizes are shown separately. Relation names are metadata, not public props.</p>
+              </div>
+              <div class="size-relations__legend" aria-label="Size Relations ownership legend">
+                <n-tag size="14" data-size-relations-legend="owned">Pattern-owned</n-tag>
+                <n-tag size="14" data-size-relations-legend="forwarded">Forwarded child</n-tag>
+              </div>
+            </div>
+            <n-table column-sizing class="content-layout__breakout" data-lane="1200">
+              <table class="data-table recipe-api__table size-relations__table" aria-label="Subscribe pattern Size Relations">
+                <colgroup>
+                  <col data-width="content">
+                  <col data-width="fill">
+                  <col data-width="fill">
+                  <col data-width="fill">
+                  <col data-width="fill">
+                </colgroup>
+                <thead>
+                  <tr><th scope="col">Public size</th><th scope="col">Anchor</th><th scope="col">Pattern-owned geometry</th><th scope="col">Forwarded child sizes</th><th scope="col">Invariants</th></tr>
+                </thead>
+                <tbody>
+            <tr data-size-relations-row data-size="14">
+             <th scope="row"><code>14</code></th>
+             <td><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="bodyTypography">
+            <code>bodyTypography</code>
+            <code>body-14-style</code>
+            <span class="size-relations__family">body · strict</span>
+
+          </div></td>
+             <td data-size-relations-column="owned"><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="headlineTypography">
+            <code>headlineTypography</code>
+            <code>headline-20-style</code>
+            <span class="size-relations__family">headline · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="compositionGap">
+            <code>compositionGap</code>
+            <code>--spacing-16</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="consentGap">
+            <code>consentGap</code>
+            <code>--spacing-20</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="outerGap">
+            <code>outerGap</code>
+            <code>--spacing-12</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="controlsGap">
+            <code>controlsGap</code>
+            <code>--spacing-12</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="inlineIconGap">
+            <code>inlineIconGap</code>
+            <code>--spacing-4</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="consentTypography">
+            <code>consentTypography</code>
+            <code>body-14-style</code>
+            <span class="size-relations__family">body · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="supportingTypography">
+            <code>supportingTypography</code>
+            <code>body-14-style</code>
+            <span class="size-relations__family">body · nondecreasing</span>
+            <span class="size-relations__note">Supporting copy uses the secondary Body rung: size 14 keeps a readable 14 floor; sizes 16 and 18 use Body 14 and 16.</span>
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="thanksTypography">
+            <code>thanksTypography</code>
+            <code>body-14-style</code>
+            <span class="size-relations__family">body · nondecreasing</span>
+            <span class="size-relations__note">The compact thanks line uses the secondary Body rung: size 14 keeps the readable 14 floor, then sizes 16 and 18 use Body 14 and 16.</span>
+          </div></td>
+             <td data-size-relations-column="forwarded"><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="buttonForward">
+            <code>buttonForward</code>
+            <code>14</code>
+            <span class="size-relations__family">button.size · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="checkboxForward">
+            <code>checkboxForward</code>
+            <code>14</code>
+            <span class="size-relations__family">checkbox.size · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="inputForward">
+            <code>inputForward</code>
+            <code>14</code>
+            <span class="size-relations__family">input.size · strict</span>
+
+          </div></td>
+              <td rowspan="3" class="size-relations__invariants"><div class="size-relations__invariant"><code>activationTarget</code><code>--target-size-32</code></div><div class="size-relations__invariant"><code>inlineSeam</code><code>--spacing-0</code></div></td>
+           </tr>
+        <tr data-size-relations-row data-size="16">
+             <th scope="row"><code>16</code><span class="recipe-api__default-marker" aria-label="default">*</span></th>
+             <td><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="bodyTypography">
+            <code>bodyTypography</code>
+            <code>body-16-style</code>
+            <span class="size-relations__family">body · strict</span>
+
+          </div></td>
+             <td data-size-relations-column="owned"><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="headlineTypography">
+            <code>headlineTypography</code>
+            <code>headline-24-style</code>
+            <span class="size-relations__family">headline · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="compositionGap">
+            <code>compositionGap</code>
+            <code>--spacing-20</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="consentGap">
+            <code>consentGap</code>
+            <code>--spacing-24</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="outerGap">
+            <code>outerGap</code>
+            <code>--spacing-16</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="controlsGap">
+            <code>controlsGap</code>
+            <code>--spacing-16</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="inlineIconGap">
+            <code>inlineIconGap</code>
+            <code>--spacing-8</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="consentTypography">
+            <code>consentTypography</code>
+            <code>body-16-style</code>
+            <span class="size-relations__family">body · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="supportingTypography">
+            <code>supportingTypography</code>
+            <code>body-14-style</code>
+            <span class="size-relations__family">body · nondecreasing</span>
+            <span class="size-relations__note">Supporting copy uses the secondary Body rung: size 14 keeps a readable 14 floor; sizes 16 and 18 use Body 14 and 16.</span>
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="thanksTypography">
+            <code>thanksTypography</code>
+            <code>body-14-style</code>
+            <span class="size-relations__family">body · nondecreasing</span>
+            <span class="size-relations__note">The compact thanks line uses the secondary Body rung: size 14 keeps the readable 14 floor, then sizes 16 and 18 use Body 14 and 16.</span>
+          </div></td>
+             <td data-size-relations-column="forwarded"><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="buttonForward">
+            <code>buttonForward</code>
+            <code>16</code>
+            <span class="size-relations__family">button.size · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="checkboxForward">
+            <code>checkboxForward</code>
+            <code>16</code>
+            <span class="size-relations__family">checkbox.size · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="inputForward">
+            <code>inputForward</code>
+            <code>16</code>
+            <span class="size-relations__family">input.size · strict</span>
+
+          </div></td>
+
+           </tr>
+        <tr data-size-relations-row data-size="18">
+             <th scope="row"><code>18</code></th>
+             <td><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="bodyTypography">
+            <code>bodyTypography</code>
+            <code>body-18-style</code>
+            <span class="size-relations__family">body · strict</span>
+
+          </div></td>
+             <td data-size-relations-column="owned"><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="headlineTypography">
+            <code>headlineTypography</code>
+            <code>headline-28-style</code>
+            <span class="size-relations__family">headline · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="compositionGap">
+            <code>compositionGap</code>
+            <code>--spacing-24</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="consentGap">
+            <code>consentGap</code>
+            <code>--spacing-28</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="outerGap">
+            <code>outerGap</code>
+            <code>--spacing-20</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="controlsGap">
+            <code>controlsGap</code>
+            <code>--spacing-20</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="inlineIconGap">
+            <code>inlineIconGap</code>
+            <code>--spacing-12</code>
+            <span class="size-relations__family">spacing · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="consentTypography">
+            <code>consentTypography</code>
+            <code>body-18-style</code>
+            <span class="size-relations__family">body · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="supportingTypography">
+            <code>supportingTypography</code>
+            <code>body-16-style</code>
+            <span class="size-relations__family">body · nondecreasing</span>
+            <span class="size-relations__note">Supporting copy uses the secondary Body rung: size 14 keeps a readable 14 floor; sizes 16 and 18 use Body 14 and 16.</span>
+          </div><div class="size-relations__mapping" data-size-relations-ownership="owned" data-size-relations-relation="thanksTypography">
+            <code>thanksTypography</code>
+            <code>body-16-style</code>
+            <span class="size-relations__family">body · nondecreasing</span>
+            <span class="size-relations__note">The compact thanks line uses the secondary Body rung: size 14 keeps the readable 14 floor, then sizes 16 and 18 use Body 14 and 16.</span>
+          </div></td>
+             <td data-size-relations-column="forwarded"><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="buttonForward">
+            <code>buttonForward</code>
+            <code>18</code>
+            <span class="size-relations__family">button.size · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="checkboxForward">
+            <code>checkboxForward</code>
+            <code>18</code>
+            <span class="size-relations__family">checkbox.size · strict</span>
+
+          </div><div class="size-relations__mapping" data-size-relations-ownership="forwarded" data-size-relations-relation="inputForward">
+            <code>inputForward</code>
+            <code>18</code>
+            <span class="size-relations__family">input.size · strict</span>
+
+          </div></td>
+
+           </tr>
+                </tbody>
+              </table>
+            </n-table>
+          </section>
+
+        </section>
+      </article>
+
+      <div data-catalog-toc>
+            <n-table-of-contents label="On this page" position="viewport-right">
+                <a class="table-of-contents__link list__item" href="#playground"><span class="list__item-label">Playground</span></a>
+                <a class="table-of-contents__link list__item" href="#composition"><span class="list__item-label">Composition</span></a>
+                <a class="table-of-contents__link list__item" href="#examples"><span class="list__item-label">Preview</span></a>
+                <a class="table-of-contents__link list__item" href="#relationships"><span class="list__item-label">Relationships</span></a>
+                <a class="table-of-contents__link list__item" href="#contract"><span class="list__item-label">API Reference</span></a>
+            </n-table-of-contents>
+          </div>
+    </div>
+  </div>
+
+  <!-- Pre-hydration snapshot. mountShell() re-parses this page's content into
+       the catalog shell; serialising the live tree after the n-* elements have
+       upgraded would capture the element's rendered output — the content-reference
+       comment included — and re-parsing that hands those internals back as
+       authored light DOM, hiding every slot fallback on the next render (blank
+       Toggle and Switch labels). A classic inline script runs while the body is
+       still parsing, before any deferred module upgrades anything. -->
+  <script>window.__catalogAuthoredContent=document.querySelector("[data-content]")?.cloneNode(true)||null;</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+// =============================================================================
+// Container Semantics — Inline and block limits of a box
+// References primitive size tokens. A container is the box of one component
+// or pattern that holds other content: Dialog, Popover, Sign In, menus,
+// fields, panels. Use for inline-size, block-size and their min and max.
+// The fixed size of an object with no content flow (icon, avatar, badge)
+// uses --dimension-*. Container style paint lives under the same prefix
+// (--container-outlined-border), as --border-* holds radius, width and
+// keyline.
+// =============================================================================
+:root {
+  --container-full: var(--size-full);
+  --container-24: var(--size-24);
+  --container-28: var(--size-28);
+  --container-32: var(--size-32);
+  --container-40: var(--size-40);
+  --container-44: var(--size-44);
+  --container-48: var(--size-48);
+  --container-56: var(--size-56);
+  --container-64: var(--size-64);
+  --container-72: var(--size-72);
+  --container-80: var(--size-80);
+  --container-84: var(--size-84);
+  --container-96: var(--size-96);
+  --container-120: var(--size-120);
+  --container-140: var(--size-140);
+  --container-160: var(--size-160);
+  // 190, 192, 220, 265 and 324: the widths of the Rich Text Editor's colour
+  // panel, its selection menu, its block type list and Color list, its block
+  // menu and its command menu, Notion's measured values.
+  --container-190: var(--size-190);
+  --container-192: var(--size-192);
+  --container-200: var(--size-200);
+  --container-220: var(--size-220);
+  // 232: the panel of Table of Contents lines (the page outline), Notion's
+  // measured value.
+  --container-232: var(--size-232);
+  --container-240: var(--size-240);
+  --container-265: var(--size-265);
+  --container-280: var(--size-280);
+  // 300, 310, 540: the Image Block's Embed image Button, its alternative
+  // text popover and its add popover, Notion's measured values.
+  --container-300: var(--size-300);
+  --container-310: var(--size-310);
+  --container-320: var(--size-320);
+  --container-324: var(--size-324);
+  --container-360: var(--size-360);
+  --container-400: var(--size-400);
+  // 450: the most the Rich Text Editor's code language list grows to,
+  // Notion's measured value.
+  --container-450: var(--size-450);
+  --container-480: var(--size-480);
+  --container-520: var(--size-520);
+  --container-540: var(--size-540);
+  --container-600: var(--size-600);
+  --container-720: var(--size-720);
+  --container-800: var(--size-800);
+  --container-1000: var(--size-1000);
+  --container-1200: var(--size-1200);
+  --container-1600: var(--size-1600);
+  --container-2000: var(--size-2000);
+
+  // Share of the containing block.
+  --container-0-percent: var(--size-0-percent);
+  --container-40-percent: var(--size-40-percent);
+
+  // Viewport limits: Dialog and Drawer fluid sizes, full-height surfaces.
+  --container-60vw: var(--size-60vw);
+  --container-80vw: var(--size-80vw);
+  --container-90vw: var(--size-90vw);
+  --container-100vw: var(--size-100vw);
+  --container-100vi: var(--size-100vi);
+  --container-60dvh: var(--size-60dvh);
+  // 70dvh: the most a Rich Text Editor block type list takes, Notion's
+  // measured share of the viewport.
+  --container-70dvh: var(--size-70dvh);
+  --container-80dvh: var(--size-80dvh);
+  --container-90dvh: var(--size-90dvh);
+  --container-100dvh: var(--size-100dvh);
+  --container-100svh: var(--size-100svh);
+
+  // Query container limits.
+  --container-11cqi: var(--size-11cqi);
+  --container-70cqi: var(--size-70cqi);
+  --container-85cqi: var(--size-85cqi);
+  --container-100cqi: var(--size-100cqi);
+  --container-100cqb: var(--size-100cqb);
+}
