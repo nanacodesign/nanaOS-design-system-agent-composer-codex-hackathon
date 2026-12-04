@@ -23,7 +23,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const CHROME = process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+// The installed Google Chrome, where each platform puts it. CHROME_PATH names
+// another browser binary.
+const INSTALLED_CHROME = {
+  darwin: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  linux: "/usr/bin/google-chrome",
+  win32: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+};
+const CHROME = process.env.CHROME_PATH ?? INSTALLED_CHROME[process.platform];
 
 // Runs in the page and writes its results into #result.
 const page = String.raw`
@@ -437,8 +444,8 @@ run().catch((error) => errors.push(String(error))).finally(() => {
 `;
 
 async function main() {
-  if (!existsSync(CHROME)) {
-    console.error(`Chrome not found at ${CHROME}; set CHROME_PATH.`);
+  if (!CHROME || !existsSync(CHROME)) {
+    console.error(`Chrome not found${CHROME ? ` at ${CHROME}` : ` for ${process.platform}`}; set CHROME_PATH.`);
     process.exit(1);
   }
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "nanaos-react-children-"));
