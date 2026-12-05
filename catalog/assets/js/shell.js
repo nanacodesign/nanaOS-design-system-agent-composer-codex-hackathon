@@ -1079,7 +1079,7 @@ function renderSidebarFooter() {
         <a
           slot="trigger"
           class="catalog-github"
-          href="https://github.com/nanacodesign/nanaOS-agentic-design-system"
+          href="https://github.com/nanaosco/nanaOS-agentic-design-system"
           aria-label="Open GitHub repository"
           target="_blank"
           rel="noopener"

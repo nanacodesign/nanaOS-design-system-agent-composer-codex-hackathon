@@ -14,7 +14,7 @@ versions do not receive fixes.
 Report it privately through GitHub's security advisories: open the
 repository's **Security** tab and choose **Report a vulnerability**, or go
 straight to
-<https://github.com/nanacodesign/nanaOS-agentic-design-system/security/advisories/new>.
+<https://github.com/nanaosco/nanaOS-agentic-design-system/security/advisories/new>.
 
 Do not report a vulnerability in a public issue, discussion or pull request.
 
