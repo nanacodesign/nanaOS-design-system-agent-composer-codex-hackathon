@@ -70,6 +70,11 @@ npm test
 All of them must pass. If a check fails for a reason your change did not
 cause, say so in the pull request.
 
+Continuous integration runs these checks on every pull request and on every
+push to `main`. The public catalog is published only by a run on `main` in
+which all of them passed, and it is the catalog that run built. A pull request
+never publishes it.
+
 ## Pull requests
 
 - Keep one change per pull request, and describe what it changes and why.

@@ -1,62 +1,28 @@
 name: Pages
 
-# Builds the catalog and publishes it with GitHub Pages. In the repository
-# settings, Pages must use "GitHub Actions" as its source.
+# Publishes the catalog with GitHub Pages. This workflow has no trigger of its
+# own: only the CI workflow calls it, after its checks pass on main, and it
+# deploys the catalog that run built and uploaded. It builds nothing itself.
 
 on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+  workflow_call:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-# One deployment at a time; a deployment in progress is allowed to finish.
-concurrency:
-  group: pages
-  cancel-in-progress: false
+permissions: {}
 
 jobs:
-  build:
-    name: Build the catalog
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - name: Read the Pages settings
-        id: pages
-        uses: actions/configure-pages@v6
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build the package
-        run: npm run build:package
-
-      # base_path is the path Pages serves the site from, such as
-      # /nanaOS-agentic-design-system, or empty on a custom domain.
-      - name: Build the catalog site
-        run: npm run build:catalog-site
-        env:
-          CATALOG_BASE: ${{ steps.pages.outputs.base_path }}
-
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: generated/catalog-site
-
   deploy:
     name: Deploy
-    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # The calling job must grant both; a called workflow cannot hold more
+    # than its caller.
+    permissions:
+      pages: write
+      id-token: write
+    # One deployment at a time; a deployment in progress is allowed to finish.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
